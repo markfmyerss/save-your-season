@@ -1,5 +1,5 @@
 // 2026/27 registered Premier League U21s awaiting a league appearance.
-const marketAppearanceWeek = 13;
+const marketAppearanceWeek = 14;
 const inactiveMarketU21s = [
   [
     "AFC Bournemouth",
