@@ -1,7 +1,7 @@
 name: Refresh live La Liga start
 on:
   schedule:
-    - cron: '31 * * * *'
+    - cron: '31,57 * * * *'
   workflow_dispatch:
 
 permissions:
@@ -28,6 +28,9 @@ jobs:
         run: |
           node refresh-la-liga-match-details.mjs
           node refresh-la-liga-career.mjs
+      - name: Report data coverage
+        if: always()
+        run: node refresh-health.mjs laliga
       - name: Publish and rebuild when league data changes
         env:
           GH_TOKEN: ${{ github.token }}
@@ -40,3 +43,11 @@ jobs:
           git pull --rebase
           git push
           gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+      - name: Verify published Pages data
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! node verify-live-data.mjs la-liga-data.js la-liga-match-details.json la-liga-career-data.js; then
+            gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+            node verify-live-data.mjs la-liga-data.js la-liga-match-details.json la-liga-career-data.js
+          fi

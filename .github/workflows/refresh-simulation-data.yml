@@ -22,20 +22,33 @@ jobs:
           node-version: '22'
       - name: Refresh squads, valuations and recent lineups
         run: |
+          node refresh-league-start.mjs
+          node refresh-player-stats.mjs
           cache="$(mktemp -d)"
           curl --fail --silent --show-error --retry 2 --max-time 30 https://raw.githubusercontent.com/oladeeayo/pl-catalogue/main/data/2026-27/fixtures.csv -o "$cache/fixtures.csv"
           curl --fail --silent --show-error --retry 2 --max-time 30 https://raw.githubusercontent.com/oladeeayo/pl-catalogue/main/data/2026-27/players.csv -o "$cache/players.csv"
           node refresh-simulation-values.mjs "$cache/players.csv" "$cache/fixtures.csv"
           node refresh-cpu-selection.mjs "$cache"
+      - name: Report data coverage
+        if: always()
+        run: node refresh-health.mjs simulation
       - name: Publish the validated data together
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if git diff --quiet -- simulation-values.js cpu-selection-data.js; then exit 0; fi
+          if git diff --quiet -- simulation-values.js cpu-selection-data.js league-data.js player-stats-data.json; then exit 0; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add simulation-values.js cpu-selection-data.js
+          git add simulation-values.js cpu-selection-data.js league-data.js player-stats-data.json
           git commit -m 'Refresh Premier League simulation data'
           git pull --rebase
           git push
           gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+      - name: Verify published Pages data
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! node verify-live-data.mjs simulation-values.js cpu-selection-data.js league-data.js player-stats-data.json; then
+            gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+            node verify-live-data.mjs simulation-values.js cpu-selection-data.js league-data.js player-stats-data.json
+          fi

@@ -97,7 +97,7 @@ async function loadMatch([date,home,away,hg,ag]) {
 const missing = realResults.filter(fixture => {
   const prior = matches[JSON.stringify(fixture)];
   return !prior?.events || Object.keys(prior.lineups ?? {}).length !== 2
-    || Object.values(prior.lineups).some(lineup => lineup.minutes === undefined);
+    || Object.values(prior.lineups).some(lineup => lineup.minutes == null);
 });
 for (let i=0;i<missing.length;i+=6) {
   const batch=missing.slice(i,i+6);

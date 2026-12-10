@@ -1,7 +1,7 @@
 name: Refresh live Premier League start
 on:
   schedule:
-    - cron: '13 * * * *'
+    - cron: '13,43 * * * *'
   workflow_dispatch:
 
 permissions:
@@ -24,6 +24,9 @@ jobs:
       - name: Refresh verified player goals and assists
         continue-on-error: true
         run: node refresh-player-stats.mjs
+      - name: Report data coverage
+        if: always()
+        run: node refresh-health.mjs premier
       - name: Publish and rebuild when league data changes
         env:
           GH_TOKEN: ${{ github.token }}
@@ -36,3 +39,11 @@ jobs:
           git pull --rebase
           git push
           gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+      - name: Verify published Pages data
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! node verify-live-data.mjs league-data.js player-stats-data.json; then
+            gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+            node verify-live-data.mjs league-data.js player-stats-data.json
+          fi

@@ -9,7 +9,7 @@ permissions:
   pages: write
 
 concurrency:
-  group: premier-league-u21-refresh
+  group: premier-league-snapshot-refresh
   cancel-in-progress: false
 
 jobs:
@@ -21,6 +21,9 @@ jobs:
         with:
           node-version: '22'
       - run: node refresh-market-u21.mjs
+      - name: Report data coverage
+        if: always()
+        run: node refresh-health.mjs u21
       - name: Publish validated eligibility file
         run: |
           if git diff --quiet -- market-u21-exclusions.js; then exit 0; fi
@@ -28,6 +31,7 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add market-u21-exclusions.js
           git commit -m 'Refresh Premier League U21 appearance eligibility'
+          git pull --rebase
           git push
       - name: Request a Pages rebuild
         env:
@@ -35,3 +39,11 @@ jobs:
         run: |
           if git diff --quiet "$GITHUB_SHA" HEAD -- market-u21-exclusions.js; then exit 0; fi
           gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+      - name: Verify published Pages data
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! node verify-live-data.mjs market-u21-exclusions.js; then
+            gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+            node verify-live-data.mjs market-u21-exclusions.js
+          fi

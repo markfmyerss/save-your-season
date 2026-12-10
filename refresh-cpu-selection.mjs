@@ -1,3 +1,4 @@
+import {verifiedFixtures} from "./verified-fixtures.mjs";
 import { readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { runInNewContext } from "node:vm";
@@ -35,8 +36,7 @@ const [fixtureCsv, playerCsv] = await Promise.all([
   read("fixtures.csv", new URL("fixtures.csv", catalogue)),
   read("players.csv", marketValueSource),
 ]);
-const finalMatches = marketCsvRows(fixtureCsv, ["fixture_id", "gw", "kickoff_time", "home_team", "away_team", "finished"])
-  .filter(row => row.finished === "1").sort((a, b) => a.kickoff_time.localeCompare(b.kickoff_time));
+const finalMatches = await verifiedFixtures(marketCsvRows(fixtureCsv, ["fixture_id", "gw", "kickoff_time", "home_team", "away_team", "finished"]), valuationClub);
 const matchesByClub = new Map();
 for (const fixture of finalMatches) {
   for (const name of [fixture.home_team, fixture.away_team]) {

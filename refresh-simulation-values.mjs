@@ -1,3 +1,4 @@
+import {verifiedFixtures} from "./verified-fixtures.mjs";
 import { readFile, writeFile } from "node:fs/promises";
 import { runInNewContext } from "node:vm";
 
@@ -17,8 +18,7 @@ const [playerCsv, fixtureCsv] = await Promise.all([
   readSource(process.argv[3], new URL("fixtures.csv", market.marketValueSource)),
 ]);
 const rows = market.marketCsvRows(playerCsv, ["player_id", "team", "position", "status", "market_value_eur", "tm_id"]);
-const completed = market.marketCsvRows(fixtureCsv, ["fixture_id", "kickoff_time", "finished"])
-  .filter(row => row.finished === "1");
+const completed = await verifiedFixtures(market.marketCsvRows(fixtureCsv, ["fixture_id", "kickoff_time", "home_team", "away_team", "finished"]), market.valuationClub);
 const asOf = completed.map(row => row.kickoff_time.slice(0, 10)).sort().at(-1);
 if (!/^\d{4}-\d{2}-\d{2}$/.test(asOf ?? "") || completed.length > 380
   || new Set(completed.map(row => row.fixture_id)).size !== completed.length) {
