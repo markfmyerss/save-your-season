@@ -80,10 +80,20 @@ function reconcileTeamOrder() {
   return roster;
 }
 
+function teamSheetHasDraft(roster=availableTeam()) {
+  const savedOrder=reconciledOrder(savedTeamSheet.order,savedTeamSheet.formation,roster);
+  const draftOrder=reconciledOrder(teamOrder,chosenFormation,roster);
+  return chosenFormation!==savedTeamSheet.formation||draftOrder.length!==savedOrder.length||draftOrder.some((id,index)=>id!==savedOrder[index]);
+}
+function discardTeamSheetDraft(){
+  chosenFormation=savedTeamSheet.formation;
+  teamOrder=savedTeamSheet.order.slice();
+  formationControl.value=chosenFormation;
+  selectedSlot=null;
+  renderTeamSheet();
+}
 function updateSaveButton(roster) {
-  const savedOrder = reconciledOrder(savedTeamSheet.order,savedTeamSheet.formation,roster);
-  saveSheet.disabled = chosenFormation === savedTeamSheet.formation
-    && teamOrder.length === savedOrder.length && teamOrder.every((id,index) => id === savedOrder[index]);
+  saveSheet.disabled = !teamSheetHasDraft(roster);
   const saveState = document.querySelector("#sheet-save-state");
   saveState.dataset.draft = String(!saveSheet.disabled);
   saveState.textContent = saveSheet.disabled ? "Lineup active" : "Unsaved changes";
@@ -303,7 +313,7 @@ function pickCpuLineup(squad, roles, fit) {
 
 function simulationSquad(club) {
   const published = seasonOpening.cpuRosters?.squads[club];
-  if (!published) return careerRosters[club] ?? championsData.clubs[club]?.players ?? [];
+  if (!published) return careerRosters[club] ?? europeanClubData[club]?.players ?? [];
 
   const sold = new Set([...negotiatedSignings.values()].filter(({player, buyback}) => !buyback && player.club === club)
     .map(({player}) => valuationKey(player.name)));

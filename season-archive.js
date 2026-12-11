@@ -25,7 +25,7 @@ function archiveCompletedSeason() {
     const signing = negotiatedSignings.get(player.id.replace(/^market-signing-/, ""));
     return signing?.year !== seasonYear || signing?.window !== "summer";
   }).map(({id, name}) => ({id, name}));
-  return {year:seasonYear, champions:seasonOpening.champions, realResults:seasonRealResults, players, matches, squad};
+  return {year:seasonYear, ...Object.fromEntries(europeanKeys.map(key=>[key,seasonOpening[key]])), realResults:seasonRealResults, players, matches, squad};
 }
 
 const previousSeasonArchive = restoredSeason?.archive ?? null;

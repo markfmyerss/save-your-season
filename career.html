@@ -172,6 +172,10 @@ button.club-day::before{content:"";position:absolute;inset:0 0 0 40%;z-index:-1;
 .market-results .target-card .shortlist-star{position:absolute;right:.22rem;top:.22rem;z-index:1}
 @media(max-width:420px){.market-results .target-card .market-player-link{grid-template-columns:3.2rem minmax(0,1fr);gap:.55rem}.market-results .target-card .crest-market{width:3.2rem;height:3.2rem}}
 
+.market-results .target-card[data-crest-outline="badge"] .crest-market{
+  background:#f9fafc;border-radius:50%;padding:.45rem;box-shadow:0 2px 5px #51000040;
+}
+.target-card[data-crest-outline="badge"] .crest-market img{filter:none}
 .target-card[data-crest-outline="light"] .crest-market img, .club-day[data-crest-outline="light"] .crest-box img{
   filter:drop-shadow(1px 0 0 #fff5e9) drop-shadow(-1px 0 0 #fff5e9)
     drop-shadow(0 1px 0 #fff5e9) drop-shadow(0 -1px 0 #fff5e9) drop-shadow(0 2px 2px #29001180);
@@ -321,10 +325,15 @@ button.club-day::before{content:"";position:absolute;inset:0 0 0 40%;z-index:-1;
 .review-match-list td:first-child{white-space:nowrap}
 .review-match-list td:last-child{font-weight:700;text-align:center}
 @media(prefers-reduced-motion:no-preference){#view-review:not([hidden]){animation:review-enter .24s ease-out}@keyframes review-enter{from{opacity:0;transform:translateY(.4rem)}}}
+#champions-table tr.united{background:#573045;font-weight:700}
+.lineup-draft-warning{padding:.8rem;border:1px solid #e4b461;border-radius:.6rem;background:#302b24}
+.lineup-draft-warning strong{color:#ffd185}
+.market-pagination{display:grid;grid-template-columns:repeat(2,minmax(0,11rem));justify-content:center;gap:.5rem}
+.market-pagination button{width:100%;min-height:2.6rem;text-align:center}
 </style>
 <div class="site-backdrop career-backdrop" aria-hidden="true"></div>
 <div class="career-chrome"><div class="chrome"><a class="brand" href="./">Save Your Season</a>
-<nav class="nav" aria-label="Simulator"><a href="#calendar">Calendar</a><a href="#table">League</a><a href="#champions">Champions League</a><a href="#team-sheet">Team Sheet</a><a href="#squad">Squad</a><a href="#transfers">Transfers</a><a href="./#my-saves">My Saves</a></nav><a class="creator-credit" href="https://x.com/markfm18" target="_blank" rel="noopener noreferrer">built by: markfm18</a></div></div>
+<nav class="nav" aria-label="Simulator"><a href="#calendar">Calendar</a><a href="#table">League</a><a href="#champions">Europe</a><a href="#team-sheet">Team Sheet</a><a href="#squad">Squad</a><a href="#transfers">Transfers</a><a href="./#my-saves">My Saves</a></nav><a class="creator-credit" href="https://x.com/markfm18" target="_blank" rel="noopener noreferrer">built by: markfm18</a></div></div>
 <header id="club-banner" class="club-banner"><div class="hero-inner club-hero"><div id="united-crest"></div><h1 id="managed-club-name"></h1><p class="hero-competition"><span id="league-crest"></span><span id="season-label">Premier League · 2026/27</span></p></div></header>
 <main>
 <p id="scouting-load-status" class="source" role="status" hidden></p>
@@ -344,6 +353,7 @@ button.club-day::before{content:"";position:absolute;inset:0 0 0 40%;z-index:-1;
 <a class="button" id="window-link" href="#transfers" hidden>Open transfer window</a>
 </div>
 </div>
+<div id="lineup-draft-warning" class="lineup-draft-warning stack" role="status" hidden><strong>Unsaved lineup changes</strong><p>Choose whether to apply your team sheet before the next kick-off.</p><div class="season-save-actions"><button class="primary" type="button" id="lineup-save-continue">Save lineup &amp; continue</button><button type="button" id="lineup-discard-continue">Use last saved lineup</button></div></div>
 <p id="match-announcement" class="match-announcement" role="status"></p>
 <p class="source relegation-notice" hidden></p>
 <details class="simulation-details"><summary>Simulation details</summary>
@@ -380,6 +390,7 @@ Wikipedia contributors (<a href="https://creativecommons.org/licenses/by-sa/4.0/
 </section>
 <section id="view-champions" class="panel stack" aria-labelledby="champions-title" hidden>
 <h2 id="champions-title">UEFA Champions League</h2>
+<nav class="season-history-tabs" aria-label="European competitions"><a class="button" data-european-competition="champions" href="#champions">Champions League</a><a class="button" data-european-competition="europa" href="#europa">Europa League</a><a class="button" data-european-competition="conference" href="#conference">Conference League</a></nav>
 <nav class="season-history-tabs"><a class="button" id="champions-current" href="#champions">Current season</a><a class="button" id="champions-previous" href="#champions/2026" hidden>2026/27</a></nav>
 <p id="champions-status"></p>
 <div id="champions-content" class="stack">
@@ -387,7 +398,7 @@ Wikipedia contributors (<a href="https://creativecommons.org/licenses/by-sa/4.0/
 <div style="overflow:auto"><table><thead><tr><th>#</th><th>Club</th><th>P</th><th>W</th><th>D</th><th>L</th><th>GF</th><th>GA</th><th>GD</th><th>Pts</th><th>Position</th></tr></thead><tbody id="champions-table"></tbody></table></div>
 <div class="league-leader-grid"><section><h3>Goals</h3><table><tbody id="champions-goals"></tbody></table></section><section><h3>Assists</h3><table><tbody id="champions-assists"></tbody></table></section></div>
 <h3>Fixtures &amp; results</h3><div id="champions-matches" class="stack"></div>
-<p class="source">2026/27 starting fixtures and results: ESPN. Future fixtures, rankings, and qualification are simulated.</p>
+<p class="source">2026/27 starting fixtures and results: ESPN. Future fixtures, rankings, and qualification are simulated. Next-season league slots follow this season’s association allocation; title holders from your domestic league take priority.</p>
 </div></section>
 <section id="view-review" class="stack" aria-labelledby="review-title" hidden>
 <div class="panel review-hero">
@@ -477,7 +488,7 @@ Wikipedia contributors (<a href="https://creativecommons.org/licenses/by-sa/4.0/
 </div>
 <p class="source">Premier League U21s without a league appearance through matchweek <span id="market-appearance-week">12</span> are excluded where records could be matched. <a href="https://statcaddie.co.uk/leagues/premier-league/players">League appearances</a></p><p id="valuation-status" class="source" role="status" hidden></p><p id="market-count" role="status"></p>
 <div id="market-results" class="market-results"></div>
-<div class="toolbar"><button type="button" id="market-prev">Previous results</button><button type="button" id="market-next">Next results</button></div>
+<div class="market-pagination"><button type="button" id="market-prev">Previous results</button><button type="button" id="market-next">Next results</button></div>
 <p class="source">Market values are Transfermarkt estimates via <a href="https://github.com/oladeeayo/pl-catalogue">pl-catalogue</a>, converted with the <a href="https://www.ecb.europa.eu/stats/exchange/eurofxref/shared/pdf/2026/11/20261130.pdf">30 November ECB rate</a>. Premier League squads are from <a href="https://github.com/florentfougeres/OpenFootballBase-Data/releases/tag/data-1.29.1">OpenFootballBase</a> (Wikipedia contributors, CC BY-SA 4.0; Wikidata, CC0). See the <a href="https://www.premierleague.com/en/news/4706139/see-all-the-202627-premier-league-squad-lists">official Premier League registration lists</a> for senior and U21 eligibility. Overseas squads and valuations use the 19 November snapshot compiled by <a href="https://huggingface.co/datasets/minmaxxxer/transfermarkt-player-market-values-2026-11">minmaxxxer</a> from Transfermarkt (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).</p>
 </section>
 <section id="view-budgets" class="panel stack" aria-labelledby="budgets-title" hidden>
@@ -615,7 +626,7 @@ const europeanScouting = [];
 <script src="outgoing.js?v=29"></script>
 <script src="scouting/primary-positions.js?v=1"></script>
 <script src="match-model.js?v=1"></script>
-<script src="team-sheet.js?v=17"></script>
+<script src="team-sheet.js?v=19"></script>
 <script src="simulation-values.js?v=2"></script>
 <script src="cpu-selection-data.js?v=1"></script>
 <script src="promotion-rosters.js?v=1"></script>
@@ -625,17 +636,19 @@ const europeanScouting = [];
 <script src="la-liga-rules.js?v=1"></script>
 <script src="la-liga-loan-parents.js?v=2"></script>
 <script src="champions-data.js?v=1"></script>
-<script src="champions-league.js?v=1"></script>
-<script src="calendar.js?v=53"></script>
+<script src="europa-data.js?v=1"></script>
+<script src="conference-data.js?v=1"></script>
+<script src="champions-league.js?v=2"></script>
+<script src="calendar.js?v=55"></script>
 <script src="market-u21-exclusions.js?v=1"></script>
 <script src="transfer-history.js?v=4"></script>
-<script src="transfer-market.js?v=43"></script>
+<script src="transfer-market.js?v=44"></script>
 <script src="negotiation-model.js?v=2"></script>
 <script src="negotiations.js?v=23"></script>
 <script src="squad-stats.js?v=6"></script>
 <script src="contract-extension.js?v=4"></script>
 <script src="contract-lifecycle.js?v=1"></script>
-<script src="season-archive.js?v=3"></script>
+<script src="season-archive.js?v=4"></script>
 <script src="career-review.js?v=4"></script>
 <script>
 if (!managedClub) {

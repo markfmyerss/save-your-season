@@ -6,7 +6,8 @@ Save Your Season is a free browser-based football career simulator. Pick any of 
 
 ## What you can do
 
-- Pick your formation, starting XI, and bench. Run matches at live or fast speed and review results, league tables, and player stats.
+- Pick your formation, starting XI, and bench. Save the lineup to use it at kick-off. The calendar prompts you if you try to simulate with unsaved changes. Run matches at live or fast speed and review results, league tables, and player stats.
+- Compete in the Champions League, Europa League or Conference League if your club qualifies. European matches share your domestic calendar and team sheet, but have separate 36-club league tables, knockout brackets, and goal/assist leaders. Generated 2027/28 European qualification keeps the 2026/27 domestic association slots, with domestic title holders prioritized; other associations’ fields remain fixed. Existing careers that already advanced add missing competitions at their next rollover.
 - Scout and shortlist players, negotiate transfer fees and wages, sell or loan out players, and renew contracts. Choose realistic or custom transfer budgets.
 - Review your finished seasons with archived results and career summaries. At the La Liga rollover, Almería, Granada, and Girona enter the league, and tracked real-world loanees return to their parent clubs.
 
@@ -16,7 +17,7 @@ Use **My Saves** to resume a career. Saves are stored in the browser where you c
 
 GitHub Actions checks Premier League and La Liga fixtures and results on hourly schedules. If the Premier League feed has a score but still marks the match unfinished, the importer checks ESPN for a matching final. The run summary shows the latest final and flags scored fixtures that remain unconfirmed four hours after kickoff. GitHub can start scheduled jobs late.
 
-Separate jobs refresh under-21 market exclusions every six hours and Premier League simulation data weekly. New careers use the latest published snapshot. Existing careers retain their starting data, with late confirmations of rescheduled fixtures handled separately.
+European starting fixtures and results are checked every three hours from ESPN; knockout rounds are simulated after the live start. Separate jobs refresh under-21 market exclusions every six hours and Premier League simulation data weekly. New careers use the latest published snapshot. Existing careers retain their starting data, with late confirmations of rescheduled fixtures handled separately.
 
 See [Roster snapshots and data sources](ROSTERS.md) for source coverage, estimates, and refresh instructions, or [GitHub Actions](https://github.com/markfmyerss/save-your-season/actions) for run history.
 
