@@ -74,8 +74,7 @@ function remainingRecruitBudget(club){
   return Math.max(0,balance);
 }
 const roleNeeds={GK:3,DEF:8,MID:7,FWD:7};
-const rivalPairs=[["Manchester United","Manchester City"],["Manchester United","Liverpool"],["FC Barcelona","Real Madrid"],["Arsenal","Tottenham Hotspur"],["Real Betis Balompié","Sevilla FC"]];
-const rivalClubs=(a,b)=>rivalPairs.some(pair=>pair.includes(a)&&pair.includes(b));
+
 function recruitmentContext(club){
   const roster=marketCpuRoster(club),byRole={};
   for(const role of Object.keys(roleNeeds))byRole[role]=roster.filter(p=>p.position===role)
@@ -108,7 +107,7 @@ function recruitmentScore(player,seller,ctx,kind="sale"){
   const wageFit=Math.max(0,1-wage/Math.max(ctx.wageCap,1)*.5);
   const stature=Math.min(1,ctx.average/Math.max(2,value)*.5+.35);
   const profile=cpuPlayerProfile(player,seller),performance=Math.min(1,Math.max(0,profile?.[0]??.5));
-  const score=.30*need+.20*quality+.15*affordability+.15*ageFit+.10*wageFit+.05*stature+.05*performance-(rivalClubs(seller,ctx.club)?.12:0);
+  const score=.30*need+.20*quality+.15*affordability+.15*ageFit+.10*wageFit+.05*stature+.05*performance-rivalryFitPenalty(transferRivalry(seller,ctx.club));
   return {score,value,wage,need,role,quality,age,reason:(exact.length<2||depth<desired?"Positional depth":value>starter?"First-team upgrade":"Squad competition")+" · "+ctx.profile.style};
 }
 function marketRandom(seed){
@@ -135,7 +134,7 @@ function generateManagedOffers(contexts,date){
       if(open.some(o=>o.club===ctx.club))continue;
       if(transferMarketState.offers.some(o=>o.playerId===player.id&&o.club===ctx.club&&o.windowKey===marketWindowKey()&&(o.status!=="expired"||date<marketDatePlus(o.deadline,6))))continue;
       const fit=recruitmentScore(player,managedClub,ctx,kind);if(!fit||fit.score<.47)continue;
-      if(marketRandom(careerId+date+player.id+ctx.club)>preference*Math.max(.12,(fit.score-.4)*.9)*(rivalClubs(managedClub,ctx.club)?.2:1))continue;
+      if(marketRandom(careerId+date+player.id+ctx.club)>preference*Math.max(.12,(fit.score-.4)*.9)*rivalryOfferMultiplier(transferRivalry(managedClub,ctx.club)))continue;
       const ask=listing.asking;
       let contract=player.careerContract?.expiry??laLigaCapology({...player,club:managedClub})?.expiry;
       if(!contract)try{contract=playerContractEnd({...player,club:managedClub})?.[0];}catch{}
@@ -178,8 +177,10 @@ function runCpuTransfer(contexts,date){
           if(outgoingDeals.some(deal=>deal.player.id===player.id)||laLigaCapology({...player,club:seller.club})?.loanExpiry||transferMarketState.cpuMoves.some(m=>m.key===marketPlayerKey(player,seller.club)&&m.windowKey===marketWindowKey()))continue;
           const fit=recruitmentScore(player,seller.club,ctx);
           if(!fit||fit.score<.59)continue;
-          const fee=roundTransferFee(fit.value*(.9+fit.need*.25));
-          if(fee>ctx.budget||marketRandom(date+marketPlayerKey(player,seller.club)+ctx.club)>.21)continue;
+          const rivalry=transferRivalry(seller.club,ctx.club);
+          const premium=sellerTerms({marketValue:fit.value*1e6,age:fit.age,playingShare:cpuPlayerProfile(player,seller.club)?.[0]??null,rivalry}).premium;
+          const fee=roundTransferFee(fit.value*(.9+fit.need*.25)*(1+premium));
+          if(fee>ctx.budget||marketRandom(date+marketPlayerKey(player,seller.club)+ctx.club)>.21*rivalryOfferMultiplier(transferRivalry(seller.club,ctx.club)))continue;
           choices.push({seller,player,fit,fee});
         }
       }

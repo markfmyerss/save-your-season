@@ -84,7 +84,7 @@ async function openNegotiation(id) {
     ? (Date.parse(contractEnd) - Date.parse(today)) / 86400000 : null;
   const terms = sellerTerms({
     marketValue,daysRemaining,age:calculatePlayerAge(facts?.birthDate,today),
-    playingShare:facts?.playingShare ?? null,
+    playingShare:facts?.playingShare ?? null, rivalry:transferRivalry(managedClub,availability.club),
   });
   const fees = {
     market:marketValue,
@@ -94,7 +94,8 @@ async function openNegotiation(id) {
   negotiation = {player,window,terms,fees,sellerClub:availability.club};
   negotiationContext.textContent = availability.club + " · " + (euroValue ? (player.promoted ? "July 2026 market value" : "Market value") : "Estimated fee baseline")
     + " " + feeLabel(marketValue)
-    + (contract ? " · Contract ends " + contractDateText(contract[0]) : " · Contract end unavailable");
+    + (contract ? " · Contract ends " + contractDateText(contract[0]) : " · Contract end unavailable")
+    + (terms.rivalry!=="none"?" · "+(terms.rivalry==="major"?"Major rival":"Regional rival")+" · tougher negotiations":"");
   for (const [preset,label] of Object.entries({market:"Market value", below:"Below market (−22.5%)", above:"Above market (+22.5%)"})) {
     document.querySelector("#offer-" + preset).textContent = label + " · " + feeLabel(fees[preset]);
   }
@@ -125,7 +126,12 @@ offer.addEventListener("submit", event => {
     return;
   }
   const previousCounter = sellerCounter;
-  const response = respondToTransferOffer(amount, terms.minimum, sellerCounter, negotiation.bestOffer);
+  const response = respondToTransferOffer(amount, terms.minimum, sellerCounter, negotiation.bestOffer,terms.guarded);
+  if(response.refused){
+    negotiation.bestOffer=response.bestOffer;counterButton.hidden=true;
+    outcome.textContent=availability.club+" rejected the bid without a counter. They are reluctant to sell a key player to a major rival; a substantially stronger offer may reopen talks.";
+    return;
+  }
   if (!response.accepted) {
     sellerCounter = response.counter;
     negotiation.bestOffer = response.bestOffer;
