@@ -400,7 +400,7 @@ button.club-day::before{content:"";position:absolute;inset:0 0 0 40%;z-index:-1;
 <a class="button primary" id="offer-notice" href="#offers" hidden></a><p id="match-announcement" class="match-announcement" role="status"></p>
 <p class="source relegation-notice" hidden></p>
 <details class="simulation-details"><summary>Simulation details</summary>
-<p id="previous-season-summary" hidden></p><p id="calendar-budget"></p><p id="start-snapshot"></p><p id="league-ticker"></p>
+<p id="previous-season-summary" hidden></p><p id="season-valuation-review" class="source" hidden></p><p id="calendar-budget"></p><p id="start-snapshot"></p><p id="league-ticker"></p>
 <p id="season-save-status" role="status">This career autosaves when you start the simulation.</p>
 <div class="season-save-actions"><button type="button" id="save-season">Save season</button><a class="button" href="./#choose-club">New career</a></div>
 </details>
@@ -680,14 +680,14 @@ const europeanScouting = [];
 <script src="league-data.js?v=3"></script>
 <script src="league-rosters.js?v=1"></script>
 <script src="scouting/wages.js?v=1"></script>
-<script src="market-values.js?v=15"></script>
+<script src="market-values.js?v=16"></script>
 <script src="budget-history.js?v=3"></script>
 <script src="scouting/la-liga.js?v=1"></script>
 <script src="scouting/home-kit-themes.js?v=1"></script>
 <script src="club-branding.js?v=11"></script>
 <script src="la-liga-branding.js?v=1"></script>
 <script src="career-clubs.js?v=3"></script>
-<script src="season-save.js?v=15"></script>
+<script src="season-save.js?v=16"></script>
 <script src="la-liga-data.js?v=1"></script>
 <script src="la-liga-career-data.js?v=4"></script>
 <script src="la-liga-promotion-rosters.js?v=1"></script>
@@ -697,8 +697,8 @@ const europeanScouting = [];
 <script src="outgoing.js?v=34"></script>
 <script src="scouting/primary-positions.js?v=1"></script>
 <script src="match-model.js?v=1"></script>
-<script src="team-sheet.js?v=22"></script>
-<script src="simulation-values.js?v=2"></script>
+<script src="team-sheet.js?v=23"></script>
+<script src="simulation-values.js?v=3"></script>
 <script src="cpu-selection-data.js?v=1"></script>
 <script src="promotion-rosters.js?v=1"></script>
 <script src="promotion.js?v=1"></script>
@@ -710,19 +710,20 @@ const europeanScouting = [];
 <script src="europa-data.js?v=1"></script>
 <script src="conference-data.js?v=1"></script>
 <script src="champions-league.js?v=2"></script>
-<script src="calendar.js?v=59"></script>
+<script src="calendar.js?v=60"></script>
 <script src="market-u21-exclusions.js?v=1"></script>
 <script src="transfer-history.js?v=4"></script>
-<script src="transfer-market.js?v=47"></script>
+<script src="transfer-market.js?v=48"></script>
 <script src="negotiation-model.js?v=3"></script>
 <script src="negotiations.js?v=29"></script>
-<script src="transfer-offers.js?v=6"></script>
+<script src="transfer-offers.js?v=7"></script>
 <script src="transfer-deals.js?v=1"></script>
 <script src="squad-stats.js?v=6"></script>
 <script src="contract-extension.js?v=4"></script>
 <script src="contract-lifecycle.js?v=1"></script>
 <script src="season-archive.js?v=4"></script>
 <script src="career-review.js?v=4"></script>
+<script src="dynamic-valuations.js?v=1"></script>
 <script>
 if (!managedClub) {
   location.replace("./");

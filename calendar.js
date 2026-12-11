@@ -555,6 +555,7 @@ function showDate() {
     (atEnd ? "Summer" : "January") + " transfer budget · " + budgetLabel(budget);
   renderCalendar();
   updateTransfers();
+  renderValuationReview();
 }
 
 function pause() {
@@ -686,6 +687,7 @@ function advanceSeason() {
     returnJanuaryLoans();
     if (careerComplete()) returnWindowLoans("summer");
     else budget = budgetPlan.summer;
+    applySeasonValuations();
     if(!careerComplete())runTransferMarket(true);
     showDate();
     pause();
@@ -1091,8 +1093,10 @@ function initializeSeason() {
     if (!restoredSeason && !careerComplete()) budget = budgetPlan.summer;
     pause();
   }
+  const migratedValuationReview=atEnd&&applySeasonValuations();
   if(realisticTransfers()&&activeTransferWindow())runTransferMarket();
   showDate();
+  if(migratedValuationReview)storeSeason();
   const currentFixture = active?.fixture ?? fixtures.find(fixture => fixture.date === iso(simulationDate) && results.has(fixture.date));
   if (currentFixture) selectFixture(currentFixture);
   route();

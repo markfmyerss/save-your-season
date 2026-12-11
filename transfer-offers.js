@@ -136,7 +136,7 @@ function expireMarketOffers(){
     else if(signedInCurrentWindow(player)){
       offer.status="withdrawn";offer.reason="Player joined this window · unavailable until the next window";
       offer.value=marketValueMillions(player,managedClub);
-    } else if(signedDealForCareerPlayer(player)&&Number.isFinite(offer.value)){
+    } else if((signedDealForCareerPlayer(player)||dynamicValuationEntry(player,managedClub))&&Number.isFinite(offer.value)){
       const corrected=marketValueMillions(player,managedClub);
       if(Math.abs(offer.value-corrected)>Math.max(.05,corrected*.02)){
         offer.status="withdrawn";offer.reason="Offer withdrawn after correcting the player valuation";offer.value=corrected;

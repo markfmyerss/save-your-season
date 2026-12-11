@@ -245,6 +245,8 @@ function renderTeamSheet() {
 
 function playerImpact(player, club) {
   if (!player) return 0.60;
+  const adjusted=dynamicValuationEur(player,club);
+  if(adjusted)return marketTalent(adjusted);
   if (player.impactVersion === goalModelVersion && Number.isFinite(player.impact)) return player.impact;
   const signing = player.id && negotiatedSignings.get(player.id.replace(/^market-signing-/, ""));
   const sourceClub = signing?.player.club ?? club;

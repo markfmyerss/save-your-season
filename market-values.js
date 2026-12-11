@@ -91,6 +91,8 @@ function numericMarketValue(value){return Number.isFinite(value)&&value>0?value:
 // Preserve the underlying euro valuation when a player joins a club. The paid fee and match rating
 // are separate quantities. Older career players recover their source club from the saved deal.
 function careerValuationEur(player,club=player.club){
+  const adjusted=dynamicValuationEur(player,club);
+  if(adjusted)return adjusted;
   const direct=numericMarketValue(player.valueEur);
   if(direct)return direct;
   const deal=player.currentClubId&&player.id?signedDealForCareerPlayer(player):null;
@@ -102,6 +104,8 @@ function careerValuationEur(player,club=player.club){
     ??numericMarketValue(lookupPlayerMarketData(record,marketValues));
 }
 function playerMarketValueEur(player) {
+  const adjusted=dynamicValuationEur(player,player.club);
+  if(adjusted)return adjusted;
   const direct=numericMarketValue(player.valueEur);
   if(direct)return direct;
   if(player.currentClubId&&player.id)return careerValuationEur(player,player.club);
@@ -226,7 +230,7 @@ function renderContractFacts(player) {
 }
 
 function marketValueText(player) {
-  if (!numericMarketValue(player.valueEur) && !player.promoted && !player.transfermarktId && (marketValueState === "idle" || marketValueState === "loading")) return "Loading market value…";
+  if (!dynamicValuationEur(player,player.club) && !numericMarketValue(player.valueEur) && !player.promoted && !player.transfermarktId && (marketValueState === "idle" || marketValueState === "loading")) return "Loading market value…";
   const eur = playerMarketValueEur(player);
   if (!eur) return "Market value unavailable";
   return new Intl.NumberFormat("en-GB", {

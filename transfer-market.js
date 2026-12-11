@@ -213,6 +213,8 @@ function marketCard(player) {
   const copy = document.createElement("span");
   copy.className = "market-player-copy";
   copy.append(name,meta,value);
+  const trend=dynamicValuationDescription(player,player.club);
+  if(trend){const change=document.createElement("small");change.className="market-value-trend";change.textContent=trend;copy.append(change);}
   const crest = overseas
     ? crestImage("https://a.espncdn.com/i/teamlogos/soccer/500/" + overseas.crestId + ".png",
       clubTile(displayedClub, palette), "crest-market")
@@ -429,7 +431,9 @@ function renderMarketProfile() {
   value.dataset.marketValue = player?.marketId ?? "";
   value.textContent = player ? marketValueText(player) : "Unavailable";
   const valueDate = document.querySelector("#profile-market-value-date");
-  valueDate.hidden = !player?.promoted || !player.valueEur;
+  const trend=player&&dynamicValuationDescription(player,player.club);
+  valueDate.hidden = !trend&&(!player?.promoted||!player.valueEur);
+  valueDate.textContent=trend||"Transfermarkt · July 2026";
   renderContractFacts(player);
   const moveActions = document.querySelector("#profile-squad-moves");
   const ownedPlayer = fromSquad ? managedPlayerByProfileId(id) : null;
