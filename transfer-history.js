@@ -182,7 +182,8 @@ async function renderTransferHistory(player) {
       : recent.status === "rejected" || archived.status === "rejected"
         ? "One source couldn’t load. Showing available records."
         : moves.length ? "" : "No moves in the available datasets.";
-    if (!moves.length) return;
+    const careerReturn=realLoanReturnForPlayer(player,player.club);
+    if (!moves.length&&!careerReturn) return;
     const table = document.createElement("table");
     const header = table.insertRow();
     for (const label of ["Date / season", "From", "To", "Move", "Reported fee"]) {
@@ -190,6 +191,10 @@ async function renderTransferHistory(player) {
       heading.scope = "col";
       heading.textContent = label;
       header.append(heading);
+    }
+    if(careerReturn?.realLoanBorrower){
+      const line=table.insertRow();
+      for(const cell of [careerReturn.loanReturnDate??"2027-06-30",careerReturn.realLoanBorrower,careerReturn.club,"Loan return (career)","—"])line.insertCell().textContent=cell;
     }
     for (const {row,iso} of moves) {
       const year = Number(row.saison_id);

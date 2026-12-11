@@ -27,7 +27,9 @@ jobs:
           cache="$(mktemp -d)"
           curl --fail --silent --show-error --retry 2 --max-time 30 https://raw.githubusercontent.com/oladeeayo/pl-catalogue/main/data/2026-27/fixtures.csv -o "$cache/fixtures.csv"
           curl --fail --silent --show-error --retry 2 --max-time 30 https://raw.githubusercontent.com/oladeeayo/pl-catalogue/main/data/2026-27/players.csv -o "$cache/players.csv"
+          curl --fail --silent --show-error --retry 2 --max-time 30 https://raw.githubusercontent.com/oladeeayo/pl-catalogue/main/data/2026-27/transfers.csv -o "$cache/transfers.csv"
           node refresh-simulation-values.mjs "$cache/players.csv" "$cache/fixtures.csv"
+          node refresh-starting-loans.mjs "$cache/players.csv" "$cache/transfers.csv"
           node refresh-cpu-selection.mjs "$cache"
       - name: Report data coverage
         if: always()
@@ -36,10 +38,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if git diff --quiet -- simulation-values.js cpu-selection-data.js league-data.js player-stats-data.json; then exit 0; fi
+          if git diff --quiet -- simulation-values.js cpu-selection-data.js league-data.js player-stats-data.json premier-starting-loans.js; then exit 0; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add simulation-values.js cpu-selection-data.js league-data.js player-stats-data.json
+          git add simulation-values.js cpu-selection-data.js league-data.js player-stats-data.json premier-starting-loans.js
           git commit -m 'Refresh Premier League simulation data'
           git pull --rebase
           git push
@@ -48,7 +50,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if ! node verify-live-data.mjs simulation-values.js cpu-selection-data.js league-data.js player-stats-data.json; then
+          if ! node verify-live-data.mjs simulation-values.js cpu-selection-data.js league-data.js player-stats-data.json premier-starting-loans.js; then
             gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
-            node verify-live-data.mjs simulation-values.js cpu-selection-data.js league-data.js player-stats-data.json
+            node verify-live-data.mjs simulation-values.js cpu-selection-data.js league-data.js player-stats-data.json premier-starting-loans.js
           fi

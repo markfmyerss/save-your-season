@@ -7,7 +7,7 @@ const extensionStatus = document.querySelector("#contract-extension-status");
 
 function resetContractExtension(player) {
   closeContractExtension();
-  openExtension.hidden = !player || careerComplete() || Boolean(laLigaCapology(player)?.loanExpiry);
+  openExtension.hidden = !player || careerComplete() || Boolean(realWorldLoanInfo(player,managedClub));
   setExtensionStatus("");
 }
 
@@ -20,7 +20,7 @@ function activeExtensionPlayer() {
   if (careerComplete()) return null;
   const [view, id] = location.hash.slice(1).split("/");
   const player = view === "squad-player" ? managedPlayerByProfileId(id) : null;
-  return player && !laLigaCapology(player)?.loanExpiry ? {player, profile:squadProfilePlayer(id)} : null;
+  return player && !realWorldLoanInfo(player,managedClub) ? {player, profile:squadProfilePlayer(id)} : null;
 }
 
 function extensionExpiry(profile, years) {

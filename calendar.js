@@ -687,6 +687,7 @@ function advanceSeason() {
     returnJanuaryLoans();
     if (careerComplete()) returnWindowLoans("summer");
     else budget = budgetPlan.summer;
+    if(!careerComplete())settleStartingLoans();
     applySeasonValuations();
     if(!careerComplete())runTransferMarket(true);
     showDate();
@@ -981,12 +982,21 @@ async function finishSummerWindow() {
     preparingSeasonRollover = false;
   }
   const startDate = nextSeasonKickoff;
+  settleStartingLoans();
   const releases = expiringManagedPlayers(startDate);
-  const loans = isLaLigaCareer ? managedPlayers().filter(player => laLigaCapology(player)?.loanExpiry < startDate) : [];
-  const rosters = {...careerRosters, ...(isLaLigaCareer ? laLigaPromotionRosters : promotionRosters)};
-  const loanReturns = isLaLigaCareer ? settleLaLigaLoans(rosters, startDate) : [];
-  const managedReturns = loanReturns.filter(player => player.club === managedClub
-    && !snapshot.players.some(existing => sameReturnedPlayer(existing, player)));
+  const loans = [];
+  const promotionAdds = isLaLigaCareer ? laLigaPromotionRosters : promotionRosters;
+  const rosters = {...careerRosters, ...promotionAdds};
+  // Newly promoted clubs may contain opening loans too; their known returns are already recorded.
+  for(const returned of seasonOpening.loanReturns??[]){
+    const borrower=returned.realLoanBorrower,club=returned.club;
+    if(Object.hasOwn(promotionAdds,borrower))rosters[borrower]=rosters[borrower].filter(p=>!sameLoanPlayer(p,returned));
+    if(Object.hasOwn(promotionAdds,club)){
+      const current=transferMarketState.externalRosters[club];
+      if((!current||current.some(p=>sameLoanPlayer(p,returned)))&&!rosters[club].some(p=>sameLoanPlayer(p,returned)))rosters[club]=[...rosters[club],returned];
+    }
+  }
+  const managedReturns = [];
   const roster = managedPlayers().filter(player => !releases.includes(player) && !loans.includes(player))
     .concat(managedReturns);
   if (roster.length < 11 || !roster.some(player => player.position === "GK")) {
@@ -1017,12 +1027,7 @@ async function finishSummerWindow() {
     results:[], reports:[]};
   const players = snapshot.players.filter(player => !loans.includes(player))
     .map(player => releases.includes(player) ? {...player, currentClubId:freeAgentClub.id} : player);
-  if (isLaLigaCareer) {
-    opening.loanReturns = loanReturns;
-    for (const player of managedReturns) {
-      players.push({...player, id:"career-" + valuationKey(player.name), currentClubId:managedClubId});
-    }
-  }
+  opening.loanReturns = seasonOpening.loanReturns??[];
   const careerClubsAfterExpiry = releases.length && !snapshot.clubs.some(club => club.id === freeAgentClub.id)
     ? [...snapshot.clubs, freeAgentClub] : snapshot.clubs;
   const archive = archiveCompletedSeason();
@@ -1093,10 +1098,12 @@ function initializeSeason() {
     if (!restoredSeason && !careerComplete()) budget = budgetPlan.summer;
     pause();
   }
+  const migratedLoans=(seasonYear>2026||atEnd)&&settleStartingLoans();
+  if(seasonOpening.loanReturns?.length)syncRealLoanMarketRecords();
   const migratedValuationReview=atEnd&&applySeasonValuations();
   if(realisticTransfers()&&activeTransferWindow())runTransferMarket();
   showDate();
-  if(migratedValuationReview)storeSeason();
+  if(migratedValuationReview||migratedLoans)storeSeason();
   const currentFixture = active?.fixture ?? fixtures.find(fixture => fixture.date === iso(simulationDate) && results.has(fixture.date));
   if (currentFixture) selectFixture(currentFixture);
   route();

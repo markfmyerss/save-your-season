@@ -1,0 +1,123 @@
+// Opening real-world loan commitments, independent of player transfers negotiated during a career.
+let startingLoanRegistryCache;
+function canonicalLoanClub(name){
+  const candidates=[...new Set([...Object.keys(clubBranding),...Object.keys(leagueRosters),...Object.keys(careerRosters),...Object.keys(europeanClubData)])];
+  const parentName=String(name??"").replace(/\s+U21$/i,"");
+  const alias={unionsaintgilloise:"unionstgilloise",atalantabc:"atalanta",bayer04leverkusen:"bayerleverkusen",
+    staderennais:"rennes"}; // source spelling aliases below are normalized
+  const key=moveClub(parentName);
+  const wanted=alias[key]??key;
+  return candidates.find(c=>moveClub(c)===wanted)??candidates.find(c=>moveClub(c)===key)??parentName;
+}
+function startingLoanRegistry(){
+  if(startingLoanRegistryCache)return startingLoanRegistryCache;
+  const loans=[];
+  for(const raw of premierStartingLoans){
+    const borrower=canonicalLoanClub(raw.borrower),parent=canonicalLoanClub(raw.parent);
+    const roster=leagueRosters[borrower]??simulationRosterSnapshot.squads[borrower]??[];
+    const player=roster.find(p=>valuationKey(p.name)===valuationKey(raw.name))
+      ??simulationRosterSnapshot.squads[borrower]?.find(p=>valuationKey(p.name)===valuationKey(raw.name));
+    if(player)loans.push({...raw,borrower,parent,player:{...player,id:"tm-"+raw.transfermarktId,transfermarktId:raw.transfermarktId}});
+  }
+  const spanish=europeanScouting.find(l=>l.key==="la-liga");
+  const inputs=[...(spanish?.clubs??[]).map(c=>[c.name,c.players.map(([transfermarktId,name,position,birthDate,valueEur])=>({id:"tm-"+transfermarktId,transfermarktId,name,position,birthDate,valueEur,archiveKey:"la-liga"}))]),
+    ...Object.entries(laLigaPromotionRosters)];
+  for(const [club,roster] of inputs)for(const player of roster){
+    const info=laLigaCapology({...player,club});
+    if(!info?.loanExpiry)continue;
+    const sourceParent=laLigaLoanParents[player.id]??laLigaLoanParents["tm-"+player.transfermarktId];
+    if(!sourceParent)continue; // Never invent the owner of a loan.
+    const borrower=canonicalLoanClub(club),parent=canonicalLoanClub(sourceParent);
+    if(loans.some(l=>l.transfermarktId&&l.transfermarktId===player.transfermarktId))continue;
+    loans.push({name:player.name,transfermarktId:player.transfermarktId,borrower,parent,expiry:info.loanExpiry,estimatedExpiry:false,player});
+  }
+  return startingLoanRegistryCache=loans;
+}
+function sameLoanPlayer(player,loan){
+  if(!player?.name)return false;
+  const id=player.transfermarktId??(String(player.id??"").startsWith("tm-")?String(player.id).slice(3):null);
+  if(id&&loan.transfermarktId)return String(id)===String(loan.transfermarktId);
+  return valuationKey(player.name)===valuationKey(loan.name);
+}
+function realLoanReturnForPlayer(player,club=player?.club){
+  const returns=seasonOpening.loanReturns??[];
+  const id=player?.transfermarktId??(String(player?.id??"").startsWith("tm-")?String(player.id).slice(3):null);
+  return returns.find(r=>sameLoanPlayer(player,r)&&(id&&r.transfermarktId||!club||[r.club,r.realLoanBorrower].some(c=>c&&moveClub(c)===moveClub(club))))??null;
+}
+function realWorldLoanInfo(player,club=player?.club??managedClub){
+  if(!player||realLoanReturnForPlayer(player,club))return null;
+  const known=startingLoanRegistry().find(l=>sameLoanPlayer(player,l)&&moveClub(l.borrower)===moveClub(club));
+  if(known)return known;
+  const cap=laLigaCapology({...player,club});
+  return cap?.loanExpiry?{name:player.name,borrower:club,parent:null,expiry:cap.loanExpiry,estimatedExpiry:false}:null;
+}
+function realLoanClubChanged(club){return (seasonOpening.loanReturns??[]).some(r=>r.club===club||r.realLoanBorrower===club);}
+function realLoanReturnLeague(player){
+  const club=player.club;
+  if(relegatedClubs.includes(club))return careerSecondTier;
+  if(Object.hasOwn(careerRosters,club))return careerLeagueName;
+  if(Object.hasOwn(leagueRosters,club))return premierLeagueName;
+  return europeanClubs.get(club)?.league??(laLigaClubNames.has(club)?"La Liga":"Other clubs");
+}
+function syncRealLoanMarketRecords(){
+  for(const returned of seasonOpening.loanReturns??[]){
+    if(returned.realLoanBorrower&&shortlist.delete(marketKey({...returned,club:returned.realLoanBorrower})))shortlist.add(marketKey(returned));
+    const stale=marketPlayers.filter(p=>sameLoanPlayer(p,returned)&&!p.realLoanReturned&&
+      (moveClub(p.club)===moveClub(returned.realLoanBorrower??p.club)||Boolean(p.transfermarktId&&p.transfermarktId===returned.transfermarktId)));
+    for(const p of stale){
+      const index=marketPlayers.indexOf(p);if(index>=0)marketPlayers.splice(index,1);
+      if(shortlist.has(marketKey(p))){shortlist.delete(marketKey(p));shortlist.add(marketKey(returned));}
+    }
+    if(!marketPlayers.some(p=>p.realLoanReturned&&sameLoanPlayer(p,returned))){
+      marketPlayers.push({...returned,league:realLoanReturnLeague(returned),marketId:returned.id??"loan-return-"+valuationKey(returned.name)});
+    }
+  }
+  try{localStorage.setItem(shortlistStorageKey,JSON.stringify([...shortlist]));}catch{}
+}
+function settleStartingLoans(){
+  if(seasonOpening.realLoansSettled||!(seasonYear>2026||atEnd))return false;
+  const returns=seasonOpening.loanReturns??=[];
+  for(const loan of startingLoanRegistry()){
+    if(loan.expiry>"2027-08-14"||!loan.parent)continue;
+    const old=returns.find(r=>sameLoanPlayer(r,loan));
+    if(old){old.realLoanBorrower??=loan.borrower;old.loanReturnDate??=loan.expiry;old.realLoanReturned=true;old.originalClub??=loan.borrower;continue;}
+    // Do not undo completed transfers in an older career that already used the former loan rules.
+    if([...negotiatedSignings.values()].some(d=>sameLoanPlayer(d.player,loan)&&moveClub(d.player.club??loan.borrower)===moveClub(loan.borrower)))continue;
+    if(transferMarketState.cpuMoves.some(m=>valuationKey(m.name)===valuationKey(loan.name)&&moveClub(m.from)===moveClub(loan.borrower)))continue;
+    const borrower=loan.borrower,parent=loan.parent;
+    const managedRecord=managedPlayers().find(p=>sameLoanPlayer(p,loan));
+    if(managedRecord&&managedClub!==borrower&&managedClub!==parent)continue;
+    const borrowRoster=careerRosters[borrower]??marketExternalRoster(borrower,true);
+    const original=borrowRoster?.find(p=>sameLoanPlayer(p,loan))??(managedClub===borrower?managedRecord:null)??loan.player;
+    if(!original)continue;
+    // Keep the opening valuation and identity across the ownership change.
+    const valueEur=careerValuationEur(original,borrower);
+    const returned={...original,id:loan.transfermarktId?"tm-"+loan.transfermarktId:original.id??"loan-"+valuationKey(original.name),
+      ...(loan.transfermarktId?{transfermarktId:loan.transfermarktId}:{}),name:loan.name,club:parent,originalClub:borrower,
+      realLoanBorrower:borrower,realLoanReturned:true,loanReturnDate:loan.expiry,...(valueEur?{valueEur}:{}),
+      primaryPosition:primaryPosition(original,borrower)};
+    delete returned.currentClubId;
+    if(borrowRoster){for(let i=borrowRoster.length-1;i>=0;i--)if(sameLoanPlayer(borrowRoster[i],loan))borrowRoster.splice(i,1);}
+    const parentRoster=careerRosters[parent]??marketExternalRoster(parent,true)??(transferMarketState.externalRosters[parent]??=[]);
+    if(!parentRoster.some(p=>sameLoanPlayer(p,loan)))parentRoster.push(returned);
+    returns.push(returned);
+    if(managedClub===borrower&&managedRecord){
+      const id="real-loan-parent:"+parent;
+      if(!snapshot.clubs.some(c=>c.id===id))snapshot.clubs.push({id,name:parent});
+      managedRecord.currentClubId=id;managedRecord.realLoanReturned=true;managedRecord.originalClub=borrower;
+    }
+    if(managedClub===parent&&!managedPlayers().some(p=>sameLoanPlayer(p,loan))){
+      snapshot.players.push({...returned,id:"career-"+valuationKey(returned.name),currentClubId:managedClubId});
+    }
+  }
+  seasonOpening.realLoansSettled=true;
+  reconcileSavedLineupForRosterChange();
+  syncRealLoanMarketRecords();
+  if(scoutingReady){
+    const items=[...marketLeague.options].map(o=>[o.value,o.textContent]);
+    for(const p of marketPlayers.filter(p=>p.realLoanReturned))if(!items.some(([v])=>v===p.league))items.push([p.league,p.league]);
+    populateLeagueMenu(items);renderMarketClubFilter();renderMarket();
+  }
+  renderManagedDealSummaries();
+  return true;
+}

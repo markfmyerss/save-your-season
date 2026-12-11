@@ -37,6 +37,11 @@ function transferDealRows(){
   for(const m of transferMarketState.cpuMoves){
     add(m,{name:m.name,from:m.from,to:m.to,fee:Math.max(0,Math.round(m.fee*1e6)),kind:"sale",own:false,side:"cpu"});
   }
+  for(const r of seasonOpening.loanReturns??[]){
+    if(!r.realLoanBorrower)continue;
+    add({windowKey:"2026:summer",date:r.loanReturnDate??"2027-06-30"},{name:r.name,from:r.realLoanBorrower,to:r.club,
+      fee:0,kind:"loan-return",own:r.club===managedClub||r.realLoanBorrower===managedClub,side:"opening-loan-return"});
+  }
   return rows;
 }
 function compareRecentDeals(a,b){
@@ -44,7 +49,7 @@ function compareRecentDeals(a,b){
   return b.date.localeCompare(a.date)||b.ordinal-a.ordinal;
 }
 function transferDealFee(row){
-  return row.kind==="loan"?"Loan":row.fee?(row.fee<1e6?feeLabel(row.fee):budgetLabel(row.fee/1e6)):"Free transfer";
+  return row.kind==="loan-return"?"Loan return":row.kind==="loan"?"Loan":row.fee?(row.fee<1e6?feeLabel(row.fee):budgetLabel(row.fee/1e6)):"Free transfer";
 }
 function windowDealTotals(rows){
   const sales=rows.filter(r=>r.side==="outgoing"&&r.kind==="sale").reduce((n,r)=>n+r.fee,0);
@@ -54,11 +59,12 @@ function windowDealTotals(rows){
 function personalDealLists(rows){
   const ordered=rows.slice().sort((a,b)=>b.fee-a.fee||compareRecentDeals(a,b));
   const sale=ordered.filter(r=>r.side==="outgoing"&&r.kind==="sale");
-  const loans=ordered.filter(r=>r.side==="outgoing"&&r.kind==="loan");
+  const loans=ordered.filter(r=>(r.side==="outgoing"&&r.kind==="loan")||r.kind==="loan-return");
   const purchases=ordered.filter(r=>r.side==="incoming");
   function item(row){
     const li=document.createElement("li");
     if(row.side==="incoming")li.textContent=row.name+(row.fee?" · Signed from "+row.from+" · "+feeLabel(row.fee):" · Free transfer");
+    else if(row.kind==="loan-return")li.textContent=row.name+" · Loan return to "+row.to+" · No fee";
     else if(row.kind==="sale")li.textContent=row.name+" · "+row.to+" · +"+budgetLabel(row.fee/1e6);
     else li.textContent=row.name+" · "+row.to+" · "+(row.returned?"Returned to "+managedClub:row.wageShare!=null?row.wageShare+"% wages covered (informational)":"No fee");
     return li;

@@ -31,7 +31,7 @@ function signedInCurrentWindow(player) {
   return Boolean(deal&&(deal.year??2026)===seasonYear&&deal.window===window);
 }
 function canDepart(player) {
-  return player?.currentClubId === managedClubId && !signedInCurrentWindow(player) && !laLigaCapology(player)?.loanExpiry && managedPlayers().length > 11
+  return player?.currentClubId === managedClubId && !signedInCurrentWindow(player) && !realWorldLoanInfo(player,managedClub) && managedPlayers().length > 11
     && (player.position !== "GK" || managedPlayers().filter(entry => entry.position === "GK").length > 1);
 }
 
@@ -120,7 +120,7 @@ function squadMoveActions(player) {
       actions.append(link);
     }
   } else {
-    actions.textContent = signedInCurrentWindow(player) ? "Joined this window · available next window" : "Needed for full XI";
+    actions.textContent = signedInCurrentWindow(player) ? "Joined this window · available next window" : realWorldLoanInfo(player,managedClub) ? "On loan · cannot sell or loan out" : "Needed for full XI";
     actions.classList.add("source");
   }
   return actions;

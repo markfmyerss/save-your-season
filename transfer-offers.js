@@ -34,9 +34,12 @@ const marketToday=()=>{
 };
 function marketExternalRoster(club,create=false){
   if(careerRosters[club])return careerRosters[club];
-  if(!europeanClubData[club])return null;
-  if(create&&!transferMarketState.externalRosters[club])transferMarketState.externalRosters[club]=europeanClubData[club].players.map(p=>({...p}));
-  return transferMarketState.externalRosters[club]??europeanClubData[club].players;
+  if(transferMarketState.externalRosters[club])return transferMarketState.externalRosters[club];
+  const archived=europeanScouting.flatMap(l=>l.clubs).find(c=>c.name===club);
+  const baseline=europeanClubData[club]?.players??leagueRosters[club]??(archived?.players.map(([transfermarktId,name,position,birthDate,valueEur])=>({id:"tm-"+transfermarktId,transfermarktId,name,position,birthDate,valueEur})));
+  if(!baseline)return null;
+  if(create)transferMarketState.externalRosters[club]=baseline.map(p=>({...p}));
+  return transferMarketState.externalRosters[club]??baseline;
 }
 const marketCpuRoster=club=>careerRosters[club]??marketExternalRoster(club)??[];
 function marketPlayerKey(player,club){return valuationClub(player.originalClub??club)+":"+valuationKey(player.name);}
@@ -236,7 +239,7 @@ function runCpuTransfer(contexts,date){
         // Sellers retain their first choices, unless there is clear depth.
         if(group.length<3)continue;
         for(const {player} of group.slice(Math.max(1,Math.floor(group.length*.55)))){
-          if(outgoingDeals.some(deal=>deal.player.id===player.id)||laLigaCapology({...player,club:seller.club})?.loanExpiry||transferMarketState.cpuMoves.some(m=>m.key===marketPlayerKey(player,seller.club)&&m.windowKey===marketWindowKey()))continue;
+          if(outgoingDeals.some(deal=>deal.player.id===player.id)||realWorldLoanInfo(player,seller.club)||transferMarketState.cpuMoves.some(m=>m.key===marketPlayerKey(player,seller.club)&&m.windowKey===marketWindowKey()))continue;
           const fit=recruitmentScore(player,seller.club,ctx);
           if(!fit||fit.score<.59)continue;
           const rivalry=transferRivalry(seller.club,ctx.club);

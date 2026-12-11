@@ -9,11 +9,10 @@ const domesticLeague = club => relegatedClubs.includes(club) ? careerSecondTier
   : isLaLigaCareer && Object.hasOwn(careerRosters, club) ? careerLeagueName : premierLeagueName;
 const domesticLeagues = [careerLeagueName, ...(isLaLigaCareer ? [premierLeagueName] : []), ...(relegatedClubs.length ? [careerSecondTier] : [])];
 const europeanClubs = new Map();
-const loanReturns = isLaLigaCareer ? seasonOpening.loanReturns ?? [] : [];
-const replacedByLoanReturn = player => loanReturns.some(returned =>
-  (returned.transfermarktId && returned.transfermarktId === player.transfermarktId)
-  || (returned.club === player.club && sameReturnedPlayer(player, returned)));
-const expiredRealWorldLoan = player => isLaLigaCareer && laLigaCapology(player)?.loanExpiry < seasonOpening.startDate;
+const loanReturns = seasonOpening.loanReturns ??= [];
+const replacedByLoanReturn = player => Boolean(realLoanReturnForPlayer(player,player.club));
+const expiredRealWorldLoan = player => false; // Opening loans are resolved through the recorded parent-club return.
+
 const premierMarketPlayers = Object.entries(leagueRosters)
   .flatMap(([club, roster]) => roster.map(player => ({...player, club, league:domesticLeague(club)})))
   .map((player, index) => ({...player, marketId:String(index + 1)}))
@@ -116,6 +115,7 @@ function updateShortlistButton(button) {
 
 function careerMarketPlayer(player) {
   if (player.careerPlayerId) return snapshot.players.find(entry => entry.id === player.careerPlayerId);
+  if(player.realLoanReturned&&player.club===managedClub)return managedPlayers().find(p=>sameLoanPlayer(p,player));
   if (signedMarketPlayer(player)) return snapshot.players.find(entry => entry.id === "market-signing-" + player.marketId);
   return player.club === managedClub ? snapshot.players.find(entry =>
     valuationKey(entry.name) === valuationKey(player.name)) : null;
@@ -123,13 +123,14 @@ function careerMarketPlayer(player) {
 
 function currentMarketClub(player) {
   const record = careerMarketPlayer(player);
-  return snapshot.clubs.find(club => club.id === record?.currentClubId)?.name ?? cpuCurrentMarketClub(player) ?? player.club;
+  return snapshot.clubs.find(club => club.id === record?.currentClubId)?.name ?? cpuCurrentMarketClub(player) ?? realLoanReturnForPlayer(player,player.club)?.club ?? player.club;
 }
 
 function marketTransferAvailability(player) {
   const window = activeTransferWindow();
   const club = currentMarketClub(player);
-  if (laLigaCapology(player)?.loanExpiry) return {club, reason:"This player is on a real-world loan."};
+  const realLoan=realWorldLoanInfo(player,club);
+  if(realLoan)return {club,reason:"On loan"+(realLoan.parent?" from "+realLoan.parent:"")+" until "+contractDateText(realLoan.expiry)+"."};
   if (club === managedClub) return {club, reason:"Already at " + managedClub + "."};
   if (club === freeAgentClub.name) return {club, buyback:careerMarketPlayer(player), freeAgent:true,
     reason:window ? "" : "Free agent · Offers open during the next transfer window."};
@@ -336,12 +337,9 @@ function loadScoutingData() {
         marketId:"tm-" + transfermarktId,
       })))
     ).filter(player => !expiredRealWorldLoan(player) && !replacedByLoanReturn(player));
-    const returnedMarketPlayers = loanReturns.map(player => {
-      const league = Object.hasOwn(careerRosters, player.club) || Object.hasOwn(leagueRosters, player.club)
-        ? domesticLeague(player.club) : europeanClubs.get(player.club)?.league ?? "Other clubs";
-      return {...player, league, marketId:player.id};
-    });
-    marketPlayers.push(...overseasMarketPlayers, ...returnedMarketPlayers);
+    marketPlayers.push(...overseasMarketPlayers);
+    syncRealLoanMarketRecords();
+    const returnedMarketPlayers=marketPlayers.filter(p=>p.realLoanReturned);
     registerDepartedMarketPlayers();
     populateLeagueMenu([["", "All leagues"], ...[...new Set([...domesticLeagues, ...europeanScouting.map(entry => entry.league), ...returnedMarketPlayers.map(player => player.league)])]
       .map(league => [league, league])]);

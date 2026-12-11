@@ -204,10 +204,11 @@ function renderContractFacts(player) {
   document.querySelector("#profile-wage-agreed").hidden = !wage?.agreed;
   document.querySelector("#profile-contract-end").textContent = waiting && !player?.careerContract ? "Loading…"
     : contract ? contractDateText(contract[0]) : "Contract end unavailable";
-  const loan = player && laLigaCapology(player)?.loanExpiry;
+  const loanInfo=player&&realWorldLoanInfo(player,player.club??managedClub);
+  const loan=loanInfo?.expiry;
   const loanNote = document.querySelector("#profile-loan-expiry");
   loanNote.hidden = !loan;
-  if (loan) loanNote.textContent = "Loan ends " + contractDateText(loan);
+  if (loan) loanNote.textContent = (loanInfo.parent?"On loan from "+loanInfo.parent+" · ":"")+"Loan ends "+contractDateText(loan)+(loanInfo.estimatedExpiry?" (season-end assumption)":"");
   const sourceLink = document.querySelector("#profile-contract-source");
   document.querySelector("#profile-contract-agreed").hidden = contract?.[1] !== "career";
   sourceLink.hidden = !contract || contract[1] === "career" || (!player?.transfermarktId && contract[1] !== "capology");
