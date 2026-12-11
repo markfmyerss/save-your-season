@@ -249,6 +249,7 @@ button.club-day::before{content:"";position:absolute;inset:0 0 0 40%;z-index:-1;
 .transfer-utility-links .button{display:grid;place-items:center;text-align:center;line-height:1.2;padding:.55rem .4rem;min-height:2.6rem;background:#21344c}
 .transfer-utility-links .button:hover{border-color:#a9c8ef}
 @media(max-width:480px){.transfer-main-links{grid-template-columns:1fr}.transfer-shortcuts,.transfer-main-links,.transfer-utility-links{gap:.45rem}.transfer-utility-links .button{font-size:.8rem}.transfer-main-link{min-height:4.2rem;padding:.65rem .75rem}.transfer-main-title{font-size:1.05rem}}
+.transfer-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:.65rem;flex-wrap:wrap}.transfer-heading .season-transition{margin-left:auto;text-align:right;max-width:100%}.transfer-heading .season-transition button{max-width:100%;white-space:normal}.transfer-heading .season-transition p{margin-top:.35rem}
 .season-transition:has(> button[hidden]){display:none}
 .market-filter-control{min-width:0}
 .market-filter-menu{position:relative;margin-top:.4rem}
@@ -499,14 +500,14 @@ Wikipedia contributors (<a href="https://creativecommons.org/licenses/by-sa/4.0/
 </div>
 </section>
 <section id="view-transfers" class="panel stack" aria-labelledby="transfers-title" hidden>
-<h2 id="transfers-title">Transfers</h2><p id="window-status"></p>
+<div class="transfer-heading"><h2 id="transfers-title">Transfers</h2><div class="season-transition"><button type="button" data-next-season class="primary" hidden>Finish summer and start 2027/28</button><p class="source relegation-notice" hidden></p><p data-rollover-status class="source" role="status" hidden></p></div></div><p id="window-status"></p>
 <nav class="transfer-shortcuts" aria-label="Transfer shortcuts">
 <div class="transfer-main-links">
 <a class="transfer-main-link" href="#offers"><span><span class="transfer-main-title">Transfer offers <span class="transfer-offer-count" id="transfer-shortcut-offer-count" hidden></span></span><small id="transfer-offer-card-description" class="transfer-main-description">Review and negotiate incoming bids</small></span><span class="transfer-main-arrow" aria-hidden="true">→</span></a>
 <a class="transfer-main-link" href="#deals"><span><span class="transfer-main-title">Transfer deals</span><small class="transfer-main-description">Recent deals and top signings</small></span><span class="transfer-main-arrow" aria-hidden="true">→</span></a>
 </div>
 <div class="transfer-utility-links"><a class="button" href="#shortlist">My shortlist</a><a class="button" href="#squad">My squad</a><a class="button" href="#budgets">Budgets</a></div>
-</nav><div class="season-transition"><button type="button" data-next-season class="primary" hidden>Finish summer and start 2027/28</button><p class="source relegation-notice" hidden></p><p data-rollover-status class="source" role="status" hidden></p></div><details class="transfer-log" open>
+</nav><details class="transfer-log" open>
 <summary id="completed-current-window">Completed deals · Current window</summary>
 <dl class="transfer-deal-totals">
 <div><dt>Sales income</dt><dd id="deal-total-sales">£0</dd></div>
