@@ -80,9 +80,6 @@ const valuationAliases = {
 };
 
 function lookupPlayerMarketData(player, index) {
-  const published = laLigaCapology(player);
-  if (published?.weekly != null) return {pounds:Math.round(published.weekly * poundsPerEuro), source:"https://capology.com/es/la-liga/salaries",
-    verification:published.verification};
   const club = valuationClub(player.club);
   const name = valuationKey(player.name);
   const key = club + ":" + name;
@@ -90,8 +87,25 @@ function lookupPlayerMarketData(player, index) {
   return index.has(key) ? index.get(key) : alias ? index.get(club + ":" + valuationKey(alias)) : null;
 }
 
+function numericMarketValue(value){return Number.isFinite(value)&&value>0?value:null;}
+// Preserve the underlying euro valuation when a player joins a club. The paid fee and match rating
+// are separate quantities. Older career players recover their source club from the saved deal.
+function careerValuationEur(player,club=player.club){
+  const direct=numericMarketValue(player.valueEur);
+  if(direct)return direct;
+  const deal=player.currentClubId&&player.id?signedDealForCareerPlayer(player):null;
+  const source=player.valuationSourceClub??deal?.player?.club??player.originalClub??club??managedClub;
+  const stored=numericMarketValue(deal?.valuationEur)??numericMarketValue(deal?.player?.valueEur);
+  if(stored)return stored;
+  const record={name:player.name,club:source};
+  return numericMarketValue(lookupPlayerMarketData(record,seasonPlayerValues))
+    ??numericMarketValue(lookupPlayerMarketData(record,marketValues));
+}
 function playerMarketValueEur(player) {
-  return player.promoted || player.transfermarktId ? player.valueEur : lookupPlayerMarketData(player, marketValues);
+  const direct=numericMarketValue(player.valueEur);
+  if(direct)return direct;
+  if(player.currentClubId&&player.id)return careerValuationEur(player,player.club);
+  return player.promoted || player.transfermarktId ? null : numericMarketValue(lookupPlayerMarketData(player, marketValues));
 }
 
 function validContractDate(value) {
@@ -212,7 +226,7 @@ function renderContractFacts(player) {
 }
 
 function marketValueText(player) {
-  if (!player.promoted && !player.transfermarktId && (marketValueState === "idle" || marketValueState === "loading")) return "Loading market value…";
+  if (!numericMarketValue(player.valueEur) && !player.promoted && !player.transfermarktId && (marketValueState === "idle" || marketValueState === "loading")) return "Loading market value…";
   const eur = playerMarketValueEur(player);
   if (!eur) return "Market value unavailable";
   return new Intl.NumberFormat("en-GB", {

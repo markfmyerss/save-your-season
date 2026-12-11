@@ -206,12 +206,13 @@ personalTerms.addEventListener("submit", event => {
 
   const previousBudget = budget;
   const previouslySigned = signed;
+  const valuationEur=playerMarketValueEur(player)??careerValuationEur(player,currentSeller);
   const signing = buyback ?? {
     id:"market-signing-" + player.marketId,name:player.name,position:player.position,
-    currentClubId:managedClubId,impact:playerMarketValueEur(player) ? marketTalent(playerMarketValueEur(player)) : playerImpact(player, player.club),
+    currentClubId:managedClubId,valuationSourceClub:player.club, ...(valuationEur?{valueEur:valuationEur}:{}),impact:valuationEur ? marketTalent(valuationEur) : playerImpact(player, player.club),
     impactVersion:goalModelVersion,
     selectionProfile:cpuPlayerProfile(player, player.club), primaryPosition:primaryPosition(player), registration:{category:"pending",homegrown:null},
-    ...(player.transfermarktId ? {transfermarktId:player.transfermarktId, valueEur:player.valueEur} : {}),
+    ...(player.transfermarktId ? {transfermarktId:player.transfermarktId} : {}),
   };
   const sellerPlayer = sellerIndex >= 0 ? seller.splice(sellerIndex, 1)[0] : null;
   const previousClubId = buyback?.currentClubId;
@@ -223,7 +224,7 @@ personalTerms.addEventListener("submit", event => {
   if (buyback) buyback.currentClubId = managedClubId;
   else snapshot.players.push(signing);
   negotiatedSignings.set(purchaseId, {
-    player, fee:amount, window:negotiation.window, year:seasonYear, date:marketToday(), sequence:nextTransferDealSequence(), sellerClub:currentSeller,
+    player, signedPlayerId:signing.id, valuationEur, fee:amount, window:negotiation.window, year:seasonYear, date:marketToday(), sequence:nextTransferDealSequence(), sellerClub:currentSeller,
     ...(buyback ? {buyback:true} : {}),
   });
   const rollbackLineup = reconcileSavedLineupForRosterChange();
@@ -241,6 +242,8 @@ personalTerms.addEventListener("submit", event => {
     outcome.textContent = "The signing could not be saved. " + seasonSaveError.textContent;
     return;
   }
+  expireMarketOffers();
+  renderMarketOfferNotice();
   renderIncomingLog();
   negotiation = null;
   outcome.textContent = player.name + " joins " + managedClub + (amount ? " for " + feeLabel(amount) : " on a free transfer")

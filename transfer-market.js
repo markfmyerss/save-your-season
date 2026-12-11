@@ -141,6 +141,7 @@ function marketTransferAvailability(player) {
   if (departure?.kind === "sale" && (departure.year ?? 2026) === seasonYear && departure.window === window) {
     return {club, reason:"Sold to " + club + " this window. You can make an offer from the next transfer window."};
   }
+  if (cpuPlayerMovedThisWindow(player)) return {club, reason:"Signed by " + club + " this window. Available again from the next transfer window."};
   return {club, buyback:departure?.kind === "sale" ? record : null,
     reason:window ? "" : "Offers open during the next transfer window."};
 }
@@ -392,10 +393,11 @@ function managedPlayerByProfileId(id) {
 function squadProfilePlayer(id) {
   const record = managedPlayerByProfileId(id);
   if (!record) return null;
-  const signing = negotiatedSignings.get(record.id.replace(/^market-signing-/, ""));
+  const signing = signedDealForCareerPlayer(record);
   const marketRecord = signing?.player ?? premierMarketPlayers.find(player =>
     player.club === managedClub && valuationKey(player.name) === valuationKey(record.name));
-  return marketRecord ? {...marketRecord, careerContract:record.careerContract}
+  const savedValue=signing?careerValuationEur(record,managedClub):null;
+  return marketRecord ? {...marketRecord, ...(savedValue?{valueEur:savedValue}:{}),careerContract:record.careerContract}
     : {...record, club:managedClub, league:careerLeagueName, marketId:"squad-" + id};
 }
 

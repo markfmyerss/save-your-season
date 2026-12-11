@@ -17,8 +17,21 @@ function managedPlayers() {
   return snapshot.players.filter(player => player.currentClubId === managedClubId);
 }
 
+function signedDealForCareerPlayer(player) {
+  if(!player?.id)return null;
+  return [...negotiatedSignings.values()].findLast(deal=>{
+    if(deal.signedPlayerId)return deal.signedPlayerId===player.id;
+    return player.id==="market-signing-"+deal.player.marketId
+      || deal.player.careerPlayerId===player.id
+      || valuationKey(deal.player.name)===valuationKey(player.name);
+  })??null;
+}
+function signedInCurrentWindow(player) {
+  const window=activeTransferWindow(),deal=window&&signedDealForCareerPlayer(player);
+  return Boolean(deal&&(deal.year??2026)===seasonYear&&deal.window===window);
+}
 function canDepart(player) {
-  return player?.currentClubId === managedClubId && !laLigaCapology(player)?.loanExpiry && managedPlayers().length > 11
+  return player?.currentClubId === managedClubId && !signedInCurrentWindow(player) && !laLigaCapology(player)?.loanExpiry && managedPlayers().length > 11
     && (player.position !== "GK" || managedPlayers().filter(entry => entry.position === "GK").length > 1);
 }
 
@@ -107,7 +120,7 @@ function squadMoveActions(player) {
       actions.append(link);
     }
   } else {
-    actions.textContent = "Needed for full XI";
+    actions.textContent = signedInCurrentWindow(player) ? "Joined this window · available next window" : "Needed for full XI";
     actions.classList.add("source");
   }
   return actions;
@@ -211,6 +224,7 @@ async function renderOutgoing(kind, id) {
   title.textContent = player ? (kind === "sale" ? "Sell " : "Loan out ") + player.name : "Outgoing transfer";
   if (!window || !["sale","loan"].includes(kind) || !canDepart(player)) {
     status.textContent = !window ? "The transfer window is closed."
+      : signedInCurrentWindow(player) ? "This player joined this window and cannot leave until the next transfer window."
       : "This player is unavailable for a move, or the squad would be left without a full XI or goalkeeper.";
     return;
   }

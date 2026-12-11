@@ -44,15 +44,22 @@ function cpuCurrentMarketClub(player){
   const key=marketPlayerKey(player,player.club);
   return transferMarketState.cpuMoves.findLast(move=>move.key===key)?.to;
 }
+function cpuPlayerMovedThisWindow(player){
+  if(!activeTransferWindow())return false;
+  const key=marketPlayerKey(player,player.club);
+  return transferMarketState.cpuMoves.some(move=>move.key===key&&move.windowKey===marketWindowKey());
+}
 function cpuClubChanged(club){
   return transferMarketState.cpuMoves.some(m=>m.to===club||m.from===club);
 }
 function marketValueMillions(player,club){
-  const euro=player.valueEur||lookupPlayerMarketData({name:player.name,club:player.originalClub??club},seasonPlayerValues)
-    ||playerMarketValueEur({...player,club:player.originalClub??club});
-  if(Number.isFinite(euro)&&euro>0)return Math.max(.05,euro*poundsPerEuro/1e6);
+  const euro=careerValuationEur(player,club);
+  if(euro)return Math.max(.05,euro*poundsPerEuro/1e6);
+  // Invert the current talent model only as a last resort; it yields euros, not pounds.
   const impact=playerImpact(player,club);
-  return Math.max(.2,Math.min(70,10*(2**((impact-.88)/.07)-1)||2));
+  if(impact===.85&&!(player.impactVersion===goalModelVersion&&Number.isFinite(player.impact)))return .2;
+  const estimatedEur=1e7*(2**((impact-.66)/.19)-1);
+  return Math.max(.2,Math.min(150,estimatedEur*poundsPerEuro/1e6||2));
 }
 function marketWage(player,club){return playerWeeklyWage({...player,club:player.originalClub??club}).pounds??25000;}
 const roundTransferFee=n=>Math.max(.05,Math.round(n*20)/20);
@@ -115,10 +122,27 @@ function marketRandom(seed){
   return (hash>>>0)/4294967296;
 }
 function marketDatePlus(date,days){const d=new Date(date+"T00:00:00Z");d.setUTCDate(d.getUTCDate()+days);return iso(d);}
-function pendingMarketOffers(){return transferMarketState.offers.filter(o=>o.status==="pending"&&o.windowKey===marketWindowKey());}
+function pendingMarketOffers(){
+  const roster=new Map(managedPlayers().map(p=>[p.id,p]));
+  return transferMarketState.offers.filter(o=>o.status==="pending"&&o.windowKey===marketWindowKey()&&roster.has(o.playerId)&&!signedInCurrentWindow(roster.get(o.playerId)));
+}
 function expireMarketOffers(){
   const date=marketToday(),window=marketWindowKey();
-  for(const offer of transferMarketState.offers)if(offer.status==="pending"){if(!managedPlayers().some(p=>p.id===offer.playerId))offer.status="withdrawn";else if(offer.windowKey!==window||offer.deadline<date)offer.status="expired";}
+  const roster=new Map(managedPlayers().map(p=>[p.id,p]));
+  for(const offer of transferMarketState.offers)if(offer.status==="pending"){
+    const player=roster.get(offer.playerId);
+    if(!player)offer.status="withdrawn";
+    else if(offer.windowKey!==window||offer.deadline<date)offer.status="expired";
+    else if(signedInCurrentWindow(player)){
+      offer.status="withdrawn";offer.reason="Player joined this window · unavailable until the next window";
+      offer.value=marketValueMillions(player,managedClub);
+    } else if(signedDealForCareerPlayer(player)&&Number.isFinite(offer.value)){
+      const corrected=marketValueMillions(player,managedClub);
+      if(Math.abs(offer.value-corrected)>Math.max(.05,corrected*.02)){
+        offer.status="withdrawn";offer.reason="Offer withdrawn after correcting the player valuation";offer.value=corrected;
+      }
+    }
+  }
 }
 function generateManagedOffers(contexts,date){
   const open=pendingMarketOffers(),candidates=[];
