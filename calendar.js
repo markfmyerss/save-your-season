@@ -263,6 +263,38 @@ const title = document.querySelector("#month");
 const previousMonth = document.querySelector("#previous");
 const firstSeasonMonth = new Date(seasonYear + "-08-01T00:00:00Z");
 const matchSpeed = document.querySelector("#match-speed");
+const matchSpeedMenu = document.querySelector("#match-speed-menu");
+const matchSpeedSummary = matchSpeedMenu.querySelector("summary");
+const matchSpeedOptions = matchSpeedMenu.querySelectorAll("[data-value]");
+function refreshMatchSpeedMenu() {
+  for (const option of matchSpeedOptions) {
+    const selected = option.dataset.value === matchSpeed.value;
+    option.setAttribute("aria-pressed", String(selected));
+    if (selected) document.querySelector("#match-speed-current").textContent = option.textContent;
+  }
+}
+function closeMatchSpeedMenu() {
+  matchSpeedMenu.open = false;
+  matchSpeedSummary.focus();
+}
+for (const option of matchSpeedOptions) {
+  option.addEventListener("click", () => {
+    matchSpeed.value = option.dataset.value;
+    refreshMatchSpeedMenu();
+    closeMatchSpeedMenu();
+  });
+}
+matchSpeed.addEventListener("change", refreshMatchSpeedMenu);
+matchSpeedMenu.addEventListener("keydown", event => {
+  if (event.key !== "Escape" || !matchSpeedMenu.open) return;
+  event.preventDefault();
+  closeMatchSpeedMenu();
+});
+window.addEventListener("click", event => {
+  if (matchSpeedMenu.open && !matchSpeedMenu.contains(event.target)) matchSpeedMenu.open = false;
+});
+refreshMatchSpeedMenu();
+
 let pendingMatchSave = false;
 let shownCommentary = null;
 const iso = date => date.toISOString().slice(0, 10);
@@ -472,6 +504,7 @@ function showDate() {
   state.textContent = atEnd ? (careerComplete() ? "Career complete" : "Season complete") + " · " + dateLabel : dateLabel;
   advance.hidden = atEnd;
   document.querySelector("#simulation-pace").hidden = atEnd;
+  if (atEnd) matchSpeedMenu.open = false;
   document.querySelector("#calendar-budget").hidden = careerComplete();
   document.querySelector("#calendar-budget").textContent =
     (atEnd ? "Summer" : "January") + " transfer budget · " + budgetLabel(budget);

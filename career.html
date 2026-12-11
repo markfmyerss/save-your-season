@@ -214,10 +214,11 @@ button.club-day::before{content:"";position:absolute;inset:0 0 0 40%;z-index:-1;
 .calendar-control #state{font-size:.9rem;margin-top:.15rem}
 .calendar-control-actions{display:flex;flex-wrap:wrap;gap:.55rem}
 .calendar-control-actions > *{display:flex;align-items:center;justify-content:center;min-height:2.75rem;line-height:1.2;white-space:nowrap}
-.simulation-pace{gap:.45rem;padding:0 .6rem;border:1px solid var(--line);border-radius:.6rem;background:#213653}
-.simulation-pace label{font-size:.85rem;color:var(--muted)}
-.simulation-pace select{width:auto;margin:0;padding:.3rem .2rem;border:0;background:transparent}
-.simulation-pace option{background:#213653;color:var(--text)}
+.simulation-pace{min-width:9.5rem}
+.simulation-pace .market-filter-menu{width:100%;margin-top:0}
+.simulation-pace .market-filter-menu summary{min-height:2.75rem;padding-inline:.65rem}
+.simulation-pace #match-speed-label{font-size:.85rem;color:var(--muted)}
+.simulation-pace #match-speed-current{font-weight:500}
 .calendar-control-actions #advance{min-width:9.5rem}
 @media(max-width:540px){
   .calendar-control-actions{width:100%}
@@ -330,7 +331,14 @@ button.club-day::before{content:"";position:absolute;inset:0 0 0 40%;z-index:-1;
 <div class="panel calendar-control">
 <div class="calendar-control-head">
 <div><h2 id="calendar-title">Season calendar</h2><p id="state" role="status"></p></div>
-<div class="calendar-control-actions"><div class="simulation-pace" id="simulation-pace"><label for="match-speed">Match speed</label><select id="match-speed"><option value="live">Live</option><option value="fast">Fast</option></select></div><button class="primary" type="button" id="advance">Play simulation</button>
+<div class="calendar-control-actions"><div class="simulation-pace" id="simulation-pace">
+<select id="match-speed" hidden><option value="live">Live</option><option value="fast">Fast</option></select>
+<details id="match-speed-menu" class="market-filter-menu">
+<summary aria-labelledby="match-speed-label match-speed-current"><span id="match-speed-label">Match speed</span><span id="match-speed-current">Live</span></summary>
+<div class="market-filter-options">
+<button type="button" data-value="live" aria-pressed="true">Live</button>
+<button type="button" data-value="fast" aria-pressed="false">Fast</button>
+</div></details></div><button class="primary" type="button" id="advance">Play simulation</button>
 <a class="button primary" id="review-link" href="#review" hidden>Save Your Season Review</a>
 <a class="button" id="window-link" href="#transfers" hidden>Open transfer window</a>
 </div>
@@ -604,7 +612,7 @@ const europeanScouting = [];
 <script src="match-clock.js?v=1"></script>
 <script src="la-liga-rules.js?v=1"></script>
 <script src="la-liga-loan-parents.js?v=2"></script>
-<script src="calendar.js?v=51"></script>
+<script src="calendar.js?v=52"></script>
 <script src="market-u21-exclusions.js?v=1"></script>
 <script src="transfer-history.js?v=4"></script>
 <script src="transfer-market.js?v=43"></script>
