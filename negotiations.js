@@ -223,8 +223,8 @@ personalTerms.addEventListener("submit", event => {
   if (buyback) buyback.currentClubId = managedClubId;
   else snapshot.players.push(signing);
   negotiatedSignings.set(purchaseId, {
-    player, fee:amount, window:negotiation.window, year:seasonYear, date:iso(simulationDate),
-    ...(buyback ? {sellerClub:currentSeller, buyback:true} : {}),
+    player, fee:amount, window:negotiation.window, year:seasonYear, date:marketToday(), sequence:nextTransferDealSequence(), sellerClub:currentSeller,
+    ...(buyback ? {buyback:true} : {}),
   });
   const rollbackLineup = reconcileSavedLineupForRosterChange();
   if (!autosaveCareerChange()) {
@@ -255,24 +255,8 @@ personalTerms.addEventListener("submit", event => {
   showDate();
 });
 
-function renderDealTotals() {
-  const sales = outgoingDeals.reduce((total, deal) =>
-    total + (deal.kind === "sale" ? Math.round(deal.fee * 1e6) : 0), 0);
-  const purchases = [...negotiatedSignings.values()].reduce((total, deal) => total + deal.fee, 0);
-  document.querySelector("#deal-total-sales").textContent = feeLabel(sales);
-  document.querySelector("#deal-total-purchases").textContent = feeLabel(purchases);
-  document.querySelector("#deal-net-spend").textContent = feeLabel(purchases - sales);
-}
-
-function renderIncomingLog() {
-  negotiationLog.replaceChildren(...[...negotiatedSignings.values()].sort((a, b) => b.fee - a.fee).map(({player, fee, sellerClub}) => {
-    const item = document.createElement("li");
-    item.textContent = player.name + (fee ? " · Signed from " + (sellerClub ?? player.club) + " · " + feeLabel(fee)
-      : " · Free transfer");
-    return item;
-  }));
-  renderDealTotals();
-}
+function renderDealTotals() { renderManagedDealSummaries(); }
+function renderIncomingLog() { renderManagedDealSummaries(); }
 
 function routeNegotiation() {
   const [page,id] = location.hash.slice(1).split("/");

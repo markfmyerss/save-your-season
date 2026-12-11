@@ -232,21 +232,7 @@ async function renderOutgoing(kind, id) {
   outgoingForm.hidden = false;
 }
 
-function renderOutgoingLog() {
-  const sales = [];
-  const loans = [];
-  for (const deal of outgoingDeals.slice().sort((a, b) => b.fee - a.fee)) {
-    const item = document.createElement("li");
-    const sale = deal.kind === "sale";
-    const result = sale ? "+" + budgetLabel(deal.fee)
-      : deal.returned ? "Returned to " + managedClub : deal.wageShare!=null?deal.wageShare+"% wages covered (informational)":"No fee";
-    item.textContent = deal.player.name + " · " + deal.club + " · " + result;
-    (sale ? sales : loans).push(item);
-  }
-  document.querySelector("#outgoing-log").replaceChildren(...sales);
-  document.querySelector("#loan-log").replaceChildren(...loans);
-  renderDealTotals();
-}
+function renderOutgoingLog() { renderManagedDealSummaries(); }
 
 outgoingForm.addEventListener("submit", event => {
   event.preventDefault();
@@ -271,7 +257,7 @@ function completeOutgoingTransfer({player,kind,window,fee,club,wageShare=null,of
   if (newClub) snapshot.clubs.push({id:clubId,name:club});
   roster?.push(arrival);
   player.currentClubId = clubId;
-  outgoingDeals.push({player,kind,window,fee,club,year:seasonYear,...(wageShare!=null?{wageShare}:{}),...(offerId?{offerId}:{})});
+  outgoingDeals.push({player,kind,window,fee,club,year:seasonYear,date:marketToday(),sequence:nextTransferDealSequence(),...(wageShare!=null?{wageShare}:{}),...(offerId?{offerId}:{})});
   if (kind === "sale") budget = Math.round((budget + fee) * 1e6) / 1e6;
   const rollbackLineup = reconcileSavedLineupForRosterChange();
   if (!(offerId?storeSeason():autosaveCareerChange())) {

@@ -194,7 +194,7 @@ function runCpuTransfer(contexts,date){
     const key=marketPlayerKey(moved,seller.club);
     careerRosters[ctx.club].push({...moved,id:moved.id??"cpu-"+key,originalClub:moved.originalClub??seller.club,valueEur:moved.valueEur??fit.value*1e6/poundsPerEuro,
       primaryPosition:primaryPosition(moved,seller.club),impact:playerImpact(moved,seller.club),impactVersion:goalModelVersion});
-    transferMarketState.cpuMoves.push({key,name:moved.name,from:seller.club,to:ctx.club,fee,date,windowKey:marketWindowKey(),reason:fit.reason});
+    transferMarketState.cpuMoves.push({key,name:moved.name,from:seller.club,to:ctx.club,fee,date,sequence:nextTransferDealSequence(),windowKey:marketWindowKey(),reason:fit.reason});
     return {buyer:ctx.club,seller:seller.club};
   }
   return null;
@@ -302,9 +302,7 @@ function renderOfferInbox(focusId){
     row.append(name,status,ask);return row;
   });
   listings.replaceChildren(...rows);
-  const news=document.querySelector("#cpu-market-news");news.replaceChildren(...transferMarketState.cpuMoves.slice(-20).reverse().map(move=>{
-    const li=document.createElement("li");li.textContent=move.date+" · "+move.name+" · "+move.from+" → "+move.to+" · "+budgetLabel(move.fee)+" · "+move.reason;return li;
-  }));
+  renderCpuDealPreview();
   if(focusId)rows.find(r=>r.dataset.player===focusId)?.scrollIntoView({block:"center"});
 }
 document.querySelector("#transfer-realism").addEventListener("change",event=>{
