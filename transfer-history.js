@@ -34,52 +34,105 @@ function loadTransferArchive(key) {
   return transferArchiveRequests.get(path);
 }
 
+// The two sources use different labels for the same clubs. Strip only standalone legal
+// club designators (not meaningful names, reserve teams or youth age groups).
 function moveClub(name) {
-  const key = valuationClub(name);
-  return ({westham:"westhamunited", manunited:"manchesterunited", nforest:"nottinghamforest",
-    wolves:"wolverhamptonwanderers", brightonandhovealbion:"brightonhovealbion"})[key] ?? key;
+  const terms=String(name??"").normalize("NFD").replace(/\p{M}/gu,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim().split(/\s+/);
+  const designators=new Set(["fc","afc","cf","sc","ac","as","rc","rcd","cd","sfc","sv","football","club"]);
+  const key=terms.filter(t=>!designators.has(t)).join("");
+  return ({
+    westham:"westhamunited",manunited:"manchesterunited",manutd:"manchesterunited",manu:"manchesterunited",
+    mancity:"manchestercity",nforest:"nottinghamforest",nottmforest:"nottinghamforest",
+    wolves:"wolverhamptonwanderers",wolverhampton:"wolverhamptonwanderers",
+    brighton:"brightonhovealbion",brightonandhovealbion:"brightonhovealbion",
+    newcastle:"newcastleunited",spurs:"tottenhamhotspur",tottenham:"tottenhamhotspur",
+    leeds:"leedsunited",ipswich:"ipswichtown",hull:"hullcity",coventry:"coventrycity",
+    sheffieldutd:"sheffieldunited",qpr:"queensparkrangers",
+    athletico:"atleticodemadrid",atleticomadrid:"atleticodemadrid",atlmadrid:"atleticodemadrid",
+    athletic:"athleticbilbao",athleticclub:"athleticbilbao",bilbao:"athleticbilbao",celta:"celtavigo",celtadevigo:"celtavigo",
+    espanyolbarcelona:"espanyol",realbetisbalompie:"realbetis",betis:"realbetis",
+    deportivo:"deportivoacoruna",deportivolacoruna:"deportivoacoruna",deportivolacoruña:"deportivoacoruna",
+    gironafc:"girona",parissg:"parissaintgermain",psg:"parissaintgermain",
+    bayern:"bayernmunchen",bayernmunich:"bayernmunchen",inter:"intermilan",internazionale:"intermilan",
+    sportingcp:"sportinglisbon",sportingclubedeportugal:"sportinglisbon",
+    stoke:"stokecity",stokeu18:"stokecityu18",stokeu23:"stokecityu23",
+  })[key]??key;
 }
-
 function movePair(row) {
-  return [row.saison_id,moveClub(row.from_club),moveClub(row.to_club)].join("|");
+  return [moveClub(row.from_club),moveClub(row.to_club)].join("|");
 }
-
-function playerMoves(rows, id, archive = []) {
-  const unique = new Map();
-  for (const row of rows) {
-    if (!row.tm_id || String(Number(row.tm_id)) !== id || !row.from_club || !row.to_club) continue;
-    const date = row.fee_text?.match(/(\d{2})\/(\d{2})\/(\d{4})$/);
-    const iso = date ? date[3] + "-" + date[2] + "-" + date[1] : "";
-    if (iso > new Date().toISOString().slice(0, 10)) continue;
-    const key = row.transfer_id || [row.saison_id,row.from_club,row.to_club,row.fee_type,iso].join("|");
-    const existing = unique.get(key);
-    if (!existing || (!existing.row.fee_eur && row.fee_eur)) unique.set(key, {row,iso});
+function moveSeason(row,iso="") {
+  const season=String(row.saison_id??"").match(/^\d{4}/)?.[0];
+  return season??(iso?String(Number(iso.slice(0,4))-Number(Number(iso.slice(5,7))<7)):"");
+}
+function moveDate(row) {
+  for(const value of [row.transfer_date,row.date,row.fee_text]){
+    const text=String(value??"");
+    const iso=text.match(/\b(\d{4}-\d{2}-\d{2})\b/)?.[1];
+    if(iso&&validContractDate(iso))return iso;
+    const date=text.match(/(\d{2})\/(\d{2})\/(\d{4})/);
+    if(date){const candidate=date[3]+"-"+date[2]+"-"+date[1];if(validContractDate(candidate))return candidate;}
   }
-  const moves = [...unique.values()];
-  const recent = new Map();
-  for (const move of moves) {
-    const pair = movePair(move.row);
-    const group = recent.get(pair) ?? [];
-    group.push(move);
-    recent.set(pair, group);
+  return "";
+}
+function moveKind(row){
+  return ({loan_fee:"loan",loan:"loan",end_loan:"end_loan",free:"free",permanent:"permanent",transfer:"permanent"})[row.fee_type]??"unknown";
+}
+function compatibleKinds(a,b){return a==="unknown"||b==="unknown"||a===b;}
+function sameReportedFee(a,b){
+  const x=Number(a.row.fee_eur),y=Number(b.row.fee_eur);
+  if(!Number.isFinite(x)||!Number.isFinite(y)||!x||!y)return false;
+  return Math.abs(x-y)<=Math.max(1000,Math.max(x,y)*.015);
+}
+function mergeMove(target,source){
+  if(!target.iso&&source.iso)target.iso=source.iso;
+  if(moveKind(target.row)==="unknown"&&moveKind(source.row)!=="unknown")target.row={...target.row,fee_type:source.row.fee_type};
+  if(!Number(target.row.fee_eur)&&Number(source.row.fee_eur)>0&&moveKind(target.row)!=="free")
+    target.row={...target.row,fee_eur:source.row.fee_eur};
+  return target;
+}
+function playerMoves(rows,id,archive=[]){
+  const byId=new Map(),moves=[],today=new Date().toISOString().slice(0,10);
+  for(const row of rows){
+    if(!row.tm_id||String(Number(row.tm_id))!==String(id)||!row.from_club||!row.to_club)continue;
+    const iso=moveDate(row);if(iso>today)continue;
+    const entry={row,iso},pair=movePair(row);
+    const sameId=row.transfer_id&&byId.get(String(row.transfer_id));
+    const exact=iso&&moves.find(m=>m.iso===iso&&movePair(m.row)===pair&&compatibleKinds(moveKind(m.row),moveKind(row)));
+    const existing=sameId||exact;
+    if(existing)mergeMove(existing,entry);
+    else moves.push(entry);
+    if(row.transfer_id)byId.set(String(row.transfer_id),existing||entry);
   }
-
-  for (const [iso, from, to, fee] of archive) {
-    const year = Number(iso.slice(0,4)) - Number(Number(iso.slice(5,7)) < 7);
-    const row = {saison_id:String(year),from_club:from,to_club:to,
-      fee_eur:fee,fee_type:fee === 0 ? "free" : "unknown"};
-    const candidates = recent.get(movePair(row)) ?? [];
-    const match = candidates.find(entry => entry.iso === iso)
-      ?? (candidates.length === 1 && !candidates[0].iso ? candidates[0] : null);
-    if (match) {
-      match.iso = iso;
-      if (!match.row.fee_eur && fee > 0) match.row = {...match.row,fee_eur:fee};
-    } else if (!moves.some(entry => entry.iso === iso && movePair(entry.row) === movePair(row))) {
-      moves.push({row,iso});
+  const archiveCounts=new Map();
+  for(const [iso,from,to] of archive){
+    if(!validContractDate(iso)||!from||!to)continue;
+    const key=moveSeason({},iso)+"|"+movePair({from_club:from,to_club:to});
+    archiveCounts.set(key,(archiveCounts.get(key)??0)+1);
+  }
+  for(const [iso,from,to,fee] of archive){
+    if(!validContractDate(iso)||iso>today||!from||!to)continue;
+    const year=Number(iso.slice(0,4))-Number(Number(iso.slice(5,7))<7);
+    const row={saison_id:String(year),from_club:from,to_club:to,fee_eur:fee,fee_type:fee===0?"free":"unknown"};
+    const entry={row,iso},pair=movePair(row);
+    const same=moves.filter(m=>movePair(m.row)===pair);
+    // First match the actual date, independent of season-label differences at June/July.
+    let match=same.find(m=>m.iso===iso);
+    if(!match){
+      const seasonOnly=same.filter(m=>!m.iso&&moveSeason(m.row)===String(year));
+      const feeMatch=seasonOnly.filter(m=>sameReportedFee(m,entry));
+      if(seasonOnly.length===1&&(sameReportedFee(seasonOnly[0],entry)||(archiveCounts.get(String(year)+"|"+pair)??0)<=1))match=seasonOnly[0];
+      else if(feeMatch.length===1)match=feeMatch[0];
     }
+    if(!match){
+      // Sources can differ by a day or two on announcement vs effective transfer date.
+      const close=same.filter(m=>m.iso&&Math.abs(Date.parse(m.iso)-Date.parse(iso))<=2*86400000&&sameReportedFee(m,entry)&&moveKind(m.row)==="permanent");
+      if(close.length===1)match=close[0];
+    }
+    if(match)mergeMove(match,entry);
+    else moves.push(entry);
   }
-  return moves.sort((a,b) =>
-    Number(b.row.saison_id) - Number(a.row.saison_id) || b.iso.localeCompare(a.iso));
+  return moves.sort((a,b)=>Number(moveSeason(b.row,b.iso))-Number(moveSeason(a.row,a.iso))||b.iso.localeCompare(a.iso));
 }
 
 function reportedFee(row) {

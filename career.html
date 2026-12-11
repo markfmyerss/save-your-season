@@ -373,6 +373,7 @@ button.club-day::before{content:"";position:absolute;inset:0 0 0 40%;z-index:-1;
 .transfer-deal-arrow{display:grid;place-items:center;background:#10192a;font-weight:700;font-size:1.25rem;color:#b9d1ef}
 .transfer-deal-club .club-tile{flex:none}.transfer-deal-note{padding:.4rem .75rem}
 @media(max-width:480px){.transfer-deal-clubs{grid-template-columns:minmax(0,1fr) 1.8rem minmax(0,1fr)}.transfer-deal-fee{font-size:.9rem}.deal-board-controls .view-switch{flex-basis:100%}.transfer-deal-header{padding:.55rem}}
+#history-results td:first-child{white-space:nowrap}
 </style>
 <div class="site-backdrop career-backdrop" aria-hidden="true"></div>
 <div class="career-chrome"><div class="chrome"><a class="brand" href="./">Save Your Season</a>
@@ -583,7 +584,7 @@ Wikipedia contributors (<a href="https://creativecommons.org/licenses/by-sa/4.0/
 <section id="view-player" class="panel stack" aria-labelledby="player-title" hidden>
 <div><a id="player-back" href="#transfers">Back to player search</a></div>
 <div class="player-title-row"><h2 id="player-title">Player profile</h2><div id="profile-shortlist"></div></div>
-<p id="player-details"></p><p id="profile-secondary-position" class="source" hidden></p><div class="contract-facts">
+<p id="player-details"><span id="player-profile-description"></span><span id="profile-age" hidden></span></p><p id="profile-secondary-position" class="source" hidden></p><div class="contract-facts">
 <div><p>Estimated market value</p><strong id="profile-market-value"></strong><small id="profile-market-value-date" hidden>Transfermarkt · July 2026</small></div>
 <div><p>Gross weekly wage</p><strong id="profile-weekly-wage"></strong><a id="profile-wage-source" class="source" target="_blank" rel="noopener noreferrer" hidden>Capology estimate</a><small id="profile-wage-fallback" class="source" hidden>Game estimate</small><small id="profile-wage-agreed" class="source" hidden>Agreed in this save</small></div>
 <div><p>Existing contract ends</p><small id="profile-loan-expiry" class="source" hidden></small><strong id="profile-contract-end"></strong><a class="source" id="profile-contract-source" target="_blank" rel="noopener noreferrer" hidden></a><small id="profile-contract-agreed" class="source" hidden>Extended in this save</small></div>
@@ -680,7 +681,7 @@ const europeanScouting = [];
 <script src="league-data.js?v=3"></script>
 <script src="league-rosters.js?v=1"></script>
 <script src="scouting/wages.js?v=1"></script>
-<script src="market-values.js?v=16"></script>
+<script src="market-values.js?v=17"></script>
 <script src="budget-history.js?v=3"></script>
 <script src="scouting/la-liga.js?v=1"></script>
 <script src="scouting/home-kit-themes.js?v=1"></script>
@@ -712,8 +713,8 @@ const europeanScouting = [];
 <script src="champions-league.js?v=2"></script>
 <script src="calendar.js?v=60"></script>
 <script src="market-u21-exclusions.js?v=1"></script>
-<script src="transfer-history.js?v=4"></script>
-<script src="transfer-market.js?v=48"></script>
+<script src="transfer-history.js?v=5"></script>
+<script src="transfer-market.js?v=49"></script>
 <script src="negotiation-model.js?v=3"></script>
 <script src="negotiations.js?v=29"></script>
 <script src="transfer-offers.js?v=7"></script>

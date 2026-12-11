@@ -407,6 +407,12 @@ function marketPlayerById(id) {
   return id?.startsWith("squad-") ? squadProfilePlayer(id.slice(6)) : marketPlayers.find(player => player.marketId === id);
 }
 
+function renderProfileAge(player){
+  const node=document.querySelector("#profile-age");
+  if(!player){node.hidden=true;return;}
+  const age=calculatePlayerAge(valuationBirthDate(player,player.club??managedClub),activeTransferWindow()==="summer"?marketToday():iso(simulationDate));
+  node.hidden=false;node.textContent=age==null?" · Age unavailable":" · Age "+age;
+}
 function renderMarketProfile() {
   const [view, id, fromView] = location.hash.slice(1).split("/");
   if (["transfers", "shortlist"].includes(view)) loadMarketValues();
@@ -420,8 +426,9 @@ function renderMarketProfile() {
   if (player && !player.transfermarktId) loadMarketValues();
   document.querySelector("#player-title").textContent = player?.name ?? "Player unavailable";
   const club = player && currentMarketClub(player);
-  document.querySelector("#player-details").textContent = player
+  document.querySelector("#player-profile-description").textContent = player
     ? club + " · " + currentMarketLeague(player, club) + " · " + marketPositionLabel(player) : "";
+  renderProfileAge(player);
   const secondary = player && specificPositions[secondaryPosition(player)]?.[0];
   const secondaryDetails = document.querySelector("#profile-secondary-position");
   secondaryDetails.hidden = !secondary;

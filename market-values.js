@@ -259,6 +259,6 @@ async function fetchMarketValues() {
   for (const element of document.querySelectorAll("[data-market-value]")) {
     const player = marketPlayerById(element.dataset.marketValue);
     if (player) element.textContent = marketValueText(player);
-    if (element.id === "profile-market-value") renderContractFacts(player);
+    if (element.id === "profile-market-value") {renderContractFacts(player);renderProfileAge(player);}
   }
 }
