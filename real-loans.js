@@ -74,13 +74,29 @@ function syncRealLoanMarketRecords(){
   }
   try{localStorage.setItem(shortlistStorageKey,JSON.stringify([...shortlist]));}catch{}
 }
+function openingLoanReturnDate(expiry){
+  // Season-long June 30 loans end on summer-market opening day in the career.
+  return expiry?.endsWith("-06-30")?expiry.slice(0,4)+"-06-01":expiry;
+}
+function migrateOpeningLoanDates(){
+  let changed=false;
+  for(const returned of seasonOpening.loanReturns??[]){
+    if(returned.loanReturnDate?.endsWith("-06-30")){
+      returned.contractLoanExpiry??=returned.loanReturnDate;
+      returned.loanReturnDate=openingLoanReturnDate(returned.loanReturnDate);
+      changed=true;
+    }
+  }
+  return changed;
+}
 function settleStartingLoans(){
-  if(seasonOpening.realLoansSettled||!(seasonYear>2026||atEnd))return false;
+  if(!(seasonYear>2026||atEnd))return false;
+  if(seasonOpening.realLoansSettled)return migrateOpeningLoanDates();
   const returns=seasonOpening.loanReturns??=[];
   for(const loan of startingLoanRegistry()){
     if(loan.expiry>"2027-08-14"||!loan.parent)continue;
     const old=returns.find(r=>sameLoanPlayer(r,loan));
-    if(old){old.realLoanBorrower??=loan.borrower;old.loanReturnDate??=loan.expiry;old.realLoanReturned=true;old.originalClub??=loan.borrower;continue;}
+    if(old){old.realLoanBorrower??=loan.borrower;old.contractLoanExpiry??=loan.expiry;old.loanReturnDate=openingLoanReturnDate(loan.expiry);old.realLoanReturned=true;old.originalClub??=loan.borrower;continue;}
     // Do not undo completed transfers in an older career that already used the former loan rules.
     if([...negotiatedSignings.values()].some(d=>sameLoanPlayer(d.player,loan)&&moveClub(d.player.club??loan.borrower)===moveClub(loan.borrower)))continue;
     if(transferMarketState.cpuMoves.some(m=>valuationKey(m.name)===valuationKey(loan.name)&&moveClub(m.from)===moveClub(loan.borrower)))continue;
@@ -94,7 +110,7 @@ function settleStartingLoans(){
     const valueEur=careerValuationEur(original,borrower);
     const returned={...original,id:loan.transfermarktId?"tm-"+loan.transfermarktId:original.id??"loan-"+valuationKey(original.name),
       ...(loan.transfermarktId?{transfermarktId:loan.transfermarktId}:{}),name:loan.name,club:parent,originalClub:borrower,
-      realLoanBorrower:borrower,realLoanReturned:true,loanReturnDate:loan.expiry,...(valueEur?{valueEur}:{}),
+      realLoanBorrower:borrower,realLoanReturned:true,contractLoanExpiry:loan.expiry,loanReturnDate:openingLoanReturnDate(loan.expiry),...(valueEur?{valueEur}:{}),
       primaryPosition:primaryPosition(original,borrower)};
     delete returned.currentClubId;
     if(borrowRoster){for(let i=borrowRoster.length-1;i>=0;i--)if(sameLoanPlayer(borrowRoster[i],loan))borrowRoster.splice(i,1);}

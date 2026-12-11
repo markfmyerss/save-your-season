@@ -9,7 +9,7 @@ function dealWindowLabel(key){
   return (window==="summer"?"Summer":"January")+" "+(Number(year)+1);
 }
 function windowStart(key){
-  const [year,window]=key.split(":");return (Number(year)+1)+(window==="summer"?"-06-15":"-01-01");
+  const [year,window]=key.split(":");return (Number(year)+1)+(window==="summer"?"-06-01":"-01-01");
 }
 function displayedDealWindow(){
   const active=activeTransferWindow();
@@ -39,7 +39,7 @@ function transferDealRows(){
   }
   for(const r of seasonOpening.loanReturns??[]){
     if(!r.realLoanBorrower)continue;
-    add({windowKey:"2026:summer",date:r.loanReturnDate??"2027-06-30"},{name:r.name,from:r.realLoanBorrower,to:r.club,
+    add({windowKey:"2026:summer",date:r.loanReturnDate??"2027-06-01"},{name:r.name,from:r.realLoanBorrower,to:r.club,
       fee:0,kind:"loan-return",own:r.club===managedClub||r.realLoanBorrower===managedClub,side:"opening-loan-return"});
   }
   return rows;

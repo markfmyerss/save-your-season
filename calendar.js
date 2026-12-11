@@ -1098,12 +1098,13 @@ function initializeSeason() {
     if (!restoredSeason && !careerComplete()) budget = budgetPlan.summer;
     pause();
   }
+  const migratedMarketClock=migrateSummerMarketClock();
   const migratedLoans=(seasonYear>2026||atEnd)&&settleStartingLoans();
   if(seasonOpening.loanReturns?.length)syncRealLoanMarketRecords();
   const migratedValuationReview=atEnd&&applySeasonValuations();
   if(realisticTransfers()&&activeTransferWindow())runTransferMarket();
   showDate();
-  if(migratedValuationReview||migratedLoans)storeSeason();
+  if(migratedValuationReview||migratedLoans||(restoredSeason&&migratedMarketClock))storeSeason();
   const currentFixture = active?.fixture ?? fixtures.find(fixture => fixture.date === iso(simulationDate) && results.has(fixture.date));
   if (currentFixture) selectFixture(currentFixture);
   route();

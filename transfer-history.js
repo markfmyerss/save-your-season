@@ -194,7 +194,7 @@ async function renderTransferHistory(player) {
     }
     if(careerReturn?.realLoanBorrower){
       const line=table.insertRow();
-      for(const cell of [careerReturn.loanReturnDate??"2027-06-30",careerReturn.realLoanBorrower,careerReturn.club,"Loan return (career)","—"])line.insertCell().textContent=cell;
+      for(const cell of [careerReturn.loanReturnDate??"2027-06-01",careerReturn.realLoanBorrower,careerReturn.club,"Loan return (career)","—"])line.insertCell().textContent=cell;
     }
     for (const {row,iso} of moves) {
       const year = Number(row.saison_id);
