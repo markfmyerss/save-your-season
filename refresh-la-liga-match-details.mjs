@@ -37,7 +37,14 @@ async function fetchJson(name, endpoint) {
 function regulationMinutes(side, plays) {
   const roster = side.roster ?? [];
   const on = new Map(roster.filter(player => player.starter).map(player => [player.athlete.id, 0]));
-  const off = new Map();
+  const played = new Map();
+  const substitutionsIn = new Set();
+  const substitutionsOut = new Set();
+  const stop = (id, minute) => {
+    played.set(id, (played.get(id) ?? 0) + minute - on.get(id));
+    on.delete(id);
+  };
+  const dismissed = new Set();
   for (const play of plays) {
     if (String(play.team?.id) !== String(side.team?.id)) continue;
     const type = play.type?.id;
@@ -47,18 +54,25 @@ function regulationMinutes(side, plays) {
     if (!clock || !incoming) return null;
     const minute = Math.min(90, Number(clock[1]));
     if (type === "76") {
-      if (!on.has(outgoing) || off.has(outgoing) || on.has(incoming) || minute < on.get(outgoing)) return null;
+      if (!on.has(outgoing) || on.has(incoming) || dismissed.has(incoming) || minute < on.get(outgoing)) return null;
+      stop(outgoing, minute);
+      substitutionsOut.add(outgoing);
+      substitutionsIn.add(incoming);
       on.set(incoming, minute);
-      off.set(outgoing, minute);
-    } else if (on.has(incoming) && !off.has(incoming)) {
-      if (minute < on.get(incoming)) return null;
-      off.set(incoming, minute);
+    } else {
+      if (on.has(incoming)) {
+        if (minute < on.get(incoming)) return null;
+        stop(incoming, minute);
+      }
+      dismissed.add(incoming);
     }
   }
+  for (const [id] of on) stop(id, 90);
   const appeared = roster.filter(player => player.starter || player.subbedIn);
-  if (appeared.length !== on.size || appeared.some(player =>
-    !on.has(player.athlete.id) || (player.subbedOut && !off.has(player.athlete.id)))) return null;
-  return appeared.map(({athlete}) => [athlete.id, athlete.displayName, (off.get(athlete.id) ?? 90) - on.get(athlete.id)]);
+  if (appeared.length !== played.size || appeared.some(player =>
+    !played.has(player.athlete.id) || (player.subbedOut && !substitutionsOut.has(player.athlete.id) && !dismissed.has(player.athlete.id))
+    || (player.subbedIn && !substitutionsIn.has(player.athlete.id)))) return null;
+  return appeared.map(({athlete}) => [athlete.id, athlete.displayName, played.get(athlete.id)]);
 }
 
 const boards = new Map();
