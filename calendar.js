@@ -164,7 +164,7 @@ function matchReportLink(id, label, archiveYear, date) {
 
 function addReportToView(id, {date, label}) {
   const item = matchReportLink(id, label, null, date);
-  simulatedOptions.append(reportOption(id, date, label));
+  simulatedOptions.prepend(reportOption(id, date, label));
   recent.unshift(item);
   if (recent.length > 12) recent.pop();
 }
@@ -825,8 +825,8 @@ function renderLeagueTableView(showingPrevious) {
   document.querySelector("#league-results").replaceChildren(...(showingPrevious
     ? oldMatches.slice(-12).reverse().map(([id, date, label]) => matchReportLink(id, label, archiveYear, date)) : recent));
   simulatedOptions.replaceChildren(...(showingPrevious
-    ? oldMatches.map(([id, date, label]) => reportOption(id + "/" + archiveYear, date, label))
-    : [...reports].map(([id, report]) => reportOption(id, report.date, report.label))));
+    ? oldMatches.slice().reverse().map(([id, date, label]) => reportOption(id + "/" + archiveYear, date, label))
+    : [...reports].reverse().map(([id, report]) => reportOption(id, report.date, report.label))));
   const played = showingPrevious ? archivedRealReports : realReports;
   document.querySelector("#real-report-options").replaceChildren(...[...played].reverse().map(([id, report]) =>
     reportOption(archiveYear ? id + "/" + archiveYear : id, report.date, report.label)));
