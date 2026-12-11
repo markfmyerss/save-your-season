@@ -276,7 +276,8 @@ button.club-day::before{content:"";position:absolute;inset:0 0 0 40%;z-index:-1;
 .squad-table thead th{color:var(--muted);font-size:.86rem}
 .squad-table tbody tr:hover{background:#263d5f65}
 #squad-stats .squad-table{min-width:0}
-#profile-squad-moves .squad-move-actions{justify-content:flex-start}
+#profile-squad-moves .squad-move-actions{justify-content:flex-start;gap:.5rem}
+.profile-squad-actions :is(.button,button){display:inline-flex;align-items:center;justify-content:center;min-height:2.5rem;font:inherit;font-size:.9rem;line-height:1.25;padding:.5rem .75rem}
 .profile-squad-actions{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
 .profile-squad-actions:has(> :not([hidden])){margin-block:.1rem}
 .profile-squad-actions:not(:has(> :not([hidden]))){display:none}
