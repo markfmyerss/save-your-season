@@ -108,7 +108,7 @@ function recruitmentScore(player,seller,ctx,kind="sale"){
   const need=Math.max(0,Math.min(1,.55+(desired-depth)*.12+(role&&exact.length<2?.15:0)));
   const starter=group[Math.min(group.length-1,player.position==="GK"?0:player.position==="DEF"?3:2)]?.value??ctx.average;
   const quality=Math.min(1,value/Math.max(1,starter)*.65+.2);
-  const age=calculatePlayerAge(player.birthDate,marketToday())??26;
+  const age=calculatePlayerAge(valuationBirthDate(player,seller),marketToday())??26;
   const ageFit=Math.max(.15,1-Math.abs(age-ctx.profile.age)*.085);
   const affordability=kind==="loan"?.85:Math.min(1,ctx.budget/Math.max(value,1));
   const wageFit=Math.max(0,1-wage/Math.max(ctx.wageCap,1)*.5);
@@ -116,6 +116,27 @@ function recruitmentScore(player,seller,ctx,kind="sale"){
   const profile=cpuPlayerProfile(player,seller),performance=Math.min(1,Math.max(0,profile?.[0]??.5));
   const score=.30*need+.20*quality+.15*affordability+.15*ageFit+.10*wageFit+.05*stature+.05*performance-rivalryFitPenalty(transferRivalry(seller,ctx.club));
   return {score,value,wage,need,role,quality,age,reason:(exact.length<2||depth<desired?"Positional depth":value>starter?"First-team upgrade":"Squad competition")+" · "+ctx.profile.style};
+}
+// Loan negotiations first consider the player's own career interests. Being loan-listed is
+// the manager's preference, not a guarantee of the player's consent.
+function declinedLoansFor(playerId){
+  return transferMarketState.offers.filter(o=>o.playerId===playerId&&o.kind==="loan"&&o.windowKey===marketWindowKey()&&o.status==="player declined").length;
+}
+function loanPlayerDecision(player,ctx,fit,slot){
+  const opportunity=Math.max(0,Math.min(1,fit.quality*.72+fit.need*.36));
+  const development=fit.age<=21?.9:fit.age<=24?.76:fit.age<=28?.58:.4;
+  const availability=slot>=firstReserve?1:slot>=firstBench?.8:.32;
+  const prestige=Math.min(1,ctx.average/Math.max(1,fit.value)*.55+.2);
+  const interest=.46*opportunity+.22*availability+.15*development+.10*prestige+.07*fit.need;
+  const chance=Math.max(.15,Math.min(.94,.45+(interest-.5)*1.2+(slot>=firstReserve?.12:0)));
+  // Stable inside the window: declining a club is not a fresh dice roll three days later.
+  const roll=marketRandom(careerId+marketWindowKey()+player.id+ctx.club+"loan-consent");
+  const willing=interest>=.5&&roll<chance;
+  const reason=opportunity<.5?"The player wants a clearer prospect of regular football."
+    :availability<.5?"The player prefers to compete for a place at "+managedClub+"."
+    :prestige<.4?"The player would prefer a more competitive destination."
+    :"The player is weighing playing time and career development.";
+  return {interest,willing,reason,version:1};
 }
 function marketRandom(seed){
   let hash=2166136261;for(const c of seed){hash^=c.charCodeAt(0);hash=Math.imul(hash,16777619);}
@@ -140,6 +161,19 @@ function expireMarketOffers(){
       const corrected=marketValueMillions(player,managedClub);
       if(Math.abs(offer.value-corrected)>Math.max(.05,corrected*.02)){
         offer.status="withdrawn";offer.reason="Offer withdrawn after correcting the player valuation";offer.value=corrected;
+      }
+    }
+    if(offer.status==="pending"&&offer.kind==="loan"){
+      if(offer.loanDecisionVersion!==1){
+        const ctx=recruitmentContext(offer.club),fit=recruitmentScore(player,managedClub,ctx,"loan");
+        if(!fit){offer.status="withdrawn";offer.reason="Loan destination no longer fits the player";continue;}
+        const slot=reconciledOrder(savedTeamSheet.order,savedTeamSheet.formation,roster).indexOf(player.id);
+        const decision=loanPlayerDecision(player,ctx,fit,slot);
+        Object.assign(offer,{willing:decision.willing,loanInterest:decision.interest,loanReason:decision.reason,loanDecisionVersion:decision.version});
+        if(decision.interest<.5){offer.status="withdrawn";offer.reason="Player unlikely to agree to this destination";continue;}
+      }
+      if(declinedLoansFor(player.id)>0&&!offer.willing){
+        offer.status="withdrawn";offer.reason="Club withdrew after preliminary talks with the player";
       }
     }
   }
@@ -169,13 +203,17 @@ function generateManagedOffers(contexts,date){
       if(kind==="sale"&&(fee>ctx.budget||fee<=0||ceiling<fit.value*.5))continue;
       const european=europeanKeys.some(key=>seasonOpening[key]?.clubs.includes(ctx.club));
       const destinationFit=.42*fit.quality+.28*Math.min(1,ctx.average/Math.max(1,fit.value))+.18*(european?1:.35)+.12*Math.min(1,ctx.wageRoom/Math.max(1,fit.wage));
-      const willing=kind==="loan"?fit.quality>=.45:destinationFit>=(slot>=0&&slot<firstBench?.53:.36);
+      const loanDecision=kind==="loan"?loanPlayerDecision(player,ctx,fit,slot):null;
+      // Screen clearly unsuitable destinations and, after a refusal, only bring forward
+      // loan bids where the player has indicated preliminary willingness.
+      if(loanDecision&&(loanDecision.interest<.5||(declinedLoansFor(player.id)>0&&!loanDecision.willing)))continue;
+      const willing=loanDecision?loanDecision.willing:destinationFit>=(slot>=0&&slot<firstBench?.53:.36);
       const closing=activeTransferWindow()==="january"?januaryClosing:marketDatePlus(nextSeasonKickoff,-1);
       const deadline=[marketDatePlus(date,3),closing].sort()[0];
       candidates.push({id:marketWindowKey()+":"+date+":"+player.id+":"+ctx.club,playerId:player.id,playerName:player.name,club:ctx.club,kind,
         fee,value:fit.value,ceiling:kind==="loan"?0:Math.max(fee,Math.floor(ceiling*20)/20),wageShare:kind==="loan"?Math.min(100,Math.round(ctx.wageCap/Math.max(1,fit.wage)*45/10)*10):null,
         deadline,date,windowKey:marketWindowKey(),status:"pending",
-        reason:fit.reason,willing,score:fit.score+(listing.status==="listed"||listing.status==="loan"?.17:0),counters:0});
+        reason:fit.reason,willing,...(loanDecision?{loanInterest:loanDecision.interest,loanReason:loanDecision.reason,loanDecisionVersion:loanDecision.version}:{}),score:fit.score+(listing.status==="listed"||listing.status==="loan"?.17:0)+(loanDecision?.interest??0)*.12,counters:0});
     }
   }
   candidates.sort((a,b)=>b.score-a.score);
@@ -264,7 +302,18 @@ function acceptMarketOffer(offer){
   expireMarketOffers();
   const player=managedPlayers().find(p=>p.id===offer.playerId);
   if(offer.status!=="pending"||!player||!canDepart(player)||!activeTransferWindow()||offer.windowKey!==marketWindowKey()){marketOfferMessage("This offer is no longer available or would leave your squad short.");return false;}
-  if(!offer.willing){updateOfferStatus(offer,"player declined");marketOfferMessage(offer.playerName+" declined the proposed move.");return false;}
+  if(!offer.willing){
+    if(offer.kind==="loan"){
+      const other=transferMarketState.offers.filter(o=>o!==offer&&o.playerId===offer.playerId&&o.kind==="loan"&&o.windowKey===offer.windowKey&&o.status==="pending"&&!o.willing);
+      const original=other.map(o=>({o,status:o.status,reason:o.reason}));
+      other.forEach(o=>{o.status="withdrawn";o.reason="Club withdrew after preliminary talks with the player";});
+      if(!updateOfferStatus(offer,"player declined"))original.forEach(({o,status,reason})=>{o.status=status;o.reason=reason;});
+      marketOfferMessage(offer.playerName+" declined the loan. "+(offer.loanReason??"Clubs will now look for a better destination."));
+    }else{
+      updateOfferStatus(offer,"player declined");marketOfferMessage(offer.playerName+" declined the proposed move.");
+    }
+    return false;
+  }
   if(offer.fee>remainingRecruitBudget(offer.club)+1e-7){updateOfferStatus(offer,"withdrawn");marketOfferMessage(offer.club+" can no longer afford the offer.");return false;}
   const previous=offer.status;offer.status="accepted";
   const other=pendingMarketOffers().filter(o=>o.playerId===offer.playerId);
@@ -303,6 +352,14 @@ function renderOfferInbox(focusId){
     const detail=document.createElement("p");detail.textContent=offer.kind==="sale"?budgetLabel(offer.fee)+" transfer fee"+(offer.value?" · Market estimate "+budgetLabel(offer.value):""):"Loan · "+offer.wageShare+"% wage coverage (informational)";
     const reason=document.createElement("small");reason.textContent=offer.reason+" · "+(offer.status==="pending"?"Reply by "+offer.deadline:offer.status);
     card.append(heading,detail,reason);
+    if(offer.kind==="loan"&&offer.status==="pending"&&Number.isFinite(offer.loanInterest)){
+      const interest=document.createElement("small");interest.className="source";
+      interest.textContent="Player interest: "+(offer.loanInterest>=.76?"Strong":offer.loanInterest>=.61?"Possible":"Uncertain")+" · Subject to player agreement";
+      card.append(interest);
+    }
+    if(offer.kind==="loan"&&offer.status==="player declined"&&offer.loanReason){
+      const note=document.createElement("small");note.textContent=offer.loanReason;card.append(note);
+    }
     if(offer.status==="pending"){
       const actions=document.createElement("div");actions.className="offer-actions";
       actions.append(offerButton("Accept",()=>acceptMarketOffer(offer),true),offerButton("Reject",()=>updateOfferStatus(offer,"rejected")));
