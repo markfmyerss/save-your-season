@@ -478,6 +478,23 @@ function renderMatchdays() {
 }
 
 function renderCalendar() {
+  const summer=activeTransferWindow()==="summer";
+  const today=summer?marketToday():iso(simulationDate);
+  const summerStart=summer?summerMarketStart(seasonYear):"";
+  const summerEnd=summer?marketDatePlus(nextSeasonKickoff,-1):"";
+  const dailyMoves=new Map(), dailyDeadlines=new Map();
+  if(summer){
+    for(const row of transferDealRows())if(row.windowKey===marketWindowKey()&&row.dateKnown){dailyMoves.set(row.date,(dailyMoves.get(row.date)??0)+1);}
+    for(const offer of pendingMarketOffers())dailyDeadlines.set(offer.deadline,(dailyDeadlines.get(offer.deadline)??0)+1);
+  }
+  document.querySelector("#schedule-view-switch").hidden=summer;
+  document.querySelector("#matchdays").hidden=summer||scheduleView!=="matchdays";
+  calendar.hidden=!summer&&scheduleView!=="grid";
+  document.querySelector("#fixture-detail").hidden=summer;
+  document.querySelector("#calendar-summer-note").hidden=!summer;
+  document.querySelector("#calendar-match-note").hidden=summer;
+  document.querySelector("#next").disabled=summer&&iso(month).slice(0,7)>=summerEnd.slice(0,7);
+
   if (month < firstSeasonMonth) month = new Date(firstSeasonMonth);
   previousMonth.hidden = +month === +firstSeasonMonth;
   title.textContent = format({month:"long", year:"numeric"}).format(month);
@@ -495,7 +512,7 @@ function renderCalendar() {
     const fixture = fixtures.find(match => match.date === key);
     const day = document.createElement(fixture ? "button" : "div");
     day.className = "day";
-    if (key === iso(simulationDate)) day.classList.add("today");
+    if (key === today) {day.classList.add("today");day.setAttribute("aria-current","date");}
     const number = document.createElement("div");
     number.textContent = date.getUTCDate() + (fixture?.competition ? " · "+europeanCompetitions[fixture.competition].short : "");
     day.append(number);
@@ -526,6 +543,14 @@ function renderCalendar() {
         if (result) day.dataset.result = result.outcome;
         day.append(score);
       }
+    } else if (summer&&key>=summerStart&&key<=summerEnd) {
+      day.classList.add("summer-market-day");
+      day.classList.toggle("past",key<today);
+      const label=(text,extra="")=>{const mark=document.createElement("span");mark.className="summer-day-mark "+extra;mark.textContent=text;day.append(mark);};
+      if(key===summerStart)label("Opens");
+      if(key===summerEnd)label("Closes");
+      if(dailyMoves.has(key))label(dailyMoves.get(key)+" moves");
+      if(dailyDeadlines.has(key))label(dailyDeadlines.get(key)+" due","summer-day-deadline");
     } else if (key === januaryOpening) {
       const mark = document.createElement("strong");
       mark.textContent = "Window";
@@ -536,7 +561,7 @@ function renderCalendar() {
     date.setUTCDate(date.getUTCDate() + 1);
   }
   calendar.replaceChildren(...cells);
-  renderMatchdays();
+  if(!summer)renderMatchdays();
 }
 
 function careerComplete() {
@@ -544,9 +569,13 @@ function careerComplete() {
 }
 
 function showDate() {
-  month = new Date(Date.UTC(simulationDate.getUTCFullYear(), simulationDate.getUTCMonth(), 1));
-  const dateLabel = format({day:"numeric",month:"long",year:"numeric"}).format(simulationDate);
-  state.textContent = atEnd ? (careerComplete() ? "Career complete" : "Season complete") + " · " + dateLabel : dateLabel;
+  const summer=activeTransferWindow()==="summer";
+  const currentDate=summer?new Date(marketToday()+"T00:00:00Z"):simulationDate;
+  month = new Date(Date.UTC(currentDate.getUTCFullYear(), currentDate.getUTCMonth(), 1));
+  const dateLabel = format({day:"numeric",month:"long",year:"numeric"}).format(currentDate);
+  state.textContent = summer?"Summer transfer window · "+dateLabel:atEnd ? (careerComplete() ? "Career complete" : "Season complete") + " · " + dateLabel : dateLabel;
+  document.querySelector("#calendar-title").textContent=summer?"Summer calendar":"Season calendar";
+  renderSummerCalendarControls();
   advance.hidden = atEnd;
   document.querySelector("#simulation-pace").hidden = atEnd;
   if (atEnd) matchSpeedMenu.open = false;
@@ -753,7 +782,7 @@ function updateTransfers() {
   const open = window !== null;
   document.querySelector("#review-link").hidden = !careerComplete();
   const windowLink = document.querySelector("#window-link");
-  windowLink.hidden = !open;
+  windowLink.hidden = !open || window==="summer";
   windowLink.classList.toggle("primary", atEnd);
   windowLink.textContent = window === "summer" ? "Summer transfers" : "January transfers";
   const readyForRollover = atEnd && seasonYear === 2026;
@@ -869,6 +898,7 @@ async function route() {
     && Boolean(seasonOpening.ratingTable);
   if (selected !== "calendar" && selected !== "table" || previousTable) pause();
   if(selected==="calendar"&&!teamSheetHasDraft())lineupDraftWarning.hidden=true;
+  if(selected==="calendar"&&activeTransferWindow()==="summer")showDate();
   window.scrollTo(0, 0);
   const scoutingStatus = document.querySelector("#scouting-load-status");
   scoutingStatus.hidden = true;

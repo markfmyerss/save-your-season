@@ -213,6 +213,15 @@ button.club-day::before{content:"";position:absolute;inset:0 0 0 40%;z-index:-1;
 .budget-balance.sales { color:#a3efc6; }
 .budget-method summary { cursor:pointer; }
 .calendar-control{display:grid;gap:.45rem}
+.summer-calendar-panel{display:grid;gap:.75rem;margin-top:.55rem;padding-top:.75rem;border-top:1px solid var(--line)}
+.summer-calendar-info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem}
+.summer-calendar-info>span{display:grid;gap:.2rem;min-width:0;padding:.65rem .8rem;border:1px solid var(--line);background:#172944;border-radius:.55rem}
+.summer-calendar-info small{color:var(--muted);font-size:.78rem}.summer-calendar-info strong{font-size:1.22rem;font-variant-numeric:tabular-nums}
+.summer-calendar-progress{display:grid;gap:.35rem}.summer-calendar-progress p{font-size:.85rem}.summer-calendar-progress progress{width:100%;height:.48rem;accent-color:var(--accent)}
+.summer-calendar-links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem}.summer-calendar-links .button{text-align:center}
+.day.summer-market-day{background:#1c3049}.day.summer-market-day.past{background:#1b2a3d}.day.summer-market-day .summer-day-mark{display:block;font-size:.72rem;line-height:1.15;margin-top:.25rem;color:#b8d6ff}.day.summer-market-day.today{background:#2b4766}.day.summer-market-day .summer-day-deadline{color:#ffcf86}
+@media(max-width:550px){.summer-calendar-info>span{padding:.48rem .4rem}.summer-calendar-info small{font-size:.68rem}.summer-calendar-info strong{font-size:1rem}.summer-calendar-links{grid-template-columns:repeat(2,minmax(0,1fr))}.day.summer-market-day .summer-day-mark{font-size:.62rem}}
+
 .calendar-control-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.75rem 1.25rem}
 .calendar-control #calendar-title{font-size:1.55rem}
 .calendar-control #state{font-size:.9rem;margin-top:.15rem}
@@ -396,9 +405,17 @@ button.club-day::before{content:"";position:absolute;inset:0 0 0 40%;z-index:-1;
 </div></details></div><button class="primary" type="button" id="advance">Play simulation</button>
 <a class="button primary" id="review-link" href="#review" hidden>Save Your Season Review</a>
 <a class="button" id="window-link" href="#transfers" hidden>Open transfer window</a>
+<button class="primary" type="button" id="calendar-summer-advance" hidden>Advance 3 days</button>
+<button type="button" id="calendar-finish-summer" data-next-season hidden>Finish summer</button>
 </div>
 </div>
 <div id="lineup-draft-warning" class="lineup-draft-warning stack" role="status" hidden><strong>Unsaved lineup changes</strong><p>Choose whether to apply your team sheet before the next kick-off.</p><div class="season-save-actions"><button class="primary" type="button" id="lineup-save-continue">Save lineup &amp; continue</button><button type="button" id="lineup-discard-continue">Use last saved lineup</button></div></div>
+<div id="summer-calendar-panel" class="summer-calendar-panel" hidden>
+<div class="summer-calendar-info"><span><small>Transfer budget</small><strong id="summer-calendar-budget"></strong></span><span><small>Offers awaiting decision</small><strong id="summer-calendar-offers">0</strong></span><span><small>Completed moves</small><strong id="summer-calendar-moves">0</strong></span></div>
+<div class="summer-calendar-progress"><p id="summer-calendar-progress-label"></p><progress id="summer-calendar-progress" value="0" max="1" aria-label="Summer transfer window progress"></progress></div>
+<nav class="summer-calendar-links" aria-label="Summer transfer shortcuts"><a class="button" href="#transfers">Find players</a><a class="button" href="#offers">Transfer offers</a><a class="button" href="#deals">Transfer deals</a><a class="button" href="#shortlist">My shortlist</a></nav>
+<p data-rollover-status class="source" role="status" hidden></p>
+</div>
 <a class="button primary" id="offer-notice" href="#offers" hidden></a><p id="match-announcement" class="match-announcement" role="status"></p>
 <p class="source relegation-notice" hidden></p>
 <details class="simulation-details"><summary>Simulation details</summary>
@@ -409,8 +426,8 @@ button.club-day::before{content:"";position:absolute;inset:0 0 0 40%;z-index:-1;
 <p id="season-save-error" class="source" role="status" hidden></p>
 </div>
 <div class="panel"><div class="monthbar"><button type="button" id="previous" aria-label="Previous month">Previous</button><h3 id="month" tabindex="-1"></h3><button type="button" id="next" aria-label="Next month">Next</button></div>
-<div class="view-switch" aria-label="Schedule view"><button type="button" id="matchday-view" aria-pressed="true">Matchdays</button><button type="button" id="grid-view" aria-pressed="false">Calendar grid</button></div><div id="matchdays" class="matchdays"></div><div class="calendar" id="calendar" hidden></div><div id="fixture-detail"><strong id="fixture-title">Match details</strong><div id="fixture-clubs" class="match-clubs" hidden></div><p id="fixture-note">Select a fixture to see the full result.</p><section id="fixture-commentary" aria-labelledby="commentary-title" hidden><h4 id="commentary-title">Match commentary</h4><ol id="commentary-events"></ol></section><ol id="goal-events"></ol></div></div>
-<p class="source">The calendar marks real scores for your club. Remaining fixtures are simulated. <a id="calendar-data-source" href="https://github.com/oladeeayo/pl-catalogue">Fixtures and results feed</a></p>
+<div id="schedule-view-switch" class="view-switch" aria-label="Schedule view"><button type="button" id="matchday-view" aria-pressed="true">Matchdays</button><button type="button" id="grid-view" aria-pressed="false">Calendar grid</button></div><div id="matchdays" class="matchdays"></div><div class="calendar" id="calendar" hidden></div><div id="fixture-detail"><strong id="fixture-title">Match details</strong><div id="fixture-clubs" class="match-clubs" hidden></div><p id="fixture-note">Select a fixture to see the full result.</p><section id="fixture-commentary" aria-labelledby="commentary-title" hidden><h4 id="commentary-title">Match commentary</h4><ol id="commentary-events"></ol></section><ol id="goal-events"></ol></div></div>
+<p id="calendar-summer-note" class="source" hidden>Dates with transfer activity show completed moves and offer deadlines. Advance three days to simulate the next round of business.</p><p id="calendar-match-note" class="source">The calendar marks real scores for your club. Remaining fixtures are simulated. <a id="calendar-data-source" href="https://github.com/oladeeayo/pl-catalogue">Fixtures and results feed</a></p>
 </section>
 <section id="view-table" class="panel stack" aria-labelledby="table-title" hidden>
 <h2 id="table-title">Premier League</h2>
@@ -712,7 +729,7 @@ const europeanScouting = [];
 <script src="europa-data.js?v=1"></script>
 <script src="conference-data.js?v=1"></script>
 <script src="champions-league.js?v=2"></script>
-<script src="calendar.js?v=62"></script>
+<script src="calendar.js?v=63"></script>
 <script src="market-u21-exclusions.js?v=1"></script>
 <script src="transfer-history.js?v=7"></script>
 <script src="premier-starting-loans.js?v=1"></script>
@@ -720,7 +737,7 @@ const europeanScouting = [];
 <script src="transfer-market.js?v=50"></script>
 <script src="negotiation-model.js?v=3"></script>
 <script src="negotiations.js?v=30"></script>
-<script src="transfer-offers.js?v=10"></script>
+<script src="transfer-offers.js?v=11"></script>
 <script src="transfer-deals.js?v=3"></script>
 <script src="squad-stats.js?v=6"></script>
 <script src="contract-extension.js?v=5"></script>

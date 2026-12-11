@@ -297,11 +297,28 @@ function runTransferMarket(force=false){
   renderMarketOfferNotice();
   return offers;
 }
+function renderSummerCalendarControls(){
+  const summer=activeTransferWindow()==="summer";
+  const panel=document.querySelector("#summer-calendar-panel");
+  const button=document.querySelector("#calendar-summer-advance");
+  panel.hidden=!summer;button.hidden=!summer;
+  if(!summer)return;
+  const day=transferMarketState.summerDays[seasonYear]??0, max=summerMarketMaxDays();
+  button.disabled=day>=max;
+  button.textContent=day>=max?"Window complete":"Advance "+Math.min(3,max-day)+" days";
+  document.querySelector("#summer-calendar-budget").textContent=budgetLabel(budget);
+  document.querySelector("#summer-calendar-offers").textContent=realisticTransfers()?pendingMarketOffers().length:0;
+  document.querySelector("#summer-calendar-moves").textContent=transferDealRows().filter(r=>r.windowKey===marketWindowKey()).length;
+  const progress=document.querySelector("#summer-calendar-progress");
+  progress.max=Math.max(1,max);progress.value=Math.min(day,max);
+  document.querySelector("#summer-calendar-progress-label").textContent=day>=max?"Final day · finish the summer to continue":(max-day)+" days remaining · closes "+format({day:"numeric",month:"long"}).format(new Date(marketDatePlus(nextSeasonKickoff,-1)+"T00:00:00Z"));
+}
 function renderMarketOfferNotice(){
   const notice=document.querySelector("#offer-notice");
   if(!notice)return;
   const pending=realisticTransfers()?pendingMarketOffers().length:0;
-  notice.hidden=!pending;
+  notice.hidden=!pending||activeTransferWindow()==="summer";
+  renderSummerCalendarControls();
   notice.textContent=pending+" transfer "+(pending===1?"offer":"offers")+" awaiting decision";
   const nav=document.querySelector("#transfers-nav");
   if(nav)nav.textContent=pending?"Transfers ("+pending+")":"Transfers";
@@ -360,7 +377,9 @@ function renderOfferInbox(focusId){
   document.querySelector("#offer-window").textContent=activeTransferWindow()?marketToday()+" · "+activeTransferWindow()+" window":"Offers arrive during open transfer windows.";
   const marketAdvance=document.querySelector("#offer-advance");
   marketAdvance.hidden=activeTransferWindow()!=="summer"||!realisticTransfers();
-  marketAdvance.disabled=(transferMarketState.summerDays[seasonYear]??0)>=summerMarketMaxDays();
+  const daysLeft=summerMarketMaxDays()-(transferMarketState.summerDays[seasonYear]??0);
+  marketAdvance.disabled=daysLeft<=0;
+  marketAdvance.textContent=daysLeft<=0?"Window complete":"Advance summer market "+Math.min(3,daysLeft)+" days";
   if(!realisticTransfers())return;
   const list=document.querySelector("#offer-list");
   const offers=transferMarketState.offers.slice().reverse().sort((a,b)=>Number(b.status==="pending")-Number(a.status==="pending"));
@@ -415,9 +434,12 @@ document.querySelector("#transfer-realism").addEventListener("change",event=>{
   renderOfferInbox();render();
 });
 document.querySelector("#offer-pause").addEventListener("change",event=>{transferMarketState.pause=event.target.checked;storeSeason();});
-document.querySelector("#offer-advance").addEventListener("click",()=>{
-  if(activeTransferWindow()!=="summer"||!realisticTransfers())return;
+function advanceSummerMarket(){
+  if(activeTransferWindow()!=="summer")return;
   const n=transferMarketState.summerDays[seasonYear]??0;if(n>=summerMarketMaxDays())return;
   transferMarketState.summerDays[seasonYear]=Math.min(summerMarketMaxDays(),n+3);
-  runTransferMarket(true);storeSeason();renderOfferInbox();
-});
+  runTransferMarket(true);storeSeason();showDate();
+  if(location.hash.startsWith("#offers"))renderOfferInbox();
+}
+document.querySelector("#offer-advance").addEventListener("click",advanceSummerMarket);
+document.querySelector("#calendar-summer-advance").addEventListener("click",advanceSummerMarket);
