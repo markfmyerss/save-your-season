@@ -225,6 +225,10 @@ function renderMarketOfferNotice(){
   notice.textContent=pending+" transfer "+(pending===1?"offer":"offers")+" awaiting decision";
   const nav=document.querySelector("#transfers-nav");
   if(nav)nav.textContent=pending?"Transfers ("+pending+")":"Transfers";
+  const badge=document.querySelector("#transfer-shortcut-offer-count");
+  if(badge){badge.hidden=!pending;badge.textContent=pending+" pending";}
+  const description=document.querySelector("#transfer-offer-card-description");
+  if(description)description.textContent=realisticTransfers()?"Review and negotiate incoming bids":"Manage your transfer system";
 }
 function updateOfferStatus(offer,status){
   const before=offer.status;offer.status=status;

@@ -235,9 +235,20 @@ button.club-day::before{content:"";position:absolute;inset:0 0 0 40%;z-index:-1;
 .season-save-actions{display:flex;align-items:center;flex-wrap:wrap;gap:.4rem;margin:.55rem 0 0 1rem}
 .season-save-actions > *{font-size:.85rem;padding:.3rem .55rem}
 #season-save-error{color:#ffd1cd}
-.transfer-shortcuts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.6rem}
-.transfer-shortcuts .button{display:grid;place-items:center;text-align:center;line-height:1.2;padding:clamp(.5rem,1.55vw,.75rem);min-height:2.75rem}
-@media(max-width:480px){.transfer-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr));gap:.35rem}.transfer-shortcuts .button{font-size:.85rem}}
+.transfer-shortcuts{display:grid;gap:.6rem}
+.transfer-main-links,.transfer-utility-links{display:grid;gap:.6rem}
+.transfer-main-links{grid-template-columns:repeat(2,minmax(0,1fr))}
+.transfer-utility-links{grid-template-columns:repeat(3,minmax(0,1fr))}
+.transfer-main-link{position:relative;display:flex;align-items:center;justify-content:space-between;gap:.65rem;min-width:0;min-height:5rem;padding:.8rem .9rem;background:linear-gradient(120deg,#233d5b,#1c314b);border:1px solid #3a5878;border-radius:.7rem;color:var(--text);text-decoration:none}
+.transfer-main-link:hover{border-color:#a9c8ef;background:linear-gradient(120deg,#2c486a,#253c58)}
+.transfer-main-link>span:first-child{display:grid;gap:.35rem;min-width:0}
+.transfer-main-title{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;font:700 1.2rem/1.16 var(--font-display)}
+.transfer-main-description{color:#bed0e8;font-size:.8rem;line-height:1.3}
+.transfer-main-arrow{flex:none;color:#a9c8ef;font-size:1.4rem;font-weight:700}
+.transfer-offer-count{background:#f3ce80;color:#28201a;border-radius:999px;padding:.18rem .45rem;font:700 .66rem/1.2 var(--font-ui);white-space:nowrap}
+.transfer-utility-links .button{display:grid;place-items:center;text-align:center;line-height:1.2;padding:.55rem .4rem;min-height:2.6rem;background:#21344c}
+.transfer-utility-links .button:hover{border-color:#a9c8ef}
+@media(max-width:480px){.transfer-main-links{grid-template-columns:1fr}.transfer-shortcuts,.transfer-main-links,.transfer-utility-links{gap:.45rem}.transfer-utility-links .button{font-size:.8rem}.transfer-main-link{min-height:4.2rem;padding:.65rem .75rem}.transfer-main-title{font-size:1.05rem}}
 .season-transition:has(> button[hidden]){display:none}
 .market-filter-control{min-width:0}
 .market-filter-menu{position:relative;margin-top:.4rem}
@@ -487,7 +498,14 @@ Wikipedia contributors (<a href="https://creativecommons.org/licenses/by-sa/4.0/
 </div>
 </section>
 <section id="view-transfers" class="panel stack" aria-labelledby="transfers-title" hidden>
-<h2 id="transfers-title">Transfers</h2><nav class="transfer-shortcuts" aria-label="Transfer shortcuts"><a class="button" href="#squad">My squad</a><a class="button" href="#budgets">Budgets</a><a class="button" href="#shortlist">My shortlist</a><a class="button primary" href="#offers">Transfer offers</a><a class="button" href="#deals">Transfer deals</a></nav><p id="window-status"></p><div class="season-transition"><button type="button" data-next-season class="primary" hidden>Finish summer and start 2027/28</button><p class="source relegation-notice" hidden></p><p data-rollover-status class="source" role="status" hidden></p></div><details class="transfer-log" open>
+<h2 id="transfers-title">Transfers</h2><p id="window-status"></p>
+<nav class="transfer-shortcuts" aria-label="Transfer shortcuts">
+<div class="transfer-main-links">
+<a class="transfer-main-link" href="#offers"><span><span class="transfer-main-title">Transfer offers <span class="transfer-offer-count" id="transfer-shortcut-offer-count" hidden></span></span><small id="transfer-offer-card-description" class="transfer-main-description">Review and negotiate incoming bids</small></span><span class="transfer-main-arrow" aria-hidden="true">→</span></a>
+<a class="transfer-main-link" href="#deals"><span><span class="transfer-main-title">Transfer deals</span><small class="transfer-main-description">Recent deals and top signings</small></span><span class="transfer-main-arrow" aria-hidden="true">→</span></a>
+</div>
+<div class="transfer-utility-links"><a class="button" href="#shortlist">My shortlist</a><a class="button" href="#squad">My squad</a><a class="button" href="#budgets">Budgets</a></div>
+</nav><div class="season-transition"><button type="button" data-next-season class="primary" hidden>Finish summer and start 2027/28</button><p class="source relegation-notice" hidden></p><p data-rollover-status class="source" role="status" hidden></p></div><details class="transfer-log" open>
 <summary id="completed-current-window">Completed deals · Current window</summary>
 <dl class="transfer-deal-totals">
 <div><dt>Sales income</dt><dd id="deal-total-sales">£0</dd></div>
@@ -698,7 +716,7 @@ const europeanScouting = [];
 <script src="transfer-market.js?v=45"></script>
 <script src="negotiation-model.js?v=3"></script>
 <script src="negotiations.js?v=27"></script>
-<script src="transfer-offers.js?v=3"></script>
+<script src="transfer-offers.js?v=4"></script>
 <script src="transfer-deals.js?v=1"></script>
 <script src="squad-stats.js?v=6"></script>
 <script src="contract-extension.js?v=4"></script>
