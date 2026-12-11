@@ -346,7 +346,7 @@ function pickCpuLineup(squad, roles, fit) {
 
 function simulationSquad(club) {
   const published = seasonOpening.cpuRosters?.squads[club];
-  if (!published) return careerRosters[club] ?? europeanClubData[club]?.players ?? [];
+  if (!published||cpuClubChanged(club)) return marketCpuRoster(club);
 
   const sold = new Set([...negotiatedSignings.values()].filter(({player, buyback}) => !buyback && player.club === club)
     .map(({player}) => valuationKey(player.name)));

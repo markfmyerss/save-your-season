@@ -8,7 +8,7 @@ Save Your Season is a free browser-based football career simulator. Pick any of 
 
 - Pick your formation, starting XI, and bench. Save the lineup to use it at kick-off. The calendar prompts you if you try to simulate with unsaved changes. Run matches at live or fast speed and review results, league tables, and player stats.
 - Compete in the Champions League, Europa League or Conference League if your club qualifies. European matches share your domestic calendar and team sheet, but have separate 36-club league tables, knockout brackets, and goal/assist leaders. Generated 2027/28 European qualification keeps the 2026/27 domestic association slots, with domestic title holders prioritized; other associations’ fields remain fixed. Existing careers that already advanced add missing competitions at their next rollover.
-- Scout and shortlist players, negotiate transfer fees and wages, sell or loan out players, and renew contracts. Choose realistic or custom transfer budgets.
+- Scout and shortlist players, negotiate transfer fees and wages, renew contracts, and manage outgoing offers. New careers default to realistic transfers: list players, receive club-generated sale and loan offers, counter or reject bids, and follow CPU-to-CPU deals in your domestic league. Manual transfers are preserved as an option for existing and new careers. Choose realistic or custom transfer budgets.
 - Review your finished seasons with archived results and career summaries. At the La Liga rollover, Almería, Granada, and Girona enter the league, and tracked real-world loanees return to their parent clubs.
 
 Use **My Saves** to resume a career. Saves are stored in the browser where you created them.

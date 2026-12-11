@@ -97,10 +97,11 @@ function squadMoveActions(player) {
   const actions = document.createElement("div");
   actions.className = "squad-move-actions";
   if (canDepart(player)) {
-    for (const [kind, label] of [["sale", "Sell"], ["loan", "Loan out"]]) {
+    const actionsList=realisticTransfers()?[["offers","Manage offers"]]:[["sale","Sell"],["loan","Loan out"]];
+    for (const [kind, label] of actionsList) {
       const link = document.createElement("a");
       link.className = "button";
-      link.href = "#outgoing/" + kind + "/" + encodeURIComponent(player.id);
+      link.href = kind==="offers"?"#offers/"+encodeURIComponent(player.id):"#outgoing/" + kind + "/" + encodeURIComponent(player.id);
       link.textContent = label;
       link.setAttribute("aria-label", label + " " + player.name);
       actions.append(link);
@@ -199,6 +200,7 @@ function saleFeeInMillions(player) {
 }
 
 async function renderOutgoing(kind, id) {
+  if(realisticTransfers()){location.hash="#offers/"+encodeURIComponent(id??"");return;}
   const request = ++outgoingRequest;
   const player = snapshot.players.find(entry => entry.id === id);
   const window = activeTransferWindow();
@@ -237,7 +239,7 @@ function renderOutgoingLog() {
     const item = document.createElement("li");
     const sale = deal.kind === "sale";
     const result = sale ? "+" + budgetLabel(deal.fee)
-      : deal.returned ? "Returned to " + managedClub : "No fee";
+      : deal.returned ? "Returned to " + managedClub : deal.wageShare!=null?deal.wageShare+"% wages covered (informational)":"No fee";
     item.textContent = deal.player.name + " · " + deal.club + " · " + result;
     (sale ? sales : loans).push(item);
   }
@@ -248,15 +250,17 @@ function renderOutgoingLog() {
 
 outgoingForm.addEventListener("submit", event => {
   event.preventDefault();
-  if (!outgoingSelection) return;
-  const {player,kind,window,fee} = outgoingSelection;
-  const club = outgoingDestination.value;
+  if (!outgoingSelection||realisticTransfers()) return;
+  completeOutgoingTransfer({...outgoingSelection,club:outgoingDestination.value});
+});
+function completeOutgoingTransfer({player,kind,window,fee,club,wageShare=null,offerId=null}) {
+  if(realisticTransfers()&&!offerId)return false;
   const premierClub = Object.hasOwn(leagueRosters, club) || Object.hasOwn(careerRosters, club);
-  const overseasClub = europeanClubs.has(club);
+  const overseasClub = europeanClubs.has(club)||Boolean(europeanClubData[club]);
   if ((!premierClub && !overseasClub) || club === managedClub
-    || window !== activeTransferWindow() || !canDepart(player)) return;
+    || window !== activeTransferWindow() || !canDepart(player)) return false;
   const clubId = "outgoing:" + club;
-  const roster = careerRosters[club];
+  const roster = careerRosters[club]??marketExternalRoster(club,true);
   const arrival = {id:player.id,name:player.name,position:player.position,
     impact:playerImpact(player, managedClub),impactVersion:goalModelVersion,selectionProfile:cpuPlayerProfile(player, managedClub),
     primaryPosition:primaryPosition(player, managedClub)};
@@ -267,10 +271,10 @@ outgoingForm.addEventListener("submit", event => {
   if (newClub) snapshot.clubs.push({id:clubId,name:club});
   roster?.push(arrival);
   player.currentClubId = clubId;
-  outgoingDeals.push({player,kind,window,fee,club,year:seasonYear});
+  outgoingDeals.push({player,kind,window,fee,club,year:seasonYear,...(wageShare!=null?{wageShare}:{}),...(offerId?{offerId}:{})});
   if (kind === "sale") budget = Math.round((budget + fee) * 1e6) / 1e6;
   const rollbackLineup = reconcileSavedLineupForRosterChange();
-  if (!autosaveCareerChange()) {
+  if (!(offerId?storeSeason():autosaveCareerChange())) {
     rollbackLineup();
     budget = previousBudget;
     player.currentClubId = previousClubId;
@@ -278,7 +282,7 @@ outgoingForm.addEventListener("submit", event => {
     roster?.pop();
     if (newClub) snapshot.clubs.pop();
     status.textContent = "The move could not be saved. " + seasonSaveError.textContent;
-    return;
+    return false;
   }
   outgoingSelection = null;
   outgoingForm.hidden = true;
@@ -288,12 +292,12 @@ outgoingForm.addEventListener("submit", event => {
   status.textContent = confirmation + unsavedCareerNote();
   registerDepartedMarketPlayers();
   renderOutgoingLog();
-  renderMarket();
-  renderShortlist();
+  if(scoutingReady){renderMarket();renderShortlist();}
   renderBudgetSettings();
   render();
   showDate();
-});
+  return true;
+}
 
 function returnJanuaryLoans() {
   returnWindowLoans("january");
@@ -303,7 +307,7 @@ function returnWindowLoans(window) {
   let returned = false;
   for (const deal of outgoingDeals) {
     if (deal.kind !== "loan" || deal.window !== window || deal.returned) continue;
-    const roster = careerRosters[deal.club];
+    const roster = careerRosters[deal.club]??marketExternalRoster(deal.club);
     const index = roster?.findIndex(player => player.id === deal.player.id) ?? -1;
     if (index >= 0) roster.splice(index,1);
     deal.player.currentClubId = managedClubId;

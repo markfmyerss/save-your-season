@@ -686,6 +686,7 @@ function advanceSeason() {
     returnJanuaryLoans();
     if (careerComplete()) returnWindowLoans("summer");
     else budget = budgetPlan.summer;
+    if(!careerComplete())runTransferMarket(true);
     showDate();
     pause();
     return false;
@@ -694,7 +695,9 @@ function advanceSeason() {
   showDate();
   const date = iso(simulationDate);
   queueMatchday(date);
-  if (date === januaryOpening) {
+  const arrivals=runTransferMarket();
+  if (date === januaryOpening || (arrivals&&transferMarketState.pause)) {
+    if(arrivals)document.querySelector("#match-announcement").textContent="New transfer offers have arrived.";
     pause();
     return false;
   }
@@ -766,6 +769,7 @@ function updateTransfers() {
       + [januaryOpening, januaryClosing].map(date => format({day:"numeric",month:"long"}).format(new Date(date))).join(" to ") + ".";
   document.querySelector("#negotiation-budget").textContent = "Transfer budget · " + budgetLabel(budget);
   updateOutgoingWindow(window);
+  renderMarketOfferNotice();
 }
 
 function renderReport(report) {
@@ -844,7 +848,7 @@ reportPicker.addEventListener("change", () => {
 async function route() {
   const hash = location.hash;
   const [candidate, id, playerId, from] = hash.slice(1).split("/");
-  const pages = ["calendar", "table", "champions", "report", "review", "team-sheet", "squad", "outgoing", "transfers", "budgets", "shortlist", "player", "negotiate"];
+  const pages = ["calendar", "table", "champions", "report", "review", "team-sheet", "squad", "outgoing", "transfers", "offers", "budgets", "shortlist", "player", "negotiate"];
   const selected = europeanKeys.includes(candidate) ? "champions" : candidate === "squad-moves" ? "squad"
     : candidate === "squad-player" ? "player"
     : pages.includes(candidate) && (candidate !== "review" || careerComplete()) ? candidate : "calendar";
@@ -852,7 +856,7 @@ async function route() {
     document.querySelector("#view-" + page).hidden = page !== selected;
   }
   for (const link of document.querySelectorAll(".nav a")) {
-    const current = candidate === "squad-player" ? "squad" : (selected === "negotiate" || selected === "player" || selected === "shortlist" || selected === "budgets") ? "transfers" : selected === "report" ? "table" : selected === "outgoing" ? "squad" : selected;
+    const current = candidate === "squad-player" ? "squad" : (selected === "negotiate" || selected === "player" || selected === "shortlist" || selected === "budgets" || selected === "offers") ? "transfers" : selected === "report" ? "table" : selected === "outgoing" ? "squad" : selected;
     if (link.hash === "#" + current) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
   }
@@ -868,6 +872,7 @@ async function route() {
   if (selected === "team-sheet") render();
   if (selected === "table") renderLeagueView(leaders, previousTable);
   if (selected === "champions") renderChampions(id==="2026" && seasonYear===2027,candidate);
+  if (selected === "offers") {renderOfferInbox(id?decodeURIComponent(id):null);return;}
   if (selected === "report") {
     const historic = Number(playerId) === previousSeasonArchive?.year;
     const back = document.querySelector("#report-back");
@@ -1013,7 +1018,10 @@ async function finishSummerWindow() {
   const careerClubsAfterExpiry = releases.length && !snapshot.clubs.some(club => club.id === freeAgentClub.id)
     ? [...snapshot.clubs, freeAgentClub] : snapshot.clubs;
   const archive = archiveCompletedSeason();
+  const unsettled=transferMarketState.offers.filter(o=>o.status==="pending");
+  unsettled.forEach(o=>o.status="expired");
   if (!storeSeason({opening, clock, league, rosters, players, clubs:careerClubsAfterExpiry, budget:plan.january, plan, archive})) {
+    unsettled.forEach(o=>o.status="pending");
     showRolloverStatus(seasonSaveError.textContent);
     return;
   }
@@ -1077,6 +1085,7 @@ function initializeSeason() {
     if (!restoredSeason && !careerComplete()) budget = budgetPlan.summer;
     pause();
   }
+  if(realisticTransfers()&&activeTransferWindow())runTransferMarket();
   showDate();
   const currentFixture = active?.fixture ?? fixtures.find(fixture => fixture.date === iso(simulationDate) && results.has(fixture.date));
   if (currentFixture) selectFixture(currentFixture);

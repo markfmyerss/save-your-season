@@ -235,9 +235,9 @@ button.club-day::before{content:"";position:absolute;inset:0 0 0 40%;z-index:-1;
 .season-save-actions{display:flex;align-items:center;flex-wrap:wrap;gap:.4rem;margin:.55rem 0 0 1rem}
 .season-save-actions > *{font-size:.85rem;padding:.3rem .55rem}
 #season-save-error{color:#ffd1cd}
-.transfer-shortcuts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem}
+.transfer-shortcuts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem}
 .transfer-shortcuts .button{display:grid;place-items:center;text-align:center;line-height:1.2;padding:clamp(.5rem,1.55vw,.75rem);min-height:2.75rem}
-@media(max-width:480px){.transfer-shortcuts{gap:.35rem}.transfer-shortcuts .button{font-size:.85rem}}
+@media(max-width:480px){.transfer-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr));gap:.35rem}.transfer-shortcuts .button{font-size:.85rem}}
 .season-transition:has(> button[hidden]){display:none}
 .market-filter-control{min-width:0}
 .market-filter-menu{position:relative;margin-top:.4rem}
@@ -344,10 +344,16 @@ button.club-day::before{content:"";position:absolute;inset:0 0 0 40%;z-index:-1;
 .result-score strong{font:700 1.45rem/1 var(--font-display);white-space:nowrap}
 .result-score small{font-size:.63rem;letter-spacing:.08em;color:#aabbd4}
 @media(max-width:480px){#league-results .result-scorecard{grid-template-columns:minmax(0,1fr) 3.1rem minmax(0,1fr)}.result-club{gap:.3rem;padding:.4rem}.result-club .crest-box{width:1.65rem;height:1.65rem;padding:.13rem}.result-club-name{font-size:.75rem}.result-score strong{font-size:1.25rem}}
+#offer-notice{justify-self:start}
+.offer-card{padding:1rem;border:1px solid var(--line);border-radius:.7rem;background:#1a2c46;gap:.55rem}
+.offer-actions{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}.offer-actions input{width:7rem;margin:0}
+.offer-listing{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:.5rem;align-items:center;border-bottom:1px solid var(--line);padding:.45rem 0}
+.offer-listing select,.offer-listing input{margin:0;min-width:0}.offer-pause{display:flex;align-items:center;gap:.5rem}.offer-pause input{width:auto;margin:0}
+@media(max-width:500px){.offer-listing{grid-template-columns:1fr 1fr}.offer-listing strong{grid-column:1/-1}}
 </style>
 <div class="site-backdrop career-backdrop" aria-hidden="true"></div>
 <div class="career-chrome"><div class="chrome"><a class="brand" href="./">Save Your Season</a>
-<nav class="nav" aria-label="Simulator"><a href="#calendar">Calendar</a><a href="#table">League</a><a href="#champions">Europe</a><a href="#team-sheet">Team Sheet</a><a href="#squad">Squad</a><a href="#transfers">Transfers</a><a href="./#my-saves">My Saves</a></nav><a class="creator-credit" href="https://x.com/markfm18" target="_blank" rel="noopener noreferrer">built by: markfm18</a></div></div>
+<nav class="nav" aria-label="Simulator"><a href="#calendar">Calendar</a><a href="#table">League</a><a href="#champions">Europe</a><a href="#team-sheet">Team Sheet</a><a href="#squad">Squad</a><a href="#transfers" id="transfers-nav">Transfers</a><a href="./#my-saves">My Saves</a></nav><a class="creator-credit" href="https://x.com/markfm18" target="_blank" rel="noopener noreferrer">built by: markfm18</a></div></div>
 <header id="club-banner" class="club-banner"><div class="hero-inner club-hero"><div id="united-crest"></div><h1 id="managed-club-name"></h1><p class="hero-competition"><span id="league-crest"></span><span id="season-label">Premier League · 2026/27</span></p></div></header>
 <main>
 <p id="scouting-load-status" class="source" role="status" hidden></p>
@@ -368,7 +374,7 @@ button.club-day::before{content:"";position:absolute;inset:0 0 0 40%;z-index:-1;
 </div>
 </div>
 <div id="lineup-draft-warning" class="lineup-draft-warning stack" role="status" hidden><strong>Unsaved lineup changes</strong><p>Choose whether to apply your team sheet before the next kick-off.</p><div class="season-save-actions"><button class="primary" type="button" id="lineup-save-continue">Save lineup &amp; continue</button><button type="button" id="lineup-discard-continue">Use last saved lineup</button></div></div>
-<p id="match-announcement" class="match-announcement" role="status"></p>
+<a class="button primary" id="offer-notice" href="#offers" hidden></a><p id="match-announcement" class="match-announcement" role="status"></p>
 <p class="source relegation-notice" hidden></p>
 <details class="simulation-details"><summary>Simulation details</summary>
 <p id="previous-season-summary" hidden></p><p id="calendar-budget"></p><p id="start-snapshot"></p><p id="league-ticker"></p>
@@ -469,7 +475,7 @@ Wikipedia contributors (<a href="https://creativecommons.org/licenses/by-sa/4.0/
 </div>
 </section>
 <section id="view-transfers" class="panel stack" aria-labelledby="transfers-title" hidden>
-<h2 id="transfers-title">Transfers</h2><nav class="transfer-shortcuts" aria-label="Transfer shortcuts"><a class="button" href="#squad">My squad</a><a class="button" href="#budgets">Budgets</a><a class="button" href="#shortlist">My shortlist</a></nav><p id="window-status"></p><div class="season-transition"><button type="button" data-next-season class="primary" hidden>Finish summer and start 2027/28</button><p class="source relegation-notice" hidden></p><p data-rollover-status class="source" role="status" hidden></p></div><details class="transfer-log">
+<h2 id="transfers-title">Transfers</h2><nav class="transfer-shortcuts" aria-label="Transfer shortcuts"><a class="button" href="#squad">My squad</a><a class="button" href="#budgets">Budgets</a><a class="button" href="#shortlist">My shortlist</a><a class="button primary" href="#offers">Transfer offers</a></nav><p id="window-status"></p><div class="season-transition"><button type="button" data-next-season class="primary" hidden>Finish summer and start 2027/28</button><p class="source relegation-notice" hidden></p><p data-rollover-status class="source" role="status" hidden></p></div><details class="transfer-log">
 <summary>Completed deals</summary>
 <dl class="transfer-deal-totals">
 <div><dt>Sales income</dt><dd id="deal-total-sales">£0</dd></div>
@@ -568,6 +574,18 @@ Wikipedia contributors (<a href="https://creativecommons.org/licenses/by-sa/4.0/
 <p id="contract-extension-status" role="status" hidden></p>
 <div><a class="button primary" id="player-negotiate" hidden>Make an offer</a></div><section class="stack" aria-labelledby="history-title"><h3 id="history-title">Transfer history</h3><p id="history-status" role="status"></p><div id="history-results" style="overflow:auto"></div><p class="source">Transfermarkt records via <a href="https://github.com/oladeeayo/pl-catalogue" target="_blank" rel="noopener noreferrer">pl-catalogue</a> and <a href="https://github.com/dcaribou/transfermarkt-datasets" target="_blank" rel="noopener noreferrer">Transfermarkt Datasets</a>. Reported fees use the simulator’s reference exchange rate.</p><p><a id="history-source" target="_blank" rel="noopener noreferrer" hidden>Full Transfermarkt history</a></p></section>
 </section>
+<section id="view-offers" class="panel stack" aria-labelledby="offers-title" hidden>
+<div><a href="#transfers">Back to transfers</a></div>
+<h2 id="offers-title">Transfer offers</h2>
+<label>Transfer system <select id="transfer-realism"><option value="realistic">Realistic offers</option><option value="manual">Manual transfers</option></select></label>
+<div id="offer-content" class="stack">
+<p id="offer-window"></p><label class="offer-pause"><input type="checkbox" id="offer-pause"> Pause simulation when new offers arrive</label>
+<button id="offer-advance" type="button" class="primary" hidden>Advance summer market 3 days</button>
+<h3>Offers inbox</h3><p id="offer-feedback" role="status"></p><div id="offer-list" class="stack"></div>
+<h3>Squad transfer status</h3><p class="source">Choose a listing status and optional asking price. Offers depend on a club's needs, finances and recruitment preferences.</p><div id="offer-listings" class="stack"></div>
+<h3>Other clubs’ completed deals</h3><ul id="cpu-market-news"></ul>
+<p class="source">CPU clubs in your domestic competition can trade with one another. Other European clubs can also make offers for your players. Loan wage coverage is shown for realism; it does not affect a separate wage budget.</p>
+</div></section>
 <section id="view-outgoing" class="panel stack" aria-labelledby="outgoing-title" hidden>
 <div><a href="#squad/financial">Back to Financial</a></div>
 <h2 id="outgoing-title">Outgoing transfer</h2><p id="outgoing-status" role="status"></p><p class="source">Guaranteed sale fees use the rounded market value where available, with a game estimate for players without one.</p>
@@ -630,17 +648,17 @@ const europeanScouting = [];
 <script src="club-branding.js?v=11"></script>
 <script src="la-liga-branding.js?v=1"></script>
 <script src="career-clubs.js?v=3"></script>
-<script src="season-save.js?v=14"></script>
+<script src="season-save.js?v=15"></script>
 <script src="la-liga-data.js?v=1"></script>
 <script src="la-liga-career-data.js?v=4"></script>
 <script src="la-liga-promotion-rosters.js?v=1"></script>
 <script src="la-liga-promotion-contracts.js?v=1"></script>
 <script src="career-league.js?v=2"></script>
-<script src="budgets.js?v=15"></script>
-<script src="outgoing.js?v=30"></script>
+<script src="budgets.js?v=16"></script>
+<script src="outgoing.js?v=31"></script>
 <script src="scouting/primary-positions.js?v=1"></script>
 <script src="match-model.js?v=1"></script>
-<script src="team-sheet.js?v=21"></script>
+<script src="team-sheet.js?v=22"></script>
 <script src="simulation-values.js?v=2"></script>
 <script src="cpu-selection-data.js?v=1"></script>
 <script src="promotion-rosters.js?v=1"></script>
@@ -653,12 +671,13 @@ const europeanScouting = [];
 <script src="europa-data.js?v=1"></script>
 <script src="conference-data.js?v=1"></script>
 <script src="champions-league.js?v=2"></script>
-<script src="calendar.js?v=57"></script>
+<script src="calendar.js?v=58"></script>
 <script src="market-u21-exclusions.js?v=1"></script>
 <script src="transfer-history.js?v=4"></script>
-<script src="transfer-market.js?v=44"></script>
+<script src="transfer-market.js?v=45"></script>
 <script src="negotiation-model.js?v=2"></script>
-<script src="negotiations.js?v=24"></script>
+<script src="negotiations.js?v=25"></script>
+<script src="transfer-offers.js?v=1"></script>
 <script src="squad-stats.js?v=6"></script>
 <script src="contract-extension.js?v=4"></script>
 <script src="contract-lifecycle.js?v=1"></script>

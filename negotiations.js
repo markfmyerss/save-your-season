@@ -189,7 +189,7 @@ personalTerms.addEventListener("submit", event => {
   }
   const careerContract = {expiry:newSigningExpiry(window, years), weeklyGbp};
   const {buyback, club:currentSeller} = availability;
-  const seller = careerRosters[currentSeller];
+  const seller = careerRosters[currentSeller]??transferMarketState.externalRosters[currentSeller];
   const needsDomesticRoster = Boolean(seller);
   const sellerIndex = needsDomesticRoster ? seller?.findIndex(entry =>
     buyback ? entry.id === buyback.id : player.transfermarktId ? entry.transfermarktId === player.transfermarktId || entry.name === player.name : entry.name === player.name) ?? -1 : -1;

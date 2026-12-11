@@ -50,6 +50,7 @@ function calculateFollowOnBudgets(finalTable, includeLegacySales = false, promot
       record(club, managedClub, fee);
     }
   }
+  for (const move of transferMarketState.cpuMoves) if(move.windowKey==="2026:summer") record(move.to,move.from,move.fee);
   return clubs.map((club, index) => [
     club, clubBudget(careerBudgetHistory[club] ?? (isLaLigaCareer ? laLigaPromotionBudgetHistory[club] : promotionSpendingHistory[club]), index + 1, balances.get(club), true),
   ]);

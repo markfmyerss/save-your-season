@@ -123,7 +123,7 @@ function careerMarketPlayer(player) {
 
 function currentMarketClub(player) {
   const record = careerMarketPlayer(player);
-  return snapshot.clubs.find(club => club.id === record?.currentClubId)?.name ?? player.club;
+  return snapshot.clubs.find(club => club.id === record?.currentClubId)?.name ?? cpuCurrentMarketClub(player) ?? player.club;
 }
 
 function marketTransferAvailability(player) {
