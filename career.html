@@ -330,6 +330,20 @@ button.club-day::before{content:"";position:absolute;inset:0 0 0 40%;z-index:-1;
 .lineup-draft-warning strong{color:#ffd185}
 .market-pagination{display:grid;grid-template-columns:repeat(2,minmax(0,11rem));justify-content:center;gap:.5rem}
 .market-pagination button{width:100%;min-height:2.6rem;text-align:center}
+#league-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,30rem),1fr));gap:.55rem;list-style:none;padding:0;margin:0}
+#league-results li{min-width:0}
+#league-results .result-scorecard{display:grid;grid-template-columns:minmax(0,1fr) 3.7rem minmax(0,1fr);align-items:stretch;min-height:4.4rem;border:1px solid var(--line);border-radius:.65rem;overflow:hidden;text-decoration:none;color:var(--text);background:#10192a}
+.result-scorecard:hover{outline:2px solid #bed0ee;outline-offset:1px}
+.result-club{position:relative;isolation:isolate;display:flex;align-items:center;gap:.45rem;min-width:0;padding:.55rem;background:var(--result-kit-base);color:var(--result-kit-ink);border-bottom:2px solid var(--result-kit-trim)}
+.result-club::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:var(--result-kit-pattern,none);opacity:calc(var(--result-kit-opacity,.2)*.65);mask-image:linear-gradient(90deg,transparent 20%,#000)}
+.result-club.result-away::before{mask-image:linear-gradient(270deg,transparent 20%,#000)}
+.result-club.result-away{text-align:right;justify-content:flex-end}
+.result-club-name{min-width:0;overflow-wrap:anywhere;font-weight:650;font-size:.85rem;line-height:1.2}
+.result-club .crest-box{width:2rem;height:2rem;padding:.2rem;border-radius:.38rem;background:#f5f7fc}
+.result-score{display:grid;align-content:center;justify-items:center;gap:.18rem;padding:.25rem;background:#10192a;color:#fff;font-variant-numeric:tabular-nums;text-align:center}
+.result-score strong{font:700 1.45rem/1 var(--font-display);white-space:nowrap}
+.result-score small{font-size:.63rem;letter-spacing:.08em;color:#aabbd4}
+@media(max-width:480px){#league-results .result-scorecard{grid-template-columns:minmax(0,1fr) 3.1rem minmax(0,1fr)}.result-club{gap:.3rem;padding:.4rem}.result-club .crest-box{width:1.65rem;height:1.65rem;padding:.13rem}.result-club-name{font-size:.75rem}.result-score strong{font-size:1.25rem}}
 </style>
 <div class="site-backdrop career-backdrop" aria-hidden="true"></div>
 <div class="career-chrome"><div class="chrome"><a class="brand" href="./">Save Your Season</a>
@@ -623,10 +637,10 @@ const europeanScouting = [];
 <script src="la-liga-promotion-contracts.js?v=1"></script>
 <script src="career-league.js?v=2"></script>
 <script src="budgets.js?v=15"></script>
-<script src="outgoing.js?v=29"></script>
+<script src="outgoing.js?v=30"></script>
 <script src="scouting/primary-positions.js?v=1"></script>
 <script src="match-model.js?v=1"></script>
-<script src="team-sheet.js?v=19"></script>
+<script src="team-sheet.js?v=21"></script>
 <script src="simulation-values.js?v=2"></script>
 <script src="cpu-selection-data.js?v=1"></script>
 <script src="promotion-rosters.js?v=1"></script>
@@ -639,12 +653,12 @@ const europeanScouting = [];
 <script src="europa-data.js?v=1"></script>
 <script src="conference-data.js?v=1"></script>
 <script src="champions-league.js?v=2"></script>
-<script src="calendar.js?v=55"></script>
+<script src="calendar.js?v=56"></script>
 <script src="market-u21-exclusions.js?v=1"></script>
 <script src="transfer-history.js?v=4"></script>
 <script src="transfer-market.js?v=44"></script>
 <script src="negotiation-model.js?v=2"></script>
-<script src="negotiations.js?v=23"></script>
+<script src="negotiations.js?v=24"></script>
 <script src="squad-stats.js?v=6"></script>
 <script src="contract-extension.js?v=4"></script>
 <script src="contract-lifecycle.js?v=1"></script>

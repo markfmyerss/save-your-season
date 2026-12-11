@@ -132,17 +132,38 @@ function finishLeagueMatch({sides, events}) {
   document.querySelector("#league-results").replaceChildren(...recent);
 }
 
-function matchReportLink(id, label, archiveYear) {
+function matchReportClub(club, side) {
+  const team=document.createElement("span");
+  team.className="result-club result-"+side;
+  applyHomeKit(team,club,"--result-kit");
+  const name=document.createElement("span");
+  name.className="result-club-name";name.textContent=club;
+  const crest=clubCrest(club);
+  team.append(...(side==="home"?[crest,name]:[name,crest]));
+  return team;
+}
+function matchReportLink(id, label, archiveYear, date) {
   const item = document.createElement("li");
   const link = document.createElement("a");
   link.href = "#report/" + id + (archiveYear ? "/" + archiveYear : "");
-  link.textContent = label;
+  const scoreline=/^(.*?) (\d+)–(\d+) (.+)$/.exec(label);
+  if(!scoreline || !clubBranding[scoreline[1]] || !clubBranding[scoreline[4]]) {
+    link.textContent=label;item.append(link);return item;
+  }
+  const [,home,hg,ag,away]=scoreline;
+  link.className="result-scorecard";
+  link.setAttribute("aria-label",label+(date?", "+date:"")+", open match report");
+  const score=document.createElement("span");score.className="result-score";
+  const scoreText=document.createElement("strong");scoreText.textContent=hg+"–"+ag;
+  const status=document.createElement("small");status.textContent="FT";
+  score.append(scoreText,status);
+  link.append(matchReportClub(home,"home"),score,matchReportClub(away,"away"));
   item.append(link);
   return item;
 }
 
 function addReportToView(id, {date, label}) {
-  const item = matchReportLink(id, label);
+  const item = matchReportLink(id, label, null, date);
   simulatedOptions.append(reportOption(id, date, label));
   recent.unshift(item);
   if (recent.length > 12) recent.pop();
@@ -802,7 +823,7 @@ function renderLeagueTableView(showingPrevious) {
   renderStandings(oldTable ?? rankedStandings());
   const oldMatches = archiveYear ? [...archivedReports.values()] : [];
   document.querySelector("#league-results").replaceChildren(...(showingPrevious
-    ? oldMatches.slice(-12).reverse().map(([id, , label]) => matchReportLink(id, label, archiveYear)) : recent));
+    ? oldMatches.slice(-12).reverse().map(([id, date, label]) => matchReportLink(id, label, archiveYear, date)) : recent));
   simulatedOptions.replaceChildren(...(showingPrevious
     ? oldMatches.map(([id, date, label]) => reportOption(id + "/" + archiveYear, date, label))
     : [...reports].map(([id, report]) => reportOption(id, report.date, report.label))));
@@ -1033,6 +1054,7 @@ function initializeSeason() {
     ([...reports.values()].at(-1)?.label ?? "Starting table") + " · " + rank;
   if (restoredSeason) {
     restoreSeasonTransfers(restoredSeason);
+    reconcileSavedLineupForRosterChange();
     const {clock} = restoredSeason;
     otherMatches = clock.otherMatches;
     if(addEuropeanAtStart&&!clock.active)queueMatchday(clock.date);

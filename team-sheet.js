@@ -20,6 +20,7 @@ const firstReserve = 20;
 let chosenFormation = "4-2-3-1";
 let teamOrder = [];
 let selectedSlot = null;
+let manualLineupDraft = false;
 const defaultOrder = managedClub === originalManagedClub ? originalLineup : [];
 const teamSheetStorage = "pl-transfer-simulator:manchester-united:team-sheet:v1";
 function readSavedTeamSheet() {
@@ -48,6 +49,7 @@ function lineupForRoles(pool, roles) {
 
 function reconciledOrder(order, formation, roster) {
   const roles = formations[formation].lines.flat();
+  const fillDefaultBench = order.length < firstReserve;
   if (!order.length) {
     const priority = [...defaultOrder.map(id => roster.get(id)).filter(Boolean),
       ...[...roster.values()].filter(player => !defaultOrder.includes(player.id))];
@@ -59,11 +61,17 @@ function reconciledOrder(order, formation, roster) {
   order.push(...extras);
   while (order.length < firstReserve) order.push(null);
   for (let index = 0; index < firstReserve; index++) {
-    if (order[index]) continue;
+    if (order[index] || (index >= firstBench && !fillDefaultBench)) continue;
     const start = index < firstBench ? firstBench : firstReserve;
-    const replacements = order.flatMap((id, at) => id && at >= start ? [at] : []);
+    let replacements = order.flatMap((id, at) => id && at >= start ? [at] : []);
     if (index < firstBench) {
       const role = roles[index];
+      const onBench = replacements.filter(at => at < firstReserve);
+      // A player explicitly in reserves stays there if an outfield substitute (or a keeper for
+      // the keeper's slot) can cover the vacancy. Only use reserves when the bench cannot fill it.
+      const eligibleBench = onBench.filter(at => role === "GK" ? roster.get(order[at])?.position === "GK"
+        : roster.get(order[at])?.position !== "GK");
+      if (eligibleBench.length) replacements = eligibleBench;
       replacements.sort((a, b) => playerRolePreference(roster.get(order[a]), managedClub, role)
         - playerRolePreference(roster.get(order[b]), managedClub, role));
     }
@@ -76,16 +84,38 @@ function reconciledOrder(order, formation, roster) {
 
 function reconcileTeamOrder() {
   const roster = availableTeam();
+  // Rebuild the displayed active sheet from the saved selection, not from a previously
+  // auto-filled display. Only a deliberate unsaved edit should be carried forward.
+  if (!manualLineupDraft) {
+    chosenFormation = savedTeamSheet.formation;
+    teamOrder = savedTeamSheet.order.slice();
+  }
   teamOrder = reconciledOrder(teamOrder,chosenFormation,roster);
   return roster;
 }
 
+// Bind replacement choices to the career exactly once for an actual roster change.
+// A subsequent signing must not cause earlier vacancies to be re-filled or reorder the XI.
+function reconcileSavedLineupForRosterChange() {
+  const before = {saved:savedTeamSheet,order:teamOrder.slice(),formation:chosenFormation,
+    draft:manualLineupDraft,slot:selectedSlot};
+  const roster=availableTeam();
+  savedTeamSheet={formation:savedTeamSheet.formation,order:reconciledOrder(savedTeamSheet.order,savedTeamSheet.formation,roster)};
+  teamOrder=manualLineupDraft ? reconciledOrder(teamOrder,chosenFormation,roster) : savedTeamSheet.order.slice();
+  selectedSlot=null;
+  return () => {
+    savedTeamSheet=before.saved;teamOrder=before.order;chosenFormation=before.formation;
+    manualLineupDraft=before.draft;selectedSlot=before.slot;
+  };
+}
 function teamSheetHasDraft(roster=availableTeam()) {
+  if (!manualLineupDraft) return false;
   const savedOrder=reconciledOrder(savedTeamSheet.order,savedTeamSheet.formation,roster);
   const draftOrder=reconciledOrder(teamOrder,chosenFormation,roster);
   return chosenFormation!==savedTeamSheet.formation||draftOrder.length!==savedOrder.length||draftOrder.some((id,index)=>id!==savedOrder[index]);
 }
 function discardTeamSheetDraft(){
+  manualLineupDraft=false;
   chosenFormation=savedTeamSheet.formation;
   teamOrder=savedTeamSheet.order.slice();
   formationControl.value=chosenFormation;
@@ -94,6 +124,7 @@ function discardTeamSheetDraft(){
 }
 function updateSaveButton(roster) {
   saveSheet.disabled = !teamSheetHasDraft(roster);
+  if (saveSheet.disabled) manualLineupDraft = false;
   const saveState = document.querySelector("#sheet-save-state");
   saveState.dataset.draft = String(!saveSheet.disabled);
   saveState.textContent = saveSheet.disabled ? "Lineup active" : "Unsaved changes";
@@ -103,6 +134,7 @@ function changeFormation(next) {
   if (!Object.hasOwn(formations,next)) return;
   const roster = reconcileTeamOrder();
   const previous = teamOrder.slice(0,firstBench).map(id => roster.get(id)).filter(Boolean);
+  manualLineupDraft = true;
   chosenFormation = next;
   teamOrder.splice(0,firstBench,...lineupForRoles(previous, formations[next].lines.flat()).map(p => p?.id ?? null));
   selectedSlot = null;
@@ -127,6 +159,7 @@ function swapSelection(index) {
       sheetStatus.textContent = "Choose another player to keep a full starting XI.";
       return;
     }
+    manualLineupDraft = true;
     [teamOrder[previous],teamOrder[index]] = [teamOrder[index],teamOrder[previous]];
     selectedSlot = null;
     sheetStatus.textContent = (second ? first.name + " swapped with " + second.name + "."
@@ -369,6 +402,7 @@ function initializeManagedSquad() {
     ...player, id:"career-" + valuationKey(player.name), currentClubId:managedClubId,
   }));
   savedTeamSheet = recommendedTeamSheet();
+  manualLineupDraft = false;
   chosenFormation = savedTeamSheet.formation;
   teamOrder = savedTeamSheet.order.slice();
   formationControl.value = chosenFormation;
@@ -403,8 +437,10 @@ saveSheet.addEventListener("click", () => {
   if (saveSheet.disabled) return;
   reconcileTeamOrder();
   savedTeamSheet = {formation:chosenFormation,order:teamOrder.slice()};
+  manualLineupDraft = false;
   selectedSlot = null;
-  sheetStatus.textContent = autosaveCareerChange() ? "Lineup saved for the next kick-off."
+  // The explicit Save lineup action must persist even before the first simulation tick.
+  sheetStatus.textContent = storeSeason() ? "Lineup saved for the next kick-off."
     : "Lineup applied for this tab. The season could not be saved.";
   renderTeamSheet();
 });
@@ -412,6 +448,7 @@ saveSheet.addEventListener("click", () => {
 formationControl.addEventListener("change", () => changeFormation(formationControl.value));
 document.querySelector("#reset-sheet").addEventListener("click", () => {
   const suggested = recommendedTeamSheet();
+  manualLineupDraft = true;
   chosenFormation = suggested.formation;
   formationControl.value = chosenFormation;
   teamOrder = suggested.order;

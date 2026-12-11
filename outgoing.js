@@ -269,7 +269,9 @@ outgoingForm.addEventListener("submit", event => {
   player.currentClubId = clubId;
   outgoingDeals.push({player,kind,window,fee,club,year:seasonYear});
   if (kind === "sale") budget = Math.round((budget + fee) * 1e6) / 1e6;
+  const rollbackLineup = reconcileSavedLineupForRosterChange();
   if (!autosaveCareerChange()) {
+    rollbackLineup();
     budget = previousBudget;
     player.currentClubId = previousClubId;
     outgoingDeals.pop();
@@ -298,6 +300,7 @@ function returnJanuaryLoans() {
 }
 
 function returnWindowLoans(window) {
+  let returned = false;
   for (const deal of outgoingDeals) {
     if (deal.kind !== "loan" || deal.window !== window || deal.returned) continue;
     const roster = careerRosters[deal.club];
@@ -305,7 +308,9 @@ function returnWindowLoans(window) {
     if (index >= 0) roster.splice(index,1);
     deal.player.currentClubId = managedClubId;
     deal.returned = true;
+    returned = true;
   }
+  if (returned) reconcileSavedLineupForRosterChange();
   render();
   renderOutgoingLog();
   renderMarket();

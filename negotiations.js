@@ -220,7 +220,9 @@ personalTerms.addEventListener("submit", event => {
     player, fee:amount, window:negotiation.window, year:seasonYear, date:iso(simulationDate),
     ...(buyback ? {sellerClub:currentSeller, buyback:true} : {}),
   });
+  const rollbackLineup = reconcileSavedLineupForRosterChange();
   if (!autosaveCareerChange()) {
+    rollbackLineup();
     negotiatedSignings.delete(purchaseId);
     if (buyback) {
       buyback.currentClubId = previousClubId;
