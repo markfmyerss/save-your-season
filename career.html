@@ -324,7 +324,7 @@ button.club-day::before{content:"";position:absolute;inset:0 0 0 40%;z-index:-1;
 </style>
 <div class="site-backdrop career-backdrop" aria-hidden="true"></div>
 <div class="career-chrome"><div class="chrome"><a class="brand" href="./">Save Your Season</a>
-<nav class="nav" aria-label="Simulator"><a href="#calendar">Calendar</a><a href="#table">League</a><a href="#team-sheet">Team Sheet</a><a href="#squad">Squad</a><a href="#transfers">Transfers</a><a href="./#my-saves">My Saves</a></nav><a class="creator-credit" href="https://x.com/markfm18" target="_blank" rel="noopener noreferrer">built by: markfm18</a></div></div>
+<nav class="nav" aria-label="Simulator"><a href="#calendar">Calendar</a><a href="#table">League</a><a href="#champions">Champions League</a><a href="#team-sheet">Team Sheet</a><a href="#squad">Squad</a><a href="#transfers">Transfers</a><a href="./#my-saves">My Saves</a></nav><a class="creator-credit" href="https://x.com/markfm18" target="_blank" rel="noopener noreferrer">built by: markfm18</a></div></div>
 <header id="club-banner" class="club-banner"><div class="hero-inner club-hero"><div id="united-crest"></div><h1 id="managed-club-name"></h1><p class="hero-competition"><span id="league-crest"></span><span id="season-label">Premier League · 2026/27</span></p></div></header>
 <main>
 <p id="scouting-load-status" class="source" role="status" hidden></p>
@@ -378,6 +378,17 @@ Wikipedia contributors (<a href="https://creativecommons.org/licenses/by-sa/4.0/
 </div>
 </section>
 </section>
+<section id="view-champions" class="panel stack" aria-labelledby="champions-title" hidden>
+<h2 id="champions-title">UEFA Champions League</h2>
+<nav class="season-history-tabs"><a class="button" id="champions-current" href="#champions">Current season</a><a class="button" id="champions-previous" href="#champions/2026" hidden>2026/27</a></nav>
+<p id="champions-status"></p>
+<div id="champions-content" class="stack">
+<p class="source">Top eight advance directly; clubs ranked 9–24 enter the knockout play-offs. Tied aggregate scores are settled by a simulated penalty shootout.</p>
+<div style="overflow:auto"><table><thead><tr><th>#</th><th>Club</th><th>P</th><th>W</th><th>D</th><th>L</th><th>GF</th><th>GA</th><th>GD</th><th>Pts</th><th>Position</th></tr></thead><tbody id="champions-table"></tbody></table></div>
+<div class="league-leader-grid"><section><h3>Goals</h3><table><tbody id="champions-goals"></tbody></table></section><section><h3>Assists</h3><table><tbody id="champions-assists"></tbody></table></section></div>
+<h3>Fixtures &amp; results</h3><div id="champions-matches" class="stack"></div>
+<p class="source">2026/27 starting fixtures and results: ESPN. Future fixtures, rankings, and qualification are simulated.</p>
+</div></section>
 <section id="view-review" class="stack" aria-labelledby="review-title" hidden>
 <div class="panel review-hero">
 <div><a href="#calendar">Back to calendar</a><h2 id="review-title">Save Your Season Review</h2><p id="review-club"></p></div>
@@ -604,7 +615,7 @@ const europeanScouting = [];
 <script src="outgoing.js?v=29"></script>
 <script src="scouting/primary-positions.js?v=1"></script>
 <script src="match-model.js?v=1"></script>
-<script src="team-sheet.js?v=16"></script>
+<script src="team-sheet.js?v=17"></script>
 <script src="simulation-values.js?v=2"></script>
 <script src="cpu-selection-data.js?v=1"></script>
 <script src="promotion-rosters.js?v=1"></script>
@@ -613,7 +624,9 @@ const europeanScouting = [];
 <script src="match-clock.js?v=1"></script>
 <script src="la-liga-rules.js?v=1"></script>
 <script src="la-liga-loan-parents.js?v=2"></script>
-<script src="calendar.js?v=52"></script>
+<script src="champions-data.js?v=1"></script>
+<script src="champions-league.js?v=1"></script>
+<script src="calendar.js?v=53"></script>
 <script src="market-u21-exclusions.js?v=1"></script>
 <script src="transfer-history.js?v=4"></script>
 <script src="transfer-market.js?v=43"></script>
@@ -622,7 +635,7 @@ const europeanScouting = [];
 <script src="squad-stats.js?v=6"></script>
 <script src="contract-extension.js?v=4"></script>
 <script src="contract-lifecycle.js?v=1"></script>
-<script src="season-archive.js?v=2"></script>
+<script src="season-archive.js?v=3"></script>
 <script src="career-review.js?v=4"></script>
 <script>
 if (!managedClub) {

@@ -23,11 +23,27 @@ const nextSeasonButtons = document.querySelectorAll("[data-next-season]");
 const seasonPlayerValues = new Map(seasonOpening.playerValues ?? simulationPlayerValues);
 const seasonCpuProfiles = new Map(seasonOpening.cpuSelection?.players);
 const {table: seasonTable, fixtures: seasonFixtures, realResults: seasonRealResults} = seasonOpening;
+if (!restoredSeason) seasonOpening.champions = newChampionsSeason(seasonOpening.startDate);
 const isManagedFixture = ([, home, away]) => home === managedClub || away === managedClub;
-const managedFixture = ([date, home, away]) => ({date, opponent:home === managedClub ? away : home, home:home === managedClub});
+const managedFixture = ([date, home, away, competition, id, stage]) => ({date, opponent:home === managedClub ? away : home, home:home === managedClub, ...(competition==="champions"?{competition,id,stage}:{})});
 const remainingManagedFixtures = seasonFixtures.filter(isManagedFixture).map(managedFixture);
 const playedManagedFixtures = seasonRealResults.filter(isManagedFixture);
 const fixtures = [...playedManagedFixtures.map(managedFixture), ...remainingManagedFixtures];
+function syncChampionsCalendar() {
+  const state=seasonOpening.champions;
+  if(!state)return;
+  for(const row of state.fixtures.filter(isManagedFixture)){
+    if(fixtures.some(f=>f.id===row[4]))continue;
+    const fixture=managedFixture(row); fixtures.push(fixture);
+    if(!state.matches[row[4]])remainingManagedFixtures.push(fixture);
+  }
+  fixtures.sort((a,b)=>a.date.localeCompare(b.date));
+}
+if(seasonOpening.champions){
+  for(const row of seasonOpening.champions.fixtures)if(!seasonOpening.champions.matches[row[4]])row[0]=championsSafeDate(row[0],row[1],row[2]);
+  seasonOpening.champions.fixtures.sort((a,b)=>a[0].localeCompare(b[0]));
+}
+syncChampionsCalendar();
 const rescheduledManagedFixtures = new Map((seasonOpening.rescheduledFixtures ?? [])
   .filter(isManagedFixture).map(([date, , , original]) => [date, original]));
 const standings = new Map(restoredSeason?.league.standings ?? seasonTable.map(([club, played, wins, draws, losses, gf, ga, points]) =>
@@ -300,12 +316,16 @@ let shownCommentary = null;
 const iso = date => date.toISOString().slice(0, 10);
 const format = options => new Intl.DateTimeFormat("en-GB", {...options, timeZone:"UTC"});
 const latestResultDate = seasonRealResults.at(-1)?.[0];
-const lastFixtureDate = [seasonFixtures.at(-1)?.[0], latestResultDate].filter(Boolean).sort().at(-1);
+const lastFixtureDate = [seasonFixtures.at(-1)?.[0], latestResultDate, seasonOpening.champions && championsDates[seasonYear].final[0]].filter(Boolean).sort().at(-1);
 const simulationDate = new Date((restoredSeason?.clock.date ?? seasonOpening.startDate) + "T00:00:00Z");
 const results = new Map(restoredSeason?.league.results ?? playedManagedFixtures.map(([date, home, , homeGoals, awayGoals]) => {
   const margin = (homeGoals - awayGoals) * (home === managedClub ? 1 : -1);
   return [date, {score:homeGoals + "–" + awayGoals, outcome:margin > 0 ? "Win" : margin < 0 ? "Loss" : "Draw", real:true}];
 }));
+for (const row of (seasonOpening.champions?.fixtures ?? []).filter(isManagedFixture)) {
+  const result=seasonOpening.champions.matches[row[4]];
+  if(result&&!results.has(row[0]))results.set(row[0],championsManagedResult(row,result));
+}
 let nextManagedFixture;
 let month;
 let running = false;
@@ -334,7 +354,7 @@ function showFixture(fixture, updateOnly = false) {
   const original = rescheduledManagedFixtures.get(fixture.date);
   const moved = original ? " · Originally scheduled for "
     + format({day:"numeric",month:"short"}).format(new Date(original)) : "";
-  document.querySelector("#fixture-note").textContent = date + " · " + status + moved;
+  document.querySelector("#fixture-note").textContent = date + " · " + status + moved + (fixture.competition ? " · Champions League · "+championsStageNames[fixture.stage] : "");
   renderFixtureCommentary(liveMatch);
   if (updateOnly) return;
   const report = result ?? (liveMatch?.commentary ? null : liveMatch);
@@ -399,7 +419,7 @@ function renderMatchdays() {
     button.dataset.fixture = fixture.date;
     button.setAttribute("aria-pressed", String(selectedFixture === fixture));
     const label = document.createElement("small");
-    label.textContent = date + (fixture.home ? " · Home" : " · Away") + (liveMatch ? " · Live" : rescheduledManagedFixtures.has(fixture.date) && !result ? " · Sim date" : "");
+    label.textContent = date + (fixture.competition ? " · UCL" : "") + (fixture.home ? " · Home" : " · Away") + (liveMatch ? " · Live" : rescheduledManagedFixtures.has(fixture.date) && !result ? " · Sim date" : "");
     const opponent = document.createElement("strong");
     opponent.textContent = fixture.opponent;
     const scoreline = document.createElement("span");
@@ -521,7 +541,7 @@ function pause() {
 }
 
 function queueMatchday(date) {
-  otherMatches = seasonFixtures.filter(match => match[0] === date && !isManagedFixture(match));
+  otherMatches = [...seasonFixtures,...(seasonOpening.champions?.fixtures.filter(row=>!seasonOpening.champions.matches[row[4]])??[])].filter(match => match[0] === date && !isManagedFixture(match));
   nextManagedFixture = remainingManagedFixtures.find(fixture => fixture.date === date);
 }
 
@@ -611,7 +631,11 @@ function advanceSeason() {
         outcome:played.goals > opponent.goals ? "Win" : played.goals < opponent.goals ? "Loss" : "Draw",
       });
       const finished = active.fixture;
-      finishLeagueMatch(active);
+      if(finished.competition==="champions"){
+        const row=seasonOpening.champions.fixtures.find(r=>r[4]===finished.id);
+        const result=finishChampionsMatch(active,row);
+        if(result.penalties)document.querySelector("#match-announcement").textContent += " · "+result.penalties+" won on penalties";
+      }else finishLeagueMatch(active);
       active = null;
       selectFixture(finished);
       renderCalendar();
@@ -624,8 +648,12 @@ function advanceSeason() {
   }
 
   if (otherMatches.length) {
-    const [, home, away] = otherMatches.shift();
-    simulateOtherMatch(home, away);
+    const row=otherMatches.shift(), [,home,away,competition]=row;
+    if(competition==="champions"){
+      const match=createLeagueMatch(home,away);
+      while(match.minute<matchLength(match))advanceLeagueMatch(match);
+      finishChampionsMatch(match,row);
+    }else simulateOtherMatch(home, away);
     return true;
   }
   if (iso(simulationDate) >= lastFixtureDate) {
@@ -775,7 +803,7 @@ reportPicker.addEventListener("change", () => {
 async function route() {
   const hash = location.hash;
   const [candidate, id, playerId, from] = hash.slice(1).split("/");
-  const pages = ["calendar", "table", "report", "review", "team-sheet", "squad", "outgoing", "transfers", "budgets", "shortlist", "player", "negotiate"];
+  const pages = ["calendar", "table", "champions", "report", "review", "team-sheet", "squad", "outgoing", "transfers", "budgets", "shortlist", "player", "negotiate"];
   const selected = candidate === "squad-moves" ? "squad"
     : candidate === "squad-player" ? "player"
     : pages.includes(candidate) && (candidate !== "review" || careerComplete()) ? candidate : "calendar";
@@ -797,6 +825,7 @@ async function route() {
   if (selected === "review") renderCareerReview();
   if (selected === "team-sheet") render();
   if (selected === "table") renderLeagueView(leaders, previousTable);
+  if (selected === "champions") renderChampions(id==="2026" && seasonYear===2027);
   if (selected === "report") {
     const historic = Number(playerId) === previousSeasonArchive?.year;
     const back = document.querySelector("#report-back");
@@ -926,7 +955,7 @@ async function finishSummerWindow() {
   const followOnBudgets = calculateFollowOnBudgets(ratingTable, true, promoted, relegated);
   const plan = budgetPlan.mode === "custom" ? budgetPlan : realisticPlan(new Map(followOnBudgets));
   const lineupReferences = rolloverLineupReferences(clubs);
-  const opening = {...seasonOpening, lineupReferences, year:2027, startDate, fixtures, table, ratingTable, followOnBudgets, promoted, relegated, realResults:[], behind:false, rescheduledFixtures:[]};
+  const opening = {...seasonOpening, champions:nextChampionsSeason(ranked), lineupReferences, year:2027, startDate, fixtures, table, ratingTable, followOnBudgets, promoted, relegated, realResults:[], behind:false, rescheduledFixtures:[]};
   const clock = {date:startDate, atEnd:false, otherMatches:fixtures.filter(fixture =>
     fixture[0] === startDate && !isManagedFixture(fixture)), nextUnitedFixture:startDate};
   const league = {standings:table.map(([club]) => [club, {club, played:0, wins:0, draws:0, losses:0, gf:0, ga:0, points:0}]),
