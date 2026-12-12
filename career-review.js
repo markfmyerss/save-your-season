@@ -175,6 +175,9 @@ async function renderCareerReview() {
         reviewElement("p", reviewRecordText(season.record)),
         reviewElement("p", season.record.gf + " goals for · " + season.record.ga + " against", "source"));
     } else card.append(reviewElement("p", "Final standings unavailable."));
+    const cupState=(season.year===seasonYear?seasonOpening:archiveForYear(season.year))?.cups??{};
+    const trophies=Object.values(cupState).filter(c=>c.winner===managedClub).map(c=>cupConfigs[c.key].label);
+    if(trophies.length)card.append(reviewElement("p","🏆 "+trophies.join(" · "),"source"));
     return card;
   }));
   document.querySelector("#review-results").replaceChildren(...seasons.map(reviewMatchList));
@@ -247,17 +250,18 @@ function reviewImage(review, portrait) {
   text(reviewRecordText(review.total), 64, portrait ? 302 : 268, 33, 952, 600);
   const seasonY = portrait ? 360 : 315;
   for (const [index, season] of review.seasons.entries()) {
-    const x = 64 + index * 492;
+    const cardWidth=(952-24*(review.seasons.length-1))/review.seasons.length;
+    const x = 64 + index * (cardWidth+24);
     ctx.fillStyle = "#0b1424d9";
-    ctx.fillRect(x, seasonY, 460, 172);
+    ctx.fillRect(x, seasonY, cardWidth, 172);
     ctx.fillStyle = trim;
-    ctx.fillRect(x, seasonY, 460, 4);
-    text(careerSeasonLabel(season.year), x + 22, seasonY + 45, 30, 416);
+    ctx.fillRect(x, seasonY, cardWidth, 4);
+    text(careerSeasonLabel(season.year), x + 22, seasonY + 45, 30, cardWidth-44);
     if (season.record) {
       text("Finished #" + season.place + " · " + season.record.points + " pts",
-        x + 22, seasonY + 101, 42, 416);
-      text(reviewRecordText(season.record), x + 22, seasonY + 144, 27, 416, 500, "#c7d5eb");
-    } else text("Standings unavailable", x + 22, seasonY + 101, 31, 416);
+        x + 22, seasonY + 101, 42, cardWidth-44);
+      text(reviewRecordText(season.record), x + 22, seasonY + 144, 27, cardWidth-44, 500, "#c7d5eb");
+    } else text("Standings unavailable", x + 22, seasonY + 101, 31, cardWidth-44);
   }
 
   const awardsY = portrait ? 610 : 550;

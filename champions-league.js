@@ -56,8 +56,9 @@ function nextEuropeanSeasons(ranked) {
   for(const key of europeanKeys){
     const config=europeanCompetitions[key],old=eligibility[key];
     const priority=key==="champions"?[seasonOpening.champions?.winner,seasonOpening.europa?.winner]:
-      key==="europa"?[seasonOpening.conference?.winner]:[];
-    const qualifiers=[...new Set([...priority.filter(club=>domestic.has(club)&&!assigned.has(club)),...ranked.map(r=>r.club).filter(club=>!assigned.has(club))])].slice(0,old.length);
+      key==="europa"?[seasonOpening.conference?.winner,seasonOpening.cups?.[isLaLigaCareer?"copa":"fa"]?.winner]:[seasonOpening.cups?.carabao?.winner];
+    const cupWinners=new Set(Object.values(seasonOpening.cups??{}).map(s=>s.winner).filter(Boolean));
+    const qualifiers=[...new Set([...priority.filter(club=>(domestic.has(club)||cupWinners.has(club))&&!assigned.has(club)),...ranked.map(r=>r.club).filter(club=>!assigned.has(club))])].slice(0,old.length);
     qualifiers.forEach(club=>assigned.add(club));
     const replacements=new Map(old.map((club,i)=>[club,qualifiers[i]]));
     const previous=newChampionsSeason("1900-01-01",key);
@@ -88,10 +89,10 @@ function championsTable(state) {
     ||b.awayGoals-a.awayGoals||b.w-a.w||b.awayWins-a.awayWins||sumDiff(a,b,t=>t.pts)
     ||sumDiff(a,b,t=>t.gf-t.ga)||sumDiff(a,b,t=>t.gf)||a.club.localeCompare(b.club));
 }
-function championsSafeDate(date,home,away) {
+function championsSafeDate(date,home,away,ignore=null) {
   if (home!==managedClub && away!==managedClub) return date;
   let d=date;
-  while (seasonFixtures.some(row=>row[0]===d&&isManagedFixture(row))) {
+  while ([...seasonFixtures,...europeanFixtures(seasonOpening),...cupFixtures(seasonOpening)].some(row=>row!==ignore&&row[0]===d&&isManagedFixture(row))) {
     const next=new Date(d+"T00:00:00Z");next.setUTCDate(next.getUTCDate()+1);d=next.toISOString().slice(0,10);
   }
   return d;

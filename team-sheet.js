@@ -348,7 +348,7 @@ function pickCpuLineup(squad, roles, fit) {
 
 function simulationSquad(club) {
   const published = seasonOpening.cpuRosters?.squads[club];
-  if (!published||cpuClubChanged(club)||realLoanClubChanged(club)) return marketCpuRoster(club);
+  if (!published||cpuClubChanged(club)||realLoanClubChanged(club)) {const roster=marketCpuRoster(club);return roster.length?roster:cupRosterFor(club);}
 
   const sold = new Set([...negotiatedSignings.values()].filter(({player, buyback}) => !buyback && player.club === club)
     .map(({player}) => valuationKey(player.name)));
@@ -428,14 +428,14 @@ function newSubstitutionPlan(side, currentMinute=0) {
     next:0,target:3+Number(Math.random()<.8)+Number(Math.random()<.45)};
 }
 function substitutionKey(player){return player?.id??player?.name;}
-function makeMatchSubstitutions(side, minute, limit, goalDiff) {
+function makeMatchSubstitutions(side, minute, limit, goalDiff, maximum=5) {
   const changes=[];
   const used=new Set(side.subs.flatMap(change=>[substitutionKey(change.in),substitutionKey(change.out)]));
   const attacking=goalDiff<=0;
   const highWorkload=new Set(["LB","RB","LWB","RWB","LM","RM","LW","RW","CM","DM","AM"]);
   const defensive=new Set(["CB","LB","RB","LWB","RWB","DM"]);
   const offensive=new Set(["LW","RW","ST","SS","AM","LM","RM"]);
-  while(changes.length<limit&&side.subs.length<5){
+  while(changes.length<limit&&side.subs.length<maximum){
     const options=[];
     for(const [benchIndex,substitute] of side.bench.entries()){
       if(!substitute||substitute.position==="GK"||used.has(substitutionKey(substitute))||side.onPitch.some(p=>substitutionKey(p)===substitutionKey(substitute)))continue;

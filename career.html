@@ -258,6 +258,7 @@ button.club-day::before{content:"";position:absolute;inset:0 0 0 40%;z-index:-1;
 .transfer-utility-links .button{display:grid;place-items:center;text-align:center;line-height:1.2;padding:.55rem .4rem;min-height:2.6rem;background:#21344c}
 .transfer-utility-links .button:hover{border-color:#a9c8ef}
 @media(max-width:480px){.transfer-main-links{grid-template-columns:1fr}.transfer-shortcuts,.transfer-main-links,.transfer-utility-links{gap:.45rem}.transfer-utility-links .button{font-size:.8rem}.transfer-main-link{min-height:4.2rem;padding:.65rem .75rem}.transfer-main-title{font-size:1.05rem}}
+.cup-result-list{list-style:none;padding:0;display:grid;gap:.65rem}.cup-result-list li{display:grid;gap:.25rem}.cup-result-match{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:stretch;gap:.4rem}.cup-result-match>strong{display:grid;place-items:center;min-width:3rem;font:700 1.3rem/1 var(--font-display);background:#172944;border-radius:.4rem;padding:.35rem}.cup-result-match .result-club{min-width:0}.cup-result-list small{color:var(--muted);text-align:center}
 .transfer-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:.65rem;flex-wrap:wrap}.transfer-heading .season-transition{margin-left:auto;text-align:right;max-width:100%}.transfer-heading .season-transition button{max-width:100%;white-space:normal}.transfer-heading .season-transition p{margin-top:.35rem}
 .season-transition:has(> button[hidden]){display:none}
 .market-filter-control{min-width:0}
@@ -387,7 +388,7 @@ button.club-day::before{content:"";position:absolute;inset:0 0 0 40%;z-index:-1;
 </style>
 <div class="site-backdrop career-backdrop" aria-hidden="true"></div>
 <div class="career-chrome"><div class="chrome"><a class="brand" href="./">Save Your Season</a>
-<nav class="nav" aria-label="Simulator"><a href="#calendar">Calendar</a><a href="#table">League</a><a href="#champions">Europe</a><a href="#team-sheet">Team Sheet</a><a href="#squad">Squad</a><a href="#transfers" id="transfers-nav">Transfers</a><a href="./#my-saves">My Saves</a></nav><a class="creator-credit" href="https://x.com/markfm18" target="_blank" rel="noopener noreferrer">built by: markfm18</a></div></div>
+<nav class="nav" aria-label="Simulator"><a href="#calendar">Calendar</a><a href="#table">League</a><a href="#champions">Europe</a><a href="#cups">Cups</a><a href="#team-sheet">Team Sheet</a><a href="#squad">Squad</a><a href="#transfers" id="transfers-nav">Transfers</a><a href="./#my-saves">My Saves</a></nav><a class="creator-credit" href="https://x.com/markfm18" target="_blank" rel="noopener noreferrer">built by: markfm18</a></div></div>
 <header id="club-banner" class="club-banner"><div class="hero-inner club-hero"><div id="united-crest"></div><h1 id="managed-club-name"></h1><p class="hero-competition"><span id="league-crest"></span><span id="season-label">Premier League · 2026/27</span></p></div></header>
 <main>
 <p id="scouting-load-status" class="source" role="status" hidden></p>
@@ -471,6 +472,12 @@ Wikipedia contributors (<a href="https://creativecommons.org/licenses/by-sa/4.0/
 <div id="review-records" class="review-grid"></div>
 <section class="panel stack" aria-labelledby="review-highlights-title"><h3 id="review-highlights-title">Career highlights</h3><p class="source" id="review-status" role="status"></p><dl id="review-highlights" class="review-grid"></dl></section>
 <div id="review-results" class="stack"></div>
+</section>
+<section id="view-cups" class="panel stack" aria-labelledby="cups-title" hidden>
+<h2 id="cups-title">Domestic cups</h2><nav id="cup-tabs" class="season-history-tabs" aria-label="Cup competitions"></nav><nav id="cup-seasons" class="season-history-tabs" aria-label="Cup seasons"></nav>
+<p id="cups-status"></p><div id="cup-rounds" class="stack"></div>
+<div id="cup-leaders" class="stack" hidden><h3>Stat leaders</h3><div class="leader-grid"><section><h4>Goals</h4><table><thead><tr><th>#</th><th>Player</th><th>Goals</th></tr></thead><tbody id="cup-goals"></tbody></table></section><section><h4>Assists</h4><table><thead><tr><th>#</th><th>Player</th><th>Assists</th></tr></thead><tbody id="cup-assists"></tbody></table></section></div></div>
+<p class="source">The opening 2026/27 draw uses confirmed ESPN fixtures and results. Subsequent ties and future seasons are simulated; lower-category opponents use available squad data and estimated ratings.</p>
 </section>
 <section id="view-report" class="panel stack" aria-labelledby="report-title" hidden>
 <div><a id="report-back" href="#table">Back to league table</a></div><h2 id="report-title">Match report</h2><p id="report-date"></p>
@@ -719,7 +726,7 @@ const europeanScouting = [];
 <script src="outgoing.js?v=37"></script>
 <script src="scouting/primary-positions.js?v=1"></script>
 <script src="match-model.js?v=1"></script>
-<script src="team-sheet.js?v=25"></script>
+<script src="team-sheet.js?v=26"></script>
 <script src="simulation-values.js?v=3"></script>
 <script src="cpu-selection-data.js?v=1"></script>
 <script src="promotion-rosters.js?v=1"></script>
@@ -731,8 +738,10 @@ const europeanScouting = [];
 <script src="champions-data.js?v=1"></script>
 <script src="europa-data.js?v=1"></script>
 <script src="conference-data.js?v=1"></script>
-<script src="champions-league.js?v=3"></script>
-<script src="calendar.js?v=65"></script>
+<script src="champions-league.js?v=4"></script>
+<script src="domestic-cup-data.js?v=1"></script>
+<script src="domestic-cups.js?v=1"></script>
+<script src="calendar.js?v=66"></script>
 <script src="market-u21-exclusions.js?v=1"></script>
 <script src="transfer-history.js?v=8"></script>
 <script src="premier-starting-loans.js?v=1"></script>
@@ -740,13 +749,13 @@ const europeanScouting = [];
 <script src="transfer-market.js?v=52"></script>
 <script src="negotiation-model.js?v=4"></script>
 <script src="negotiations.js?v=31"></script>
-<script src="transfer-offers.js?v=12"></script>
+<script src="transfer-offers.js?v=13"></script>
 <script src="transfer-deals.js?v=4"></script>
 <script src="squad-stats.js?v=7"></script>
 <script src="contract-extension.js?v=5"></script>
 <script src="contract-lifecycle.js?v=2"></script>
-<script src="season-archive.js?v=5"></script>
-<script src="career-review.js?v=5"></script>
+<script src="season-archive.js?v=6"></script>
+<script src="career-review.js?v=6"></script>
 <script src="dynamic-valuations.js?v=1"></script>
 <script>
 if (!managedClub) {

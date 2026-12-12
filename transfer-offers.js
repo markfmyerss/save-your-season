@@ -70,7 +70,7 @@ function marketExternalRoster(club,create=false){
   if(saved)return transferMarketState.externalRosters[saved];
   const archived=marketArchiveClubs.get(club);
   const euro=Object.keys(europeanClubData).find(c=>marketCanonicalClub(c)===club);
-  const baseline=leagueRosters[club]??(archived?.players.map(([transfermarktId,name,position,birthDate,valueEur])=>({id:"tm-"+transfermarktId,transfermarktId,name,position,birthDate,valueEur,archiveKey:archived.archiveKey})))??europeanClubData[euro]?.players;
+  const baseline=leagueRosters[club]??promotionRosters[club]??laLigaPromotionRosters[club]??(archived?.players.map(([transfermarktId,name,position,birthDate,valueEur])=>({id:"tm-"+transfermarktId,transfermarktId,name,position,birthDate,valueEur,archiveKey:archived.archiveKey})))??europeanClubData[euro]?.players;
   if(!baseline)return null;
   // Older saves did not always remove purchases from an unmaterialized overseas roster.
   const sold=[...negotiatedSignings.values()].filter(d=>marketCanonicalClub(d.sellerClub??d.player.club)===club);
