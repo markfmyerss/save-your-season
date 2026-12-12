@@ -76,7 +76,7 @@ function syncRealLoanMarketRecords(){
 }
 function openingLoanReturnDate(expiry){
   // Season-long June 30 loans end on summer-market opening day in the career.
-  return expiry?.endsWith("-06-30")?expiry.slice(0,4)+"-06-01":expiry;
+  return expiry?.endsWith("-06-30")?expiry.slice(0,4)+"-07-01":expiry;
 }
 function migrateOpeningLoanDates(){
   let changed=false;

@@ -258,6 +258,24 @@ button.club-day::before{content:"";position:absolute;inset:0 0 0 40%;z-index:-1;
 .transfer-utility-links .button{display:grid;place-items:center;text-align:center;line-height:1.2;padding:.55rem .4rem;min-height:2.6rem;background:#21344c}
 .transfer-utility-links .button:hover{border-color:#a9c8ef}
 @media(max-width:480px){.transfer-main-links{grid-template-columns:1fr}.transfer-shortcuts,.transfer-main-links,.transfer-utility-links{gap:.45rem}.transfer-utility-links .button{font-size:.8rem}.transfer-main-link{min-height:4.2rem;padding:.65rem .75rem}.transfer-main-title{font-size:1.05rem}}
+/* Bracket columns share the existing club kit/crest design. */
+#cup-rounds,#europe-knockout-bracket{min-width:0;}
+.knockout-bracket-heading{display:flex;align-items:center;flex-wrap:wrap;gap:.45rem 1rem}.knockout-bracket-heading h3{margin:0}.knockout-bracket-heading p{flex:1;min-width:11rem}.knockout-champion{display:grid;gap:.25rem;min-width:11rem}.knockout-champion small{color:#ffcf86;font-weight:700}.knockout-champion .result-club{border-radius:.5rem;min-height:2.75rem}
+.knockout-round-jumps{display:flex;gap:.35rem;flex-wrap:wrap}.knockout-round-jumps button{padding:.35rem .65rem;font-size:.82rem}.knockout-round-jumps button[aria-pressed="true"]{background:#334b6b;color:#fff;border-color:#86a9db}
+.knockout-viewport{position:relative;min-width:0;width:100%;max-width:100%;max-height:min(70vh,48rem);overflow:auto;border:1px solid var(--line);border-radius:.7rem;background:#0c182a;scrollbar-color:#526b8c #101e31;overscroll-behavior:contain}
+.knockout-track{width:max-content;min-width:100%;display:flex;align-items:stretch;gap:2.1rem;padding:.65rem .85rem 1rem;position:relative;isolation:isolate}
+.knockout-round{width:15rem;flex:0 0 15rem;display:flex;flex-direction:column;min-width:0;z-index:1;gap:.55rem}
+.knockout-round h4{position:sticky;top:0;margin:0 0 .25rem;padding:.6rem .5rem;text-align:center;background:#1c304c;border:1px solid #324b68;border-radius:.45rem;color:#e6efff;font:700 1rem/1.15 var(--font-display);z-index:3}
+.knockout-round-body{display:flex;flex:1;flex-direction:column;justify-content:space-around;gap:1rem}
+.knockout-tie{background:#16243a;border:1px solid #32435b;border-radius:.55rem;overflow:hidden;display:grid;gap:0;min-height:6.9rem;box-shadow:0 2px 7px #0003}
+.knockout-tie[data-managed]{border:2px solid #8ebdff;box-shadow:0 0 0 2px #719bca22}.knockout-tie[data-complete]{border-color:#48657f}
+.knockout-tie-heading{padding:.35rem .55rem;font-size:.71rem;color:#b9cee8;letter-spacing:.015em}
+.knockout-team{display:grid;grid-template-columns:minmax(0,1fr) 2.15rem;min-height:2.55rem;align-items:stretch;border-top:1px solid #102037}
+.knockout-team>.result-club{min-width:0;padding:.35rem .4rem;border-bottom:0;gap:.35rem;position:relative}.knockout-team .result-club-name{font-size:.8rem;line-height:1.15;white-space:normal;overflow-wrap:anywhere}.knockout-team .crest-box,.knockout-team .club-tile{width:1.75rem;height:1.75rem;flex:none}.knockout-team-score{display:grid;place-items:center;background:#14233a;font:700 1.25rem/1 var(--font-display);font-variant-numeric:tabular-nums;color:#dce9ff}.knockout-team[data-winner] .knockout-team-score{background:#284d46;color:#d1ffe8}
+.knockout-winner-mark{margin-left:auto;flex:none;background:#0c5138;color:#dbffeb;border-radius:50%;font-size:.75rem;width:1.15rem;height:1.15rem;display:grid;place-items:center}.knockout-placeholder{display:flex;align-items:center;padding:.4rem .6rem;font-size:.82rem;color:#8499b6;background:#1a2a40}.knockout-tie-footer{padding:.35rem .55rem;display:grid;gap:.2rem;font-size:.67rem;color:#b5c5da}.knockout-tie-note{color:#96e0bd;font-weight:600}
+.knockout-connectors{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:visible}.knockout-connectors path{fill:none;stroke:#759bc9;stroke-width:1.5;opacity:.8;stroke-linejoin:round}
+@media(max-width:550px){.knockout-round{width:13rem;flex-basis:13rem}.knockout-track{gap:1.55rem;padding:.5rem}.knockout-viewport{max-height:65vh}.knockout-round-jumps button{font-size:.75rem}.knockout-team .result-club-name{font-size:.74rem}}
+
 .cup-result-list{list-style:none;padding:0;display:grid;gap:.65rem}.cup-result-list li{display:grid;gap:.25rem}.cup-result-match{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:stretch;gap:.4rem}.cup-result-match>strong{display:grid;place-items:center;min-width:3rem;font:700 1.3rem/1 var(--font-display);background:#172944;border-radius:.4rem;padding:.35rem}.cup-result-match .result-club{min-width:0}.cup-result-list small{color:var(--muted);text-align:center}
 .transfer-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:.65rem;flex-wrap:wrap}.transfer-heading .season-transition{margin-left:auto;text-align:right;max-width:100%}.transfer-heading .season-transition button{max-width:100%;white-space:normal}.transfer-heading .season-transition p{margin-top:.35rem}
 .season-transition:has(> button[hidden]){display:none}
@@ -460,7 +478,7 @@ Wikipedia contributors (<a href="https://creativecommons.org/licenses/by-sa/4.0/
 <p class="source">Top eight advance directly; clubs ranked 9–24 enter the knockout play-offs. Tied aggregate scores are settled by a simulated penalty shootout.</p>
 <div style="overflow:auto"><table><thead><tr><th>#</th><th>Club</th><th>P</th><th>W</th><th>D</th><th>L</th><th>GF</th><th>GA</th><th>GD</th><th>Pts</th><th>Position</th></tr></thead><tbody id="champions-table"></tbody></table></div>
 <div class="league-leader-grid"><section><h3>Goals</h3><table><tbody id="champions-goals"></tbody></table></section><section><h3>Assists</h3><table><tbody id="champions-assists"></tbody></table></section></div>
-<h3>Fixtures &amp; results</h3><div id="champions-matches" class="stack"></div>
+<h3>Fixtures &amp; results</h3><div id="champions-matches" class="stack"></div><div id="europe-knockout-bracket" class="stack"></div>
 <p class="source">2026/27 starting fixtures and results: ESPN. Future fixtures, rankings, and qualification are simulated. Next-season league slots follow this season’s association allocation; title holders from your domestic league take priority.</p>
 </div></section>
 <section id="view-review" class="stack" aria-labelledby="review-title" hidden>
@@ -716,14 +734,14 @@ const europeanScouting = [];
 <script src="club-branding.js?v=11"></script>
 <script src="la-liga-branding.js?v=1"></script>
 <script src="career-clubs.js?v=4"></script>
-<script src="season-save.js?v=17"></script>
+<script src="season-save.js?v=18"></script>
 <script src="la-liga-data.js?v=1"></script>
 <script src="la-liga-career-data.js?v=4"></script>
 <script src="la-liga-promotion-rosters.js?v=1"></script>
 <script src="la-liga-promotion-contracts.js?v=1"></script>
 <script src="career-league.js?v=2"></script>
-<script src="budgets.js?v=17"></script>
-<script src="outgoing.js?v=37"></script>
+<script src="budgets.js?v=18"></script>
+<script src="outgoing.js?v=38"></script>
 <script src="scouting/primary-positions.js?v=1"></script>
 <script src="match-model.js?v=1"></script>
 <script src="team-sheet.js?v=26"></script>
@@ -738,24 +756,25 @@ const europeanScouting = [];
 <script src="champions-data.js?v=1"></script>
 <script src="europa-data.js?v=1"></script>
 <script src="conference-data.js?v=1"></script>
-<script src="champions-league.js?v=4"></script>
+<script src="champions-league.js?v=5"></script>
 <script src="domestic-cup-data.js?v=1"></script>
-<script src="domestic-cups.js?v=1"></script>
-<script src="calendar.js?v=67"></script>
+<script src="domestic-cups.js?v=2"></script>
+<script src="knockout-bracket.js?v=1"></script>
+<script src="calendar.js?v=68"></script>
 <script src="market-u21-exclusions.js?v=1"></script>
-<script src="transfer-history.js?v=8"></script>
+<script src="transfer-history.js?v=9"></script>
 <script src="premier-starting-loans.js?v=1"></script>
-<script src="real-loans.js?v=2"></script>
-<script src="transfer-market.js?v=53"></script>
+<script src="real-loans.js?v=3"></script>
+<script src="transfer-market.js?v=54"></script>
 <script src="negotiation-model.js?v=4"></script>
-<script src="negotiations.js?v=31"></script>
-<script src="transfer-offers.js?v=13"></script>
-<script src="transfer-deals.js?v=4"></script>
+<script src="negotiations.js?v=32"></script>
+<script src="transfer-offers.js?v=14"></script>
+<script src="transfer-deals.js?v=5"></script>
 <script src="squad-stats.js?v=7"></script>
 <script src="contract-extension.js?v=5"></script>
 <script src="contract-lifecycle.js?v=2"></script>
 <script src="season-archive.js?v=6"></script>
-<script src="career-review.js?v=6"></script>
+<script src="career-review.js?v=7"></script>
 <script src="dynamic-valuations.js?v=1"></script>
 <script>
 if (!managedClub) {

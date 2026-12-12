@@ -185,7 +185,7 @@ function renderChampions(previous=false,competition="champions") {
     const tr=document.createElement("tr");if(club.club===managedClub)tr.className="united";
     setCells(tr,[i+1]);tr.insertCell().append(labeledClub(club.club));setCells(tr,[club.p,club.w,club.d,club.l,club.gf,club.ga,club.gf-club.ga,club.pts,(Object.keys(state.matches).length>=state.fixtures.filter(r=>r[5]==="league").length?"":"Provisional · ")+(i<8?"Round of 16":i<24?"Play-off":"Eliminated")]);return tr;
   }));
-  document.querySelector("#champions-matches").replaceChildren(...Object.entries(championsStageNames).filter(([stage])=>state.fixtures.some(r=>r[5]===stage)).map(([stage,title])=>{
+  document.querySelector("#champions-matches").replaceChildren(...Object.entries(championsStageNames).filter(([stage])=>stage==="league"&&state.fixtures.some(r=>r[5]===stage)).map(([stage,title])=>{
     const details=document.createElement("details");details.open=stage===state.fixtures.at(-1)[5];
     const summary=document.createElement("summary");summary.textContent=title;details.append(summary);
     const list=document.createElement("ul");for(const [date,home,away,,id,s,tie] of state.fixtures.filter(r=>r[5]===stage)){
@@ -194,6 +194,7 @@ function renderChampions(previous=false,competition="champions") {
       if(home===managedClub||away===managedClub)li.style.fontWeight="bold";list.append(li);
     }details.append(list);return details;
   }));
+  renderBrandedKnockoutBracket(document.querySelector("#europe-knockout-bracket"),state,Object.keys(championsStageNames).filter(stage=>stage!=="league"),championsStageNames,competition);
   for(const [kind,field] of [["goals","scorer"],["assists","assist"]]){
     const counts=new Map();
     for(const result of Object.values(state.matches))for(const event of result.events??[]){

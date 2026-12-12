@@ -152,7 +152,7 @@ function marketTransferAvailability(player) {
   if (departure?.kind === "loan" && !departure.returned) {
     return {club, reason:"On loan from " + managedClub + "."};
   }
-  if (departure?.kind === "sale" && (departure.year ?? 2026) === seasonYear && departure.window === window) {
+  if (departure?.kind === "sale" && (departure.year ?? 2026) === marketWindowYear() && departure.window === window) {
     return {club, reason:"Sold to " + club + " this window. You can make an offer from the next transfer window."};
   }
   if (cpuPlayerMovedThisWindow(player)) return {club, reason:"Signed by " + club + " this window. Available again from the next transfer window."};

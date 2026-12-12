@@ -95,7 +95,7 @@ function unsavedCareerNote() {
 }
 
 function seasonDateLabel() {
-  return format({day:"numeric", month:"short", year:"numeric"}).format(simulationDate);
+  return format({day:"numeric", month:"short", year:"numeric"}).format(atEnd&&activeTransferWindow()==="summer"?new Date(marketToday()+"T00:00:00Z"):simulationDate);
 }
 
 function restoreSeasonTransfers(save) {

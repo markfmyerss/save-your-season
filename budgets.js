@@ -67,7 +67,7 @@ let budgetPlan = {...clubBudgets.get(managedClub), mode:"realistic"};
 
 function renderBudgetSettings() {
   const custom = budgetMode.value === "custom";
-  const locked = careerComplete() || signed || outgoingDeals.length > 0;
+  const locked = careerComplete() || (!atEnd&&activeTransferWindow()==="summer") || signed || outgoingDeals.length > 0;
   document.querySelector("#custom-budgets").hidden = !custom;
   januaryInput.disabled = !custom || locked;
   summerInput.disabled = seasonYear >= finalSeasonYear || !custom || locked;
@@ -78,13 +78,13 @@ function renderBudgetSettings() {
   document.querySelector("#united-january-budget").textContent = budgetLabel(budgetPlan.january);
   document.querySelector("#united-summer-budget").textContent = budgetLabel(budgetPlan.summer);
   if (locked) budgetMessage.textContent = careerComplete() ? "Budget settings are closed for this career."
-    : "Budget settings are locked after your first completed deal.";
+    : !atEnd&&activeTransferWindow()==="summer"?"Budget settings are locked until the ongoing summer window closes.":"Budget settings are locked after your first completed deal.";
 }
 
 budgetMode.addEventListener("change", renderBudgetSettings);
 budgetForm.addEventListener("submit", event => {
   event.preventDefault();
-  if (careerComplete() || signed || outgoingDeals.length > 0) return;
+  if (careerComplete() || (!atEnd&&activeTransferWindow()==="summer") || signed || outgoingDeals.length > 0) return;
   if (budgetMode.value === "custom") {
     const january = fromCareerMoney(januaryInput.valueAsNumber);
     const summer = seasonYear >= finalSeasonYear ? budgetPlan.summer : fromCareerMoney(summerInput.valueAsNumber);

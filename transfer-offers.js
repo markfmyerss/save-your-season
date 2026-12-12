@@ -25,24 +25,26 @@ const marketProfiles={
 };
 const marketStatusLabels={protected:"Not for sale",open:"Open to offers",listed:"Transfer listed",loan:"Available for loan"};
 const marketStateFor=player=>transferMarketState.status[player.id]??{status:"open",asking:null};
-const marketWindowKey=()=>seasonYear+":"+activeTransferWindow();
-const summerMarketStart=year=>(year+1)+"-06-01";
+const marketWindowYear=()=>activeTransferWindow()==="summer"&&!atEnd?seasonYear-1:seasonYear;
+const marketWindowKey=()=>marketWindowYear()+":"+activeTransferWindow();
+const summerMarketStart=year=>(year+1)+"-07-01";
+const summerMarketEnd=year=>(year+1)+"-09-01";
 const summerMarketMaxDays=()=>Math.max(0,Math.round((Date.parse(nextSeasonKickoff)-Date.parse(summerMarketStart(seasonYear)))/86400000)-1);
 function migrateSummerMarketClock(){
-  if(transferMarketState.summerStartJune1)return false;
-  for(const [year,days] of Object.entries(transferMarketState.summerDays)){
-    transferMarketState.summerDays[year]=days+14;
+  if(transferMarketState.summerStartJuly1)return false;
+  if(!transferMarketState.summerStartJune1){
+    for(const [year,days] of Object.entries(transferMarketState.summerDays))transferMarketState.summerDays[year]=days+14;
+    for(const [key,date] of Object.entries(transferMarketState.lastRun)){
+      const [year,window]=key.split(":");
+      if(window==="summer"&&date>=(Number(year)+1)+"-06-15"&&transferMarketState.summerDays[year]==null)transferMarketState.summerDays[year]=14;
+    }
   }
-  // An older summer with no advances may already have issued offers on June 15.
-  for(const [key,date] of Object.entries(transferMarketState.lastRun)){
-    const [year,window]=key.split(":");
-    if(window==="summer"&&date>=(Number(year)+1)+"-06-15"&&transferMarketState.summerDays[year]==null)transferMarketState.summerDays[year]=14;
-  }
-  transferMarketState.summerStartJune1=true;
+  for(const [year,days] of Object.entries(transferMarketState.summerDays))transferMarketState.summerDays[year]=Math.max(0,days-30);
+  transferMarketState.summerStartJune1=true;transferMarketState.summerStartJuly1=true;
   return true;
 }
 const marketToday=()=>{
-  if(activeTransferWindow()!=="summer")return iso(simulationDate);
+  if(activeTransferWindow()!=="summer"||!atEnd)return iso(simulationDate);
   const date=new Date(summerMarketStart(seasonYear)+"T00:00:00Z");
   date.setUTCDate(date.getUTCDate()+(transferMarketState.summerDays[seasonYear]??0));
   return iso(date);
@@ -109,10 +111,10 @@ function marketWage(player,club){return playerWeeklyWage({...player,club:player.
 const roundTransferFee=n=>Math.max(.05,Math.round(n*20)/20);
 function clubRecruitBudget(club){
   const window=activeTransferWindow();
-  const domestic=currentClubBudgets().get(club)?.[window];
-  if(Number.isFinite(domestic))return domestic;
   const cache=transferMarketState.windowBudgets[marketWindowKey()]??={};
   if(Number.isFinite(cache[club]))return cache[club];
+  const domestic=(window==="summer"&&!atEnd?null:currentClubBudgets().get(club)?.[window]);
+  if(Number.isFinite(domestic))return cache[club]=domestic;
   const total=marketCpuRoster(club).reduce((n,p)=>n+marketValueMillions(p,club),0);
   return cache[club]=Math.max(window==="summer"?5:2,Math.min(window==="summer"?150:60,total*(window==="summer"?.18:.075)));
 }
@@ -120,8 +122,8 @@ function remainingRecruitBudget(club){
   const key=marketWindowKey(),base=clubRecruitBudget(club);
   let balance=base;
   for(const move of transferMarketState.cpuMoves)if(move.windowKey===key){if(marketCanonicalClub(move.to)===club)balance-=move.fee;if(marketCanonicalClub(move.from)===club)balance+=move.fee;}
-  for(const deal of outgoingDeals)if((deal.year??2026)===seasonYear&&deal.window===activeTransferWindow()&&deal.kind==="sale"&&marketCanonicalClub(deal.club)===club)balance-=deal.fee;
-  for(const deal of negotiatedSignings.values())if(deal.year===seasonYear&&deal.window===activeTransferWindow()&&marketCanonicalClub(deal.sellerClub??deal.player.club)===club)balance+=deal.fee/1e6;
+  for(const deal of outgoingDeals)if((deal.year??2026)===marketWindowYear()&&deal.window===activeTransferWindow()&&deal.kind==="sale"&&marketCanonicalClub(deal.club)===club)balance-=deal.fee;
+  for(const deal of negotiatedSignings.values())if(deal.year===marketWindowYear()&&deal.window===activeTransferWindow()&&marketCanonicalClub(deal.sellerClub??deal.player.club)===club)balance+=deal.fee/1e6;
   return Math.max(0,balance);
 }
 const roleNeeds={GK:3,DEF:8,MID:7,FWD:7};
@@ -252,7 +254,7 @@ function generateManagedOffers(contexts,date){
       // loan bids where the player has indicated preliminary willingness.
       if(loanDecision&&(loanDecision.interest<.5||(declinedLoansFor(player.id)>0&&!loanDecision.willing)))continue;
       const willing=loanDecision?loanDecision.willing:destinationFit>=(slot>=0&&slot<firstBench?.53:.36);
-      const closing=activeTransferWindow()==="january"?januaryClosing:marketDatePlus(nextSeasonKickoff,-1);
+      const closing=activeTransferWindow()==="january"?januaryClosing:summerMarketEnd(marketWindowYear());
       const deadline=[marketDatePlus(date,3),closing].sort()[0];
       candidates.push({id:marketWindowKey()+":"+date+":"+player.id+":"+ctx.club,playerId:player.id,playerName:player.name,club:ctx.club,kind,
         fee,value:fit.value,ceiling:kind==="loan"?0:Math.max(fee,Math.floor(ceiling*20)/20),wageShare:kind==="loan"?Math.min(100,Math.round(ctx.wageCap/Math.max(1,fit.wage)*45/10)*10):null,
@@ -333,17 +335,18 @@ function renderSummerCalendarControls(){
   const summer=activeTransferWindow()==="summer";
   const panel=document.querySelector("#summer-calendar-panel");
   const button=document.querySelector("#calendar-summer-advance");
-  panel.hidden=!summer;button.hidden=!summer;
+  panel.hidden=!summer;button.hidden=!summer||!atEnd;
   if(!summer)return;
-  const day=transferMarketState.summerDays[seasonYear]??0, max=summerMarketMaxDays();
-  button.disabled=day>=max;
-  button.textContent=day>=max?"Window complete":"Advance "+Math.min(3,max-day)+" days";
+  const day=Math.max(0,Math.round((Date.parse(marketToday())-Date.parse(summerMarketStart(marketWindowYear())))/86400000)), max=Math.round((Date.parse(summerMarketEnd(marketWindowYear()))-Date.parse(summerMarketStart(marketWindowYear())))/86400000);
+  const preDays=transferMarketState.summerDays[seasonYear]??0,preMax=summerMarketMaxDays();
+  button.disabled=preDays>=preMax;
+  button.textContent=preDays>=preMax?"Ready for kick-off":"Advance "+Math.min(3,preMax-preDays)+" days";
   document.querySelector("#summer-calendar-budget").textContent=budgetLabel(budget);
   document.querySelector("#summer-calendar-offers").textContent=realisticTransfers()?pendingMarketOffers().length:0;
   document.querySelector("#summer-calendar-moves").textContent=transferDealRows().filter(r=>r.windowKey===marketWindowKey()).length;
   const progress=document.querySelector("#summer-calendar-progress");
   progress.max=Math.max(1,max);progress.value=Math.min(day,max);
-  document.querySelector("#summer-calendar-progress-label").textContent=day>=max?"Final day · finish the summer to continue":(max-day)+" days remaining · closes "+format({day:"numeric",month:"long"}).format(new Date(marketDatePlus(nextSeasonKickoff,-1)+"T00:00:00Z"));
+  document.querySelector("#summer-calendar-progress-label").textContent=day>=max?"Deadline day · closes tonight":(max-day)+" days remaining · closes 1 September"+(atEnd&&preDays>=preMax?" · Start the season to continue":"");
 }
 function renderMarketOfferNotice(){
   const notice=document.querySelector("#offer-notice");
@@ -408,10 +411,10 @@ function renderOfferInbox(focusId){
   document.querySelector("#offer-content").hidden=!realisticTransfers();
   document.querySelector("#offer-window").textContent=activeTransferWindow()?marketToday()+" · "+activeTransferWindow()+" window":"Offers arrive during open transfer windows.";
   const marketAdvance=document.querySelector("#offer-advance");
-  marketAdvance.hidden=activeTransferWindow()!=="summer"||!realisticTransfers();
+  marketAdvance.hidden=activeTransferWindow()!=="summer"||!atEnd||!realisticTransfers();
   const daysLeft=summerMarketMaxDays()-(transferMarketState.summerDays[seasonYear]??0);
   marketAdvance.disabled=daysLeft<=0;
-  marketAdvance.textContent=daysLeft<=0?"Window complete":"Advance summer market "+Math.min(3,daysLeft)+" days";
+  marketAdvance.textContent=daysLeft<=0?"Ready for kick-off":"Advance summer market "+Math.min(3,daysLeft)+" days";
   if(!realisticTransfers())return;
   const list=document.querySelector("#offer-list");
   const offers=transferMarketState.offers.slice().reverse().sort((a,b)=>Number(b.status==="pending")-Number(a.status==="pending"));
@@ -467,7 +470,7 @@ document.querySelector("#transfer-realism").addEventListener("change",event=>{
 });
 document.querySelector("#offer-pause").addEventListener("change",event=>{transferMarketState.pause=event.target.checked;storeSeason();});
 function advanceSummerMarket(){
-  if(activeTransferWindow()!=="summer")return;
+  if(activeTransferWindow()!=="summer"||!atEnd)return;
   const n=transferMarketState.summerDays[seasonYear]??0;if(n>=summerMarketMaxDays())return;
   transferMarketState.summerDays[seasonYear]=Math.min(summerMarketMaxDays(),n+3);
   runTransferMarket(true);storeSeason();showDate();

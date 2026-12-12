@@ -44,7 +44,7 @@ function calculatePlayerAge(birthDate, today) {
 
 function negotiationDate(window) {
   // The summer phase follows the final match, so use July for contract urgency.
-  return window === "summer" ? (seasonYear + 1) + "-07-01" : iso(simulationDate);
+  return window === "summer" ? marketToday() : iso(simulationDate);
 }
 
 async function openNegotiation(id) {
@@ -224,7 +224,7 @@ personalTerms.addEventListener("submit", event => {
   if (buyback) buyback.currentClubId = managedClubId;
   else snapshot.players.push(signing);
   negotiatedSignings.set(purchaseId, {
-    player, signedPlayerId:signing.id, valuationEur, fee:amount, window:negotiation.window, year:seasonYear, date:marketToday(), sequence:nextTransferDealSequence(), sellerClub:currentSeller,
+    player, signedPlayerId:signing.id, valuationEur, fee:amount, window:negotiation.window, year:marketWindowYear(), date:marketToday(), sequence:nextTransferDealSequence(), sellerClub:currentSeller,
     ...(buyback ? {buyback:true} : {}),
   });
   const rollbackLineup = reconcileSavedLineupForRosterChange();

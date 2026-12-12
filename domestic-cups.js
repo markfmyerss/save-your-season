@@ -211,17 +211,7 @@ function renderDomesticCups(key=cupKeys[0],year=null){
     for(const result of Object.values(state.matches))for(const event of result.events??[]){const p=event[field];if(!p||!event.team)continue;const k=event.team+":"+valuationKey(p.name),entry=counts.get(k)??{name:p.name,team:event.team,count:0};entry.count++;counts.set(k,entry);}
     const tbody=document.querySelector("#cup-"+kind);tbody.replaceChildren(...[...counts.values()].sort((a,b)=>b.count-a.count||a.name.localeCompare(b.name)).slice(0,10).map((p,i)=>{const tr=document.createElement("tr");setCells(tr,[i+1,p.name+" · "+p.team,p.count]);return tr;}));
   }
-  const stages=cupConfigs[key].stages.filter(stage=>state.fixtures.some(row=>row[5]===stage));
-  for(const stage of stages){
-    const section=document.createElement("details");section.className="transfer-log";section.open=stage===stages.at(-1);
-    const heading=document.createElement("summary");heading.textContent=cupStageNames[stage];section.append(heading);
-    const list=document.createElement("ol");list.className="cup-result-list";
-    for(const row of state.fixtures.filter(r=>r[5]===stage)){
-      const [,home,away,,id]=row,result=state.matches[id],li=document.createElement("li");
-      const match=document.createElement("div");match.className="cup-result-match";
-      match.append(transferDealClub(home,"home"));const score=document.createElement("strong");score.textContent=result?result.homeGoals+"–"+result.awayGoals:"v";match.append(score,transferDealClub(away,"away"));
-      const meta=document.createElement("small");meta.textContent=row[0]+(result?.real?" · Real":"")+(result&&cupMatchNote(row,result)?" · "+cupMatchNote(row,result):"");li.append(match,meta);list.append(li);
-    }
-    section.append(list);content.append(section);
-  }
+  const stages=cupConfigs[key].stages;
+  const first=stages.findIndex(stage=>state.fixtures.some(row=>row[5]===stage));
+  renderBrandedKnockoutBracket(content,state,stages.slice(Math.max(0,first)),cupStageNames,key);
 }

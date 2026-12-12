@@ -10,6 +10,7 @@ let lastOutgoingWindow;
 function activeTransferWindow() {
   if (atEnd) return careerComplete() ? null : "summer";
   const today = iso(simulationDate);
+  if(seasonOpening.inheritedSummerWindow&&!seasonOpening.inheritedSummerClosed&&today<=summerMarketEnd(seasonYear-1))return "summer";
   return today >= januaryOpening && today <= januaryClosing ? "january" : null;
 }
 
@@ -28,7 +29,7 @@ function signedDealForCareerPlayer(player) {
 }
 function signedInCurrentWindow(player) {
   const window=activeTransferWindow(),deal=window&&signedDealForCareerPlayer(player);
-  return Boolean(deal&&(deal.year??2026)===seasonYear&&deal.window===window);
+  return Boolean(deal&&(deal.year??2026)===marketWindowYear()&&deal.window===window);
 }
 function canDepart(player) {
   return player?.currentClubId === managedClubId && !signedInCurrentWindow(player) && !realWorldLoanInfo(player,managedClub) && managedPlayers().length > 11
@@ -271,7 +272,7 @@ function completeOutgoingTransfer({player,kind,window,fee,club,wageShare=null,of
   if (newClub) snapshot.clubs.push({id:clubId,name:club});
   roster?.push(arrival);
   player.currentClubId = clubId;
-  outgoingDeals.push({player,kind,window,fee,club,year:seasonYear,date:marketToday(),sequence:nextTransferDealSequence(),...(wageShare!=null?{wageShare}:{}),...(offerId?{offerId}:{})});
+  outgoingDeals.push({player,kind,window,fee,club,year:marketWindowYear(),date:marketToday(),sequence:nextTransferDealSequence(),...(wageShare!=null?{wageShare}:{}),...(offerId?{offerId}:{})});
   if (kind === "sale") budget = Math.round((budget + fee) * 1e6) / 1e6;
   const rollbackLineup = reconcileSavedLineupForRosterChange();
   if (!(offerId?storeSeason():autosaveCareerChange())) {

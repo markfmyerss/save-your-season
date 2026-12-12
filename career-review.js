@@ -88,7 +88,7 @@ function careerHighlights(seasons, data) {
   const signings = [...negotiatedSignings.values()].filter(deal => deal.year !== finalSeasonYear || deal.window !== "summer")
     .map(deal => {
       const year = deal.year ?? 2026;
-      const start = deal.date ?? (deal.window === "summer" ? year + 1 + "-06-01" : year + 1 + "-01-01");
+      const start = deal.date ?? (deal.window === "summer" ? year + 1 + "-07-01" : year + 1 + "-01-01");
       const played = (appearances.get(reviewPlayerKey(deal.player.name)) ?? []).filter(game => game.date >= start);
       return {...deal, played:played.length, contributions:played.reduce((sum, game) => sum + game.contributions, 0)};
     }).sort((a, b) => b.contributions - a.contributions || b.played - a.played || a.fee - b.fee
