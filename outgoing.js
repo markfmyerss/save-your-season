@@ -179,7 +179,7 @@ function renderSquadFinancial() {
   document.querySelector("#squad-payroll").textContent = financials.some(player => player.wage === null)
     ? "Loading weekly squad wages…" : "Squad wages · " + weeklyWageText(payroll) + " per week";
   const expiryNote = document.querySelector("#squad-expiries");
-  const expiring = seasonYear === 2026 && atEnd ? expiringManagedPlayers(nextSeasonKickoff) : [];
+  const expiring = seasonYear < finalSeasonYear && atEnd ? expiringManagedPlayers(nextSeasonKickoff) : [];
   expiryNote.hidden = !expiring.length;
   if (expiring.length) expiryNote.textContent = "Contracts ending before next season · " + expiring.map(player => player.name).join(", ");
   const rows = financials.map(({player, profile, waiting, contract, wage, wageSource, wageAgreed}) => {
@@ -300,13 +300,13 @@ function completeOutgoingTransfer({player,kind,window,fee,club,wageShare=null,of
 }
 
 function returnJanuaryLoans() {
-  returnWindowLoans("january");
+  returnWindowLoans("january",seasonYear);
 }
 
-function returnWindowLoans(window) {
+function returnWindowLoans(window,year=seasonYear) {
   let returned = false;
   for (const deal of outgoingDeals) {
-    if (deal.kind !== "loan" || deal.window !== window || deal.returned) continue;
+    if (deal.kind !== "loan" || deal.window !== window || (deal.year??2026)!==year || deal.returned) continue;
     const roster = careerRosters[deal.club]??marketExternalRoster(deal.club);
     const index = roster?.findIndex(player => player.id === deal.player.id) ?? -1;
     if (index >= 0) roster.splice(index,1);

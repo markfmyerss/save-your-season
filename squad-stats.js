@@ -86,7 +86,7 @@ function statsForSquad(real, archive = null) {
     if (realIds.size === 1) rows.get(player.id).real = real.totals.get(realIds.values().next().value);
   }
 
-  const matches = archive ? archive.matches.map(match => ({events:archivedMatchEvents(match)})) : reports.values();
+  const matches = archive ? archive.matches.map(match => ({events:archivedMatchEvents(match,archive)})) : reports.values();
   for (const {events = []} of matches) {
     for (const {team, scorer, assist} of events) {
       addSimStat(team, scorer, 0);
@@ -107,11 +107,10 @@ async function renderSquadStats() {
   const status = document.querySelector("#squad-stats-status");
   const body = document.querySelector("#squad-stats-rows");
   const hash = location.hash;
-  const archive = previousSeasonArchive && Number(hash.split("/")[2]) === previousSeasonArchive.year
-    ? previousSeasonArchive : null;
+  const archive = archiveForYear(Number(hash.split("/")[2]));
   const realFixtures = archive?.realResults ?? seasonRealResults;
   const count = realFixtures.length;
-  showHistorySeason("stats", previousSeasonArchive, Boolean(archive));
+  showHistorySeason("stats", previousSeasonArchive, archive?.year);
   if (archive) document.querySelector("#squad-player-count").textContent = archive.squad.length + " players";
   let data;
   if (count) {
@@ -210,7 +209,7 @@ function renderLeagueLeaderboard(body, totals, field, emptyMessage) {
 
 async function renderLeagueLeaders(showingPrevious) {
   const hash = location.hash;
-  const archive = showingPrevious ? previousSeasonArchive : null;
+  const archive = showingPrevious ? archiveForYear(showingPrevious) : null;
   const realFixtures = archive?.realResults ?? (showingPrevious ? [] : seasonRealResults);
   const status = document.querySelector("#league-leaders-status");
   const unavailable = showingPrevious && !archive;
@@ -225,10 +224,10 @@ async function renderLeagueLeaders(showingPrevious) {
     if (location.hash !== hash) return;
   }
   const real = realStatsForSave(data, realFixtures);
-  const matches = archive ? archive.matches.map(match => ({events:archivedMatchEvents(match)}))
+  const matches = archive ? archive.matches.map(match => ({events:archivedMatchEvents(match,archive)}))
     : unavailable ? [] : reports.values();
   const totals = leagueStatTotals(real, matches);
-  status.textContent = careerSeasonLabel(showingPrevious ? seasonYear - 1 : seasonYear)
+  status.textContent = careerSeasonLabel(showingPrevious || seasonYear)
     + (unavailable ? " · This save rolled over before match history was recorded."
       : real.covered < realFixtures.length ? " · Starting player records are incomplete. Some totals may be low."
       : " · Top 10 ranks");

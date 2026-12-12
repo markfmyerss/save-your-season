@@ -39,6 +39,41 @@ function seasonEntries(value) {
   );
 }
 
+// Intern report player snapshots to keep three-season careers within browser
+// storage limits. Historical reports retain the exact player data used at kick-off.
+function compactCareerLeague(league){
+  const players=[],indices=new Map();
+  const intern=player=>{if(player==null)return null;const key=JSON.stringify(player);if(!indices.has(key)){indices.set(key,players.length);players.push(player);}return indices.get(key);};
+  const report=entry=>{
+    const [id,value]=entry;
+    const encodeSubs=subs=>subs?.map(sub=>({...sub,in:intern(sub.in),out:intern(sub.out)}));
+    const encodeSheet=sheet=>sheet?{...sheet,...(sheet.subs?{subs:encodeSubs(sheet.subs)}:{})}:sheet;
+    return [id,{...value,...(value.lineups?{lineups:value.lineups.map(([club,lineup])=>[club,lineup.map(intern)])}:{}),
+      ...(value.lineup?{lineup:value.lineup.map(intern)}:{}),
+      ...(value.subs?{subs:encodeSubs(value.subs)}:{}),
+      ...(value.teamSheets?{teamSheets:Object.fromEntries(Object.entries(value.teamSheets).map(([club,sheet])=>[club,encodeSheet(sheet)]))}:{}),
+      ...(value.teamSheet?{teamSheet:encodeSheet(value.teamSheet)}:{}),
+      ...(value.events?{events:value.events.map(e=>({...e,scorer:intern(e.scorer),assist:intern(e.assist)}))}:{})}];
+  };
+  const reports=league.reports.map(report),results=league.results.map(report);
+  return {...league,reports,results,reportPlayers:players};
+}
+function expandCareerLeague(league){
+  if(!Array.isArray(league.reportPlayers))return league;
+  const player=index=>index==null?null:league.reportPlayers[index];
+  const report=([id,value])=>{
+    const decodeSubs=subs=>subs?.map(sub=>({...sub,in:player(sub.in),out:player(sub.out)}));
+    const decodeSheet=sheet=>sheet?{...sheet,...(sheet.subs?{subs:decodeSubs(sheet.subs)}:{})}:sheet;
+    return [id,{...value,...(value.lineups?{lineups:value.lineups.map(([club,lineup])=>[club,lineup.map(player)])}:{}),
+      ...(value.lineup?{lineup:value.lineup.map(player)}:{}),
+      ...(value.subs?{subs:decodeSubs(value.subs)}:{}),
+      ...(value.teamSheets?{teamSheets:Object.fromEntries(Object.entries(value.teamSheets).map(([club,sheet])=>[club,decodeSheet(sheet)]))}:{}),
+      ...(value.teamSheet?{teamSheet:decodeSheet(value.teamSheet)}:{}),
+      ...(value.events?{events:value.events.map(e=>({...e,scorer:player(e.scorer),assist:player(e.assist)}))}:{})}];
+  };
+  const expanded={...league,reports:league.reports.map(report),results:league.results.map(report)};delete expanded.reportPlayers;return expanded;
+}
+
 function parseSeasonSave(raw) {
   const save = JSON.parse(raw);
   const {opening, clock, league, transfers, teamSheet} = save;
@@ -58,5 +93,6 @@ function parseSeasonSave(raw) {
     || !transfers.rosters || !Array.isArray(teamSheet.order) || typeof teamSheet.formation !== "string") {
     throw new Error("Invalid season save");
   }
+  save.league=expandCareerLeague(league);
   return save;
 }

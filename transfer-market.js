@@ -17,8 +17,9 @@ const premierMarketPlayers = Object.entries(leagueRosters)
   .flatMap(([club, roster]) => roster.map(player => ({...player, club, league:domesticLeague(club)})))
   .map((player, index) => ({...player, marketId:String(index + 1)}))
   .filter(player => !inactiveYouthKeys.has(JSON.stringify([player.club, player.name])) && !replacedByLoanReturn(player));
-const promotedMarketPlayers = promotedClubs.flatMap(club => (isLaLigaCareer ? laLigaPromotionRosters : promotionRosters)[club]
-  .map(player => ({...player, club, league:careerLeagueName, marketId:player.id}))
+const historicalPromotionClubs=[...new Set([...promotedClubs,...(seasonOpening.firstPromoted??[])])];
+const promotedMarketPlayers = historicalPromotionClubs.flatMap(club => ((isLaLigaCareer ? laLigaPromotionRosters : promotionRosters)[club]??[])
+  .map(player => ({...player, club, league:relegatedClubs.includes(club)?careerSecondTier:careerLeagueName, marketId:player.id}))
   .filter(player => !expiredRealWorldLoan(player) && !replacedByLoanReturn(player)));
 const specificPositions = {
   CB:["Centre-back", "DEF"], LB:["Left-back", "DEF"], RB:["Right-back", "DEF"],

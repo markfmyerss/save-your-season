@@ -56,7 +56,7 @@ function storeSeason(rollover = {}) {
         otherMatches, nextUnitedFixture: nextManagedFixture?.date,
         active,
       },
-      league: rollover.league ?? {standings: [...standings], results: [...results], reports: [...reports]},
+      league: compactCareerLeague(rollover.league ?? {standings: [...standings], results: [...results], reports: [...reports]}),
       transfers: {
         budget: rollover.budget ?? budget, plan: rollover.plan ?? budgetPlan, players: rollover.players ?? snapshot.players, clubs: rollover.clubs ?? snapshot.clubs, rosters: rollover.rosters ?? careerRosters,
         outgoing: outgoingDeals, signings: [...negotiatedSignings], market:transferMarketState, valuations:careerValuationState,

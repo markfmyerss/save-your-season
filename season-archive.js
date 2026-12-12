@@ -25,34 +25,42 @@ function archiveCompletedSeason() {
     const signing = negotiatedSignings.get(player.id.replace(/^market-signing-/, ""));
     return signing?.year !== seasonYear || signing?.window !== "summer";
   }).map(({id, name}) => ({id, name}));
-  return {year:seasonYear, ...Object.fromEntries(europeanKeys.map(key=>[key,seasonOpening[key]])), realResults:seasonRealResults, players, matches, squad};
+  return {year:seasonYear, table:rankedStandings().map(({club,played,wins,draws,losses,gf,ga,points})=>[club,played,wins,draws,losses,gf,ga,points]), ...(previousSeasonArchive?{prior:{...previousSeasonArchive,table:previousSeasonArchive.table??seasonOpening.ratingTable}}:{}), ...Object.fromEntries(europeanKeys.map(key=>[key,seasonOpening[key]])), realResults:seasonRealResults, players, matches, squad};
 }
 
 const previousSeasonArchive = restoredSeason?.archive ?? null;
-const archivedReports = new Map((previousSeasonArchive?.matches ?? []).map(match => [match[0], match]));
-const archivedRealReports = realMatchReports(previousSeasonArchive?.realResults ?? []);
+const careerArchives=new Map();
+for(let archive=previousSeasonArchive;archive;archive=archive.prior)careerArchives.set(archive.year,archive);
+const archiveForYear=year=>careerArchives.get(Number(year))??null;
+const historyTable=year=>archiveForYear(year)?.table??(Number(year)===seasonYear-1?seasonOpening.ratingTable:null);
+const historyYears=()=>[...new Set([...careerArchives.keys(),...(seasonOpening.ratingTable?[seasonYear-1]:[])])].sort((a,b)=>b-a);
+const archivedReportsFor=year=>new Map((archiveForYear(year)?.matches??[]).map(match=>[match[0],match]));
+const archivedRealReportsFor=year=>realMatchReports(archiveForYear(year)?.realResults??[]);
+const archivedReports = archivedReportsFor(seasonYear-1);
+const archivedRealReports = archivedRealReportsFor(seasonYear-1);
 
-function archivedPlayer(index) {
+function archivedPlayer(index,archive=previousSeasonArchive) {
   if (index === null) return null;
-  const [id, name] = previousSeasonArchive.players[index];
+  const [id, name] = archive.players[index];
   return {id, name};
 }
 
-function archivedMatchEvents(match) {
+function archivedMatchEvents(match,archive=previousSeasonArchive) {
   return match[3].map(([team, scorer, assist, minute, clock]) => ({
-    team, scorer:archivedPlayer(scorer), assist:archivedPlayer(assist), minute, clock,
+    team, scorer:archivedPlayer(scorer,archive), assist:archivedPlayer(assist,archive), minute, clock,
   }));
 }
 
-function archivedMatchReport(id) {
-  const match = archivedReports.get(id);
-  if (!match) return archivedRealReports.get(id);
+function archivedMatchReport(id,year=seasonYear-1) {
+  const archive=archiveForYear(year);
+  const match = archivedReportsFor(year).get(id);
+  if (!match) return archivedRealReportsFor(year).get(id);
   const [, date, label, , sheets] = match;
-  const lineups = sheets.map(([club, lineup]) => [club, lineup.map(archivedPlayer)]);
+  const lineups = sheets.map(([club, lineup]) => [club, lineup.map(index=>archivedPlayer(index,archive))]);
   const teamSheets = Object.fromEntries(sheets.map(([club, , formation, subs]) => [club, {
     formation, subs:subs.map(([incoming, outgoing, minute]) => ({
-      in:archivedPlayer(incoming), out:archivedPlayer(outgoing), minute,
+      in:archivedPlayer(incoming,archive), out:archivedPlayer(outgoing,archive), minute,
     })),
   }]));
-  return {date, label, events:archivedMatchEvents(match), lineups, teamSheets};
+  return {date, label, events:archivedMatchEvents(match,archive), lineups, teamSheets};
 }

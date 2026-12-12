@@ -17,7 +17,7 @@ if (!Object.hasOwn(seasonOpening, "cpuRosters")) {
     && current.matchCount <= seasonOpening.realResults.length ? current : null;
 }
 const seasonYear = seasonOpening.year ?? 2026;
-const finalSeasonYear = 2027;
+const finalSeasonYear = 2028;
 const {opening:januaryOpening, closing:januaryClosing} = winterTransferWindow(seasonYear, isLaLigaCareer);
 const nextSeasonButtons = document.querySelectorAll("[data-next-season]");
 const seasonPlayerValues = new Map(seasonOpening.playerValues ?? simulationPlayerValues);
@@ -718,8 +718,8 @@ function advanceSeason() {
   if (iso(simulationDate) >= lastFixtureDate) {
     atEnd = true;
     returnJanuaryLoans();
-    if (careerComplete()) returnWindowLoans("summer");
-    else budget = budgetPlan.summer;
+    returnWindowLoans("summer",seasonYear-1);
+    if(!careerComplete()){budget=budgetPlan.summer;seasonOpening.summerWindowOpened=true;}
     if(!careerComplete())settleStartingLoans();
     applySeasonValuations();
     if(!careerComplete())runTransferMarket(true);
@@ -789,9 +789,9 @@ function updateTransfers() {
   windowLink.hidden = !open || window==="summer";
   windowLink.classList.toggle("primary", atEnd);
   windowLink.textContent = window === "summer" ? "Summer transfers" : "January transfers";
-  const readyForRollover = atEnd && seasonYear === 2026;
+  const readyForRollover = atEnd && seasonYear < finalSeasonYear;
   const managedClubRelegated = readyForRollover && rankedStandings().slice(-3).some(row => row.club === managedClub);
-  for (const button of nextSeasonButtons) button.hidden = !readyForRollover || managedClubRelegated;
+  for (const button of nextSeasonButtons) {button.hidden = !readyForRollover || managedClubRelegated;if(button.id!=="calendar-finish-summer")button.textContent="Finish summer and start "+careerSeasonLabel(seasonYear+1);}
   for (const notice of document.querySelectorAll(".relegation-notice")) {
     notice.hidden = !managedClubRelegated;
     notice.textContent = managedClubRelegated
@@ -838,55 +838,47 @@ function careerSeasonLabel(year) {
   return year + "/" + String(year + 1).slice(-2);
 }
 
-function showHistorySeason(view, previousAvailable, showingPrevious) {
-  const current = document.querySelector("#" + view + "-current-season");
-  const previous = document.querySelector("#" + view + "-previous-season");
-  current.parentElement.hidden = !previousAvailable;
-  current.textContent = careerSeasonLabel(seasonYear);
-  const selected = showingPrevious ? previous : current;
-  const unselected = showingPrevious ? current : previous;
-  selected.setAttribute("aria-current", "page");
-  unselected.removeAttribute("aria-current");
+function showHistorySeason(view, previousAvailable, selectedYear) {
+  const current=document.querySelector("#"+view+"-current-season"),previous=document.querySelector("#"+view+"-previous-season");
+  const nav=current.parentElement;
+  const years=historyYears().filter(year=>view!=="stats"||archiveForYear(year));
+  nav.hidden=!years.length;
+  const base=view==="stats"?"#squad/stats":current.href.split("#")[1]?.startsWith("table/leaders")?"#table/leaders":"#table";
+  current.textContent=careerSeasonLabel(seasonYear);current.href=base;
+  current.toggleAttribute("aria-current",!selectedYear);if(!selectedYear)current.setAttribute("aria-current","page");
+  for(const other of nav.querySelectorAll("[data-extra-history]"))other.remove();
+  previous.hidden=!years.length;
+  years.forEach((year,i)=>{
+    const link=i===0?previous:document.createElement("a");
+    link.className="button";link.href=base+"/"+year;link.textContent=careerSeasonLabel(year);
+    if(Number(selectedYear)===year)link.setAttribute("aria-current","page");else link.removeAttribute("aria-current");
+    if(i>0){link.dataset.extraHistory="";nav.append(link);}
+  });
 }
-
-function renderLeagueView(leaders, showingPrevious) {
-  const previousSuffix = "/" + (seasonYear - 1);
-  const tableTab = document.querySelector("#league-table-tab");
-  const leadersTab = document.querySelector("#league-leaders-tab");
-  tableTab.href = "#table" + (showingPrevious ? previousSuffix : "");
-  leadersTab.href = "#table/leaders" + (showingPrevious ? previousSuffix : "");
-  (leaders ? leadersTab : tableTab).setAttribute("aria-current", "page");
-  (leaders ? tableTab : leadersTab).removeAttribute("aria-current");
-  const seasonRoute = leaders ? "#table/leaders" : "#table";
-  document.querySelector("#table-current-season").href = seasonRoute;
-  document.querySelector("#table-previous-season").href = seasonRoute + previousSuffix;
-  showHistorySeason("table", seasonOpening.ratingTable, showingPrevious);
-  document.querySelector("#league-table-content").hidden = leaders;
-  document.querySelector("#league-leaders").hidden = !leaders;
-  if (leaders) renderLeagueLeaders(showingPrevious);
-  else renderLeagueTableView(showingPrevious);
+function renderLeagueView(leaders, historyYear) {
+  const suffix=historyYear?"/"+historyYear:"";
+  const tableTab=document.querySelector("#league-table-tab"),leadersTab=document.querySelector("#league-leaders-tab");
+  tableTab.href="#table"+suffix;leadersTab.href="#table/leaders"+suffix;
+  (leaders?leadersTab:tableTab).setAttribute("aria-current","page");
+  (leaders?tableTab:leadersTab).removeAttribute("aria-current");
+  document.querySelector("#table-current-season").href=leaders?"#table/leaders":"#table";
+  showHistorySeason("table",historyYears().length,historyYear);
+  document.querySelector("#league-table-content").hidden=leaders;
+  document.querySelector("#league-leaders").hidden=!leaders;
+  if(leaders)renderLeagueLeaders(historyYear);else renderLeagueTableView(historyYear);
 }
-
-function renderLeagueTableView(showingPrevious) {
-  const archiveYear = showingPrevious ? previousSeasonArchive?.year : null;
-  const oldTable = showingPrevious ? seasonOpening.ratingTable.map(([club, played, wins, draws, losses, gf, ga, points]) =>
-    ({club, played, wins, draws, losses, gf, ga, points})) : null;
-  if (oldTable && !isLaLigaCareer) oldTable.sort(compareStanding);
-  renderStandings(oldTable ?? rankedStandings());
-  const oldMatches = archiveYear ? [...archivedReports.values()] : [];
-  document.querySelector("#league-results").replaceChildren(...(showingPrevious
-    ? oldMatches.slice(-12).reverse().map(([id, date, label]) => matchReportLink(id, label, archiveYear, date)) : recent));
-  simulatedOptions.replaceChildren(...(showingPrevious
-    ? oldMatches.slice().reverse().map(([id, date, label]) => reportOption(id + "/" + archiveYear, date, label))
-    : [...reports].reverse().map(([id, report]) => reportOption(id, report.date, report.label))));
-  const played = showingPrevious ? archivedRealReports : realReports;
-  document.querySelector("#real-report-options").replaceChildren(...[...played].reverse().map(([id, report]) =>
-    reportOption(archiveYear ? id + "/" + archiveYear : id, report.date, report.label)));
-  document.querySelector("#table-season-note").textContent = !showingPrevious ? "Updates after each simulated result."
-    : archiveYear ? "2026/27 final standings"
-    : "2026/27 final standings · This save rolled over before match history was recorded.";
-  reportPicker.disabled = showingPrevious && !archiveYear;
-  reportPicker.value = "";
+function renderLeagueTableView(historyYear) {
+  const archive=historyYear?archiveForYear(historyYear):null;
+  const oldTable=historyYear?historyTable(historyYear)?.map(([club,played,wins,draws,losses,gf,ga,points])=>({club,played,wins,draws,losses,gf,ga,points})):null;
+  if(oldTable&&!isLaLigaCareer)oldTable.sort(compareStanding);
+  renderStandings(oldTable??rankedStandings());
+  const oldMatches=archive?.matches??[];
+  document.querySelector("#league-results").replaceChildren(...(historyYear?oldMatches.slice(-12).reverse().map(([id,date,label])=>matchReportLink(id,label,historyYear,date)):recent));
+  simulatedOptions.replaceChildren(...(historyYear?oldMatches.slice().reverse().map(([id,date,label])=>reportOption(id+"/"+historyYear,date,label)):[...reports].reverse().map(([id,report])=>reportOption(id,report.date,report.label))));
+  const played=historyYear?archivedRealReportsFor(historyYear):realReports;
+  document.querySelector("#real-report-options").replaceChildren(...[...played].reverse().map(([id,report])=>reportOption(historyYear?id+"/"+historyYear:id,report.date,report.label)));
+  document.querySelector("#table-season-note").textContent=!historyYear?"Updates after each simulated result.":careerSeasonLabel(historyYear)+" final standings"+(archive?"":" · Match history unavailable.");
+  reportPicker.disabled=Boolean(historyYear&&!archive);reportPicker.value="";
 }
 
 reportPicker.addEventListener("change", () => {
@@ -909,8 +901,8 @@ async function route() {
     else link.removeAttribute("aria-current");
   }
   const leaders = selected === "table" && id === "leaders";
-  const previousTable = selected === "table" && Number(leaders ? playerId : id) === seasonYear - 1
-    && Boolean(seasonOpening.ratingTable);
+  const requestedTableYear=Number(leaders?playerId:id);
+  const previousTable=selected==="table"&&historyYears().includes(requestedTableYear)?requestedTableYear:null;
   if (selected !== "calendar" && selected !== "table" || previousTable) pause();
   if(selected==="calendar"&&!teamSheetHasDraft())lineupDraftWarning.hidden=true;
   if(selected==="calendar"&&activeTransferWindow()==="summer")showDate();
@@ -920,7 +912,7 @@ async function route() {
   if (selected === "review") renderCareerReview();
   if (selected === "team-sheet") render();
   if (selected === "table") renderLeagueView(leaders, previousTable);
-  if (selected === "champions") renderChampions(id==="2026" && seasonYear===2027,candidate);
+  if (selected === "champions") renderChampions(archiveForYear(Number(id))?Number(id):null,candidate);
   if (selected === "offers") {renderOfferInbox(id?decodeURIComponent(id):null);return;}
   if (selected === "deals") {
     renderTransferDeals();
@@ -928,12 +920,12 @@ async function route() {
     return;
   }
   if (selected === "report") {
-    const historic = Number(playerId) === previousSeasonArchive?.year;
+    const historic = Boolean(archiveForYear(Number(playerId)));
     const back = document.querySelector("#report-back");
     const fromReview = from === "review" && careerComplete();
     back.href = fromReview ? "#review" : historic ? "#table/" + playerId : "#table";
     back.textContent = fromReview ? "Back to career review" : "Back to league table";
-    renderReport(historic ? archivedMatchReport(id) : reports.get(id) ?? realReports.get(id));
+    renderReport(historic ? archivedMatchReport(id,Number(playerId)) : reports.get(id) ?? realReports.get(id));
   }
 
   const squad = selected === "squad" ? squadView(id) : null;
@@ -1011,7 +1003,7 @@ function showRolloverStatus(message) {
 }
 
 async function finishSummerWindow() {
-  if (!atEnd || seasonYear !== 2026 || preparingSeasonRollover) return;
+  if (!atEnd || seasonYear >= finalSeasonYear || preparingSeasonRollover) return;
   const ranked = rankedStandings();
   const relegated = ranked.slice(-3).map(({club}) => club);
   if (relegated.includes(managedClub)) return;
@@ -1030,8 +1022,9 @@ async function finishSummerWindow() {
   settleStartingLoans();
   const releases = expiringManagedPlayers(startDate);
   const loans = [];
-  const promotionAdds = isLaLigaCareer ? laLigaPromotionRosters : promotionRosters;
-  const rosters = {...careerRosters, ...promotionAdds};
+  const promotionAdds = seasonYear===2026?(isLaLigaCareer ? laLigaPromotionRosters : promotionRosters):{};
+  const rosters = {...careerRosters};
+  for(const [club,baseline] of Object.entries(promotionAdds))rosters[club]=transferMarketState.externalRosters[club]?.length>=11?transferMarketState.externalRosters[club]:baseline;
   // Newly promoted clubs may contain opening loans too; their known returns are already recorded.
   for(const returned of seasonOpening.loanReturns??[]){
     const borrower=returned.realLoanBorrower,club=returned.club;
@@ -1055,8 +1048,8 @@ async function finishSummerWindow() {
     managedReturns.length ? "Returning from loan: " + managedReturns.map(player => player.name).join(", ") : "",
   ].filter(Boolean);
   const warning = departures.length ? "\n\n" + departures.join("\n") : "";
-  if (!window.confirm("Close the summer 2027 window and start 2027/28?" + warning)) return;
-  const promoted = isLaLigaCareer ? Object.keys(laLigaPromotionRosters) : fixedPromotions;
+  if (!window.confirm("Close the summer "+(seasonYear+1)+" window and start "+careerSeasonLabel(seasonYear+1)+"?" + warning)) return;
+  const promoted = seasonYear===2026?(isLaLigaCareer?Object.keys(laLigaPromotionRosters):fixedPromotions):(seasonOpening.firstRelegated??seasonOpening.relegated);
   const clubs = [...ranked.slice(0, -3).map(({club}) => club), ...promoted];
   const ratingTable = ranked.map(({club, played, wins, draws, losses, gf, ga, points}) =>
     [club, played, wins, draws, losses, gf, ga, points]);
@@ -1065,7 +1058,7 @@ async function finishSummerWindow() {
   const followOnBudgets = calculateFollowOnBudgets(ratingTable, true, promoted, relegated);
   const plan = budgetPlan.mode === "custom" ? budgetPlan : realisticPlan(new Map(followOnBudgets));
   const lineupReferences = rolloverLineupReferences(clubs);
-  const opening = {...seasonOpening, ...nextEuropeanSeasons(ranked), lineupReferences, year:2027, startDate, fixtures, table, ratingTable, followOnBudgets, promoted, relegated, realResults:[], behind:false, rescheduledFixtures:[]};
+  const opening = {...seasonOpening, ...nextEuropeanSeasons(ranked), lineupReferences, year:seasonYear+1, startDate, fixtures, table, ratingTable, followOnBudgets, promoted, relegated, firstPromoted:seasonOpening.firstPromoted??(seasonYear===2026?promoted:seasonOpening.promoted), firstRelegated:seasonOpening.firstRelegated??(seasonYear===2026?relegated:seasonOpening.relegated), summerWindowOpened:false, realResults:[], behind:false, rescheduledFixtures:[]};
   const clock = {date:startDate, atEnd:false, otherMatches:fixtures.filter(fixture =>
     fixture[0] === startDate && !isManagedFixture(fixture)), nextUnitedFixture:startDate};
   const league = {standings:table.map(([club]) => [club, {club, played:0, wins:0, draws:0, losses:0, gf:0, ga:0, points:0}]),
@@ -1103,13 +1096,13 @@ function initializeSeason() {
   if (seasonOpening.ratingTable) {
     const previous = seasonOpening.ratingTable.find(([club]) => club === managedClub);
     document.querySelector("#previous-season-summary").textContent =
-      "2026/27 final record · " + previous[2] + " wins, " + previous[3] + " draws, " + previous[4] + " losses · " + previous[7] + " pts";
+      careerSeasonLabel(seasonYear-1)+" final record · " + previous[2] + " wins, " + previous[3] + " draws, " + previous[4] + " losses · " + previous[7] + " pts";
   }
   const startingRank = renderStandings();
   const finals = seasonRealResults.length + " real results loaded";
   const rescheduled = seasonOpening.rescheduledFixtures?.length ?? 0;
   document.querySelector("#start-snapshot").textContent = seasonYear > 2026
-    ? "Generated 2027/28 fixtures" + (seasonOpening.promoted ? " · Promoted " + seasonOpening.promoted.join(", ") : "")
+    ? "Generated "+careerSeasonLabel(seasonYear)+" fixtures" + (seasonOpening.promoted ? " · Promoted " + seasonOpening.promoted.join(", ") : "")
     : seasonOpening.behind
     ? "Latest available start · " + finals + ". An earlier fixture still has no confirmed result."
     : "Live start · " + finals + (latestResultDate
@@ -1144,12 +1137,19 @@ function initializeSeason() {
     pause();
   }
   const migratedMarketClock=migrateSummerMarketClock();
+  // A previously completed 2027/28 save can enter the new summer window.
+  const reopenedSummer=atEnd&&seasonYear===2027&&!seasonOpening.summerWindowOpened;
+  if(reopenedSummer){
+    budget=budgetPlan.summer;
+    returnJanuaryLoans();returnWindowLoans("summer",2026);
+    seasonOpening.summerWindowOpened=true;
+  }
   const migratedLoans=(seasonYear>2026||atEnd)&&settleStartingLoans();
   if(seasonOpening.loanReturns?.length)syncRealLoanMarketRecords();
   const migratedValuationReview=atEnd&&applySeasonValuations();
   if(realisticTransfers()&&activeTransferWindow())runTransferMarket();
   showDate();
-  if(migratedValuationReview||migratedLoans||(restoredSeason&&migratedMarketClock))storeSeason();
+  if(reopenedSummer||migratedValuationReview||migratedLoans||(restoredSeason&&migratedMarketClock))storeSeason();
   const currentFixture = active?.fixture ?? fixtures.find(fixture => fixture.date === iso(simulationDate) && results.has(fixture.date));
   if (currentFixture) selectFixture(currentFixture);
   route();

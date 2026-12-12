@@ -157,14 +157,10 @@ function reviewMatchList(season) {
 }
 
 async function renderCareerReview() {
-  const archive = previousSeasonArchive;
-  const pastTable = (seasonOpening.ratingTable ?? []).map(([club, played, wins, draws, losses, gf, ga, points]) =>
-    ({club, played, wins, draws, losses, gf, ga, points}));
-  const seasons = [
-    reviewSeason(seasonYear - 1, pastTable, archive?.realResults ?? [],
-      [...archivedReports.keys()].map(id => [id, archivedMatchReport(id)]), Boolean(archive)),
-    reviewSeason(seasonYear, rankedStandings(), seasonRealResults, reports, true),
-  ];
+  const seasons=[...historyYears().sort((a,b)=>a-b).map(year=>{
+    const archive=archiveForYear(year),table=(historyTable(year)??[]).map(([club,played,wins,draws,losses,gf,ga,points])=>({club,played,wins,draws,losses,gf,ga,points}));
+    return reviewSeason(year,table,archive?.realResults??[],[...archivedReportsFor(year).keys()].map(id=>[id,archivedMatchReport(id,year)]),Boolean(archive));
+  }),reviewSeason(seasonYear,rankedStandings(),seasonRealResults,reports,true)];
   const total = seasons.reduce((combined, {record}) => {
     if (record) for (const key of Object.keys(combined)) combined[key] += record[key];
     return combined;

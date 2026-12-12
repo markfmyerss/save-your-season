@@ -16,6 +16,8 @@ const europeanCompetitions = {
     nextDates:["2027-10-14","2027-10-21","2027-11-04","2027-11-25","2027-12-09","2027-12-16"]},
 };
 const europeanKeys=Object.keys(europeanCompetitions);
+function shiftEuropeanDate(date,weeks){const next=new Date(date+"T00:00:00Z");next.setUTCDate(next.getUTCDate()+weeks*7);return next.toISOString().slice(0,10);}
+for(const config of Object.values(europeanCompetitions))config.dates[2028]=Object.fromEntries(Object.entries(config.dates[2027]).map(([stage,dates])=>[stage,dates.map(d=>shiftEuropeanDate(d,52))]));
 const europeanClubData=Object.assign({},...Object.values(europeanCompetitions).map(c=>c.data.clubs));
 const europeanFixtures=opening=>europeanKeys.flatMap(key=>opening[key]?.fixtures??[]);
 const europeanCompetitionOf=state=>state.competition??"champions";
@@ -46,7 +48,9 @@ function newChampionsSeason(start,competition="champions") {
 // title holders take priority, with no club appearing in two European competitions.
 function nextEuropeanSeasons(ranked) {
   const domestic=new Set(ranked.map(row=>row.club));
-  const eligibility=Object.fromEntries(europeanKeys.map(key=>[key,Object.keys(europeanCompetitions[key].data.clubs).filter(club=>domestic.has(club))]));
+  const originalDomestic=new Set(careerLeagueData.table.map(([club])=>club));
+  const eligibility=Object.fromEntries(europeanKeys.map(key=>[key,Object.keys(europeanCompetitions[key].data.clubs).filter(club=>originalDomestic.has(club))]));
+  const nextYear=seasonYear+1;
   const assigned=new Set();
   const result={};
   for(const key of europeanKeys){
@@ -59,8 +63,8 @@ function nextEuropeanSeasons(ranked) {
     const previous=newChampionsSeason("1900-01-01",key);
     const sourceDates=[...new Set(previous.fixtures.map(r=>r[0]))].sort();
     if(sourceDates.length!==config.nextDates.length)throw Error("European season calendar mismatch: "+key);
-    const dateMap=new Map(sourceDates.map((date,i)=>[date,config.nextDates[i]]));
-    result[key]={year:2027,competition:key,clubs:previous.clubs.map(club=>replacements.get(club)??club),matches:{},ties:{},winner:null,
+    const dateMap=new Map(sourceDates.map((date,i)=>[date,shiftEuropeanDate(config.nextDates[i],52*(nextYear-2027))]));
+    result[key]={year:nextYear,competition:key,clubs:previous.clubs.map(club=>replacements.get(club)??club),matches:{},ties:{},winner:null,
       fixtures:previous.fixtures.map(([date,home,away,,id])=>championsRow(dateMap.get(date),replacements.get(home)??home,replacements.get(away)??away,"next-"+id,"league",null,0,key))};
   }
   return result;
@@ -160,17 +164,18 @@ function championsManagedResult(row,result) {
 }
 function renderChampions(previous=false,competition="champions") {
   const config=europeanCompetitions[competition];
-  const state=previous?previousSeasonArchive?.[competition]:seasonOpening[competition];
+  const state=previous?archiveForYear(previous)?.[competition]:seasonOpening[competition];
   document.querySelector("#champions-title").textContent="UEFA "+config.label;
   for(const tab of document.querySelectorAll("[data-european-competition]")){
     if(tab.dataset.europeanCompetition===competition)tab.setAttribute("aria-current","page");else tab.removeAttribute("aria-current");
-    tab.href="#"+tab.dataset.europeanCompetition+(previous?"/2026":"");
+    tab.href="#"+tab.dataset.europeanCompetition+(previous?"/"+previous:"");
   }
   const status=document.querySelector("#champions-status");
-  document.querySelector("#champions-previous").hidden=!previousSeasonArchive?.[competition];
-  document.querySelector("#champions-current").href="#"+competition;
-  document.querySelector("#champions-previous").href="#"+competition+"/2026";
-  document.querySelector("#champions-current").textContent=seasonYear+"/"+String(seasonYear+1).slice(-2);
+  const current=document.querySelector("#champions-current"),past=document.querySelector("#champions-previous"),nav=current.parentElement;
+  const years=historyYears().filter(year=>archiveForYear(year)?.[competition]);past.hidden=!years.length;
+  current.href="#"+competition;current.textContent=careerSeasonLabel(seasonYear);current.toggleAttribute("aria-current",!previous);if(!previous)current.setAttribute("aria-current","page");
+  for(const other of nav.querySelectorAll("[data-extra-history]"))other.remove();
+  years.forEach((year,i)=>{const link=i===0?past:document.createElement("a");link.className="button";link.href="#"+competition+"/"+year;link.textContent=careerSeasonLabel(year);if(previous===year)link.setAttribute("aria-current","page");else link.removeAttribute("aria-current");if(i>0){link.dataset.extraHistory="";nav.append(link);}});
   document.querySelector("#champions-content").hidden=!state;
   if(!state){status.textContent="This competition is available in new careers or from the next season rollover.";return;}
   status.textContent=(state.winner?"Champions: "+state.winner:state.clubs.includes(managedClub)?managedClub+" qualified":managedClub+" did not qualify")

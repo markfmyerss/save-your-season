@@ -32,7 +32,7 @@ function clubBudget(history, position = history.priorPosition, summerBalance = h
 
 const clubBudgets = new Map(Object.entries(careerBudgetHistory).map(([club, history]) => [club, clubBudget(history)]));
 
-function calculateFollowOnBudgets(finalTable, includeLegacySales = false, promoted = [], relegated = []) {
+function calculateFollowOnBudgets(finalTable, includeLegacySales = false, promoted = [], relegated = [], sourceYear=seasonYear) {
   const ranked = finalTable.filter(([club]) => !relegated.includes(club));
   if (!isLaLigaCareer) ranked.sort((a, b) =>
     b[7] - a[7] || (b[5] - b[6]) - (a[5] - a[6]) || b[5] - a[5] || a[0].localeCompare(b[0]));
@@ -43,14 +43,14 @@ function calculateFollowOnBudgets(finalTable, includeLegacySales = false, promot
     if (balances.has(seller)) balances.set(seller, balances.get(seller) + fee);
   };
   for (const {player, fee, window, year, sellerClub} of negotiatedSignings.values()) {
-    if (window === "summer" && year === 2026) record(managedClub, sellerClub ?? player.club, fee / 1e6);
+    if (window === "summer" && year === sourceYear) record(managedClub, sellerClub ?? player.club, fee / 1e6);
   }
   for (const {club, kind, fee, window, year} of outgoingDeals) {
-    if (kind === "sale" && window === "summer" && (year === 2026 || (includeLegacySales && year == null))) {
+    if (kind === "sale" && window === "summer" && (year === sourceYear || (sourceYear===2026&&includeLegacySales && year == null))) {
       record(club, managedClub, fee);
     }
   }
-  for (const move of transferMarketState.cpuMoves) if(move.windowKey==="2026:summer") record(move.to,move.from,move.fee);
+  for (const move of transferMarketState.cpuMoves) if(move.windowKey===sourceYear+":summer") record(move.to,move.from,move.fee);
   return clubs.map((club, index) => [
     club, clubBudget(careerBudgetHistory[club] ?? (isLaLigaCareer ? laLigaPromotionBudgetHistory[club] : promotionSpendingHistory[club]), index + 1, balances.get(club), true),
   ]);
@@ -116,6 +116,7 @@ function renderClubBudgets() {
   document.querySelector("#budget-balance-heading").textContent =
     "Summer " + seasonYear + (seasonYear === 2026 ? " balance" : " in-game balance");
   document.querySelector("#follow-on-budget-note").hidden = seasonYear === 2026;
+  document.querySelector("#follow-on-budget-note").textContent=careerSeasonLabel(seasonYear-1)+" simulated finishes adjust the squad-value component. Recorded summer "+seasonYear+" fees inform January "+january+". A zero balance means no fees were recorded in this save.";
   const budgetMaximum = Object.fromEntries(["january", "summer"].map(window =>
     [window, Math.max(...[...budgets.values()].map(plan => plan[window]))]));
   const entries = [...budgets].sort(([clubA, planA], [clubB, planB]) => {
@@ -133,7 +134,7 @@ function renderClubBudgets() {
     if (plan.position) {
       const finish = document.createElement("small");
       finish.className = "budget-finish source";
-      finish.textContent = "2026/27 finish · #" + plan.position;
+      finish.textContent = careerSeasonLabel(seasonYear-1)+" finish · #" + plan.position;
       name.append(finish);
     }
     row.append(name);
@@ -184,7 +185,7 @@ function initializeBudgets() {
   document.querySelector(".budget-overview").setAttribute("aria-label", managedClub + " starting budgets");
   // Upgrade saves already in 2027/28 while preserving the money in the active window.
   if (seasonYear === 2027 && !seasonOpening.followOnBudgets) {
-    seasonOpening.followOnBudgets = calculateFollowOnBudgets(seasonOpening.ratingTable, false, seasonOpening.promoted, seasonOpening.relegated);
+    seasonOpening.followOnBudgets = calculateFollowOnBudgets(seasonOpening.ratingTable, false, seasonOpening.promoted, seasonOpening.relegated, seasonYear-1);
     if (budgetPlan.mode === "realistic") {
       budgetPlan = realisticPlan();
       if (!atEnd && iso(simulationDate) < januaryOpening) budget = budgetPlan.january;
