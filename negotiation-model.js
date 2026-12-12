@@ -4,6 +4,7 @@ const majorTransferRivals=[
   ["Arsenal","Tottenham Hotspur"],["Liverpool","Everton"],["Newcastle United","Sunderland"],["Brighton & Hove Albion","Crystal Palace"],
   ["FC Barcelona","Real Madrid"],["Real Madrid","Atlético de Madrid"],["FC Barcelona","RCD Espanyol Barcelona"],
   ["Sevilla FC","Real Betis Balompié"],["Athletic Bilbao","Real Sociedad"],["Celta de Vigo","Deportivo A Coruña"],
+  ["AC Milan","Inter Milan"],["Juventus FC","Inter Milan"],["AS Roma","SS Lazio"],["FC Bayern Munich","Borussia Dortmund"],["Borussia Dortmund","FC Schalke 04"],["Paris Saint-Germain","Olympique Marseille"],
 ];
 const regionalTransferRivals=[
   ["Arsenal","Chelsea"],["Chelsea","Tottenham Hotspur"],["Chelsea","Fulham"],["Chelsea","Brentford"],["Fulham","Brentford"],

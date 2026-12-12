@@ -106,7 +106,7 @@ function refreshManagedDealWindow(){if(previousSummaryWindow!==displayedDealWind
 function transferDealClub(club,side){
   const team=document.createElement("span");
   team.className="result-club result-"+side+" transfer-deal-club";
-  const overseas=europeanClubs.get(club);
+  const overseas=europeanClubs.get(club)??marketArchiveClubs.get(marketCanonicalClub(club));
   const palette=clubBranding[club]??(overseas?[overseas.abbreviation,overseas.color,overseas.accent]:["–","#34455f","#b7c8e3"]);
   const kit=homeKitThemes[club]??overseasHomeKitThemes[club],base=kit?.base??palette[1];
   team.style.setProperty("--result-kit-base",base);team.style.setProperty("--result-kit-ink",clubBrandText(club,base));

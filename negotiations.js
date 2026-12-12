@@ -195,10 +195,10 @@ personalTerms.addEventListener("submit", event => {
   }
   const careerContract = {expiry:newSigningExpiry(window, years), weeklyGbp};
   const {buyback, club:currentSeller} = availability;
-  const seller = careerRosters[currentSeller]??transferMarketState.externalRosters[currentSeller];
+  const seller = careerRosters[currentSeller]??marketExternalRoster(currentSeller,true);
   const needsDomesticRoster = Boolean(careerRosters[currentSeller]) || Boolean(seller?.length>=11);
   const sellerIndex = seller ? seller.findIndex(entry =>
-    buyback ? entry.id === buyback.id : player.transfermarktId ? entry.transfermarktId === player.transfermarktId || entry.name === player.name : entry.name === player.name) : -1;
+    buyback ? entry.id === buyback.id : player.transfermarktId ? entry.transfermarktId === player.transfermarktId || valuationKey(entry.name) === valuationKey(player.name) : valuationKey(entry.name) === valuationKey(player.name)) : -1;
   if (needsDomesticRoster && sellerIndex < 0) {
     outcome.textContent = "This player is no longer available from that club.";
     return;

@@ -156,12 +156,22 @@ async function renderTransferHistory(player) {
   source.hidden = true;
   status.textContent = player ? "Loading transfer history…" : "Transfer history unavailable.";
   if (!player) return;
+  const careerReturn=realLoanReturnForPlayer(player,player.club);
+  const careerRows=cpuMovesFor(player).slice().reverse().map(move=>[move.date,move.from,move.to,"Transfer (career)",budgetLabel(move.fee)]);
+  if(careerReturn?.realLoanBorrower)careerRows.push([careerReturn.loanReturnDate??"2027-06-01",careerReturn.realLoanBorrower,careerReturn.club,"Loan return (career)","—"]);
+  const makeTable=()=>{
+    const table=document.createElement("table"),header=table.insertRow();
+    for(const label of ["Date / season","From","To","Move","Reported fee"]){const heading=document.createElement("th");heading.scope="col";heading.textContent=label;header.append(heading);}
+    for(const cells of careerRows){const row=table.insertRow();for(const cell of cells)row.insertCell().textContent=cell;}
+    return table;
+  };
+  const careerOnly=()=>{if(careerRows.length)results.replaceChildren(makeTable());};
   if (!player.transfermarktId) await loadMarketValues();
   if (token !== historyRender) return;
   const id = playerTransfermarktId(player);
   if (!id) {
     status.textContent = "No verified Transfermarkt profile match.";
-    return;
+    careerOnly();return;
   }
   source.href = "https://www.transfermarkt.com/s/transfers/spieler/" + id;
   source.hidden = false;
@@ -182,20 +192,8 @@ async function renderTransferHistory(player) {
       : recent.status === "rejected" || archived.status === "rejected"
         ? "One source couldn’t load. Showing available records."
         : moves.length ? "" : "No moves in the available datasets.";
-    const careerReturn=realLoanReturnForPlayer(player,player.club);
-    if (!moves.length&&!careerReturn) return;
-    const table = document.createElement("table");
-    const header = table.insertRow();
-    for (const label of ["Date / season", "From", "To", "Move", "Reported fee"]) {
-      const heading = document.createElement("th");
-      heading.scope = "col";
-      heading.textContent = label;
-      header.append(heading);
-    }
-    if(careerReturn?.realLoanBorrower){
-      const line=table.insertRow();
-      for(const cell of [careerReturn.loanReturnDate??"2027-06-01",careerReturn.realLoanBorrower,careerReturn.club,"Loan return (career)","—"])line.insertCell().textContent=cell;
-    }
+    if (!moves.length&&!careerRows.length) return;
+    const table=makeTable();
     for (const {row,iso} of moves) {
       const year = Number(row.saison_id);
       const season = Number.isInteger(year) && year >= 1900 ? year + "/" + String(year + 1).slice(-2) : "—";
@@ -206,6 +204,6 @@ async function renderTransferHistory(player) {
     }
     results.append(table);
   } catch {
-    if (token === historyRender) status.textContent = "Transfer history couldn’t load. Reopen this profile to retry.";
+    if (token === historyRender) {status.textContent = "Historical sources couldn’t load. Reopen this profile to retry.";careerOnly();}
   }
 }

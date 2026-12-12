@@ -123,7 +123,7 @@ function careerMarketPlayer(player) {
 
 function currentMarketClub(player) {
   const record = careerMarketPlayer(player);
-  return snapshot.clubs.find(club => club.id === record?.currentClubId)?.name ?? cpuCurrentMarketClub(player) ?? realLoanReturnForPlayer(player,player.club)?.club ?? player.club;
+  return marketCanonicalClub(snapshot.clubs.find(club => club.id === record?.currentClubId)?.name ?? cpuCurrentMarketClub(player) ?? realLoanReturnForPlayer(player,player.club)?.club ?? player.club);
 }
 
 function marketTransferAvailability(player) {
@@ -161,7 +161,7 @@ function registerDepartedMarketPlayers() {
 }
 
 function currentMarketLeague(player, club) {
-  return club === player.club ? player.league : europeanClubs.get(club)?.league ?? domesticLeague(club);
+  return club === marketCanonicalClub(player.club) ? player.league : marketClubLeague(club);
 }
 
 function removeSignedShortlistTargets() {
@@ -299,9 +299,6 @@ const populatePositionMenu = setupFilterMenu(marketPosition, "position");
 const scoutingSources = [
   "scouting/contracts.js?v=1",
   "scouting/pl-contract-expiries.js?v=1",
-  "scouting/serie-a.js?v=1",
-  "scouting/bundesliga.js?v=1",
-  "scouting/ligue-1.js?v=1",
 ];
 const scoutingScripts = new Map();
 let scoutingReady = false;
@@ -339,9 +336,10 @@ function loadScoutingData() {
     ).filter(player => !expiredRealWorldLoan(player) && !replacedByLoanReturn(player));
     marketPlayers.push(...overseasMarketPlayers);
     syncRealLoanMarketRecords();
+    syncCpuMarketRecords();
     const returnedMarketPlayers=marketPlayers.filter(p=>p.realLoanReturned);
     registerDepartedMarketPlayers();
-    populateLeagueMenu([["", "All leagues"], ...[...new Set([...domesticLeagues, ...europeanScouting.map(entry => entry.league), ...returnedMarketPlayers.map(player => player.league)])]
+    populateLeagueMenu([["", "All leagues"], ...[...new Set([...domesticLeagues, ...europeanScouting.map(entry => entry.league), ...returnedMarketPlayers.map(player => player.league), ...marketPlayers.filter(p=>p.cpuOrigin).map(p=>p.league), ...transferMarketState.cpuMoves.map(m=>marketClubLeague(m.to))])]
       .map(league => [league, league])]);
     populatePositionMenu([["", "All positions"], ...Object.entries(positions),
       ...Object.entries(specificPositions).map(([code, [label]]) => [code, label])]);
@@ -358,7 +356,8 @@ function renderMarketClubFilter() {
   const allClubs = [
     ...[...new Set([...Object.keys(leagueRosters), ...Object.keys(careerRosters), ...promotedClubs])].map(club => [club, domesticLeague(club)]),
     ...[...europeanClubs].filter(([club]) => !Object.hasOwn(careerRosters, club)).map(([club, record]) => [club, record.league]),
-    ...marketPlayers.filter(player => player.league === "Other clubs").map(player => [player.club, player.league]),
+    ...transferMarketState.cpuMoves.map(move=>[marketCanonicalClub(move.to),marketClubLeague(move.to)]),
+    ...marketPlayers.filter(player => player.league === "Other clubs"||player.cpuOrigin).map(player => {const club=currentMarketClub(player);return [club,marketClubLeague(club)];}),
     ...(snapshot.players.some(player => player.currentClubId === freeAgentClub.id) ? [[freeAgentClub.name, premierLeagueName]] : []),
   ];
   const clubs = [...new Set(allClubs.filter(([, league]) => !marketLeague.value || league === marketLeague.value)

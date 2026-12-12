@@ -256,7 +256,7 @@ outgoingForm.addEventListener("submit", event => {
 function completeOutgoingTransfer({player,kind,window,fee,club,wageShare=null,offerId=null}) {
   if(realisticTransfers()&&!offerId)return false;
   const premierClub = Object.hasOwn(leagueRosters, club) || Object.hasOwn(careerRosters, club);
-  const overseasClub = europeanClubs.has(club)||Boolean(europeanClubData[club]);
+  const overseasClub = europeanClubs.has(club)||marketArchiveClubs.has(marketCanonicalClub(club))||Boolean(europeanClubData[club]);
   if ((!premierClub && !overseasClub) || club === managedClub
     || window !== activeTransferWindow() || !canDepart(player)) return false;
   const clubId = "outgoing:" + club;
