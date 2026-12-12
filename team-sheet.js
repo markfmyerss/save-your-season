@@ -419,20 +419,65 @@ function managedMatchPlan() {
   return evaluateLineup(managedClub, formation, lineup, bench);
 }
 
-function makeMatchSubstitutions(side, minute) {
-  const eligible = side.onPitch.map((player, index) => ({player, index}))
-    .filter(({player, index}) => player && side.roles[index] !== "GK");
-  const usedPositions = new Set();
-  for (const substitute of side.bench) {
-    if (side.subs.length === 3) break;
-    const target = eligible.filter(({index}) => !usedPositions.has(index))
-      .map(slot => ({...slot, rank:playerRolePreference(substitute, side.club, side.roles[slot.index])}))
-      .filter(slot => slot.rank < 3).sort((a, b) => a.rank - b.rank)[0];
-    if (!target) continue;
-    usedPositions.add(target.index);
-    side.onPitch[target.index] = substitute;
-    side.subs.push({in:substitute,out:target.player,minute});
+// Three in-play substitution opportunities, five players maximum. Each side
+// has its own schedule, and the saved bench is the only source of replacements.
+function newSubstitutionPlan(side, currentMinute=0) {
+  const used=new Set((side.subs??[]).map(change=>change.minute)).size;
+  const minutes=[53+Math.floor(Math.random()*12),67+Math.floor(Math.random()*10),80+Math.floor(Math.random()*9)];
+  return {minutes:minutes.filter(m=>m>=currentMinute).slice(0,Math.max(0,3-used)),
+    next:0,target:3+Number(Math.random()<.8)+Number(Math.random()<.45)};
+}
+function substitutionKey(player){return player?.id??player?.name;}
+function makeMatchSubstitutions(side, minute, limit, goalDiff) {
+  const changes=[];
+  const used=new Set(side.subs.flatMap(change=>[substitutionKey(change.in),substitutionKey(change.out)]));
+  const attacking=goalDiff<=0;
+  const highWorkload=new Set(["LB","RB","LWB","RWB","LM","RM","LW","RW","CM","DM","AM"]);
+  const defensive=new Set(["CB","LB","RB","LWB","RWB","DM"]);
+  const offensive=new Set(["LW","RW","ST","SS","AM","LM","RM"]);
+  while(changes.length<limit&&side.subs.length<5){
+    const options=[];
+    for(const [benchIndex,substitute] of side.bench.entries()){
+      if(!substitute||substitute.position==="GK"||used.has(substitutionKey(substitute))||side.onPitch.some(p=>substitutionKey(p)===substitutionKey(substitute)))continue;
+      for(const [index,player] of side.onPitch.entries()){
+        const role=side.roles[index];
+        if(!player||role==="GK"||used.has(substitutionKey(player)))continue;
+        const fit=playerRoleFit(substitute,side.club,role);
+        if(fit>1)continue;
+        const age=calculatePlayerAge(valuationBirthDate(player,side.club),iso(simulationDate))??26;
+        const fatigue=(minute/90)*(.36+(highWorkload.has(role)?.19:0)+Math.max(0,age-29)*.025);
+        const improvement=Math.max(-.5,Math.min(.5,playerImpact(substitute,side.club)-playerImpact(player,side.club)));
+        const tactical=(attacking?offensive.has(role):defensive.has(role))?.13:0;
+        const roleGain=(playerRoleFit(player,side.club,role)-fit)*.13;
+        const score=fatigue+improvement*.5+roleGain+(fit===0?.1:0)+tactical+(1-benchIndex/Math.max(1,side.bench.length))*.055+Math.random()*.30;
+        options.push({substitute,player,index,score});
+      }
+    }
+    options.sort((a,b)=>b.score-a.score);
+    const choice=options[0];if(!choice)break;
+    side.onPitch[choice.index]=choice.substitute;
+    const change={in:choice.substitute,out:choice.player,minute};
+    side.subs.push(change);changes.push(change);
+    used.add(substitutionKey(choice.substitute));used.add(substitutionKey(choice.player));
   }
+  return changes;
+}
+function automaticSubstitutions(side, opponent, minute) {
+  if(!side.roles?.length||!side.bench?.length||side.subs.length>=5||minute<49||minute>89)return [];
+  const plan=side.subPlan??=newSubstitutionPlan(side,minute);
+  if(plan.next>=plan.minutes.length)return [];
+  const differential=side.goals-opponent.goals;
+  const opportunity=plan.minutes[plan.next]-(differential<0?4:0);
+  if(minute<opportunity)return [];
+  const last=plan.next===plan.minutes.length-1;
+  plan.next++;
+  // A team searching for a goal, or comfortably ahead and rotating, tends
+  // to use all five. A finely balanced match may need fewer changes.
+  const target=Math.min(5,Math.max(plan.target,differential<0||differential>=3?5:0));
+  const remaining=target-side.subs.length;
+  if(remaining<=0)return [];
+  const count=last?remaining:Math.min(remaining,Math.random()<(differential<0?.78:.60)?2:1);
+  return makeMatchSubstitutions(side,minute,count,differential);
 }
 
 saveSheet.addEventListener("click", () => {

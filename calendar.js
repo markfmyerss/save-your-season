@@ -213,7 +213,7 @@ function createLeagueMatch(home, away) {
   const means = expectedGoals(home, away, ...plans);
   const sides = plans.map(({lineup, bench, roles, formation}, index) => ({
     club:clubs[index], mean:means[index], lineup, bench, roles, formation,
-    onPitch:lineup.slice(), goals:0, subs:[],
+    onPitch:lineup.slice(), goals:0, subs:[], subPlan:newSubstitutionPlan({subs:[]}),
   }));
   return {
     sides, minute:0, events:[], modelVersion:goalModelVersion,
@@ -259,17 +259,18 @@ function advanceLeagueMatch(match) {
   }
 
   if (match.minute === matchHalfEnd(match)) addMatchCommentary(match, "phase", "Half-time.");
-  if (match.minute === 60 + (match.firstStoppage ?? 0)) {
-    for (const side of match.sides) {
-      if (!side.roles.length) continue;
-      makeMatchSubstitutions(side, 60);
-      if (side.subs.length) {
-        addMatchCommentary(match, "substitution", side.club + " bring on " + side.subs.map(change => change.in.name).join(", ") + ".");
-      }
+  if(match.minute>matchHalfEnd(match)){
+    const regularMinute=match.minute-(match.firstStoppage??0);
+    let changed=false;
+    for(const [index,side] of match.sides.entries()){
+      const batch=automaticSubstitutions(side,match.sides[1-index],regularMinute);
+      if(!batch.length)continue;
+      changed=true;
+      addMatchCommentary(match,"substitution",side.club+" bring on "+batch.map(change=>change.in.name+" for "+change.out.name).join(", ")+".");
     }
-    if (match.modelVersion === goalModelVersion && match.sides.some(side => side.subs.length)) {
-      const plans = match.sides.map(side => evaluateLineup(side.club, side.formation, side.onPitch, []));
-      [home.mean, away.mean] = expectedGoals(home.club, away.club, ...plans);
+    if(changed&&match.modelVersion===goalModelVersion&&match.sides.every(side=>side.formation&&Object.hasOwn(formations,side.formation))){
+      const plans=match.sides.map(side=>evaluateLineup(side.club,side.formation,side.onPitch,[]));
+      [home.mean,away.mean]=expectedGoals(home.club,away.club,...plans);
     }
   }
 }
@@ -383,6 +384,7 @@ function showFixture(fixture, updateOnly = false) {
   renderFixtureCommentary(liveMatch);
   if (updateOnly) return;
   const report = result ?? (liveMatch?.commentary ? null : liveMatch);
+  renderSubstitutionList("#fixture-subs",result?.subs?.map(sub=>({...sub,club:managedClub}))??[]);
   document.querySelector("#goal-events").replaceChildren(...(report?.events ?? []).map(event => {
     const item = document.createElement("li");
     const scorer = event.scorer?.name ?? event.team;
@@ -646,9 +648,11 @@ function tick() {
   if (atEnd) return false;
   const previousMatch = active;
   const previousGoals = active?.events.length;
+  const previousSubs = active?.sides.reduce((n,side)=>n+side.subs.length,0);
   const shouldContinue = advanceSeason();
   pendingMatchSave = true;
   if (!active || previousMatch !== active || active.events.length !== previousGoals
+      || active.sides.reduce((n,side)=>n+side.subs.length,0)!==previousSubs
       || active.minute % 5 === 0 || active.minute === matchHalfEnd(active)) flushMatchSave();
   return shouldContinue;
 }
@@ -805,11 +809,22 @@ function updateTransfers() {
   refreshManagedDealWindow();
 }
 
+function renderSubstitutionList(selector,subs){
+  const list=document.querySelector(selector);
+  list.parentElement.hidden=!subs.length;
+  list.replaceChildren(...subs.slice().sort((a,b)=>a.minute-b.minute).map(sub=>{
+    const row=document.createElement("li");
+    row.textContent=sub.minute+"′ · "+sub.in.name+" replaces "+sub.out.name+" ("+sub.club+")";
+    return row;
+  }));
+}
+
 function renderReport(report) {
   document.querySelector("#report-title").textContent = report?.label ?? "Match report";
   document.querySelector("#report-date").textContent = report
     ? report.date + (report.real ? " · Real result" : " · Simulated")
     : "Select a completed result from the league table.";
+  renderSubstitutionList("#report-subs",Object.entries(report?.teamSheets??{}).flatMap(([club,sheet])=>(sheet.subs??[]).map(sub=>({...sub,club}))));
   document.querySelector("#report-events").replaceChildren(...(report?.events ?? []).map(event => {
     const item = document.createElement("li");
     item.textContent = matchEventMinute(event) + " · " + (event.scorer?.name ?? event.team) + " (" + event.team + ")"

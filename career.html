@@ -42,7 +42,7 @@ button.day:hover,button.day[aria-pressed="true"]{border-color:#a6c6fb}
 .day .score{font-size:.8rem;margin:0;line-height:1.15;white-space:nowrap}
 .day[data-result="Win"]{background:#114638;border-color:#2ab188}.day[data-result="Draw"]{background:#47351b;border-color:#c3933a}.day[data-result="Loss"]{background:#502235;border-color:#dc617d}
 #fixture-detail{min-height:4.6rem;margin-top:.8rem;padding:.75rem .9rem;border-left:3px solid #7fa9fe;background:#0e1d33;border-radius:.35rem}
-#fixture-detail strong{display:block;color:var(--text)}#fixture-note{font-size:.875rem}
+#fixture-detail strong{display:block;color:var(--text)}.substitution-summary{margin-top:.75rem}.substitution-summary h4{margin:.4rem 0}.substitution-summary ol{margin:.4rem 0;padding-left:1.35rem;color:var(--muted);font-size:.9rem}.substitution-summary li{margin:.2rem 0}#fixture-note{font-size:.875rem}
 @media(max-width:550px){.calendar{grid-auto-rows:4rem;gap:3px}.day,button.day{padding:.25rem}.day strong,.day .score{font-size:.72rem}.weekday{font-size:.72rem}}
 
 .view-switch{display:flex;gap:.4rem;margin-bottom:.9rem}.view-switch [aria-pressed="true"]{background:#ef5765;border-color:#ef5765;color:#19121b;font-weight:700}
@@ -426,7 +426,7 @@ button.club-day::before{content:"";position:absolute;inset:0 0 0 40%;z-index:-1;
 <p id="season-save-error" class="source" role="status" hidden></p>
 </div>
 <div class="panel"><div class="monthbar"><button type="button" id="previous" aria-label="Previous month">Previous</button><h3 id="month" tabindex="-1"></h3><button type="button" id="next" aria-label="Next month">Next</button></div>
-<div id="schedule-view-switch" class="view-switch" aria-label="Schedule view"><button type="button" id="matchday-view" aria-pressed="true">Matchdays</button><button type="button" id="grid-view" aria-pressed="false">Calendar grid</button></div><div id="matchdays" class="matchdays"></div><div class="calendar" id="calendar" hidden></div><div id="fixture-detail"><strong id="fixture-title">Match details</strong><div id="fixture-clubs" class="match-clubs" hidden></div><p id="fixture-note">Select a fixture to see the full result.</p><section id="fixture-commentary" aria-labelledby="commentary-title" hidden><h4 id="commentary-title">Match commentary</h4><ol id="commentary-events"></ol></section><ol id="goal-events"></ol></div></div>
+<div id="schedule-view-switch" class="view-switch" aria-label="Schedule view"><button type="button" id="matchday-view" aria-pressed="true">Matchdays</button><button type="button" id="grid-view" aria-pressed="false">Calendar grid</button></div><div id="matchdays" class="matchdays"></div><div class="calendar" id="calendar" hidden></div><div id="fixture-detail"><strong id="fixture-title">Match details</strong><div id="fixture-clubs" class="match-clubs" hidden></div><p id="fixture-note">Select a fixture to see the full result.</p><section id="fixture-commentary" aria-labelledby="commentary-title" hidden><h4 id="commentary-title">Match commentary</h4><ol id="commentary-events"></ol></section><ol id="goal-events"></ol><section class="substitution-summary" hidden><h4>Substitutions</h4><ol id="fixture-subs"></ol></section></div></div>
 <p id="calendar-summer-note" class="source" hidden>Dates with transfer activity show completed moves and offer deadlines. Advance three days to simulate the next round of business.</p><p id="calendar-match-note" class="source">The calendar marks real scores for your club. Remaining fixtures are simulated. <a id="calendar-data-source" href="https://github.com/oladeeayo/pl-catalogue">Fixtures and results feed</a></p>
 </section>
 <section id="view-table" class="panel stack" aria-labelledby="table-title" hidden>
@@ -474,7 +474,7 @@ Wikipedia contributors (<a href="https://creativecommons.org/licenses/by-sa/4.0/
 </section>
 <section id="view-report" class="panel stack" aria-labelledby="report-title" hidden>
 <div><a id="report-back" href="#table">Back to league table</a></div><h2 id="report-title">Match report</h2><p id="report-date"></p>
-<ol id="report-events"></ol>
+<ol id="report-events"></ol><section class="substitution-summary" hidden><h3>Substitutions</h3><ol id="report-subs"></ol></section>
 </section>
 <section id="view-team-sheet" class="panel stack united-sheet" aria-labelledby="squad-title" hidden>
 <div class="sheet-heading"><h2 id="squad-title">Team sheet</h2>
@@ -719,7 +719,7 @@ const europeanScouting = [];
 <script src="outgoing.js?v=36"></script>
 <script src="scouting/primary-positions.js?v=1"></script>
 <script src="match-model.js?v=1"></script>
-<script src="team-sheet.js?v=24"></script>
+<script src="team-sheet.js?v=25"></script>
 <script src="simulation-values.js?v=3"></script>
 <script src="cpu-selection-data.js?v=1"></script>
 <script src="promotion-rosters.js?v=1"></script>
@@ -732,7 +732,7 @@ const europeanScouting = [];
 <script src="europa-data.js?v=1"></script>
 <script src="conference-data.js?v=1"></script>
 <script src="champions-league.js?v=2"></script>
-<script src="calendar.js?v=63"></script>
+<script src="calendar.js?v=64"></script>
 <script src="market-u21-exclusions.js?v=1"></script>
 <script src="transfer-history.js?v=8"></script>
 <script src="premier-starting-loans.js?v=1"></script>
