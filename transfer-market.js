@@ -58,6 +58,18 @@ function loadShortlist() {
   }
 }
 const shortlist = loadShortlist();
+let shortlistFeedbackTimer, shortlistFeedbackPersistent=false;
+function clearShortlistFeedback(){
+  if(shortlistFeedbackPersistent)return;
+  clearTimeout(shortlistFeedbackTimer);
+  document.querySelector("#shortlist-feedback").textContent="";
+}
+function showShortlistFeedback(message,persistent=false){
+  clearTimeout(shortlistFeedbackTimer);
+  shortlistFeedbackPersistent=persistent;
+  document.querySelector("#shortlist-feedback").textContent=message;
+  if(!persistent)shortlistFeedbackTimer=setTimeout(clearShortlistFeedback,4000);
+}
 
 function restoreReturnedLoanShortlistEntries() {
   if (!loanReturns.length || !shortlist.size) return;
@@ -75,7 +87,7 @@ function restoreReturnedLoanShortlistEntries() {
   try {
     localStorage.setItem(shortlistStorageKey, JSON.stringify([...shortlist]));
   } catch {
-    document.querySelector("#shortlist-feedback").textContent = "The updated shortlist could only be saved for this visit.";
+    showShortlistFeedback("The updated shortlist could only be saved for this visit.",true);
   }
 }
 restoreReturnedLoanShortlistEntries();
@@ -101,8 +113,8 @@ function shortlistButton(player) {
     const onShortlist = location.hash === "#shortlist";
     renderShortlist();
     if (onShortlist) document.querySelector("#shortlist-title").focus();
-    document.querySelector("#shortlist-feedback").textContent = player.name
-      + (saved ? " added to your shortlist." : " removed from your shortlist.") + storageMessage;
+    showShortlistFeedback(player.name
+      + (saved ? " added to your shortlist." : " removed from your shortlist.") + storageMessage,Boolean(storageMessage));
   });
   return button;
 }
@@ -174,7 +186,7 @@ function removeSignedShortlistTargets() {
   try {
     localStorage.setItem(shortlistStorageKey, JSON.stringify([...shortlist]));
   } catch {
-    document.querySelector("#shortlist-feedback").textContent = "The updated shortlist could only be saved for this visit.";
+    showShortlistFeedback("The updated shortlist could only be saved for this visit.",true);
   }
 }
 

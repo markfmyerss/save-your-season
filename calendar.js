@@ -597,6 +597,7 @@ function careerComplete() {
 }
 
 function showDate() {
+  clearShortlistFeedback();
   const summer=activeTransferWindow()==="summer";
   const currentDate=summer?new Date(marketToday()+"T00:00:00Z"):simulationDate;
   month = new Date(Date.UTC(currentDate.getUTCFullYear(), currentDate.getUTCMonth(), 1));
@@ -915,6 +916,7 @@ reportPicker.addEventListener("change", () => {
 });
 
 async function route() {
+  clearShortlistFeedback();
   const hash = location.hash;
   const [candidate, id, playerId, from] = hash.slice(1).split("/");
   const pages = ["calendar", "table", "champions", "cups", "report", "review", "team-sheet", "squad", "outgoing", "transfers", "offers", "deals", "budgets", "shortlist", "player", "negotiate"];
