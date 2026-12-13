@@ -42,32 +42,56 @@ if(!seasonOpening.cups){
 }
 const isManagedFixture = ([, home, away]) => home === managedClub || away === managedClub;
 const managedFixture = ([date, home, away, competition, id, stage]) => ({date, opponent:home === managedClub ? away : home, home:home === managedClub, ...(europeanKeys.includes(competition)||isCupCompetition(competition)?{competition,id,stage}:{})});
+// Reconcile every competition together rather than bumping only the managed
+// club's same-day cup matches. Preserve saved dates for the active matchday.
+function rebalanceCareerCalendar(current,newDraw=false) {
+  const origins = seasonOpening.fixtureScheduleOrigins ??= {};
+  const changed = scheduleCareerFixtures({
+    league:seasonFixtures, european:europeanFixtures(seasonOpening),
+    cups:cupFixtures(seasonOpening), realResults:seasonRealResults, current, origins, newDraw,
+    isCompleted:row=>Boolean(row[3] && (seasonOpening[row[3]] ?? allCupState(seasonOpening,row[3]))?.matches[row[4]]),
+  });
+  seasonFixtures.sort((a,b)=>a[0].localeCompare(b[0]));
+  for(const state of [...europeanKeys.map(key=>seasonOpening[key]).filter(Boolean),...Object.values(seasonOpening.cups??{})])
+    state.fixtures.sort((a,b)=>a[0].localeCompare(b[0]));
+  // Late-confirmation bookkeeping must track the new simulation date, not the
+  // original postponed date. Its original real fixture date stays the same.
+  for(const row of seasonOpening.rescheduledFixtures??[]){
+    const moved=seasonFixtures.find(f=>f[1]===row[1]&&f[2]===row[2]);
+    if(moved)row[0]=moved[0];
+  }
+  return changed;
+}
+const scheduleMigrated = !restoredSeason?.clock.atEnd &&
+  rebalanceCareerCalendar(restoredSeason?.clock.date ?? seasonOpening.startDate);
 const remainingManagedFixtures = seasonFixtures.filter(isManagedFixture).map(managedFixture);
 const playedManagedFixtures = seasonRealResults.filter(isManagedFixture);
 const fixtures = [...playedManagedFixtures.map(managedFixture), ...remainingManagedFixtures];
-function syncCompetitionCalendar(){
-  for(const state of [...europeanKeys.map(key=>seasonOpening[key]).filter(Boolean),...Object.values(seasonOpening.cups??{})]){
-    for(const row of state.fixtures.filter(isManagedFixture)){
-      const key=row[3];if(fixtures.some(f=>f.competition===key&&f.id===row[4]))continue;
-      const fixture=managedFixture(row);fixtures.push(fixture);
-      if(!state.matches[row[4]])remainingManagedFixtures.push(fixture);
+function syncCompetitionCalendar(rebalance=true){
+  if(rebalance && [...europeanFixtures(seasonOpening),...cupFixtures(seasonOpening)].some(row=>!Object.hasOwn(seasonOpening.fixtureScheduleOrigins??{},fixtureScheduleKey(row))))rebalanceCareerCalendar(iso(simulationDate),true);
+  for(const row of [...seasonFixtures,...europeanFixtures(seasonOpening),...cupFixtures(seasonOpening)].filter(isManagedFixture)){
+    const key=row[3];
+    const candidate=managedFixture(row);
+    const existing=key ? fixtures.find(f=>f.competition===key&&f.id===row[4])
+      : remainingManagedFixtures.find(f=>!f.competition&&f.home===candidate.home&&f.opponent===candidate.opponent);
+    const original=seasonOpening.fixtureScheduleOrigins?.[fixtureScheduleKey(row)];
+    if(existing){
+      existing.date=row[0];
+      existing.originalDate=original;
+      continue;
     }
+    candidate.originalDate=original;
+    fixtures.push(candidate);
+    if(!key||!(seasonOpening[key]??allCupState(seasonOpening,key)).matches[row[4]])remainingManagedFixtures.push(candidate);
   }
   fixtures.sort((a,b)=>a.date.localeCompare(b.date));
+  remainingManagedFixtures.sort((a,b)=>a.date.localeCompare(b.date));
 }
 function syncChampionsCalendar(){syncCompetitionCalendar();}
-for(const key of europeanKeys){
-  const state=seasonOpening[key];if(!state)continue;
-  for(const row of state.fixtures)if(!state.matches[row[4]])row[0]=championsSafeDate(row[0],row[1],row[2],row);
-  state.fixtures.sort((a,b)=>a[0].localeCompare(b[0]));
+syncCompetitionCalendar(false);
+function postponedLeagueOriginal(fixture) {
+  return !fixture.competition && (seasonOpening.rescheduledFixtures??[]).find(row=>row[0]===fixture.date&&isManagedFixture(row))?.[3];
 }
-for(const state of Object.values(seasonOpening.cups??{})){
-  for(const row of state.fixtures)if(!state.matches[row[4]])row[0]=cupSafeDate(row[0],row[1],row[2],row);
-  state.fixtures.sort((a,b)=>a[0].localeCompare(b[0]));
-}
-syncCompetitionCalendar();
-const rescheduledManagedFixtures = new Map((seasonOpening.rescheduledFixtures ?? [])
-  .filter(isManagedFixture).map(([date, , , original]) => [date, original]));
 const standings = new Map(restoredSeason?.league.standings ?? seasonTable.map(([club, played, wins, draws, losses, gf, ga, points]) =>
   [club, {club, played, wins, draws, losses, gf, ga, points}]));
 const recent = [];
@@ -368,7 +392,7 @@ let shownCommentary = null;
 const iso = date => date.toISOString().slice(0, 10);
 const format = options => new Intl.DateTimeFormat("en-GB", {...options, timeZone:"UTC"});
 const latestResultDate = seasonRealResults.at(-1)?.[0];
-const lastFixtureDate = [seasonFixtures.at(-1)?.[0], latestResultDate, ...europeanKeys.filter(key=>seasonOpening[key]).map(key=>europeanCompetitions[key].dates[seasonYear].final[0]), ...Object.keys(seasonOpening.cups??{}).map(key=>cupDates(key,"final",seasonYear)[0])].filter(Boolean).sort().at(-1);
+const lastFixtureDate = () => [seasonFixtures.at(-1)?.[0], ...europeanFixtures(seasonOpening).map(r=>r[0]), ...cupFixtures(seasonOpening).map(r=>r[0]), latestResultDate, ...europeanKeys.filter(key=>seasonOpening[key]).map(key=>europeanCompetitions[key].dates[seasonYear].final[0]), ...Object.keys(seasonOpening.cups??{}).map(key=>cupDates(key,"final",seasonYear)[0])].filter(Boolean).sort().at(-1);
 const simulationDate = new Date((restoredSeason?.clock.date ?? seasonOpening.startDate) + "T00:00:00Z");
 const results = new Map(restoredSeason?.league.results ?? playedManagedFixtures.map(([date, home, , homeGoals, awayGoals]) => {
   const margin = (homeGoals - awayGoals) * (home === managedClub ? 1 : -1);
@@ -407,7 +431,7 @@ function showFixture(fixture, updateOnly = false) {
   const status = result ? (result.real ? "Real result" : "Full time") + " · " + managedClub + " " + result.outcome.toLowerCase()
     : liveMatch ? (liveMatch.minute && liveMatch.minute !== matchHalfEnd(liveMatch)
       ? "Live · " + matchClockStatus(liveMatch) : matchClockStatus(liveMatch)) : "Scheduled";
-  const original = rescheduledManagedFixtures.get(fixture.date);
+  const original = postponedLeagueOriginal(fixture) ?? (fixture.originalDate!==fixture.date ? fixture.originalDate : null);
   const moved = original ? " · Originally scheduled for "
     + format({day:"numeric",month:"short"}).format(new Date(original)) : "";
   document.querySelector("#fixture-note").textContent = date + " · " + status + moved + (result?.cupNote?" · "+result.cupNote:"") + (fixture.competition ? " · "+(europeanCompetitions[fixture.competition]??cupConfigs[fixture.competition]).label+" · "+(championsStageNames[fixture.stage]??cupStageNames[fixture.stage]) : "");
@@ -476,7 +500,7 @@ function renderMatchdays() {
     button.dataset.fixture = fixture.date;
     button.setAttribute("aria-pressed", String(selectedFixture === fixture));
     const label = document.createElement("small");
-    label.textContent = date + (fixture.competition ? " · "+(europeanCompetitions[fixture.competition]??cupConfigs[fixture.competition]).short : "") + (fixture.home ? " · Home" : " · Away") + (liveMatch ? " · Live" : rescheduledManagedFixtures.has(fixture.date) && !result ? " · Sim date" : "");
+    label.textContent = date + (fixture.competition ? " · "+(europeanCompetitions[fixture.competition]??cupConfigs[fixture.competition]).short : "") + (fixture.home ? " · Home" : " · Away") + (liveMatch ? " · Live" : (postponedLeagueOriginal(fixture)||fixture.originalDate&&fixture.originalDate!==fixture.date) && !result ? " · Sim date" : "");
     const opponent = document.createElement("strong");
     opponent.textContent = fixture.opponent;
     const scoreline = document.createElement("span");
@@ -749,7 +773,7 @@ function advanceSeason() {
     }else simulateOtherMatch(home, away);
     return true;
   }
-  if (iso(simulationDate) >= lastFixtureDate) {
+  if (iso(simulationDate) >= lastFixtureDate()) {
     atEnd = true;
     returnJanuaryLoans();
     returnWindowLoans("summer",seasonYear-1);
@@ -1100,7 +1124,7 @@ async function finishSummerWindow() {
   // Preserve the old season's allocated club and user budgets until deadline day.
   const summerCache=transferMarketState.windowBudgets[marketWindowKey()]??={};
   for(const [club,clubPlan] of currentClubBudgets())summerCache[club]??=clubPlan.summer;
-  const opening = {...seasonOpening, ...european,cups, inheritedSummerWindow:true,inheritedSummerClosed:false, lineupReferences, year:seasonYear+1, startDate, fixtures, table, ratingTable, followOnBudgets, promoted, relegated, firstPromoted:seasonOpening.firstPromoted??(seasonYear===2026?promoted:seasonOpening.promoted), firstRelegated:seasonOpening.firstRelegated??(seasonYear===2026?relegated:seasonOpening.relegated), summerWindowOpened:false, realResults:[], behind:false, rescheduledFixtures:[]};
+  const opening = {...seasonOpening, ...european,cups, inheritedSummerWindow:true,inheritedSummerClosed:false, lineupReferences, fixtureScheduleOrigins:{}, year:seasonYear+1, startDate, fixtures, table, ratingTable, followOnBudgets, promoted, relegated, firstPromoted:seasonOpening.firstPromoted??(seasonYear===2026?promoted:seasonOpening.promoted), firstRelegated:seasonOpening.firstRelegated??(seasonYear===2026?relegated:seasonOpening.relegated), summerWindowOpened:false, realResults:[], behind:false, rescheduledFixtures:[]};
   const clock = {date:startDate, atEnd:false, otherMatches:fixtures.filter(fixture =>
     fixture[0] === startDate && !isManagedFixture(fixture)), nextUnitedFixture:startDate};
   const league = {standings:table.map(([club]) => [club, {club, played:0, wins:0, draws:0, losses:0, gf:0, ga:0, points:0}]),
@@ -1217,7 +1241,7 @@ function initializeSeason() {
   const migratedValuationReview=atEnd&&applySeasonValuations();
   if(realisticTransfers()&&activeTransferWindow())runTransferMarket();
   showDate();
-  if(reopenedAugust||closedSummer||reopenedSummer||migratedValuationReview||migratedLoans||(restoredSeason&&(migratedMarketClock||addedCupsAtStart)))storeSeason();
+  if((restoredSeason&&scheduleMigrated)||reopenedAugust||closedSummer||reopenedSummer||migratedValuationReview||migratedLoans||(restoredSeason&&(migratedMarketClock||addedCupsAtStart)))storeSeason();
   const currentFixture = active?.fixture ?? fixtures.find(fixture => fixture.date === iso(simulationDate) && results.has(fixture.date));
   if (currentFixture) selectFixture(currentFixture);
   route();

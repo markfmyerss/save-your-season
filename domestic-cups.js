@@ -36,13 +36,6 @@ function shuffledCupTeams(teams){
   for(let i=out.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[out[i],out[j]]=[out[j],out[i]];}
   return out;
 }
-function cupSafeDate(date,home,away,ignore=null){
-  if(home!==managedClub&&away!==managedClub)return date;
-  let d=date;
-  const rows=[...seasonOpening.fixtures,...europeanFixtures(seasonOpening),...cupFixtures(seasonOpening)];
-  while(rows.some(row=>row!==ignore&&row[0]===d&&(row[1]===managedClub||row[2]===managedClub)))d=shiftEuropeanDate(d,1/7);
-  return d;
-}
 function cupResultFromSource(row){
   if(!Number.isInteger(row.hg)||!Number.isInteger(row.ag))return null;
   return {homeGoals:row.hg,awayGoals:row.ag,winner:row.winner?cupName(row.winner):row.hg>row.ag?cupName(row.home):row.ag>row.hg?cupName(row.away):null,shootout:row.shootout,real:true,events:(row.events??[]).map(e=>({team:cupName(e.team),scorer:e.scorer&&{id:e.scorer[0],name:e.scorer[1]},assist:e.assist&&{id:e.assist[0],name:e.assist[1]},clock:e.clock||undefined}))};
@@ -88,7 +81,7 @@ function addCupRound(state,stage,teams,domestic=state.domestic??[]){
     dates.forEach((date,j)=>{
       const a=j?away:home,b=j?home:away;
       const after=state.cutoff&&date<=state.cutoff?shiftEuropeanDate(state.cutoff,1/7):date;
-      state.fixtures.push([cupSafeDate(after,a,b),a,b,state.key,"cup-"+state.key+"-"+state.year+"-"+tie+"-"+(j+1),stage,tie,j+1]);
+      state.fixtures.push([after,a,b,state.key,"cup-"+state.key+"-"+state.year+"-"+tie+"-"+(j+1),stage,tie,j+1]);
     });
   }
   state.fixtures.sort((a,b)=>a[0].localeCompare(b[0]));

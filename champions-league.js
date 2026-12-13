@@ -89,22 +89,14 @@ function championsTable(state) {
     ||b.awayGoals-a.awayGoals||b.w-a.w||b.awayWins-a.awayWins||sumDiff(a,b,t=>t.pts)
     ||sumDiff(a,b,t=>t.gf-t.ga)||sumDiff(a,b,t=>t.gf)||a.club.localeCompare(b.club));
 }
-function championsSafeDate(date,home,away,ignore=null) {
-  if (home!==managedClub && away!==managedClub) return date;
-  let d=date;
-  while ([...seasonFixtures,...europeanFixtures(seasonOpening),...cupFixtures(seasonOpening)].some(row=>row!==ignore&&row[0]===d&&isManagedFixture(row))) {
-    const next=new Date(d+"T00:00:00Z");next.setUTCDate(next.getUTCDate()+1);d=next.toISOString().slice(0,10);
-  }
-  return d;
-}
 function addChampionsRound(state,stage,pairs) {
   const competition=europeanCompetitionOf(state),dates=europeanCompetitions[competition].dates[state.year][stage];
   pairs.forEach(([a,b],i)=>{
     const tie=stage+"-"+i;
     state.ties[tie]={stage,clubs:[a,b],winner:null};
     // The higher seed hosts the second leg.
-    state.fixtures.push(championsRow(championsSafeDate(dates[0],b,a),b,a,tie+"-1",stage,tie,1,competition));
-    if(dates[1])state.fixtures.push(championsRow(championsSafeDate(dates[1],a,b),a,b,tie+"-2",stage,tie,2,competition));
+    state.fixtures.push(championsRow(dates[0],b,a,tie+"-1",stage,tie,1,competition));
+    if(dates[1])state.fixtures.push(championsRow(dates[1],a,b,tie+"-2",stage,tie,2,competition));
   });
   state.fixtures.sort((a,b)=>a[0].localeCompare(b[0]));
 }
