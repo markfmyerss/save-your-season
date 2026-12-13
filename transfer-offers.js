@@ -85,17 +85,20 @@ function marketPlayerKey(player,club){return valuationClub(marketCanonicalClub(p
 function cpuMovesFor(player){
   const key=marketPlayerKey(player,player.club);
   const identity=player.transfermarktId??(String(player.id??"").startsWith("tm-")?String(player.id).slice(3):null);
-  return transferMarketState.cpuMoves.filter(move=>move.key===key||move.key===valuationClub(player.originalClub??player.club)+":"+valuationKey(player.name)||(identity&&move.transfermarktId&&String(identity)===String(move.transfermarktId)));
+  const legacyKey=valuationClub(player.originalClub??player.club)+":"+valuationKey(player.name);
+  return transferMarketState.cpuMoves.filter(move=>move.key===key||move.key===legacyKey||(identity&&move.transfermarktId&&String(identity)===String(move.transfermarktId)));
 }
 function cpuCurrentMarketClub(player){return cpuMovesFor(player).at(-1)?.to;}
 function cpuPlayerMovedThisWindow(player){return Boolean(activeTransferWindow()&&cpuMovesFor(player).some(move=>move.windowKey===marketWindowKey()));}
 function cpuClubChanged(club){return transferMarketState.cpuMoves.some(m=>marketCanonicalClub(m.to)===marketCanonicalClub(club)||marketCanonicalClub(m.from)===marketCanonicalClub(club));}
 function syncCpuMarketRecords(){
+  const keys=new Set(marketPlayers.map(p=>marketPlayerKey(p,p.club))),ids=new Set(marketPlayers.map(p=>p.transfermarktId).filter(Boolean));
   for(const move of transferMarketState.cpuMoves){
     if(!move.player)continue;
     const player={...move.player,club:move.originalClub??move.from,league:marketClubLeague(move.originalClub??move.from)};
-    if(marketPlayers.some(p=>marketPlayerKey(p,p.club)===move.key||(player.transfermarktId&&p.transfermarktId===player.transfermarktId)))continue;
+    if(keys.has(move.key)||(player.transfermarktId&&ids.has(player.transfermarktId)))continue;
     marketPlayers.push({...player,marketId:"cpu-"+encodeURIComponent(move.key),cpuOrigin:true});
+    keys.add(move.key);if(player.transfermarktId)ids.add(player.transfermarktId);
   }
 }
 function marketValueMillions(player,club){
@@ -268,29 +271,46 @@ function generateManagedOffers(contexts,date){
   transferMarketState.offers.push(...picked);
   return picked.length;
 }
-function runCpuTransfer(contexts,date,global=false){
+function runCpuTransfer(contexts,date,global=false,summerBatch=false){
   // A domestic round and a global round share the same persistent rosters and budgets.
   const domestic=global?contexts:contexts.filter(c=>standings.has(c.club)&&careerRosters[c.club]);
   const reserved=club=>pendingMarketOffers().filter(o=>marketCanonicalClub(o.club)===club&&o.kind==="sale").reduce((n,o)=>n+o.fee,0);
-  const buyers=domestic.map(c=>({...c,budget:Math.max(0,c.budget-reserved(c.club))})).sort((a,b)=>global?(Number(standings.has(a.club))-Number(standings.has(b.club))||((marketRandom(date+a.club)-.18*Math.min(1,a.budget/50))-(marketRandom(date+b.club)-.18*Math.min(1,b.budget/50)))):marketRandom(date+a.club)-marketRandom(date+b.club));
+  // Give quieter clubs first access to the additional summer recruitment rounds.
+  // Eligibility, valuations and every deal-level decision remain unchanged.
+  const activePurchases=new Map();
+  if(summerBatch){
+    for(const move of transferMarketState.cpuMoves)if(move.windowKey===marketWindowKey())activePurchases.set(marketCanonicalClub(move.to),(activePurchases.get(marketCanonicalClub(move.to))??0)+1);
+    for(const deal of outgoingDeals)if(deal.kind==="sale"&&(deal.year??2026)===marketWindowYear()&&deal.window==="summer")activePurchases.set(marketCanonicalClub(deal.club),(activePurchases.get(marketCanonicalClub(deal.club))??0)+1);
+  }
+  const buyers=domestic.map(c=>({...c,budget:Math.max(0,c.budget-reserved(c.club))})).sort((a,b)=>{
+    const activity=summerBatch?(activePurchases.get(a.club)??0)-(activePurchases.get(b.club)??0):0;
+    if(activity)return activity;
+    return global?(Number(standings.has(a.club))-Number(standings.has(b.club))||((marketRandom(date+a.club)-.18*Math.min(1,a.budget/50))-(marketRandom(date+b.club)-.18*Math.min(1,b.budget/50)))):marketRandom(date+a.club)-marketRandom(date+b.club);
+  });
+  // Screen each seller once per round, then reuse its eligible candidates
+  // for every buyer. Recompute the pool after each completed transfer.
+  const sellerPool=domestic.filter(seller=>seller.roster.length>20).map(seller=>({
+    seller,candidates:Object.values(seller.byRole).filter(group=>group.length>=3)
+      .flatMap(group=>group.slice(Math.max(1,Math.floor(group.length*(global?.30:.55)))))
+      .filter(({player})=>!outgoingDeals.some(deal=>deal.player.id===player.id)&&!realWorldLoanInfo(player,seller.club)&&!cpuPlayerMovedThisWindow({...player,club:seller.club}))
+      .map(({player})=>({player,key:marketPlayerKey(player,seller.club)})),
+  }));
   for(const ctx of buyers){
     if(ctx.budget<1||ctx.roster.length>=31)continue;
     const choices=[];
-    for(const seller of domestic){
-      if(seller.club===ctx.club||seller.roster.length<=20||global&&(standings.has(seller.club)&&standings.has(ctx.club)))continue;
-      for(const group of Object.values(seller.byRole)){
-        // Sellers retain their first choices, unless there is clear depth.
-        if(group.length<3)continue;
-        for(const {player} of group.slice(Math.max(1,Math.floor(group.length*(global?.30:.55))))){
-          if(outgoingDeals.some(deal=>deal.player.id===player.id)||realWorldLoanInfo(player,seller.club)||cpuPlayerMovedThisWindow({...player,club:seller.club}))continue;
-          const fit=recruitmentScore(player,seller.club,ctx);
-          if(!fit||fit.score<.59)continue;
-          const rivalry=transferRivalry(seller.club,ctx.club);
-          const premium=sellerTerms({marketValue:fit.value*1e6,age:fit.age,playingShare:cpuPlayerProfile(player,seller.club)?.[0]??null,rivalry}).premium;
-          const fee=roundTransferFee(fit.value*(.9+fit.need*.25)*(1+premium));
-          if(fee>ctx.budget||marketRandom(date+marketPlayerKey(player,seller.club)+ctx.club)>.21*rivalryOfferMultiplier(transferRivalry(seller.club,ctx.club)))continue;
-          choices.push({seller,player,fit,fee});
-        }
+    for(const {seller,candidates} of sellerPool){
+      if(seller.club===ctx.club||global&&(standings.has(seller.club)&&standings.has(ctx.club)))continue;
+      const rivalry=transferRivalry(seller.club,ctx.club);
+      for(const {player,key} of candidates){
+        // The same deterministic eligibility draw can be screened before
+        // calculating the more expensive positional and financial fit.
+        if(marketRandom(date+key+ctx.club)>.21*rivalryOfferMultiplier(rivalry))continue;
+        const fit=recruitmentScore(player,seller.club,ctx);
+        if(!fit||fit.score<.59)continue;
+        const premium=sellerTerms({marketValue:fit.value*1e6,age:fit.age,playingShare:cpuPlayerProfile(player,seller.club)?.[0]??null,rivalry}).premium;
+        const fee=roundTransferFee(fit.value*(.9+fit.need*.25)*(1+premium));
+        if(fee>ctx.budget)continue;
+        choices.push({seller,player,fit,fee});
       }
     }
     choices.sort((a,b)=>(b.fit.score+(global?.20*Math.min(1,b.fee/50):0))-(a.fit.score+(global?.20*Math.min(1,a.fee/50):0)));
@@ -305,7 +325,6 @@ function runCpuTransfer(contexts,date,global=false){
     buyerRoster.push({...moved,id:moved.id??"cpu-"+key,originalClub:moved.originalClub??seller.club,valueEur:moved.valueEur??fit.value*1e6/poundsPerEuro,
       primaryPosition:primaryPosition(moved,seller.club),impact:playerImpact(moved,seller.club),impactVersion:goalModelVersion});
     transferMarketState.cpuMoves.push({key,name:moved.name,player:{...moved},originalClub:moved.originalClub??seller.club,transfermarktId:moved.transfermarktId,from:seller.club,to:ctx.club,fee,date,sequence:nextTransferDealSequence(),windowKey:marketWindowKey(),reason:fit.reason});
-    if(scoutingReady){syncCpuMarketRecords();const league=marketClubLeague(ctx.club);if(![...marketLeague.options].some(o=>o.value===league))populateLeagueMenu([...marketLeague.options].map(o=>[o.value,o.textContent]).concat([[league,league]]));renderMarketClubFilter();}
     return {buyer:ctx.club,seller:seller.club};
   }
   return null;
@@ -319,15 +338,35 @@ function runTransferMarket(force=false){
   if(!force&&previous&&date<marketDatePlus(previous,3))return 0;
   transferMarketState.lastRun[key]=date;
   const clubs=[...new Set([...standings.keys(),...Object.keys(leagueRosters),...marketArchiveClubs.keys(),...Object.keys(europeanClubData)].map(marketCanonicalClub))].filter(c=>c!==managedClub&&marketCpuRoster(c).length>=15);
-  // Rotate a bounded international scouting pool. Every tracked league can recruit,
-  // without scanning every player at every market tick.
+  // Roughly two to three recruits per eligible club over a fully advanced
+  // summer, attempted through the same transfer rules. January retains its
+  // smaller existing volume. A failed recruitment round is never forced.
+  const summer=activeTransferWindow()==="summer";
   const domestic=clubs.filter(c=>standings.has(c));
-  const international=clubs.filter(c=>!standings.has(c)).sort((a,b)=>marketRandom(date+a+"pool")-marketRandom(date+b+"pool")).slice(0,24);
+  const international=clubs.filter(c=>!standings.has(c)).sort((a,b)=>marketRandom(date+a+"pool")-marketRandom(date+b+"pool")).slice(0,summer?52:24);
   const refresh=(contexts,deal)=>deal?contexts.map(c=>c.club===deal.buyer||c.club===deal.seller?recruitmentContext(c.club):c):contexts;
   let contexts=[...domestic,...international].map(recruitmentContext);
-  contexts=refresh(contexts,runCpuTransfer(contexts,date));
-  contexts=refresh(contexts,runCpuTransfer(contexts,date,true));
-  const offers=generateManagedOffers(contexts,date);
+  const rounds=summer?Math.max(8,Math.min(18,Math.ceil(clubs.length*2.4/21))):2;
+  const domesticRounds=summer?Math.max(1,Math.min(rounds-1,Math.round(rounds*domestic.length/clubs.length))):1;
+  const completed=[];
+  for(const [global,count] of [[false,domesticRounds],[true,rounds-domesticRounds]]){
+    for(let i=0;i<count;i++){
+      const deal=runCpuTransfer(contexts,date,global,summer);
+      if(!deal)break;
+      completed.push(deal);
+      contexts=refresh(contexts,deal);
+    }
+  }
+  if(scoutingReady&&completed.length){
+    syncCpuMarketRecords();
+    const items=[...marketLeague.options].map(o=>[o.value,o.textContent]);
+    for(const deal of completed){const league=marketClubLeague(deal.buyer);if(!items.some(([value])=>value===league))items.push([league,league]);}
+    if(items.length!==marketLeague.options.length)populateLeagueMenu(items);
+    renderMarketClubFilter();
+  }
+  // Keep the user-facing offer pool and two-offer limit unchanged.
+  const offerClubs=new Set([...domestic,...international.slice(0,24)]);
+  const offers=generateManagedOffers(contexts.filter(c=>offerClubs.has(c.club)),date);
   renderMarketOfferNotice();
   return offers;
 }
