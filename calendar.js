@@ -17,7 +17,7 @@ if (!Object.hasOwn(seasonOpening, "cpuRosters")) {
     && current.matchCount <= seasonOpening.realResults.length ? current : null;
 }
 const seasonYear = seasonOpening.year ?? 2026;
-const finalSeasonYear = 2028;
+const finalSeasonYear = 2029;
 const {opening:januaryOpening, closing:januaryClosing} = winterTransferWindow(seasonYear, isLaLigaCareer);
 const nextSeasonButtons = document.querySelectorAll("[data-next-season]");
 const seasonPlayerValues = new Map(seasonOpening.playerValues ?? simulationPlayerValues);
@@ -1082,7 +1082,7 @@ async function finishSummerWindow() {
   ].filter(Boolean);
   const warning = departures.length ? "\n\n" + departures.join("\n") : "";
   if (!window.confirm("Start "+careerSeasonLabel(seasonYear+1)+"? The summer transfer window stays open until 1 September." + warning)) return;
-  const promoted = seasonYear===2026?(isLaLigaCareer?Object.keys(laLigaPromotionRosters):fixedPromotions):(seasonOpening.firstRelegated??seasonOpening.relegated);
+  const promoted = seasonYear===2026?(isLaLigaCareer?Object.keys(laLigaPromotionRosters):fixedPromotions):seasonOpening.relegated;
   const clubs = [...ranked.slice(0, -3).map(({club}) => club), ...promoted];
   const ratingTable = ranked.map(({club, played, wins, draws, losses, gf, ga, points}) =>
     [club, played, wins, draws, losses, gf, ga, points]);
@@ -1201,11 +1201,11 @@ function initializeSeason() {
   const migratedMarketClock=migrateSummerMarketClock();
   const reopenedAugust=migrateExistingAugustSummer();
   const closedSummer=closeInheritedSummerIfDue();
-  // A previously completed 2027/28 save can enter the new summer window.
-  const reopenedSummer=atEnd&&seasonYear===2027&&!seasonOpening.summerWindowOpened;
+  // Previously completed careers can enter a newly available summer window.
+  const reopenedSummer=atEnd&&seasonYear>2026&&seasonYear<finalSeasonYear&&!seasonOpening.summerWindowOpened;
   if(reopenedSummer){
     budget=budgetPlan.summer;
-    returnJanuaryLoans();returnWindowLoans("summer",2026);
+    returnJanuaryLoans();returnWindowLoans("summer",seasonYear-1);
     seasonOpening.summerWindowOpened=true;
   }
   const migratedLoans=(seasonYear>2026||atEnd)&&settleStartingLoans();

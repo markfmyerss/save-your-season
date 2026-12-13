@@ -17,7 +17,7 @@ const europeanCompetitions = {
 };
 const europeanKeys=Object.keys(europeanCompetitions);
 function shiftEuropeanDate(date,weeks){const next=new Date(date+"T00:00:00Z");next.setUTCDate(next.getUTCDate()+weeks*7);return next.toISOString().slice(0,10);}
-for(const config of Object.values(europeanCompetitions))config.dates[2028]=Object.fromEntries(Object.entries(config.dates[2027]).map(([stage,dates])=>[stage,dates.map(d=>shiftEuropeanDate(d,52))]));
+for(const config of Object.values(europeanCompetitions))for(const year of [2028,2029])config.dates[year]=Object.fromEntries(Object.entries(config.dates[2027]).map(([stage,dates])=>[stage,dates.map(d=>shiftEuropeanDate(d,52*(year-2027)))]));
 const europeanClubData=Object.assign({},...Object.values(europeanCompetitions).map(c=>c.data.clubs));
 const europeanFixtures=opening=>europeanKeys.flatMap(key=>opening[key]?.fixtures??[]);
 const europeanCompetitionOf=state=>state.competition??"champions";

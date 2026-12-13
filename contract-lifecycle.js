@@ -1,4 +1,4 @@
-const nextSeasonKickoff = seasonYear === 2026 ? "2027-08-14" : (seasonYear + 1) + "-08-12";
+const nextSeasonKickoff = shiftEuropeanDate("2027-08-14",52*(seasonYear-2026));
 const freeAgentClub = {id:"free-agent", name:"Free agents"};
 
 function expiringManagedPlayers(cutoff) {
