@@ -283,13 +283,14 @@ function advanceLeagueMatch(match) {
   if (match.minute >= matchLength(match)) return;
   match.minute++;
   const [home, away] = match.sides;
-  const duration = matchLength(match);
+  const extraMinute = extraTimeMinute(match);
+  const duration = extraMinute === null ? regulationMatchLength(match) : 90;
   const goaltender = side => side.onPitch[side.roles.indexOf("GK")];
   const goalSide = goalSideForMinute(home.mean, away.mean, duration, Math.random(), Math.random());
   if (goalSide !== null) {
     const side = match.sides[goalSide];
     const roles = match.modelVersion === goalModelVersion ? side.roles : null;
-    const event = goalEvent(side.club, side.onPitch, match.minute, roles);
+    const event = goalEvent(side.club, side.onPitch, extraMinute ?? match.minute, roles);
     event.clock = matchClockMinute(match);
     side.goals++;
     match.events.push(event);
@@ -309,20 +310,31 @@ function advanceLeagueMatch(match) {
   }
 
   if (match.minute === matchHalfEnd(match)) addMatchCommentary(match, "phase", "Half-time.");
+  if(extraMinute===105)addMatchCommentary(match,"phase","Extra-time interval.");
   if(match.minute>matchHalfEnd(match)){
-    const regularMinute=match.minute-(match.firstStoppage??0);
+    const regularMinute=extraMinute??(match.minute-(match.firstStoppage??0));
     let changed=false;
     for(const [index,side] of match.sides.entries()){
-      const batch=automaticSubstitutions(side,match.sides[1-index],regularMinute);
+      const opponent=match.sides[1-index];
+      const batch=extraMinute===null?automaticSubstitutions(side,opponent,regularMinute):
+        extraMinute===105&&side.subs.length<6&&Math.random()<.72
+          ?makeMatchSubstitutions(side,105,1,side.goals-opponent.goals,6):[];
       if(!batch.length)continue;
       changed=true;
       addMatchCommentary(match,"substitution",side.club+" bring on "+batch.map(change=>change.in.name+" for "+change.out.name).join(", ")+".");
     }
-    if((changed||[50,60,70,80,90].includes(regularMinute))&&match.modelVersion===goalModelVersion&&match.sides.every(side=>side.formation&&Object.hasOwn(formations,side.formation))){
+    const refreshRatings=extraMinute===null?[50,60,70,80,90].includes(regularMinute):[100,105,110,120].includes(extraMinute);
+    if((changed||refreshRatings)&&match.modelVersion===goalModelVersion&&match.sides.every(side=>side.formation&&Object.hasOwn(formations,side.formation))){
       const plans=match.sides.map(side=>inPlayMatchPlan(side,regularMinute));
       [home.mean,away.mean]=matchExpectedMeans(home.club,away.club,plans,match.neutral);
     }
   }
+}
+
+function advanceFixtureMatch(match,cupRow=null) {
+  if (beginCupExtraTime(match,cupRow)) return;
+  advanceLeagueMatch(match);
+  beginCupExtraTime(match,cupRow);
 }
 
 function simulateOtherMatch(home, away) {
@@ -708,7 +720,7 @@ function tick() {
   pendingMatchSave = true;
   if (!active || previousMatch !== active || active.events.length !== previousGoals
       || active.sides.reduce((n,side)=>n+side.subs.length,0)!==previousSubs
-      || active.minute % 5 === 0 || active.minute === matchHalfEnd(active)) flushMatchSave();
+      || active.minute % 5 === 0 || matchAtBreak(active)) flushMatchSave();
   return shouldContinue;
 }
 
@@ -729,10 +741,10 @@ function advanceSeason() {
     return true;
   }
   if (active) {
-    advanceLeagueMatch(active);
+    const cupRow=isCupCompetition(active.fixture.competition)?allCupState(seasonOpening,active.fixture.competition).fixtures.find(r=>r[4]===active.fixture.id):null;
+    advanceFixtureMatch(active,cupRow);
     const teams = active.sides.map(side => side.club);
     if (active.minute >= matchLength(active)) {
-      const cupRow=isCupCompetition(active.fixture.competition)?allCupState(seasonOpening,active.fixture.competition).fixtures.find(r=>r[4]===active.fixture.id):null;
       const cupResult=cupRow?finishDomesticCupMatch(active,cupRow):null;
       const score=matchScore(active);
       document.querySelector("#match-announcement").textContent = "Full time · " + teams.join(" " + score + " ");
@@ -768,7 +780,7 @@ function advanceSeason() {
     const row=otherMatches.shift(), [,home,away,competition]=row;
     if(europeanKeys.includes(competition)||isCupCompetition(competition)){
       const match=createLeagueMatch(home,away,isCupCompetition(competition)&&row[5]==="final");
-      while(match.minute<matchLength(match))advanceLeagueMatch(match);
+      while(match.minute<matchLength(match))advanceFixtureMatch(match,isCupCompetition(competition)?row:null);
       if(isCupCompetition(competition))finishDomesticCupMatch(match,row);else finishChampionsMatch(match,row);
     }else simulateOtherMatch(home, away);
     return true;
@@ -803,7 +815,7 @@ function play() {
   if (!running || !tick()) return;
   const fast = matchSpeed.value === "fast";
   const delay = !active ? (fast ? 45 : 145)
-    : active.minute === matchHalfEnd(active) ? (fast ? 200 : 650)
+    : matchAtBreak(active) ? (fast ? 200 : 650)
     : fast ? 50 : 170;
   timer = setTimeout(play, delay);
 }

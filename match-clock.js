@@ -1,5 +1,19 @@
-function matchLength(match) {
+function regulationMatchLength(match) {
   return 90 + (match.firstStoppage ?? 0) + (match.secondStoppage ?? 0);
+}
+
+function matchLength(match) {
+  return regulationMatchLength(match) + (match.extraTime ? 30 : 0);
+}
+
+function extraTimeMinute(match) {
+  return match.extraTime && match.minute > regulationMatchLength(match)
+    ? 90 + match.minute - regulationMatchLength(match) : null;
+}
+
+function matchAtBreak(match) {
+  return match.minute === matchHalfEnd(match) || Boolean(match.extraTime &&
+    (match.minute === regulationMatchLength(match) || extraTimeMinute(match) === 105));
 }
 
 function matchHalfEnd(match) {
@@ -8,6 +22,8 @@ function matchHalfEnd(match) {
 
 function matchClockMinute(match) {
   const minute = match.minute;
+  const extra = extraTimeMinute(match);
+  if (extra !== null) return extra + "′";
   if (minute > 45 && minute <= matchHalfEnd(match)) return "45+" + (minute - 45) + "′";
   const regular = minute > matchHalfEnd(match) ? minute - (match.firstStoppage ?? 0) : minute;
   return regular > 90 ? "90+" + (regular - 90) + "′" : regular + "′";
@@ -20,6 +36,9 @@ function matchEventMinute(event) {
 function matchClockStatus(match) {
   if (match.minute >= matchLength(match)) return "Full time";
   if (match.minute === matchHalfEnd(match)) return "Half-time";
+  if (match.extraTime && match.minute === regulationMatchLength(match)) return "Extra time";
+  if (extraTimeMinute(match) === 105) return "Extra-time interval";
+  if (extraTimeMinute(match) !== null) return "Extra time · " + matchClockMinute(match);
   return match.minute ? matchClockMinute(match) : "Kick-off";
 }
 

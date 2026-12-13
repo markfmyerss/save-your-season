@@ -136,19 +136,25 @@ function progressCup(state){
     else addCupRound(state,next,winners);
   }
 }
-function playCupExtraTime(match){
-  for(let min=91;min<=120;min++){
-    const [home,away]=match.sides;
-    if(min===105){
-      let changed=false;
-      for(const [index,side] of match.sides.entries())if(Math.random()<.72&&side.subs.length<6)changed=makeMatchSubstitutions(side,105,1,side.goals-match.sides[1-index].goals,6).length>0||changed;
-      if(changed){const plans=match.sides.map(side=>evaluateLineup(side.club,side.formation,side.onPitch,[]));[home.mean,away.mean]=matchExpectedMeans(home.club,away.club,plans,match.neutral);}
-    }
-    const goal=goalSideForMinute(home.mean,away.mean,90,Math.random(),Math.random());
-    if(goal===null)continue;
-    const side=match.sides[goal],event=goalEvent(side.club,side.onPitch,min,side.roles);
-    event.clock=min+"′";side.goals++;match.events.push(event);
-  }
+// Both managed and CPU fixtures use the normal clock for extra time. This
+// helper only decides whether the competition's tie requires another period.
+function domesticCupTieContext(match,row){
+  const [,home,away,key,id,stage,tie,leg]=row,state=allCupState(seasonOpening,key);
+  const tieRows=state.fixtures.filter(r=>r[6]===tie);
+  let priorHome=0,priorAway=0;
+  if(leg===2)for(const r of tieRows.filter(r=>r[4]!==id)){const m=state.matches[r[4]];if(m){priorHome+=r[1]===home?m.homeGoals:m.awayGoals;priorAway+=r[2]===away?m.awayGoals:m.homeGoals;}}
+  return {decisive:tieRows.length===1||leg===2,
+    margin:priorHome+match.sides[0].goals-priorAway-match.sides[1].goals,
+    allowsExtraTime:key!=="carabao"||stage==="semifinals"||stage==="final"};
+}
+
+function beginCupExtraTime(match,row){
+  if(!row||match.extraTime||match.minute<regulationMatchLength(match))return false;
+  const tie=domesticCupTieContext(match,row);
+  if(!tie.decisive||tie.margin!==0||!tie.allowsExtraTime)return false;
+  match.extraTime=true;
+  addMatchCommentary(match,"phase","End of regulation. Extra time begins.");
+  return true;
 }
 function simulateCupShootout(){
   let home=0,away=0;
@@ -161,15 +167,9 @@ function simulateCupShootout(){
 }
 function finishDomesticCupMatch(match,row){
   const [date,home,away,key,id,stage,tie,leg]=row,state=allCupState(seasonOpening,key);
-  const tieRows=state.fixtures.filter(r=>r[6]===tie);
-  let priorHome=0,priorAway=0;
-  if(leg===2)for(const r of tieRows.filter(r=>r[4]!==id)){const m=state.matches[r[4]];if(m){priorHome+=r[1]===home?m.homeGoals:m.awayGoals;priorAway+=r[2]===away?m.awayGoals:m.homeGoals;}}
-  const decisive=tieRows.length===1||leg===2;
-  let shootout=null,extraTime=false,winner=null;
+  const {decisive,margin}=domesticCupTieContext(match,row);
+  let shootout=null,extraTime=Boolean(match.extraTime),winner=null;
   if(decisive){
-    const aggregate=()=>priorHome+match.sides[0].goals-(priorAway+match.sides[1].goals);
-    if(aggregate()===0&&(key!=="carabao"||stage==="semifinals"||stage==="final")){playCupExtraTime(match);extraTime=true;}
-    const margin=aggregate();
     if(margin===0){shootout=simulateCupShootout();winner=shootout[0]>shootout[1]?home:away;}
     else winner=margin>0?home:away;
   }
