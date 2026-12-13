@@ -7,6 +7,9 @@ const matchRoleWeights = {
   LW:[2.85,0.45,6.0,5.8], RW:[2.85,0.45,6.0,5.8], ST:[3.5,0.25,10,3.6],
 };
 const goalModelVersion = 2;
+// Keep existing stored talent and transfer valuations on their original scale.
+// A larger elasticity makes differences in on-pitch quality matter to goals.
+const matchQualityPower = 1.8;
 
 function bounded(value, min, max) {
   return Math.min(max, Math.max(min, value));
@@ -43,14 +46,14 @@ function referenceLineup(plan) {
   };
 }
 
-function historicalWeight(played, reference, current) {
+function historicalWeight(played, reference, current, maximum = 0.65) {
   if (!reference || !played) return 0;
   const startingNames = new Set(reference.names);
   const retained = current.lineup.filter(player => player && startingNames.has(valuationKey(player.name))).length;
-  return 0.65 * played / (played + 14) * (0.3 + 0.7 * retained / 11);
+  return maximum * played / (played + 14) * (0.3 + 0.7 * retained / 11);
 }
 
-function createMatchModel(table, references) {
+function createMatchModel(table, references, {historicalMaximum = 0.65} = {}) {
   const matches = table.reduce((sum, row) => sum + row[1], 0);
   const goals = table.reduce((sum, row) => sum + row[5], 0);
   const goalMean = goals > 0 && matches > 0 ? goals / matches : 1.4;
@@ -58,20 +61,20 @@ function createMatchModel(table, references) {
   const attackMean = baselines.reduce((sum, plan) => sum + plan.attack, 0) / baselines.length || 1;
   const defenceMean = baselines.reduce((sum, plan) => sum + plan.defence, 0) / baselines.length || 1;
   const history = new Map(table.map(([club, played, , , , gf, ga]) => [club, {played, gf, ga}]));
-  return {goalMean, attackMean, defenceMean, history, references};
+  return {goalMean, attackMean, defenceMean, history, references, historicalMaximum};
 }
 
 function matchTeamStrength(model, club, plan) {
   const {goalMean, attackMean, defenceMean, references, history} = model;
   // Ratings describe the current lineup. The previous record contributes only what those players' ratings did not explain.
-  const attack = (plan.attack / attackMean) ** 1.24;
-  const exposure = (plan.defence / defenceMean) ** 1.24;
+  const attack = (plan.attack / attackMean) ** matchQualityPower;
+  const exposure = (plan.defence / defenceMean) ** matchQualityPower;
   const old = history.get(club);
   const reference = references[club];
-  const weight = historicalWeight(old?.played, reference, plan);
+  const weight = historicalWeight(old?.played, reference, plan, model.historicalMaximum);
   if (!weight) return {attack, exposure};
-  const oldAttack = goalMean * (reference.attack / attackMean) ** 1.24;
-  const oldExposure = goalMean * (reference.defence / defenceMean) ** 1.24;
+  const oldAttack = goalMean * (reference.attack / attackMean) ** matchQualityPower;
+  const oldExposure = goalMean * (reference.defence / defenceMean) ** matchQualityPower;
   return {
     attack:attack * bounded(old.gf / old.played / oldAttack, 0.5, 1.9) ** weight,
     exposure:exposure * bounded(old.ga / old.played / oldExposure, 0.5, 1.9) ** weight,

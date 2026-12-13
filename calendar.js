@@ -198,7 +198,11 @@ function initializeMatchModel() {
     references[club] = referenceLineup(cpuMatchPlan(club, roster));
   }
   seasonOpening.lineupReferences = references;
-  matchModel = createMatchModel(seasonOpening.ratingTable ?? seasonTable, references);
+  matchModel = createMatchModel(seasonOpening.ratingTable ?? seasonTable, references, {
+    // Real opening results are useful evidence. Subsequent simulated results
+    // contain more random noise and must not outweigh the current squad.
+    historicalMaximum: seasonOpening.ratingTable ? 0.40 : 0.65,
+  });
 }
 
 function rolloverLineupReferences(clubs) {
@@ -290,8 +294,8 @@ function advanceLeagueMatch(match) {
       changed=true;
       addMatchCommentary(match,"substitution",side.club+" bring on "+batch.map(change=>change.in.name+" for "+change.out.name).join(", ")+".");
     }
-    if(changed&&match.modelVersion===goalModelVersion&&match.sides.every(side=>side.formation&&Object.hasOwn(formations,side.formation))){
-      const plans=match.sides.map(side=>evaluateLineup(side.club,side.formation,side.onPitch,[]));
+    if((changed||[50,60,70,80,90].includes(regularMinute))&&match.modelVersion===goalModelVersion&&match.sides.every(side=>side.formation&&Object.hasOwn(formations,side.formation))){
+      const plans=match.sides.map(side=>inPlayMatchPlan(side,regularMinute));
       [home.mean,away.mean]=matchExpectedMeans(home.club,away.club,plans,match.neutral);
     }
   }
