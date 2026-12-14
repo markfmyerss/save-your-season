@@ -5,6 +5,7 @@ careerValuationState.values??={};careerValuationState.applied??={};
 const valuationBirthDates=new Map(typeof simulationPlayerBirthDates==="undefined"?[]:simulationPlayerBirthDates);
 const valuationContractDates=new Map(typeof simulationPlayerContractDates==="undefined"?[]:simulationPlayerContractDates);
 function seasonValuationIdentity(player,club){
+  if(player.fitnessIdentityKey)return player.fitnessIdentityKey;
   const deal=player.currentClubId&&player.id?signedDealForCareerPlayer(player):null;
   const source=player.valuationSourceClub??deal?.player?.club??player.originalClub??player.club??club??managedClub;
   return statsIdentity(source,player.name);
@@ -28,7 +29,7 @@ function valuationBirthDate(player,club){
   return lookupPlayerMarketData(record,valuationBirthDates)??lookupPlayerMarketData(record,marketNegotiationFacts)?.birthDate??null;
 }
 const valueClamp=(n,min,max)=>Math.max(min,Math.min(max,n));
-function seasonValuationChange({position,age,share,minutes,goals,assists,euroGoals,euroAssists,clubChange,contractDays,priorShare}){
+function seasonValuationChange({position,age,share,minutes,goals,assists,euroGoals,euroAssists,clubChange,contractDays,priorShare,abilityChange=0}){
   let delta=0;
   if(age!=null){
     const adjusted=age-(position==="GK"?3:0);
@@ -45,6 +46,7 @@ function seasonValuationChange({position,age,share,minutes,goals,assists,euroGoa
   }
   delta+=Math.min(.045,euroGoals*.008+euroAssists*.005);
   delta+=clubChange;
+  delta+=valueClamp(abilityChange*.35,-.025,.025);
   if(contractDays!=null&&contractDays<=365)delta-=.025;
   return valueClamp(delta,-.18,.20);
 }
@@ -125,12 +127,13 @@ function applySeasonValuations(){
     if(lastDeal?.year===seasonYear&&lastDeal.window==="summer")continue;
     if(transferMarketState.cpuMoves.some(m=>m.windowKey===seasonYear+":summer"&&statsIdentity(m.from,m.name)===key))continue;
     const old=careerValuationEur(player,club);
-    if(!old)continue; // Never create a fictional valuation for a player without a source estimate.
     const stat=statistics.get(key)??{minutes:0,goals:0,assists:0,euroGoals:0,euroAssists:0,clubs:new Map()};
     const playedClub=[...stat.clubs].sort((a,b)=>b[1]-a[1])[0]?.[0]??club;
     const games=Math.max(appearancesByClub.get(playedClub)??0,appearancesByClub.get(club)??0);
     const share=domestic&&games>=6?valueClamp(stat.minutes/(games*90),0,1):null;
     const age=calculatePlayerAge(valuationBirthDate(player,playedClub),at);
+    const abilityChange=reviewDevelopmentPlayer(player,club,{age,share,minutes:stat.minutes,goals:stat.goals,assists:stat.assists,games,domestic});
+    if(!old)continue; // Ability can evolve even without a source market estimate.
     const priorShare=seasonYear===2026&&seasonOpening.cpuSelection?cpuPlayerProfile(player,playedClub)?.[0]??null:null;
     const before=openingRanks.get(playedClub),after=finalRanks.get(playedClub);
     const clubChange=(before&&after?valueClamp((before-after)*.004,-.035,.035):0)+(europeanWinners.has(playedClub)?.02:0);
@@ -142,7 +145,7 @@ function applySeasonValuations(){
     if(!domestic&&age==null&&!stat.euroGoals&&!stat.euroAssists)continue;
     if(domestic&&share==null&&age==null&&!stat.euroGoals&&!stat.euroAssists)continue;
     const delta=seasonValuationChange({position:player.position,age,share,minutes:stat.minutes,goals:stat.goals,assists:stat.assists,
-      euroGoals:stat.euroGoals,euroAssists:stat.euroAssists,clubChange,contractDays,priorShare});
+      euroGoals:stat.euroGoals,euroAssists:stat.euroAssists,clubChange,contractDays,priorShare,abilityChange});
     const unit=old>=1e6?50000:10000;
     const rounded=Math.abs(delta)<.01?old:Math.max(50000,Math.round(old*(1+delta)/unit)*unit);
     const eur=valueClamp(rounded,old*.82,old*1.20);
@@ -150,6 +153,7 @@ function applySeasonValuations(){
     if(percent>0)up++;else if(percent<0)down++;else unchanged++;
     careerValuationState.values[key]={eur,year:seasonYear,percent};
   }
+  finishDevelopmentReview();
   careerValuationState.applied[seasonYear]={up,down,unchanged};
   return true;
 }
@@ -157,5 +161,6 @@ function renderValuationReview(){
   const note=document.querySelector("#season-valuation-review");
   const review=careerValuationState.applied[seasonYear];
   note.hidden=!review;
+  renderDevelopmentReview();
   if(review)note.textContent="Season valuation review · "+review.up+" increased · "+review.down+" decreased · "+review.unchanged+" unchanged";
 }

@@ -455,6 +455,7 @@ function renderMarketProfile() {
   const moveActions = document.querySelector("#profile-squad-moves");
   const ownedPlayer = fromSquad ? managedPlayerByProfileId(id) : null;
   renderFitnessProfile(ownedPlayer??player,club??managedClub);
+  renderDevelopmentProfile(ownedPlayer??player,club??managedClub);
   const canMove = ownedPlayer && activeTransferWindow();
   moveActions.hidden = !canMove;
   moveActions.replaceChildren(...(canMove ? [squadMoveActions(ownedPlayer)] : []));

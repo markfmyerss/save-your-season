@@ -105,8 +105,8 @@ function marketValueMillions(player,club){
   const euro=careerValuationEur(player,club);
   if(euro)return Math.max(.05,euro*poundsPerEuro/1e6);
   // Invert the current talent model only as a last resort; it yields euros, not pounds.
-  const impact=playerImpact(player,club);
-  if(impact===.85&&!(player.impactVersion===goalModelVersion&&Number.isFinite(player.impact)))return .2;
+  const impact=marketBasedImpact(player,club);
+  if(impact===.85&&!Number.isFinite(player.marketImpact)&&!(player.impactVersion===goalModelVersion&&Number.isFinite(player.impact)))return .2;
   const estimatedEur=1e7*(2**((impact-.66)/.19)-1);
   return Math.max(.2,Math.min(150,estimatedEur*poundsPerEuro/1e6||2));
 }
@@ -134,7 +134,7 @@ const roleNeeds={GK:3,DEF:8,MID:7,FWD:7};
 function recruitmentContext(club){
   const roster=marketCpuRoster(club),byRole={};
   for(const role of Object.keys(roleNeeds))byRole[role]=roster.filter(p=>p.position===role)
-    .map(p=>({player:p,value:marketValueMillions(p,club),role:primaryPosition(p,club),wage:marketWage(p,club)})).sort((a,b)=>b.value-a.value);
+    .map(p=>({player:p,value:marketValueMillions(p,club),ability:playerImpact(p,club),role:primaryPosition(p,club),wage:marketWage(p,club)})).sort((a,b)=>b.value-a.value);
   const values=Object.values(byRole).flat().map(p=>p.value).sort((a,b)=>b-a);
   const average=values.slice(0,11).reduce((a,b)=>a+b,0)/Math.max(1,Math.min(11,values.length));
   const wageCap=Math.max(12000,...Object.values(byRole).flat().map(p=>p.wage))*1.2;
@@ -155,16 +155,24 @@ function recruitmentScore(player,seller,ctx,kind="sale"){
   const exact=role?group.filter(p=>p.role===role):group;
   const depth=group.length,desired=roleNeeds[player.position]??6;
   const need=Math.max(0,Math.min(1,.55+(desired-depth)*.12+(role&&exact.length<2?.15:0)));
-  const starter=group[Math.min(group.length-1,player.position==="GK"?0:player.position==="DEF"?3:2)]?.value??ctx.average;
-  const quality=Math.min(1,value/Math.max(1,starter)*.65+.2);
+  const starterRecord=group[Math.min(group.length-1,player.position==="GK"?0:player.position==="DEF"?3:2)];
+  const starter=starterRecord?.value??ctx.average;
+  const current=playerImpact(player,seller),starterAbility=starterRecord?.ability??marketTalent(ctx.average*1e6/poundsPerEuro);
   const age=calculatePlayerAge(valuationBirthDate(player,seller),marketToday())??26;
+  const potential=developmentEntry(player,seller)?.[1]??current;
+  // Keep the existing financial and positional screens. Ability now matters
+  // alongside value, with a small upside allowance for youth-oriented clubs.
+  const upside=age<=23&&ctx.profile.age<=25?Math.max(0,potential-current)*.35:0;
+  const abilityQuality=Math.min(1,((current+upside)/Math.max(.60,starterAbility))**3*.65+.2);
+  const valueQuality=Math.min(1,value/Math.max(1,starter)*.65+.2);
+  const quality=.60*valueQuality+.40*abilityQuality;
   const ageFit=Math.max(.15,1-Math.abs(age-ctx.profile.age)*.085);
   const affordability=kind==="loan"?.85:Math.min(1,ctx.budget/Math.max(value,1));
   const wageFit=Math.max(0,1-wage/Math.max(ctx.wageCap,1)*.5);
   const stature=Math.min(1,ctx.average/Math.max(2,value)*.5+.35);
   const profile=cpuPlayerProfile(player,seller),performance=Math.min(1,Math.max(0,profile?.[0]??.5));
   const score=.30*need+.20*quality+.15*affordability+.15*ageFit+.10*wageFit+.05*stature+.05*performance-rivalryFitPenalty(transferRivalry(seller,ctx.club));
-  return {score,value,wage,need,role,quality,age,reason:(exact.length<2||depth<desired?"Positional depth":value>starter?"First-team upgrade":"Squad competition")+" · "+ctx.profile.style};
+  return {score,value,wage,need,role,quality,age,reason:(exact.length<2||depth<desired?"Positional depth":current>starterAbility?"First-team upgrade":"Squad competition")+" · "+ctx.profile.style};
 }
 // Loan negotiations first consider the player's own career interests. Being loan-listed is
 // the manager's preference, not a guarantee of the player's consent.
@@ -323,7 +331,7 @@ function runCpuTransfer(contexts,date,global=false,summerBatch=false){
     const [moved]=sellerRoster.splice(index,1);
     const key=marketPlayerKey(moved,seller.club);
     buyerRoster.push({...moved,id:moved.id??"cpu-"+key,originalClub:moved.originalClub??seller.club,valueEur:moved.valueEur??fit.value*1e6/poundsPerEuro,
-      primaryPosition:primaryPosition(moved,seller.club),impact:playerImpact(moved,seller.club),impactVersion:goalModelVersion});
+      primaryPosition:primaryPosition(moved,seller.club),fitnessIdentityKey:fitnessIdentity(moved,seller.club),marketImpact:marketBasedImpact(moved,seller.club),impact:playerImpact(moved,seller.club),impactVersion:goalModelVersion});
     transferMarketState.cpuMoves.push({key,name:moved.name,player:{...moved},originalClub:moved.originalClub??seller.club,transfermarktId:moved.transfermarktId,from:seller.club,to:ctx.club,fee,date,sequence:nextTransferDealSequence(),windowKey:marketWindowKey(),reason:fit.reason});
     return {buyer:ctx.club,seller:seller.club};
   }

@@ -240,15 +240,17 @@ function renderTeamSheet() {
   details.replaceChildren(name, document.createTextNode(
     " · " + (primary ?? positions[player.position] ?? "Position unavailable")
     + (secondary ? " / " + secondary : "") + " · " + pool
+    + " · Ability " + developmentDisplay(playerImpact(player,managedClub))
     + (fit === 1 ? " · Can cover " + role : fit === 2 ? " · Out of position at " + role : "")
   ));
 
 }
 
-function playerImpact(player, club) {
+function marketBasedImpact(player, club) {
   if (!player) return 0.60;
   const adjusted=dynamicValuationEur(player,club);
   if(adjusted)return marketTalent(adjusted);
+  if (Number.isFinite(player.marketImpact)) return player.marketImpact;
   if (player.impactVersion === goalModelVersion && Number.isFinite(player.impact)) return player.impact;
   const signing = player.id && negotiatedSignings.get(player.id.replace(/^market-signing-/, ""));
   const sourceClub = signing?.player.club ?? club;
@@ -263,6 +265,8 @@ function playerImpact(player, club) {
     ? 1e7 * (2 ** ((previous - 0.88) / 0.07) - 1) : null;
   return marketTalent(approximate);
 }
+
+function playerImpact(player,club){return playerDevelopmentAbility(player,club);}
 
 function cpuPlayerProfile(player, club) {
   return player.selectionProfile ?? lookupPlayerMarketData({name:player.name, club}, seasonCpuProfiles);

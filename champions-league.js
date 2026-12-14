@@ -132,6 +132,7 @@ function championsProgress(state) {
 }
 function finishChampionsMatch(match,row) {
   recordMatchFitness(match);
+  recordCupDevelopment(match);
   const [,home,away,competition,id,stage,tie,leg]=row;
   const state=seasonOpening[competition];
   const result={homeGoals:match.sides[0].goals,awayGoals:match.sides[1].goals,

@@ -271,7 +271,7 @@ function completeOutgoingTransfer({player,kind,window,fee,club,wageShare=null,of
   const clubId = "outgoing:" + club;
   const roster = careerRosters[club]??marketExternalRoster(club,true);
   const arrival = {id:player.id,name:player.name,position:player.position,
-    impact:playerImpact(player, managedClub),impactVersion:goalModelVersion,selectionProfile:cpuPlayerProfile(player, managedClub),
+    impact:playerImpact(player, managedClub),marketImpact:marketBasedImpact(player,managedClub),valueEur:careerValuationEur(player,managedClub)??undefined,impactVersion:goalModelVersion,selectionProfile:cpuPlayerProfile(player, managedClub),
     primaryPosition:primaryPosition(player, managedClub),fitnessIdentityKey:fitnessIdentity(player,managedClub)};
   const newClub = !snapshot.clubs.some(entry => entry.id === clubId);
   const previousBudget = budget;
