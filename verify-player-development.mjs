@@ -24,6 +24,17 @@ assert.ok(young.ability<=young.potential);
 assert.equal(developmentSeasonStep({...input,age:20}).ability,young.ability);
 assert.ok(developmentSeasonStep({...input,age:20,coverage:.4}).change<young.change);
 assert.ok(developmentDisplay(1.3)>developmentDisplay(.9));
+assert.equal(developmentDisplay(.72,"FWD"),68);
+assert.equal(developmentDisplay(1.15,"FWD"),85);
+assert.equal(developmentDisplay(1.15,"GK"),89);
+assert.equal(developmentDisplay(1.52,"GK"),99);
+assert.equal(developmentDisplay(1.52,"MID"),99);
+for(const position of ["GK","DEF","MID","FWD"]){
+  let last=0;
+  for(let v=600;v<=1520;v++){
+    const next=developmentDisplay(v/1000,position);assert.ok(next>=last&&next<=99);last=next;
+  }
+}
 let state={ability:.9,potential:1.1,stalled:0};
 for(let y=2027;y<=2031;y++){
   const result=developmentSeasonStep({...input,...state,age:19+y-2027,year:y});

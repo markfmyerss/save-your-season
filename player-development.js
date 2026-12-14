@@ -34,8 +34,19 @@ function initialDevelopmentPotential(ability,age,position,identity){
     a<=26?.012+.075*variation:a<=29?.006+.025*variation:0;
   return developmentRound(Math.min(developmentCeiling,ability+room));
 }
-function developmentDisplay(rating){
-  return Math.round(developmentClamp(40+(rating-.65)*65,1,99));
+// Presentation only. Keep the existing simulation ability scale untouched.
+// Goalkeeper values are structurally lower than outfield values, so goalkeeper
+// ratings use a positional display curve. Both preserve ordering within a role.
+const outfieldDisplayCurve=[[.60,52],[.65,60],[.72,68],[.85,73],[.96,77],[1.04,80],[1.15,85],[1.25,89],[1.32,92],[1.42,96],[1.52,99]];
+const goalkeeperDisplayCurve=[[.60,52],[.65,61],[.72,69],[.85,75],[.96,81],[1.04,84],[1.15,89],[1.25,93],[1.32,95],[1.42,97],[1.52,99]];
+function developmentDisplay(rating,position){
+  const curve=position==="GK"?goalkeeperDisplayCurve:outfieldDisplayCurve;
+  const x=developmentClamp(rating,curve[0][0],curve.at(-1)[0]);
+  for(let i=1;i<curve.length;i++){
+    const [a,lo]=curve[i-1],[b,hi]=curve[i];
+    if(x<=b)return Math.round(lo+(hi-lo)*(x-a)/(b-a));
+  }
+  return curve.at(-1)[1];
 }
 function developmentIdentity(player,club){
   return fitnessIdentity(player,club);
@@ -180,17 +191,17 @@ function renderDevelopmentProfile(player,club){
   if(!player)return;
   const entry=developmentEntry(player,club,true);
   if(!entry){panel.hidden=true;return;}
-  const [ability,potential,year,change]=entry,rating=developmentDisplay(ability);
+  const [ability,potential,year,change]=entry,rating=developmentDisplay(ability,player.position);
   document.querySelector("#profile-ability").textContent=rating+" / 99";
   const trend=document.querySelector("#profile-ability-trend");
-  const points=rating-developmentDisplay(ability-change);
+  const points=rating-developmentDisplay(ability-change,player.position);
   trend.textContent=year==null?"Starting ability estimate":(points===0?"Stable":(points>0?"+":"")+points+" points")+" · "+careerSeasonLabel(year)+" review";
   const age=calculatePlayerAge(valuationBirthDate(player,club),activeTransferWindow()==="summer"?marketToday():iso(simulationDate));
   const a=developmentAge(age,player.position),label=document.querySelector("#profile-potential");
   if(potential==null||a==null)label.textContent="Unknown";
   else if(a>=29||potential-ability<.015)label.textContent="Near peak / limited growth";
   else{
-    const ceiling=developmentDisplay(potential),spread=a<=23?3:2;
+    const ceiling=developmentDisplay(potential,player.position),spread=a<=23?3:2;
     label.textContent=Math.max(rating,ceiling-spread)+"–"+Math.min(99,ceiling+spread);
   }
 }

@@ -240,7 +240,7 @@ function renderTeamSheet() {
   details.replaceChildren(name, document.createTextNode(
     " · " + (primary ?? positions[player.position] ?? "Position unavailable")
     + (secondary ? " / " + secondary : "") + " · " + pool
-    + " · Ability " + developmentDisplay(playerImpact(player,managedClub))
+    + " · Ability " + developmentDisplay(playerImpact(player,managedClub),player.position)
     + (fit === 1 ? " · Can cover " + role : fit === 2 ? " · Out of position at " + role : "")
   ));
 
