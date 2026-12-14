@@ -166,7 +166,12 @@ button.club-day::before{content:"";position:absolute;inset:0 0 0 40%;z-index:-1;
 .market-results .target-card .market-player-link:focus-visible{outline-offset:-3px}
 .market-player-copy{min-width:0}.market-player-name{font:700 clamp(1.25rem,2.1vw,1.6rem)/1.03 var(--font-display);overflow-wrap:anywhere}
 .market-player-copy .market-card-club{display:block;margin-top:.3rem;font-size:.8rem;line-height:1.25}
-.market-player-copy .market-card-value{display:block;margin-top:.28rem;font-size:.88rem;font-weight:700}
+.market-player-copy .market-card-value{display:block;font-size:.88rem;font-weight:700}
+.market-card-facts{display:flex;align-items:center;flex-wrap:wrap;gap:.35rem .55rem;margin-top:.32rem}
+.market-card-facts .ability-badge{flex:none;gap:.28rem;background:none;border:0;border-left:1px solid color-mix(in srgb,var(--card-club-ink) 40%,transparent);border-radius:0;box-shadow:none;color:var(--card-club-ink);font-size:.88rem;padding:.08rem 0 .08rem .55rem}
+.market-card-facts .ability-badge small{color:inherit;opacity:.82;font-size:.64rem;letter-spacing:.07em}
+.market-card-facts .ability-badge>span{font-weight:800}
+
 .market-results .target-card .crest-market{width:3.6rem;height:3.6rem;padding:.22rem;background:radial-gradient(ellipse, #fff4 0%,transparent 72%);border-radius:0}
 .target-card .crest-market img{filter:drop-shadow(0 1px 1px #0006)}.target-card .crest-market .club-tile{width:2.75rem;height:2.75rem;font-size:.8rem}
 .market-results .target-card .shortlist-star{position:absolute;right:.22rem;top:.22rem;z-index:1}
@@ -803,7 +808,7 @@ const europeanScouting = [];
 <script src="transfer-history.js?v=9"></script>
 <script src="premier-starting-loans.js?v=1"></script>
 <script src="real-loans.js?v=3"></script>
-<script src="transfer-market.js?v=56"></script>
+<script src="transfer-market.js?v=57"></script>
 <script src="negotiation-model.js?v=4"></script>
 <script src="negotiations.js?v=34"></script>
 <script src="transfer-offers.js?v=16"></script>

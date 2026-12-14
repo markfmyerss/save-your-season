@@ -139,6 +139,16 @@ function currentMarketClub(player) {
   return marketCanonicalClub(snapshot.clubs.find(club => club.id === record?.currentClubId)?.name ?? cpuCurrentMarketClub(player) ?? realLoanReturnForPlayer(player,player.club)?.club ?? player.club);
 }
 
+// Use the actual career roster record when it exists, so the card, profile
+// and match-day rating all refer to the same developed player identity.
+function marketAbilityRecord(player,club){
+  if(!player)return null;
+  const owned=careerMarketPlayer(player);
+  if(owned)return owned;
+  const roster=standings.has(club)?simulationSquad(club):marketCpuRoster(club);
+  return roster.find(p=>sameLoanPlayer(p,player))??player;
+}
+
 function marketTransferAvailability(player) {
   const window = activeTransferWindow();
   const club = currentMarketClub(player);
@@ -226,7 +236,10 @@ function marketCard(player) {
   value.textContent = marketValueText(player);
   const copy = document.createElement("span");
   copy.className = "market-player-copy";
-  copy.append(name,meta,value);
+  const facts=document.createElement("span");
+  facts.className="market-card-facts";
+  facts.append(value,playerAbilityBadge(marketAbilityRecord(player,displayedClub),displayedClub));
+  copy.append(name,meta,facts);
   const trend=dynamicValuationDescription(player,player.club);
   if(trend){const change=document.createElement("small");change.className="market-value-trend";change.textContent=trend;copy.append(change);}
   const crest = overseas
@@ -455,7 +468,7 @@ function renderMarketProfile() {
   const moveActions = document.querySelector("#profile-squad-moves");
   const ownedPlayer = fromSquad ? managedPlayerByProfileId(id) : null;
   renderFitnessProfile(ownedPlayer??player,club??managedClub);
-  renderDevelopmentProfile(ownedPlayer??player,club??managedClub);
+  renderDevelopmentProfile(ownedPlayer??marketAbilityRecord(player,club??managedClub),club??managedClub);
   const canMove = ownedPlayer && activeTransferWindow();
   moveActions.hidden = !canMove;
   moveActions.replaceChildren(...(canMove ? [squadMoveActions(ownedPlayer)] : []));
