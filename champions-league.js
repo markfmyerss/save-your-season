@@ -131,6 +131,7 @@ function championsProgress(state) {
   else if(stage==="final")state.winner=winners[0];
 }
 function finishChampionsMatch(match,row) {
+  recordMatchFitness(match);
   const [,home,away,competition,id,stage,tie,leg]=row;
   const state=seasonOpening[competition];
   const result={homeGoals:match.sides[0].goals,awayGoals:match.sides[1].goals,

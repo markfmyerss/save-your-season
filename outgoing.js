@@ -50,6 +50,7 @@ function showSquadView(view) {
   for (const name of ["roster", "financial", "stats"]) {
     document.querySelector("#squad-" + name).hidden = view !== name;
   }
+  document.querySelector("#squad-fitness-sort-label").hidden=view!=="roster"||!fitnessEnabled();
   for (const link of document.querySelectorAll(".squad-tabs a")) {
     if (link.hash === (view === "roster" ? "#squad" : "#squad/" + view)) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
@@ -71,6 +72,12 @@ function sortedSquad() {
 
 function renderSquad() {
   const roster = sortedSquad();
+  const control=document.querySelector("#squad-fitness-sort");
+  control.closest("label").hidden=!fitnessEnabled();
+  if(fitnessEnabled()&&control.value!=="name"){
+    const day=fitnessDay(),direction=control.value==="low"?1:-1;
+    roster.sort((a,b)=>direction*(careerFitnessValue(a,managedClub,day)-careerFitnessValue(b,managedClub,day)));
+  }
   const groups = {GK:"Goalkeepers", DEF:"Defenders", MID:"Midfielders", FWD:"Forwards", other:"Other players"};
   const sections = [];
   for (const [group, title] of Object.entries(groups)) {
@@ -104,6 +111,7 @@ function squadRosterRow(player) {
     identity.append(position);
   }
   row.append(identity);
+  if(fitnessEnabled())row.append(fitnessBadge(careerFitnessValue(player,managedClub)));
   return row;
 }
 
@@ -264,7 +272,7 @@ function completeOutgoingTransfer({player,kind,window,fee,club,wageShare=null,of
   const roster = careerRosters[club]??marketExternalRoster(club,true);
   const arrival = {id:player.id,name:player.name,position:player.position,
     impact:playerImpact(player, managedClub),impactVersion:goalModelVersion,selectionProfile:cpuPlayerProfile(player, managedClub),
-    primaryPosition:primaryPosition(player, managedClub)};
+    primaryPosition:primaryPosition(player, managedClub),fitnessIdentityKey:fitnessIdentity(player,managedClub)};
   const newClub = !snapshot.clubs.some(entry => entry.id === clubId);
   const previousBudget = budget;
   const previousClubId = player.currentClubId;

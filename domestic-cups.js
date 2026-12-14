@@ -166,6 +166,7 @@ function simulateCupShootout(){
   return [home,away];
 }
 function finishDomesticCupMatch(match,row){
+  recordMatchFitness(match);
   const [date,home,away,key,id,stage,tie,leg]=row,state=allCupState(seasonOpening,key);
   const {decisive,margin}=domesticCupTieContext(match,row);
   let shootout=null,extraTime=Boolean(match.extraTime),winner=null;

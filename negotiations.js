@@ -209,7 +209,7 @@ personalTerms.addEventListener("submit", event => {
   const valuationEur=playerMarketValueEur(player)??careerValuationEur(player,currentSeller);
   const signing = buyback ?? {
     id:"market-signing-" + player.marketId,name:player.name,position:player.position,
-    currentClubId:managedClubId,valuationSourceClub:player.club, ...(valuationEur?{valueEur:valuationEur}:{}),impact:valuationEur ? marketTalent(valuationEur) : playerImpact(player, player.club),
+    currentClubId:managedClubId,valuationSourceClub:player.club,fitnessIdentityKey:fitnessIdentity(seller?.[sellerIndex]??player,currentSeller), ...(valuationEur?{valueEur:valuationEur}:{}),impact:valuationEur ? marketTalent(valuationEur) : playerImpact(player, player.club),
     impactVersion:goalModelVersion,
     selectionProfile:cpuPlayerProfile(player, player.club), primaryPosition:primaryPosition(player), registration:{category:"pending",homegrown:null},
     ...(player.transfermarktId ? {transfermarktId:player.transfermarktId} : {}),

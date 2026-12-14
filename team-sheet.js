@@ -188,12 +188,14 @@ function teamPlayerButton(index, player, role) {
   const name = document.createElement("strong");
   name.textContent = player?.name ?? "Empty slot";
   button.append(badge,name);
+  if(player&&fitnessEnabled())button.append(fitnessBadge(careerFitnessValue(player,managedClub)));
   button.addEventListener("click", () => swapSelection(index));
   return button;
 }
 
 function renderTeamSheet() {
   const roster = reconcileTeamOrder();
+  document.querySelector("#recommend-rotation").hidden=!fitnessEnabled();
   updateSaveButton(roster);
   if (selectedSlot !== null && !teamOrder[selectedSlot]) selectedSlot = null;
   document.querySelector("#sheet-formation").textContent = chosenFormation;
@@ -374,11 +376,15 @@ function cpuSelectionPriority(player, club, profile) {
   return 0.35 * familiarity + 0.65 * quality;
 }
 
-function cpuMatchPlan(club, roster = simulationSquad(club)) {
+function cpuMatchPlan(club, roster = simulationSquad(club), context={}) {
+  const useFitness=context.useFitness&&fitnessEnabled();
+  const day=useFitness?fitnessDay():null,weight=useFitness?rotationWeight(club,context):0;
+  const fitness=new Map(useFitness?roster.map(player=>[player,careerFitnessValue(player,club,day)]):[]);
+  const condition=player=>fitness.get(player)??100;
   const profiles = new Map(roster.map(player => [player, cpuPlayerProfile(player, club)]));
   const squad = [...profiles].map(([player, profile]) => ({
     player,
-    priority: cpuSelectionPriority(player, club, profile),
+    priority: cpuSelectionPriority(player, club, profile)-fitnessSelectionPenalty(condition(player),weight),
   })).sort((a, b) => b.priority - a.priority).map(entry => entry.player);
   const primaryByPlayer = new Map(squad.map(player => [player, primaryPosition(player, club)]));
   const roleFits = new Map(squad.map(player => {
@@ -391,7 +397,7 @@ function cpuMatchPlan(club, roster = simulationSquad(club)) {
   const habits = seasonOpening.cpuSelection?.clubs[valuationClub(club)] ?? {};
   const plans = Object.entries(formations).map(([formation, shape]) => {
     const {lineup, bench} = pickCpuLineup(squad, shape.lines.flat(), preference);
-    return evaluateLineup(club, formation, lineup, bench, fit);
+    return evaluateLineup(club, formation, lineup, bench, fit,player=>fitnessPerformanceFactor(condition(player)));
   });
   const bestFit = Math.min(...plans.map(plan => plan.fitCost));
   const fittingPlans = plans.filter(plan => plan.fitCost <= bestFit + 2);
@@ -422,22 +428,24 @@ function initializeManagedSquad() {
   formationControl.value = chosenFormation;
 }
 
-function managedMatchPlan() {
+function managedMatchPlan(useFitness=false) {
   const roster = availableTeam();
   const {formation,order} = savedTeamSheet;
   const applied = reconciledOrder(order,formation,roster);
   const lineup = applied.slice(0,firstBench).map(id => roster.get(id));
   const bench = applied.slice(firstBench,firstReserve).map(id => roster.get(id)).filter(Boolean);
-  return evaluateLineup(managedClub, formation, lineup, bench);
+  const day=useFitness?fitnessDay():null;
+  return evaluateLineup(managedClub, formation, lineup, bench,undefined,player=>useFitness?careerFitnessFactor(player,managedClub,day):1);
 }
 
 // Three in-play substitution opportunities, five players maximum. Each side
 // has its own schedule, and the saved bench is the only source of replacements.
 function newSubstitutionPlan(side, currentMinute=0) {
   const used=new Set((side.subs??[]).map(change=>change.minute)).size;
-  const minutes=[53+Math.floor(Math.random()*12),67+Math.floor(Math.random()*10),80+Math.floor(Math.random()*9)];
+  const tired=side.lineup?.some(p=>p&&kickoffFitness(side,p)<80);
+  const minutes=[(tired?49:53)+Math.floor(Math.random()*12),(tired?63:67)+Math.floor(Math.random()*10),80+Math.floor(Math.random()*9)];
   return {minutes:minutes.filter(m=>m>=currentMinute).slice(0,Math.max(0,3-used)),
-    next:0,target:3+Number(Math.random()<.8)+Number(Math.random()<.45)};
+    next:0,target:tired?5:3+Number(Math.random()<.8)+Number(Math.random()<.45)};
 }
 function substitutionKey(player){return player?.id??player?.name;}
 
@@ -456,7 +464,7 @@ function matchFitness(side, player, minute) {
 }
 
 function inPlayMatchPlan(side, minute) {
-  return evaluateLineup(side.club,side.formation,side.onPitch,[],undefined,player=>matchFitness(side,player,minute));
+  return evaluateLineup(side.club,side.formation,side.onPitch,[],undefined,player=>matchPlayerFitnessFactor(side,player,minute));
 }
 function makeMatchSubstitutions(side, minute, limit, goalDiff, maximum=5) {
   const changes=[];
@@ -476,10 +484,10 @@ function makeMatchSubstitutions(side, minute, limit, goalDiff, maximum=5) {
         if(fit>1)continue;
         const age=calculatePlayerAge(valuationBirthDate(player,side.club),iso(simulationDate))??26;
         const fatigue=(minute/90)*(.36+(highWorkload.has(role)?.19:0)+Math.max(0,age-29)*.025);
-        const improvement=Math.max(-.5,Math.min(.5,playerImpact(substitute,side.club)-playerImpact(player,side.club)*matchFitness(side,player,minute)));
+        const improvement=Math.max(-.5,Math.min(.5,playerImpact(substitute,side.club)*fitnessPerformanceFactor(kickoffFitness(side,substitute))-playerImpact(player,side.club)*matchPlayerFitnessFactor(side,player,minute)));
         const tactical=(attacking?offensive.has(role):defensive.has(role))?.13:0;
         const roleGain=(playerRoleFit(player,side.club,role)-fit)*.13;
-        const score=fatigue+improvement*.95+roleGain+(fit===0?.1:0)+tactical+(1-benchIndex/Math.max(1,side.bench.length))*.055+Math.random()*.30;
+        const score=fatigue+Math.max(0,85-kickoffFitness(side,player))*.009+improvement*.95+roleGain+(fit===0?.1:0)+tactical+(1-benchIndex/Math.max(1,side.bench.length))*.055+Math.random()*.30;
         options.push({substitute,player,index,score});
       }
     }

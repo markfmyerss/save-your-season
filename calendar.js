@@ -148,7 +148,9 @@ function reportOption(id, date, label) {
   return option;
 }
 
-function finishLeagueMatch({sides, events}) {
+function finishLeagueMatch(match) {
+  recordMatchFitness(match);
+  const {sides,events}=match;
   const [home, away] = sides.map(side => side.club);
   const [homeGoals, awayGoals] = sides.map(side => side.goals);
   for (const [team, gf, ga] of [[home,homeGoals,awayGoals],[away,awayGoals,homeGoals]]) {
@@ -257,16 +259,21 @@ function matchExpectedMeans(home,away,plans,neutral=false){
   const means=expectedGoals(home,away,...plans);
   return neutral?[bounded(means[0]/1.12,.15,4.2),bounded(means[1]/.88,.15,4.2)]:means;
 }
-function createLeagueMatch(home, away, neutral=false) {
+function createLeagueMatch(home, away, neutral=false, context={}) {
   const clubs = [home, away];
-  const plans = clubs.map(club => club === managedClub ? managedMatchPlan() : cpuMatchPlan(club));
+  if(!matchModel)initializeMatchModel();
+  const plans = clubs.map((club,index) => club === managedClub ? managedMatchPlan(true) :
+    cpuMatchPlan(club,simulationSquad(club),{...context,opponent:clubs[1-index],useFitness:true}));
   const means = matchExpectedMeans(home,away,plans,neutral);
-  const sides = plans.map(({lineup, bench, roles, formation}, index) => ({
-    club:clubs[index], mean:means[index], lineup, bench, roles, formation,
-    onPitch:lineup.slice(), goals:0, subs:[], subPlan:newSubstitutionPlan({subs:[]}),
-  }));
+  const day=fitnessDay();
+  const sides = plans.map(({lineup, bench, roles, formation}, index) => {
+    const side={club:clubs[index],mean:means[index],lineup,bench,roles,formation,onPitch:lineup.slice(),goals:0,subs:[]};
+    side.startFitness=fitnessKickoffSide(side,day);
+    side.subPlan=newSubstitutionPlan(side);
+    return side;
+  });
   return {
-    sides, minute:0, events:[], modelVersion:goalModelVersion,...(neutral?{neutral:true}:{}),
+    sides, minute:0, events:[], fitnessMode:careerFitnessState.mode, modelVersion:goalModelVersion,...(neutral?{neutral:true}:{}),
     firstStoppage:1 + Math.floor(Math.random() * 3),
     secondStoppage:3 + Math.floor(Math.random() * 5),
   };
@@ -448,6 +455,7 @@ function showFixture(fixture, updateOnly = false) {
     + format({day:"numeric",month:"short"}).format(new Date(original)) : "";
   document.querySelector("#fixture-note").textContent = date + " · " + status + moved + (result?.cupNote?" · "+result.cupNote:"") + (fixture.competition ? " · "+(europeanCompetitions[fixture.competition]??cupConfigs[fixture.competition]).label+" · "+(championsStageNames[fixture.stage]??cupStageNames[fixture.stage]) : "");
   renderFixtureCommentary(liveMatch);
+  renderLiveFitness(liveMatch);
   if (updateOnly) return;
   const report = result ?? (liveMatch?.commentary ? null : liveMatch);
   renderSubstitutionList("#fixture-subs",result?.subs?.map(sub=>({...sub,club:managedClub}))??[]);
@@ -654,6 +662,7 @@ function showDate() {
   renderCalendar();
   updateTransfers();
   renderValuationReview();
+  renderFitnessCalendar();
 }
 
 function pause() {
@@ -662,6 +671,7 @@ function pause() {
   advance.textContent = "Play simulation";
   advance.disabled = atEnd;
   flushMatchSave();
+  renderFitnessSettings();
 }
 
 function queueMatchday(date) {
@@ -675,8 +685,9 @@ function matchScore(match) {
 
 function kickOffManagedFixture(fixture) {
   const [home, away] = fixture.home ? [managedClub, fixture.opponent] : [fixture.opponent, managedClub];
-  active = {...createLeagueMatch(home, away,isCupCompetition(fixture.competition)&&fixture.stage==="final"), fixture, commentary:[]};
+  active = {...createLeagueMatch(home, away,isCupCompetition(fixture.competition)&&fixture.stage==="final",{competition:fixture.competition,stage:fixture.stage}), fixture, commentary:[]};
   addMatchCommentary(active, "phase", "Kick-off.");
+  renderFitnessSettings();
   selectedFixture = fixture;
   const [year, monthNumber] = fixture.date.split("-").map(Number);
   month = new Date(Date.UTC(year, monthNumber - 1, 1));
@@ -766,6 +777,7 @@ function advanceSeason() {
         if(result.penalties)document.querySelector("#match-announcement").textContent += " · "+result.penalties+" won on penalties";
       }else if(cupResult){if(cupMatchNote(cupRow,cupResult))document.querySelector("#match-announcement").textContent+=" · "+cupMatchNote(cupRow,cupResult);}else finishLeagueMatch(active);
       active = null;
+      renderFitnessCalendar();
       selectFixture(finished);
       renderCalendar();
     } else {
@@ -779,7 +791,7 @@ function advanceSeason() {
   if (otherMatches.length) {
     const row=otherMatches.shift(), [,home,away,competition]=row;
     if(europeanKeys.includes(competition)||isCupCompetition(competition)){
-      const match=createLeagueMatch(home,away,isCupCompetition(competition)&&row[5]==="final");
+      const match=createLeagueMatch(home,away,isCupCompetition(competition)&&row[5]==="final",{competition,stage:row[5]});
       while(match.minute<matchLength(match))advanceFixtureMatch(match,isCupCompetition(competition)?row:null);
       if(isCupCompetition(competition))finishDomesticCupMatch(match,row);else finishChampionsMatch(match,row);
     }else simulateOtherMatch(home, away);
@@ -798,6 +810,7 @@ function advanceSeason() {
     return false;
   }
   simulationDate.setUTCDate(simulationDate.getUTCDate() + 1);
+  if(simulationDate.getUTCDate()===1)compactFitnessState(fixtureDayNumber(iso(simulationDate)));
   closeInheritedSummerIfDue();
   showDate();
   const date = iso(simulationDate);
@@ -824,6 +837,7 @@ const lineupDraftWarning=document.querySelector("#lineup-draft-warning");
 function startSimulation(){
   lineupDraftWarning.hidden=true;
   running=true;
+  renderFitnessSettings();
   advance.textContent="Pause";
   play();
 }
@@ -1184,6 +1198,7 @@ function closeInheritedSummerIfDue(){
   return true;
 }
 function initializeSeason() {
+  initializeFitnessUI();
   mountClubBranding();
   for (const label of document.querySelectorAll("[data-currency]")) label.textContent = careerCurrencySymbol;
   document.querySelector("#table-title").textContent = careerLeagueName;

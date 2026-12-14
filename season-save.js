@@ -62,6 +62,7 @@ function storeSeason(rollover = {}) {
         outgoing: outgoingDeals, signings: [...negotiatedSignings], market:transferMarketState, valuations:careerValuationState,
       },
       teamSheet: savedTeamSheet,
+      fitness: rollover.opening ? compactFitnessState(fixtureDayNumber(rollover.opening.startDate)) : careerFitnessState,
     });
     localStorage.setItem(seasonSaveKey, save);
   } catch {

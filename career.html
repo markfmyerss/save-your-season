@@ -403,6 +403,18 @@ button.club-day::before{content:"";position:absolute;inset:0 0 0 40%;z-index:-1;
 .transfer-deal-club .club-tile{flex:none}.transfer-deal-note{padding:.4rem .75rem}
 @media(max-width:480px){.transfer-deal-clubs{grid-template-columns:minmax(0,1fr) 1.8rem minmax(0,1fr)}.transfer-deal-fee{font-size:.9rem}.deal-board-controls .view-switch{flex-basis:100%}.transfer-deal-header{padding:.55rem}}
 #history-results td:first-child{white-space:nowrap}
+.fitness-badge{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;font-size:.78rem;font-weight:750;line-height:1.15;border:1px solid #507f70;border-radius:999px;color:#c6f6d9;background:#244738;padding:.16rem .42rem;font-variant-numeric:tabular-nums}
+.fitness-badge[data-condition="tired"]{color:#ffde9d;background:#594322;border-color:#a07a3f}
+.fitness-badge[data-condition="low"]{color:#ffd5d5;background:#6a3035;border-color:#b76770}
+.pitch-player .fitness-badge{font-size:.69rem;padding:.12rem .34rem}
+.sheet-player .fitness-badge{margin-left:auto}
+.fitness-settings{margin-top:.4rem}.fitness-settings .view-switch{display:flex;gap:.35rem;flex-wrap:wrap;margin:.65rem 0}
+.fitness-settings button[aria-pressed="true"]{background:#2d4666;border-color:#9cbfef;color:#f3f7ff}
+#fitness-calendar-note{margin:.45rem 0;color:#ffdda3;font-size:.9rem}
+#fixture-fitness{margin:.7rem 0}#fixture-fitness-list{list-style:none;padding:0;margin:.65rem 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.35rem .75rem}
+#fixture-fitness-list li{display:flex;justify-content:space-between;align-items:center;gap:.4rem;padding:.3rem .45rem;background:#20344a;border-radius:.3rem}
+#profile-fitness{display:flex;align-items:center;gap:.35rem;flex-wrap:wrap}
+#profile-fitness[hidden]{display:none}
 </style>
 <div class="site-backdrop career-backdrop" aria-hidden="true"></div>
 <div class="career-chrome"><div class="chrome"><a class="brand" href="./">Save Your Season</a>
@@ -442,10 +454,17 @@ button.club-day::before{content:"";position:absolute;inset:0 0 0 40%;z-index:-1;
 <p id="season-save-status" role="status">This career autosaves when you start the simulation.</p>
 <div class="season-save-actions"><button type="button" id="save-season">Save season</button><a class="button" href="./#choose-club">New career</a></div>
 </details>
+<details class="simulation-details fitness-settings" id="fitness-settings"><summary>Career settings · Fitness: <span id="fitness-mode-label">Balanced</span></summary>
+<div class="view-switch" role="group" aria-label="Career fitness mode">
+<button type="button" data-fitness-mode="balanced" aria-pressed="true">Balanced</button>
+<button type="button" data-fitness-mode="realistic" aria-pressed="false">Realistic</button>
+<button type="button" data-fitness-mode="off" aria-pressed="false">Off</button>
+</div><p class="source" id="fitness-settings-note">Automatic, forgiving recovery.</p></details>
+<p id="fitness-calendar-note" role="status" hidden></p>
 <p id="season-save-error" class="source" role="status" hidden></p>
 </div>
 <div class="panel"><div class="monthbar"><button type="button" id="previous" aria-label="Previous month">Previous</button><h3 id="month" tabindex="-1"></h3><button type="button" id="next" aria-label="Next month">Next</button></div>
-<div id="schedule-view-switch" class="view-switch" aria-label="Schedule view"><button type="button" id="matchday-view" aria-pressed="true">Matchdays</button><button type="button" id="grid-view" aria-pressed="false">Calendar grid</button></div><div id="matchdays" class="matchdays"></div><div class="calendar" id="calendar" hidden></div><div id="fixture-detail"><strong id="fixture-title">Match details</strong><div id="fixture-clubs" class="match-clubs" hidden></div><p id="fixture-note">Select a fixture to see the full result.</p><section id="fixture-commentary" aria-labelledby="commentary-title" hidden><h4 id="commentary-title">Match commentary</h4><ol id="commentary-events"></ol></section><ol id="goal-events"></ol><section class="substitution-summary" hidden><h4>Substitutions</h4><ol id="fixture-subs"></ol></section></div></div>
+<div id="schedule-view-switch" class="view-switch" aria-label="Schedule view"><button type="button" id="matchday-view" aria-pressed="true">Matchdays</button><button type="button" id="grid-view" aria-pressed="false">Calendar grid</button></div><div id="matchdays" class="matchdays"></div><div class="calendar" id="calendar" hidden></div><div id="fixture-detail"><strong id="fixture-title">Match details</strong><div id="fixture-clubs" class="match-clubs" hidden></div><p id="fixture-note">Select a fixture to see the full result.</p><section id="fixture-commentary" aria-labelledby="commentary-title" hidden><h4 id="commentary-title">Match commentary</h4><ol id="commentary-events"></ol></section><ol id="goal-events"></ol><details id="fixture-fitness" hidden><summary id="fixture-fitness-summary">On-pitch fitness</summary><ul id="fixture-fitness-list"></ul></details><section class="substitution-summary" hidden><h4>Substitutions</h4><ol id="fixture-subs"></ol></section></div></div>
 <p id="calendar-summer-note" class="source" hidden>Dates with transfer activity show completed moves and offer deadlines. Advance three days to simulate the next round of business.</p><p id="calendar-match-note" class="source">The calendar marks real scores for your club. Remaining fixtures are simulated. <a id="calendar-data-source" href="https://github.com/oladeeayo/pl-catalogue">Fixtures and results feed</a></p>
 </section>
 <section id="view-table" class="panel stack" aria-labelledby="table-title" hidden>
@@ -503,7 +522,7 @@ Wikipedia contributors (<a href="https://creativecommons.org/licenses/by-sa/4.0/
 </section>
 <section id="view-team-sheet" class="panel stack united-sheet" aria-labelledby="squad-title" hidden>
 <div class="sheet-heading"><h2 id="squad-title">Team sheet</h2>
-<div class="sheet-tools"><label>Formation <select id="formation"><option>4-2-3-1</option><option>4-3-3</option><option>4-4-2</option><option>3-4-2-1</option><option>4-3-2-1</option><option>5-4-1</option><option>5-3-2</option></select></label><button type="button" id="reset-sheet">Reset lineup</button><button type="button" class="primary" id="save-sheet" disabled>Save lineup</button></div></div>
+<div class="sheet-tools"><label>Formation <select id="formation"><option>4-2-3-1</option><option>4-3-3</option><option>4-4-2</option><option>3-4-2-1</option><option>4-3-2-1</option><option>5-4-1</option><option>5-3-2</option></select></label><button type="button" id="reset-sheet">Reset lineup</button><button type="button" id="recommend-rotation">Recommend rotation</button><button type="button" class="primary" id="save-sheet" disabled>Save lineup</button></div></div>
 <div class="sheet-feedback"><span id="sheet-save-state" class="sheet-save-state">Lineup active</span><p id="sheet-status" role="status">Select two players to swap, then save the lineup to use it at the next kick-off.</p></div>
 <div class="sheet-layout"><section class="stack sheet-board" aria-label="Starting eleven">
 <div class="sheet-section-head"><h3>Starting XI</h3><span id="sheet-formation" class="sheet-formation"></span></div><div id="pitch-lineup" class="sheet-pitch"></div><p id="sheet-player" class="sheet-selection" hidden></p>
@@ -513,7 +532,7 @@ Wikipedia contributors (<a href="https://creativecommons.org/licenses/by-sa/4.0/
 <section class="stack sheet-roster" aria-labelledby="bench-title"><div class="sheet-section-head"><h3 id="bench-title">Bench</h3><span id="bench-count" class="sheet-count"></span></div><div id="sheet-bench" class="sheet-list"></div></section>
 <section class="stack sheet-roster" aria-labelledby="reserves-title"><div class="sheet-section-head"><h3 id="reserves-title">Reserves</h3><span id="reserves-count" class="sheet-count"></span></div><div id="sheet-reserves" class="sheet-list"></div></section>
 </aside></div>
-<p class="source" data-premier-source>Your saved lineup and formation affect scoring chances. Players can play their primary and secondary positions without a penalty. Blue shirt markers show players covering a role. Amber marks players out of position. Every club plays by the same rules and can use up to three substitutes. CPU selection uses recent minutes and starts from <a href="https://github.com/oladeeayo/pl-catalogue">pl-catalogue</a> and starting formations from <a href="https://www.espn.com/soccer/scoreboard/_/league/eng.1">ESPN match reports</a>.</p>
+<p class="source" data-premier-source>Your saved lineup and formation affect scoring chances. Players can play their primary and secondary positions without a penalty. Blue shirt markers show players covering a role. Amber marks players out of position. Every club plays by the same rules and can use up to five substitutes (six in extra time). CPU selection uses recent minutes and starts from <a href="https://github.com/oladeeayo/pl-catalogue">pl-catalogue</a> and starting formations from <a href="https://www.espn.com/soccer/scoreboard/_/league/eng.1">ESPN match reports</a>.</p>
 </section>
 <section id="view-squad" class="panel stack" aria-labelledby="squad-moves-title" hidden>
 <div class="squad-intro"><h2 id="squad-moves-title">Squad</h2><div class="squad-intro-line"><span id="squad-player-count"></span></div></div>
@@ -522,7 +541,7 @@ Wikipedia contributors (<a href="https://creativecommons.org/licenses/by-sa/4.0/
   <a class="button" href="#squad/financial">Financial</a>
   <a class="button" href="#squad/stats">Stats</a>
 </nav>
-<div id="squad-roster" class="squad-moves-list"></div>
+<label class="source" id="squad-fitness-sort-label">Sort roster <select id="squad-fitness-sort"><option value="name">Name</option><option value="low">Lowest fitness</option><option value="high">Highest fitness</option></select></label><div id="squad-roster" class="squad-moves-list"></div>
 <div id="squad-financial" class="stack" hidden>
   <p id="squad-payroll" class="source"></p>
   <p id="squad-expiries" class="source" hidden></p>
@@ -627,7 +646,7 @@ Wikipedia contributors (<a href="https://creativecommons.org/licenses/by-sa/4.0/
 <section id="view-player" class="panel stack" aria-labelledby="player-title" hidden>
 <div><a id="player-back" href="#transfers">Back to player search</a></div>
 <div class="player-title-row"><h2 id="player-title">Player profile</h2><div id="profile-shortlist"></div></div>
-<p id="player-details"><span id="player-profile-description"></span><span id="profile-age" hidden></span></p><p id="profile-secondary-position" class="source" hidden></p><div class="contract-facts">
+<p id="player-details"><span id="player-profile-description"></span><span id="profile-age" hidden></span></p><p id="profile-secondary-position" class="source" hidden></p><p id="profile-fitness" class="source" hidden></p><div class="contract-facts">
 <div><p>Estimated market value</p><strong id="profile-market-value"></strong><small id="profile-market-value-date" hidden>Transfermarkt · July 2026</small></div>
 <div><p>Gross weekly wage</p><strong id="profile-weekly-wage"></strong><a id="profile-wage-source" class="source" target="_blank" rel="noopener noreferrer" hidden>Capology estimate</a><small id="profile-wage-fallback" class="source" hidden>Game estimate</small><small id="profile-wage-agreed" class="source" hidden>Agreed in this save</small></div>
 <div><p>Existing contract ends</p><small id="profile-loan-expiry" class="source" hidden></small><strong id="profile-contract-end"></strong><a class="source" id="profile-contract-source" target="_blank" rel="noopener noreferrer" hidden></a><small id="profile-contract-agreed" class="source" hidden>Extended in this save</small></div>
@@ -734,17 +753,17 @@ const europeanScouting = [];
 <script src="club-branding.js?v=11"></script>
 <script src="la-liga-branding.js?v=1"></script>
 <script src="career-clubs.js?v=4"></script>
-<script src="season-save.js?v=18"></script>
+<script src="season-save.js?v=19"></script>
 <script src="la-liga-data.js?v=1"></script>
 <script src="la-liga-career-data.js?v=4"></script>
 <script src="la-liga-promotion-rosters.js?v=1"></script>
 <script src="la-liga-promotion-contracts.js?v=1"></script>
 <script src="career-league.js?v=2"></script>
 <script src="budgets.js?v=18"></script>
-<script src="outgoing.js?v=38"></script>
+<script src="outgoing.js?v=39"></script>
 <script src="scouting/primary-positions.js?v=1"></script>
 <script src="match-model.js?v=2"></script>
-<script src="team-sheet.js?v=27"></script>
+<script src="team-sheet.js?v=28"></script>
 <script src="simulation-values.js?v=3"></script>
 <script src="cpu-selection-data.js?v=1"></script>
 <script src="promotion-rosters.js?v=1"></script>
@@ -756,19 +775,19 @@ const europeanScouting = [];
 <script src="champions-data.js?v=1"></script>
 <script src="europa-data.js?v=1"></script>
 <script src="conference-data.js?v=1"></script>
-<script src="champions-league.js?v=7"></script>
+<script src="champions-league.js?v=8"></script>
 <script src="domestic-cup-data.js?v=1"></script>
-<script src="domestic-cups.js?v=4"></script>
+<script src="domestic-cups.js?v=5"></script>
 <script src="knockout-bracket.js?v=1"></script>
 <script src="fixture-scheduler.js?v=1"></script>
-<script src="calendar.js?v=72"></script>
+<script src="calendar.js?v=73"></script>
 <script src="market-u21-exclusions.js?v=1"></script>
 <script src="transfer-history.js?v=9"></script>
 <script src="premier-starting-loans.js?v=1"></script>
 <script src="real-loans.js?v=3"></script>
-<script src="transfer-market.js?v=54"></script>
+<script src="transfer-market.js?v=55"></script>
 <script src="negotiation-model.js?v=4"></script>
-<script src="negotiations.js?v=32"></script>
+<script src="negotiations.js?v=33"></script>
 <script src="transfer-offers.js?v=15"></script>
 <script src="transfer-deals.js?v=5"></script>
 <script src="squad-stats.js?v=7"></script>
@@ -777,6 +796,7 @@ const europeanScouting = [];
 <script src="season-archive.js?v=6"></script>
 <script src="career-review.js?v=7"></script>
 <script src="dynamic-valuations.js?v=1"></script>
+<script src="career-fitness.js?v=1"></script>
 <script>
 if (!managedClub) {
   location.replace("./");
