@@ -111,7 +111,10 @@ function squadRosterRow(player) {
     identity.append(position);
   }
   row.append(identity);
-  if(fitnessEnabled())row.append(fitnessBadge(careerFitnessValue(player,managedClub)));
+  const metrics=document.createElement("div");metrics.className="player-metrics";
+  metrics.append(playerAbilityBadge(player,managedClub));
+  if(fitnessEnabled())metrics.append(fitnessBadge(careerFitnessValue(player,managedClub)));
+  row.append(metrics);
   return row;
 }
 

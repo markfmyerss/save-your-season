@@ -48,6 +48,18 @@ function developmentDisplay(rating,position){
   }
   return curve.at(-1)[1];
 }
+function playerAbilityBadge(player,club){
+  const rating=developmentDisplay(playerImpact(player,club),player.position);
+  const badge=document.createElement("span");
+  badge.className="ability-badge";
+  badge.title="Current ability: "+rating+" / 99";
+  badge.setAttribute("aria-label","Ability "+rating+" out of 99");
+  const label=document.createElement("small");label.textContent="OVR";
+  const number=document.createElement("span");number.textContent=rating;
+  badge.append(label,number);
+  return badge;
+}
+
 function developmentIdentity(player,club){
   return fitnessIdentity(player,club);
 }

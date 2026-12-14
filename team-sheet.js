@@ -181,14 +181,21 @@ function teamPlayerButton(index, player, role) {
   if (!player) button.dataset.empty = "true";
   button.setAttribute("aria-pressed", String(selectedSlot === index));
   button.setAttribute("aria-label", (player?.name ?? "Empty slot") + (role ? ", " + role : "")
-    + (naturalSecondary ? ", natural secondary position" : fit === 1 ? ", can cover" : fit === 2 ? ", out of position" : ""));
+    + (naturalSecondary ? ", natural secondary position" : fit === 1 ? ", can cover" : fit === 2 ? ", out of position" : "")
+    + (player ? ", ability "+developmentDisplay(playerImpact(player,managedClub),player.position) : "")
+    + (player&&fitnessEnabled()? ", fitness "+Math.round(careerFitnessValue(player,managedClub))+" percent":""));
   const badge = document.createElement("span");
   badge.className = "sheet-role";
   badge.textContent = role ?? player?.position ?? "—";
   const name = document.createElement("strong");
   name.textContent = player?.name ?? "Empty slot";
   button.append(badge,name);
-  if(player&&fitnessEnabled())button.append(fitnessBadge(careerFitnessValue(player,managedClub)));
+  if(player){
+    const metrics=document.createElement("span");metrics.className="player-metrics";
+    metrics.append(playerAbilityBadge(player,managedClub));
+    if(fitnessEnabled())metrics.append(fitnessBadge(careerFitnessValue(player,managedClub)));
+    button.append(metrics);
+  }
   button.addEventListener("click", () => swapSelection(index));
   return button;
 }

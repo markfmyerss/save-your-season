@@ -407,7 +407,18 @@ button.club-day::before{content:"";position:absolute;inset:0 0 0 40%;z-index:-1;
 .fitness-badge[data-condition="tired"]{color:#ffde9d;background:#594322;border-color:#a07a3f}
 .fitness-badge[data-condition="low"]{color:#ffd5d5;background:#6a3035;border-color:#b76770}
 .pitch-player .fitness-badge{font-size:.69rem;padding:.12rem .34rem}
-.sheet-player .fitness-badge{margin-left:auto}
+.ability-badge{display:inline-flex;align-items:center;justify-content:center;gap:.22rem;white-space:nowrap;font-size:.82rem;font-weight:800;line-height:1.12;border:1px solid #91add1;border-radius:.25rem;color:#eaf3ff;background:#355373;padding:.18rem .36rem;font-variant-numeric:tabular-nums}
+.ability-badge small{font-size:.59rem;letter-spacing:.035em;color:#c9dbef;font-weight:700}
+.player-metrics{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:.24rem;flex:none}
+.pitch-player .player-metrics{justify-content:center;gap:.18rem}
+.pitch-player .ability-badge{font-size:.74rem;padding:.12rem .28rem}
+.pitch-player .ability-badge small{display:none}
+.sheet-player{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.3rem}
+.sheet-player .player-metrics{display:grid;justify-items:end;gap:.16rem}
+.sheet-player .ability-badge,.sheet-player .fitness-badge{font-size:.67rem;padding:.13rem .26rem}
+.sheet-player .ability-badge small{font-size:.54rem}
+@media(max-width:500px){.pitch-player .player-metrics{gap:.12rem}.pitch-player .ability-badge{font-size:.68rem;padding:.11rem .25rem}.pitch-player .fitness-badge{font-size:.63rem;padding:.11rem .24rem}.sheet-player{gap:.2rem}.sheet-player .sheet-role{min-width:1.4rem}.sheet-player .ability-badge small{display:none}}
+
 .fitness-settings{margin-top:.4rem}.fitness-settings .view-switch{display:flex;gap:.35rem;flex-wrap:wrap;margin:.65rem 0}
 .fitness-settings button[aria-pressed="true"]{background:#2d4666;border-color:#9cbfef;color:#f3f7ff}
 #fitness-calendar-note{margin:.45rem 0;color:#ffdda3;font-size:.9rem}
@@ -528,7 +539,7 @@ Wikipedia contributors (<a href="https://creativecommons.org/licenses/by-sa/4.0/
 <div class="sheet-tools"><label>Formation <select id="formation"><option>4-2-3-1</option><option>4-3-3</option><option>4-4-2</option><option>3-4-2-1</option><option>4-3-2-1</option><option>5-4-1</option><option>5-3-2</option></select></label><button type="button" id="reset-sheet">Reset lineup</button><button type="button" id="recommend-rotation">Recommend rotation</button><button type="button" class="primary" id="save-sheet" disabled>Save lineup</button></div></div>
 <div class="sheet-feedback"><span id="sheet-save-state" class="sheet-save-state">Lineup active</span><p id="sheet-status" role="status">Select two players to swap, then save the lineup to use it at the next kick-off.</p></div>
 <div class="sheet-layout"><section class="stack sheet-board" aria-label="Starting eleven">
-<div class="sheet-section-head"><h3>Starting XI</h3><span id="sheet-formation" class="sheet-formation"></span></div><div id="pitch-lineup" class="sheet-pitch"></div><p id="sheet-player" class="sheet-selection" hidden></p>
+<div class="sheet-section-head"><h3>Starting XI</h3><span id="sheet-formation" class="sheet-formation"></span></div><p class="source">Blue rating · Fitness percentage</p><div id="pitch-lineup" class="sheet-pitch"></div><p id="sheet-player" class="sheet-selection" hidden></p>
 </section>
 <aside class="stack sheet-sidebar">
 
@@ -767,10 +778,10 @@ const europeanScouting = [];
 <script src="la-liga-promotion-contracts.js?v=1"></script>
 <script src="career-league.js?v=2"></script>
 <script src="budgets.js?v=18"></script>
-<script src="outgoing.js?v=40"></script>
+<script src="outgoing.js?v=41"></script>
 <script src="scouting/primary-positions.js?v=1"></script>
 <script src="match-model.js?v=2"></script>
-<script src="team-sheet.js?v=30"></script>
+<script src="team-sheet.js?v=31"></script>
 <script src="simulation-values.js?v=3"></script>
 <script src="cpu-selection-data.js?v=1"></script>
 <script src="promotion-rosters.js?v=1"></script>
@@ -804,7 +815,7 @@ const europeanScouting = [];
 <script src="career-review.js?v=7"></script>
 <script src="dynamic-valuations.js?v=2"></script>
 <script src="career-fitness.js?v=1"></script>
-<script src="player-development.js?v=2"></script>
+<script src="player-development.js?v=3"></script>
 <script>
 if (!managedClub) {
   location.replace("./");
