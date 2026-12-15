@@ -444,7 +444,7 @@ function renderProfileAge(player){
   node.hidden=false;node.textContent=age==null?" · Age unavailable":" · Age "+age;
 }
 function renderMarketProfile() {
-  const [view, id, fromView] = location.hash.slice(1).split("/");
+  const [view, id, fromView, fromClub] = location.hash.slice(1).split("/");
   if (["transfers", "shortlist"].includes(view)) loadMarketValues();
   if (view === "shortlist") renderShortlist();
   const fromSquad = view === "squad-player";
@@ -452,6 +452,7 @@ function renderMarketProfile() {
   const back = document.querySelector("#player-back");
   back.href = fromSquad ? (squadView(fromView) === "roster" ? "#squad" : "#squad/" + squadView(fromView)) : "#transfers";
   back.textContent = fromSquad ? "Back to squad" : "Back to player search";
+  if(!fromSquad&&fromView==="clubs"&&fromClub){back.href="#squad/clubs/"+fromClub;back.textContent="Back to club squad";}
   const player = fromSquad ? squadProfilePlayer(id) : marketPlayerById(id);
   if (player && !player.transfermarktId) loadMarketValues();
   document.querySelector("#player-title").textContent = player?.name ?? "Player unavailable";

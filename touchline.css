@@ -627,3 +627,20 @@ body {margin:0;background:transparent}
 .touchline #fixture-detail .match-incident-strip ol{display:flex;flex:1 1 18rem;flex-wrap:wrap;gap:.35rem;list-style:none;padding:0;margin:0;min-width:0}
 .touchline #fixture-detail .match-incident-strip li{font-size:.75rem;line-height:1.35;padding:.3rem .5rem;border-radius:.3rem;background:color-mix(in srgb,currentColor 8%,var(--panel));border:1px solid color-mix(in srgb,currentColor 22%,var(--line));overflow-wrap:anywhere;max-width:100%}
 .touchline #fixture-detail .match-incident-strip[hidden]{display:none}
+
+/* Club roster browser */
+.touchline .other-squad-select{display:grid;gap:.35rem;max-width:30rem;font-weight:700;color:var(--muted)}
+.touchline .other-squad-select select{width:100%;min-width:0}
+.touchline .other-squad-identity:not([hidden]){display:flex;align-items:center;gap:.85rem;padding:.8rem 1rem;border:1px solid var(--line);border-left:4px solid var(--other-kit-base,var(--accent));border-radius:.4rem;background:linear-gradient(110deg,color-mix(in srgb,var(--other-kit-base,var(--accent)) 23%,var(--panel)),var(--trial-raised))}
+.touchline .other-squad-identity>.crest-box,.touchline .other-squad-identity>.club-tile{width:3.4rem;height:3.4rem;flex:0 0 3.4rem;border-radius:.45rem}
+.touchline .other-squad-identity>.crest-box img{width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;padding:.15rem;box-sizing:border-box}
+.touchline .other-squad-name{display:grid;gap:.15rem;min-width:0}
+.touchline .other-squad-name small{color:var(--muted)}
+.touchline .other-squad-name strong{color:var(--text);font-size:1.35rem;overflow-wrap:anywhere}
+.touchline .other-squad-table{min-width:33rem}
+.touchline .other-squad-table th,.touchline .other-squad-table td{padding:.55rem .6rem}
+.touchline .other-squad-table th:nth-child(n+3),.touchline .other-squad-table td:nth-child(n+3){text-align:center}
+.touchline .other-squad-table td:nth-child(4){font-weight:800;color:var(--accent)}
+.touchline .other-squad-group th{background:var(--trial-raised);color:var(--accent);text-align:left;font-size:.8rem;text-transform:uppercase;letter-spacing:.035em}
+.touchline .club-squad-link{color:inherit;text-decoration:none}
+.touchline .club-squad-link:hover{text-decoration:underline;text-underline-offset:.2em}

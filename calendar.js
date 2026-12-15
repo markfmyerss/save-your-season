@@ -135,7 +135,8 @@ function renderStandings(sorted = rankedStandings()) {
     if (club.club === managedClub) {row.className = "united";row.dataset.managed="true";}
     row.dataset.zone=index<4?"champions":index===4?"europa":index>=sorted.length-3?"relegation":"neutral";
     setCells(row, [index + 1]);
-    row.insertCell().append(labeledClub(club.club));
+    const clubCell=row.insertCell(),label=labeledClub(club.club);
+    if(club.club!==managedClub){const link=document.createElement("a");link.className="club-squad-link";link.href=otherSquadRoute(club.club);link.title="View current "+club.club+" squad";link.append(label);clubCell.append(link);}else clubCell.append(label);
     setCells(row, [club.played,club.wins,club.draws,club.losses,club.gf,club.ga,club.gf - club.ga,club.points]);
     return row;
   }));
@@ -1055,6 +1056,7 @@ async function route() {
   }
   if (selected === "transfers") renderMarket();
   if (squad === "roster") renderSquad();
+  if (squad === "clubs") {renderOtherSquads(playerId?decodeURIComponent(playerId):null);return;}
   if (squad === "financial") {
     renderSquadFinancial();
     if (marketValueState === "idle" || marketValueState === "loading") {

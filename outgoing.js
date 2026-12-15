@@ -43,11 +43,11 @@ function updateOutgoingWindow(window) {
 }
 
 function squadView(id) {
-  return id === "financial" || id === "stats" ? id : "roster";
+  return id === "financial" || id === "stats" || id === "clubs" ? id : "roster";
 }
 
 function showSquadView(view) {
-  for (const name of ["roster", "financial", "stats"]) {
+  for (const name of ["roster", "financial", "stats", "clubs"]) {
     document.querySelector("#squad-" + name).hidden = view !== name;
   }
   document.querySelector("#squad-fitness-sort-label").hidden=view!=="roster"||!fitnessEnabled();
