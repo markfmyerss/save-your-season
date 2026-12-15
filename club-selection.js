@@ -113,6 +113,13 @@ async function importCareerFile(file) {
     // Also accept an older raw career JSON backup. Never rewrite the compact league.
     raw = JSON.stringify(wrapped ? data.save : data);
     const save = parseSeasonSave(raw);
+    // Older backup files may contain a large uncompressed history. Preserve
+    // the compact league and only migrate its immutable archive.
+    const compact=JSON.parse(raw);
+    if(save.archive&&!compact.archive?.codec){
+      compact.archive=packCareerArchive(save.archive);
+      raw=JSON.stringify(compact);
+    }
     club = save.managedClub ?? originalManagedClub;
     shortlist = readBackupShortlist(wrapped ? data.shortlist : []);
   } catch {

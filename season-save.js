@@ -49,7 +49,7 @@ function storeSeason(rollover = {}) {
       version: seasonSaveVersion,
       managedClub,
       savedAt:Date.now(),
-      archive:rollover.archive ?? previousSeasonArchive ?? undefined,
+      archive:packCareerArchive(rollover.archive ?? previousSeasonArchive),
       opening: rollover.opening ?? seasonOpening,
       clock: rollover.clock ?? {
         date: iso(simulationDate), atEnd,

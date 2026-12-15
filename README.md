@@ -18,7 +18,7 @@ Squad Stats separates complete available league goals/assists from simulated lea
 
 Optional injuries and discipline run in Balanced, Realistic, or Off mode from Career settings. Unavailable players receive temporary replacements at kick-off without changing the saved lineup; suspensions carry across domestic or the relevant European competition. Card and injury incidents appear in live commentary and managed match details.
 
-Use **My Saves** to resume a career. Saves are stored in the browser where you created them. Export a career as a JSON backup (including its shortlist), then import the file on another browser or device. Imports create a separate career and never overwrite an existing save. Browser storage limits still apply.
+Use **My Saves** to resume a career. Saves are stored in the browser where you created them. Export a career as a JSON backup (including its shortlist), then import the file on another browser or device. Imports create a separate career and never overwrite an existing save. Completed-season history is stored losslessly in a compact format to leave room for longer careers. Older saves and backups remain supported. Browser storage limits still apply.
 
 ## How the site stays up to date
 

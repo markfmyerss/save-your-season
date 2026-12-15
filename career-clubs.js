@@ -93,6 +93,7 @@ function parseSeasonSave(raw) {
     || !transfers.rosters || !Array.isArray(teamSheet.order) || typeof teamSheet.formation !== "string") {
     throw new Error("Invalid season save");
   }
+  if(save.archive!==undefined)save.archive=unpackCareerArchive(save.archive);
   save.league=expandCareerLeague(league);
   return save;
 }
