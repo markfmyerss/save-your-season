@@ -403,7 +403,7 @@ function renderMarketOfferNotice(){
   renderSummerCalendarControls();
   notice.textContent=pending+" transfer "+(pending===1?"offer":"offers")+" awaiting decision";
   const nav=document.querySelector("#transfers-nav");
-  if(nav)nav.textContent=pending?"Transfers ("+pending+")":"Transfers";
+  if(nav)tlNavCount(pending);
   const badge=document.querySelector("#transfer-shortcut-offer-count");
   if(badge){badge.hidden=!pending;badge.textContent=pending+" pending";}
   const description=document.querySelector("#transfer-offer-card-description");
@@ -455,6 +455,8 @@ function renderOfferInbox(focusId){
   expireMarketOffers();renderMarketOfferNotice();
   const mode=document.querySelector("#transfer-realism");mode.value=transferMarketState.mode;
   document.querySelector("#offer-pause").checked=transferMarketState.pause;
+  document.querySelector("#offer-pause").closest("label").hidden=!realisticTransfers();
+  document.querySelector("#trial-offer-settings-title").textContent="Transfer settings · "+(realisticTransfers()?"Realistic offers":"Manual transfers");
   document.querySelector("#offer-content").hidden=!realisticTransfers();
   document.querySelector("#offer-window").textContent=activeTransferWindow()?marketToday()+" · "+activeTransferWindow()+" window":"Offers arrive during open transfer windows.";
   const marketAdvance=document.querySelector("#offer-advance");
@@ -471,6 +473,7 @@ function renderOfferInbox(focusId){
     const detail=document.createElement("p");detail.textContent=offer.kind==="sale"?budgetLabel(offer.fee)+" transfer fee"+(offer.value?" · Market estimate "+budgetLabel(offer.value):""):"Loan · "+offer.wageShare+"% wage coverage (informational)";
     const reason=document.createElement("small");reason.textContent=offer.reason+" · "+(offer.status==="pending"?"Reply by "+offer.deadline:offer.status);
     card.append(heading,detail,reason);
+    tlOfferCard(card,offer,heading,detail,reason);
     if(offer.kind==="loan"&&offer.status==="pending"&&Number.isFinite(offer.loanInterest)){
       const interest=document.createElement("small");interest.className="source";
       interest.textContent="Player interest: "+(offer.loanInterest>=.76?"Strong":offer.loanInterest>=.61?"Possible":"Uncertain")+" · Subject to player agreement";
@@ -491,7 +494,7 @@ function renderOfferInbox(focusId){
     }
     return card;
   }));
-  if(!offers.length)list.textContent="No offers yet. List players to increase interest.";
+  tlOfferArchive(offers.slice(0,60));
   const listings=document.querySelector("#offer-listings");
   const rows=managedPlayers().filter(canDepart).sort((a,b)=>a.name.localeCompare(b.name)).map(player=>{
     const row=document.createElement("div");row.className="offer-listing";row.dataset.player=player.id;

@@ -451,6 +451,7 @@ function renderMarketProfile() {
   const club = player && currentMarketClub(player);
   document.querySelector("#player-profile-description").textContent = player
     ? club + " · " + currentMarketLeague(player, club) + " · " + marketPositionLabel(player) : "";
+  tlProfile(club);
   renderProfileAge(player);
   const secondary = player && specificPositions[secondaryPosition(player)]?.[0];
   const secondaryDetails = document.querySelector("#profile-secondary-position");

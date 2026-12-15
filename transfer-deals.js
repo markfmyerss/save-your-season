@@ -80,6 +80,7 @@ function renderManagedDealSummaries(){
   document.querySelector("#deal-total-sales").textContent=feeLabel(totals.sales);
   document.querySelector("#deal-total-purchases").textContent=feeLabel(totals.purchases);
   document.querySelector("#deal-net-spend").textContent=feeLabel(totals.net);
+  tlBudget();
   const lists=personalDealLists(current);
   ["#outgoing-log","#loan-log","#incoming-log"].forEach((selector,i)=>document.querySelector(selector).replaceChildren(...lists[i]));
   const prior=document.querySelector("#completed-prior"),priorList=document.querySelector("#completed-prior-windows");

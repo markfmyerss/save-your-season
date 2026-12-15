@@ -1,0 +1,490 @@
+/* Touchline visual theme. The existing club kit colors, crests, patterns and fixture
+   branding are intentionally preserved. Only the surrounding interface changes. */
+:root {background:var(--bg);color:var(--text);--font-ui:"IBM Plex Sans",system-ui,sans-serif;--font-display:"IBM Plex Sans Condensed",var(--font-ui)}
+body {margin:0;background:transparent}
+[hidden]{display:none!important}
+.touchline-ui .home-backdrop,.touchline-ui .career-backdrop{background:var(--trial-backdrop)}
+.touchline-ui .pitch-markings{color:var(--trial-pitch-mark)}
+.touchline-ui .career-chrome,.touchline-ui .site-header{background:var(--trial-chrome);border-color:var(--line);backdrop-filter:none}
+.touchline-ui .chrome,.touchline-ui .hero-inner,.touchline-ui main{max-width:80rem}
+.touchline-ui .creator-credit,.touchline-ui .competition,.touchline-ui .competition span,.touchline-ui .intro,.touchline-ui .feedback{color:var(--muted)}
+.touchline-ui .nav a{color:var(--muted);border-radius:var(--trial-nav-radius)}
+.touchline-ui .nav a:hover{color:var(--text);background:var(--trial-hover)}
+.touchline-ui .nav a[aria-current]{color:var(--trial-on-accent);background:var(--accent);font-weight:700}
+.touchline-ui .panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--trial-radius);box-shadow:var(--trial-shadow);padding:clamp(1rem,2vw,1.65rem)}
+.touchline-ui .calendar-control{border-top:3px solid var(--accent)}
+.touchline-ui button,.touchline-ui .button{background:var(--trial-control);border-color:var(--line);color:var(--text);border-radius:var(--trial-button-radius)}
+.touchline-ui button:hover:not(:disabled),.touchline-ui .button:hover{border-color:var(--accent)}
+.touchline-ui button.primary,.touchline-ui .button.primary,.touchline-ui .primary{background:var(--accent);color:var(--trial-on-accent);border-color:var(--accent);font-weight:750}
+.touchline-ui button:focus-visible,.touchline-ui .button:focus-visible,.touchline-ui a:focus-visible{outline:2px solid var(--trial-focus);outline-offset:3px}
+.touchline-ui input,.touchline-ui select,.touchline-ui .market-filter-menu summary{background:var(--trial-control);color:var(--text);border-color:var(--line);border-radius:var(--trial-button-radius)}
+.touchline-ui input::placeholder{color:var(--muted);opacity:.8}
+.touchline-ui .market-filter-options{background:var(--panel);border-color:var(--line);box-shadow:var(--trial-shadow)}
+.touchline-ui .market-filter-options button{background:var(--panel);color:var(--text)}
+.touchline-ui .market-filter-options button:hover,.touchline-ui .market-filter-options button[aria-pressed="true"]{background:var(--trial-hover);color:var(--text)}
+.touchline-ui .view-switch [aria-pressed="true"],.touchline-ui .season-history-tabs [aria-current],.touchline-ui .squad-tabs [aria-current],.touchline-ui .knockout-round-jumps button[aria-pressed="true"],.touchline-ui .fitness-settings button[aria-pressed="true"]{background:var(--accent);color:var(--trial-on-accent);border-color:var(--accent);font-weight:700}
+.touchline-ui .league-picker{background:var(--trial-control);border-color:var(--line);border-radius:var(--trial-radius)}
+.touchline-ui .league-picker button{background:transparent;color:var(--text);border-color:transparent}
+.touchline-ui .league-picker button[aria-pressed="true"]{background:var(--accent);color:var(--trial-on-accent);border-color:var(--accent)}
+.touchline-ui .league-picker button:hover:not([aria-pressed="true"]){background:var(--trial-hover);color:var(--text)}
+.touchline-ui .saves-button{background:var(--trial-control);color:var(--text);border:1px solid var(--line)}
+.touchline-ui .club-choice{background:var(--card-kit-base);color:var(--card-kit-ink);border-color:var(--card-kit-trim);border-radius:var(--trial-card-radius);box-shadow:var(--trial-card-shadow)}
+.touchline-ui .club-choice:hover,.touchline-ui .club-choice:focus-visible{filter:brightness(1.04);box-shadow:var(--trial-shadow)}
+.touchline-ui .club-banner{background:var(--hero-kit-base);color:var(--hero-kit-ink);border-color:var(--hero-kit-trim)}
+.touchline-ui .club-hero .hero-competition{background:#fff;color:#202024}
+.touchline-ui .club-hero .hero-competition span{color:inherit}
+.touchline-ui button.club-day{background:var(--opponent-color);color:var(--opponent-ink);border-color:var(--opponent-color);border-top-color:var(--opponent-accent);border-radius:var(--trial-card-radius)}
+.touchline-ui button.club-day:hover{border-color:var(--opponent-ink)}
+.touchline-ui .market-results .target-card{background:var(--card-club-bg);color:var(--card-club-ink);border-color:color-mix(in srgb,var(--card-club-accent) 42%,var(--card-club-bg));border-radius:var(--trial-card-radius);box-shadow:var(--trial-card-shadow)}
+.touchline-ui .target-card .market-player-link,.touchline-ui .target-card .shortlist-star{background:transparent;color:inherit;border-color:transparent}
+.touchline-ui .target-card .shortlist-star:hover{background:color-mix(in srgb,currentColor 12%,transparent)}
+.touchline-ui .target-card small{color:inherit}
+.touchline-ui .market-card-facts .ability-badge{background:none;color:var(--card-club-ink);border:0;border-left:1px solid color-mix(in srgb,var(--card-club-ink) 40%,transparent);border-radius:0;box-shadow:none}
+.touchline-ui .market-card-facts .ability-badge small{color:inherit}
+.touchline-ui .day:not(.club-day),.touchline-ui .day.summer-market-day{background:var(--trial-raised);border-color:var(--line);color:var(--muted)}
+.touchline-ui .day.summer-market-day.today{background:var(--trial-hover);border-color:var(--accent)}
+.touchline-ui #fixture-detail{background:var(--trial-raised);border-left:3px solid var(--accent);border-radius:var(--trial-button-radius)}
+.touchline-ui .contract-facts>div,.touchline-ui .summer-calendar-info>span,.touchline-ui .cup-result-match>strong,.touchline-ui .offer-card,.touchline-ui .knockout-viewport,.touchline-ui .knockout-tie,.touchline-ui .knockout-placeholder,.touchline-ui #fixture-fitness-list li{background:var(--trial-raised);border-color:var(--line);color:var(--text)}
+.touchline-ui .knockout-round h4,.touchline-ui .knockout-team-score{background:var(--trial-control);border-color:var(--line);color:var(--text)}
+.touchline-ui .knockout-tie[data-managed]{border-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 15%,transparent)}
+.touchline-ui .knockout-tie-heading,.touchline-ui .knockout-tie-footer,.touchline-ui .transfer-main-description,.touchline-ui .source,.touchline-ui .simulation-details,.touchline-ui .sheet-count,.touchline-ui .sheet-formation{color:var(--muted)}
+.touchline-ui .transfer-main-link{background:linear-gradient(135deg,var(--trial-raised),var(--trial-control));border-color:var(--line);border-radius:var(--trial-radius)}
+.touchline-ui .transfer-main-link:hover,.touchline-ui .transfer-utility-links .button:hover{background:var(--trial-hover);border-color:var(--accent)}
+.touchline-ui .transfer-main-arrow{color:var(--trial-link)}
+.touchline-ui .transfer-utility-links .button{background:var(--trial-control)}
+.touchline-ui .squad-intro{background:linear-gradient(105deg,var(--trial-highlight),transparent 88%);border-left:3px solid var(--accent)}
+.touchline-ui #squad-player-count{color:var(--muted)}
+.touchline-ui .squad-move:hover,.touchline-ui .squad-table tbody tr:hover{background:var(--trial-hover)}
+.touchline-ui #standings tr.united,.touchline-ui #club-budgets .united,.touchline-ui #champions-table tr.united,.touchline-ui .budget-table tbody tr.united{background:var(--trial-highlight);color:var(--text)}
+.touchline-ui .budget-table,.touchline-ui .budget-overview article,.touchline-ui .budget-overview article+article{background:var(--trial-raised)}
+.touchline-ui .budget-table thead{background:var(--trial-control)}
+.touchline-ui .budget-table tbody tr:nth-child(even){background:var(--trial-raised)}
+.touchline-ui .budget-table tbody tr:hover{background:var(--trial-hover)}
+.touchline-ui .budget-overview h4,.touchline-ui .budget-table thead button{color:var(--text)}
+.touchline-ui #league-results a{color:var(--trial-link)}
+.touchline-ui .result-score{background:var(--trial-score);color:var(--trial-score-ink)}
+.touchline-ui .result-score small{color:var(--trial-score-ink);opacity:.75}
+.touchline-ui .sheet-player{background:transparent;color:var(--text);border-color:transparent;border-bottom-color:var(--line)}
+.touchline-ui .sheet-player .sheet-role{color:var(--muted);background:transparent}
+.touchline-ui .pitch-player{background:transparent;color:white;border-color:transparent}
+.touchline-ui .pitch-player:hover,.touchline-ui .sheet-player:hover{border-color:var(--accent)}
+.touchline-ui .pitch-player[aria-pressed="true"],.touchline-ui .sheet-player[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent);background:color-mix(in srgb,var(--accent) 20%,transparent)}
+.touchline-ui .sheet-pitch{background:var(--trial-field);border-color:var(--trial-field-line)}
+.touchline-ui .ability-badge{background:var(--trial-rating-bg);color:var(--trial-rating-ink);border-color:var(--trial-rating-line)}
+.touchline-ui .ability-badge small{color:inherit;opacity:.82}
+.touchline-ui .fitness-badge{background:#244738;color:#c6f6d9;border-color:#507f70}
+.touchline-ui .fitness-badge[data-condition="tired"]{background:#594322;color:#ffde9d;border-color:#a07a3f}
+.touchline-ui .fitness-badge[data-condition="low"]{background:#6a3035;color:#ffd5d5;border-color:#b76770}
+.touchline-ui .sheet-save-state{color:var(--trial-success)}
+.touchline-ui .sheet-save-state[data-draft="true"],.touchline-ui #fitness-calendar-note{color:var(--trial-warning)}
+.touchline-ui .lineup-draft-warning{background:var(--trial-raised);border-color:var(--trial-warning)}
+.touchline-ui .lineup-draft-warning strong{color:var(--trial-warning)}
+.touchline-ui .budget-balance.spent{color:var(--trial-danger)}
+.touchline-ui .budget-balance.sales,.touchline-ui .knockout-tie-note{color:var(--trial-success)}
+.touchline-ui #season-save-error{color:var(--trial-danger)}
+.touchline-ui .knockout-champion small,.touchline-ui .day.summer-market-day .summer-day-deadline{color:var(--trial-warning)}
+.touchline-ui .summer-day-mark{color:var(--trial-link)}
+.touchline-ui [hidden]{display:none!important}
+@media(max-width:600px){.touchline-ui .panel{padding:.8rem}.touchline-ui .nav a{padding:.4rem .5rem}}
+/* Native controls and transitions remain owned by the game. */
+.touchline-ui .league-picker a{display:block;text-align:center;text-decoration:none;line-height:1.2;font-size:1rem;font-weight:600;padding:.6rem .65rem;border:1px solid transparent;border-radius:var(--trial-button-radius);color:var(--text)}
+.touchline-ui .league-picker a[aria-current="page"]{background:var(--accent);color:var(--trial-on-accent);border-color:var(--accent)}
+.touchline-ui .league-picker a:hover:not([aria-current="page"]){background:var(--trial-hover)}
+/* TOUCHLINE: grounded stadium green, crisp lime details, dark matte surfaces. */
+:root{
+ color-scheme:dark;--bg:#0e1713;--panel:#172822;--line:#355348;--text:#f0f5ee;--muted:#b2cbbd;--accent:#bce96d;
+ --trial-on-accent:#142513;--trial-control:#233a31;--trial-raised:#1c3028;--trial-hover:#2b4839;--trial-highlight:#304839;
+ --trial-chrome:#111e19;--trial-link:#c1e795;--trial-focus:#d6f39b;--trial-success:#a6e3af;--trial-warning:#f3d38c;--trial-danger:#ffb2a0;
+ --trial-radius:.65rem;--trial-button-radius:.35rem;--trial-card-radius:.55rem;--trial-nav-radius:.3rem;
+ --trial-shadow:0 8px 24px #020c0775;--trial-card-shadow:0 4px 12px #00110b42;
+ --trial-score:#10231a;--trial-score-ink:#ecf5e8;--trial-rating-bg:#d8e9d5;--trial-rating-ink:#1b3525;--trial-rating-line:#92ac91;
+ --trial-field:repeating-linear-gradient(0deg,#205f41 0 16.67%,#1a5036 16.67% 33.33%);--trial-field-line:#4c8e6d;
+ --trial-pitch-mark:#a8d9af25;
+ --trial-backdrop:radial-gradient(ellipse at 85% 4%,#355b36 0%,transparent 49%),radial-gradient(ellipse at -10% 30%,#124039 0%,transparent 48%),linear-gradient(150deg,#0f211a,#0b1512 70%);
+ --preview-bg:#102119;--preview-ink:#eff6ec;--preview-line:#416046;
+}
+.touchline .chrome .brand{letter-spacing:.065em;color:#e0f3d6}
+.touchline .selection-heading h1,.touchline .calendar-control h2,.touchline .sheet-heading h2,.touchline main>section>h2{letter-spacing:-.025em;text-transform:uppercase}
+.touchline .panel{border-left:2px solid color-mix(in srgb,var(--accent) 27%,var(--line))}
+.touchline .calendar-control{border-left-color:var(--accent)}
+.touchline .site-header .brand>a{font-weight:800;text-transform:uppercase;letter-spacing:.08em}
+.touchline .nav{gap:.12rem}
+.touchline .club-choice{min-height:5.65rem}
+/* A desktop control-room layout rather than another identical horizontal tab bar. */
+@media(min-width:1200px){
+ .touchline body.career-ui{display:grid;grid-template-columns:13rem minmax(0,1fr);grid-template-rows:auto auto 1fr;align-items:start}
+ .touchline body.career-ui>.career-chrome{grid-column:1;grid-row:2/4;position:sticky;top:0;min-height:100vh;border-bottom:0;border-right:1px solid var(--line);background:#101e18ed}
+ .touchline body.career-ui .chrome{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:1.6rem;padding:1.4rem .85rem;min-height:100vh}
+ .touchline body.career-ui .chrome .brand{font-size:1.7rem;line-height:1.04;max-width:11rem;padding:.2rem .35rem;overflow-wrap:normal}
+ .touchline body.career-ui .chrome .nav{display:grid;gap:.28rem;width:100%;padding-top:1rem;border-top:1px solid var(--line)}
+ .touchline body.career-ui .chrome .nav a{display:block;padding:.65rem .7rem;border-left:3px solid transparent}
+ .touchline body.career-ui .chrome .nav a[aria-current]{border-left-color:var(--trial-on-accent)}
+ .touchline body.career-ui .chrome .creator-credit{margin-top:auto;margin-left:.3rem;color:var(--muted)}
+ .touchline body.career-ui>#club-banner{grid-column:2;grid-row:2;width:100%;min-width:0}
+ .touchline body.career-ui>main{grid-column:2;grid-row:3;width:100%;max-width:76rem;min-width:0;padding-inline:clamp(1rem,2.3vw,2rem)}
+ .touchline .club-hero{padding-block:1rem}
+}
+@media(min-width:1200px){
+ .touchline body.career-ui .chrome .brand{white-space:normal;display:block;max-width:100%;font-size:1.72rem;line-height:1.03;letter-spacing:.04em}
+ .touchline .trial-brand-first,.touchline .trial-brand-second{display:block}
+ .touchline .trial-brand-second{color:var(--accent);margin-top:.15rem}
+}
+
+/* Keep roster ratings and energy aligned even when percentages have different digit counts. */
+.touchline #squad-roster .squad-move .player-metrics{
+ display:grid;
+ grid-template-columns:3.5rem 3.35rem;
+ gap:.24rem;
+ justify-items:stretch;
+ align-items:center;
+ font-variant-numeric:tabular-nums;
+}
+.touchline #squad-roster .squad-move .player-metrics>span{
+ box-sizing:border-box;
+ width:100%;
+ min-height:1.45rem;
+ justify-content:center;
+}
+
+/* Refined control room: quiet navigation, more information above the fold. */
+.touchline .trial-nav-group,.touchline .trial-nav-icon{display:none}
+.touchline .trial-nav-count{display:inline-grid;place-items:center;min-width:1.3em;padding:.05em .35em;margin-left:.25rem;border-radius:1rem;background:var(--trial-hover);color:var(--accent);font-size:.7em;font-weight:800}
+.touchline .calendar-control{padding:1rem 1.15rem;display:grid;gap:.55rem .8rem;align-items:start}
+.touchline .calendar-control-head{grid-column:1/-1;margin:0}
+.touchline .calendar-control #offer-notice{justify-self:start;background:var(--trial-raised);color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 38%,var(--line));font-weight:700;padding:.48rem .75rem;min-height:0}
+.touchline .calendar-control #offer-notice:hover{background:var(--trial-hover)}
+.touchline .calendar-control #match-announcement,.touchline .calendar-control #fitness-calendar-note{margin:0;align-self:center;font-size:.85rem}
+.touchline .calendar-control .simulation-details{margin:0;padding:.45rem .65rem;background:var(--trial-raised);border:1px solid var(--line);border-radius:.35rem;font-size:.85rem}
+.touchline .calendar-control .simulation-details summary{cursor:pointer}
+.touchline .calendar-control .simulation-details[open]{grid-column:1/-1}
+.touchline .calendar-control [hidden]{display:none!important}
+.touchline .transfer-main-link{background:var(--trial-raised);border-color:color-mix(in srgb,var(--accent) 23%,var(--line));box-shadow:0 2px 8px #020c0730}
+.touchline .transfer-main-link:hover{border-color:var(--accent)}
+@media(min-width:750px){
+ .touchline .calendar-control{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .touchline .calendar-control #fitness-calendar-note{grid-column:1/-1}
+}
+@media(min-width:1200px){
+ .touchline body.career-ui .chrome{gap:1.15rem;padding:.95rem .7rem}
+ .touchline body.career-ui .chrome .nav{padding-top:.55rem;gap:.16rem}
+ .touchline .trial-nav-group{display:block;color:var(--muted);opacity:.72;text-transform:uppercase;letter-spacing:.12em;font-size:.65rem;font-weight:750;margin:.65rem .65rem .25rem}
+ .touchline .trial-nav-icon{display:block;width:1.15rem;height:1.15rem;flex:none;opacity:.78}
+ .touchline body.career-ui .chrome .nav a{display:flex;align-items:center;gap:.58rem;padding:.6rem .55rem}
+ .touchline body.career-ui .chrome .nav a[aria-current]{color:var(--accent);background:var(--trial-highlight);border-left-color:var(--accent)}
+ .touchline body.career-ui .chrome .nav a[aria-current] .trial-nav-icon{opacity:1}
+ .touchline .trial-nav-count{margin-left:auto}
+ .touchline body.career-ui>main{padding-inline:clamp(1rem,1.8vw,1.6rem)}
+}
+
+/* Matchday control-room polish: keep the club identity prominent without a billboard-sized banner. */
+.touchline .club-hero{padding-block:.85rem}
+.touchline .club-hero h1{font-size:clamp(1.65rem,3.6vw,3rem);letter-spacing:-.025em}
+.touchline .club-hero .crest-large{width:clamp(2.65rem,5.4vw,3.7rem);height:clamp(2.65rem,5.4vw,3.7rem);border-radius:.65rem}
+.touchline .club-hero .hero-competition{font-size:.74rem}
+.touchline .calendar-control-head h2{font-size:clamp(1.25rem,2vw,1.65rem);margin:0 0 .25rem}
+.touchline .calendar-control-head #state{font-size:.9rem;margin:0}
+.touchline .calendar-control #offer-notice{justify-self:stretch;text-align:center}
+.touchline .calendar-control .simulation-details{min-width:0}
+.touchline .calendar-control #fitness-calendar-note{font-size:.8rem;padding-left:.15rem}
+.touchline .trial-calendar-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:.65rem 1rem;margin-bottom:.9rem}
+.touchline .trial-calendar-toolbar .monthbar{margin:0;flex:1;min-width:min(100%,19rem);grid-template-columns:auto minmax(0,1fr) auto}
+.touchline .trial-calendar-toolbar .monthbar h3{margin:0;white-space:nowrap;font-size:1.15rem}
+.touchline .trial-calendar-toolbar .view-switch{margin:0;gap:0;border:1px solid var(--line);border-radius:.4rem;padding:.16rem;background:var(--trial-chrome)}
+.touchline .trial-calendar-toolbar .view-switch button{padding:.48rem .72rem;border:0;background:transparent;border-radius:.25rem}
+.touchline .trial-calendar-toolbar .view-switch button[aria-pressed="true"]{background:var(--trial-highlight);color:var(--accent)}
+.touchline .matchcard[aria-pressed="true"]{outline:2px solid var(--accent);outline-offset:2px}
+.touchline .trial-calendar-toolbar + #matchdays{gap:.7rem}
+@media(min-width:1000px){
+ .touchline .calendar-control{grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem .65rem}
+ .touchline .calendar-control #offer-notice{font-size:.85rem;align-self:stretch;display:grid;place-items:center}
+ .touchline .calendar-control .simulation-details{align-self:stretch;display:block}
+ .touchline .calendar-control .simulation-details summary{padding:.1rem 0}
+ .touchline .calendar-control #fitness-calendar-note{grid-column:1/-1}
+}
+@media(max-width:600px){
+ .touchline .club-hero{padding-block:.65rem}
+ .touchline .club-hero h1{font-size:clamp(1.4rem,5.9vw,1.8rem)}
+ .touchline .club-hero .hero-competition{font-size:.67rem}
+ .touchline .calendar-control{padding:.85rem;gap:.5rem}
+ .touchline .calendar-control-head{gap:.55rem}
+ .touchline .calendar-control-actions{gap:.35rem}
+ .touchline .calendar-control .simulation-details{padding:.38rem .6rem}
+ .touchline .trial-calendar-toolbar{gap:.55rem}
+ .touchline .trial-calendar-toolbar .monthbar{flex-basis:100%;min-width:0}
+ .touchline .trial-calendar-toolbar .view-switch{width:100%}
+ .touchline .trial-calendar-toolbar .view-switch button{flex:1}
+}
+
+/* Integrated club masthead: club colours become an accent rather than a competing page theme. */
+.touchline .club-banner{
+ background:linear-gradient(105deg,var(--trial-chrome) 0%,var(--trial-chrome) 45%,color-mix(in srgb,var(--hero-kit-base,#172822) 29%,var(--trial-chrome)) 100%);
+ color:var(--text);
+ border-bottom:1px solid color-mix(in srgb,var(--hero-kit-base,#355348) 42%,var(--line));
+ box-shadow:inset 4px 0 0 var(--hero-kit-base,#bce96d);
+}
+.touchline .club-banner::before{
+ background:var(--hero-kit-pattern,none);
+ opacity:calc(var(--hero-kit-opacity,.68) * .22);
+ mask-image:linear-gradient(90deg,transparent 0%,transparent 48%,#000 100%);
+}
+.touchline .club-hero .crest-large{
+ background:#f3f5ee;
+ box-shadow:0 0 0 2px color-mix(in srgb,var(--hero-kit-base,#355348) 68%,var(--line)),0 3px 12px #040b0866;
+}
+.touchline .club-hero h1{color:var(--text);text-shadow:none}
+.touchline .club-hero .hero-competition{
+ background:color-mix(in srgb,var(--trial-chrome) 85%,transparent);
+ color:var(--muted);
+ border:1px solid color-mix(in srgb,var(--hero-kit-base,#355348) 22%,var(--line));
+ border-radius:.35rem;
+ padding:.35rem .6rem;
+}
+.touchline .club-hero .hero-competition .crest-box{
+ background:#f3f5ee;border-radius:.2rem;
+}
+
+/* Broadcast match centre, using real match data from the disposable demo. */
+.touchline .broadcast-view{gap:1rem}
+.touchline .broadcast-page-heading{display:flex;justify-content:space-between;align-items:end;gap:1rem;flex-wrap:wrap}
+.touchline .broadcast-page-heading h2{font-size:clamp(1.65rem,3vw,2.45rem);margin:.35rem 0 .12rem;line-height:1.05}
+.touchline .broadcast-page-heading p{margin:0;color:var(--muted);font-size:.9rem}
+.touchline .broadcast-back{color:var(--muted);font-weight:650;font-size:.82rem;text-decoration:none}
+.touchline .broadcast-back:hover{color:var(--accent)}
+.touchline .broadcast-snapshot{font-size:.72rem;color:var(--muted);border:1px solid var(--line);padding:.28rem .55rem;border-radius:.25rem}
+.touchline .broadcast-board{background:var(--trial-chrome);padding:1rem 1.2rem;border-top:2px solid var(--accent)}
+.touchline .broadcast-topline{display:flex;justify-content:space-between;align-items:center;gap:.6rem;font-size:.72rem;font-weight:750;letter-spacing:.06em;color:var(--muted);padding:0 .15rem .85rem}
+.touchline .broadcast-live{color:var(--accent);display:flex;align-items:center;gap:.4rem}
+.touchline .broadcast-live i{width:.55rem;height:.55rem;background:var(--accent);border-radius:100%;box-shadow:0 0 8px #bce96d77}
+.touchline .broadcast-scoreboard{display:grid;grid-template-columns:minmax(0,1fr) minmax(8rem,.55fr) minmax(0,1fr);min-height:10rem;gap:.3rem;overflow:hidden;border-radius:.45rem}
+.touchline .broadcast-team{position:relative;isolation:isolate;display:grid;place-items:center;text-align:center;padding:1.1rem .5rem;background:linear-gradient(145deg,var(--trial-raised),color-mix(in srgb,var(--match-team) 32%,var(--trial-chrome)));border-top:3px solid var(--match-team);overflow:hidden}
+.touchline .broadcast-team::before{content:"";position:absolute;inset:0;background:var(--match-pattern);opacity:.12;z-index:-1;mask-image:linear-gradient(110deg,transparent,#000)}
+.touchline .broadcast-team-inner{display:grid;justify-items:center;gap:.45rem;min-width:0}
+.touchline .broadcast-team .crest-box{width:3.85rem;height:3.85rem;background:#f3f5ee;border-radius:.65rem;box-shadow:0 0 0 2px var(--match-team);padding:.25rem}
+.touchline .broadcast-team-name{font:750 clamp(1rem,2.2vw,1.65rem)/1.1 var(--font-display);color:var(--text)}
+.touchline .broadcast-venue,.touchline .broadcast-score-label{font-size:.64rem;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);font-weight:750}
+.touchline .broadcast-score{display:grid;justify-items:center;align-content:center;gap:.25rem;background:#0b1611;padding:.8rem .35rem;border-top:3px solid var(--line)}
+.touchline .broadcast-score>div{display:flex;align-items:center;gap:.45rem;font:800 clamp(2.6rem,5.7vw,4rem)/1 var(--font-display);font-variant-numeric:tabular-nums}
+.touchline .broadcast-dash{color:var(--muted);font-size:.7em}
+.touchline .broadcast-clock{background:var(--accent);color:var(--trial-on-accent);font-weight:800;padding:.2rem .65rem;border-radius:.25rem;font-variant-numeric:tabular-nums}
+.touchline .broadcast-progress{margin:.95rem .15rem 0}
+.touchline .broadcast-progress-track{height:.35rem;background:var(--line);border-radius:1rem;position:relative}
+.touchline .broadcast-progress-track i{display:block;width:72.22%;height:100%;border-radius:inherit;background:var(--accent)}
+.touchline .broadcast-progress-track span{position:absolute;left:50%;top:-.12rem;width:2px;height:.6rem;background:var(--text);opacity:.5}
+.touchline .broadcast-progress-labels{display:flex;justify-content:space-between;font-size:.67rem;color:var(--muted);margin-top:.3rem;font-variant-numeric:tabular-nums}
+.touchline .broadcast-information{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:1rem;align-items:start}
+.touchline .broadcast-information .panel{padding:1rem 1.15rem}
+.touchline .broadcast-section-head{display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding-bottom:.75rem;border-bottom:1px solid var(--line)}
+.touchline .broadcast-section-head h3{margin:.15rem 0 0;font:750 1.45rem/1.1 var(--font-display)}
+.touchline .broadcast-eyebrow,.touchline .broadcast-latest{font-size:.67rem;color:var(--muted);font-weight:650;letter-spacing:.07em;text-transform:uppercase}
+.touchline .broadcast-events{list-style:none;margin:.25rem 0 0;padding:0;display:grid}
+.touchline .broadcast-events li{display:grid;grid-template-columns:2.5rem 1.9rem minmax(0,1fr);align-items:start;gap:.6rem;padding:.7rem .1rem;border-bottom:1px solid var(--line)}
+.touchline .broadcast-events li:last-child{border:0}
+.touchline .broadcast-events time{font-size:.85rem;color:var(--muted);font-weight:750;font-variant-numeric:tabular-nums;padding-top:.2rem}
+.touchline .broadcast-event-icon{display:grid;place-items:center;width:1.8rem;height:1.8rem;border-radius:.3rem;background:var(--trial-control);color:var(--muted)}
+.touchline .broadcast-event-icon svg{width:1.25rem;height:1.25rem}
+.touchline .broadcast-event-type{font-size:.64rem;font-weight:750;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.touchline .broadcast-events p{margin:.13rem 0 0;font-size:.9rem;color:var(--text);line-height:1.35}
+.touchline .broadcast-events li[data-kind="goal"]{background:color-mix(in srgb,var(--accent) 7%,transparent);border-left:2px solid var(--accent);padding-left:.4rem;border-radius:.25rem}
+.touchline .broadcast-events li[data-kind="goal"] .broadcast-event-icon{background:var(--accent);color:var(--trial-on-accent)}
+.touchline .broadcast-events li[data-kind="goal"] .broadcast-event-type{color:var(--accent)}
+.touchline .broadcast-events li[data-kind="substitution"] .broadcast-event-icon{color:#a6d4f7}
+.touchline .broadcast-average{color:var(--accent);font:800 1.55rem/1 var(--font-display);text-align:right;white-space:nowrap}
+.touchline .broadcast-average small{display:block;color:var(--muted);font:700 .6rem/1.5 var(--font-ui);letter-spacing:.1em}
+.touchline .broadcast-fitness-list{list-style:none;margin:.35rem 0;padding:0}
+.touchline .broadcast-fitness-list li{display:grid;grid-template-columns:minmax(0,1fr) 3rem 3.1rem;align-items:center;gap:.5rem;border-bottom:1px solid var(--line);padding:.4rem 0;font-size:.85rem}
+.touchline .broadcast-fitness-list li:last-child{border:0}
+.touchline .broadcast-fitness-list .fitness-badge{width:100%;box-sizing:border-box;font-variant-numeric:tabular-nums}
+.touchline .broadcast-energy-meter{height:.28rem;background:var(--line);border-radius:1rem;overflow:hidden}
+.touchline .broadcast-energy-meter i{display:block;height:100%;width:var(--energy);background:var(--accent);border-radius:inherit}
+.touchline .broadcast-squad .source{margin-bottom:0}
+@media(max-width:850px){
+ .touchline .broadcast-information{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+ .touchline .broadcast-board{padding:.75rem}
+ .touchline .broadcast-scoreboard{grid-template-columns:minmax(0,1fr) 5rem minmax(0,1fr);min-height:8rem;gap:.2rem}
+ .touchline .broadcast-team{padding:.75rem .25rem}
+ .touchline .broadcast-team .crest-box{width:2.6rem;height:2.6rem}
+ .touchline .broadcast-team-name{font-size:.95rem}
+ .touchline .broadcast-score>div{font-size:2.1rem;gap:.2rem}
+ .touchline .broadcast-topline{font-size:.58rem;gap:.25rem}
+ .touchline .broadcast-information .panel{padding:.85rem}
+}
+.touchline .broadcast-section-head{background:none;box-shadow:none;position:static}
+.touchline .broadcast-preview-controls{display:flex;gap:.55rem;align-items:center;flex-wrap:wrap}
+.touchline .broadcast-preview-controls .broadcast-pause{padding:.47rem .7rem;font-size:.82rem}
+@media(max-width:600px){.touchline .broadcast-page-heading{gap:.55rem}.touchline .broadcast-preview-controls{width:100%}.touchline .broadcast-preview-controls .broadcast-pause{margin-left:auto}}
+
+/* Team sheet — tactical field and stable rating/fitness columns. */
+.touchline .sheet-pitch{
+ --pitch-line:#d1edc880;
+ background:linear-gradient(90deg,#071b1128,transparent 30% 70%,#071b1128),repeating-linear-gradient(0deg,#20573b 0 10%,#286347 10% 20%);
+ box-shadow:inset 0 0 24px #04160d55;border-color:#4d8060;
+}
+.touchline .sheet-field{inset:.65rem;border-color:var(--pitch-line)}
+.touchline .sheet-field::before{width:17%;border-color:var(--pitch-line)}
+.touchline .sheet-box{border-color:var(--pitch-line)}
+.touchline .pitch-player .sheet-role{filter:drop-shadow(0 2px 2px #07160c88)}
+.touchline .pitch-player .player-metrics{display:grid;grid-template-columns:1.75rem 2.65rem;gap:.18rem}
+.touchline .pitch-player .player-metrics>span,.touchline .sheet-player .player-metrics>span{width:100%;box-sizing:border-box;min-height:1.1rem}
+.touchline .sheet-player .player-metrics{grid-template-columns:2.75rem;justify-items:stretch;gap:.16rem}
+.touchline .sheet-layout .sheet-section-head{padding-block:.4rem;border-bottom:1px solid var(--line);margin-bottom:.3rem}
+.touchline .sheet-list .sheet-player{background:color-mix(in srgb,var(--trial-raised) 50%,transparent);padding:.4rem .3rem;border-radius:.28rem}
+@media(max-width:500px){.touchline .pitch-player .player-metrics{grid-template-columns:1.45rem 2.25rem;gap:.1rem}.touchline .sheet-player .player-metrics{grid-template-columns:2.35rem}}
+
+/* Player dossier — club-tinted masthead and separated rating/contract facts. */
+.touchline .trial-player-identity{
+ display:flex;gap:1.15rem;align-items:center;position:relative;isolation:isolate;overflow:hidden;
+ padding:1.3rem;border-left:4px solid var(--hero-kit-base,#bce96d);
+ border-radius:.45rem;background:linear-gradient(110deg,var(--trial-chrome) 20%,color-mix(in srgb,var(--hero-kit-base,#355348) 28%,var(--trial-chrome)));
+}
+.touchline .trial-player-identity::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--hero-kit-pattern,none);opacity:.12;mask-image:linear-gradient(90deg,transparent 45%,#000)}
+.touchline .trial-profile-crest .crest-box{width:4.7rem;height:4.7rem;background:#f1f4ec;border-radius:.65rem;box-shadow:0 0 0 2px var(--hero-kit-base,#355348)}
+.touchline .trial-profile-info{flex:1;min-width:0}
+.touchline .trial-profile-kicker,.touchline .finance-kicker{font-size:.68rem;font-weight:750;letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
+.touchline .trial-player-identity h2{font-size:clamp(1.85rem,4vw,3.25rem);line-height:1.03;margin:.25rem 0}
+.touchline .trial-player-identity p{margin:.3rem 0;color:var(--muted);font-size:.9rem}
+.touchline #view-player .contract-facts{gap:.65rem}
+.touchline #view-player .contract-facts>div{border:1px solid var(--line);border-radius:.45rem;padding:1rem;background:var(--trial-raised)}
+.touchline #view-player .contract-facts p{font-size:.8rem;letter-spacing:.04em;font-weight:650;color:var(--muted)}
+.touchline #view-player .contract-facts strong{font-family:var(--font-display);font-size:clamp(1.2rem,2.7vw,1.95rem);font-variant-numeric:tabular-nums}
+.touchline #profile-development>div:first-child{border-top:3px solid var(--accent)}
+.touchline #profile-development>div:nth-child(2){border-top:3px solid #85bda7}
+.touchline #profile-ability{color:var(--accent)}
+.touchline #view-player .profile-squad-actions{padding:.75rem;background:var(--trial-chrome);border-radius:.4rem;border:1px solid var(--line)}
+.touchline #view-player .profile-squad-actions button,.touchline #view-player .profile-squad-actions .button{font-size:.9rem;padding:.5rem .75rem;min-height:2.4rem}
+@media(max-width:600px){.touchline .trial-player-identity{padding:.85rem;gap:.75rem;align-items:start}.touchline .trial-profile-crest .crest-box{width:3rem;height:3rem}.touchline .trial-profile-kicker{font-size:.56rem}.touchline .trial-player-identity p{font-size:.8rem}.touchline #view-player .contract-facts>div{padding:.75rem}}
+
+/* League table — subtle rank bands, your club and readable numerical columns. */
+.touchline .trial-table-legend{display:flex;gap:.6rem 1.2rem;flex-wrap:wrap;color:var(--muted);font-size:.75rem}
+.touchline .trial-table-legend span{display:inline-flex;align-items:center;gap:.35rem}
+.touchline .trial-table-legend span::before{content:"";width:.42rem;height:.72rem;border-radius:.12rem;background:var(--legend-col)}
+.touchline .legend-champions{--legend-col:#7db4ef}.touchline .legend-europa{--legend-col:#e7bf72}.touchline .legend-relegation{--legend-col:#ef8e88}.touchline .legend-managed{--legend-col:var(--accent)}
+.touchline #standings tr[data-zone="champions"]{--rank-color:#7db4ef}
+.touchline #standings tr[data-zone="europa"]{--rank-color:#e7bf72}
+.touchline #standings tr[data-zone="relegation"]{--rank-color:#ef8e88}
+.touchline #standings tr[data-zone] td:first-child{border-left:3px solid var(--rank-color,transparent);font-variant-numeric:tabular-nums;font-weight:700}
+.touchline #standings tr:nth-child(even){background:color-mix(in srgb,var(--trial-raised) 42%,transparent)}
+.touchline #standings tr[data-managed]{background:color-mix(in srgb,var(--accent) 12%,var(--panel));font-weight:750}
+.touchline #standings tr[data-managed] td:nth-child(2){color:var(--accent)}
+.touchline #standings td:last-child{font-weight:800;color:var(--text);background:color-mix(in srgb,var(--trial-raised) 60%,transparent)}
+.touchline #standings td{padding-block:.53rem;font-variant-numeric:tabular-nums}
+
+/* Knockout brackets — keep actual team cards, make the competition structure quieter and clearer. */
+.touchline .knockout-viewport{background:var(--trial-chrome);border-color:var(--line);border-radius:.45rem}
+.touchline .knockout-round h4{background:var(--trial-raised);border-bottom:2px solid color-mix(in srgb,var(--accent) 40%,var(--line));text-transform:uppercase;letter-spacing:.045em;font-size:.9rem}
+.touchline .knockout-connectors path{stroke:#83ac90;stroke-width:2;opacity:.85}
+.touchline .knockout-tie[data-complete] .knockout-team[data-club]:not([data-winner])>.result-club{filter:saturate(.44) brightness(.83)}
+.touchline .knockout-tie[data-complete] .knockout-team[data-winner] .knockout-team-score{color:var(--accent);font-weight:800}
+.touchline .knockout-winner-mark{background:var(--trial-chrome);color:var(--accent);border:1px solid var(--accent)}
+.touchline .knockout-round-jumps button[aria-pressed="true"]{background:var(--trial-highlight);color:var(--accent);border-color:var(--accent)}
+.touchline .knockout-tie[data-managed]{outline:1px solid var(--accent);outline-offset:1px}
+
+/* Negotiation inbox — dark offer cards with club accents, fee hierarchy and an archive. */
+.touchline .trial-inbox-count{display:flex;gap:.6rem;align-items:center;background:var(--trial-chrome);border-left:3px solid var(--accent);padding:.6rem .85rem;border-radius:.3rem;font-weight:700}
+.touchline .trial-inbox-count b{font-size:1.4rem;color:var(--accent)}
+.touchline .trial-inbox-count span{margin-left:auto;font-size:.8rem;color:var(--muted);font-weight:500}
+.touchline .trial-offers-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
+.touchline .trial-active-offer{display:grid;gap:.75rem;border-top:3px solid var(--offer-club);background:linear-gradient(145deg,color-mix(in srgb,var(--offer-club) 20%,var(--trial-raised)),var(--trial-raised) 50%);padding:.9rem}
+.touchline .trial-offer-club{display:flex;gap:.55rem;align-items:center;border-bottom:1px solid var(--line);padding-bottom:.65rem}
+.touchline .trial-offer-club .crest-box{width:2.45rem;height:2.45rem;background:#f1f4ec;border-radius:.35rem}
+.touchline .trial-offer-club small,.touchline .trial-offer-main small{display:block;color:var(--muted);font-size:.62rem;letter-spacing:.09em;font-weight:700}
+.touchline .trial-offer-club strong{font-size:1rem}
+.touchline .trial-offer-status{margin-left:auto;font-size:.68rem;background:var(--trial-control);color:var(--accent);border:1px solid var(--line);border-radius:1rem;padding:.25rem .45rem;text-align:center}
+.touchline .trial-offer-main{display:flex;justify-content:space-between;gap:.7rem;align-items:start}
+.touchline .trial-offer-main h3{font-size:1.35rem;margin:.2rem 0;line-height:1.1}
+.touchline .trial-offer-main p,.touchline .trial-offer-reason{color:var(--muted);font-size:.8rem;margin:0}
+.touchline .trial-offer-fee{text-align:right;white-space:nowrap}
+.touchline .trial-offer-fee strong{font:800 1.8rem/1.2 var(--font-display);color:var(--accent)}
+.touchline .trial-active-offer .offer-actions{display:grid;grid-template-columns:1fr 1fr;gap:.4rem;padding-top:.55rem;border-top:1px solid var(--line)}
+.touchline .trial-active-offer .offer-actions input{min-width:0;width:100%}
+.touchline .trial-offer-archive{border:1px solid var(--line);background:var(--trial-chrome);padding:.65rem .8rem;border-radius:.35rem}
+.touchline .trial-offer-archive summary{cursor:pointer;color:var(--muted);font-weight:650}
+.touchline .trial-offer-archive>div{margin-top:.8rem}
+@media(max-width:850px){.touchline .trial-offers-grid{grid-template-columns:1fr}}
+
+/* Choose your club — a career-mode introduction with the existing vibrant kit cards. */
+.touchline .selection-heading{border:1px solid var(--line);border-top:3px solid var(--accent);background:linear-gradient(110deg,var(--trial-chrome),var(--trial-raised));border-radius:.6rem;padding:clamp(1rem,3vw,1.8rem);margin-bottom:1rem}
+.touchline .trial-chooser-season{color:var(--muted);font-size:.76rem;letter-spacing:.08em}
+.touchline .trial-chooser-season span{color:var(--accent);margin:0}
+.touchline .selection-heading h1{font-size:clamp(2.2rem,5vw,3.65rem);margin:.42rem 0}
+.touchline .league-picker{border-radius:.45rem;margin-bottom:1.05rem}
+.touchline .club-choice .crest-box{background:#f0f3eb;border-radius:.4rem;padding:.25rem}
+.touchline .club-choice .crest-box img{filter:none}
+.touchline .club-choice{box-shadow:var(--trial-card-shadow)}
+
+/* Financial dashboard — available funds first; separate starting budgets and actual window activity. */
+.touchline .finance-dashboard{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:.65rem}
+.touchline .finance-current{background:linear-gradient(120deg,var(--trial-chrome),var(--trial-highlight));border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:.5rem;padding:1.15rem}
+.touchline .finance-current strong{font:800 clamp(2.2rem,4vw,3.5rem)/1 var(--font-display);color:var(--accent);display:block;margin:.5rem 0;font-variant-numeric:tabular-nums}
+.touchline .finance-current small{color:var(--muted)}
+.touchline .finance-ledger{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.4rem;background:var(--trial-chrome);border:1px solid var(--line);border-radius:.5rem;padding:.65rem}
+.touchline .finance-ledger>div{display:grid;align-content:center;gap:.45rem;padding:.5rem;border-radius:.35rem;background:var(--trial-raised);min-width:0}
+.touchline .finance-ledger span{font-size:.75rem;color:var(--muted);font-weight:650}
+.touchline .finance-ledger strong{font:800 clamp(1rem,2.5vw,1.65rem)/1.15 var(--font-display);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.touchline .finance-ledger>div:first-child strong{color:var(--trial-success)}
+.touchline #view-budgets{--budget-january:#85bda7;--budget-summer:#e7bf72}
+.touchline #view-budgets .budget-overview article{border-radius:.45rem;background:var(--trial-raised)}
+.touchline #view-budgets #budget-form{background:var(--trial-chrome);border:1px solid var(--line);border-radius:.45rem;padding:.9rem}
+@media(max-width:700px){.touchline .finance-dashboard{grid-template-columns:1fr}.touchline .finance-ledger{gap:.3rem;padding:.45rem}.touchline .finance-ledger>div{padding:.4rem}.touchline .finance-ledger span{font-size:.68rem}}
+.touchline #view-player .contract-facts small:not([hidden]){display:block;margin-top:.25rem}
+.touchline .trial-offer-settings{background:var(--trial-chrome);border:1px solid var(--line);border-radius:.35rem;padding:.6rem .8rem}
+.touchline .trial-offer-settings summary{cursor:pointer;font-size:.85rem;color:var(--muted);font-weight:650}
+.touchline .trial-offer-settings-body{display:flex;flex-wrap:wrap;align-items:end;gap:.75rem 1.1rem;margin-top:.65rem}
+.touchline .trial-offer-settings-body label:first-child{flex:1;min-width:12rem}
+.touchline .trial-offer-settings-body .offer-pause{flex:1;min-width:12rem;padding:.6rem 0}
+.touchline #offer-feedback:empty,.touchline #budget-message:empty{display:none}
+
+.touchline body.career-ui{margin:0}
+@media(min-width:1200px){
+ .touchline body.career-ui{grid-template-rows:auto 1fr}
+ .touchline body.career-ui>.career-chrome{grid-row:1/3}
+ .touchline body.career-ui>#club-banner{grid-row:1}
+ .touchline body.career-ui>main{grid-row:2}
+}
+.touchline .calendar-control .simulation-details[hidden]{display:none}
+.touchline #fixture-detail.is-broadcast{padding:0;background:none;border:0;margin:0 0 1rem;display:grid;gap:.75rem}
+.touchline #fixture-detail.is-broadcast>#fixture-title,.touchline #fixture-detail.is-broadcast>#fixture-clubs,.touchline #fixture-detail.is-broadcast>#fixture-note{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.touchline .calendar-fixtures:has(#fixture-detail.is-broadcast){display:flex;flex-direction:column}
+.touchline .calendar-fixtures:has(#fixture-detail.is-broadcast) #fixture-detail{order:-1}
+.touchline #fixture-detail .broadcast-information[hidden]{display:none}
+.touchline #fixture-detail:not(.is-broadcast) #broadcast-board{display:none}
+.touchline #fixture-detail:not(.is-broadcast) .broadcast-information{display:block}
+.touchline #fixture-detail.is-broadcast .broadcast-information #fixture-commentary,.touchline #fixture-detail.is-broadcast .broadcast-information #fixture-fitness{padding:.8rem;border:1px solid var(--line);border-radius:.4rem;background:var(--trial-raised);margin:0}
+.touchline #fixture-detail.is-broadcast #commentary-events{gap:0}
+.touchline #fixture-detail.is-broadcast #commentary-events li{padding:.5rem .15rem;display:grid;grid-template-columns:2.5rem 1.8rem minmax(0,1fr);gap:.4rem;border-bottom:1px solid var(--line);border-left:0}
+.touchline #fixture-detail.is-broadcast #commentary-events li:last-child{border-bottom:0}
+.touchline #fixture-detail.is-broadcast #commentary-events li[data-kind="goal"]{border-left:2px solid var(--accent);background:color-mix(in srgb,var(--accent) 6%,transparent)}
+.touchline #fixture-detail.is-broadcast #fixture-fitness-list{display:grid;grid-template-columns:1fr;gap:0}
+.touchline #fixture-detail.is-broadcast #fixture-fitness-list li{display:grid;grid-template-columns:minmax(0,1fr) 2.75rem 3.1rem;gap:.4rem;padding:.35rem 0;background:none;border-bottom:1px solid var(--line)}
+.touchline #fixture-detail.is-broadcast #fixture-fitness-list .fitness-badge{width:100%;box-sizing:border-box}
+.touchline #fixture-detail.is-broadcast .broadcast-team-name{color:var(--text)}
+.touchline #fixture-detail.is-broadcast .broadcast-progress-track i{width:var(--match-progress,0%)}
+.touchline #view-offers .trial-offer-settings label{min-width:0}
+.touchline .trial-offer-status[data-status="closed"]{color:var(--muted)}
+.touchline .trial-offer-reason{line-height:1.4}
+.touchline .trial-profile-crest>.club-tile,.touchline .trial-offer-club>.club-tile{width:2.5rem;height:2.5rem}
+.touchline #view-budgets .finance-dashboard[hidden]{display:none}
+.touchline .trial-chooser-season span{margin:0}
+.touchline #fixture-detail .broadcast-events time{color:var(--muted)}
+/* During a fixture, preserve simulation controls and prioritize the match centre. */
+.touchline #view-calendar.touchline-live-match .calendar-control #offer-notice,
+.touchline #view-calendar.touchline-live-match .calendar-control #window-link,
+.touchline #view-calendar.touchline-live-match .calendar-control #fitness-calendar-note,
+.touchline #view-calendar.touchline-live-match .calendar-control .simulation-details:not([open]){display:none}
+.touchline #view-calendar.touchline-live-match .calendar-control .calendar-control-head{align-items:center}
+.touchline #view-calendar.touchline-live-match .calendar-control #calendar-title{font-size:1.4rem}
+.touchline #view-calendar.touchline-live-match .calendar-fixtures{padding:.85rem}
+.touchline #view-calendar.touchline-live-match .broadcast-progress-track span{left:var(--match-half,50%)}
+.touchline #view-calendar.touchline-live-match .broadcast-progress-labels{position:relative}
+.touchline #view-calendar.touchline-live-match .broadcast-progress-labels span:nth-child(2){position:absolute;left:var(--match-half,50%);transform:translateX(-50%)}
+@media(max-width:600px){
+ .touchline #view-calendar.touchline-live-match .calendar-control{padding:.7rem}
+ .touchline #view-calendar.touchline-live-match .calendar-fixtures{padding:.5rem}
+}
+/* Saved-career dialog stays consistent with the rest of the actual game. */
+.touchline #saves-dialog{background:var(--panel);color:var(--text);border:1px solid var(--line);border-top:3px solid var(--accent);box-shadow:var(--trial-shadow);border-radius:var(--trial-radius)}
+.touchline #saves-dialog::backdrop{background:#06100bd9}
+.touchline #saves-dialog .save-entry{border-color:var(--line);background:var(--trial-raised)}
+.touchline #saves-dialog .save-link:hover{background:var(--trial-hover)}
+.touchline #saves-dialog .save-details small,.touchline #saves-dialog .saves-note{color:var(--muted)}

@@ -132,7 +132,8 @@ function rankedStandings() {
 function renderStandings(sorted = rankedStandings()) {
   document.querySelector("#standings").replaceChildren(...sorted.map((club, index) => {
     const row = document.createElement("tr");
-    if (club.club === managedClub) row.className = "united";
+    if (club.club === managedClub) {row.className = "united";row.dataset.managed="true";}
+    row.dataset.zone=index<4?"champions":index===4?"europa":index>=sorted.length-3?"relegation":"neutral";
     setCells(row, [index + 1]);
     row.insertCell().append(labeledClub(club.club));
     setCells(row, [club.played,club.wins,club.draws,club.losses,club.gf,club.ga,club.gf - club.ga,club.points]);
@@ -454,6 +455,7 @@ function showFixture(fixture, updateOnly = false) {
   const moved = original ? " · Originally scheduled for "
     + format({day:"numeric",month:"short"}).format(new Date(original)) : "";
   document.querySelector("#fixture-note").textContent = date + " · " + status + moved + (result?.cupNote?" · "+result.cupNote:"") + (fixture.competition ? " · "+(europeanCompetitions[fixture.competition]??cupConfigs[fixture.competition]).label+" · "+(championsStageNames[fixture.stage]??cupStageNames[fixture.stage]) : "");
+  tlBroadcast(liveMatch);
   renderFixtureCommentary(liveMatch);
   renderLiveFitness(liveMatch);
   if (updateOnly) return;
@@ -477,7 +479,7 @@ function renderFixtureCommentary(match) {
   document.querySelector("#commentary-events").replaceChildren(...(match?.commentary ?? []).slice().reverse().map(event => {
     const row = document.createElement("li");
     row.dataset.kind = event.kind;
-    row.textContent = event.clock + " · " + event.text;
+    tlCommentary(row,event);
     return row;
   }));
 }
@@ -668,6 +670,7 @@ function showDate() {
 function pause() {
   clearTimeout(timer);
   running = false;
+  tlBroadcastRunState();
   advance.textContent = "Play simulation";
   advance.disabled = atEnd;
   flushMatchSave();
@@ -892,6 +895,7 @@ function updateTransfers() {
   updateOutgoingWindow(window);
   renderMarketOfferNotice();
   refreshManagedDealWindow();
+  tlBudget();
 }
 
 function renderSubstitutionList(selector,subs){

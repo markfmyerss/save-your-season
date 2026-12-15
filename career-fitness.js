@@ -169,7 +169,7 @@ function renderLiveFitness(match){
   if(panel.open){
     document.querySelector("#fixture-fitness-list").replaceChildren(...entries.map(([p,value])=>{
       const row=document.createElement("li"),name=document.createElement("span");
-      name.textContent=p.name;row.append(name,fitnessBadge(value));return row;
+      name.textContent=p.name;row.append(name,fitnessBadge(value));tlFitnessMeter(row,value);return row;
     }));
   }
 }
