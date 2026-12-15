@@ -35,8 +35,8 @@
 <script defer src="scouting/home-kit-themes.js?v=1"></script>
 <script defer src="la-liga-branding.js?v=1"></script>
 <script defer src="career-clubs.js?v=4"></script>
-<script defer src="club-selection.js?v=4"></script>
-<link rel="stylesheet" href="touchline.css?v=3">
+<script defer src="club-selection.js?v=5"></script>
+<link rel="stylesheet" href="touchline.css?v=4">
 </head>
 <body>
 <div class="site-backdrop home-backdrop" aria-hidden="true"></div>
@@ -71,9 +71,10 @@
     <h2 id="saves-title">My Saves</h2>
     <form method="dialog"><button type="submit" class="saves-button">Close</button></form>
   </div>
+  <div class="save-portability-tools"><div><strong>Career backups</strong><small>Download a save or bring a career from another device.</small></div><button type="button" id="import-save-button" class="saves-button">Import save</button><input type="file" id="import-save-file" accept=".json,application/json" hidden></div>
   <p id="saves-feedback" role="status"></p>
   <ul id="saves-list"></ul>
-  <p class="saves-note">Saves are stored in this browser.</p>
+  <p class="saves-note">Saves are stored in this browser. Export backups regularly to protect your progress.</p>
 </dialog>
 </body>
 </html>

@@ -528,3 +528,19 @@ body {margin:0;background:transparent}
 .touchline .offer-counter-value input::-webkit-inner-spin-button,.touchline .offer-counter-value input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 .touchline .trial-active-offer .offer-counter-send{background:var(--trial-control);border-color:var(--line);color:var(--text);font-weight:700;font-size:.86rem;padding:.48rem .35rem;min-width:0}
 .touchline .trial-active-offer .offer-counter-send:hover{border-color:var(--accent);color:var(--accent);background:var(--trial-hover)}
+
+
+/* Portable careers: consistent with the rest of the Touchline save dialog. */
+.touchline .save-portability-tools{display:flex;justify-content:space-between;align-items:center;gap:.7rem;margin:1rem 0 .75rem;padding:.7rem .8rem;border:1px solid var(--line);border-radius:.4rem;background:var(--trial-chrome)}
+.touchline .save-portability-tools>div{min-width:0;display:grid;gap:.2rem}
+.touchline .save-portability-tools small{font-size:.75rem;color:var(--muted);line-height:1.35}
+.touchline .save-portability-tools #import-save-button{flex:none;color:var(--accent);border-color:color-mix(in srgb,var(--accent) 35%,var(--line));font-weight:700}
+.touchline .save-entry-actions{display:flex;align-items:center;flex-wrap:wrap;justify-content:flex-end;gap:.3rem;flex:none}
+.touchline .save-entry-actions .save-export,.touchline .save-entry-actions .save-delete{font-size:.8rem;padding:.4rem .55rem}
+.touchline .save-entry-actions .save-export{color:var(--accent)}
+.touchline .save-entry-actions .save-delete{color:var(--muted)}
+.touchline .save-entry-actions .save-delete:hover{border-color:var(--trial-danger);color:var(--trial-danger)}
+@media(max-width:500px){
+ .touchline #saves-dialog .save-entry{flex-wrap:wrap}
+ .touchline #saves-dialog .save-entry-actions{flex-basis:100%;justify-content:flex-end}
+}

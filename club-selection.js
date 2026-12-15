@@ -59,6 +59,95 @@ function deleteCareer(career) {
   }
 }
 
+// Backups carry the unmodified compact save and its separate shortlist.
+// Import always allocates a fresh key; no existing career is ever overwritten.
+const careerBackupFormat = "save-your-season-career";
+const careerBackupVersion = 1;
+const importSaveButton = document.querySelector("#import-save-button");
+const importSaveFile = document.querySelector("#import-save-file");
+let importingCareer = false;
+
+function readBackupShortlist(raw) {
+  if (raw == null) return [];
+  const items = typeof raw === "string" ? JSON.parse(raw) : raw;
+  if (!Array.isArray(items) || !items.every(item => typeof item === "string")) {
+    throw new Error("Invalid shortlist");
+  }
+  return [...new Set(items)];
+}
+function exportCareer(career) {
+  try {
+    const raw = localStorage.getItem(careerStorageKey(career.id));
+    if (raw === null) throw new Error("Save missing");
+    const save = parseSeasonSave(raw);
+    const club = save.managedClub ?? originalManagedClub;
+    const shortlist = readBackupShortlist(localStorage.getItem(shortlistKey(career.id, club)));
+    const payload = {format:careerBackupFormat, version:careerBackupVersion, exportedAt:new Date().toISOString(),
+      save:JSON.parse(raw), shortlist};
+    const blob = new Blob([JSON.stringify(payload)], {type:"application/json"});
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "save-your-season-" + club.toLowerCase().replace(/[^a-z0-9]+/g,"-") + "-" + save.clock.date + ".json";
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    savesFeedback.textContent = "Career backup downloaded. Keep it somewhere safe.";
+  } catch {
+    savesFeedback.textContent = "This career could not be exported. It may have changed or become unreadable.";
+  }
+}
+
+async function importCareerFile(file) {
+  if (!file || importingCareer) return;
+  importingCareer = true;
+  importSaveButton.disabled = true;
+  savesFeedback.textContent = "Checking career backup…";
+  let raw, shortlist, club;
+  try {
+    if (file.size > 20 * 1024 * 1024) throw new Error("Backup too large");
+    const data = JSON.parse(await file.text());
+    const wrapped = data?.format === careerBackupFormat;
+    if (wrapped && data.version !== careerBackupVersion) throw new Error("Unsupported backup version");
+    // Also accept an older raw career JSON backup. Never rewrite the compact league.
+    raw = JSON.stringify(wrapped ? data.save : data);
+    const save = parseSeasonSave(raw);
+    club = save.managedClub ?? originalManagedClub;
+    shortlist = readBackupShortlist(wrapped ? data.shortlist : []);
+  } catch {
+    savesFeedback.textContent = "This file is not a valid or supported Save Your Season career backup. No saves were changed.";
+    importingCareer = false;importSaveButton.disabled = false;
+    return;
+  }
+  let id, saveKey, listKey;
+  try {
+    do { id = crypto.randomUUID(); saveKey = careerStorageKey(id); listKey = shortlistKey(id, club); }
+    while (localStorage.getItem(saveKey) !== null || localStorage.getItem(listKey) !== null);
+    // Write the two keys as one logical import; roll back only new keys on failure.
+    localStorage.setItem(saveKey, raw);
+    try {
+      if (shortlist.length) localStorage.setItem(listKey, JSON.stringify(shortlist));
+    } catch (error) {
+      localStorage.removeItem(saveKey);
+      localStorage.removeItem(listKey);
+      throw error;
+    }
+    renderSaves();
+    savesFeedback.textContent = club + " career imported as a new save. Your existing saves are unchanged.";
+  } catch {
+    savesFeedback.textContent = "This browser could not store the backup. It may be out of storage. Your existing saves are unchanged.";
+  } finally {
+    importingCareer = false;importSaveButton.disabled = false;
+  }
+}
+importSaveButton.addEventListener("click", () => importSaveFile.click());
+importSaveFile.addEventListener("change", async () => {
+  const file = importSaveFile.files?.[0];
+  importSaveFile.value = "";
+  await importCareerFile(file);
+});
+
 const gameDateFormat = new Intl.DateTimeFormat("en-GB", {
   day:"numeric", month:"long", year:"numeric", timeZone:"UTC",
 });
@@ -95,13 +184,21 @@ function saveListItem(career) {
     row.append(details);
   }
 
+  const controls = document.createElement("div");controls.className="save-entry-actions";
+  if (career.club) {
+    const download=document.createElement("button");
+    download.type="button";download.className="saves-button save-export";download.textContent="Export";
+    download.setAttribute("aria-label","Export "+career.club+" save");
+    download.addEventListener("click",()=>exportCareer(career));
+    controls.append(download);
+  }
   const remove = document.createElement("button");
   remove.type = "button";
   remove.className = "saves-button save-delete";
   remove.textContent = "Delete";
   remove.setAttribute("aria-label", "Delete " + (career.club ?? "unreadable") + " save");
   remove.addEventListener("click", () => deleteCareer(career));
-  row.append(remove);
+  controls.append(remove);row.append(controls);
   return row;
 }
 
