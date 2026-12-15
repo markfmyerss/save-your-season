@@ -488,3 +488,21 @@ body {margin:0;background:transparent}
 .touchline #saves-dialog .save-entry{border-color:var(--line);background:var(--trial-raised)}
 .touchline #saves-dialog .save-link:hover{background:var(--trial-hover)}
 .touchline #saves-dialog .save-details small,.touchline #saves-dialog .saves-note{color:var(--muted)}
+
+/* Calendar controls: keep the summer dashboard full-width and details anchored. */
+.touchline .calendar-control #summer-calendar-panel,
+.touchline .calendar-control #lineup-draft-warning,
+.touchline .calendar-control .relegation-notice,
+.touchline .calendar-control #season-save-error{grid-column:1/-1;min-width:0}
+.touchline .calendar-control .simulation-details,
+.touchline .calendar-control .simulation-details[open]{grid-column:auto;align-self:start;min-width:0}
+.touchline .calendar-control .simulation-details>p{overflow-wrap:anywhere}
+@media(min-width:750px){
+ .touchline .calendar-control:has(#summer-calendar-panel:not([hidden])),
+ .touchline .calendar-control:has(#offer-notice[hidden]){grid-template-columns:repeat(2,minmax(0,1fr))}
+ .touchline .calendar-control:has(#summer-calendar-panel:not([hidden])) .simulation-details{width:100%;box-sizing:border-box}
+}
+/* Keep the career content top-aligned even if a short panel expands. */
+@media(min-width:1200px){
+ .touchline body.career-ui>main{margin-block:0;align-self:start}
+}
