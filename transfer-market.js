@@ -128,7 +128,13 @@ function updateShortlistButton(button) {
 
 function careerMarketPlayer(player) {
   if (player.careerPlayerId) return snapshot.players.find(entry => entry.id === player.careerPlayerId);
-  if(player.realLoanReturned&&player.club===managedClub)return managedPlayers().find(p=>sameLoanPlayer(p,player));
+  if(player.realLoanReturned&&player.club===managedClub){
+    // Loan returns remain the original market identity after a player leaves
+    // the managed club. The saved roster record also tracks sales and releases.
+    const records=snapshot.players.filter(p=>sameLoanPlayer(p,player));
+    return records.find(p=>p.id==="career-"+valuationKey(player.name))??
+      records.find(p=>p.currentClubId===managedClubId)??records[0]??null;
+  }
   if (signedMarketPlayer(player)) return snapshot.players.find(entry => entry.id === "market-signing-" + player.marketId);
   return player.club === managedClub ? snapshot.players.find(entry =>
     valuationKey(entry.name) === valuationKey(player.name)) : null;
@@ -184,6 +190,7 @@ function registerDepartedMarketPlayers() {
 }
 
 function currentMarketLeague(player, club) {
+  if(club===freeAgentClub.name)return freeAgentClub.name;
   return club === marketCanonicalClub(player.club) ? player.league : marketClubLeague(club);
 }
 
@@ -365,7 +372,7 @@ function loadScoutingData() {
     syncCpuMarketRecords();
     const returnedMarketPlayers=marketPlayers.filter(p=>p.realLoanReturned);
     registerDepartedMarketPlayers();
-    populateLeagueMenu([["", "All leagues"], ...[...new Set([...domesticLeagues, ...europeanScouting.map(entry => entry.league), ...returnedMarketPlayers.map(player => player.league), ...marketPlayers.filter(p=>p.cpuOrigin).map(p=>p.league), ...transferMarketState.cpuMoves.map(m=>marketClubLeague(m.to))])]
+    populateLeagueMenu([["", "All leagues"], ...[...new Set([...domesticLeagues, freeAgentClub.name, ...europeanScouting.map(entry => entry.league), ...returnedMarketPlayers.map(player => player.league), ...marketPlayers.filter(p=>p.cpuOrigin).map(p=>p.league), ...transferMarketState.cpuMoves.map(m=>marketClubLeague(m.to))])]
       .map(league => [league, league])]);
     populatePositionMenu([["", "All positions"], ...Object.entries(positions),
       ...Object.entries(specificPositions).map(([code, [label]]) => [code, label])]);
@@ -384,7 +391,7 @@ function renderMarketClubFilter() {
     ...[...europeanClubs].filter(([club]) => !Object.hasOwn(careerRosters, club)).map(([club, record]) => [club, record.league]),
     ...transferMarketState.cpuMoves.map(move=>[marketCanonicalClub(move.to),marketClubLeague(move.to)]),
     ...marketPlayers.filter(player => player.league === "Other clubs"||player.cpuOrigin).map(player => {const club=currentMarketClub(player);return [club,marketClubLeague(club)];}),
-    ...(snapshot.players.some(player => player.currentClubId === freeAgentClub.id) ? [[freeAgentClub.name, premierLeagueName]] : []),
+    [freeAgentClub.name, freeAgentClub.name],
   ];
   const clubs = [...new Set(allClubs.filter(([, league]) => !marketLeague.value || league === marketLeague.value)
     .map(([club]) => club))].sort((a, b) => a.localeCompare(b));
@@ -450,7 +457,7 @@ function renderMarketProfile() {
   document.querySelector("#player-title").textContent = player?.name ?? "Player unavailable";
   const club = player && currentMarketClub(player);
   document.querySelector("#player-profile-description").textContent = player
-    ? club + " · " + currentMarketLeague(player, club) + " · " + marketPositionLabel(player) : "";
+    ? club + (club===freeAgentClub.name ? "" : " · " + currentMarketLeague(player, club)) + " · " + marketPositionLabel(player) : "";
   tlProfile(club);
   renderProfileAge(player);
   const secondary = player && specificPositions[secondaryPosition(player)]?.[0];

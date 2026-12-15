@@ -188,6 +188,12 @@ function contractExpiryForOffers(contract) {
 }
 
 function renderContractFacts(player) {
+  if(player&&currentMarketClub(player)===freeAgentClub.name){
+    document.querySelector("#profile-weekly-wage").textContent="No active wage";
+    document.querySelector("#profile-contract-end").textContent="No active contract";
+    for(const id of ["profile-wage-source","profile-wage-fallback","profile-wage-agreed","profile-loan-expiry","profile-contract-source","profile-contract-agreed"])document.getElementById(id).hidden=true;
+    return;
+  }
   const waiting = player && !player.promoted && !player.transfermarktId && (marketValueState === "idle" || marketValueState === "loading");
   const contract = playerContractEnd(player);
   const wage = player && playerWeeklyWage(player, waiting);
