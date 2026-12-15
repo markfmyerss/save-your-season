@@ -114,6 +114,7 @@ function squadRosterRow(player) {
   const metrics=document.createElement("div");metrics.className="player-metrics";
   metrics.append(playerAbilityBadge(player,managedClub));
   if(fitnessEnabled())metrics.append(fitnessBadge(careerFitnessValue(player,managedClub)));
+  const availability=availabilityBadge(player,managedClub);if(availability)metrics.append(availability);
   row.append(metrics);
   return row;
 }

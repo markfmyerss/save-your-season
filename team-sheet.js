@@ -194,6 +194,7 @@ function teamPlayerButton(index, player, role) {
     const metrics=document.createElement("span");metrics.className="player-metrics";
     metrics.append(playerAbilityBadge(player,managedClub));
     if(fitnessEnabled())metrics.append(fitnessBadge(careerFitnessValue(player,managedClub)));
+    const availability=availabilityBadge(player,managedClub);if(availability)metrics.append(availability);
     button.append(metrics);
   }
   button.addEventListener("click", () => swapSelection(index));
@@ -439,8 +440,8 @@ function initializeManagedSquad() {
   formationControl.value = chosenFormation;
 }
 
-function managedMatchPlan(useFitness=false) {
-  const roster = availableTeam();
+function managedMatchPlan(useFitness=false,context={}) {
+  const roster = useFitness?new Map(availableMatchRoster(managedPlayers(),managedClub,context.competition).map(p=>[p.id,p])):availableTeam();
   const {formation,order} = savedTeamSheet;
   const applied = reconciledOrder(order,formation,roster);
   const lineup = applied.slice(0,firstBench).map(id => roster.get(id));
@@ -475,7 +476,10 @@ function matchFitness(side, player, minute) {
 }
 
 function inPlayMatchPlan(side, minute) {
-  return evaluateLineup(side.club,side.formation,side.onPitch,[],undefined,player=>matchPlayerFitnessFactor(side,player,minute));
+  const plan=evaluateLineup(side.club,side.formation,side.onPitch,[],undefined,player=>matchPlayerFitnessFactor(side,player,minute));
+  const short=side.onPitch.filter(p=>!p).length;
+  if(short){plan.attack*=.90**short;plan.defence*=1.13**short;}
+  return plan;
 }
 function makeMatchSubstitutions(side, minute, limit, goalDiff, maximum=5) {
   const changes=[];
@@ -512,7 +516,7 @@ function makeMatchSubstitutions(side, minute, limit, goalDiff, maximum=5) {
   return changes;
 }
 function automaticSubstitutions(side, opponent, minute) {
-  if(!side.roles?.length||!side.bench?.length||side.subs.length>=5||minute<49||minute>89)return [];
+  if(!side.roles?.length||!side.bench?.length||side.subs.length>=5||minute<49||minute>89||new Set(side.subs.map(s=>s.minute)).size>=3)return [];
   const plan=side.subPlan??=newSubstitutionPlan(side,minute);
   if(plan.next>=plan.minutes.length)return [];
   const differential=side.goals-opponent.goals;

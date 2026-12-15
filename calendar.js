@@ -167,7 +167,7 @@ function finishLeagueMatch(match) {
   const id = String(reports.size + 1);
   const lineups = sides.map(side => [side.club, side.lineup.filter(Boolean)]);
   const teamSheets = Object.fromEntries(sides.map(({club, formation, subs}) => [club, {formation, subs}]));
-  const report = {label, date:iso(simulationDate), events, lineups, teamSheets,
+  const report = {label, date:iso(simulationDate), events, ...(sides.some(side=>side.club===managedClub)?{incidents:match.incidents??[]}:{}), lineups, teamSheets,
     ...(isLaLigaCareer ? {scoreline:[home, away, homeGoals, awayGoals]} : {})};
   reports.set(id, report);
   const rank = renderStandings();
@@ -263,8 +263,10 @@ function matchExpectedMeans(home,away,plans,neutral=false){
 function createLeagueMatch(home, away, neutral=false, context={}) {
   const clubs = [home, away];
   if(!matchModel)initializeMatchModel();
-  const plans = clubs.map((club,index) => club === managedClub ? managedMatchPlan(true) :
-    cpuMatchPlan(club,simulationSquad(club),{...context,opponent:clubs[1-index],useFitness:true}));
+  const rosters=clubs.map(club=>club===managedClub?managedPlayers():simulationSquad(club));
+  const plans = clubs.map((club,index) => club === managedClub ? managedMatchPlan(true,context) :
+    cpuMatchPlan(club,availableMatchRoster(rosters[index],club,context.competition),{...context,opponent:clubs[1-index],useFitness:true}));
+  clubs.forEach((club,index)=>serveMatchSuspensions(rosters[index],club,context.competition));
   const means = matchExpectedMeans(home,away,plans,neutral);
   const day=fitnessDay();
   const sides = plans.map(({lineup, bench, roles, formation}, index) => {
@@ -274,7 +276,7 @@ function createLeagueMatch(home, away, neutral=false, context={}) {
     return side;
   });
   return {
-    sides, minute:0, events:[], fitnessMode:careerFitnessState.mode, modelVersion:goalModelVersion,...(neutral?{neutral:true}:{}),
+    sides, minute:0, events:[], incidents:[], competition:context.competition??null, availabilityMode:careerAvailabilityState.mode, fitnessMode:careerFitnessState.mode, modelVersion:goalModelVersion,...(neutral?{neutral:true}:{}),
     firstStoppage:1 + Math.floor(Math.random() * 3),
     secondStoppage:3 + Math.floor(Math.random() * 5),
   };
@@ -317,15 +319,20 @@ function advanceLeagueMatch(match) {
     }
   }
 
+  const availabilityChanged=advanceMatchAvailability(match);
+  if(availabilityChanged&&match.minute<=matchHalfEnd(match)){
+    const plans=match.sides.map(side=>inPlayMatchPlan(side,Math.min(45,match.minute)));
+    [home.mean,away.mean]=matchExpectedMeans(home.club,away.club,plans,match.neutral);
+  }
   if (match.minute === matchHalfEnd(match)) addMatchCommentary(match, "phase", "Half-time.");
   if(extraMinute===105)addMatchCommentary(match,"phase","Extra-time interval.");
   if(match.minute>matchHalfEnd(match)){
     const regularMinute=extraMinute??(match.minute-(match.firstStoppage??0));
-    let changed=false;
+    let changed=availabilityChanged;
     for(const [index,side] of match.sides.entries()){
       const opponent=match.sides[1-index];
       const batch=extraMinute===null?automaticSubstitutions(side,opponent,regularMinute):
-        extraMinute===105&&side.subs.length<6&&Math.random()<.72
+        extraMinute===105&&side.subs.length<6&&(new Set(side.subs.map(s=>s.minute)).size<4||side.subs.some(s=>s.minute===105))&&Math.random()<.72
           ?makeMatchSubstitutions(side,105,1,side.goals-opponent.goals,6):[];
       if(!batch.length)continue;
       changed=true;
@@ -458,6 +465,7 @@ function showFixture(fixture, updateOnly = false) {
   tlBroadcast(liveMatch);
   renderFixtureCommentary(liveMatch);
   renderLiveFitness(liveMatch);
+  renderAvailabilityIncidents("fixture-incidents",liveMatch?.incidents??result?.incidents);
   if (updateOnly) return;
   const report = result ?? (liveMatch?.commentary ? null : liveMatch);
   renderSubstitutionList("#fixture-subs",result?.subs?.map(sub=>({...sub,club:managedClub}))??[]);
@@ -766,7 +774,7 @@ function advanceSeason() {
       const opponent = active.sides.find(side => side.club !== managedClub);
       results.set(active.fixture.date, {
         score,
-        events:active.events,
+        events:active.events,incidents:active.incidents??[],
         lineup:played.lineup.filter(Boolean),
         formation:played.formation,
         subs:played.subs,
@@ -913,6 +921,7 @@ function renderReport(report) {
   document.querySelector("#report-date").textContent = report
     ? report.date + (report.real ? " · Real result" : " · Simulated")
     : "Select a completed result from the league table.";
+  renderAvailabilityIncidents("report-incidents",report?.incidents);
   renderSubstitutionList("#report-subs",Object.entries(report?.teamSheets??{}).flatMap(([club,sheet])=>(sheet.subs??[]).map(sub=>({...sub,club}))));
   document.querySelector("#report-events").replaceChildren(...(report?.events ?? []).map(event => {
     const item = document.createElement("li");
@@ -1203,6 +1212,7 @@ function closeInheritedSummerIfDue(){
 }
 function initializeSeason() {
   initializeFitnessUI();
+  initializeAvailabilityUI();
   mountClubBranding();
   for (const label of document.querySelectorAll("[data-currency]")) label.textContent = careerCurrencySymbol;
   document.querySelector("#table-title").textContent = careerLeagueName;

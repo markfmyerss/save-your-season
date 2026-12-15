@@ -116,8 +116,8 @@ function tlBroadcastRunState(){
   if(label)label.textContent=running?"LIVE":"PAUSED";
 }
 function tlCommentary(row,event){
-  const labels={goal:"Goal",chance:"Chance",substitution:"Substitution",phase:"Match update"};
-  const icons={goal:"●",chance:"◎",substitution:"⇄",phase:"◷"};
+  const labels={goal:"Goal",chance:"Chance",substitution:"Substitution",phase:"Match update",injury:"Injury",yellow:"Yellow card",red:"Red card"};
+  const icons={goal:"●",chance:"◎",substitution:"⇄",phase:"◷",injury:"+",yellow:"▮",red:"▮"};
   const icon=tlElement("span","broadcast-event-icon",icons[event.kind]||"·");icon.setAttribute("aria-hidden","true");
   const text=tlElement("div"),time=tlElement("time","",event.clock);
   text.append(tlElement("span","broadcast-event-type",labels[event.kind]||"Match event"),tlElement("p","",event.text));

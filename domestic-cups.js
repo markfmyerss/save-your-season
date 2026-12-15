@@ -175,7 +175,7 @@ function finishDomesticCupMatch(match,row){
     if(margin===0){shootout=simulateCupShootout();winner=shootout[0]>shootout[1]?home:away;}
     else winner=margin>0?home:away;
   }
-  const result={homeGoals:match.sides[0].goals,awayGoals:match.sides[1].goals,winner,aggregateWinner:leg===2?winner:undefined,shootout,extraTime,events:match.events.map(({team,scorer,assist,minute,clock})=>({team,scorer:scorer&&{id:scorer.id,name:scorer.name},assist:assist&&{id:assist.id,name:assist.name},minute,clock}))};
+  const result={homeGoals:match.sides[0].goals,awayGoals:match.sides[1].goals,...([home,away].includes(managedClub)?{incidents:match.incidents??[]}:{}),winner,aggregateWinner:leg===2?winner:undefined,shootout,extraTime,events:match.events.map(({team,scorer,assist,minute,clock})=>({team,scorer:scorer&&{id:scorer.id,name:scorer.name},assist:assist&&{id:assist.id,name:assist.name},minute,clock}))};
   state.matches[id]=result;progressCup(state);syncCompetitionCalendar();return result;
 }
 function cupMatchNote(row,result){
@@ -185,7 +185,7 @@ function cupMatchNote(row,result){
 }
 function cupManagedResult(row,result){
   const margin=(result.homeGoals-result.awayGoals)*(row[1]===managedClub?1:-1);
-  return {score:result.homeGoals+"–"+result.awayGoals,outcome:result.shootout&&result.winner?(result.winner===managedClub?"Win":"Loss"):margin>0?"Win":margin<0?"Loss":"Draw",real:result.real,events:result.events,cupNote:cupMatchNote(row,result)};
+  return {score:result.homeGoals+"–"+result.awayGoals,outcome:result.shootout&&result.winner?(result.winner===managedClub?"Win":"Loss"):margin>0?"Win":margin<0?"Loss":"Draw",real:result.real,events:result.events,incidents:result.incidents,cupNote:cupMatchNote(row,result)};
 }
 function renderDomesticCups(key=cupKeys[0],year=null){
   if(!cupKeys.includes(key))key=cupKeys[0];

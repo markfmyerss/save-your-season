@@ -544,3 +544,18 @@ body {margin:0;background:transparent}
  .touchline #saves-dialog .save-entry{flex-wrap:wrap}
  .touchline #saves-dialog .save-entry-actions{flex-basis:100%;justify-content:flex-end}
 }
+
+.touchline .availability-badge{display:inline-flex;justify-content:center;align-items:center;padding:.12rem .35rem;border-radius:.25rem;background:#563636;color:#ffd0cb;border:1px solid #98625b;font-size:.69rem;font-weight:750;white-space:nowrap}
+.touchline .availability-badge[data-kind="suspension"]{background:#594522;color:#ffe5a7;border-color:#9f8048}
+.touchline .squad-move .availability-badge,.touchline .pitch-player .availability-badge{grid-column:1/-1;justify-self:end}
+.touchline .sheet-player .availability-badge{font-size:.6rem;padding:.1rem}
+.touchline #availability-calendar-note{grid-column:1/-1;color:var(--trial-warning);font-size:.85rem;margin:0}
+.touchline .availability-mode-heading{font-weight:700;color:var(--text);margin:.5rem 0}
+.touchline .availability-rule-divider{border:0;border-top:1px solid var(--line);margin:.65rem 0}
+.touchline .incident-summary{font-size:.85rem;color:var(--muted)}
+.touchline .incident-summary ol{padding-left:1.3rem}
+.touchline .incident-summary li[data-kind="red"],.touchline .incident-summary li[data-kind="injury"]{color:var(--trial-danger)}
+.touchline .incident-summary li[data-kind="yellow"]{color:var(--trial-warning)}
+
+.touchline #commentary-events li[data-kind="injury"] .broadcast-event-icon,.touchline #commentary-events li[data-kind="red"] .broadcast-event-icon{color:var(--trial-danger);background:#563636}
+.touchline #commentary-events li[data-kind="yellow"] .broadcast-event-icon{color:var(--trial-warning);background:#594522}

@@ -135,7 +135,7 @@ function finishChampionsMatch(match,row) {
   recordCupDevelopment(match);
   const [,home,away,competition,id,stage,tie,leg]=row;
   const state=seasonOpening[competition];
-  const result={homeGoals:match.sides[0].goals,awayGoals:match.sides[1].goals,
+  const result={homeGoals:match.sides[0].goals,awayGoals:match.sides[1].goals,...([home,away].includes(managedClub)?{incidents:match.incidents??[]}:{}),
     events:match.events.map(({team,scorer,assist,minute,clock})=>({team,scorer:scorer&&{id:scorer.id,name:scorer.name},assist:assist&&{id:assist.id,name:assist.name},minute,clock}))};
   state.matches[id]=result;
   if (tie && (leg===2 || stage==="final")) {
@@ -155,7 +155,7 @@ function finishChampionsMatch(match,row) {
 }
 function championsManagedResult(row,result) {
   const margin=(result.homeGoals-result.awayGoals)*(row[1]===managedClub?1:-1);
-  return {score:result.homeGoals+"–"+result.awayGoals,outcome:margin>0?"Win":margin<0?"Loss":"Draw",real:result.real};
+  return {score:result.homeGoals+"–"+result.awayGoals,outcome:margin>0?"Win":margin<0?"Loss":"Draw",real:result.real,incidents:result.incidents};
 }
 function renderChampions(previous=false,competition="champions") {
   const config=europeanCompetitions[competition];

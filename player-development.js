@@ -142,6 +142,8 @@ function recordCupDevelopment(match){
       if(out)out.end=minute;
       if(sub.in)identities.set(substitutionKey(sub.in),{p:sub.in,start:minute,end:total});
     }
+    for(const event of match.incidents??[])if(event.club===club&&event.type!=="yellow")
+      for(const row of identities.values())if(fitnessIdentity(row.p,club)===event.key)row.end=Math.min(row.end,event.minute);
     const rows=new Map();
     for(const {p,start,end} of identities.values()){
       if(end<=start)continue;

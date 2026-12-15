@@ -19,7 +19,7 @@ function archiveCompletedSeason() {
       const subs = (sheet?.subs ?? []).map(sub => [playerIndex(sub.in), playerIndex(sub.out), sub.minute]);
       return [club, lineup.map(playerIndex), sheet?.formation ?? null, subs];
     });
-    return [id, report.date, report.label, events, lineups];
+    return [id, report.date, report.label, events, lineups, ...(report.incidents?.length?[report.incidents]:[])];
   });
   const squad = snapshot.players.filter(player => {
     const signing = negotiatedSignings.get(player.id.replace(/^market-signing-/, ""));
@@ -62,5 +62,5 @@ function archivedMatchReport(id,year=seasonYear-1) {
       in:archivedPlayer(incoming,archive), out:archivedPlayer(outgoing,archive), minute,
     })),
   }]));
-  return {date, label, events:archivedMatchEvents(match,archive), lineups, teamSheets};
+  return {date, label, events:archivedMatchEvents(match,archive), incidents:match[5]??[], lineups, teamSheets};
 }

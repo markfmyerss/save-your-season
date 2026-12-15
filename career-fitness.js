@@ -83,6 +83,7 @@ function matchPlayerFitnessFactor(side,player,minute){
   return fitnessPerformanceFactor(kickoffFitness(side,player))*matchFitness(side,player,minute);
 }
 function recordMatchFitness(match){
+  recordMatchDiscipline(match);
   if(match.fitnessRecorded)return;
   match.fitnessRecorded=true;
   const mode=match.fitnessMode??careerFitnessState.mode;
@@ -95,6 +96,10 @@ function recordMatchFitness(match){
       const out=players.get(substitutionKey(sub.out)),minute=fitnessClamp(sub.minute??60,0,total);
       if(out)out.end=minute;
       if(sub.in)players.set(substitutionKey(sub.in),{p:sub.in,start:minute,end:total,role:out?.role??sub.in.position});
+    }
+    for(const event of match.incidents??[]){
+      if(event.club!==side.club||event.type==="yellow")continue;
+      for(const p of players.values())if(fitnessIdentity(p.p,side.club)===event.key)p.end=Math.min(p.end,event.minute);
     }
     for(const {p,start,end,role} of players.values()){
       const minutes=end-start;if(minutes<=0)continue;
@@ -129,6 +134,7 @@ function fitnessBadge(value){
   return badge;
 }
 function renderFitnessSettings(){
+  renderAvailabilitySettings();
   const holder=document.querySelector("#fitness-settings");
   for(const button of holder.querySelectorAll("[data-fitness-mode]")){
     button.setAttribute("aria-pressed",String(button.dataset.fitnessMode===careerFitnessState.mode));

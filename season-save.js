@@ -64,6 +64,7 @@ function storeSeason(rollover = {}) {
       teamSheet: savedTeamSheet,
       fitness: rollover.opening ? compactFitnessState(fixtureDayNumber(rollover.opening.startDate)) : careerFitnessState,
       development: developmentSaveState(rollover.opening?.year),
+      availability: availabilitySaveState(rollover.opening?.year),
     });
     localStorage.setItem(seasonSaveKey, save);
   } catch {
