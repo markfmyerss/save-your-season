@@ -203,6 +203,7 @@ function teamPlayerButton(index, player, role) {
 
 function renderTeamSheet() {
   const roster = reconcileTeamOrder();
+  renderTacticsSettings();
   document.querySelector("#recommend-rotation").hidden=!fitnessEnabled();
   updateSaveButton(roster);
   if (selectedSlot !== null && !teamOrder[selectedSlot]) selectedSlot = null;
@@ -471,12 +472,14 @@ function matchFitness(side, player, minute) {
   const highWorkload = ["LB","RB","LWB","RWB","LM","RM","LW","RW","CM","DM","AM"].includes(role);
   const age = calculatePlayerAge(valuationBirthDate(player,side.club),iso(simulationDate)) ?? 26;
   const fatigue = Math.max(0, played - 35) / 55
-    * (0.075 + (highWorkload ? 0.035 : 0) + bounded((age-29)*0.006,0,0.035));
+    * (0.075 + (highWorkload ? 0.035 : 0) + bounded((age-29)*0.006,0,0.035))
+    * (side.tactics?.press==="High press"?1.17:side.tactics?.press==="Low block"?.92:1);
   return bounded(1-fatigue,0.84,1);
 }
 
 function inPlayMatchPlan(side, minute) {
   const plan=evaluateLineup(side.club,side.formation,side.onPitch,[],undefined,player=>matchPlayerFitnessFactor(side,player,minute));
+  plan.tactics=side.tactics;
   const short=side.onPitch.filter(p=>!p).length;
   if(short){plan.attack*=.90**short;plan.defence*=1.13**short;}
   return plan;

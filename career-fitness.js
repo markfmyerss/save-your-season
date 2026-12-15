@@ -91,7 +91,7 @@ function recordMatchFitness(match){
   const day=fixtureDayNumber(match.fixture?.date??iso(simulationDate)),total=match.extraTime?120:90;
   for(const side of match.sides){
     const players=new Map();
-    (side.lineup??[]).forEach((p,i)=>{if(p)players.set(substitutionKey(p),{p,start:0,end:total,role:side.roles?.[i]??p.position});});
+    (side.lineup??[]).forEach((p,i)=>{if(p)players.set(substitutionKey(p),{p,start:0,end:total,role:(side.startingRoles??side.roles)?.[i]??p.position});});
     for(const sub of side.subs??[]){
       const out=players.get(substitutionKey(sub.out)),minute=fitnessClamp(sub.minute??60,0,total);
       if(out)out.end=minute;

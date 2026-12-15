@@ -166,7 +166,7 @@ function finishLeagueMatch(match) {
   const label = home + " " + homeGoals + "–" + awayGoals + " " + away;
   const id = String(reports.size + 1);
   const lineups = sides.map(side => [side.club, side.lineup.filter(Boolean)]);
-  const teamSheets = Object.fromEntries(sides.map(({club, formation, subs}) => [club, {formation, subs}]));
+  const teamSheets = Object.fromEntries(sides.map(({club, formation, startingFormation, subs}) => [club, {formation:startingFormation??formation, subs}]));
   const report = {label, date:iso(simulationDate), events, ...(sides.some(side=>side.club===managedClub)?{incidents:match.incidents??[]}:{}), lineups, teamSheets,
     ...(isLaLigaCareer ? {scoreline:[home, away, homeGoals, awayGoals]} : {})};
   reports.set(id, report);
@@ -258,7 +258,8 @@ function expectedGoals(home, away, homePlan, awayPlan) {
 
 function matchExpectedMeans(home,away,plans,neutral=false){
   const means=expectedGoals(home,away,...plans);
-  return neutral?[bounded(means[0]/1.12,.15,4.2),bounded(means[1]/.88,.15,4.2)]:means;
+  const base=neutral?[bounded(means[0]/1.12,.15,4.2),bounded(means[1]/.88,.15,4.2)]:means;
+  return tacticalGoalMeans(base,plans[0].tactics,plans[1].tactics);
 }
 function createLeagueMatch(home, away, neutral=false, context={}) {
   const clubs = [home, away];
@@ -267,10 +268,12 @@ function createLeagueMatch(home, away, neutral=false, context={}) {
   const plans = clubs.map((club,index) => club === managedClub ? managedMatchPlan(true,context) :
     cpuMatchPlan(club,availableMatchRoster(rosters[index],club,context.competition),{...context,opponent:clubs[1-index],useFitness:true}));
   clubs.forEach((club,index)=>serveMatchSuspensions(rosters[index],club,context.competition));
+  const tactics=matchTacticsForPlans(clubs,plans);
+  plans.forEach((plan,index)=>plan.tactics=tactics[index]);
   const means = matchExpectedMeans(home,away,plans,neutral);
   const day=fitnessDay();
   const sides = plans.map(({lineup, bench, roles, formation}, index) => {
-    const side={club:clubs[index],mean:means[index],lineup,bench,roles,formation,onPitch:lineup.slice(),goals:0,subs:[]};
+    const side={club:clubs[index],mean:means[index],lineup,bench,roles,formation,startingFormation:formation,startingRoles:roles.slice(),onPitch:lineup.slice(),goals:0,subs:[],tactics:tactics[index],manualSubs:false};
     side.startFitness=fitnessKickoffSide(side,day);
     side.subPlan=newSubstitutionPlan(side);
     return side;
@@ -330,6 +333,7 @@ function advanceLeagueMatch(match) {
     const regularMinute=extraMinute??(match.minute-(match.firstStoppage??0));
     let changed=availabilityChanged;
     for(const [index,side] of match.sides.entries()){
+      if(side.club===managedClub&&side.manualSubs)continue;
       const opponent=match.sides[1-index];
       const batch=extraMinute===null?automaticSubstitutions(side,opponent,regularMinute):
         extraMinute===105&&side.subs.length<6&&(new Set(side.subs.map(s=>s.minute)).size<4||side.subs.some(s=>s.minute===105))&&Math.random()<.72
@@ -466,6 +470,7 @@ function showFixture(fixture, updateOnly = false) {
   renderFixtureCommentary(liveMatch);
   renderLiveFitness(liveMatch);
   renderAvailabilityIncidents("fixture-incidents",liveMatch?.incidents??result?.incidents);
+  renderMatchManagement();
   if (updateOnly) return;
   const report = result ?? (liveMatch?.commentary ? null : liveMatch);
   renderSubstitutionList("#fixture-subs",result?.subs?.map(sub=>({...sub,club:managedClub}))??[]);
@@ -679,6 +684,7 @@ function pause() {
   clearTimeout(timer);
   running = false;
   tlBroadcastRunState();
+  renderMatchManagement();
   advance.textContent = "Play simulation";
   advance.disabled = atEnd;
   flushMatchSave();
@@ -1213,6 +1219,8 @@ function closeInheritedSummerIfDue(){
 function initializeSeason() {
   initializeFitnessUI();
   initializeAvailabilityUI();
+  initializeTacticsUI();
+  initializeMatchManagement();
   mountClubBranding();
   for (const label of document.querySelectorAll("[data-currency]")) label.textContent = careerCurrencySymbol;
   document.querySelector("#table-title").textContent = careerLeagueName;

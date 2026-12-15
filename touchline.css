@@ -581,6 +581,30 @@ body {margin:0;background:transparent}
 .touchline #squad-stats .stats-method summary{cursor:pointer}
 @media(max-width:600px){.touchline #squad-stats .stats-player-column{width:8.5rem}.touchline #squad-stats .squad-table{min-width:58rem}}
 
+.touchline .tactics-panel{background:var(--trial-chrome);border:1px solid var(--line);border-radius:.45rem;padding:.65rem .85rem}
+.touchline .tactics-panel summary{cursor:pointer;font-weight:700;color:var(--muted)}
+.touchline .tactics-panel summary span{color:var(--accent)}
+.touchline #tactics-form{margin-top:.8rem}
+.touchline .tactics-controls{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.55rem;margin:.7rem 0}
+.touchline .tactics-controls label{font-size:.8rem;min-width:0}
+.touchline .tactics-controls select{width:100%;min-width:0;padding:.5rem .35rem}
+.touchline .tactics-actions{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:flex-end}
+.touchline #tactics-feedback:empty{display:none}
+@media(max-width:800px){.touchline .tactics-controls{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.touchline .match-management{background:var(--trial-chrome);border:1px solid var(--line);border-radius:.45rem;padding:.7rem .9rem}
+.touchline .match-management summary{cursor:pointer;font-weight:750;color:var(--accent)}
+.touchline .match-management h4{margin:0 0 .6rem}
+.touchline .match-management .live-mode-label{font-size:.85rem;max-width:18rem}
+.touchline .live-management-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:.8rem;margin-top:.8rem}
+.touchline .live-management-grid form{border:1px solid var(--line);border-radius:.35rem;padding:.7rem;background:var(--trial-raised);min-width:0}
+.touchline .live-management-grid label{font-size:.78rem;margin-bottom:.45rem;min-width:0}
+.touchline .live-tactics-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.3rem .55rem}
+.touchline .live-management-grid select{width:100%;min-width:0}
+.touchline .live-management-grid button{margin-top:.45rem}
+.touchline #match-management-feedback:empty{display:none}
+@media(max-width:800px){.touchline .live-management-grid{grid-template-columns:1fr}}
+
 /* Align statistics directly under their headers, with subtle metric boundaries. */
 .touchline #squad-stats .squad-table thead tr:not(.stats-column-groups) th:not(:first-child),
 .touchline #squad-stats .squad-table tbody td{ text-align:center; }

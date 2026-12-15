@@ -435,7 +435,7 @@ button.club-day::before{content:"";position:absolute;inset:0 0 0 40%;z-index:-1;
 #profile-development[hidden]{display:none}
 @media(max-width:500px){#profile-development{grid-template-columns:1fr}}
 </style>
-<link rel="stylesheet" href="touchline.css?v=7">
+<link rel="stylesheet" href="touchline.css?v=8">
 <body class="career-ui">
 <div class="site-backdrop career-backdrop" aria-hidden="true"></div>
 <div class="career-chrome"><div class="chrome"><a class="brand" href="./"><span class="trial-brand-first">Save Your</span> <span class="trial-brand-second">Season</span></a>
@@ -488,7 +488,9 @@ button.club-day::before{content:"";position:absolute;inset:0 0 0 40%;z-index:-1;
 <p id="season-save-error" class="source" role="status" hidden></p>
 </div>
 <div class="panel calendar-fixtures"><div class="trial-calendar-toolbar"><div class="monthbar"><button type="button" id="previous" aria-label="Previous month">Previous</button><h3 id="month" tabindex="-1"></h3><button type="button" id="next" aria-label="Next month">Next</button></div>
-<div id="schedule-view-switch" class="view-switch" aria-label="Schedule view"><button type="button" id="matchday-view" aria-pressed="true">Matchdays</button><button type="button" id="grid-view" aria-pressed="false">Calendar grid</button></div></div><div id="matchdays" class="matchdays"></div><div class="calendar" id="calendar" hidden></div><div id="fixture-detail"><div id="broadcast-board" class="panel broadcast-board" hidden></div><strong id="fixture-title">Match details</strong><div id="fixture-clubs" class="match-clubs" hidden></div><p id="fixture-note">Select a fixture to see the full result.</p><div class="broadcast-information"><section id="fixture-commentary" aria-labelledby="commentary-title" hidden><h4 id="commentary-title">Match commentary</h4><ol id="commentary-events"></ol></section><ol id="goal-events"></ol><section class="incident-summary" hidden><h4>Injuries &amp; cards</h4><ol id="fixture-incidents"></ol></section><details id="fixture-fitness" hidden><summary id="fixture-fitness-summary">On-pitch fitness</summary><ul id="fixture-fitness-list"></ul></details></div><section class="substitution-summary" hidden><h4>Substitutions</h4><ol id="fixture-subs"></ol></section></div></div>
+<div id="schedule-view-switch" class="view-switch" aria-label="Schedule view"><button type="button" id="matchday-view" aria-pressed="true">Matchdays</button><button type="button" id="grid-view" aria-pressed="false">Calendar grid</button></div></div><div id="matchdays" class="matchdays"></div><div class="calendar" id="calendar" hidden></div><div id="fixture-detail"><div id="broadcast-board" class="panel broadcast-board" hidden></div><strong id="fixture-title">Match details</strong><div id="fixture-clubs" class="match-clubs" hidden></div><p id="fixture-note">Select a fixture to see the full result.</p><details id="match-management" class="match-management" hidden><summary>Match management</summary><p id="match-management-status" class="source"></p><label class="live-mode-label">Substitution control <select id="live-substitution-mode"><option value="automatic">Automatic</option><option value="manual">Manual</option></select></label>
+<div class="live-management-grid"><form id="live-substitute-form"><h4>Make a substitution</h4><label>Off <select name="outgoing"></select></label><label>On <select name="incoming"></select></label><button type="submit" class="primary">Make substitution</button><p class="source">Making a substitution switches tactical substitutions to manual. Emergency injury replacements remain automatic.</p></form>
+<form id="live-tactics-form"><h4>Change tactics</h4><div class="live-tactics-grid"><label>Formation <select name="formation"><option>4-2-3-1</option><option>4-3-3</option><option>4-4-2</option><option>3-4-2-1</option><option>4-3-2-1</option><option>5-4-1</option><option>5-3-2</option></select></label><label>Mentality<select name="mentality"><option>Balanced</option><option>Attacking</option><option>Defensive</option></select></label><label>Pressing<select name="press"><option>Balanced</option><option>High press</option><option>Low block</option></select></label><label>Build-up<select name="style"><option>Balanced</option><option>Possession</option><option>Direct</option><option>Counterattack</option></select></label><label>Defensive line<select name="line"><option>Balanced</option><option>High line</option><option>Deep line</option></select></label><label>Width<select name="width"><option>Balanced</option><option>Wide</option><option>Narrow</option></select></label></div><button type="submit" class="primary">Apply match tactics</button><p class="source">Changes only affect the current match.</p></form></div><p id="match-management-feedback" role="status" class="source"></p></details><div class="broadcast-information"><section id="fixture-commentary" aria-labelledby="commentary-title" hidden><h4 id="commentary-title">Match commentary</h4><ol id="commentary-events"></ol></section><ol id="goal-events"></ol><section class="incident-summary" hidden><h4>Injuries &amp; cards</h4><ol id="fixture-incidents"></ol></section><details id="fixture-fitness" hidden><summary id="fixture-fitness-summary">On-pitch fitness</summary><ul id="fixture-fitness-list"></ul></details></div><section class="substitution-summary" hidden><h4>Substitutions</h4><ol id="fixture-subs"></ol></section></div></div>
 <p id="calendar-summer-note" class="source" hidden>Dates with transfer activity show completed moves and offer deadlines. Advance three days to simulate the next round of business.</p><p id="calendar-match-note" class="source">The calendar marks real scores for your club. Remaining fixtures are simulated. <a id="calendar-data-source" href="https://github.com/oladeeayo/pl-catalogue">Fixtures and results feed</a></p>
 </section>
 <section id="view-table" class="panel stack" aria-labelledby="table-title" hidden>
@@ -548,6 +550,7 @@ Wikipedia contributors (<a href="https://creativecommons.org/licenses/by-sa/4.0/
 <div class="sheet-heading"><h2 id="squad-title">Team sheet</h2>
 <div class="sheet-tools"><label>Formation <select id="formation"><option>4-2-3-1</option><option>4-3-3</option><option>4-4-2</option><option>3-4-2-1</option><option>4-3-2-1</option><option>5-4-1</option><option>5-3-2</option></select></label><button type="button" id="reset-sheet">Reset lineup</button><button type="button" id="recommend-rotation">Recommend rotation</button><button type="button" class="primary" id="save-sheet" disabled>Save lineup</button></div></div>
 <div class="sheet-feedback"><span id="sheet-save-state" class="sheet-save-state">Lineup active</span><p id="sheet-status" role="status">Select two players to swap, then save the lineup to use it at the next kick-off.</p></div>
+<details class="tactics-panel"><summary>Tactical instructions · <span id="tactics-summary">Balanced</span></summary><form id="tactics-form"><p class="source">Shape how your team plays. Attacking risk can increase chances at both ends; high pressing uses more energy. Opponents can counter your approach. Balanced preserves the existing match model.</p><div class="tactics-controls"><label>Mentality<select name="mentality"><option>Balanced</option><option>Attacking</option><option>Defensive</option></select></label><label>Pressing<select name="press"><option>Balanced</option><option>High press</option><option>Low block</option></select></label><label>Build-up<select name="style"><option>Balanced</option><option>Possession</option><option>Direct</option><option>Counterattack</option></select></label><label>Defensive line<select name="line"><option>Balanced</option><option>High line</option><option>Deep line</option></select></label><label>Attacking width<select name="width"><option>Balanced</option><option>Wide</option><option>Narrow</option></select></label></div><div class="tactics-actions"><button type="button" id="reset-tactics">Reset to balanced</button><button type="submit" class="primary">Save tactics</button></div><p id="tactics-feedback" class="source" role="status"></p></form></details>
 <div class="sheet-layout"><section class="stack sheet-board" aria-label="Starting eleven">
 <div class="sheet-section-head"><h3>Starting XI</h3><span id="sheet-formation" class="sheet-formation"></span></div><p class="source">Ability rating · Fitness percentage</p><div id="pitch-lineup" class="sheet-pitch"></div><p id="sheet-player" class="sheet-selection" hidden></p>
 </section>
@@ -783,7 +786,7 @@ const europeanScouting = [];
 <script src="club-branding.js?v=11"></script>
 <script src="la-liga-branding.js?v=1"></script>
 <script src="career-clubs.js?v=4"></script>
-<script src="season-save.js?v=21"></script>
+<script src="season-save.js?v=22"></script>
 <script src="la-liga-data.js?v=1"></script>
 <script src="la-liga-career-data.js?v=4"></script>
 <script src="la-liga-promotion-rosters.js?v=1"></script>
@@ -793,7 +796,7 @@ const europeanScouting = [];
 <script src="outgoing.js?v=42"></script>
 <script src="scouting/primary-positions.js?v=1"></script>
 <script src="match-model.js?v=2"></script>
-<script src="team-sheet.js?v=32"></script>
+<script src="team-sheet.js?v=33"></script>
 <script src="simulation-values.js?v=3"></script>
 <script src="cpu-selection-data.js?v=1"></script>
 <script src="promotion-rosters.js?v=1"></script>
@@ -810,8 +813,8 @@ const europeanScouting = [];
 <script src="domestic-cups.js?v=7"></script>
 <script src="knockout-bracket.js?v=1"></script>
 <script src="fixture-scheduler.js?v=1"></script>
-<script src="touchline-ui.js?v=2"></script>
-<script src="calendar.js?v=75"></script>
+<script src="touchline-ui.js?v=3"></script>
+<script src="calendar.js?v=76"></script>
 <script src="market-u21-exclusions.js?v=1"></script>
 <script src="transfer-history.js?v=9"></script>
 <script src="premier-starting-loans.js?v=1"></script>
@@ -827,8 +830,10 @@ const europeanScouting = [];
 <script src="season-archive.js?v=7"></script>
 <script src="career-review.js?v=7"></script>
 <script src="dynamic-valuations.js?v=2"></script>
-<script src="career-fitness.js?v=3"></script>
+<script src="career-fitness.js?v=4"></script>
 <script src="career-availability.js?v=1"></script>
+<script src="career-tactics.js?v=1"></script>
+<script src="match-management.js?v=1"></script>
 <script src="player-development.js?v=4"></script>
 <script>
 if (!managedClub) {
