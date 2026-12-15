@@ -506,3 +506,25 @@ body {margin:0;background:transparent}
 @media(min-width:1200px){
  .touchline body.career-ui>main{margin-block:0;align-self:start}
 }
+
+/* Counteroffer: one integrated, explicitly denominated negotiation control. */
+.touchline .trial-active-offer .offer-counter-row{
+ grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.45rem;
+ align-items:stretch;background:color-mix(in srgb,var(--trial-chrome) 80%,transparent);
+ padding:.38rem;border:1px solid var(--line);border-radius:.4rem;
+}
+.touchline .trial-active-offer .offer-counter-label{
+ display:grid;gap:.12rem;min-width:0;background:var(--trial-raised);border:1px solid var(--line);
+ border-radius:.3rem;padding:.28rem .52rem;cursor:text;
+}
+.touchline .trial-active-offer .offer-counter-label:focus-within{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.touchline .offer-counter-title{color:var(--muted);font-size:.65rem;line-height:1.1;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+.touchline .offer-counter-value{display:flex;align-items:baseline;gap:.12rem;min-width:0;color:var(--muted);font-size:1.03rem;font-weight:650;font-variant-numeric:tabular-nums}
+.touchline .trial-active-offer .offer-counter-value input{
+ background:transparent;color:var(--text);border:0;border-radius:0;padding:0;margin:0;min-width:0;width:100%;
+ font:750 1.05rem/1.25 var(--font-ui);font-variant-numeric:tabular-nums;appearance:textfield;
+}
+.touchline .trial-active-offer .offer-counter-value input:focus-visible{outline:none}
+.touchline .offer-counter-value input::-webkit-inner-spin-button,.touchline .offer-counter-value input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.touchline .trial-active-offer .offer-counter-send{background:var(--trial-control);border-color:var(--line);color:var(--text);font-weight:700;font-size:.86rem;padding:.48rem .35rem;min-width:0}
+.touchline .trial-active-offer .offer-counter-send:hover{border-color:var(--accent);color:var(--accent);background:var(--trial-hover)}

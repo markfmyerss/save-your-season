@@ -488,7 +488,15 @@ function renderOfferInbox(focusId){
       if(offer.kind==="sale"){
         const input=document.createElement("input");input.type="number";input.min="0.05";input.step=".05";
         input.value=String(Math.round(careerMoney(offer.fee)*1.15*100)/100);input.setAttribute("aria-label","Counteroffer in "+careerCurrencySymbol+" millions");
-        actions.append(input,offerButton("Counter",()=>counterMarketOffer(offer,fromCareerMoney(Number(input.value)))));
+        const counterRow=document.createElement("div");counterRow.className="offer-counter-row";
+        const counterLabel=document.createElement("label");counterLabel.className="offer-counter-label";
+        const title=document.createElement("span");title.className="offer-counter-title";title.textContent="Counteroffer";
+        const value=document.createElement("span");value.className="offer-counter-value";
+        const money=document.createElement("span");money.textContent=careerCurrencySymbol;money.setAttribute("aria-hidden","true");
+        const unit=document.createElement("span");unit.textContent="m";unit.setAttribute("aria-hidden","true");
+        value.append(money,input,unit);counterLabel.append(title,value);
+        const send=offerButton("Send counter",()=>counterMarketOffer(offer,fromCareerMoney(Number(input.value))));
+        send.classList.add("offer-counter-send");counterRow.append(counterLabel,send);actions.append(counterRow);
       }
       card.append(actions);
     }
