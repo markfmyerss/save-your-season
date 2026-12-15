@@ -476,6 +476,7 @@ function renderMarketProfile() {
   const moveActions = document.querySelector("#profile-squad-moves");
   const ownedPlayer = fromSquad ? managedPlayerByProfileId(id) : null;
   renderFitnessProfile(ownedPlayer??player,club??managedClub);
+  renderProfilePerformance(ownedPlayer);
   const playerAvailability=ownedPlayer&&availabilityCondition(ownedPlayer,managedClub,nextAvailabilityCompetition());
   const availabilityNode=document.querySelector("#profile-availability");
   availabilityNode.hidden=!playerAvailability;availabilityNode.textContent=playerAvailability?playerAvailability.label+" · "+playerAvailability.detail:"";

@@ -559,3 +559,24 @@ body {margin:0;background:transparent}
 
 .touchline #commentary-events li[data-kind="injury"] .broadcast-event-icon,.touchline #commentary-events li[data-kind="red"] .broadcast-event-icon{color:var(--trial-danger);background:#563636}
 .touchline #commentary-events li[data-kind="yellow"] .broadcast-event-icon{color:var(--trial-warning);background:#594522}
+
+.touchline #squad-stats .squad-table{min-width:88rem;border-collapse:separate;border-spacing:0}
+.touchline #squad-stats .stats-column-groups th{background:var(--trial-chrome);color:var(--accent);font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;text-align:center;border-bottom:1px solid var(--line)}
+.touchline #squad-stats .squad-table th:first-child{position:sticky;left:0;z-index:2;background:var(--panel);min-width:10rem;white-space:nowrap}
+.touchline #squad-stats .squad-table th,.touchline #squad-stats .squad-table td{padding:.58rem .65rem;white-space:nowrap}
+.touchline #squad-stats .squad-table td{text-align:right}
+.touchline #squad-stats .squad-stat-total{color:var(--accent)}
+.touchline .squad-match-rating{font-weight:750;color:var(--trial-success)}
+.touchline .stats-detail-note{max-width:74ch;margin:0 0 .4rem;line-height:1.4}
+.touchline #profile-performance .squad-table{min-width:29rem}
+
+.touchline #squad-stats .squad-table{min-width:61rem;table-layout:fixed}
+.touchline #squad-stats .stats-player-column{width:11rem}
+.touchline #squad-stats .stats-column-groups th{white-space:normal;line-height:1.2;padding:.45rem .25rem}
+.touchline #squad-stats .squad-table th,.touchline #squad-stats .squad-table td{padding:.45rem .32rem;font-size:.82rem}
+.touchline #squad-stats .squad-table th:first-child{padding-left:.5rem;min-width:0;white-space:normal;overflow-wrap:anywhere}
+.touchline #squad-stats .squad-table [data-squad-sort]{white-space:nowrap;font-size:.75rem;letter-spacing:0}
+.touchline #squad-stats .squad-table [data-squad-sort]::after{margin-left:.13em}
+.touchline #squad-stats .stats-method{color:var(--muted);font-size:.8rem;margin:0 0 .25rem}
+.touchline #squad-stats .stats-method summary{cursor:pointer}
+@media(max-width:600px){.touchline #squad-stats .stats-player-column{width:8.5rem}.touchline #squad-stats .squad-table{min-width:58rem}}

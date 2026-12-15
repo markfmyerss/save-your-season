@@ -62,6 +62,71 @@ function realStatsForSave(data, realFixtures = seasonRealResults) {
   return {totals, identities, leagueNames, players, covered};
 }
 
+// Derive managed-club simulated statistics from completed league reports.
+// Historical source feeds contain goals/assists, not a complete minutes feed.
+function simulatedSquadPerformance(squad,archive=null){
+  const rows=new Map(squad.map(player=>[player.id,{apps:0,starts:0,minutes:0,simGoals:0,simAssists:0,cleanSheets:0,yellows:0,reds:0,ratingSum:0,ratingCount:0}]));
+  const ids=new Map(squad.map(p=>[p.id,p.id]));
+  const names=new Map(squad.map(p=>[statsNameKey(p.name),p.id]));
+  const identity=p=>p&&(ids.get(p.id)??names.get(statsNameKey(p.name)));
+  const matches=archive?(archive.matches??[]).map(m=>({
+    label:m[2],events:archivedMatchEvents(m,archive),incidents:m[5]??[],
+    lineups:(m[4]??[]).map(([club,lineup])=>[club,lineup.map(i=>archivedPlayer(i,archive))]),
+    teamSheets:Object.fromEntries((m[4]??[]).map(([club,,,subs])=>[club,{subs:(subs??[]).map(([incoming,outgoing,minute])=>({in:archivedPlayer(incoming,archive),out:archivedPlayer(outgoing,archive),minute}))}]))
+  })):reports.values();
+  for(const report of matches){
+    if(!report)continue;
+    const lineup=report.lineups?.find(([club])=>club===managedClub)?.[1];
+    if(!lineup)continue;
+    const sheet=report.teamSheets?.[managedClub]??report.teamSheet;
+    const minutesByPlayer=new Map();
+    const add=(p,start,end,starter)=>{
+      if(!p)return;const id=identity(p);if(!id||!rows.has(id))return;
+      minutesByPlayer.set(id,{player:p,start,end,starter,goals:0,assists:0,yellows:0,reds:0});
+    };
+    for(const p of lineup)add(p,0,90,true);
+    for(const sub of sheet?.subs??[]){
+      const minute=Math.max(0,Math.min(90,sub.minute??60)),out=minutesByPlayer.get(identity(sub.out));
+      if(out)out.end=Math.min(out.end,minute);
+      add(sub.in,minute,90,false);
+    }
+    for(const event of report.incidents??[]){
+      if(event.club!==managedClub)continue;
+      const id=names.get(statsNameKey(event.player)),appearance=minutesByPlayer.get(id);
+      if(!appearance)continue;
+      if(event.type==="yellow")appearance.yellows++;
+      else if(event.type==="red"){appearance.reds++;appearance.end=Math.min(appearance.end,event.minute);}
+      else if(event.type==="injury")appearance.end=Math.min(appearance.end,event.minute);
+    }
+    for(const event of report.events??[]){
+      if(event.team!==managedClub)continue;
+      const scorer=minutesByPlayer.get(identity(event.scorer)),assist=minutesByPlayer.get(identity(event.assist));
+      if(scorer)scorer.goals++;if(assist)assist.assists++;
+    }
+    let margin=null,conceded=null;
+    const score=report.scoreline??(()=>{const m=/^(.*?) (\d+)–(\d+) (.+)$/.exec(report.label??"");return m?[m[1],m[4],Number(m[2]),Number(m[3])]:null;})();
+    if(score){const [home,away,hg,ag]=score;if(home===managedClub){margin=hg-ag;conceded=ag;}else if(away===managedClub){margin=ag-hg;conceded=hg;}}
+    for(const [id,p] of minutesByPlayer){
+      const row=rows.get(id),played=Math.max(0,p.end-p.start);
+      // A player substituted on at 90 still made an appearance.
+      row.apps++;row.starts+=Number(p.starter);row.minutes+=played;
+      row.simGoals+=p.goals;row.simAssists+=p.assists;row.yellows+=p.yellows;row.reds+=p.reds;
+      const cleanSheet=conceded===0&&played>=60;row.cleanSheets+=Number(cleanSheet);
+      if(played>=10){
+        const result=margin==null?0:margin>0?.23:margin<0?-.16:0;
+        const estimate=Math.max(3,Math.min(10,6.4+result+.7*p.goals+.45*p.assists+(cleanSheet?.20:0)-.18*p.yellows-1.15*p.reds));
+        row.ratingSum+=estimate;row.ratingCount++;
+      }
+    }
+  }
+  for(const row of rows.values()){
+    row.goals90=row.minutes?row.simGoals*90/row.minutes:null;
+    row.assists90=row.minutes?row.simAssists*90/row.minutes:null;
+    row.matchRating=row.ratingCount?row.ratingSum/row.ratingCount:null;
+  }
+  return rows;
+}
+
 function statsForSquad(real, archive = null) {
   const squad = archive?.squad ?? managedPlayers();
   const byId = new Map(squad.map(player => [player.id, player]));
@@ -98,8 +163,9 @@ function statsForSquad(real, archive = null) {
     const player = byId.get(eventPlayer.id) ?? byIdentity.get(statsIdentity(team, eventPlayer.name));
     if (player) rows.get(player.id).sim[field]++;
   }
+  const performance=simulatedSquadPerformance(squad,archive);
   return [...rows.values()].map(row => ({
-    ...row, goals:row.real[0] + row.sim[0], assists:row.real[1] + row.sim[1],
+    ...row, ...performance.get(row.player.id), goals:row.real[0] + row.sim[0], assists:row.real[1] + row.sim[1],
   })).sort((a, b) => compareSquadValues(a, b, statsSquadSort));
 }
 
@@ -129,19 +195,41 @@ async function renderSquadStats() {
   status.textContent = !count || real.covered === count ? summary
     : summary + " · Starting player records are incomplete. Some totals may be low.";
 
-  body.replaceChildren(...statsForSquad(real, archive).map(({player, goals, assists}) => {
+  body.replaceChildren(...statsForSquad(real, archive).map(({player,goals,assists,apps,starts,minutes,simGoals,simAssists,goals90,assists90,cleanSheets,yellows,reds,matchRating}) => {
     const row = document.createElement("tr");
     const name = document.createElement("th");
     name.scope = "row";
     if (archive) name.textContent = player.name;
     else name.append(squadPlayerLink(player, "stats"));
     row.append(name);
-    setCells(row, [goals, assists]);
-    row.cells[1].className = row.cells[2].className = "squad-stat-total";
+    setCells(row,[goals,assists,apps,starts,minutes.toLocaleString("en-GB"),simGoals,simAssists,goals90==null?"—":goals90.toFixed(2),assists90==null?"—":assists90.toFixed(2),cleanSheets,yellows,reds,matchRating==null?"—":matchRating.toFixed(2)]);
+    row.cells[1].className=row.cells[2].className="squad-stat-total";
+    row.cells[13].className="squad-match-rating";
     return row;
   }));
 }
 
+function renderProfilePerformance(player){
+  const section=document.querySelector("#profile-performance");
+  if(!section)return;
+  const body=document.querySelector("#profile-performance-rows");
+  section.hidden=!player;
+  if(!player){body.replaceChildren();return;}
+  const years=[seasonYear,...historyYears()],rows=[];
+  for(const year of years){
+    const archive=year===seasonYear?null:archiveForYear(year);
+    const squad=archive?.squad??(year===seasonYear?managedPlayers():[]);
+    const original=squad.find(p=>p.id===player.id);
+    if(!original)continue;
+    const stats=simulatedSquadPerformance([original],archive).get(original.id);
+    if(!stats)continue;
+    const row=document.createElement("tr");
+    setCells(row,[careerSeasonLabel(year),stats.apps,stats.minutes.toLocaleString("en-GB"),stats.simGoals,stats.simAssists,stats.matchRating==null?"—":stats.matchRating.toFixed(2)]);
+    rows.push(row);
+  }
+  body.replaceChildren(...rows);
+  section.hidden=!rows.length;
+}
 function leagueStatTotals(real, matches) {
   const rows = new Map([...real.players].map(([id, {name, clubs}]) =>
     ["real:" + id, {name, clubs:new Set(clubs), totals:[...real.totals.get(id)]}]));
