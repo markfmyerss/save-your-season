@@ -141,6 +141,7 @@ function careerMarketPlayer(player) {
 }
 
 function currentMarketClub(player) {
+  if(generationRetired(player,player.club))return retiredClub.name;
   const record = careerMarketPlayer(player);
   return marketCanonicalClub(snapshot.clubs.find(club => club.id === record?.currentClubId)?.name ?? cpuCurrentMarketClub(player) ?? realLoanReturnForPlayer(player,player.club)?.club ?? player.club);
 }
@@ -158,6 +159,7 @@ function marketAbilityRecord(player,club){
 function marketTransferAvailability(player) {
   const window = activeTransferWindow();
   const club = currentMarketClub(player);
+  if(club===retiredClub.name)return {club,reason:"This player has retired."};
   const realLoan=realWorldLoanInfo(player,club);
   if(realLoan)return {club,reason:"On loan"+(realLoan.parent?" from "+realLoan.parent:"")+" until "+contractDateText(realLoan.expiry)+"."};
   if (club === managedClub) return {club, reason:"Already at " + managedClub + "."};
@@ -261,7 +263,7 @@ function marketCard(player) {
 
 function renderShortlist() {
   removeSignedShortlistTargets();
-  const targets = marketPlayers.filter(player => shortlist.has(marketKey(player)));
+  const targets = marketPlayers.filter(player => !generationRetired(player,player.club)&&shortlist.has(marketKey(player)));
   document.querySelector("#shortlist-count").textContent = targets.length
     ? targets.length + (targets.length === 1 ? " target" : " targets")
     : "Your shortlist is empty. Add targets from player search.";
@@ -372,6 +374,7 @@ function loadScoutingData() {
     syncCpuMarketRecords();
     const returnedMarketPlayers=marketPlayers.filter(p=>p.realLoanReturned);
     registerDepartedMarketPlayers();
+    syncGenerationMarket();
     populateLeagueMenu([["", "All leagues"], ...[...new Set([...domesticLeagues, freeAgentClub.name, ...europeanScouting.map(entry => entry.league), ...returnedMarketPlayers.map(player => player.league), ...marketPlayers.filter(p=>p.cpuOrigin).map(p=>p.league), ...transferMarketState.cpuMoves.map(m=>marketClubLeague(m.to))])]
       .map(league => [league, league])]);
     populatePositionMenu([["", "All positions"], ...Object.entries(positions),
@@ -402,7 +405,7 @@ function renderMarket() {
   const terms = normalize(marketQuery.value).trim().split(/\s+/).filter(Boolean);
   const matches = marketPlayers.filter(player => {
     const club = currentMarketClub(player);
-    return !(signedMarketPlayer(player) && club === managedClub)
+    return club!==retiredClub.name && !(signedMarketPlayer(player) && club === managedClub)
       && (!marketLeague.value || currentMarketLeague(player, club) === marketLeague.value)
       && (!marketClub.value || club === marketClub.value)
       && matchesMarketPosition(player, marketPosition.value)
@@ -458,7 +461,7 @@ function renderMarketProfile() {
   document.querySelector("#player-title").textContent = player?.name ?? "Player unavailable";
   const club = player && currentMarketClub(player);
   document.querySelector("#player-profile-description").textContent = player
-    ? club + (club===freeAgentClub.name ? "" : " · " + currentMarketLeague(player, club)) + " · " + marketPositionLabel(player) : "";
+    ? club + (club===freeAgentClub.name||club===retiredClub.name ? "" : " · " + currentMarketLeague(player, club)) + " · " + marketPositionLabel(player)+(player.fictional?" · Fictional academy graduate":"") : "";
   tlProfile(club);
   renderProfileAge(player);
   const secondary = player && specificPositions[secondaryPosition(player)]?.[0];
@@ -487,7 +490,7 @@ function renderMarketProfile() {
   moveActions.replaceChildren(...(canMove ? [squadMoveActions(ownedPlayer)] : []));
   resetContractExtension(ownedPlayer);
   const actions = document.querySelector("#profile-shortlist");
-  actions.replaceChildren(...(player && club !== managedClub ? [shortlistButton(player)] : []));
+  actions.replaceChildren(...(player && club !== managedClub && club!==retiredClub.name ? [shortlistButton(player)] : []));
   const availability = player && marketTransferAvailability(player);
   const negotiate = document.querySelector("#player-negotiate");
   negotiate.hidden = !availability || Boolean(availability.reason);

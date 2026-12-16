@@ -43,11 +43,11 @@ function updateOutgoingWindow(window) {
 }
 
 function squadView(id) {
-  return id === "financial" || id === "stats" || id === "clubs" ? id : "roster";
+  return id === "financial" || id === "stats" || id === "clubs" || id === "academy" ? id : "roster";
 }
 
 function showSquadView(view) {
-  for (const name of ["roster", "financial", "stats", "clubs"]) {
+  for (const name of ["roster", "financial", "stats", "clubs", "academy"]) {
     document.querySelector("#squad-" + name).hidden = view !== name;
   }
   document.querySelector("#squad-fitness-sort-label").hidden=view!=="roster"||!fitnessEnabled();
@@ -276,7 +276,8 @@ function completeOutgoingTransfer({player,kind,window,fee,club,wageShare=null,of
   const roster = careerRosters[club]??marketExternalRoster(club,true);
   const arrival = {id:player.id,name:player.name,position:player.position,
     impact:playerImpact(player, managedClub),marketImpact:marketBasedImpact(player,managedClub),valueEur:careerValuationEur(player,managedClub)??undefined,impactVersion:goalModelVersion,selectionProfile:cpuPlayerProfile(player, managedClub),
-    primaryPosition:primaryPosition(player, managedClub),fitnessIdentityKey:fitnessIdentity(player,managedClub)};
+    primaryPosition:primaryPosition(player, managedClub),fitnessIdentityKey:fitnessIdentity(player,managedClub),
+    ...(player.fictional?{fictional:true,birthDate:player.birthDate,nationality:player.nationality,academyClub:player.academyClub,academyYear:player.academyYear,academyAbility:player.academyAbility,academyPotential:player.academyPotential,careerContract:player.careerContract,originalClub:player.originalClub}:{} )};
   const newClub = !snapshot.clubs.some(entry => entry.id === clubId);
   const previousBudget = budget;
   const previousClubId = player.currentClubId;

@@ -363,7 +363,7 @@ function pickCpuLineup(squad, roles, fit) {
 
 function simulationSquad(club) {
   const published = seasonOpening.cpuRosters?.squads[club];
-  if (!published||cpuClubChanged(club)||realLoanClubChanged(club)) {const roster=marketCpuRoster(club);return roster.length?roster:cupRosterFor(club);}
+  if (!published||cpuClubChanged(club)||realLoanClubChanged(club)||generationChangedClub(club)) {const roster=marketCpuRoster(club);return roster.length?roster:cupRosterFor(club);}
 
   const sold = new Set([...negotiatedSignings.values()].filter(({player, buyback}) => !buyback && player.club === club)
     .map(({player}) => valuationKey(player.name)));

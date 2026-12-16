@@ -213,6 +213,7 @@ personalTerms.addEventListener("submit", event => {
     impactVersion:goalModelVersion,
     selectionProfile:cpuPlayerProfile(player, player.club), primaryPosition:primaryPosition(player), registration:{category:"pending",homegrown:null},
     ...(player.transfermarktId ? {transfermarktId:player.transfermarktId} : {}),
+    ...(player.fictional?{fictional:true,birthDate:player.birthDate,nationality:player.nationality,academyClub:player.academyClub,academyYear:player.academyYear,academyAbility:player.academyAbility,academyPotential:player.academyPotential,originalClub:player.originalClub}:{}),
   };
   const sellerPlayer = sellerIndex >= 0 ? seller.splice(sellerIndex, 1)[0] : null;
   const previousClubId = buyback?.currentClubId;

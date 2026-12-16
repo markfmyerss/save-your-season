@@ -66,6 +66,7 @@ function storeSeason(rollover = {}) {
       development: developmentSaveState(rollover.opening?.year),
       availability: availabilitySaveState(rollover.opening?.year),
       tactics:careerTactics,
+      generations:generationState,
     });
     localStorage.setItem(seasonSaveKey, save);
   } catch {

@@ -166,6 +166,11 @@ async function renderTransferHistory(player) {
     return table;
   };
   const careerOnly=()=>{if(careerRows.length)results.replaceChildren(makeTable());};
+  if(player.fictional){
+    careerRows.push([player.academyYear+"-07-01","Academy",player.academyClub,"Youth graduate (career)","—"]);
+    status.textContent="Fictional career player · Simulated transfer history";
+    careerOnly();return;
+  }
   if (!player.transfermarktId) await loadMarketValues();
   if (token !== historyRender) return;
   const id = playerTransfermarktId(player);

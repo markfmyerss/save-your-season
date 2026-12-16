@@ -435,7 +435,7 @@ button.club-day::before{content:"";position:absolute;inset:0 0 0 40%;z-index:-1;
 #profile-development[hidden]{display:none}
 @media(max-width:500px){#profile-development{grid-template-columns:1fr}}
 </style>
-<link rel="stylesheet" href="touchline.css?v=10">
+<link rel="stylesheet" href="touchline.css?v=11">
 <body class="career-ui">
 <div class="site-backdrop career-backdrop" aria-hidden="true"></div>
 <div class="career-chrome"><div class="chrome"><a class="brand" href="./"><span class="trial-brand-first">Save Your</span> <span class="trial-brand-second">Season</span></a>
@@ -462,7 +462,7 @@ button.club-day::before{content:"";position:absolute;inset:0 0 0 40%;z-index:-1;
 </div>
 </div>
 <div id="lineup-draft-warning" class="lineup-draft-warning stack" role="status" hidden><strong>Unsaved lineup changes</strong><p>Choose whether to apply your team sheet before the next kick-off.</p><div class="season-save-actions"><button class="primary" type="button" id="lineup-save-continue">Save lineup &amp; continue</button><button type="button" id="lineup-discard-continue">Use last saved lineup</button></div></div>
-<div id="summer-calendar-panel" class="summer-calendar-panel" hidden>
+<div id="summer-calendar-panel" class="summer-calendar-panel" hidden><p id="retirement-notice" class="source" hidden></p>
 <div class="summer-calendar-info"><span><small>Transfer budget</small><strong id="summer-calendar-budget"></strong></span><span><small>Offers awaiting decision</small><strong id="summer-calendar-offers">0</strong></span><span><small>Completed moves</small><strong id="summer-calendar-moves">0</strong></span></div>
 <div class="summer-calendar-progress"><p id="summer-calendar-progress-label"></p><progress id="summer-calendar-progress" value="0" max="1" aria-label="Summer transfer window progress"></progress></div>
 <nav class="summer-calendar-links" aria-label="Summer transfer shortcuts"><a class="button" href="#transfers">Find players</a><a class="button" href="#offers">Transfer offers</a><a class="button" href="#deals">Transfer deals</a><a class="button" href="#shortlist">My shortlist</a></nav>
@@ -568,6 +568,7 @@ Wikipedia contributors (<a href="https://creativecommons.org/licenses/by-sa/4.0/
   <a class="button" href="#squad/financial">Financial</a>
   <a class="button" href="#squad/stats">Stats</a>
   <a class="button" href="#squad/clubs">Other clubs</a>
+  <a class="button" href="#squad/academy">Academy</a>
 </nav>
 <label class="source" id="squad-fitness-sort-label">Sort roster <select id="squad-fitness-sort"><option value="name">Name</option><option value="low">Lowest fitness</option><option value="high">Highest fitness</option></select></label><div id="squad-roster" class="squad-moves-list"></div>
 <div id="squad-financial" class="stack" hidden>
@@ -588,6 +589,10 @@ Wikipedia contributors (<a href="https://creativecommons.org/licenses/by-sa/4.0/
     <thead><tr class="stats-column-groups"><th rowspan="1" scope="col"></th><th colspan="2" scope="colgroup">League totals</th><th colspan="11" scope="colgroup">Your club · simulated league</th></tr><tr><th scope="col">Player</th><th scope="col"><button type="button" data-squad-sort="goals" title="League season total, real and simulated">Goals</button></th><th scope="col"><button type="button" data-squad-sort="assists" title="League season total, real and simulated">Assists</button></th><th scope="col"><button type="button" data-squad-sort="apps" title="Simulated league appearances for your club">Apps</button></th><th scope="col"><button type="button" data-squad-sort="starts" title="Simulated league starts for your club">Starts</button></th><th scope="col"><button type="button" data-squad-sort="minutes" title="Simulated league regulation minutes">Mins</button></th><th scope="col"><button type="button" data-squad-sort="simGoals" title="Simulated league goals for your club">G</button></th><th scope="col"><button type="button" data-squad-sort="simAssists" title="Simulated league assists for your club">A</button></th><th scope="col"><button type="button" data-squad-sort="goals90" title="Simulated goals per 90 minutes">G/90</button></th><th scope="col"><button type="button" data-squad-sort="assists90" title="Simulated assists per 90 minutes">A/90</button></th><th scope="col"><button type="button" data-squad-sort="cleanSheets" title="Club clean sheets in games played at least 60 minutes">CS</button></th><th scope="col"><button type="button" data-squad-sort="yellows" title="Recorded simulated yellow cards">YC</button></th><th scope="col"><button type="button" data-squad-sort="reds" title="Recorded simulated red cards">RC</button></th><th scope="col"><button type="button" data-squad-sort="matchRating" title="Estimated simulated performance score out of 10; appearances of at least 10 minutes">Rating</button></th></tr></thead>
     <tbody id="squad-stats-rows"></tbody>
   </table></div>
+</div>
+<div id="squad-academy" class="stack" hidden>
+  <p id="academy-status" class="source"></p><p class="source">Fictional youth prospects develop each year. Promote a player to your senior squad when ready. Potential is an estimate, not a guarantee. Players leave the academy at age 20 unless promoted.</p>
+  <p id="academy-feedback" role="status" class="source"></p><div id="academy-prospects" class="academy-prospects"></div>
 </div>
 <div id="squad-clubs" class="stack" hidden>
   <label class="other-squad-select">Choose a club <select id="other-squad-club" aria-label="Choose a club squad"></select></label>
@@ -797,17 +802,17 @@ const europeanScouting = [];
 <script src="la-liga-branding.js?v=1"></script>
 <script src="career-archive-codec.js?v=1"></script>
 <script src="career-clubs.js?v=5"></script>
-<script src="season-save.js?v=23"></script>
+<script src="season-save.js?v=24"></script>
 <script src="la-liga-data.js?v=1"></script>
 <script src="la-liga-career-data.js?v=4"></script>
 <script src="la-liga-promotion-rosters.js?v=1"></script>
 <script src="la-liga-promotion-contracts.js?v=1"></script>
 <script src="career-league.js?v=2"></script>
 <script src="budgets.js?v=19"></script>
-<script src="outgoing.js?v=43"></script>
+<script src="outgoing.js?v=44"></script>
 <script src="scouting/primary-positions.js?v=1"></script>
 <script src="match-model.js?v=2"></script>
-<script src="team-sheet.js?v=33"></script>
+<script src="team-sheet.js?v=34"></script>
 <script src="simulation-values.js?v=3"></script>
 <script src="cpu-selection-data.js?v=1"></script>
 <script src="promotion-rosters.js?v=1"></script>
@@ -825,15 +830,16 @@ const europeanScouting = [];
 <script src="knockout-bracket.js?v=1"></script>
 <script src="fixture-scheduler.js?v=1"></script>
 <script src="touchline-ui.js?v=3"></script>
-<script src="calendar.js?v=77"></script>
+<script src="calendar.js?v=78"></script>
 <script src="market-u21-exclusions.js?v=1"></script>
-<script src="transfer-history.js?v=9"></script>
+<script src="transfer-history.js?v=10"></script>
 <script src="premier-starting-loans.js?v=1"></script>
 <script src="real-loans.js?v=3"></script>
-<script src="transfer-market.js?v=62"></script>
+<script src="transfer-market.js?v=63"></script>
 <script src="negotiation-model.js?v=4"></script>
-<script src="negotiations.js?v=34"></script>
-<script src="transfer-offers.js?v=18"></script>
+<script src="negotiations.js?v=35"></script>
+<script src="recruitment-strategy.js?v=1"></script>
+<script src="transfer-offers.js?v=19"></script>
 <script src="transfer-deals.js?v=6"></script>
 <script src="squad-stats.js?v=8"></script>
 <script src="contract-extension.js?v=5"></script>
@@ -847,6 +853,8 @@ const europeanScouting = [];
 <script src="match-management.js?v=1"></script>
 <script src="player-development.js?v=4"></script>
 <script src="club-squads.js?v=1"></script>
+<script src="generation-model.js?v=1"></script>
+<script src="career-generations.js?v=1"></script>
 <script>
 if (!managedClub) {
   location.replace("./");

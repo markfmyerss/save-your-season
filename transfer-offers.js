@@ -135,6 +135,11 @@ function recruitmentContext(club){
   const roster=marketCpuRoster(club),byRole={};
   for(const role of Object.keys(roleNeeds))byRole[role]=roster.filter(p=>p.position===role)
     .map(p=>({player:p,value:marketValueMillions(p,club),ability:playerImpact(p,club),role:primaryPosition(p,club),wage:marketWage(p,club)})).sort((a,b)=>b.value-a.value);
+  for(const row of Object.values(byRole).flat()){
+    row.ovr=developmentDisplay(row.ability,row.player.position);
+    row.age=calculatePlayerAge(valuationBirthDate(row.player,club),marketToday());
+  }
+  const standard=recruitmentSquadStandard(byRole),needs=new Map();
   const values=Object.values(byRole).flat().map(p=>p.value).sort((a,b)=>b-a);
   const average=values.slice(0,11).reduce((a,b)=>a+b,0)/Math.max(1,Math.min(11,values.length));
   const wageCap=Math.max(12000,...Object.values(byRole).flat().map(p=>p.wage))*1.2;
@@ -142,7 +147,7 @@ function recruitmentContext(club){
   const wageRoom=Math.max(wageCap*.5,wageTotal*.12);
   const ages=roster.map(p=>calculatePlayerAge(p.birthDate,marketToday())).filter(Number.isFinite);
   const typical=ages.length?Math.max(22,Math.min(28,ages.reduce((sum,a)=>sum+a,0)/ages.length-1)):25;
-  return {club,roster,byRole,average,wageCap,wageRoom,budget:remainingRecruitBudget(club),profile:marketProfiles[club]??{age:typical,style:"balanced recruitment"}};
+  return {club,roster,byRole,standard,needs,average,wageCap,wageRoom,budget:remainingRecruitBudget(club),profile:marketProfiles[club]??{age:typical,style:"balanced recruitment"}};
 }
 function recruitmentScore(player,seller,ctx,kind="sale"){
   if(!player.position||ctx.club===seller||ctx.roster.length<11||ctx.roster.length>=34)return null;
@@ -173,6 +178,38 @@ function recruitmentScore(player,seller,ctx,kind="sale"){
   const profile=cpuPlayerProfile(player,seller),performance=Math.min(1,Math.max(0,profile?.[0]??.5));
   const score=.30*need+.20*quality+.15*affordability+.15*ageFit+.10*wageFit+.05*stature+.05*performance-rivalryFitPenalty(transferRivalry(seller,ctx.club));
   return {score,value,wage,need,role,quality,age,reason:(exact.length<2||depth<desired?"Positional depth":current>starterAbility?"First-team upgrade":"Squad competition")+" · "+ctx.profile.style};
+}
+// CPU-to-CPU transfers retain the original budget/wage/rivalry screens,
+// but rank candidates by the actual squad role they can perform.
+function cpuRecruitmentFit(player,seller,ctx,record){
+  const fit=recruitmentScore(player,seller,ctx);
+  if(!fit)return null;
+  const role=fit.role,cacheKey=player.position+":"+role;
+  let plan=ctx.needs.get(cacheKey);
+  if(!plan){plan=assessRecruitmentNeed(ctx.byRole[player.position]??[],player.position,role,ctx.standard);ctx.needs.set(cacheKey,plan);}
+  const ability=record.ability??playerImpact(player,seller),ovr=record.ovr??developmentDisplay(ability,player.position);
+  const potential=developmentDisplay(developmentEntry(player,seller)?.[1]??ability,player.position);
+  const strategy=assessRecruitmentCandidate({ovr,potential,age:fit.age,standard:ctx.standard,plan,budget:ctx.budget,value:fit.value,agePreference:ctx.profile.age});
+  if(!strategy)return null;
+  // Preserve existing constraints, including fit relative to wages and rivalries.
+  const score=.78*strategy.score+.22*fit.score-rivalryFitPenalty(transferRivalry(seller,ctx.club))*.35;
+  return {...fit,score,need:Math.max(fit.need,plan.need),strategy:strategy.kind,ovr,standard:ctx.standard,
+    reason:strategy.kind+" · "+ctx.profile.style};
+}
+function cpuSellerOptions(seller,global){
+  return Object.entries(seller.byRole).filter(([,group])=>group.length>=3).flatMap(([position,group])=>{
+    const ranked=[...group].sort((a,b)=>b.ovr-a.ovr);
+    const regular=Math.min(ranked.length-1,Math.max(1,Math.floor(ranked.length*(global?.30:.55))));
+    return ranked.map((record,index)=>({...record,established:index<regular,position}))
+      .filter(record=>!record.established||position!=="GK"||group.length>=3);
+  });
+}
+function cpuEstablishedPremium(record,seller,buyer,rivalry){
+  if(!record.established)return 0;
+  if(!Number.isFinite(record.age))return null;
+  const p=record.player,contract=p.careerContract?.expiry??lookupPlayerMarketData({...p,club:seller.club},valuationContractDates);
+  const days=validContractDate(contract)?Math.round((Date.parse(contract)-Date.parse(marketToday()))/86400000):null;
+  return establishedSellerPremium({buyerStandard:buyer.standard,sellerStandard:seller.standard,buyerValue:buyer.average,sellerValue:seller.average,contractDays:days,age:record.age,rivalry});
 }
 // Loan negotiations first consider the player's own career interests. Being loan-listed is
 // the manager's preference, not a guarantee of the player's consent.
@@ -298,10 +335,9 @@ function runCpuTransfer(contexts,date,global=false,summerBatch=false){
   // Screen each seller once per round, then reuse its eligible candidates
   // for every buyer. Recompute the pool after each completed transfer.
   const sellerPool=domestic.filter(seller=>seller.roster.length>20).map(seller=>({
-    seller,candidates:Object.values(seller.byRole).filter(group=>group.length>=3)
-      .flatMap(group=>group.slice(Math.max(1,Math.floor(group.length*(global?.30:.55)))))
+    seller,candidates:cpuSellerOptions(seller,global)
       .filter(({player})=>!outgoingDeals.some(deal=>deal.player.id===player.id)&&!realWorldLoanInfo(player,seller.club)&&!cpuPlayerMovedThisWindow({...player,club:seller.club}))
-      .map(({player})=>({player,key:marketPlayerKey(player,seller.club)})),
+      .map(record=>({...record,key:marketPlayerKey(record.player,seller.club)})),
   }));
   for(const ctx of buyers){
     if(ctx.budget<1||ctx.roster.length>=31)continue;
@@ -309,19 +345,22 @@ function runCpuTransfer(contexts,date,global=false,summerBatch=false){
     for(const {seller,candidates} of sellerPool){
       if(seller.club===ctx.club||global&&(standings.has(seller.club)&&standings.has(ctx.club)))continue;
       const rivalry=transferRivalry(seller.club,ctx.club);
-      for(const {player,key} of candidates){
+      for(const record of candidates){
+        const {player,key,established}=record;
         // The same deterministic eligibility draw can be screened before
         // calculating the more expensive positional and financial fit.
-        if(marketRandom(date+key+ctx.club)>.21*rivalryOfferMultiplier(rivalry))continue;
-        const fit=recruitmentScore(player,seller.club,ctx);
-        if(!fit||fit.score<.59)continue;
+        if(marketRandom(date+key+ctx.club)>(established?.11:.21)*rivalryOfferMultiplier(rivalry))continue;
+        const establishedPremium=cpuEstablishedPremium(record,seller,ctx,rivalry);
+        if(establishedPremium===null)continue;
+        const fit=cpuRecruitmentFit(player,seller.club,ctx,record);
+        if(!fit||fit.score<.48)continue;
         const premium=sellerTerms({marketValue:fit.value*1e6,age:fit.age,playingShare:cpuPlayerProfile(player,seller.club)?.[0]??null,rivalry}).premium;
-        const fee=roundTransferFee(fit.value*(.9+fit.need*.25)*(1+premium));
+        const fee=roundTransferFee(fit.value*(.9+fit.need*.25+establishedPremium)*(1+premium));
         if(fee>ctx.budget)continue;
         choices.push({seller,player,fit,fee});
       }
     }
-    choices.sort((a,b)=>(b.fit.score+(global?.20*Math.min(1,b.fee/50):0))-(a.fit.score+(global?.20*Math.min(1,a.fee/50):0)));
+    choices.sort((a,b)=>(b.fit.score+(b.fit.strategy==="First-team upgrade"?.035:0))-(a.fit.score+(a.fit.strategy==="First-team upgrade"?.035:0)));
     const choice=choices[0];if(!choice)continue;
     const {seller,player,fee,fit}=choice;
     const sellerRoster=careerRosters[seller.club]??marketExternalRoster(seller.club,true);
@@ -332,7 +371,7 @@ function runCpuTransfer(contexts,date,global=false,summerBatch=false){
     const key=marketPlayerKey(moved,seller.club);
     buyerRoster.push({...moved,id:moved.id??"cpu-"+key,originalClub:moved.originalClub??seller.club,valueEur:moved.valueEur??fit.value*1e6/poundsPerEuro,
       primaryPosition:primaryPosition(moved,seller.club),fitnessIdentityKey:fitnessIdentity(moved,seller.club),marketImpact:marketBasedImpact(moved,seller.club),impact:playerImpact(moved,seller.club),impactVersion:goalModelVersion});
-    transferMarketState.cpuMoves.push({key,name:moved.name,player:{...moved},originalClub:moved.originalClub??seller.club,transfermarktId:moved.transfermarktId,from:seller.club,to:ctx.club,fee,date,sequence:nextTransferDealSequence(),windowKey:marketWindowKey(),reason:fit.reason});
+    transferMarketState.cpuMoves.push({key,name:moved.name,player:{...moved},originalClub:moved.originalClub??seller.club,transfermarktId:moved.transfermarktId,from:seller.club,to:ctx.club,fee,date,sequence:nextTransferDealSequence(),windowKey:marketWindowKey(),reason:fit.reason,recruitment:{type:fit.strategy,ovr:fit.ovr,standard:Math.round(fit.standard)}});
     return {buyer:ctx.club,seller:seller.club};
   }
   return null;

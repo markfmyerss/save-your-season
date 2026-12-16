@@ -644,3 +644,11 @@ body {margin:0;background:transparent}
 .touchline .other-squad-group th{background:var(--trial-raised);color:var(--accent);text-align:left;font-size:.8rem;text-transform:uppercase;letter-spacing:.035em}
 .touchline .club-squad-link{color:inherit;text-decoration:none}
 .touchline .club-squad-link:hover{text-decoration:underline;text-underline-offset:.2em}
+
+.touchline .academy-prospects{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:.7rem}
+.touchline .academy-card{display:grid;gap:.55rem;padding:.85rem 1rem;border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:.45rem;background:var(--trial-raised)}
+.touchline .academy-card>strong{font-size:1.1rem}
+.touchline .academy-ratings,.touchline .academy-actions{display:flex;flex-wrap:wrap;gap:.45rem}
+.touchline .academy-ratings span{background:var(--panel);border:1px solid var(--line);border-radius:.3rem;padding:.35rem .5rem;font-weight:700;color:var(--accent)}
+.touchline .academy-actions button{flex:1 1 auto}
+.touchline #retirement-notice{margin:0;padding:.5rem .7rem;border:1px solid var(--line);border-radius:.35rem;color:var(--trial-warning)}

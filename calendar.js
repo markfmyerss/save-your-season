@@ -822,6 +822,7 @@ function advanceSeason() {
     if(!careerComplete()){budget=budgetPlan.summer;seasonOpening.summerWindowOpened=true;}
     if(!careerComplete())settleStartingLoans();
     applySeasonValuations();
+    if(!careerComplete())advanceGenerationSummer();
     if(!careerComplete())runTransferMarket(true);
     showDate();
     pause();
@@ -1037,6 +1038,7 @@ async function route() {
 
   const squad = selected === "squad" ? squadView(id) : null;
   if (squad) showSquadView(squad);
+  if (squad === "academy") {renderAcademy();return;}
   if (squad === "stats") {
     renderSquadStats();
     return;
@@ -1290,6 +1292,7 @@ function initializeSeason() {
   const migratedLoans=(seasonYear>2026||atEnd)&&settleStartingLoans();
   if(seasonOpening.loanReturns?.length)syncRealLoanMarketRecords();
   const migratedValuationReview=atEnd&&applySeasonValuations();
+  syncGenerationMarket();renderGenerationNotice();
   if(realisticTransfers()&&activeTransferWindow())runTransferMarket();
   showDate();
   if((restoredSeason&&scheduleMigrated)||reopenedAugust||closedSummer||reopenedSummer||migratedValuationReview||migratedLoans||(restoredSeason&&(migratedMarketClock||addedCupsAtStart)))storeSeason();

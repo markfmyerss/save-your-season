@@ -14,6 +14,8 @@ Save Your Season is a free browser-based football career simulator. Pick any of 
 
 Open Squad → Other clubs or select a club in the league table to inspect its current career roster. Player profiles are available for matched market records.
 
+The Academy tab provides four fictional scouting prospects per annual intake, with estimated current ability and future potential. Prospects develop in the academy or may be promoted to the senior squad. At the beginning of subsequent summer windows, older players may retire based on age, position, minutes and contract circumstances. Tracked CPU clubs replenish depleted positions with fictional prospects. CPU recruitment now evaluates position-specific first-team quality, credible cover, succession needs and youth upside against each club’s current squad standard. Established players may move to higher-level clubs at a premium when appropriate; budgets, rivalry safeguards and transfer-volume rules still apply. Existing historical records remain intact.
+
 The Team Sheet includes optional saved tactical instructions for mentality, pressing, build-up, defensive line and attacking width. Balanced is neutral; other choices have bounded attacking/defensive trade-offs and possible opponent counters. Pause a live match to apply match-only tactics, change formation or make substitutions from the available bench. Automatic substitutions remain the default.
 
 Squad Stats separates complete available league goals/assists from simulated league appearances, starts, minutes, per-90 contributions, clean sheets, cards, and estimated match ratings for the managed club. Player profiles list recorded performance by season.
