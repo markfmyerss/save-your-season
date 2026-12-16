@@ -14,11 +14,11 @@ assert.equal(shouldRetirePlayer({age:35,position:"FWD"},"identity"),shouldRetire
 let elite=0,mean=0;const names=new Set();
 for(let i=0;i<1000;i++){
  const a=youthProspect("seed","Club",2030,i,"ES",.8,null,names);
- assert.ok(a.fictional&&a.birthDate&&a.academyAbility<=a.academyPotential&&a.academyPotential<=1.43);
+ assert.ok(a.fictional&&a.birthDate&&a.academyAbility<=a.academyPotential&&a.academyPotential<=1.46);
  assert.ok(!names.has(a.name));names.add(a.name);
  mean+=a.academyAbility;elite+=Number(a.academyPotential>=1.25);
 }
-assert.ok(elite<70&&elite>0);
+assert.ok(elite<130&&elite>0);
 assert.ok(mean/1000>.67&&mean/1000<.85);
 assert.equal(youthPositionDeficits([{position:"GK"}]).filter(x=>x==="GK").length,1);
 console.log("Retirement and youth generation balance passed",{elite,mean:mean/1000});

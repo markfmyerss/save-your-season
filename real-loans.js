@@ -34,7 +34,11 @@ function startingLoanRegistry(){
   return startingLoanRegistryCache=loans;
 }
 function sameLoanPlayer(player,loan){
-  if(!player?.name)return false;
+  if(!player?.name||!loan?.name)return false;
+  // Fictional players can share ordinary names with other prospects or real
+  // players. Their career identity, never a name match, determines ownership.
+  if(player.fictional||loan.fictional)
+    return Boolean(player.fictional&&loan.fictional&&player.fitnessIdentityKey&&player.fitnessIdentityKey===loan.fitnessIdentityKey);
   const id=player.transfermarktId??(String(player.id??"").startsWith("tm-")?String(player.id).slice(3):null);
   if(id&&loan.transfermarktId)return String(id)===String(loan.transfermarktId);
   return valuationKey(player.name)===valuationKey(loan.name);

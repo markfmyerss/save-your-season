@@ -45,7 +45,7 @@ function storeSeason(rollover = {}) {
       showSeasonSaveError("This career changed in another tab. Reopen it from My Saves to continue.");
       return false;
     }
-    save = JSON.stringify({
+    save = JSON.stringify(packCareerSaveSections({
       version: seasonSaveVersion,
       managedClub,
       savedAt:Date.now(),
@@ -67,7 +67,7 @@ function storeSeason(rollover = {}) {
       availability: availabilitySaveState(rollover.opening?.year),
       tactics:careerTactics,
       generations:generationState,
-    });
+    }));
     localStorage.setItem(seasonSaveKey, save);
   } catch {
     showSeasonSaveError("This career could not be saved. Check available browser storage in My Saves.");

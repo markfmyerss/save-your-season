@@ -75,7 +75,7 @@ function expandCareerLeague(league){
 }
 
 function parseSeasonSave(raw) {
-  const save = JSON.parse(raw);
+  const save = unpackCareerSaveSections(JSON.parse(raw));
   const {opening, clock, league, transfers, teamSheet} = save;
   if (save.version !== seasonSaveVersion || !seasonDate(opening.startDate) || !seasonDate(clock.date)
     || !careerClubs.includes(save.managedClub ?? originalManagedClub)

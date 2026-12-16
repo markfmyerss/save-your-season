@@ -30,7 +30,7 @@ function cupRosterFor(club){
 const isCupCompetition=key=>Object.hasOwn(cupConfigs,key);
 const cupFixtures=opening=>Object.values(opening.cups??{}).flatMap(state=>state.fixtures);
 const allCupState=(opening,key)=>opening.cups?.[key];
-const cupDates=(key,stage,year)=>cupConfigs[key].dates[cupConfigs[key].stages.indexOf(stage)].map(date=>shiftEuropeanDate(date,52*(year-2026)));
+const cupDates=(key,stage,year)=>cupConfigs[key].dates[cupConfigs[key].stages.indexOf(stage)].map(date=>projectedSeasonDate(date,year-2026,year));
 function shuffledCupTeams(teams){
   const out=teams.slice();
   for(let i=out.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[out[i],out[j]]=[out[j],out[i]];}

@@ -1,7 +1,8 @@
 // Completed-season history is immutable. Pack it once, losslessly, so routine
 // saves do not repeat the compression work or discard historical match detail.
 // This is deliberately independent of the save schema and accepts legacy JSON.
-const archivePackingVersion = "history-lz1";
+const legacyArchivePackingVersion="history-lz1";
+const archivePackingVersion = "history-lz2";
 const archivePackingLimit = 32 * 1024 * 1024;
 const packedArchiveCache = new WeakMap();
 function archiveChecksum(bytes){
@@ -14,6 +15,44 @@ function archiveBase64(bytes){
   for(let start=0;start<bytes.length;start+=8192)
     binary+=String.fromCharCode(...bytes.subarray(start,start+8192));
   return btoa(binary);
+}
+// A BMP-only alphabet stores 15 bits per code unit; base64 needs 6 bits.
+// The byte length is carried separately so the trailing partial unit is exact.
+function archiveCompactText(bytes){
+  let buffer=0,bits=0;const chunks=[],part=[];
+  for(const byte of bytes){
+    buffer=(buffer<<8)|byte;bits+=8;
+    if(bits>=15){bits-=15;part.push(0x3000+((buffer>>>bits)&32767));buffer&=(1<<bits)-1;}
+    if(part.length>=8192){chunks.push(String.fromCharCode(...part));part.length=0;}
+  }
+  if(bits)part.push(0x3000+(buffer<<(15-bits)));
+  if(part.length)chunks.push(String.fromCharCode(...part));
+  return chunks.join("");
+}
+function archiveReadCompactText(data,length){
+  if(!Number.isInteger(length)||length<0||length>archivePackingLimit*2||data.length!==Math.ceil(length*8/15))
+    throw Error("Invalid compact career data length");
+  let buffer=0,bits=0,index=0;const bytes=new Uint8Array(length);
+  for(let i=0;i<data.length;i++){
+    const code=data.charCodeAt(i)-0x3000;
+    if(code<0||code>32767)throw Error("Invalid compact career alphabet");
+    buffer=(buffer<<15)|code;bits+=15;
+    while(bits>=8&&index<length){bits-=8;bytes[index++]=(buffer>>>bits)&255;}
+    buffer&=(1<<bits)-1;
+  }
+  if(index!==length||buffer!==0)throw Error("Incomplete compact career data");
+  return bytes;
+}
+function packCareerData(codec,bytes){
+  const packed=archivePackBytes(bytes);
+  return {codec,size:bytes.length,packedSize:packed.length,checksum:archiveChecksum(bytes),data:archiveCompactText(packed)};
+}
+function unpackCareerData(record,legacyCodec){
+  const packed=record.codec===legacyCodec?Uint8Array.from(atob(record.data),ch=>ch.charCodeAt(0)):
+    archiveReadCompactText(record.data,record.packedSize);
+  const bytes=archiveUnpackBytes(packed,record.size);
+  if(archiveChecksum(bytes)!==record.checksum)throw Error("Career history integrity check failed");
+  return new TextDecoder("utf-8",{fatal:true}).decode(bytes);
 }
 function archivePackBytes(bytes){
   const last=new Int32Array(65536);last.fill(-1);
@@ -72,20 +111,58 @@ function packCareerArchive(archive){
   const cached=packedArchiveCache.get(archive);if(cached)return cached;
   const json=JSON.stringify(archive),bytes=new TextEncoder().encode(json);
   if(bytes.length>archivePackingLimit)throw Error("Career history exceeds the supported size");
-  const packed={codec:archivePackingVersion,size:bytes.length,checksum:archiveChecksum(bytes),data:archiveBase64(archivePackBytes(bytes))};
+  const packed=packCareerData(archivePackingVersion,bytes);
   const stored=JSON.stringify(packed).length<json.length?packed:archive;
   packedArchiveCache.set(archive,stored);
   return stored;
 }
 function unpackCareerArchive(archive){
   if(archive==null||archive.codec===undefined)return archive;
-  if(archive.codec!==archivePackingVersion||typeof archive.data!=="string"||archive.data.length>archivePackingLimit*2)
+  if(![archivePackingVersion,legacyArchivePackingVersion].includes(archive.codec)||typeof archive.data!=="string"||archive.data.length>archivePackingLimit*2)
     throw Error("Unsupported career history");
-  const packed=Uint8Array.from(atob(archive.data),ch=>ch.charCodeAt(0));
-  const bytes=archiveUnpackBytes(packed,archive.size);
-  if(archiveChecksum(bytes)!==archive.checksum)throw Error("Career history integrity check failed");
-  const decoded=JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(bytes));
+  const decoded=JSON.parse(unpackCareerData(archive,legacyArchivePackingVersion));
   if(!decoded||!Number.isInteger(decoded.year)||!Array.isArray(decoded.matches))throw Error("Invalid career history");
-  packedArchiveCache.set(decoded,archive);
+  if(archive.codec===archivePackingVersion)packedArchiveCache.set(decoded,archive);
   return decoded;
+}
+
+// Large, mutable sections are independently encoded. A section that has not
+// changed since the previous autosave reuses its compressed bytes, including
+// when the match clock ticks but rosters and historical results are unchanged.
+const legacyCareerSectionCodec="career-section-lz1";
+const careerSectionCodec="career-section-lz2";
+const careerSectionKeys=["opening","league","transfers","development","fitness","availability","generations"];
+const careerSectionCache=new Map();
+function packCareerSection(key,value){
+  if(!value||value.codec===careerSectionCodec)return value;
+  if(value.codec===legacyCareerSectionCodec)value=unpackCareerSection(key,value);
+  const json=JSON.stringify(value);
+  if(json.length<64000)return value;
+  const cached=careerSectionCache.get(key);
+  if(cached?.json===json)return cached.value;
+  const bytes=new TextEncoder().encode(json);
+  if(bytes.length>archivePackingLimit)throw Error("Career section exceeds supported size");
+  const packed=packCareerData(careerSectionCodec,bytes);
+  const stored=JSON.stringify(packed).length<json.length?packed:value;
+  // Cache only encoded sections, never a mutable original object.
+  if(stored===packed)careerSectionCache.set(key,{json,value:packed});else careerSectionCache.delete(key);
+  return stored;
+}
+function unpackCareerSection(key,value){
+  if(value?.codec===undefined)return value;
+  if(![careerSectionCodec,legacyCareerSectionCodec].includes(value.codec)||typeof value.data!=="string"||value.data.length>archivePackingLimit*2)
+    throw Error("Unsupported career save section");
+  const json=unpackCareerData(value,legacyCareerSectionCodec),decoded=JSON.parse(json);
+  if(!decoded||typeof decoded!=="object"||Array.isArray(decoded))throw Error("Invalid career save section");
+  if(value.codec===careerSectionCodec)careerSectionCache.set(key,{json,value});
+  return decoded;
+}
+function packCareerSaveSections(save){
+  return {...save,...Object.fromEntries(careerSectionKeys.filter(key=>Object.hasOwn(save,key)).map(key=>[key,packCareerSection(key,save[key])]))};
+}
+function unpackCareerSaveSections(save){
+  const fields=[save?.archive,...careerSectionKeys.map(key=>save?.[key])];
+  const declared=fields.reduce((sum,x)=>sum+(x?.codec&&Number.isFinite(x.size)?x.size:0),0);
+  if(declared>archivePackingLimit*2)throw Error("Career exceeds the supported decoded size");
+  return {...save,...Object.fromEntries(careerSectionKeys.filter(key=>Object.hasOwn(save,key)).map(key=>[key,unpackCareerSection(key,save[key])]))};
 }

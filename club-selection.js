@@ -120,6 +120,7 @@ async function importCareerFile(file) {
       compact.archive=packCareerArchive(save.archive);
       raw=JSON.stringify(compact);
     }
+    raw=JSON.stringify(packCareerSaveSections(JSON.parse(raw)));
     club = save.managedClub ?? originalManagedClub;
     shortlist = readBackupShortlist(wrapped ? data.shortlist : []);
   } catch {

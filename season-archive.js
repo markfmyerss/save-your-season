@@ -22,6 +22,7 @@ function archiveCompletedSeason() {
     return [id, report.date, report.label, events, lineups, ...(report.incidents?.length?[report.incidents]:[])];
   });
   const squad = snapshot.players.filter(player => {
+    if(player.academyPromotedAt&&player.academyPromotedAt>(seasonYear+1)+"-06-30")return false;
     const signing = negotiatedSignings.get(player.id.replace(/^market-signing-/, ""));
     return signing?.year !== seasonYear || signing?.window !== "summer";
   }).map(({id, name}) => ({id, name}));

@@ -652,3 +652,7 @@ body {margin:0;background:transparent}
 .touchline .academy-ratings span{background:var(--panel);border:1px solid var(--line);border-radius:.3rem;padding:.35rem .5rem;font-weight:700;color:var(--accent)}
 .touchline .academy-actions button{flex:1 1 auto}
 .touchline #retirement-notice{margin:0;padding:.5rem .7rem;border:1px solid var(--line);border-radius:.35rem;color:var(--trial-warning)}
+
+.touchline .career-legacy-summary{grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr));gap:.65rem}
+.touchline .review-legacy-stat{display:grid;gap:.25rem;padding:.8rem 1rem;border-top:3px solid var(--accent)}
+.touchline .review-legacy-stat strong{font-size:1.55rem;color:var(--accent)}

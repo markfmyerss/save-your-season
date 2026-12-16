@@ -17,7 +17,15 @@ const europeanCompetitions = {
 };
 const europeanKeys=Object.keys(europeanCompetitions);
 function shiftEuropeanDate(date,weeks){const next=new Date(date+"T00:00:00Z");next.setUTCDate(next.getUTCDate()+weeks*7);return next.toISOString().slice(0,10);}
-for(const config of Object.values(europeanCompetitions))for(const year of [2028,2029])config.dates[year]=Object.fromEntries(Object.entries(config.dates[2027]).map(([stage,dates])=>[stage,dates.map(d=>shiftEuropeanDate(d,52*(year-2027)))]));
+function projectedSeasonDate(date,years,season){
+  if(season<=2029)return shiftEuropeanDate(date,52*years);
+  const source=new Date(date+"T00:00:00Z"),next=new Date(source);
+  next.setUTCFullYear(source.getUTCFullYear()+years);
+  const delta=(source.getUTCDay()-next.getUTCDay()+10)%7-3;
+  next.setUTCDate(next.getUTCDate()+delta);
+  return next.toISOString().slice(0,10);
+}
+for(const config of Object.values(europeanCompetitions))for(let year=2028;year<=2039;year++)config.dates[year]=Object.fromEntries(Object.entries(config.dates[2027]).map(([stage,dates])=>[stage,dates.map(d=>projectedSeasonDate(d,year-2027,year))]));
 const europeanClubData=Object.assign({},...Object.values(europeanCompetitions).map(c=>c.data.clubs));
 const europeanFixtures=opening=>europeanKeys.flatMap(key=>opening[key]?.fixtures??[]);
 const europeanCompetitionOf=state=>state.competition??"champions";
@@ -64,7 +72,7 @@ function nextEuropeanSeasons(ranked) {
     const previous=newChampionsSeason("1900-01-01",key);
     const sourceDates=[...new Set(previous.fixtures.map(r=>r[0]))].sort();
     if(sourceDates.length!==config.nextDates.length)throw Error("European season calendar mismatch: "+key);
-    const dateMap=new Map(sourceDates.map((date,i)=>[date,shiftEuropeanDate(config.nextDates[i],52*(nextYear-2027))]));
+    const dateMap=new Map(sourceDates.map((date,i)=>[date,projectedSeasonDate(config.nextDates[i],nextYear-2027,nextYear)]));
     result[key]={year:nextYear,competition:key,clubs:previous.clubs.map(club=>replacements.get(club)??club),matches:{},ties:{},winner:null,
       fixtures:previous.fixtures.map(([date,home,away,,id])=>championsRow(dateMap.get(date),replacements.get(home)??home,replacements.get(away)??away,"next-"+id,"league",null,0,key))};
   }

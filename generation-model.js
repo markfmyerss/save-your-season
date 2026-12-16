@@ -45,9 +45,9 @@ function youthProspect(seed,club,year,index,homeRegion,quality=.5,positionOverri
   const age=16+Math.floor(generationDraw(identity,"age")*3);
   const birthDate=String(year-age)+"-"+String(1+Math.floor(generationDraw(identity,"month")*6)).padStart(2,"0")+"-"+String(1+Math.floor(generationDraw(identity,"day")*28)).padStart(2,"0");
   // The top tail is deliberately rare even at prestigious academies.
-  const exceptional=generationDraw(identity,"exceptional")<.014+.023*quality;
-  const ability=generationClamp(.63+.16*generationDraw(identity,"ability")+.045*quality+(age-16)*.012+(exceptional?.06:0),.60,.95);
-  const potential=generationClamp(ability+.075+.24*generationDraw(identity,"potential")+.055*quality+(exceptional?.18:0),ability,1.43);
+  const exceptional=generationDraw(identity,"exceptional")<.018+.033*quality;
+  const ability=generationClamp(.645+.17*generationDraw(identity,"ability")+.065*quality+(age-16)*.012+(exceptional?.09:0),.60,.95);
+  const potential=generationClamp(ability+.095+.27*generationDraw(identity,"potential")+.085*quality+(exceptional?.19:0),ability,1.46);
   const round=n=>Math.round(n*1000)/1000;
   return {name,position,primaryPosition,birthDate,nationality:country,academyClub:club,academyYear:year,
     academyAbility:round(ability),academyPotential:round(potential),fictional:true};

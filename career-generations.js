@@ -31,7 +31,7 @@ function seedAcademyDevelopment(player){
 }
 function ensureAcademyIntake(year){
   if(generationState.intakes[year])return false;
-  const roster=managedPlayers(),names=new Set([...roster,...generationState.academy].map(p=>p.name));
+  const roster=managedPlayers(),names=new Set([...snapshot.players,...generationState.academy,...generationState.market.filter(p=>p.originalClub===managedClub)].map(p=>p.name));
   const quality=generationAcademyQuality(managedClub,roster);
   const positions=youthPositionDeficits(roster);
   // An intake is small; a manager always has the opportunity to address a critical goalkeeper gap.
@@ -97,20 +97,20 @@ function advanceGenerationSummer(){
   // Free agents must also eventually leave the active transfer market.
   for(const p of snapshot.players.filter(p=>p.currentClubId===freeAgentClub.id))if(generationRetirementCheck(p,managedClub,year,shares))recordRetirement(p,managedClub,year);
   const clubs=new Set([...standings.keys(),...(seasonOpening.relegated??[]),...historicalPromotionClubs,
-    ...europeanKeys.flatMap(key=>seasonOpening[key]?.clubs??[])].map(marketCanonicalClub));
+    ...europeanKeys.flatMap(key=>seasonOpening[key]?.clubs??[]),...Object.keys(leagueRosters),...marketArchiveClubs.keys(),
+    ...Object.keys(transferMarketState.externalRosters),...Object.values(seasonOpening.cups??{}).flatMap(c=>c.clubs??[])].map(marketCanonicalClub));
   for(const club of clubs){
     if(club===managedClub)continue;
-    const roster=marketCpuRoster(club);
+    const marketRoster=marketCpuRoster(club),roster=marketRoster.length?marketRoster:cupRosterFor(club);
     if(roster.length<11)continue;
     const quality=generationAcademyQuality(club,roster),leaving=roster.filter(p=>generationRetirementCheck(p,club,year,shares));
     for(const p of leaving)recordRetirement(p,club,year);
     const remaining=roster.filter(p=>!generationRetired(p,club));
     const deficits=youthPositionDeficits(remaining);
     // Keep teams competitive, without building bloated squads.
-    const count=Math.min(12,Math.max(leaving.length,deficits.length,Math.min(2,Math.max(0,24-remaining.length))));
+    const count=Math.max(leaving.length,deficits.length,Math.min(2,Math.max(0,24-remaining.length)));
     if(!count&&!leaving.length)continue;
-    const actual=marketExternalRoster(club,true);
-    if(!actual)continue;
+    const actual=marketExternalRoster(club,true)??(transferMarketState.externalRosters[club]=roster.slice());
     actual.splice(0,actual.length,...remaining);
     const names=new Set([...remaining,...generationState.market.filter(p=>p.originalClub===club)].map(p=>p.name));
     const roles=[...deficits,...leaving.map(p=>p.position)];
@@ -147,7 +147,7 @@ function promoteAcademyPlayer(id){
   if(active||running)return false;
   const index=generationState.academy.findIndex(p=>p.id===id);
   if(index<0)return false;
-  const p=generationState.academy[index],record={...p,currentClubId:managedClubId,parentClubId:null};
+  const p=generationState.academy[index],record={...p,currentClubId:managedClubId,parentClubId:null,academyPromotedAt:atEnd&&activeTransferWindow()==="summer"?marketToday():iso(simulationDate)};
   generationState.academy.splice(index,1);snapshot.players.push(record);generationState.market.push(p);seedAcademyDevelopment(p);
   // Promotion populates genuine reserves; it must not overwrite a saved XI.
   const undo=reconcileSavedLineupForRosterChange();

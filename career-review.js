@@ -24,7 +24,7 @@ function reviewSeason(year, table, actual, simulated, historyAvailable) {
     });
   }
   games.sort((a, b) => a.date.localeCompare(b.date));
-  return {year, place:place + 1, record:standings[place], games, actual, historyAvailable};
+  return {year, place:place + 1, record:standings[place], games, actual, historyAvailable,complete:year!==seasonYear||atEnd};
 }
 
 function reviewScore(game) {
@@ -94,6 +94,10 @@ function careerHighlights(seasons, data) {
     }).sort((a, b) => b.contributions - a.contributions || b.played - a.played || a.fee - b.fee
       || a.player.name.localeCompare(b.player.name));
   const signing = signings[0];
+  const mostAppearances=[...appearances.entries()].sort((a,b)=>b[1].length-a[1].length)[0];
+  const names=new Map(seasons.flatMap(s=>s.games.flatMap(g=>(g.players??[]).filter(Boolean).map(p=>[reviewPlayerKey(p.name),p.name]))));
+  const biggestPurchase=[...negotiatedSignings.values()].sort((a,b)=>b.fee-a.fee)[0];
+  const biggestSale=outgoingDeals.filter(d=>d.kind==="sale").sort((a,b)=>b.fee-a.fee)[0];
   return [
     {label:"Top scorer", name:scorer?.name ?? "No goals recorded", note:scorer ? scorer.goals + " goals" : ""},
     {label:"Top assister", name:assister?.name ?? "No assists recorded", note:assister ? assister.assists + " assists" : ""},
@@ -102,6 +106,9 @@ function careerHighlights(seasons, data) {
     {label:"Best victory", name:bestWin ? reviewScore(bestWin) : "No wins recorded",
       note:bestWin ? format({day:"numeric",month:"short",year:"numeric"}).format(new Date(bestWin.date + "T00:00:00Z")) : "",
       game:bestWin},
+    {label:"Most simulated league appearances",name:mostAppearances?names.get(mostAppearances[0])??mostAppearances[0]:"No appearances recorded",note:mostAppearances?mostAppearances[1].length+" apps":""},
+    {label:"Biggest signing",name:biggestPurchase?.player.name??"No signings",note:biggestPurchase?feeLabel(biggestPurchase.fee):""},
+    {label:"Biggest sale",name:biggestSale?.player.name??"No sales",note:biggestSale?budgetLabel(biggestSale.fee):""},
   ];
 }
 
@@ -159,7 +166,8 @@ function reviewMatchList(season) {
 async function renderCareerReview() {
   const seasons=[...historyYears().sort((a,b)=>a-b).map(year=>{
     const archive=archiveForYear(year),table=(historyTable(year)??[]).map(([club,played,wins,draws,losses,gf,ga,points])=>({club,played,wins,draws,losses,gf,ga,points}));
-    return reviewSeason(year,table,archive?.realResults??[],[...archivedReportsFor(year).keys()].map(id=>[id,archivedMatchReport(id,year)]),Boolean(archive));
+    const ownMatches=[...archivedReportsFor(year)].filter(([,match])=>match[4]?.some(([club])=>club===managedClub)||String(match[2]).includes(managedClub));
+    return reviewSeason(year,table,archive?.realResults??[],ownMatches.map(([id])=>[id,archivedMatchReport(id,year)]),Boolean(archive));
   }),reviewSeason(seasonYear,rankedStandings(),seasonRealResults,reports,true)];
   const total = seasons.reduce((combined, {record}) => {
     if (record) for (const key of Object.keys(combined)) combined[key] += record[key];
@@ -167,16 +175,26 @@ async function renderCareerReview() {
   }, {wins:0, draws:0, losses:0, played:0});
   reviewPage.style.setProperty("--review-color", reviewPalette[1]);
   document.querySelector("#review-club").textContent = managedClub + " · " + reviewRecordText(total);
+  document.querySelector("#review-title").textContent=careerComplete()?"Save Your Season Review":"Career history";
+  const seasonTrophies=season=>{
+    const opening=season.year===seasonYear?seasonOpening:archiveForYear(season.year),trophies=[];
+    if(season.complete&&season.place===1)trophies.push(careerLeagueName);
+    for(const cup of Object.values(opening?.cups??{}))if(cup.winner===managedClub)trophies.push(cupConfigs[cup.key]?.label??cup.key);
+    for(const key of europeanKeys)if(opening?.[key]?.winner===managedClub)trophies.push(europeanCompetitions[key].label);
+    return trophies;
+  };
+  const graduates=generationState.market.filter(p=>p.academyClub===managedClub).length;
+  const summary=[["Seasons completed",seasons.filter(s=>s.complete).length+"/"+(finalSeasonYear-2026+1)],["League win percentage",total.played?Math.round(1000*total.wins/total.played)/10+"%":"—"],["Trophies",seasons.reduce((n,x)=>n+seasonTrophies(x).length,0)],["Academy graduates",graduates]];
+  document.querySelector("#review-career-summary").replaceChildren(...summary.map(([label,value])=>{const node=reviewElement("div","","panel review-legacy-stat");node.append(reviewElement("small",label,"source"),reviewElement("strong",String(value)));return node;}));
   document.querySelector("#review-records").replaceChildren(...seasons.map(season => {
     const card = reviewElement("article", "", "panel review-record");
     card.append(reviewElement("h3", careerSeasonLabel(season.year)));
     if (season.record) {
-      card.append(reviewElement("strong", "Finished #" + season.place + " · " + season.record.points + " pts"),
+      card.append(reviewElement("strong", (season.complete?"Finished #":"Current #") + season.place + " · " + season.record.points + " pts"),
         reviewElement("p", reviewRecordText(season.record)),
         reviewElement("p", season.record.gf + " goals for · " + season.record.ga + " against", "source"));
     } else card.append(reviewElement("p", "Final standings unavailable."));
-    const cupState=(season.year===seasonYear?seasonOpening:archiveForYear(season.year))?.cups??{};
-    const trophies=Object.values(cupState).filter(c=>c.winner===managedClub).map(c=>cupConfigs[c.key].label);
+    const trophies=seasonTrophies(season);
     if(trophies.length)card.append(reviewElement("p","🏆 "+trophies.join(" · "),"source"));
     return card;
   }));
@@ -248,35 +266,38 @@ function reviewImage(review, portrait) {
   text("SAVE YOUR SEASON", 64, 130, 38, 952);
   text(managedClub, 64, portrait ? 246 : 218, 80, 952);
   text(reviewRecordText(review.total), 64, portrait ? 302 : 268, 33, 952, 600);
-  const seasonY = portrait ? 360 : 315;
-  for (const [index, season] of review.seasons.entries()) {
-    const cardWidth=(952-24*(review.seasons.length-1))/review.seasons.length;
-    const x = 64 + index * (cardWidth+24);
-    ctx.fillStyle = "#0b1424d9";
-    ctx.fillRect(x, seasonY, cardWidth, 172);
-    ctx.fillStyle = trim;
-    ctx.fillRect(x, seasonY, cardWidth, 4);
-    text(careerSeasonLabel(season.year), x + 22, seasonY + 45, 30, cardWidth-44);
-    if (season.record) {
-      text("Finished #" + season.place + " · " + season.record.points + " pts",
-        x + 22, seasonY + 101, 42, cardWidth-44);
-      text(reviewRecordText(season.record), x + 22, seasonY + 144, 27, cardWidth-44, 500, "#c7d5eb");
-    } else text("Standings unavailable", x + 22, seasonY + 101, 31, cardWidth-44);
+  // Long careers need a grid: the old one-row layout became unreadable.
+  const long=review.seasons.length>4,columns=long?4:Math.max(1,review.seasons.length);
+  const seasonY=portrait?350:296, gap=long?12:24, cardWidth=(952-gap*(columns-1))/columns;
+  const cardHeight=long?(portrait?98:78):172;
+  for(const [index,season] of review.seasons.entries()){
+    const x=64+(index%columns)*(cardWidth+gap),y=seasonY+Math.floor(index/columns)*(cardHeight+gap);
+    ctx.fillStyle="#0b1424d9";ctx.fillRect(x,y,cardWidth,cardHeight);ctx.fillStyle=trim;ctx.fillRect(x,y,cardWidth,4);
+    text(careerSeasonLabel(season.year),x+12,y+(long?29:45),long?23:30,cardWidth-24);
+    if(season.record){
+      text((season.complete?"#":"Now #")+season.place+" · "+season.record.points+" pts",x+12,y+(long?56:101),long?25:42,cardWidth-24);
+      if(!long)text(reviewRecordText(season.record),x+12,y+144,27,cardWidth-24,500,"#c7d5eb");
+    }else text("Unavailable",x+12,y+(long?56:101),long?22:31,cardWidth-24);
   }
-
-  const awardsY = portrait ? 610 : 550;
-  const rowHeight = portrait ? 138 : 103;
-  text("CAREER HIGHLIGHTS", 64, awardsY, 32, 952);
-  for (const [index, award] of review.awards.entries()) {
-    const y = awardsY + 25 + index * rowHeight;
-    ctx.strokeStyle = "#ffffff30";
-    ctx.beginPath();
-    ctx.moveTo(64, y);
-    ctx.lineTo(1016, y);
-    ctx.stroke();
-    text(award.label, 64, y + 38, 25, 214, 600, "#c7d5eb");
-    text(award.name, 290, y + 40, 39, 726);
-    if (award.note) text(award.note, 290, y + 76, 26, 726, 500, "#c7d5eb");
+  const awardsY=long?seasonY+Math.ceil(review.seasons.length/columns)*(cardHeight+gap)+32:portrait?610:550;
+  text("CAREER HIGHLIGHTS",64,awardsY,30,952);
+  const awards=review.awards.slice(0,4);
+  if(long){
+    for(const [index,award] of awards.entries()){
+      const x=64+(index%2)*482,y=awardsY+26+Math.floor(index/2)*(portrait?108:92);
+      ctx.fillStyle="#0b1424aa";ctx.fillRect(x,y,470,portrait?98:82);
+      text(award.label,x+12,y+24,20,446,600,"#c7d5eb");
+      text(award.name,x+12,y+52,29,446);
+      if(award.note)text(award.note,x+12,y+75,19,446,500,"#c7d5eb");
+    }
+  }else{
+    const rowHeight=portrait?138:103;
+    for(const [index,award] of awards.entries()){
+      const y=awardsY+25+index*rowHeight;
+      ctx.strokeStyle="#ffffff30";ctx.beginPath();ctx.moveTo(64,y);ctx.lineTo(1016,y);ctx.stroke();
+      text(award.label,64,y+38,25,214,600,"#c7d5eb");text(award.name,290,y+40,39,726);
+      if(award.note)text(award.note,290,y+76,26,726,500,"#c7d5eb");
+    }
   }
   if (review.incomplete) text("Some older match or player data was unavailable.", 64, height - 58, 23, 680, 500, "#c7d5eb");
   ctx.textAlign = "right";

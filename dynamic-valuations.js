@@ -82,7 +82,11 @@ function applySeasonValuations(){
     const club=p.currentClubId===managedClubId?managedClub:snapshot.clubs.find(c=>c.id===p.currentClubId)?.name;
     if(club&&club!==freeAgentClub.name)addCandidate(p,club,standings.has(club));
   }
-  for(const club of Object.keys(europeanClubData))if(!standings.has(club)){
+  // Every materialized market squad ages, including clubs without simulated
+  // domestic fixtures. Unknown minutes remain unknown (neutral development).
+  const externalClubs=new Set([...Object.keys(europeanClubData),...Object.keys(leagueRosters),
+    ...marketArchiveClubs.keys(),...Object.keys(transferMarketState.externalRosters)].map(marketCanonicalClub));
+  for(const club of externalClubs)if(club!==managedClub&&!standings.has(club)){
     for(const p of marketCpuRoster(club))addCandidate(p,club,false);
   }
   // Use only matches that actually happened in this career; no assumed minutes for real opening results.

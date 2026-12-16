@@ -30,11 +30,13 @@ function otherSquadProfileRecords(club){
   for(const player of marketPlayers){
     if(currentMarketClub(player)!==club)continue;
     profiles.set(valuationKey(player.name),player);
+    if(player.fictional&&player.fitnessIdentityKey)profiles.set("academy:"+player.fitnessIdentityKey,player);
     if(player.transfermarktId)profiles.set("tm:"+player.transfermarktId,player);
   }
   return profiles;
 }
 function otherSquadProfile(player,profiles){
+  if(player.fictional)return profiles.get("academy:"+player.fitnessIdentityKey);
   return (player.transfermarktId&&profiles.get("tm:"+player.transfermarktId))??profiles.get(valuationKey(player.name));
 }
 function renderOtherSquads(requested){

@@ -17,7 +17,7 @@ if (!Object.hasOwn(seasonOpening, "cpuRosters")) {
     && current.matchCount <= seasonOpening.realResults.length ? current : null;
 }
 const seasonYear = seasonOpening.year ?? 2026;
-const finalSeasonYear = 2029;
+const finalSeasonYear = 2039;
 const {opening:januaryOpening, closing:januaryClosing} = winterTransferWindow(seasonYear, isLaLigaCareer);
 const nextSeasonButtons = document.querySelectorAll("[data-next-season]");
 const seasonPlayerValues = new Map(seasonOpening.playerValues ?? simulationPlayerValues);
@@ -998,12 +998,12 @@ async function route() {
   const pages = ["calendar", "table", "champions", "cups", "report", "review", "team-sheet", "squad", "outgoing", "transfers", "offers", "deals", "budgets", "shortlist", "player", "negotiate"];
   const selected = europeanKeys.includes(candidate) ? "champions" : candidate === "squad-moves" ? "squad"
     : candidate === "squad-player" ? "player"
-    : pages.includes(candidate) && (candidate !== "review" || careerComplete()) ? candidate : "calendar";
+    : pages.includes(candidate) ? candidate : "calendar";
   for (const page of pages) {
     document.querySelector("#view-" + page).hidden = page !== selected;
   }
   for (const link of document.querySelectorAll(".nav a")) {
-    const current = candidate === "squad-player" ? "squad" : (selected === "negotiate" || selected === "player" || selected === "shortlist" || selected === "budgets" || selected === "offers" || selected === "deals") ? "transfers" : selected === "report" ? "table" : selected === "outgoing" ? "squad" : selected;
+    const current = candidate === "squad-player" ? "squad" : (selected === "negotiate" || selected === "player" || selected === "shortlist" || selected === "budgets" || selected === "offers" || selected === "deals") ? "transfers" : selected === "report" ? (from==="review"?"review":"table") : selected === "outgoing" ? "squad" : selected;
     if (link.hash === "#" + current) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
   }
@@ -1030,7 +1030,7 @@ async function route() {
   if (selected === "report") {
     const historic = Boolean(archiveForYear(Number(playerId)));
     const back = document.querySelector("#report-back");
-    const fromReview = from === "review" && careerComplete();
+    const fromReview = from === "review";
     back.href = fromReview ? "#review" : historic ? "#table/" + playerId : "#table";
     back.textContent = fromReview ? "Back to career review" : "Back to league table";
     renderReport(historic ? archivedMatchReport(id,Number(playerId)) : reports.get(id) ?? realReports.get(id));
@@ -1292,6 +1292,7 @@ function initializeSeason() {
   const migratedLoans=(seasonYear>2026||atEnd)&&settleStartingLoans();
   if(seasonOpening.loanReturns?.length)syncRealLoanMarketRecords();
   const migratedValuationReview=atEnd&&applySeasonValuations();
+  if(reopenedSummer&&seasonYear===2029)advanceGenerationSummer();
   syncGenerationMarket();renderGenerationNotice();
   if(realisticTransfers()&&activeTransferWindow())runTransferMarket();
   showDate();
