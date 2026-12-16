@@ -441,6 +441,38 @@ for(const row of cupFixtures(seasonOpening).filter(isManagedFixture)){
 let nextManagedFixture;
 let month;
 let running = false;
+let simulationScope=restoredSeason?.simulationScope==="continuous"?"continuous":"next";
+let simulationRunPurpose=null;
+const simulationScopeMenu=document.querySelector("#simulation-scope-menu");
+function renderSimulationControls(){
+  const ready=!atEnd&&!active&&Boolean(nextManagedFixture);
+  const label=running?"Pause":active?"Resume match":ready?"Start match":simulationScope==="continuous"?"Play simulation":"Sim to next match";
+  advance.textContent=label;advance.disabled=atEnd;
+  const scope=document.querySelector("#simulation-scope");
+  scope.hidden=atEnd||Boolean(active&&running);
+  document.querySelector("#simulation-scope-current").textContent=simulationScope==="continuous"?"Continuous":"Until next match";
+  for(const option of simulationScopeMenu.querySelectorAll("[data-scope]")){
+    option.setAttribute("aria-pressed",String(option.dataset.scope===simulationScope));
+    option.disabled=running;
+  }
+  if(running||atEnd||active)simulationScopeMenu.open=false;
+  const notice=document.querySelector("#kickoff-ready");
+  notice.hidden=!ready||running;
+  if(ready&&!running){
+    const f=nextManagedFixture;
+    notice.textContent="Match ready · "+(f.home?managedClub+" vs "+f.opponent:f.opponent+" vs "+managedClub)+" · Start match when ready.";
+  }
+}
+for(const option of simulationScopeMenu.querySelectorAll("[data-scope]"))option.addEventListener("click",()=>{
+  if(running)return;
+  const before=simulationScope;simulationScope=option.dataset.scope;
+  if(lastStoredSeason!==null&&!storeSeason())simulationScope=before;
+  renderSimulationControls();simulationScopeMenu.open=false;simulationScopeMenu.querySelector("summary").focus();
+});
+simulationScopeMenu.addEventListener("keydown",event=>{
+  if(event.key==="Escape"&&simulationScopeMenu.open){event.preventDefault();simulationScopeMenu.open=false;simulationScopeMenu.querySelector("summary").focus();}
+});
+window.addEventListener("click",event=>{if(simulationScopeMenu.open&&!simulationScopeMenu.contains(event.target))simulationScopeMenu.open=false;});
 let timer;
 let active;
 let atEnd = restoredSeason?.clock.atEnd ?? seasonFixtures.length === 0;
@@ -679,6 +711,7 @@ function showDate() {
   updateTransfers();
   renderValuationReview();
   renderFitnessCalendar();
+  renderSimulationControls();
 }
 
 function pause() {
@@ -686,8 +719,8 @@ function pause() {
   running = false;
   tlBroadcastRunState();
   renderMatchManagement();
-  advance.textContent = "Play simulation";
-  advance.disabled = atEnd;
+  simulationRunPurpose=null;
+  renderSimulationControls();
   flushMatchSave();
   renderFitnessSettings();
 }
@@ -740,16 +773,32 @@ function flushMatchSave() {
 
 window.addEventListener("pagehide", flushMatchSave);
 
+function stopAtManagedKickoff(){
+  if(!nextManagedFixture||active)return false;
+  pendingMatchSave=true;
+  selectFixture(nextManagedFixture);
+  pause();
+  return true;
+}
 function tick() {
   if (atEnd) return false;
+  if(simulationRunPurpose==="calendar"&&nextManagedFixture&&!active){stopAtManagedKickoff();return false;}
   const previousMatch = active;
   const previousGoals = active?.events.length;
   const previousSubs = active?.sides.reduce((n,side)=>n+side.subs.length,0);
+  const purpose=simulationRunPurpose;
   const shouldContinue = advanceSeason();
   pendingMatchSave = true;
   if (!active || previousMatch !== active || active.events.length !== previousGoals
       || active.sides.reduce((n,side)=>n+side.subs.length,0)!==previousSubs
       || active.minute % 5 === 0 || matchAtBreak(active)) flushMatchSave();
+  if(purpose==="calendar"&&nextManagedFixture&&!active){
+    stopAtManagedKickoff();return false;
+  }
+  if(purpose==="match"&&previousMatch&&!active){
+    pause();return false;
+  }
+  renderSimulationControls();
   return shouldContinue;
 }
 
@@ -835,7 +884,7 @@ function advanceSeason() {
   const date = iso(simulationDate);
   queueMatchday(date);
   const arrivals=runTransferMarket();
-  if (date === januaryOpening || (arrivals&&transferMarketState.pause)) {
+  if ((date === januaryOpening && simulationRunPurpose!=="continuous") || (arrivals&&transferMarketState.pause)) {
     if(arrivals)document.querySelector("#match-announcement").textContent="New transfer offers have arrived.";
     pause();
     return false;
@@ -854,10 +903,12 @@ function play() {
 
 const lineupDraftWarning=document.querySelector("#lineup-draft-warning");
 function startSimulation(){
+  if(atEnd)return;
   lineupDraftWarning.hidden=true;
+  simulationRunPurpose=simulationScope==="continuous"?"continuous":active||nextManagedFixture?"match":"calendar";
   running=true;
   renderFitnessSettings();
-  advance.textContent="Pause";
+  renderSimulationControls();
   play();
 }
 advance.addEventListener("click",()=>{
@@ -1297,7 +1348,7 @@ function initializeSeason() {
   if(realisticTransfers()&&activeTransferWindow())runTransferMarket();
   showDate();
   if((restoredSeason&&scheduleMigrated)||reopenedAugust||closedSummer||reopenedSummer||migratedValuationReview||migratedLoans||(restoredSeason&&(migratedMarketClock||addedCupsAtStart)))storeSeason();
-  const currentFixture = active?.fixture ?? fixtures.find(fixture => fixture.date === iso(simulationDate) && results.has(fixture.date));
+  const currentFixture = active?.fixture ?? nextManagedFixture ?? fixtures.find(fixture => fixture.date === iso(simulationDate) && results.has(fixture.date));
   if (currentFixture) selectFixture(currentFixture);
   route();
 }

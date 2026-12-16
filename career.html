@@ -435,7 +435,7 @@ button.club-day::before{content:"";position:absolute;inset:0 0 0 40%;z-index:-1;
 #profile-development[hidden]{display:none}
 @media(max-width:500px){#profile-development{grid-template-columns:1fr}}
 </style>
-<link rel="stylesheet" href="touchline.css?v=12">
+<link rel="stylesheet" href="touchline.css?v=13">
 <body class="career-ui">
 <div class="site-backdrop career-backdrop" aria-hidden="true"></div>
 <div class="career-chrome"><div class="chrome"><a class="brand" href="./"><span class="trial-brand-first">Save Your</span> <span class="trial-brand-second">Season</span></a>
@@ -447,21 +447,23 @@ button.club-day::before{content:"";position:absolute;inset:0 0 0 40%;z-index:-1;
 <div class="panel calendar-control">
 <div class="calendar-control-head">
 <div><h2 id="calendar-title">Season calendar</h2><p id="state" role="status"></p></div>
-<div class="calendar-control-actions"><div class="simulation-pace" id="simulation-pace">
+<div class="calendar-control-actions"><div class="simulation-pace simulation-scope" id="simulation-scope">
+<details id="simulation-scope-menu" class="market-filter-menu"><summary aria-labelledby="simulation-scope-label simulation-scope-current"><span id="simulation-scope-label">Simulate</span><span id="simulation-scope-current">Until next match</span></summary><div class="market-filter-options"><button type="button" data-scope="next" aria-pressed="true">Until next match</button><button type="button" data-scope="continuous" aria-pressed="false">Continuous</button></div></details>
+</div><div class="simulation-pace" id="simulation-pace">
 <select id="match-speed" hidden><option value="live">Live</option><option value="fast">Fast</option></select>
 <details id="match-speed-menu" class="market-filter-menu">
 <summary aria-labelledby="match-speed-label match-speed-current"><span id="match-speed-label">Match speed</span><span id="match-speed-current">Live</span></summary>
 <div class="market-filter-options">
 <button type="button" data-value="live" aria-pressed="true">Live</button>
 <button type="button" data-value="fast" aria-pressed="false">Fast</button>
-</div></details></div><button class="primary" type="button" id="advance">Play simulation</button>
+</div></details></div><button class="primary" type="button" id="advance">Sim to next match</button>
 <a class="button primary" id="review-link" href="#review" hidden>Save Your Season Review</a>
 <a class="button" id="window-link" href="#transfers" hidden>Open transfer window</a>
 <button class="primary" type="button" id="calendar-summer-advance" hidden>Advance 3 days</button>
 <button type="button" id="calendar-finish-summer" data-next-season hidden>Finish summer</button>
 </div>
 </div>
-<div id="lineup-draft-warning" class="lineup-draft-warning stack" role="status" hidden><strong>Unsaved lineup changes</strong><p>Choose whether to apply your team sheet before the next kick-off.</p><div class="season-save-actions"><button class="primary" type="button" id="lineup-save-continue">Save lineup &amp; continue</button><button type="button" id="lineup-discard-continue">Use last saved lineup</button></div></div>
+<p id="kickoff-ready" class="kickoff-ready" role="status" hidden></p><div id="lineup-draft-warning" class="lineup-draft-warning stack" role="status" hidden><strong>Unsaved lineup changes</strong><p>Choose whether to apply your team sheet before the next kick-off.</p><div class="season-save-actions"><button class="primary" type="button" id="lineup-save-continue">Save lineup &amp; continue</button><button type="button" id="lineup-discard-continue">Use last saved lineup</button></div></div>
 <div id="summer-calendar-panel" class="summer-calendar-panel" hidden><p id="retirement-notice" class="source" hidden></p>
 <div class="summer-calendar-info"><span><small>Transfer budget</small><strong id="summer-calendar-budget"></strong></span><span><small>Offers awaiting decision</small><strong id="summer-calendar-offers">0</strong></span><span><small>Completed moves</small><strong id="summer-calendar-moves">0</strong></span></div>
 <div class="summer-calendar-progress"><p id="summer-calendar-progress-label"></p><progress id="summer-calendar-progress" value="0" max="1" aria-label="Summer transfer window progress"></progress></div>
@@ -802,7 +804,7 @@ const europeanScouting = [];
 <script src="la-liga-branding.js?v=1"></script>
 <script src="career-archive-codec.js?v=3"></script>
 <script src="career-clubs.js?v=6"></script>
-<script src="season-save.js?v=25"></script>
+<script src="season-save.js?v=26"></script>
 <script src="la-liga-data.js?v=1"></script>
 <script src="la-liga-career-data.js?v=4"></script>
 <script src="la-liga-promotion-rosters.js?v=1"></script>
@@ -830,7 +832,7 @@ const europeanScouting = [];
 <script src="knockout-bracket.js?v=1"></script>
 <script src="fixture-scheduler.js?v=1"></script>
 <script src="touchline-ui.js?v=3"></script>
-<script src="calendar.js?v=79"></script>
+<script src="calendar.js?v=80"></script>
 <script src="market-u21-exclusions.js?v=1"></script>
 <script src="transfer-history.js?v=10"></script>
 <script src="premier-starting-loans.js?v=1"></script>

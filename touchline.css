@@ -656,3 +656,9 @@ body {margin:0;background:transparent}
 .touchline .career-legacy-summary{grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr));gap:.65rem}
 .touchline .review-legacy-stat{display:grid;gap:.25rem;padding:.8rem 1rem;border-top:3px solid var(--accent)}
 .touchline .review-legacy-stat strong{font-size:1.55rem;color:var(--accent)}
+
+.touchline .simulation-scope{min-width:10.25rem}
+.touchline .simulation-scope #simulation-scope-label{font-size:.8rem;color:var(--muted)}
+.touchline .simulation-scope #simulation-scope-current{font-weight:700}
+.touchline .kickoff-ready:not([hidden]){grid-column:1/-1;padding:.65rem .8rem;margin:0;border:1px solid color-mix(in srgb,var(--accent) 40%,var(--line));border-left:3px solid var(--accent);border-radius:.35rem;background:var(--trial-raised);color:var(--accent);font-weight:700;font-size:.88rem}
+@media(max-width:540px){.touchline .simulation-scope{min-width:0}.touchline .simulation-scope summary{white-space:normal}}
