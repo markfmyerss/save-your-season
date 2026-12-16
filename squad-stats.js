@@ -70,7 +70,7 @@ function simulatedSquadPerformance(squad,archive=null){
   const names=new Map(squad.map(p=>[statsNameKey(p.name),p.id]));
   const identity=p=>p&&(ids.get(p.id)??names.get(statsNameKey(p.name)));
   const matches=archive?(archive.matches??[]).map(m=>({
-    label:m[2],events:archivedMatchEvents(m,archive),incidents:m[5]??[],
+    label:m[2],analysis:m[6],events:archivedMatchEvents(m,archive),incidents:m[5]??[],
     lineups:(m[4]??[]).map(([club,lineup])=>[club,lineup.map(i=>archivedPlayer(i,archive))]),
     teamSheets:Object.fromEntries((m[4]??[]).map(([club,,,subs])=>[club,{subs:(subs??[]).map(([incoming,outgoing,minute])=>({in:archivedPlayer(incoming,archive),out:archivedPlayer(outgoing,archive),minute}))}]))
   })):reports.values();
@@ -106,15 +106,16 @@ function simulatedSquadPerformance(squad,archive=null){
     let margin=null,conceded=null;
     const score=report.scoreline??(()=>{const m=/^(.*?) (\d+)–(\d+) (.+)$/.exec(report.label??"");return m?[m[1],m[4],Number(m[2]),Number(m[3])]:null;})();
     if(score){const [home,away,hg,ag]=score;if(home===managedClub){margin=hg-ag;conceded=ag;}else if(away===managedClub){margin=ag-hg;conceded=hg;}}
+    const recorded=report.analysis?.ratings?.[report.analysis.clubs.indexOf(managedClub)];
+    const grades=new Map(recorded?.map(([name,grade])=>[name,grade]));
     for(const [id,p] of minutesByPlayer){
       const row=rows.get(id),played=Math.max(0,p.end-p.start);
       // A player substituted on at 90 still made an appearance.
       row.apps++;row.starts+=Number(p.starter);row.minutes+=played;
       row.simGoals+=p.goals;row.simAssists+=p.assists;row.yellows+=p.yellows;row.reds+=p.reds;
       const cleanSheet=conceded===0&&played>=60;row.cleanSheets+=Number(cleanSheet);
-      if(played>=10){
-        const result=margin==null?0:margin>0?.23:margin<0?-.16:0;
-        const estimate=Math.max(3,Math.min(10,6.4+result+.7*p.goals+.45*p.assists+(cleanSheet?.20:0)-.18*p.yellows-1.15*p.reds));
+      const estimate=grades.get(p.player.name)??(played>=10?performanceRating(p,margin,cleanSheet):null);
+      if(estimate!=null){
         row.ratingSum+=estimate;row.ratingCount++;
       }
     }

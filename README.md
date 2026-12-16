@@ -16,6 +16,14 @@ Open Squad → Other clubs or select a club in the league table to inspect its c
 
 The Academy tab provides four fictional scouting prospects per annual intake, with estimated current ability and future potential. Prospects develop in the academy or may be promoted to the senior squad. At the beginning of subsequent summer windows, older players may retire based on age, position, minutes and contract circumstances. Tracked CPU clubs replenish depleted positions with fictional prospects, and inactive foreign-league players develop on neutral age-based assumptions rather than invented match statistics. Future academy intakes are calibrated to keep long-term squad quality competitive. CPU recruitment now evaluates position-specific first-team quality, credible cover, succession needs and youth upside against each club’s current squad standard. Established players may move to higher-level clubs at a premium when appropriate; budgets, rivalry safeguards and transfer-volume rules still apply. Existing historical records remain intact.
 
+### Matchday
+
+**Until next match** pauses at a briefing with the predicted lineups, recent tracked results, last meetings, fitness and availability warnings. The 90-minute forecast estimates the outcome at kickoff strength. It excludes later changes, extra time and shootouts. **Continuous** skips the pause.
+
+During play, each simulated shot has a conversion probability. These sum to expected goals (xG). Possession, corners and fouls are simulated estimates. Completed matches for your club show both teams’ ratings, player of the match and a tactical review. New managed league reports also keep these details in season history. Old results and games already in progress retain their original records.
+
+Computer managers have stable playing preferences that adapt to the matchup, league record, score, dismissals and aggregate leads. They use these even when your instructions are Balanced and when playing each other. These are simulated styles, independent of real-world manager changes. Run `node verify-matchday.mjs` to check tactical responses and scoring calibration.
+
 The Team Sheet includes optional saved tactical instructions for mentality, pressing, build-up, defensive line and attacking width. Balanced is neutral; other choices have bounded attacking/defensive trade-offs and possible opponent counters. Pause a live match to apply match-only tactics, change formation or make substitutions from the available bench. Automatic substitutions remain the default.
 
 Squad Stats separates complete available league goals/assists from simulated league appearances, starts, minutes, per-90 contributions, clean sheets, cards, and estimated match ratings for the managed club. Player profiles list recorded performance by season.

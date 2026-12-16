@@ -50,7 +50,9 @@ function manualMatchTactics(side,formation,values){
     side.onPitch=selected.lineup;side.roles=roles;side.formation=formation;
   }
   refreshManagedMatchMeans();
-  addMatchCommentary(active,"tactics",managedClub+" change their instructions to "+formation+" · "+tacticsSummary(side.tactics)+".");
+  const change=managedClub+" change their instructions to "+formation+" · "+tacticsSummary(side.tactics)+".";
+  active.changes?.push([matchClockMinute(active),change]);
+  addMatchCommentary(active,"tactics",change);
   managementCommit("Match instructions applied. Your saved tactics are unchanged.");
   return true;
 }

@@ -518,11 +518,11 @@ function makeMatchSubstitutions(side, minute, limit, goalDiff, maximum=5) {
   }
   return changes;
 }
-function automaticSubstitutions(side, opponent, minute) {
+function automaticSubstitutions(side, opponent, minute, aggregateLead=0) {
   if(!side.roles?.length||!side.bench?.length||side.subs.length>=5||minute<49||minute>89||new Set(side.subs.map(s=>s.minute)).size>=3)return [];
   const plan=side.subPlan??=newSubstitutionPlan(side,minute);
   if(plan.next>=plan.minutes.length)return [];
-  const differential=side.goals-opponent.goals;
+  const differential=side.goals-opponent.goals+aggregateLead;
   const opportunity=plan.minutes[plan.next]-(differential<0?4:0);
   if(minute<opportunity)return [];
   const last=plan.next===plan.minutes.length-1;

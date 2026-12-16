@@ -33,18 +33,6 @@ function tacticalGoalMeans(means,home,away){
   const a=tacticalFactors(home,away),b=tacticalFactors(away,home);
   return [bounded(means[0]*a.attack*b.exposure,.15,4.2),bounded(means[1]*b.attack*a.exposure,.15,4.2)];
 }
-function oppositionTactics(ownPlan,opponentPlan){
-  if(tacticsAreNeutral(careerTactics))return neutralTactics();
-  const own=ownPlan.attack/ownPlan.defence,other=opponentPlan.attack/opponentPlan.defence;
-  if(own<other*.90)return normalizeTactics({mentality:"Defensive",press:"Low block",style:"Counterattack",line:"Deep line"});
-  if(own>other*1.15)return normalizeTactics({mentality:"Attacking",press:"High press",style:"Possession",line:"High line"});
-  return normalizeTactics({style:"Balanced"});
-}
-function matchTacticsForPlans(clubs,plans){
-  const index=clubs.indexOf(managedClub);
-  if(index<0)return plans.map(()=>neutralTactics());
-  return plans.map((plan,i)=>i===index?{...careerTactics}:oppositionTactics(plan,plans[index]));
-}
 function tacticsSummary(value){
   const active=Object.values(normalizeTactics(value)).filter(v=>v!=="Balanced");
   return active.length?active.join(" · "):"Balanced";
