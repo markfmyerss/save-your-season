@@ -32,6 +32,13 @@ Optional injuries and discipline run in Balanced, Realistic, or Off mode from Ca
 
 Use **My Saves** to resume a career. Saves are stored in the browser where you created them. Export a career as a JSON backup (including its shortlist), then import the file on another browser or device. Imports create a separate career and never overwrite an existing save. Large save sections and completed-season history are stored losslessly in a compact format, with integrity checks. Existing saves and older JSON backups remain supported and automatically migrate when saved. Browser storage limits still apply, especially with multiple long careers on one device.
 
+
+### Player development and opening ratings
+
+New careers use independent simulation estimates based on club context, available selection information and a bounded secondary valuation signal. A small set of independently authored scouting assessments addresses established standout players. The opening model is separate from the career attribute, progression, aging and potential systems.
+
+Optional local custom ratings: choose a CSV or JSON file on the club selection screen. CSV fields are club,name,birthDate,position,overall; JSON is an array of objects with the same fields. OVR must be 1–99, date YYYY-MM-DD, and position GK/DEF/MID/FWD (common specific roles also accepted). Matched ratings take precedence, and unmatched players keep independent defaults. Import only data you have permission to use. No file is uploaded or distributed by the site. The selected ratings persist in that career's local save and backups; existing careers are unchanged.
+
 ## How the site stays up to date
 
 GitHub Actions checks Premier League and La Liga fixtures and results on hourly schedules. If the Premier League feed has a score but still marks the match unfinished, the importer checks ESPN for a matching final. The run summary shows the latest final and flags scored fixtures that remain unconfirmed four hours after kickoff. GitHub can start scheduled jobs late.

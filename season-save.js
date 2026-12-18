@@ -70,6 +70,7 @@ function storeSeason(rollover = {}) {
       generations:generationState,
     }));
     localStorage.setItem(seasonSaveKey, save);
+    if(typeof clearOpeningRatingDraft==="function")clearOpeningRatingDraft();
   } catch {
     showSeasonSaveError("This career could not be saved. Check available browser storage in My Saves.");
     return false;

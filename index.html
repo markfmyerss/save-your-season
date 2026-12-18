@@ -35,9 +35,11 @@
 <script defer src="scouting/home-kit-themes.js?v=1"></script>
 <script defer src="la-liga-branding.js?v=1"></script>
 <script defer src="career-archive-codec.js?v=3"></script>
-<script defer src="career-clubs.js?v=6"></script>
-<script defer src="club-selection.js?v=7"></script>
-<link rel="stylesheet" href="touchline.css?v=13">
+<script defer src="career-skill-save.js?v=1"></script>
+<script defer src="public-rating-input.js?v=1"></script>
+<script defer src="career-clubs.js?v=9"></script>
+<script defer src="club-selection.js?v=8"></script>
+<link rel="stylesheet" href="touchline.css?v=16">
 </head>
 <body>
 <div class="site-backdrop home-backdrop" aria-hidden="true"></div>
@@ -62,6 +64,7 @@
       <button type="button" data-league="premier" aria-pressed="true">Premier League</button>
       <button type="button" data-league="laliga" aria-pressed="false">La Liga</button>
     </div>
+    <details class="ratings-import"><summary>Optional · Import custom starting ratings</summary><p>Start with independent simulation ratings or load your own CSV or JSON file. Only new careers are affected; the file stays in this browser.</p><div class="ratings-import-actions"><button id="custom-ratings-choose" type="button" class="saves-button">Choose ratings file</button><input id="custom-ratings-file" type="file" accept=".csv,.json,text/csv,application/json" hidden><button id="custom-ratings-clear" type="button" class="saves-button" hidden>Use default ratings</button></div><p id="custom-ratings-feedback" role="status">CSV columns: club,name,birthDate,position,overall. Birth date uses YYYY-MM-DD.</p></details>
     <p id="career-feedback" class="feedback" role="status"></p>
     <div id="club-grid" class="club-grid"></div>
     <noscript><p>Enable JavaScript to choose a club and start a career.</p></noscript>

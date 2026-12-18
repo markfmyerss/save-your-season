@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import vm from "node:vm";
-const ctx=vm.createContext({restoredSeason:null,seasonYear:2026});
+const ctx=vm.createContext({restoredSeason:null,seasonYear:2026,readOpeningRatingDraft:()=>[]});
 vm.runInContext(fs.readFileSync(new URL("./player-development.js",import.meta.url),"utf8")+
   "\nthis.api={initialDevelopmentAbility,initialDevelopmentPotential,developmentSeasonStep,developmentDisplay};",ctx);
 const {initialDevelopmentAbility,initialDevelopmentPotential,developmentSeasonStep,developmentDisplay}=ctx.api;

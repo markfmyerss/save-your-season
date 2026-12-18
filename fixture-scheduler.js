@@ -38,7 +38,12 @@ function scheduleCareerFixtures({league, european, cups, realResults, current, o
     // permanent or compounding drift when a previous conflict disappears.
     const known = Object.hasOwn(origins,key);
     origins[key] ??= row[0];
-    if ((fixtureDayNumber(row[0]) <= today && (!newDraw || known)) || isCompleted(row)) book(row,fixtureDayNumber(row[0]));
+    const completed=isCompleted(row);
+    // League rows include prior played fixtures, but continental and cup
+    // rows have explicit completion records. Move genuinely unresolved
+    // past competition fixtures so a late live start cannot skip a round.
+    const overdueCompetition=row[3]!=null&&fixtureDayNumber(row[0])<today&&!completed;
+    if ((!overdueCompetition&&fixtureDayNumber(row[0]) <= today && (!newDraw || known)) || completed) book(row,fixtureDayNumber(row[0]));
     else movable.push({...entry,key});
   }
   movable.sort((a,b) => a.priority-b.priority || origins[a.key].localeCompare(origins[b.key]) || a.key.localeCompare(b.key));

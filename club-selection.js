@@ -4,6 +4,17 @@ const savesDialog = document.querySelector("#saves-dialog");
 const savesList = document.querySelector("#saves-list");
 const savesFeedback = document.querySelector("#saves-feedback");
 let enteringCareer = false;
+let selectedCustomRatings=[];
+const ratingInput=document.querySelector("#custom-ratings-file"),ratingClear=document.querySelector("#custom-ratings-clear"),ratingFeedback=document.querySelector("#custom-ratings-feedback");
+let ratingReading=false;
+document.querySelector("#custom-ratings-choose").addEventListener("click",()=>ratingInput.click());
+ratingInput.addEventListener("change",async()=>{
+ const file=ratingInput.files?.[0];if(!file)return;ratingReading=true;ratingFeedback.textContent="Checking ratings…";
+ try{if(file.size>2_000_000)throw Error("Ratings file is too large");selectedCustomRatings=parseCustomRatingText(await file.text());ratingFeedback.textContent=selectedCustomRatings.length+" ratings ready. Unmatched players use default ratings.";ratingClear.hidden=false;}
+ catch(error){selectedCustomRatings=[];ratingClear.hidden=true;ratingFeedback.textContent="File not loaded. "+error.message;ratingInput.value="";}
+ finally{ratingReading=false;}
+});
+ratingClear.addEventListener("click",()=>{selectedCustomRatings=[];ratingInput.value="";ratingClear.hidden=true;ratingFeedback.textContent="Default independent ratings selected.";});
 
 function resetClubSelection() {
   enteringCareer = false;
@@ -13,12 +24,15 @@ function resetClubSelection() {
 }
 
 function startCareer(club, card) {
-  if (enteringCareer) return;
+  if (enteringCareer || ratingReading) return;
+  const id=crypto.randomUUID();
+  try{if(selectedCustomRatings.length)sessionStorage.setItem(customRatingKey(id),JSON.stringify(selectedCustomRatings));}
+  catch{careerFeedback.textContent="Could not prepare the local ratings file. Please free some browser storage or use default ratings.";return;}
   enteringCareer = true;
   card.setAttribute("data-selected", "");
   clubGrid.setAttribute("aria-busy", "true");
   careerFeedback.textContent = "Opening " + club + "…";
-  location.assign(careerUrl(crypto.randomUUID(), club));
+  location.assign(careerUrl(id, club));
 }
 
 function readCareers() {

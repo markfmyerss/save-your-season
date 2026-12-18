@@ -484,7 +484,9 @@ function renderMarketProfile() {
   const playerAvailability=ownedPlayer&&availabilityCondition(ownedPlayer,managedClub,nextAvailabilityCompetition());
   const availabilityNode=document.querySelector("#profile-availability");
   availabilityNode.hidden=!playerAvailability;availabilityNode.textContent=playerAvailability?playerAvailability.label+" · "+playerAvailability.detail:"";
-  renderDevelopmentProfile(ownedPlayer??marketAbilityRecord(player,club??managedClub),club??managedClub);
+  const profilePlayer=ownedPlayer??marketAbilityRecord(player,club??managedClub);
+  renderDevelopmentProfile(profilePlayer,club??managedClub);
+  renderScoutingPanel(profilePlayer,club??managedClub);
   const canMove = ownedPlayer && activeTransferWindow();
   moveActions.hidden = !canMove;
   moveActions.replaceChildren(...(canMove ? [squadMoveActions(ownedPlayer)] : []));

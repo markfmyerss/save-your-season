@@ -53,19 +53,20 @@ function historicalWeight(played, reference, current, maximum = 0.65) {
   return maximum * played / (played + 14) * (0.3 + 0.7 * retained / 11);
 }
 
-function createMatchModel(table, references, {historicalMaximum = 0.65} = {}) {
+function createMatchModel(table, references, {historicalMaximum = 0.65, goalMeanAnchor = null} = {}) {
   const matches = table.reduce((sum, row) => sum + row[1], 0);
   const goals = table.reduce((sum, row) => sum + row[5], 0);
-  const goalMean = goals > 0 && matches > 0 ? goals / matches : 1.4;
+  const historicalGoalMean = goals > 0 && matches > 0 ? goals / matches : 1.4;
+  const goalMean = Number.isFinite(goalMeanAnchor)&&goalMeanAnchor>0?goalMeanAnchor:historicalGoalMean;
   const baselines = Object.values(references);
   const attackMean = baselines.reduce((sum, plan) => sum + plan.attack, 0) / baselines.length || 1;
   const defenceMean = baselines.reduce((sum, plan) => sum + plan.defence, 0) / baselines.length || 1;
   const history = new Map(table.map(([club, played, , , , gf, ga]) => [club, {played, gf, ga}]));
-  return {goalMean, attackMean, defenceMean, history, references, historicalMaximum};
+  return {goalMean, historicalGoalMean, attackMean, defenceMean, history, references, historicalMaximum};
 }
 
 function matchTeamStrength(model, club, plan) {
-  const {goalMean, attackMean, defenceMean, references, history} = model;
+  const {goalMean, historicalGoalMean=goalMean, attackMean, defenceMean, references, history} = model;
   // Ratings describe the current lineup. The previous record contributes only what those players' ratings did not explain.
   const attack = (plan.attack / attackMean) ** matchQualityPower;
   const exposure = (plan.defence / defenceMean) ** matchQualityPower;
@@ -73,8 +74,8 @@ function matchTeamStrength(model, club, plan) {
   const reference = references[club];
   const weight = historicalWeight(old?.played, reference, plan, model.historicalMaximum);
   if (!weight) return {attack, exposure};
-  const oldAttack = goalMean * (reference.attack / attackMean) ** matchQualityPower;
-  const oldExposure = goalMean * (reference.defence / defenceMean) ** matchQualityPower;
+  const oldAttack = historicalGoalMean * (reference.attack / attackMean) ** matchQualityPower;
+  const oldExposure = historicalGoalMean * (reference.defence / defenceMean) ** matchQualityPower;
   return {
     attack:attack * bounded(old.gf / old.played / oldAttack, 0.5, 1.9) ** weight,
     exposure:exposure * bounded(old.ga / old.played / oldExposure, 0.5, 1.9) ** weight,

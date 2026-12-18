@@ -728,3 +728,15 @@ body {margin:0;background:transparent}
 @media(max-width:410px){
   .md-stats{grid-template-columns:1fr;gap:.35rem}
 }
+
+.touchline .potential-tier{display:inline-flex;align-items:center;padding:.28rem .48rem;border:1px solid var(--line);border-radius:.3rem;font-weight:700;font-size:.79rem;line-height:1.3;color:#b9cfc3;background:#1a3027;white-space:normal}
+.touchline .potential-tier[data-tier=generational]{color:#f6d785;border-color:#c4a45c;background:#3b3220}
+.touchline .potential-tier[data-tier=world-class]{color:#bce96d;border-color:#658849;background:#263a22}
+.touchline .potential-tier[data-tier=starter]{color:#a7d6ee;border-color:#527e94;background:#213640}
+.touchline .potential-tier[data-tier=rotation]{color:#bed1c5;background:#22362e}
+.touchline .potential-tier[data-tier=reserve]{color:#9fb3a9;background:#1e2d27}
+.touchline #profile-potential .potential-tier{margin-left:.25rem;vertical-align:middle}
+.touchline .academy-ratings{display:grid;grid-template-columns:auto minmax(0,1fr);justify-items:start;align-items:start;gap:.4rem}
+.touchline .academy-ratings .potential-tier{grid-column:2}
+
+.ratings-import{margin:0 0 .85rem;padding:.65rem .8rem;border:1px solid #355348;border-radius:.5rem;background:#172b24;color:#b3cabc;font-size:.86rem}.ratings-import summary{cursor:pointer;font-weight:700;color:#bce96d}.ratings-import p{margin:.55rem 0}.ratings-import-actions{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}.ratings-import-actions label{cursor:pointer}

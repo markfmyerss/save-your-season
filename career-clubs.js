@@ -95,5 +95,13 @@ function parseSeasonSave(raw) {
   }
   if(save.archive!==undefined)save.archive=unpackCareerArchive(save.archive);
   save.league=expandCareerLeague(league);
+  if(save.development?.customRatings!==undefined){
+    if(!Array.isArray(save.development.customRatings))throw Error("Invalid custom ratings");
+    if(save.development.customRatings.length)save.development.customRatings=validateCustomRatings(save.development.customRatings);
+  }
+  if(save.development?.skillProfileCodec!==undefined){
+    save.development.skillProfiles=unpackSkillProfiles(save.development.skillProfiles,save.development.skillProfileCodec);
+    delete save.development.skillProfileCodec;
+  }
   return save;
 }

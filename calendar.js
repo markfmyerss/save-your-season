@@ -1,3 +1,34 @@
+// Career-native scorer and assist weights. No external player-record table.
+// Only distribute goals which have already occurred; never change team odds.
+const goalAttributionCache=new Map();
+function attributionSkillFactor(attributes,overall,kind){
+  if(!attributes||!Number.isFinite(overall))return 1;
+  const weights=kind==="scorer"
+    ?{finishing:.55,composure:.20,heading:.15,pace:.10}
+    :{vision:.38,passing:.35,crossing:.15,dribbling:.12};
+  if(!Object.keys(weights).every(k=>Number.isFinite(attributes[k])))return 1;
+  const score=Object.entries(weights).reduce((sum,[k,w])=>sum+attributes[k]*w,0);
+  // Overall and position already count in goalEvent. Use relative skill strength
+  // rather than multiplying by raw ability a second time.
+  const reference=overall<=80?overall:80+(overall-80)*.6;
+  return Math.max(.75,Math.min(1.25,1+(score-reference)/100));
+}
+function careerGoalAttribution(player,club,role,kind){
+  if(!role||role==="GK"||!player?.name||player.position==="GK")return 1;
+  // Player development is initialized by the time a managed or CPU match runs.
+  const identity=developmentIdentity(player,club),entry=developmentEntry(player,club);
+  if(!entry)return 1;
+  const stored=careerDevelopmentState.skillProfiles[identity];
+  let saved=goalAttributionCache.get(identity);
+  if(!saved||saved.ability!==entry[0]||saved.potential!==entry[1]||saved.position!==player.position||saved.stored!==stored){
+    const age=calculatePlayerAge(valuationBirthDate(player,club),iso(simulationDate));
+    const state=trialSkillPath(player,club,entry,age),overall=careerSkillModel.interpolateCurve(entry[0],trialDevelopmentCurve(player.position));
+    saved={ability:entry[0],potential:entry[1],position:player.position,stored,scorer:attributionSkillFactor(state.attributes,overall,"scorer"),assist:attributionSkillFactor(state.attributes,overall,"assist")};
+    goalAttributionCache.set(identity,saved);
+  }
+  return saved[kind]??1;
+}
+
 const leagueToday = new Intl.DateTimeFormat("en-CA", {
   timeZone:isLaLigaCareer ? "Europe/Madrid" : "Europe/London", year:"numeric", month:"2-digit", day:"2-digit",
 }).format(new Date());
@@ -226,7 +257,15 @@ function initializeMatchModel() {
     references[club] = referenceLineup(cpuMatchPlan(club, roster));
   }
   seasonOpening.lineupReferences = references;
+  // Keep league scoring calibrated to real opening results across seasons.
+  // Historical team residuals still use their own season's observed mean.
+  if(!Number.isFinite(seasonOpening.goalMeanAnchor)||seasonOpening.goalMeanAnchor<=0){
+    const observed=seasonYear===2026?seasonTable:careerLeagueData.table;
+    const games=observed.reduce((sum,row)=>sum+row[1],0),goals=observed.reduce((sum,row)=>sum+row[5],0);
+    seasonOpening.goalMeanAnchor=games>0&&goals>0?goals/games:1.4;
+  }
   matchModel = createMatchModel(seasonOpening.ratingTable ?? seasonTable, references, {
+    goalMeanAnchor:seasonOpening.goalMeanAnchor,
     // Real opening results are useful evidence. Subsequent simulated results
     // contain more random noise and must not outweigh the current squad.
     historicalMaximum: seasonOpening.ratingTable ? 0.40 : 0.65,
@@ -399,9 +438,9 @@ function goalEvent(team, lineup, minute, roles) {
     ? matchRoleWeights[roles[index]][field] * playerImpact(player, team) ** 2
       * (player.position === "GK" ? 0 : 1 - 0.2 * playerRoleFit(player, team, roles[index]))
     : legacy[player.position] ?? 0;
-  const scorer = pickPlayer(lineup, (player, index) => weight(player, index, 2, scoringWeights));
+  const scorer = pickPlayer(lineup, (player, index) => weight(player, index, 2, scoringWeights) * careerGoalAttribution(player, team, roles?.[index], "scorer"));
   const assist = scorer && Math.random() < 0.75
-    ? pickPlayer(lineup, (player, index) => player === scorer ? 0 : weight(player, index, 3, assistWeights)) : null;
+    ? pickPlayer(lineup, (player, index) => player === scorer ? 0 : weight(player, index, 3, assistWeights) * careerGoalAttribution(player, team, roles?.[index], "assist")) : null;
   return {team, scorer, assist, minute};
 }
 

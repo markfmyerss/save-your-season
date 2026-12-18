@@ -1,3 +1,185 @@
+// Formation-aware CPU recruitment. Financial and deal-level eligibility are
+// enforced separately by the existing transfer engine.
+const recruitBound=(n,lo=0,hi=1)=>Math.max(lo,Math.min(hi,n));
+const validRoleQuality=(row,role)=>Number.isFinite(row?.quality?.[role])?row.quality[role]:null;
+
+// Maximum-weight rectangular assignment. A dummy player permits open slots.
+// Filling a compatible slot takes priority over maximizing quality; no player
+// can count as cover for two slots at once.
+function assignRecruitmentCover(roles,rows){
+  const n=roles.length,m=rows.length+n;
+  if(!n)return [];
+  const u=new Float64Array(n+1),v=new Float64Array(m+1);
+  const p=new Int32Array(m+1),way=new Int32Array(m+1);
+  const cost=(i,j)=>{
+    if(j>rows.length)return 0;
+    const q=validRoleQuality(rows[j-1],roles[i-1]);
+    return q==null?1:-(1000+q);
+  };
+  for(let i=1;i<=n;i++){
+    p[0]=i;let j0=0;
+    const min=new Float64Array(m+1).fill(Infinity),used=new Uint8Array(m+1);
+    do{
+      used[j0]=1;
+      const i0=p[j0];let delta=Infinity,j1=0;
+      for(let j=1;j<=m;j++)if(!used[j]){
+        const cur=cost(i0,j)-u[i0]-v[j];
+        if(cur<min[j]){min[j]=cur;way[j]=j0;}
+        if(min[j]<delta){delta=min[j];j1=j;}
+      }
+      for(let j=0;j<=m;j++)if(used[j]){u[p[j]]+=delta;v[j]-=delta;}else min[j]-=delta;
+      j0=j1;
+    }while(p[j0]!==0);
+    do{const j1=way[j0];p[j0]=p[j1];j0=j1;}while(j0);
+  }
+  const assigned=Array(n).fill(null);
+  for(let j=1;j<=rows.length;j++)if(p[j]&&validRoleQuality(rows[j-1],roles[p[j]-1])!=null)assigned[p[j]-1]=rows[j-1];
+  return assigned;
+}
+
+function buildRecruitmentPlan({rows,roles,lineup,standard,formation}){
+  if(roles.length!==lineup.length)throw Error("Invalid recruitment formation");
+  const selected=new Set(lineup.filter(Boolean));
+  const reserves=rows.filter(r=>!selected.has(r));
+  const cover=assignRecruitmentCover(roles,reserves);
+  return {formation,standard,reserves,slots:roles.map((role,i)=>{
+    const starter=lineup[i],backup=cover[i];
+    const sq=validRoleQuality(starter,role),cq=validRoleQuality(backup,role);
+    const starterFloor=standard-3;
+    const coverFloor=Math.max(standard-(standard>=83?7:9),(sq??standard)-11);
+    const starterGap=recruitBound((starterFloor-(sq??starterFloor-12))/10);
+    const coverGap=recruitBound((coverFloor-(cq??coverFloor-12))/10);
+    const older=starter?.age!=null&&starter.age>=(role==="GK"?35:31);
+    return {role,starter,cover:backup,starterQuality:sq,coverQuality:cq,starterFloor,coverFloor,starterGap,coverGap,older};
+  })};
+}
+function evaluateRecruitmentCandidate({candidate,plan,agePreference,budget,value}){
+  const {ovr,potential,age}=candidate;
+  const options=[];
+  const urgentStarter=Math.max(0,...plan.slots.map(s=>s.starterGap));
+  const urgentCover=Math.max(0,...plan.slots.map(s=>s.coverGap));
+  for(const slot of plan.slots){
+    const q=validRoleQuality(candidate,slot.role);
+    if(q==null)continue;
+    const s=slot.starterQuality??slot.starterFloor-12,c=slot.coverQuality??slot.coverFloor-12;
+    const gain=q-s,coverGain=q-c;
+    const succession=slot.older&&age<=28&&q>=Math.max(slot.starterFloor,s-2)&&potential>=ovr;
+    const starter=q>=slot.starterFloor&&(gain>=1.5&&(slot.starterGap>0||gain>=3)||slot.starterQuality==null);
+    const backup=q>=slot.coverFloor&&coverGain>=1.5&&(slot.coverGap>0||coverGain>=3||slot.coverQuality==null);
+    const prospect=age<=22&&agePreference<=25&&potential>=plan.standard&&potential-ovr>=4&&q>=plan.standard-13&&
+      (slot.coverGap>=.20||slot.older||slot.starterGap>=.25)&&coverGain>=1;
+    if(!starter&&!succession&&!backup&&!prospect)continue;
+    const kind=starter?"First-team upgrade":succession?"Succession signing":backup?"Competitive squad depth":"High-potential prospect";
+    const need=starter?Math.max(slot.starterGap,.25*slot.coverGap):succession?Math.max(.35,slot.starterGap):slot.coverGap;
+    const improvement=starter||succession?recruitBound((Math.max(0,gain)+2)/12):recruitBound((Math.max(0,coverGain)+1)/12);
+    const quality=recruitBound((q-(plan.standard-13))/16);
+    const priority=starter?.58+.36*slot.starterGap:succession?.58:backup?.42+.36*slot.coverGap:.39+.20*slot.coverGap;
+    const ageFit=recruitBound(1-Math.abs(age-agePreference)*.055,.25,1);
+    const affordability=recruitBound(budget/Math.max(value*1.45,1));
+    const missedNeed=starter||succession?Math.max(0,urgentStarter-slot.starterGap):
+      Math.max(0,urgentCover-slot.coverGap)*.45+urgentStarter*.35;
+    const upside=prospect?recruitBound((potential-plan.standard+2)/10):0;
+    const score=.43*priority+.27*quality+.17*improvement+.07*ageFit+.06*affordability-.09*missedNeed+.04*upside;
+    options.push({kind,role:slot.role,score,need,quality:q,starterQuality:slot.starterQuality,coverQuality:slot.coverQuality,
+      floor:starter||succession?slot.starterFloor:backup?slot.coverFloor:plan.standard-13});
+  }
+  return options.sort((a,b)=>b.score-a.score)[0]??null;
+}
+function recruitmentPlanMetrics(plan){
+  const sum=(key)=>plan.slots.reduce((n,s)=>n+(s[key]??0),0);
+  return {formation:plan.formation,standard:plan.standard,starterGaps:plan.slots.filter(s=>s.starterGap>0).length,
+    coverGaps:plan.slots.filter(s=>s.coverGap>0).length,uncoveredStarters:plan.slots.filter(s=>s.starterQuality==null).length,
+    uncoveredCover:plan.slots.filter(s=>s.coverQuality==null).length,
+    starterGap:sum("starterGap"),coverGap:sum("coverGap")};
+}
+
+// Sellers may still move established players at an appropriate premium.
+// Prevent completely exposing a starting slot, and make the loss of a
+// heavily relied-upon starter or unique cover a meaningful negative.
+function sellerRoleRisk(plan,row){
+  let risk=0,starter=false;
+  const assigned=new Set(plan.slots.map(s=>s.cover).filter(Boolean));
+  for(const slot of plan.slots){
+    if(slot.starter===row){
+      starter=true;
+      if(slot.starterQuality!=null&&slot.coverQuality==null)return {blocked:true,starter:true,risk:1};
+      const drop=(slot.starterQuality??slot.starterFloor-5)-(slot.coverQuality??slot.coverFloor-10);
+      risk=Math.max(risk,recruitBound((drop-2)/15),.65*slot.coverGap);
+    }
+    if(slot.cover===row){
+      const alternative=plan.reserves.filter(r=>r!==row&&!assigned.has(r)).map(r=>validRoleQuality(r,slot.role)).filter(Number.isFinite);
+      const quality=alternative.length?Math.max(...alternative):null;
+      risk=Math.max(risk,quality==null?.7:recruitBound(((slot.coverQuality??slot.coverFloor)-quality-1)/12)*.7);
+    }
+  }
+  return {blocked:false,starter,risk};
+}
+
+const recruitmentSkillCache=new Map();
+function recruitmentPilotRow(row,club,roles){
+  const player=row.player,entry=developmentEntry(player,club);
+  const key=developmentIdentity(player,club),marker=careerDevelopmentState.skillProfiles[key];
+  const cached=recruitmentSkillCache.get(key);
+  if(cached&&cached.club===club&&cached.ability===entry[0]&&cached.potential===entry[1]&&cached.marker===marker&&cached.age===row.age)
+    return {...row,potential:cached.resultPotential,quality:cached.quality};
+  const path=trialSkillPath(player,club,entry,row.age);
+  const own=careerSkillModel.continuousSkillOverall(path.attributes,path.role);
+  const quality={};
+  for(const role of roles){
+    const grade=playerRoleFit(player,club,role);
+    if(grade>1)continue;
+    const target=careerSkillModel.continuousSkillOverall(path.attributes,role);
+    // Only the relative fit to the target role affects assessed quality.
+    // Current overall remains the baseline so skills are not counted twice.
+    quality[role]=row.ovr+recruitBound(target-own,-6,3)-(grade===1?2:0);
+  }
+  const potential=developmentDisplay(entry[1]??entry[0],player.position);
+  recruitmentSkillCache.set(key,{club,ability:entry[0],potential:entry[1],marker,age:row.age,resultPotential:potential,quality});
+  return {...row,potential,quality};
+}
+function cpuRecruitmentPlan(ctx){
+  if(ctx.needs.has("$formation-plan"))return ctx.needs.get("$formation-plan");
+  const plan=cpuMatchPlan(ctx.club,ctx.roster);
+  const roles=Object.keys(slotPosition);
+  const rows=Object.values(ctx.byRole).flat().map(row=>recruitmentPilotRow(row,ctx.club,roles));
+  const byPlayer=new Map(rows.map(r=>[r.player,r]));
+  ctx.recruitmentRows=byPlayer;
+  // Keep the starting standard within this window if a club sells good players.
+  // It can reset between windows, so genuine decline and relegation still matter.
+  const window=transferMarketState.recruitmentStandards??={};
+  const standards=window[marketWindowKey()]??={};
+  const standard=standards[ctx.club]??ctx.standard;
+  standards[ctx.club]=standard;
+  const result=buildRecruitmentPlan({rows,roles:plan.roles,lineup:plan.lineup.map(p=>byPlayer.get(p)??null),
+    formation:plan.formation,standard});
+  ctx.needs.set("$formation-plan",result);return result;
+}
+function formationRecruitmentFit(player,seller,ctx,record){
+  const fit=recruitmentScore(player,seller,ctx);
+  if(!fit)return null;
+  const plan=cpuRecruitmentPlan(ctx);
+  const candidate=record.trialRow??(record.trialRow=recruitmentPilotRow(record,seller,Object.keys(slotPosition)));
+  const strategy=evaluateRecruitmentCandidate({candidate:{...candidate,age:fit.age},plan,
+    agePreference:ctx.profile.age,budget:ctx.budget,value:fit.value});
+  if(!strategy)return null;
+  const score=.88*strategy.score+.12*fit.score-rivalryFitPenalty(transferRivalry(seller,ctx.club))*.35-(record.sellerRisk??0)*.095;
+  return {...fit,score,need:Math.max(fit.need,strategy.need),strategy:strategy.kind,ovr:candidate.ovr,standard:plan.standard,
+    targetRole:strategy.role,targetQuality:Math.round(strategy.quality),targetFloor:Math.round(strategy.floor),
+    reason:strategy.kind+" · "+strategy.role+" · "+ctx.profile.style};
+}
+
+function formationSellerOptions(seller,global){
+  const plan=cpuRecruitmentPlan(seller);
+  const byPlayer=new Map([...plan.slots.flatMap(s=>[s.starter,s.cover]).filter(Boolean),...plan.reserves].map(r=>[r.player,r]));
+  return cpuSellerOptions(seller,global).flatMap(record=>{
+    const row=byPlayer.get(record.player);
+    if(!row)return [record];
+    const risk=sellerRoleRisk(plan,row);
+    if(risk.blocked)return [];
+    return [{...record,established:record.established||risk.starter,sellerRisk:risk.risk}];
+  });
+}
+
 // A career-local market. All amounts are GBP millions; display uses the career currency.
 const transferMarketState=restoredSeason?.transfers.market ?? {
   mode:restoredSeason?"manual":"realistic",pause:true,status:{},offers:[],cpuMoves:[],externalRosters:{},lastRun:{},summerDays:{},windowBudgets:{},
@@ -140,6 +322,7 @@ function recruitmentContext(club){
     row.age=calculatePlayerAge(valuationBirthDate(row.player,club),marketToday());
   }
   const standard=recruitmentSquadStandard(byRole),needs=new Map();
+  if(activeTransferWindow()){const windows=transferMarketState.recruitmentStandards??={};const standards=windows[marketWindowKey()]??={};standards[club]??=standard;}
   const values=Object.values(byRole).flat().map(p=>p.value).sort((a,b)=>b-a);
   const average=values.slice(0,11).reduce((a,b)=>a+b,0)/Math.max(1,Math.min(11,values.length));
   const wageCap=Math.max(12000,...Object.values(byRole).flat().map(p=>p.wage))*1.2;
@@ -335,7 +518,7 @@ function runCpuTransfer(contexts,date,global=false,summerBatch=false){
   // Screen each seller once per round, then reuse its eligible candidates
   // for every buyer. Recompute the pool after each completed transfer.
   const sellerPool=domestic.filter(seller=>seller.roster.length>20).map(seller=>({
-    seller,candidates:cpuSellerOptions(seller,global)
+    seller,candidates:formationSellerOptions(seller,global)
       .filter(({player})=>!outgoingDeals.some(deal=>deal.player.id===player.id)&&!realWorldLoanInfo(player,seller.club)&&!cpuPlayerMovedThisWindow({...player,club:seller.club}))
       .map(record=>({...record,key:marketPlayerKey(record.player,seller.club)})),
   }));
@@ -352,7 +535,7 @@ function runCpuTransfer(contexts,date,global=false,summerBatch=false){
         if(marketRandom(date+key+ctx.club)>(established?.11:.21)*rivalryOfferMultiplier(rivalry))continue;
         const establishedPremium=cpuEstablishedPremium(record,seller,ctx,rivalry);
         if(establishedPremium===null)continue;
-        const fit=cpuRecruitmentFit(player,seller.club,ctx,record);
+        const fit=formationRecruitmentFit(player,seller.club,ctx,record);
         if(!fit||fit.score<.48)continue;
         const premium=sellerTerms({marketValue:fit.value*1e6,age:fit.age,playingShare:cpuPlayerProfile(player,seller.club)?.[0]??null,rivalry}).premium;
         const fee=roundTransferFee(fit.value*(.9+fit.need*.25+establishedPremium)*(1+premium));
@@ -371,7 +554,7 @@ function runCpuTransfer(contexts,date,global=false,summerBatch=false){
     const key=marketPlayerKey(moved,seller.club);
     buyerRoster.push({...moved,id:moved.id??"cpu-"+key,originalClub:moved.originalClub??seller.club,valueEur:moved.valueEur??fit.value*1e6/poundsPerEuro,
       primaryPosition:primaryPosition(moved,seller.club),fitnessIdentityKey:fitnessIdentity(moved,seller.club),marketImpact:marketBasedImpact(moved,seller.club),impact:playerImpact(moved,seller.club),impactVersion:goalModelVersion});
-    transferMarketState.cpuMoves.push({key,name:moved.name,player:{...moved},originalClub:moved.originalClub??seller.club,transfermarktId:moved.transfermarktId,from:seller.club,to:ctx.club,fee,date,sequence:nextTransferDealSequence(),windowKey:marketWindowKey(),reason:fit.reason,recruitment:{type:fit.strategy,ovr:fit.ovr,standard:Math.round(fit.standard)}});
+    transferMarketState.cpuMoves.push({key,name:moved.name,player:{...moved},originalClub:moved.originalClub??seller.club,transfermarktId:moved.transfermarktId,from:seller.club,to:ctx.club,fee,date,sequence:nextTransferDealSequence(),windowKey:marketWindowKey(),reason:fit.reason,recruitment:{type:fit.strategy,ovr:fit.ovr,standard:Math.round(fit.standard),targetRole:fit.targetRole,targetQuality:fit.targetQuality,targetFloor:fit.targetFloor}});
     return {buyer:ctx.club,seller:seller.club};
   }
   return null;

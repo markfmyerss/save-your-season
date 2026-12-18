@@ -1,3 +1,22 @@
+// Estimated ceiling bands on the December-calibrated overall scale.
+function academyPotentialTier(ceiling){
+  if(!Number.isFinite(ceiling))return {key:"unknown",label:"Unknown"};
+  if(ceiling>=93)return {key:"generational",label:"Generational"};
+  if(ceiling>=87)return {key:"world-class",label:"World class"};
+  if(ceiling>=79)return {key:"starter",label:"First-team starter"};
+  if(ceiling>=72)return {key:"rotation",label:"Rotation"};
+  return {key:"reserve",label:"Reserve"};
+}
+
+function academyPotentialTag(ceiling){
+  const tier=academyPotentialTier(ceiling),tag=document.createElement("span");
+  tag.className="potential-tier";
+  tag.dataset.tier=tier.key;
+  tag.textContent=tier.label;
+  tag.title="Estimated career ceiling. Playing time and development affect whether this level is reached.";
+  return tag;
+}
+
 // Career-local intake and retirement. These never rewrite the source rosters.
 const retiredClub={id:"career-retired",name:"Retired"};
 const generationState=restoredSeason?.generations??{intakes:{},academy:[],market:[],retired:{},changedClubs:{},summers:{}};
@@ -15,12 +34,14 @@ function generationRegion(club){
   return ({"La Liga":"ES","Segunda División":"ES","Ligue 1":"FR","Bundesliga":"DE","Serie A":"IT","Primeira Liga":"PT","Eredivisie":"NL"})[league]??"GB";
 }
 function generationAcademyQuality(club,roster){
-  const best=roster.map(p=>careerDevelopmentState.players[generationPlayerKey(p,club)]?.[0]??marketBasedImpact(p,club)).sort((a,b)=>b-a).slice(0,11);
+  const best=roster.map(p=>playerImpact(p,club)).sort((a,b)=>b-a).slice(0,11);
   return generationClamp(((best.reduce((n,x)=>n+x,0)/Math.max(1,best.length))-.72)/.55,.15,.9);
 }
 function newCareerProspect(club,year,index,quality,position,names){
   const player=youthProspect(careerId,club,year,index,generationRegion(club),quality,position,names);
   const id="academy-"+year+"-"+encodeURIComponent(valuationClub(club))+"-"+index;
+  // New academy potential also obeys the career skill trial ceiling.
+  player.academyPotential=Math.max(player.academyAbility,Math.min(player.academyPotential,developmentRound(careerSkillModel.interpolateCurve(94,trialDevelopmentCurve(player.position),true))));
   const valueEur=Math.round(Math.max(100000,1e7*(2**((player.academyAbility-.66)/.19)-1))/50000)*50000;
   return {...player,id,fitnessIdentityKey:id,originalClub:club,valueEur,
     careerContract:{expiry:(year+3)+"-06-30",weeklyGbp:Math.round(1000+valueEur*.0004)}};
@@ -176,7 +197,7 @@ function renderAcademy(){
     const card=tlElement("article","academy-card"),entry=careerDevelopmentState.players[p.id]??[p.academyAbility,p.academyPotential];
     const ability=developmentDisplay(entry[0],p.position),ceiling=developmentDisplay(entry[1],p.position);
     card.append(tlElement("strong","",p.name),tlElement("small","source",(specificPositions[p.primaryPosition]?.[0]??positions[p.position])+" · Age "+(calculatePlayerAge(p.birthDate,date)??"—")+" · "+p.nationality));
-    const ratings=tlElement("div","academy-ratings");ratings.append(tlElement("span","","OVR "+ability),tlElement("span","","Potential "+Math.max(ability,ceiling-3)+"–"+Math.min(99,ceiling+3)));card.append(ratings);
+    const ratings=tlElement("div","academy-ratings");ratings.append(tlElement("span","","OVR "+ability),tlElement("span","","Potential "+ceiling),academyPotentialTag(ceiling));card.append(ratings);
     const actions=tlElement("div","academy-actions");const promote=tlElement("button","primary","Promote"),release=tlElement("button","","Release");promote.type=release.type="button";
     promote.disabled=release.disabled=Boolean(active||running);
     promote.addEventListener("click",()=>{if(!promoteAcademyPlayer(p.id))document.querySelector("#academy-feedback").textContent="Promotion could not be saved.";else document.querySelector("#academy-feedback").textContent=p.name+" promoted to your senior squad.";});

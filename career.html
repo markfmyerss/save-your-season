@@ -435,7 +435,8 @@ button.club-day::before{content:"";position:absolute;inset:0 0 0 40%;z-index:-1;
 #profile-development[hidden]{display:none}
 @media(max-width:500px){#profile-development{grid-template-columns:1fr}}
 </style>
-<link rel="stylesheet" href="touchline.css?v=14">
+<link rel="stylesheet" href="touchline.css?v=16">
+<link rel="stylesheet" href="career-profile-skills.css?v=1">
 <body class="career-ui">
 <div class="site-backdrop career-backdrop" aria-hidden="true"></div>
 <div class="career-chrome"><div class="chrome"><a class="brand" href="./"><span class="trial-brand-first">Save Your</span> <span class="trial-brand-second">Season</span></a>
@@ -693,7 +694,7 @@ Wikipedia contributors (<a href="https://creativecommons.org/licenses/by-sa/4.0/
 <div><a id="player-back" href="#transfers">Back to player search</a></div>
 <div class="trial-player-identity" id="trial-player-identity"><div class="trial-profile-crest" id="trial-profile-crest"></div><div class="trial-profile-info"><span class="trial-profile-kicker">PLAYER PROFILE</span><div class="player-title-row"><h2 id="player-title">Player profile</h2><div id="profile-shortlist"></div></div>
 <p id="player-details"><span id="player-profile-description"></span><span id="profile-age" hidden></span></p><p id="profile-secondary-position" class="source" hidden></p><p id="profile-fitness" class="source" hidden></p><p id="profile-availability" class="source" hidden></p>
-</div></div><div id="profile-development" class="contract-facts" hidden>
+</div></div><div hidden id="career-skills-host"></div><div id="profile-development" class="contract-facts" hidden>
 <div><p>Current ability</p><strong id="profile-ability"></strong><small class="source" id="profile-ability-trend"></small><small class="source">Position-calibrated simulation rating.</small></div>
 <div><p>Estimated potential</p><strong id="profile-potential"></strong><small class="source">Simulated development range, not a real-world scouting rating.</small></div>
 </div><div class="contract-facts">
@@ -803,8 +804,10 @@ const europeanScouting = [];
 <script src="club-branding.js?v=11"></script>
 <script src="la-liga-branding.js?v=1"></script>
 <script src="career-archive-codec.js?v=3"></script>
-<script src="career-clubs.js?v=6"></script>
-<script src="season-save.js?v=26"></script>
+<script src="career-skill-save.js?v=1"></script>
+<script src="public-rating-input.js?v=1"></script>
+<script src="career-clubs.js?v=9"></script>
+<script src="season-save.js?v=27"></script>
 <script src="la-liga-data.js?v=1"></script>
 <script src="la-liga-career-data.js?v=4"></script>
 <script src="la-liga-promotion-rosters.js?v=1"></script>
@@ -813,8 +816,8 @@ const europeanScouting = [];
 <script src="budgets.js?v=19"></script>
 <script src="outgoing.js?v=44"></script>
 <script src="scouting/primary-positions.js?v=1"></script>
-<script src="match-model.js?v=2"></script>
-<script src="team-sheet.js?v=35"></script>
+<script src="match-model.js?v=3"></script>
+<script src="team-sheet.js?v=36"></script>
 <script src="simulation-values.js?v=3"></script>
 <script src="cpu-selection-data.js?v=1"></script>
 <script src="promotion-rosters.js?v=1"></script>
@@ -830,20 +833,20 @@ const europeanScouting = [];
 <script src="domestic-cup-data.js?v=1"></script>
 <script src="domestic-cups.js?v=8"></script>
 <script src="knockout-bracket.js?v=1"></script>
-<script src="fixture-scheduler.js?v=1"></script>
+<script src="fixture-scheduler.js?v=2"></script>
 <script src="touchline-ui.js?v=3"></script>
 <script src="matchday-model.js?v=1"></script>
 <script src="matchday-ui.js?v=1"></script>
-<script src="calendar.js?v=81"></script>
+<script src="calendar.js?v=83"></script>
 <script src="market-u21-exclusions.js?v=1"></script>
 <script src="transfer-history.js?v=10"></script>
 <script src="premier-starting-loans.js?v=1"></script>
 <script src="real-loans.js?v=4"></script>
-<script src="transfer-market.js?v=63"></script>
+<script src="transfer-market.js?v=64"></script>
 <script src="negotiation-model.js?v=4"></script>
 <script src="negotiations.js?v=35"></script>
 <script src="recruitment-strategy.js?v=1"></script>
-<script src="transfer-offers.js?v=19"></script>
+<script src="transfer-offers.js?v=20"></script>
 <script src="transfer-deals.js?v=6"></script>
 <script src="squad-stats.js?v=9"></script>
 <script src="contract-extension.js?v=5"></script>
@@ -855,10 +858,12 @@ const europeanScouting = [];
 <script src="career-availability.js?v=1"></script>
 <script src="career-tactics.js?v=2"></script>
 <script src="match-management.js?v=2"></script>
-<script src="player-development.js?v=4"></script>
+<script src="independent-opening-ratings.js?v=1"></script>
+<script src="player-development.js?v=7"></script>
 <script src="club-squads.js?v=2"></script>
 <script src="generation-model.js?v=2"></script>
-<script src="career-generations.js?v=3"></script>
+<script src="career-profile-skills.js?v=1"></script>
+<script src="career-generations.js?v=4"></script>
 <script>
 if (!managedClub) {
   location.replace("./");
