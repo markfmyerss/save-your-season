@@ -158,7 +158,9 @@ async function renderTransferHistory(player) {
   if (!player) return;
   const careerReturn=realLoanReturnForPlayer(player,player.club);
   const careerRows=cpuMovesFor(player).slice().reverse().map(move=>[move.date,move.from,move.to,"Transfer (career)",budgetLabel(move.fee)]);
+  careerRows.push(...careerLoanHistoryRows(player));
   if(careerReturn?.realLoanBorrower)careerRows.push([careerReturn.loanReturnDate??"2027-07-01",careerReturn.realLoanBorrower,careerReturn.club,"Loan return (career)","—"]);
+  careerRows.sort((a,b)=>b[0].localeCompare(a[0]));
   const makeTable=()=>{
     const table=document.createElement("table"),header=table.insertRow();
     for(const label of ["Date / season","From","To","Move","Reported fee"]){const heading=document.createElement("th");heading.scope="col";heading.textContent=label;header.append(heading);}

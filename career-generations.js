@@ -125,6 +125,7 @@ function advanceGenerationSummer(){
     const marketRoster=marketCpuRoster(club),roster=marketRoster.length?marketRoster:cupRosterFor(club);
     if(roster.length<11)continue;
     const quality=generationAcademyQuality(club,roster),leaving=roster.filter(p=>generationRetirementCheck(p,club,year,shares));
+    recordForcedReplacementDepartures(club,leaving,"Retirement");
     for(const p of leaving)recordRetirement(p,club,year);
     const remaining=roster.filter(p=>!generationRetired(p,club));
     const deficits=youthPositionDeficits(remaining);

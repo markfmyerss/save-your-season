@@ -3,6 +3,7 @@ const freeAgentClub = {id:"free-agent", name:"Free agents"};
 
 function expiringManagedPlayers(cutoff) {
   return managedPlayers().filter(player => {
+    if(activeIncomingLoanForPlayer(player))return false;
     const profile = squadProfilePlayer(encodeURIComponent(player.id));
     const expiry = contractExpiryForOffers(playerContractEnd(profile));
     return expiry && expiry < cutoff;

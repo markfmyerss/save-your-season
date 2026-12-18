@@ -55,6 +55,7 @@ async function openNegotiation(id) {
   personalTerms.hidden = true;
   counterButton.hidden = true;
   negotiationContext.textContent = "";
+  renderNegotiationCompetition(null,null);
   outcome.textContent = "";
   const player = marketPlayers.find(entry => entry.marketId === id);
   negotiationTitle.textContent = player ? "Negotiate for " + player.name : "Negotiate a transfer";
@@ -92,6 +93,7 @@ async function openNegotiation(id) {
     above:transferOfferFee(marketValue,1.225),
   };
   negotiation = {player,window,terms,fees,sellerClub:availability.club};
+  renderNegotiationCompetition(player,availability.club);
   negotiationContext.textContent = availability.club + " · " + (euroValue ? (player.promoted ? "July 2026 market value" : "Market value") : "Estimated fee baseline")
     + " " + feeLabel(marketValue)
     + (contract ? " · Contract ends " + contractDateText(contract[0]) : " · Contract end unavailable")
@@ -125,6 +127,8 @@ offer.addEventListener("submit", event => {
     outcome.textContent = "That offer exceeds your remaining transfer budget.";
     return;
   }
+  const competition=cpuBidFloor(player,availability.club);renderNegotiationCompetition(player,availability.club);
+  if(amount<competition){sellerCounter=Math.max(sellerCounter,competition);negotiation.bestOffer=Math.max(negotiation.bestOffer??0,amount);counterButton.hidden=false;outcome.textContent=availability.club+" has a competing offer of "+feeLabel(competition)+". Match or improve it to keep negotiating.";return;}
   const previousCounter = sellerCounter;
   const response = respondToTransferOffer(amount, terms.minimum, sellerCounter, negotiation.bestOffer,terms.guarded);
   if(response.refused){
@@ -145,6 +149,8 @@ offer.addEventListener("submit", event => {
     return;
   }
 
+  const replacement=managedReplacementAssessment(player,availability.club,true);
+  if(!replacement.allowed){counterButton.hidden=true;outcome.textContent=availability.club+" will not release this player yet. "+replacement.reason+" Try again after they recruit cover.";return;}
   showPersonalTerms(amount, availability);
 });
 
@@ -164,7 +170,7 @@ function showPersonalTerms(amount, availability) {
   personalTerms.hidden = false;
   outcome.textContent = amount ? "Transfer fee agreed at " + feeLabel(amount) + ". Agree personal terms to complete the signing."
     : "Agree personal terms to complete the free transfer.";
-  showSigningExpiry();
+  showSigningExpiry();renderPersonalPreference();
   personalYears.focus();
 }
 
@@ -173,7 +179,8 @@ function showSigningExpiry() {
     + contractDateText(newSigningExpiry(negotiation.window, Number(personalYears.value)));
 }
 
-personalYears.addEventListener("change", showSigningExpiry);
+personalYears.addEventListener("change",()=>{showSigningExpiry();renderPersonalPreference();});
+personalWage.addEventListener("input",()=>renderPersonalPreference());
 personalTerms.addEventListener("submit", event => {
   event.preventDefault();
   if (!negotiation || personalTerms.hidden || negotiation.window !== activeTransferWindow()) return;
@@ -183,6 +190,8 @@ personalTerms.addEventListener("submit", event => {
     outcome.textContent = availability.reason || "The player’s club changed. Reopen negotiations.";
     return;
   }
+  const competition=cpuBidFloor(player,availability.club);renderNegotiationCompetition(player,availability.club);
+  if(!availability.freeAgent&&amount<competition){sellerCounter=Math.max(sellerCounter,competition);personalTerms.hidden=true;offer.hidden=false;counterButton.hidden=false;outcome.textContent="A competing club offered "+feeLabel(competition)+". Revise your transfer offer before agreeing personal terms.";return;}
   const years = Number(personalYears.value);
   const weeklyGbp = careerPounds(Number(personalWage.value));
   if (![1, 2, 3, 4, 5].includes(years) || !Number.isSafeInteger(weeklyGbp) || weeklyGbp < Math.round(minimumWage)) {
@@ -193,6 +202,9 @@ personalTerms.addEventListener("submit", event => {
     outcome.textContent = "The agreed fee exceeds your remaining transfer budget.";
     return;
   }
+  if(realisticTransfers()){const decision=managedIncomingPreference(player,availability.club,weeklyGbp,years);renderPersonalPreference();if(!decision.willing){outcome.textContent=player.name+" is not willing to agree to this move. "+decision.reason+". You can revise the personal terms or pursue another player.";return;}}
+  const replacement=managedReplacementAssessment(player,availability.club,true);
+  if(!replacement.allowed){personalTerms.hidden=true;offer.hidden=false;counterButton.hidden=true;outcome.textContent=availability.club+" no longer has sufficient cover. "+replacement.reason;return;}
   const careerContract = {expiry:newSigningExpiry(window, years), weeklyGbp};
   const {buyback, club:currentSeller} = availability;
   const seller = careerRosters[currentSeller]??marketExternalRoster(currentSeller,true);
@@ -215,6 +227,8 @@ personalTerms.addEventListener("submit", event => {
     ...(player.transfermarktId ? {transfermarktId:player.transfermarktId} : {}),
     ...(player.fictional?{fictional:true,birthDate:player.birthDate,nationality:player.nationality,academyClub:player.academyClub,academyYear:player.academyYear,academyAbility:player.academyAbility,academyPotential:player.academyPotential,originalClub:player.originalClub}:{}),
   };
+  const rollbackBidRace=finishManagedBidRace(player,currentSeller);
+  const rollbackReplacement=managedReplacementDeparture(replacement);
   const sellerPlayer = sellerIndex >= 0 ? seller.splice(sellerIndex, 1)[0] : null;
   const previousClubId = buyback?.currentClubId;
   const previousContract = signing.careerContract;
@@ -228,9 +242,10 @@ personalTerms.addEventListener("submit", event => {
     player, signedPlayerId:signing.id, valuationEur, fee:amount, window:negotiation.window, year:marketWindowYear(), date:marketToday(), sequence:nextTransferDealSequence(), sellerClub:currentSeller,
     ...(buyback ? {buyback:true} : {}),
   });
+  if(replacement.ctx)refreshReplacementClub(currentSeller);
   const rollbackLineup = reconcileSavedLineupForRosterChange();
   if (!autosaveCareerChange()) {
-    rollbackLineup();
+    rollbackLineup();rollbackBidRace();rollbackReplacement();
     negotiatedSignings.delete(purchaseId);
     if (buyback) {
       buyback.currentClubId = previousClubId;
@@ -246,7 +261,7 @@ personalTerms.addEventListener("submit", event => {
   expireMarketOffers();
   renderMarketOfferNotice();
   renderIncomingLog();
-  negotiation = null;
+  negotiation = null;renderNegotiationCompetition(null,null);
   outcome.textContent = player.name + " joins " + managedClub + (amount ? " for " + feeLabel(amount) : " on a free transfer")
     + " at " + weeklyWageText(weeklyGbp) + " per week." + unsavedCareerNote();
   personalTerms.hidden = true;

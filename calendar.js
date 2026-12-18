@@ -937,9 +937,10 @@ function advanceSeason() {
   }
   if (iso(simulationDate) >= lastFixtureDate()) {
     atEnd = true;
+    if(!careerComplete()){budget=budgetPlan.summer;seasonOpening.summerWindowOpened=true;}
     returnJanuaryLoans();
     returnWindowLoans("summer",seasonYear-1);
-    if(!careerComplete()){budget=budgetPlan.summer;seasonOpening.summerWindowOpened=true;}
+    returnCareerLoans();
     if(!careerComplete())settleStartingLoans();
     applySeasonValuations();
     if(!careerComplete())advanceGenerationSummer();
@@ -1116,6 +1117,7 @@ reportPicker.addEventListener("change", () => {
 
 async function route() {
   clearShortlistFeedback();
+  tcClearFeedbackIfChanged();
   const hash = location.hash;
   const [candidate, id, playerId, from] = hash.slice(1).split("/");
   const pages = ["calendar", "table", "champions", "cups", "report", "review", "team-sheet", "squad", "outgoing", "transfers", "offers", "deals", "budgets", "shortlist", "player", "negotiate"];
@@ -1410,7 +1412,7 @@ function initializeSeason() {
   const reopenedSummer=atEnd&&seasonYear>2026&&seasonYear<finalSeasonYear&&!seasonOpening.summerWindowOpened;
   if(reopenedSummer){
     budget=budgetPlan.summer;
-    returnJanuaryLoans();returnWindowLoans("summer",seasonYear-1);
+    returnJanuaryLoans();returnWindowLoans("summer",seasonYear-1);returnCareerLoans();
     seasonOpening.summerWindowOpened=true;
   }
   const migratedLoans=(seasonYear>2026||atEnd)&&settleStartingLoans();
@@ -1418,6 +1420,7 @@ function initializeSeason() {
   const migratedValuationReview=atEnd&&applySeasonValuations();
   if(reopenedSummer&&seasonYear===2029)advanceGenerationSummer();
   syncGenerationMarket();renderGenerationNotice();
+  expireCareerLoanOptions();
   if(realisticTransfers()&&activeTransferWindow())runTransferMarket();
   showDate();
   if((restoredSeason&&scheduleMigrated)||reopenedAugust||closedSummer||reopenedSummer||migratedValuationReview||migratedLoans||(restoredSeason&&(migratedMarketClock||addedCupsAtStart)))storeSeason();

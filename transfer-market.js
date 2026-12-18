@@ -127,6 +127,7 @@ function updateShortlistButton(button) {
 }
 
 function careerMarketPlayer(player) {
+  const loan=activeCareerLoanForMarketPlayer(player);if(loan)return snapshot.players.find(p=>p.id===loan.playerId);
   if (player.careerPlayerId) return snapshot.players.find(entry => entry.id === player.careerPlayerId);
   if(player.realLoanReturned&&player.club===managedClub){
     // Loan returns remain the original market identity after a player leaves
@@ -160,6 +161,8 @@ function marketTransferAvailability(player) {
   const window = activeTransferWindow();
   const club = currentMarketClub(player);
   if(club===retiredClub.name)return {club,reason:"This player has retired."};
+  const careerLoan=activeCareerLoanForMarketPlayer(player);if(careerLoan)return {club,reason:"On loan from "+careerLoan.parentClub+" until "+contractDateText(careerLoan.expiry)+"."};
+  if(protectedLoanOption(player,club))return {club,reason:"Purchase option available in Loan agreements."};
   const realLoan=realWorldLoanInfo(player,club);
   if(realLoan)return {club,reason:"On loan"+(realLoan.parent?" from "+realLoan.parent:"")+" until "+contractDateText(realLoan.expiry)+"."};
   if (club === managedClub) return {club, reason:"Already at " + managedClub + "."};
@@ -428,6 +431,7 @@ function managedPlayerByProfileId(id) {
 function squadProfilePlayer(id) {
   const record = managedPlayerByProfileId(id);
   if (!record) return null;
+  const borrowed=activeIncomingLoanForPlayer(record);if(borrowed)return {...borrowed.marketPlayer,careerPlayerId:record.id,careerLoanId:borrowed.id,careerContract:record.careerContract};
   const signing = signedDealForCareerPlayer(record);
   const marketRecord = signing?.player ?? premierMarketPlayers.find(player =>
     player.club === managedClub && valuationKey(player.name) === valuationKey(record.name));
@@ -500,6 +504,7 @@ function renderMarketProfile() {
     negotiate.href = "#negotiate/" + player.marketId;
     negotiate.textContent = availability.freeAgent ? "Negotiate contract" : "Make an offer";
   }
+  renderLoanRequest(player,availability);
   document.querySelector("#player-market-status").textContent = availability?.reason ??
     (player ? "This player is unavailable." : "");
 }

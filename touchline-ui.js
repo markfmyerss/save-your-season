@@ -51,7 +51,7 @@ function tlOfferCard(card,offer,heading,detail,reason) {
   player.append(tlElement("small","","PLAYER"),tlElement("h3","",offer.playerName));
   if(offer.kind==="sale"&&offer.value)player.append(tlElement("p","","Market estimate "+budgetLabel(offer.value)));
   fee.append(tlElement("small","",offer.kind==="sale"?"TRANSFER FEE":"WAGE COVERAGE"),tlElement("strong","",offer.kind==="sale"?budgetLabel(offer.fee):offer.wageShare+"%"));
-  if(offer.kind==="loan")fee.append(tlElement("small","","Informational"));
+  if(offer.kind==="loan")fee.append(tlElement("small","","Borrower contribution"));
   main.append(player,fee);
   reason.classList.add("trial-offer-reason");
   heading.replaceWith(club);detail.replaceWith(main);

@@ -1,7 +1,7 @@
 // Career-local transfer history. Fees are normalized to integer GBP, unlike the outgoing log.
 function nextTransferDealSequence(){
   return Math.max(0,...outgoingDeals.map(d=>d.sequence??0),...[...negotiatedSignings.values()].map(d=>d.sequence??0),
-    ...transferMarketState.cpuMoves.map(d=>d.sequence??0))+1;
+    ...transferMarketState.cpuMoves.map(d=>d.sequence??0),...careerLoans().flatMap(l=>[l.sequence??0,l.returnSequence??0]),...outgoingDeals.map(d=>d.returnSequence??0))+1;
 }
 function dealWindowKey(deal){return deal.windowKey??((deal.year??2026)+":"+deal.window);}
 function dealWindowLabel(key){
@@ -28,14 +28,19 @@ function transferDealRows(){
   for(const d of outgoingDeals){
     if(!d.player)continue;
     add(d,{name:d.player.name,from:managedClub,to:d.club,fee:Math.max(0,Math.round(d.fee*1e6)),kind:d.kind,
-      own:true,side:"outgoing",returned:d.returned,wageShare:d.wageShare});
+      own:true,side:"outgoing",returned:d.returned,converted:d.converted,wageShare:d.wageShare,optionFee:d.loanTerms?.optionFee});
+    if(d.returnDate)add({windowKey:d.returnWindow,date:d.returnDate,sequence:d.returnSequence},{name:d.player.name,from:d.club,to:managedClub,fee:0,kind:"loan-return",own:true,side:"loan-return"});
   }
   for(const d of negotiatedSignings.values()){
     const from=d.sellerClub??(d.fee===0?freeAgentClub.name:d.player.club);
     add(d,{name:d.player.name,from,to:managedClub,fee:Math.max(0,Math.round(d.fee)),kind:"sale",own:true,side:"incoming"});
   }
   for(const m of transferMarketState.cpuMoves){
-    add(m,{name:m.name,from:m.from,to:m.to,fee:Math.max(0,Math.round(m.fee*1e6)),kind:"sale",own:false,side:"cpu"});
+    add(m,{name:m.name,from:m.from,to:m.to,fee:Math.max(0,Math.round(m.fee*1e6)),kind:"sale",own:false,side:"cpu",competition:m.competition,recruitment:m.recruitment});
+  }
+  for(const l of careerLoans()){
+    add(l,{name:l.name,from:l.parentClub,to:l.borrowerClub,fee:0,kind:"loan",own:true,side:"incoming-loan",wageShare:l.wageShare,optionFee:l.optionFee,returned:l.status!=="active",converted:l.status==="converted"});
+    if(l.returnDate)add({windowKey:l.returnWindow,date:l.returnDate,sequence:l.returnSequence},{name:l.name,from:l.borrowerClub,to:l.parentClub,fee:0,kind:"loan-return",own:true,side:"loan-return"});
   }
   for(const r of seasonOpening.loanReturns??[]){
     if(!r.realLoanBorrower)continue;
@@ -59,14 +64,14 @@ function windowDealTotals(rows){
 function personalDealLists(rows){
   const ordered=rows.slice().sort((a,b)=>b.fee-a.fee||compareRecentDeals(a,b));
   const sale=ordered.filter(r=>r.side==="outgoing"&&r.kind==="sale");
-  const loans=ordered.filter(r=>(r.side==="outgoing"&&r.kind==="loan")||r.kind==="loan-return");
+  const loans=ordered.filter(r=>r.kind==="loan"||r.kind==="loan-return");
   const purchases=ordered.filter(r=>r.side==="incoming");
   function item(row){
     const li=document.createElement("li");
     if(row.side==="incoming")li.textContent=row.name+(row.fee?" · Signed from "+row.from+" · "+feeLabel(row.fee):" · Free transfer");
     else if(row.kind==="loan-return")li.textContent=row.name+" · Loan return to "+row.to+" · No fee";
     else if(row.kind==="sale")li.textContent=row.name+" · "+row.to+" · +"+budgetLabel(row.fee/1e6);
-    else li.textContent=row.name+" · "+row.to+" · "+(row.returned?"Returned to "+managedClub:row.wageShare!=null?row.wageShare+"% wages covered (informational)":"No fee");
+    else li.textContent=row.name+" · "+row.from+" → "+row.to+" · "+(row.converted?"Purchase option exercised":row.returned?"Returned to "+row.from:row.wageShare!=null?row.wageShare+"% wages covered":"No fee")+(row.optionFee?" · Option "+budgetLabel(row.optionFee):"");
     return li;
   }
   return [sale,loans,purchases].map(list=>list.map(item));
@@ -131,12 +136,14 @@ function transferDealCard(row,rank=null){
   clubs.append(transferDealClub(row.from,"home"),arrow,transferDealClub(row.to,"away"));
   card.append(header,clubs);
   if(row.kind==="loan"&&(row.wageShare!=null||row.returned)){
-    const note=document.createElement("p");note.className="source transfer-deal-note";note.textContent=row.returned?"Loan completed · Returned":row.wageShare+"% wages covered";card.append(note);
+    const note=document.createElement("p");note.className="source transfer-deal-note";note.textContent=row.converted?"Purchase option exercised":row.returned?"Loan completed · Returned":row.wageShare+"% wages covered"+(row.optionFee?" · Option "+budgetLabel(row.optionFee):"");card.append(note);
   }
+  if(row.recruitment?.type){const note=document.createElement("p");note.className="tc-deal-reason";note.textContent=row.recruitment.type+(row.recruitment.targetRole?" · "+row.recruitment.targetRole:"");card.append(note);}
+  if(row.competition?.bidders>1){const note=document.createElement("p");note.className="source transfer-deal-note";note.textContent="Won the race · "+row.competition.bidders+" competing clubs";card.append(note);}
   card.setAttribute("aria-label",row.name+" from "+row.from+" to "+row.to+", "+transferDealFee(row));
   return card;
 }
-let dealBoardMode="recent",dealBoardWindow=null;
+let dealBoardMode="recent",dealBoardWindow=null,dealBoardLimit=24;
 function renderTransferDeals(){
   const all=transferDealRows(),select=document.querySelector("#deal-window-filter");
   const keys=[...new Set([displayedDealWindow(),...all.map(r=>r.windowKey)])].sort((a,b)=>windowStart(b).localeCompare(windowStart(a)));
@@ -144,13 +151,15 @@ function renderTransferDeals(){
   select.replaceChildren(selectOption("all","All windows"),...keys.map(k=>selectOption(k,dealWindowLabel(k))));
   select.value=chosen;
   const scope=document.querySelector("#deal-scope-filter").value;
+  renderCpuBidBoard(chosen,scope);
   let filtered=all.filter(r=>(chosen==="all"||r.windowKey===chosen)&&(scope==="all"||(scope==="mine"?r.own:!r.own)));
   if(dealBoardMode==="top")filtered=filtered.filter(r=>r.kind==="sale").sort((a,b)=>b.fee-a.fee||compareRecentDeals(a,b));
   else filtered.sort(compareRecentDeals);
   for(const b of document.querySelectorAll("[data-deals-mode]"))b.setAttribute("aria-pressed",String(b.dataset.dealsMode===dealBoardMode));
-  document.querySelector("#deal-board-count").textContent=filtered.length+" "+(dealBoardMode==="top"?"permanent signings":"completed deals")+" · "+(chosen==="all"?"All windows":dealWindowLabel(chosen));
+  document.querySelector("#deal-board-count").textContent=filtered.length+" "+(dealBoardMode==="top"?"permanent signings":"completed deals")+" · "+(chosen==="all"?"All windows":dealWindowLabel(chosen))+(filtered.length>dealBoardLimit?" · Showing "+dealBoardLimit:"");
+  const more=document.querySelector("#tc-deal-more");more.hidden=filtered.length<=dealBoardLimit;more.textContent="Show "+Math.min(24,Math.max(0,filtered.length-dealBoardLimit))+" more deals";
   const grid=document.querySelector("#deal-board");
-  grid.replaceChildren(...filtered.map((row,i)=>transferDealCard(row,dealBoardMode==="top"?i+1:null)));
+  grid.replaceChildren(...filtered.slice(0,dealBoardLimit).map((row,i)=>transferDealCard(row,dealBoardMode==="top"?i+1:null)));
   if(!filtered.length){const empty=document.createElement("p");empty.className="source";empty.textContent="No completed "+(dealBoardMode==="top"?"signings":"deals")+" in this selection.";grid.append(empty);}
 }
 function renderCpuDealPreview(){
@@ -159,6 +168,7 @@ function renderCpuDealPreview(){
   news.replaceChildren(...rows.map(r=>transferDealCard(r)));
   if(!rows.length)news.textContent="No other-club deals this window yet.";
 }
-for(const b of document.querySelectorAll("[data-deals-mode]"))b.addEventListener("click",()=>{dealBoardMode=b.dataset.dealsMode;renderTransferDeals();});
-document.querySelector("#deal-window-filter").addEventListener("change",event=>{dealBoardWindow=event.target.value;renderTransferDeals();});
-document.querySelector("#deal-scope-filter").addEventListener("change",renderTransferDeals);
+for(const b of document.querySelectorAll("[data-deals-mode]"))b.addEventListener("click",()=>{dealBoardMode=b.dataset.dealsMode;dealBoardLimit=24;renderTransferDeals();});
+document.querySelector("#deal-window-filter").addEventListener("change",event=>{dealBoardWindow=event.target.value;dealBoardLimit=24;renderTransferDeals();});
+document.querySelector("#deal-scope-filter").addEventListener("change",()=>{dealBoardLimit=24;renderTransferDeals();});
+document.querySelector("#tc-deal-more").addEventListener("click",()=>{dealBoardLimit+=24;renderTransferDeals();});

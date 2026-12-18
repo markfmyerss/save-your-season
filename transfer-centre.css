@@ -1,0 +1,128 @@
+/* Touchline transfer centre — presentation scoped to the career transfer views. */
+.touchline .transfer-main-links{grid-template-columns:repeat(3,minmax(0,1fr))}
+.touchline .tc-main-link{min-height:5.2rem}
+.touchline .tc-centre-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:.8rem;flex-wrap:wrap}
+.touchline .tc-centre-heading h2{margin:0}
+.touchline .tc-centre-heading p{margin:.2rem 0 0;color:var(--muted);font-size:.82rem}
+.touchline .tc-centre-heading .button{font-size:.8rem;padding:.42rem .7rem;white-space:nowrap}
+.touchline .tc-overview{border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:.65rem;background:linear-gradient(135deg,var(--trial-chrome),var(--trial-raised));padding:.85rem 1rem;display:grid;gap:.65rem}
+.touchline .tc-window-head{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap}
+.touchline .tc-window-head>div{display:grid;gap:.15rem}
+.touchline .tc-window-head b{font-size:1.05rem;color:var(--text)}
+.touchline .tc-window-head small{font-size:.8rem;color:var(--muted)}
+.touchline .tc-window-head button{font-size:.85rem;padding:.48rem .72rem}
+.touchline .tc-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem}
+.touchline .tc-metric{display:grid;gap:.22rem;min-width:0;padding:.7rem .8rem;border:1px solid var(--line);background:var(--trial-raised);border-radius:.45rem;text-decoration:none;color:var(--text)}
+.touchline .tc-metric:hover{border-color:var(--accent)}
+.touchline .tc-metric span{color:var(--muted);font-size:.75rem}
+.touchline .tc-metric strong{font:800 clamp(1.25rem,2vw,1.75rem)/1.15 var(--font-display);color:var(--accent);overflow-wrap:anywhere}
+.touchline .tc-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.45rem;padding:.4rem;border-radius:.55rem;background:var(--trial-chrome);border:1px solid var(--line)}
+.touchline .tc-nav a{display:flex;gap:.35rem;align-items:center;justify-content:center;min-width:0;text-decoration:none;text-align:center;padding:.58rem .45rem;font-size:.84rem;font-weight:650;border:1px solid transparent;color:var(--muted);border-radius:.35rem}
+.touchline .tc-nav a[aria-current]{color:var(--trial-on-accent);background:var(--accent);border-color:var(--accent)}
+.touchline .tc-nav a:not([aria-current]):hover{background:var(--trial-raised);color:var(--text);border-color:var(--line)}
+.touchline .tc-count{display:inline-grid;place-items:center;border-radius:1rem;padding:.15rem .34rem;font-size:.68rem;background:var(--trial-control);color:var(--accent);white-space:nowrap}
+.touchline .tc-nav a[aria-current] .tc-count{color:var(--accent);background:var(--trial-chrome)}
+.touchline .tc-pane{display:grid;gap:.8rem}
+.touchline .tc-pane h3{margin:0}
+.touchline .tc-pane-intro{font-size:.84rem;color:var(--muted);margin:0}
+.touchline .tc-filters{display:flex;justify-content:space-between;align-items:center;gap:.55rem;flex-wrap:wrap}
+.touchline .tc-filters label{display:flex;align-items:center;gap:.35rem;font-size:.8rem;color:var(--muted);min-width:0}
+.touchline .tc-filters select,.touchline .tc-filters input{font-size:.83rem;min-width:0;max-width:100%}
+.touchline #trial-inbox-count{margin:0}
+.touchline #offer-list{display:grid;grid-template-columns:minmax(0,1fr);gap:.8rem}
+.touchline .tc-player-offers{display:grid;gap:.45rem;min-width:0}
+.touchline .tc-player-group-title{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap;padding:.45rem .1rem;border-bottom:1px solid var(--line)}
+.touchline .tc-player-group-title strong{font-size:.95rem}
+.touchline .tc-player-group-title span{font-size:.78rem;color:var(--muted)}
+.touchline .tc-player-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:.6rem;align-items:start}
+.touchline .tc-player-grid .offer-card{height:100%;box-sizing:border-box;min-width:0}
+.touchline .trial-offer-status[data-state="urgent"]{color:#ffcf85;background:#443524;border-color:#876940}
+.touchline .trial-offer-status[data-state="warn"]{color:#ffcf85}
+.touchline .trial-offer-status[data-state="success"]{color:var(--accent)}
+.touchline .trial-offer-status[data-state="neutral"]{color:var(--muted)}
+.touchline .tc-offer-timeline{display:flex;gap:.35rem .7rem;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:.76rem;color:var(--muted)}
+.touchline .tc-offer-timeline b{font-size:.78rem;color:var(--text)}
+.touchline .tc-offer-timeline b[data-urgent="true"]{color:#ffcf85}
+.touchline .tc-archived-offer{border:1px solid var(--line);border-top:2px solid var(--offer-club);background:var(--trial-raised);border-radius:.45rem;display:grid;gap:.5rem;padding:.65rem;min-width:0}
+.touchline .tc-archived-offer .trial-offer-fee strong{font-size:1.35rem}
+.touchline .tc-archived-offer .tc-player-title{font-size:1.05rem;display:block}
+.touchline #trial-previous-offers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:.6rem}
+.touchline .tc-empty{padding:.8rem;border:1px dashed var(--line);border-radius:.4rem;color:var(--muted);font-size:.85rem;grid-column:1/-1}
+.touchline .tc-feedback,.touchline #view-negotiate #outcome{padding:.65rem .8rem;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:.35rem;background:var(--trial-raised);font-size:.88rem;margin:0;color:var(--text)}
+.touchline .tc-feedback[data-tone="warn"],.touchline #view-negotiate #outcome[data-tone="warn"]{border-left-color:#ffcf85}
+.touchline .tc-feedback[data-tone="success"],.touchline #view-negotiate #outcome[data-tone="success"]{border-left-color:var(--accent)}
+.touchline .tc-loan-card{border:1px solid var(--line);border-radius:.5rem;padding:.75rem;background:var(--trial-raised);display:grid;gap:.55rem;min-width:0}
+.touchline .tc-loan-header{display:flex;gap:.55rem;align-items:center;min-width:0}
+.touchline .tc-loan-header>.crest,.touchline .tc-loan-header img{width:2.2rem;height:2.2rem;object-fit:contain}
+.touchline .tc-loan-identity{display:grid;gap:.12rem;min-width:0}
+.touchline .tc-loan-identity small,.touchline .tc-loan-description{color:var(--muted);font-size:.78rem}
+.touchline .tc-loan-description{margin:0}
+.touchline .tc-loan-deadline{border-top:1px solid var(--line);padding-top:.45rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.4rem;font-size:.8rem;color:var(--muted)}
+.touchline .tc-loan-deadline strong{color:var(--accent)}
+.touchline #career-loans-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:.6rem}
+.touchline #career-loans-list .career-loan-form{border-top:1px solid var(--line);padding-top:.55rem}
+.touchline #career-loans-list .career-loan-form p{color:var(--muted);font-size:.8rem}
+.touchline #offer-listings .offer-listing{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,.8fr);align-items:center;gap:.5rem;padding:.5rem;border-bottom:1px solid var(--line)}
+.touchline #offer-listings .offer-listing input,.touchline #offer-listings .offer-listing select{min-width:0;width:100%;box-sizing:border-box;font-size:.85rem}
+.touchline .tc-listing-head{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,.8fr);gap:.5rem;font-size:.73rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:0 .5rem}
+.touchline .tc-bid-club{display:flex;gap:.35rem;align-items:center;min-width:0}
+.touchline .tc-bid-club img,.touchline .tc-bid-club .crest{width:1.35rem;height:1.35rem;object-fit:contain}
+.touchline .tc-bid-header{display:flex;justify-content:space-between;align-items:start;gap:.45rem}
+.touchline .tc-bid-header>div{display:grid;gap:.15rem}
+.touchline .tc-bid-meta{font-size:.78rem;color:var(--muted)}
+.touchline .tc-bid-row-wrap{display:grid;gap:.15rem;border-top:1px solid var(--line);padding-top:.3rem}
+.touchline .tc-bid-row-wrap .cpu-bid-row{border:0;padding:0}
+.touchline .tc-bid-row-wrap small{font-size:.73rem}
+.touchline .tc-deal-reason{font-size:.77rem;color:var(--muted);margin:0;padding:.3rem .55rem}
+.touchline .tc-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.4rem}
+.touchline .tc-step{border:1px solid var(--line);border-radius:.35rem;background:var(--trial-chrome);padding:.6rem;color:var(--muted);font-size:.75rem;display:flex;align-items:center;gap:.4rem;min-width:0}
+.touchline .tc-step b{display:grid;place-items:center;width:1.35rem;height:1.35rem;flex:0 0 1.35rem;border:1px solid var(--line);border-radius:50%;font-size:.7rem}
+.touchline .tc-step[data-state="current"]{border-color:var(--accent);color:var(--text)}
+.touchline .tc-step[data-state="current"] b,.touchline .tc-step[data-state="complete"] b{background:var(--accent);border-color:var(--accent);color:var(--trial-on-accent)}
+.touchline .tc-step[data-state="complete"]{color:var(--text)}
+.touchline #tc-negotiation-status{margin:0;color:var(--muted);font-size:.8rem}
+.touchline #view-negotiate form{border:1px solid var(--line);border-radius:.55rem;padding:.85rem;background:var(--trial-raised);gap:.6rem}
+.touchline #view-negotiate form h3{margin:0}
+.touchline #view-negotiate form>.tc-actions{display:flex;flex-wrap:wrap;gap:.5rem}
+.touchline #view-negotiate form>.tc-actions button{flex:1;min-width:min(100%,9rem)}
+@media(max-width:800px){.touchline .transfer-main-links{grid-template-columns:repeat(2,minmax(0,1fr))}.touchline .transfer-main-links .tc-main-link:last-child{grid-column:1/-1}}
+@media(max-width:520px){
+ .touchline .transfer-main-links{grid-template-columns:1fr}
+ .touchline .tc-nav{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .touchline .tc-metric{padding:.55rem .35rem}
+ .touchline .tc-metric span{font-size:.68rem}
+ .touchline .tc-window-head{align-items:start}
+ .touchline .tc-player-grid{grid-template-columns:minmax(0,1fr)}
+ .touchline .tc-loan-header .trial-offer-status{font-size:.62rem}
+ .touchline #offer-listings .offer-listing{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .touchline #offer-listings .offer-listing strong{grid-column:1/-1}
+ .touchline .tc-listing-head{display:none}
+ .touchline .tc-step{padding:.42rem .3rem;gap:.2rem;font-size:.68rem}
+ .touchline .tc-step b{height:1rem;width:1rem;flex-basis:1rem}
+}
+/* Keep the decisions above the fold; settings remain an accessible disclosure. */
+.touchline .tc-heading-tools{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:flex-end;gap:.45rem;min-width:0}
+.touchline .tc-heading-tools .trial-offer-settings{padding:.42rem .65rem;margin:0;max-width:min(100%,23rem);font-size:.78rem;border-radius:.35rem}
+.touchline .tc-heading-tools .trial-offer-settings summary{font-size:.78rem;font-weight:650;white-space:normal}
+.touchline .tc-heading-tools .trial-offer-settings[open]{width:22rem;max-width:100%}
+.touchline .tc-heading-tools .trial-offer-settings-body{display:grid;gap:.55rem}
+.touchline .tc-filters #trial-inbox-count{padding:0;border:0;background:transparent;font-size:.88rem;box-shadow:none}
+.touchline .tc-filters #trial-inbox-count b{font-size:1.1rem;color:var(--accent)}
+.touchline .tc-filters label{white-space:nowrap}
+.touchline .tc-player-grid{align-items:stretch}
+.touchline .tc-player-grid .offer-card{height:auto;align-content:start}
+.touchline .tc-player-grid .offer-actions{align-self:end;margin-top:auto}
+.touchline .tc-player-grid:has(>.offer-card:only-child){max-width:42rem}
+.touchline #career-loans-list .career-loan-form{grid-template-columns:repeat(2,minmax(0,1fr))}
+.touchline #career-loans-list .career-loan-form button,.touchline #career-loans-list .career-loan-form p{grid-column:1/-1}
+.touchline #view-negotiate #offer .tc-actions{max-width:28rem;width:100%}
+.touchline .transfer-deal-totals{background:var(--trial-raised);border-color:var(--line)}
+.touchline .transfer-deal-totals dd{color:var(--text)}
+@media(max-width:520px){
+ .touchline .tc-heading-tools{justify-content:flex-start;width:100%}
+ .touchline .tc-heading-tools .trial-offer-settings{max-width:100%}
+ .touchline #career-loans-list .career-loan-form{grid-template-columns:1fr}
+ .touchline .tc-filters label{white-space:normal}
+}
+.touchline .tc-deal-more-wrap{display:flex;justify-content:center}
+.touchline .tc-deal-more-wrap button{width:min(100%,18rem);font-size:.86rem}

@@ -32,7 +32,7 @@ function signedInCurrentWindow(player) {
   return Boolean(deal&&(deal.year??2026)===marketWindowYear()&&deal.window===window);
 }
 function canDepart(player) {
-  return player?.currentClubId === managedClubId && !signedInCurrentWindow(player) && !realWorldLoanInfo(player,managedClub) && managedPlayers().length > 11
+  return player?.currentClubId === managedClubId && !signedInCurrentWindow(player) && !realWorldLoanInfo(player,managedClub) && !activeIncomingLoanForPlayer(player) && managedPlayers().length > 11
     && (player.position !== "GK" || managedPlayers().filter(entry => entry.position === "GK").length > 1);
 }
 
@@ -184,13 +184,14 @@ function renderSquadFinancial() {
     return {
       player, profile, waiting, contract,
       value:playerMarketValueEur(profile) || null,
-      wage:weekly.pounds, wageSource:weekly.source, wageAgreed:weekly.agreed,
+      wage:incomingLoanWage(player,weekly.pounds), wageSource:weekly.source, wageAgreed:weekly.agreed,
       expiry:contract ? Date.parse(contractExpiryForOffers(contract)) : null,
     };
   }).sort((a, b) => compareSquadValues(a, b, financialSquadSort));
-  const payroll = financials.reduce((sum, player) => sum + (player.wage ?? 0), 0);
+  const loanCommitment=outgoingLoanPayroll();
+  const payroll = financials.reduce((sum, player) => sum + (player.wage ?? 0), loanCommitment);
   document.querySelector("#squad-payroll").textContent = financials.some(player => player.wage === null)
-    ? "Loading weekly squad wages…" : "Squad wages · " + weeklyWageText(payroll) + " per week";
+    ? "Loading weekly squad wages…" : "Squad wages · " + weeklyWageText(payroll) + " per week"+(loanCommitment?" · Includes "+weeklyWageText(loanCommitment)+" retained loan wages":"");
   const expiryNote = document.querySelector("#squad-expiries");
   const expiring = seasonYear < finalSeasonYear && atEnd ? expiringManagedPlayers(nextSeasonKickoff) : [];
   expiryNote.hidden = !expiring.length;
@@ -209,7 +210,7 @@ function renderSquadFinancial() {
     if (wage !== null) {
       const label = document.createElement("small");
       label.className = "source squad-wage-source";
-      label.textContent = wageAgreed ? "Agreed in this save" : wageSource ? "Capology" : "Game estimate";
+      label.textContent = activeIncomingLoanForPlayer(player) ? "Loan wage contribution" : wageAgreed ? "Agreed in this save" : wageSource ? "Capology" : "Game estimate";
       row.cells[2].append(label);
     }
     return row;
@@ -266,7 +267,7 @@ outgoingForm.addEventListener("submit", event => {
   if (!outgoingSelection||realisticTransfers()) return;
   completeOutgoingTransfer({...outgoingSelection,club:outgoingDestination.value});
 });
-function completeOutgoingTransfer({player,kind,window,fee,club,wageShare=null,offerId=null}) {
+function completeOutgoingTransfer({player,kind,window,fee,club,wageShare=null,loanTerms=null,offerId=null}) {
   if(realisticTransfers()&&!offerId)return false;
   const premierClub = Object.hasOwn(leagueRosters, club) || Object.hasOwn(careerRosters, club);
   const overseasClub = europeanClubs.has(club)||marketArchiveClubs.has(marketCanonicalClub(club))||Boolean(europeanClubData[club]);
@@ -285,11 +286,13 @@ function completeOutgoingTransfer({player,kind,window,fee,club,wageShare=null,of
   if (newClub) snapshot.clubs.push({id:clubId,name:club});
   roster?.push(arrival);
   player.currentClubId = clubId;
-  outgoingDeals.push({player,kind,window,fee,club,year:marketWindowYear(),date:marketToday(),sequence:nextTransferDealSequence(),...(wageShare!=null?{wageShare}:{}),...(offerId?{offerId}:{})});
+  outgoingDeals.push({player,kind,window,fee,club,year:marketWindowYear(),date:marketToday(),sequence:nextTransferDealSequence(),...(wageShare!=null?{wageShare}:{}),...(offerId?{offerId}:{}),...(loanTerms?{loanTerms:structuredClone(loanTerms)}:{})});
   if (kind === "sale") budget = Math.round((budget + fee) * 1e6) / 1e6;
+  const previousRequirements=structuredClone(replacementLedger());
+  if(kind==="sale"||kind==="loan")refreshReplacementClub(club);
   const rollbackLineup = reconcileSavedLineupForRosterChange();
   if (!(offerId?storeSeason():autosaveCareerChange())) {
-    rollbackLineup();
+    rollbackLineup();transferMarketState.replacementNeeds=previousRequirements;
     budget = previousBudget;
     player.currentClubId = previousClubId;
     outgoingDeals.pop();
@@ -320,12 +323,14 @@ function returnJanuaryLoans() {
 function returnWindowLoans(window,year=seasonYear) {
   let returned = false;
   for (const deal of outgoingDeals) {
-    if (deal.kind !== "loan" || deal.window !== window || (deal.year??2026)!==year || deal.returned) continue;
+    if (deal.kind !== "loan" || deal.window !== window || (deal.year??2026)!==year || deal.returned || deal.converted) continue;
+    if(settleOutgoingLoanOption(deal))continue;
     const roster = careerRosters[deal.club]??marketExternalRoster(deal.club);
     const index = roster?.findIndex(player => player.id === deal.player.id) ?? -1;
-    if (index >= 0) roster.splice(index,1);
+    if (index >= 0){recordForcedReplacementDepartures(deal.club,[roster[index]],"Loan expiry");roster.splice(index,1);}
     deal.player.currentClubId = managedClubId;
     deal.returned = true;
+    deal.returnDate=(seasonYear+1)+"-07-01";deal.returnWindow=seasonYear+":summer";deal.returnSequence=nextTransferDealSequence();
     returned = true;
   }
   if (returned) reconcileSavedLineupForRosterChange();

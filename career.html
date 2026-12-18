@@ -435,8 +435,18 @@ button.club-day::before{content:"";position:absolute;inset:0 0 0 40%;z-index:-1;
 #profile-development[hidden]{display:none}
 @media(max-width:500px){#profile-development{grid-template-columns:1fr}}
 </style>
-<link rel="stylesheet" href="touchline.css?v=16">
+<link rel="stylesheet" href="touchline.css?v=18">
 <link rel="stylesheet" href="career-profile-skills.css?v=1">
+<style>
+.career-loan-box{border:1px solid var(--line,#355348);border-radius:.6rem;padding:1rem;background:#192e26;}
+.career-loan-box summary{cursor:pointer;font-weight:700;color:#b5e76b}
+.career-loan-box p{margin:.3rem 0}.career-loan-box[open]>summary{margin-bottom:.8rem}
+.career-loan-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem}
+.career-loan-form label{display:grid;gap:.3rem;font-size:.83rem;color:#adc8b8;min-width:0}
+.career-loan-form input,.career-loan-form select{width:100%;min-width:0}
+.career-loan-form{display:grid;gap:.6rem}.career-loan-form button{justify-self:start}
+@media(max-width:620px){.career-loan-fields{grid-template-columns:1fr}}
+</style><link rel="stylesheet" href="transfer-centre.css?v=1">
 <body class="career-ui">
 <div class="site-backdrop career-backdrop" aria-hidden="true"></div>
 <div class="career-chrome"><div class="chrome"><a class="brand" href="./"><span class="trial-brand-first">Save Your</span> <span class="trial-brand-second">Season</span></a>
@@ -611,8 +621,9 @@ Wikipedia contributors (<a href="https://creativecommons.org/licenses/by-sa/4.0/
 <div class="transfer-heading"><h2 id="transfers-title">Transfers</h2><div class="season-transition"><button type="button" data-next-season class="primary" hidden>Finish summer and start 2027/28</button><p class="source relegation-notice" hidden></p><p data-rollover-status class="source" role="status" hidden></p></div></div><p id="window-status"></p>
 <nav class="transfer-shortcuts" aria-label="Transfer shortcuts">
 <div class="transfer-main-links">
-<a class="transfer-main-link" href="#offers"><span><span class="transfer-main-title">Transfer offers <span class="transfer-offer-count" id="transfer-shortcut-offer-count" hidden></span></span><small id="transfer-offer-card-description" class="transfer-main-description">Review and negotiate incoming bids</small></span><span class="transfer-main-arrow" aria-hidden="true">→</span></a>
-<a class="transfer-main-link" href="#deals"><span><span class="transfer-main-title">Transfer deals</span><small class="transfer-main-description">Recent deals and top signings</small></span><span class="transfer-main-arrow" aria-hidden="true">→</span></a>
+<a class="transfer-main-link tc-main-link" href="#offers"><span><span class="transfer-main-title">Transfer offers <span class="transfer-offer-count" id="transfer-shortcut-offer-count" hidden></span></span><small id="transfer-offer-card-description" class="transfer-main-description">Review and negotiate incoming bids</small></span><span class="transfer-main-arrow" aria-hidden="true">→</span></a>
+<a class="transfer-main-link tc-main-link" href="#deals"><span><span class="transfer-main-title">Transfer deals</span><small class="transfer-main-description">Recent deals and top signings</small></span><span class="transfer-main-arrow" aria-hidden="true">→</span></a>
+<a class="transfer-main-link tc-main-link" href="#offers/loans"><span><span class="transfer-main-title">Loans &amp; options <span class="transfer-offer-count" id="transfer-shortcut-option-count" hidden></span></span><small id="transfer-loan-card-description" class="transfer-main-description">Loan agreements and purchase options</small></span><span class="transfer-main-arrow" aria-hidden="true">→</span></a>
 </div>
 <div class="transfer-utility-links"><a class="button" href="#shortlist">My shortlist</a><a class="button" href="#squad">My squad</a><a class="button" href="#budgets">Budgets</a></div>
 </nav><details class="transfer-log" open>
@@ -717,26 +728,62 @@ Wikipedia contributors (<a href="https://creativecommons.org/licenses/by-sa/4.0/
   <div><button type="submit" class="primary">Confirm extension</button> <button type="button" id="cancel-contract-extension">Cancel</button></div>
 </form>
 <p id="contract-extension-status" role="status" hidden></p>
-<div><a class="button primary" id="player-negotiate" hidden>Make an offer</a></div><section id="profile-performance" class="stack" aria-labelledby="profile-performance-title" hidden><h3 id="profile-performance-title">Season performance</h3><p class="source">Simulated league matches for your club · recorded seasons only.</p><div class="squad-table-scroll"><table class="squad-table"><thead><tr><th>Season</th><th>Apps</th><th>Mins</th><th>Goals</th><th>Assists</th><th>Rating</th></tr></thead><tbody id="profile-performance-rows"></tbody></table></div></section><section class="stack" aria-labelledby="history-title"><h3 id="history-title">Transfer history</h3><p id="history-status" role="status"></p><div id="history-results" style="overflow:auto"></div><p class="source">Transfermarkt records via <a href="https://github.com/oladeeayo/pl-catalogue" target="_blank" rel="noopener noreferrer">pl-catalogue</a> and <a href="https://github.com/dcaribou/transfermarkt-datasets" target="_blank" rel="noopener noreferrer">Transfermarkt Datasets</a>. Reported fees use the simulator’s reference exchange rate.</p><p><a id="history-source" target="_blank" rel="noopener noreferrer" hidden>Full Transfermarkt history</a></p></section>
+<div><a class="button primary" id="player-negotiate" hidden>Make an offer</a></div><div id="career-loan-request" hidden></div><section id="profile-performance" class="stack" aria-labelledby="profile-performance-title" hidden><h3 id="profile-performance-title">Season performance</h3><p class="source">Simulated league matches for your club · recorded seasons only.</p><div class="squad-table-scroll"><table class="squad-table"><thead><tr><th>Season</th><th>Apps</th><th>Mins</th><th>Goals</th><th>Assists</th><th>Rating</th></tr></thead><tbody id="profile-performance-rows"></tbody></table></div></section><section class="stack" aria-labelledby="history-title"><h3 id="history-title">Transfer history</h3><p id="history-status" role="status"></p><div id="history-results" style="overflow:auto"></div><p class="source">Transfermarkt records via <a href="https://github.com/oladeeayo/pl-catalogue" target="_blank" rel="noopener noreferrer">pl-catalogue</a> and <a href="https://github.com/dcaribou/transfermarkt-datasets" target="_blank" rel="noopener noreferrer">Transfermarkt Datasets</a>. Reported fees use the simulator’s reference exchange rate.</p><p><a id="history-source" target="_blank" rel="noopener noreferrer" hidden>Full Transfermarkt history</a></p></section>
 </section>
 <section id="view-offers" class="panel stack" aria-labelledby="offers-title" hidden>
 <div><a href="#transfers">Back to transfers</a></div>
-<h2 id="offers-title">Transfer offers</h2>
-<details class="trial-offer-settings"><summary id="trial-offer-settings-title">Transfer settings</summary><div class="trial-offer-settings-body"><label>Transfer system <select id="transfer-realism"><option value="realistic">Realistic offers</option><option value="manual">Manual transfers</option></select></label><label class="offer-pause"><input type="checkbox" id="offer-pause"> Pause simulation when new offers arrive</label></div></details>
+<div class="tc-centre-heading"><div><h2 id="offers-title">Transfer centre</h2><p>Manage your club's negotiations and follow the market.</p></div><div class="tc-heading-tools"><a class="button" href="#deals">Completed deals →</a><details class="trial-offer-settings"><summary id="trial-offer-settings-title">Transfer settings</summary><div class="trial-offer-settings-body"><label>Transfer system <select id="transfer-realism"><option value="realistic">Realistic offers</option><option value="manual">Manual transfers</option></select></label><label class="offer-pause"><input type="checkbox" id="offer-pause"> Pause simulation when new offers arrive</label></div></details></div></div>
+<div class="tc-overview">
+ <div class="tc-window-head"><div><b id="tc-window-title"></b><small id="tc-window-deadline"></small></div><button id="offer-advance" type="button" class="primary" hidden>Advance summer market 3 days</button></div>
+ <div class="tc-metrics">
+  <a class="tc-metric" href="#budgets"><span>Transfer budget</span><strong id="tc-budget">—</strong></a>
+  <a class="tc-metric" href="#offers"><span>Offers to review</span><strong id="tc-pending">0</strong></a>
+  <a class="tc-metric" href="#offers/loans"><span>Options to decide</span><strong id="tc-options">0</strong></a>
+ </div>
+</div>
+<p id="offer-feedback" class="tc-feedback" role="status" hidden></p>
+<nav class="tc-nav" aria-label="Transfer centre sections">
+ <a href="#offers" data-tc-tab="inbox">Offers inbox <span class="tc-count" id="tc-inbox-count" hidden></span></a>
+ <a href="#offers/loans" data-tc-tab="loans">Loans &amp; options <span class="tc-count" id="tc-loans-count" hidden></span></a>
+ <a href="#offers/listings" data-tc-tab="listings">Squad listings</a>
+ <a href="#offers/market" data-tc-tab="market">Market watch</a>
+</nav>
+<p id="offer-window" hidden></p>
+<p id="tc-manual-redirect" class="tc-empty" hidden>Switch to realistic offers in Transfer settings to use this section.</p>
+<section data-tc-panel="loans" class="tc-pane" hidden aria-label="Loan agreements">
+ <h3>Loan agreements</h3><p class="tc-pane-intro">Track your borrowers, incoming loans and purchase options. An option is not an obligation to buy.</p>
+ <details class="career-loan-box" open><summary>Loan agreements &amp; purchase options</summary><div id="career-loans-list" class="stack"></div></details>
+</section>
 <div id="offer-content" class="stack">
-<p id="offer-window"></p>
-<button id="offer-advance" type="button" class="primary" hidden>Advance summer market 3 days</button>
-<h3>Offers inbox</h3><p id="offer-feedback" role="status"></p><div id="trial-inbox-count" class="trial-inbox-count" hidden></div><div id="offer-list" class="stack trial-offers-grid"></div><details id="trial-offer-archive" class="trial-offer-archive" hidden><summary></summary><div id="trial-previous-offers" class="stack"></div></details>
-<h3>Squad transfer status</h3><p class="source">Choose a listing status and optional asking price. Offers depend on a club's needs, finances and recruitment preferences. Players signed this window cannot leave until the next one. After a player rejects a loan, clubs look for destinations the player is more likely to accept.</p><div id="offer-listings" class="stack"></div>
-<h3>Other clubs’ latest deals</h3><div id="cpu-market-news" class="transfer-deal-grid"></div><div><a class="button" href="#deals">All transfer deals</a></div>
-<p class="source">CPU clubs can make domestic and international transfers across the five tracked leagues and European competitions. Their actual squads, budgets and transfer histories update with completed moves. Loan wage coverage is shown for realism; it does not affect a separate wage budget.</p>
+ <section data-tc-panel="inbox" class="tc-pane" aria-label="Offers inbox">
+  <p id="tc-manual-note" class="tc-empty" hidden>Manual transfers are enabled. Use your <a href="#squad">squad</a> to sell or loan players, or switch to realistic offers in Transfer settings.</p>
+  <div id="tc-inbox-realistic" class="tc-pane">
+   <div class="tc-filters"><div id="trial-inbox-count" class="trial-inbox-count" hidden></div><label>Offer type <select id="tc-offer-kind"><option value="all">All offers</option><option value="sale">Permanent bids</option><option value="loan">Loan proposals</option></select></label></div>
+   <p class="tc-pane-intro">Competing offers for the same player are grouped together. Review the fee, player interest and reply deadline before deciding.</p>
+   <div id="offer-list" class="stack trial-offers-grid"></div>
+   <details id="trial-offer-archive" class="trial-offer-archive" hidden><summary></summary><div class="tc-filters"><span id="tc-archive-count" class="source"></span><label>Window <select id="tc-archive-window"></select></label></div><div id="trial-previous-offers" class="stack"></div><button id="tc-more-archive" type="button" hidden>Show more</button></details>
+  </div>
+ </section>
+ <section data-tc-panel="listings" class="tc-pane" hidden aria-label="Squad transfer listings">
+  <h3>Squad transfer status</h3><p class="tc-pane-intro">Choose a listing status and optional asking price. Offers depend on club needs, finances and player preferences. Same-window signings and ineligible players are excluded.</p>
+  <div class="tc-filters"><label>Find player <input id="tc-listing-search" type="search" placeholder="Player name" autocomplete="off"></label><label>Status <select id="tc-listing-status"><option value="all">All statuses</option><option value="protected">Not for sale</option><option value="open">Open to offers</option><option value="listed">Transfer listed</option><option value="loan">Available for loan</option></select></label><span id="tc-listing-count" class="source"></span></div>
+  <div class="tc-listing-head" aria-hidden="true"><span>Player</span><span>Transfer status</span><span>Asking price (<span data-currency>£</span>m)</span></div>
+  <div id="offer-listings" class="stack"></div><p id="tc-listing-empty" class="tc-empty" hidden>No eligible players match these filters.</p>
+ </section>
+ <section data-tc-panel="market" class="tc-pane" hidden aria-label="Market watch">
+  <h3>Active negotiations</h3><p class="tc-pane-intro">Follow other clubs' competing bids. The highest offer does not always win: the player must agree to the move.</p>
+  <details id="tc-market-races" class="competitive-board" open hidden><summary>Active negotiations</summary><div id="tc-market-races-grid" class="cpu-bid-grid"></div></details>
+  <p id="tc-no-races" class="tc-empty" hidden>No active CPU negotiations at the moment.</p>
+  <h3>Latest completed deals</h3><div id="cpu-market-news" class="transfer-deal-grid"></div><div><a class="button" href="#deals">All transfer deals →</a></div>
+ </section>
 </div></section>
 <section id="view-deals" class="panel stack" aria-labelledby="deals-title" hidden>
 <div><a href="#transfers">Back to transfers</a></div>
 <h2 id="deals-title">Transfer deals</h2>
 <div class="deal-board-controls"><nav class="view-switch" aria-label="Deal ranking"><button type="button" data-deals-mode="recent" aria-pressed="true">Recent deals</button><button type="button" data-deals-mode="top" aria-pressed="false">Top signings</button></nav>
 <label>Window <select id="deal-window-filter"></select></label><label>Clubs <select id="deal-scope-filter"><option value="all">All clubs</option><option value="mine">My club</option><option value="other">Other clubs</option></select></label></div>
-<p id="deal-board-count" class="source"></p><div id="deal-board" class="transfer-deal-grid"></div>
+<details id="cpu-bid-board-section" class="competitive-board" hidden><summary>Active negotiations</summary><div id="cpu-bid-board" class="cpu-bid-grid"></div></details>
+<p id="deal-board-count" class="source"></p><div id="deal-board" class="transfer-deal-grid"></div><div class="tc-deal-more-wrap"><button type="button" id="tc-deal-more" hidden>Show more deals</button></div>
 <p class="source">Top signings are ranked by permanent transfer fee; loans appear in recent deals. Only completed transfers in this career appear here.</p>
 </section>
 <section id="view-outgoing" class="panel stack" aria-labelledby="outgoing-title" hidden>
@@ -750,8 +797,8 @@ Wikipedia contributors (<a href="https://creativecommons.org/licenses/by-sa/4.0/
 </section>
 <section id="view-negotiate" class="panel stack" aria-labelledby="negotiation-title" hidden>
 <div><a href="#transfers">Back to transfers</a></div>
-<h2 id="negotiation-title">Negotiate a transfer</h2>
-<p id="negotiation-context"></p><p id="negotiation-budget"></p>
+<h2 id="negotiation-title">Negotiate a transfer</h2><div class="tc-steps" id="tc-negotiation-steps" aria-label="Negotiation progress"><div class="tc-step" data-tc-step="1"><b>1</b><span>Club agreement</span></div><div class="tc-step" data-tc-step="2"><b>2</b><span>Personal terms</span></div><div class="tc-step" data-tc-step="3"><b>3</b><span>Signing</span></div></div><p id="tc-negotiation-status"></p>
+<p id="negotiation-context"></p><div id="negotiation-competition" class="negotiation-competition" hidden></div><p id="negotiation-budget"></p><p id="outcome" role="status" hidden></p>
 <form id="offer" class="stack" hidden>
 <label>Offer type <select id="offer-preset">
 <option id="offer-market" value="market">Market value</option>
@@ -760,11 +807,11 @@ Wikipedia contributors (<a href="https://creativecommons.org/licenses/by-sa/4.0/
 <option value="custom">Custom offer</option>
 </select></label>
 <label id="custom-fee" hidden>Custom fee (<span data-currency>£</span>m) <input id="fee" type="number" min="0.001" step="0.001" required></label>
-<div><button class="primary" type="submit">Submit offer</button> <button id="use-counter" type="button" hidden>Use counteroffer</button></div>
+<div class="tc-actions"><button class="primary" type="submit">Submit offer</button><button id="use-counter" type="button" hidden>Use counteroffer</button></div>
 </form>
 <form id="personal-terms" class="stack" hidden>
 <h3>Personal terms</h3>
-<p id="personal-wage-demand" class="source"></p>
+<p id="personal-wage-demand" class="source"></p><div id="personal-player-preference" class="personal-player-preference" aria-live="polite" hidden></div>
 <div class="controls">
   <label>Contract length <select id="personal-contract-years"><option value="1">1 year</option><option value="2">2 years</option><option value="3">3 years</option><option value="4">4 years</option><option value="5">5 years</option></select></label>
   <label>Gross weekly wage (<span data-currency>£</span>) <input id="personal-weekly-wage" type="number" inputmode="numeric" min="1" step="1" required></label>
@@ -772,7 +819,6 @@ Wikipedia contributors (<a href="https://creativecommons.org/licenses/by-sa/4.0/
 <p id="personal-contract-preview" class="source"></p>
 <div><button type="submit" class="primary">Confirm signing</button></div>
 </form>
-<p id="outcome" role="status"></p>
 </section>
 </main>
 <script>
@@ -794,7 +840,7 @@ const europeanScouting = [];
 <script src="league-data.js?v=3"></script>
 <script src="league-rosters.js?v=1"></script>
 <script src="scouting/wages.js?v=1"></script>
-<script src="market-values.js?v=19"></script>
+<script src="market-values.js?v=20"></script>
 <script src="budget-history.js?v=3"></script>
 <script src="scouting/la-liga.js?v=1"></script>
 <script src="scouting/serie-a.js?v=1"></script>
@@ -814,7 +860,7 @@ const europeanScouting = [];
 <script src="la-liga-promotion-contracts.js?v=1"></script>
 <script src="career-league.js?v=2"></script>
 <script src="budgets.js?v=19"></script>
-<script src="outgoing.js?v=44"></script>
+<script src="outgoing.js?v=45"></script>
 <script src="scouting/primary-positions.js?v=1"></script>
 <script src="match-model.js?v=3"></script>
 <script src="team-sheet.js?v=36"></script>
@@ -834,23 +880,28 @@ const europeanScouting = [];
 <script src="domestic-cups.js?v=8"></script>
 <script src="knockout-bracket.js?v=1"></script>
 <script src="fixture-scheduler.js?v=2"></script>
-<script src="touchline-ui.js?v=3"></script>
+<script src="touchline-ui.js?v=4"></script>
 <script src="matchday-model.js?v=1"></script>
 <script src="matchday-ui.js?v=1"></script>
-<script src="calendar.js?v=83"></script>
+<script src="calendar.js?v=84"></script>
 <script src="market-u21-exclusions.js?v=1"></script>
-<script src="transfer-history.js?v=10"></script>
+<script src="transfer-history.js?v=11"></script>
 <script src="premier-starting-loans.js?v=1"></script>
-<script src="real-loans.js?v=4"></script>
-<script src="transfer-market.js?v=64"></script>
+<script src="real-loans.js?v=5"></script>
+<script src="transfer-market.js?v=65"></script>
 <script src="negotiation-model.js?v=4"></script>
-<script src="negotiations.js?v=35"></script>
+<script src="negotiations.js?v=37"></script>
 <script src="recruitment-strategy.js?v=1"></script>
-<script src="transfer-offers.js?v=20"></script>
-<script src="transfer-deals.js?v=6"></script>
+<script src="player-preferences.js?v=1"></script>
+<script src="career-loans.js?v=1"></script>
+<script src="replacement-planning.js?v=1"></script>
+<script src="competitive-bids.js?v=2"></script>
+<script src="transfer-offers.js?v=22"></script>
+<script src="transfer-deals.js?v=7"></script>
+<script src="transfer-centre.js?v=1"></script>
 <script src="squad-stats.js?v=9"></script>
-<script src="contract-extension.js?v=5"></script>
-<script src="contract-lifecycle.js?v=4"></script>
+<script src="contract-extension.js?v=6"></script>
+<script src="contract-lifecycle.js?v=5"></script>
 <script src="season-archive.js?v=9"></script>
 <script src="career-review.js?v=8"></script>
 <script src="dynamic-valuations.js?v=3"></script>
@@ -863,7 +914,7 @@ const europeanScouting = [];
 <script src="club-squads.js?v=2"></script>
 <script src="generation-model.js?v=2"></script>
 <script src="career-profile-skills.js?v=1"></script>
-<script src="career-generations.js?v=4"></script>
+<script src="career-generations.js?v=5"></script>
 <script>
 if (!managedClub) {
   location.replace("./");

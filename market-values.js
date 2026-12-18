@@ -164,9 +164,9 @@ function playerContractEnd(player) {
   const published = laLigaCapology(player);
   if (published?.expiry) return [published.expiry, "capology"];
   if (player.promoted) return player.promotedContract ?? null;
-  if (player.transfermarktId) return overseasContracts[player.transfermarktId] ?? null;
+  if (player.transfermarktId) return typeof overseasContracts!=="undefined"?(overseasContracts[player.transfermarktId]??null):null;
   const date = lookupPlayerMarketData(player, marketContractDates)
-    ?? lookupPlayerMarketData(player, publishedPremierExpiries);
+    ?? (typeof publishedPremierExpiries!=="undefined"?lookupPlayerMarketData(player, publishedPremierExpiries):null);
   return validContractDate(date) ? [date, "pl-catalogue"] : null;
 }
 
@@ -210,7 +210,8 @@ function renderContractFacts(player) {
   document.querySelector("#profile-wage-agreed").hidden = !wage?.agreed;
   document.querySelector("#profile-contract-end").textContent = waiting && !player?.careerContract ? "Loading…"
     : contract ? contractDateText(contract[0]) : "Contract end unavailable";
-  const loanInfo=player&&realWorldLoanInfo(player,player.club??managedClub);
+  const careerLoan=player&&activeCareerLoanForMarketPlayer(player);
+  const loanInfo=careerLoan?{parent:careerLoan.parentClub,expiry:careerLoan.expiry}:player&&realWorldLoanInfo(player,player.club??managedClub);
   const loan=loanInfo?.expiry;
   const loanNote = document.querySelector("#profile-loan-expiry");
   loanNote.hidden = !loan;

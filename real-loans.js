@@ -117,6 +117,7 @@ function settleStartingLoans(){
       realLoanBorrower:borrower,realLoanReturned:true,contractLoanExpiry:loan.expiry,loanReturnDate:openingLoanReturnDate(loan.expiry),...(valueEur?{valueEur}:{}),
       primaryPosition:primaryPosition(original,borrower)};
     delete returned.currentClubId;
+    if(borrowRoster)recordForcedReplacementDepartures(borrower,borrowRoster.filter(p=>sameLoanPlayer(p,loan)),"Loan expiry");
     if(borrowRoster){for(let i=borrowRoster.length-1;i>=0;i--)if(sameLoanPlayer(borrowRoster[i],loan))borrowRoster.splice(i,1);}
     const parentRoster=careerRosters[parent]??marketExternalRoster(parent,true)??(transferMarketState.externalRosters[parent]??=[]);
     if(!parentRoster.some(p=>sameLoanPlayer(p,loan)))parentRoster.push(returned);
