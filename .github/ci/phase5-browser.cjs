@@ -42,13 +42,18 @@ withPreview(async({root,navigate,evaluate,until,command})=>{
   assert.equal(await evaluate("clubManagementState.mode"),"active");
   assert.equal(await evaluate("clubManagementState.board.current.goal.target"),board.goal.target);
   await evaluate('document.querySelector("[data-cm-mode=advisory]").click();document.getElementById("cm-board-details").open=true');
+  // Development settings deliberately lock during a match. Verify that gate,
+  // then finish the resumed fixture normally before editing the training plan.
+  assert(await evaluate('document.getElementById("cm-training-save").disabled'));
+  await evaluate('while(active)advanceSeason();if(!storeSeason())throw Error(seasonSaveError.textContent);renderClubManagement()');
+  assert(await evaluate('!active&&!document.getElementById("cm-training-save").disabled'));
   // Exercise captain, squad role, development plan and inbox action in one career.
-  console.log(club,"checking keyboard mode and board");
+  console.log(club,"keyboard settings and mid-match training lock passed");
   const management=await evaluate(`(()=>{let p=managedPlayers().find(p=>p.position==="FWD"&&!realWorldLoanInfo(p,managedClub)&&!activeIncomingLoanForPlayer(p));let v=managedPlayers().find(q=>q.id!==p.id&&q.position!=="GK");
      document.getElementById("cm-leadership-form").closest("details").open=true;
      document.getElementById("cm-captain").value=p.id;document.getElementById("cm-vice").value=v.id;document.getElementById("cm-leadership-form").requestSubmit();
      document.getElementById("cm-role-player").value=p.id;document.getElementById("cm-role-player").dispatchEvent(new Event("change"));document.getElementById("cm-role-value").value="key";document.getElementById("cm-role-form").requestSubmit();
-     document.getElementById("cm-training-player").value=p.id;document.getElementById("cm-training-player").dispatchEvent(new Event("change"));document.getElementById("cm-training-focus").value="finishing";document.getElementById("cm-training-editor").requestSubmit();
+     document.getElementById("cm-training-panel").open=true;document.getElementById("cm-roles").open=true;document.getElementById("cm-training-player").value=p.id;document.getElementById("cm-training-player").dispatchEvent(new Event("change"));document.getElementById("cm-training-focus").value="finishing";document.getElementById("cm-training-editor").requestSubmit();
      p.careerContract={expiry:marketDatePlus(marketToday(),10),weeklyGbp:50000};if(!storeSeason())throw Error(seasonSaveError.textContent);newsRender();
      return {id:p.id,captain:leadershipState().captain.id,role:leadershipState().roles[p.id]?.role,focus:trainingState().plans[developmentIdentity(p,managedClub)]?.focus,href:newsPlayerHref(p.id)};})()`);
   assert.equal(management.captain,management.id);assert.equal(management.role,"key");assert.equal(management.focus,"finishing");
