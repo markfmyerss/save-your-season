@@ -9,7 +9,7 @@ withPreview(async({root,navigate,evaluate,until,command})=>{
  const results=[];
  const shot=async name=>{const s=await command("Page.captureScreenshot",{format:"png",fromSurface:true,captureBeyondViewport:false});fs.writeFileSync(path.join(out,name+".png"),Buffer.from(s.data,"base64"));};
  const device=async(w,h,mobile)=>command("Emulation.setDeviceMetricsOverride",{width:w,height:h,deviceScaleFactor:1,mobile});
- const key=async k=>{await command("Input.dispatchKeyEvent",{type:"keyDown",key:k,code:k,windowsVirtualKeyCode:k==="Enter"?13:9});await command("Input.dispatchKeyEvent",{type:"keyUp",key:k,code:k,windowsVirtualKeyCode:k==="Enter"?13:9});};
+ const key=async()=>{const space={key:" ",code:"Space",windowsVirtualKeyCode:32,nativeVirtualKeyCode:32};await command("Input.dispatchKeyEvent",{type:"keyDown",...space,text:" ",unmodifiedText:" "});await command("Input.dispatchKeyEvent",{type:"keyUp",...space});};
  for(const [index,club] of ["Manchester United","CA Osasuna"].entries()){
   await device(1280,940,false);
   const id="ca7d420c-fde5-4f82-be32-00000000561"+index,old="/5f/final-baseline/site/career.html?save="+id,site="/5f/final-stage/site/career.html?save="+id;
@@ -30,9 +30,15 @@ withPreview(async({root,navigate,evaluate,until,command})=>{
   assert(board.goal.target>=1&&board.goal.target<=20);
   assert.equal(await evaluate('document.querySelector(\'a[href="#club-hub"]\').getAttribute("aria-current")'),"page");
   // Real keyboard access to settings toggle and mode selection.
-  await evaluate('document.getElementById("cm-mode-label").focus()');await key("Enter");
-  assert(await evaluate('document.getElementById("cm-settings").open'));
-  await evaluate('document.querySelector("[data-cm-mode=active]").focus()');await key("Enter");
+  await command("Page.bringToFront");
+  await shot(index+"-initial-desktop");
+  await evaluate('document.getElementById("cm-mode-label").focus()');
+  assert(await evaluate('document.activeElement.id==="cm-mode-label"'));
+  console.log(club,"keyboard focus",await evaluate('({hasFocus:document.hasFocus(),active:document.activeElement.id,settingsOpen:document.getElementById("cm-settings").open})'));
+  await key();await until('document.getElementById("cm-settings").open');
+  await evaluate('document.querySelector("[data-cm-mode=active]").focus()');
+  assert(await evaluate('document.activeElement.dataset.cmMode==="active"'));
+  await key();await until('clubManagementState.mode==="active"');
   assert.equal(await evaluate("clubManagementState.mode"),"active");
   assert.equal(await evaluate("clubManagementState.board.current.goal.target"),board.goal.target);
   await evaluate('document.querySelector("[data-cm-mode=advisory]").click();document.getElementById("cm-board-details").open=true');
