@@ -743,3 +743,18 @@ body {margin:0;background:transparent}
 .competitive-board,.negotiation-competition{border:1px solid #3c584b;border-radius:.55rem;background:#192f27;padding:.7rem .85rem;margin:.65rem 0}.competitive-board summary,.negotiation-competition>strong,.bid-race-note{color:#bce96d;font-weight:700}.competitive-board summary{cursor:pointer}.cpu-bid-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:.55rem;margin-top:.65rem}.cpu-bid-card{background:#21392e;border:1px solid #38584b;border-radius:.5rem;padding:.65rem;display:grid;gap:.35rem}.cpu-bid-card small{color:#acc8b6}.cpu-bid-row{display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap;border-top:1px solid #38584b;padding-top:.3rem}.cpu-bid-row b{color:#bce96d;white-space:nowrap}.negotiation-competition p{margin:.35rem 0 0;color:#b3cabc;font-size:.88rem}.bid-race-note{display:block;padding:.4rem .5rem;background:#263d30;border-radius:.25rem;margin-top:.2rem;font-size:.85rem}.competitive-board[hidden],.negotiation-competition[hidden]{display:none!important}
 
 .personal-player-preference{border:1px solid #3b5549;background:#20382d;border-radius:.45rem;padding:.65rem .8rem;display:grid;gap:.3rem}.personal-player-preference[hidden]{display:none}.personal-player-preference>strong{color:#bce96d}.personal-player-preference[data-interest="hesitant"]>strong{color:#ffd38a}.personal-player-preference small{color:#b3cabc;font-size:.85rem}
+/* Match centre: visible, restrained scoreboard goal celebration. */
+.touchline .broadcast-scoreboard{position:relative}
+.touchline .broadcast-goal-announcement{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.touchline .broadcast-goal-active .broadcast-score-label{color:var(--trial-on-accent);background:var(--accent);padding:.24rem .6rem;border-radius:.25rem;font-size:.85rem;letter-spacing:.08em;box-shadow:0 0 16px color-mix(in srgb,var(--accent) 40%,transparent);animation:bc-goal-label .38s ease-out}
+.touchline .broadcast-goal-active .broadcast-score{border-top-color:var(--accent)}
+.touchline .broadcast-team.broadcast-goal-side{border-top-color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent);background:linear-gradient(135deg,color-mix(in srgb,var(--match-team) 55%,var(--trial-raised)),color-mix(in srgb,var(--accent) 22%,var(--trial-chrome)));animation:bc-goal-side .55s ease-out}
+.touchline .broadcast-goal-side .broadcast-venue{color:var(--trial-on-accent);background:var(--accent);padding:.2rem .45rem;border-radius:.25rem;letter-spacing:.045em}
+.touchline .broadcast-goal-side .crest-box{animation:bc-goal-crest .65s ease-out}
+.touchline .broadcast-goal-number{color:var(--accent);text-shadow:0 0 18px color-mix(in srgb,var(--accent) 55%,transparent);animation:bc-goal-number .55s cubic-bezier(.2,.8,.3,1.3)}
+@keyframes bc-goal-label{from{transform:scale(.77);opacity:.35}to{transform:scale(1);opacity:1}}
+@keyframes bc-goal-side{0%{filter:brightness(1)}30%{filter:brightness(1.32)}100%{filter:brightness(1)}}
+@keyframes bc-goal-crest{0%{transform:scale(1)}45%{transform:scale(1.1)}100%{transform:scale(1)}}
+@keyframes bc-goal-number{0%{transform:scale(.75);opacity:.55}60%{transform:scale(1.16)}100%{transform:scale(1);opacity:1}}
+@media(max-width:500px){.touchline .broadcast-goal-active .broadcast-score-label{font-size:.68rem;padding:.17rem .35rem}.touchline .broadcast-goal-side .broadcast-venue{font-size:.55rem;padding:.14rem .24rem}}
+@media(prefers-reduced-motion:reduce){.touchline .broadcast-goal-active .broadcast-score-label,.touchline .broadcast-goal-side,.touchline .broadcast-goal-side .crest-box,.touchline .broadcast-goal-number{animation:none!important}}

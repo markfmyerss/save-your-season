@@ -1,6 +1,21 @@
 // Optional, career-local injuries and disciplinary suspensions. Availability is
 // applied only to the match plan; it never edits a manager's saved team sheet.
-const availabilityRules={balanced:{injury:.0015,yellow:.017,red:.00045},realistic:{injury:.0033,yellow:.024,red:.0007},off:null};
+// Per-side, per-minute hazards. A booking is not an equally likely second
+// booking: cautioned players moderate their challenges, and a short-handed
+// side tends to play more carefully. No hard cap on exceptional dismissals.
+const availabilityRules={balanced:{injury:.0015,yellow:.017,red:.00028,secondYellow:.20},realistic:{injury:.0033,yellow:.022,red:.00038,secondYellow:.25},off:null};
+function availabilityCardWeight(player,booked,rules,straight=false){
+  // Goalkeepers are much less exposed to ordinary tackling fouls.
+  const position=player.position;
+  const base=position==="GK"?.15:position==="DEF"?1.15:position==="MID"?1.10:.82;
+  return base*(booked&&!straight?rules.secondYellow:1);
+}
+function availabilityCardPlayer(pool,booked,rules,straight=false,random=Math.random){
+  const weights=pool.map(p=>availabilityCardWeight(p,booked.has(p),rules,straight));
+  let choice=random()*weights.reduce((a,b)=>a+b,0);
+  for(let i=0;i<pool.length;i++){choice-=weights[i];if(choice<0)return pool[i];}
+  return pool[pool.length-1];
+}
 const careerAvailabilityState={
   mode:Object.hasOwn(availabilityRules,restoredSeason?.availability?.mode)?restoredSeason.availability.mode:"balanced",
   players:restoredSeason?.availability?.players??{},
@@ -52,12 +67,12 @@ function availabilitySaveState(year=seasonYear){
   return careerAvailabilityState;
 }
 function incidentMinute(match){return extraTimeMinute(match)??Math.min(90,Math.max(1,match.minute-(match.minute>matchHalfEnd(match)?match.firstStoppage??0:0)));}
-function recordAvailabilityIncident(match,side,player,type,days=0){
+function recordAvailabilityIncident(match,side,player,type,days=0,dismissal=null){
   const minute=incidentMinute(match),clock=matchClockMinute(match),key=fitnessIdentity(player,side.club);
-  const event={type,club:side.club,player:player.name,key,minute,clock,...(days?{days}:{})};
+  const event={type,club:side.club,player:player.name,key,minute,clock,...(days?{days}:{}),...(dismissal?{dismissal}:{})};
   (match.incidents??=[]).push(event);
   const text=type==="injury"?player.name+" is injured ("+days+" day"+(days===1?"":"s")+" expected).":
-    player.name+(type==="yellow"?" receives a yellow card.":" is sent off.");
+    player.name+(type==="yellow"?" receives a yellow card.":dismissal==="second-yellow"?" is sent off for a second yellow card.":" is sent off.");
   addMatchCommentary(match,type,text);
   return event;
 }
@@ -91,13 +106,35 @@ function advanceMatchAvailability(match){
     }
     const eligible=side.onPitch.filter(Boolean);
     if(eligible.length<8)continue;
+    const leagueFactor=typeof isLaLigaCareer!=="undefined"&&isLaLigaCareer&&!europeanKeys.includes(match.competition)?1.12:1;
     const draw=Math.random();
-    if(draw<rules.red+rules.yellow){
-      const p=eligible[Math.floor(Math.random()*eligible.length)],key=fitnessIdentity(p,side.club);
-      const second=match.incidents?.some(e=>e.club===side.club&&e.key===key&&e.type==="yellow");
-      const type=draw<rules.red||second?"red":"yellow";
+    if(draw>=(rules.red+rules.yellow)*leagueFactor)continue;
+    const incidents=match.incidents??[];
+    const teamCards=incidents.filter(e=>e.club===side.club&&e.type!=="injury");
+    const cautions=new Set(teamCards.filter(e=>e.type==="yellow").map(e=>e.key));
+    const booked=new Set(eligible.filter(p=>cautions.has(fitnessIdentity(p,side.club))));
+    const ownReds=teamCards.filter(e=>e.type==="red").length;
+    const reds=incidents.filter(e=>e.type==="red").length;
+    // Once a team has lost a player, further reckless challenges are less
+    // likely. This tapers repeat dismissals, rather than making them impossible.
+    const redRestraint=Math.pow(.52,ownReds)*Math.pow(.85,reds-ownReds);
+    const straightRate=rules.red*leagueFactor*redRestraint;
+    const yellowRate=rules.yellow*leagueFactor*(teamCards.length>=4?.70:1);
+    const rawWeight=eligible.reduce((sum,p)=>sum+availabilityCardWeight(p,false,rules),0);
+    const moderatedWeight=eligible.reduce((sum,p)=>sum+availabilityCardWeight(p,booked.has(p),rules),0);
+    // Lower total foul-to-booking hazard for cautioned players, rather than
+    // transferring all of the avoided bookings onto their teammates.
+    const bookingRate=yellowRate*moderatedWeight/rawWeight;
+    if(draw<straightRate+bookingRate){
+      const straight=draw<straightRate;
+      const p=availabilityCardPlayer(eligible,booked,rules,straight);
+      const second=!straight&&booked.has(p);
+      // After a dismissal a second caution is also less likely to become a
+      // reckless challenge. Do not turn it into an extra first caution.
+      if(second&&redRestraint<1&&Math.random()>=redRestraint)continue;
+      const type=straight||second?"red":"yellow";
       if(type==="red"){side.onPitch[side.onPitch.indexOf(p)]=null;changed=true;}
-      recordAvailabilityIncident(match,side,p,type);
+      recordAvailabilityIncident(match,side,p,type,0,straight?"straight":second?"second-yellow":null);
     }
   }
   return changed;
@@ -138,6 +175,6 @@ function initializeAvailabilityUI(){
 }
 function renderAvailabilityIncidents(id,incidents){
   const list=document.getElementById(id);list.replaceChildren(...(incidents??[]).map(event=>{
-    const row=document.createElement("li");row.textContent=event.clock+" · "+event.player+" · "+(event.type==="injury"?"Injury ("+event.days+"d)":event.type==="red"?"Red card":"Yellow card")+" · "+event.club;row.dataset.kind=event.type;return row;
+    const row=document.createElement("li");row.textContent=event.clock+" · "+event.player+" · "+(event.type==="injury"?"Injury ("+event.days+"d)":event.type==="red"?(event.dismissal==="second-yellow"?"Red card (second yellow)":"Red card"):"Yellow card")+" · "+event.club;row.dataset.kind=event.type;return row;
   }));list.parentElement.hidden=!list.children.length;
 }
