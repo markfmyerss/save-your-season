@@ -17,7 +17,7 @@ function displayedDealWindow(){
   if(iso(simulationDate)>=januaryOpening)return seasonYear+":january";
   return seasonYear>2026?(seasonYear-1)+":summer":seasonYear+":january";
 }
-function transferDealRows(){
+function transferDealRows(ownedOnly=false){
   const rows=[];
   const add=(record,extra)=>{
     const key=dealWindowKey(record);
@@ -35,7 +35,7 @@ function transferDealRows(){
     const from=d.sellerClub??(d.fee===0?freeAgentClub.name:d.player.club);
     add(d,{name:d.player.name,from,to:managedClub,fee:Math.max(0,Math.round(d.fee)),kind:"sale",own:true,side:"incoming"});
   }
-  for(const m of transferMarketState.cpuMoves){
+  for(const m of ownedOnly?[]:transferMarketState.cpuMoves){
     add(m,{name:m.name,from:m.from,to:m.to,fee:Math.max(0,Math.round(m.fee*1e6)),kind:"sale",own:false,side:"cpu",competition:m.competition,recruitment:m.recruitment});
   }
   for(const l of careerLoans()){

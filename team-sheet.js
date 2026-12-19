@@ -202,6 +202,7 @@ function teamPlayerButton(index, player, role) {
 }
 
 function renderTeamSheet() {
+  leadershipSheetSummary();
   const roster = reconcileTeamOrder();
   renderTacticsSettings();
   document.querySelector("#recommend-rotation").hidden=!fitnessEnabled();

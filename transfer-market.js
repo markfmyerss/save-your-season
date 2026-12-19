@@ -491,6 +491,7 @@ function renderMarketProfile() {
   const profilePlayer=ownedPlayer??marketAbilityRecord(player,club??managedClub);
   renderDevelopmentProfile(profilePlayer,club??managedClub);
   renderScoutingPanel(profilePlayer,club??managedClub);
+  trainingRenderProfile(ownedPlayer);
   const canMove = ownedPlayer && activeTransferWindow();
   moveActions.hidden = !canMove;
   moveActions.replaceChildren(...(canMove ? [squadMoveActions(ownedPlayer)] : []));

@@ -38,13 +38,15 @@ const managedClubId = managedClub === originalManagedClub ? "manchester-united" 
 
 function storeSeason(rollover = {}) {
   if (blockedSeasonSave) return false;
-  let save;
+  let save,newsSaved;
   try {
     if (localStorage.getItem(seasonSaveKey) !== lastStoredSeason) {
       blockedSeasonSave = true;
       showSeasonSaveError("This career changed in another tab. Reopen it from My Saves to continue.");
       return false;
     }
+    boardUpdate();
+    newsSaved=newsSaveState();
     save = JSON.stringify(packCareerSaveSections({
       version: seasonSaveVersion,
       managedClub,
@@ -68,6 +70,7 @@ function storeSeason(rollover = {}) {
       tactics:careerTactics,
       simulationScope,
       generations:generationState,
+      clubManagement:clubManagementSaveState(newsSaved),
     }));
     localStorage.setItem(seasonSaveKey, save);
     if(typeof clearOpeningRatingDraft==="function")clearOpeningRatingDraft();
@@ -75,6 +78,7 @@ function storeSeason(rollover = {}) {
     showSeasonSaveError("This career could not be saved. Check available browser storage in My Saves.");
     return false;
   }
+  clubManagementState.news=newsSaved;
   lastStoredSeason = save;
   if (canStartCareer && careerParams.has("club")) {
     const params = new URLSearchParams(careerParams);

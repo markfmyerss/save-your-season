@@ -1,0 +1,45 @@
+name: Phase 5 browser acceptance (test branch only)
+on:
+  push:
+    branches: [phase5-browser-checks]
+permissions:
+  contents: read
+jobs:
+  chrome-acceptance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Prepare disposable baseline and candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          root="$RUNNER_TEMP/phase5-browser"
+          mkdir -p "$root/5f/final-baseline/site" "$root/5f/final-stage/site"
+          git archive 86b728d0c644adaadef2d2f8bb776bd13dbd98cc | tar -x -C "$root/5f/final-baseline/site"
+          git archive HEAD | tar -x -C "$root/5f/final-stage/site"
+          curl --fail --silent --show-error --location --retry 3 --max-time 90 \
+            https://raw.githubusercontent.com/oladeeayo/pl-catalogue/main/data/2026-27/players.csv \
+            -o "$root/5f/public-market-fixture.csv"
+          test -s "$root/5f/public-market-fixture.csv"
+          echo "PHASE5_TEST_ROOT=$root" >> "$GITHUB_ENV"
+      - name: Run desktop and mobile Chrome checks
+        shell: bash
+        run: |
+          set -euo pipefail
+          CHROME="$(command -v google-chrome || command -v google-chrome-stable || command -v chromium)"
+          export CHROME
+          "$CHROME" --version
+          node --version
+          node .github/ci/phase5-browser.cjs "$PHASE5_TEST_ROOT"
+      - name: Upload synthetic browser test evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase5-browser-results
+          path: ${{ runner.temp }}/phase5-browser/5f/final-browser-results/
+          if-no-files-found: ignore
+          retention-days: 7
