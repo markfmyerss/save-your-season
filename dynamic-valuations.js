@@ -54,6 +54,7 @@ function applySeasonValuations(){
   if(careerValuationState.applied[seasonYear]||!atEnd)return false;
   const matchCount=reports.size;
   if(!matchCount)return false; // A legacy save without simulated reports cannot support a review.
+  trainingUpdate();
   const byId=new Map(snapshot.players.map(p=>[p.id,p]));
   const candidates=new Map(),statistics=new Map(),appearancesByClub=new Map(),cpuIdentityById=new Map();
   function canonical(player,club){

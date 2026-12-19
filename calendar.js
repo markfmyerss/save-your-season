@@ -564,6 +564,7 @@ function showFixture(fixture, updateOnly = false) {
   const moved = original ? " · Originally scheduled for "
     + format({day:"numeric",month:"short"}).format(new Date(original)) : "";
   document.querySelector("#fixture-note").textContent = date + " · " + status + moved + (result?.cupNote?" · "+result.cupNote:"") + (fixture.competition ? " · "+(europeanCompetitions[fixture.competition]??cupConfigs[fixture.competition]).label+" · "+(championsStageNames[fixture.stage]??cupStageNames[fixture.stage]) : "");
+  leadershipRenderMatch(liveMatch);
   tlBroadcast(liveMatch);
   renderMatchCentre("fixture-analysis",liveMatch,result?.analysis);
   renderFixtureCommentary(liveMatch);
@@ -759,6 +760,8 @@ function careerComplete() {
 }
 
 function showDate() {
+  trainingUpdate();
+  boardUpdate();
   clearShortlistFeedback();
   const summer=activeTransferWindow()==="summer";
   const currentDate=summer?new Date(marketToday()+"T00:00:00Z"):simulationDate;
@@ -778,6 +781,8 @@ function showDate() {
   renderValuationReview();
   renderFitnessCalendar();
   renderSimulationControls();
+  newsUpdate();
+  if(!document.getElementById("view-club-hub").hidden){boardRender();newsRender();}
 }
 
 function pause() {
@@ -805,6 +810,7 @@ function fixtureSetup(fixture){
   return [home,away,fixture.stage==="final",{competition:fixture.competition,stage:fixture.stage,id:fixture.id}];
 }
 function kickOffManagedFixture(fixture) {
+  leadershipBeginMatch(fixture);
   active = {...createLeagueMatch(...fixtureSetup(fixture)), fixture, commentary:[]};
   addMatchCommentary(active, "phase", "Kick-off.");
   renderFitnessSettings();
@@ -902,6 +908,7 @@ function advanceSeason() {
     }
     const teams = active.sides.map(side => side.club);
     if (active.minute >= matchLength(active)) {
+      leadershipFinishMatch(active);
       const cupResult=cupRow?finishDomesticCupMatch(active,cupRow):null;
       const score=matchScore(active);
       document.querySelector("#match-announcement").textContent = "Full time · " + teams.join(" " + score + " ");
@@ -950,6 +957,7 @@ function advanceSeason() {
     return true;
   }
   if (iso(simulationDate) >= lastFixtureDate()) {
+    trainingUpdate();
     atEnd = true;
     if(!careerComplete()){budget=budgetPlan.summer;seasonOpening.summerWindowOpened=true;}
     returnJanuaryLoans();
@@ -1139,7 +1147,7 @@ async function route() {
   tcClearFeedbackIfChanged();
   const hash = location.hash;
   const [candidate, id, playerId, from] = hash.slice(1).split("/");
-  const pages = ["calendar", "table", "champions", "cups", "report", "review", "team-sheet", "squad", "outgoing", "transfers", "offers", "deals", "budgets", "shortlist", "player", "negotiate"];
+  const pages = ["calendar", "table", "champions", "cups", "report", "review", "club-hub", "team-sheet", "squad", "outgoing", "transfers", "offers", "deals", "budgets", "shortlist", "player", "negotiate"];
   const selected = europeanKeys.includes(candidate) ? "champions" : candidate === "squad-moves" ? "squad"
     : candidate === "squad-player" ? "player"
     : pages.includes(candidate) ? candidate : "calendar";
@@ -1161,6 +1169,13 @@ async function route() {
   window.scrollTo(0, 0);
   const scoutingStatus = document.querySelector("#scouting-load-status");
   scoutingStatus.hidden = true;
+  if (selected === "club-hub") {
+    renderClubManagement();
+    if(clubManagementState.mode!=="off"&&(marketValueState==="idle"||marketValueState==="loading")){
+      await loadMarketValues();if(location.hash===hash)newsRender();
+    }
+    return;
+  }
   if (selected === "review") renderCareerReview();
   if (selected === "team-sheet") render();
   if (selected === "table") renderLeagueView(leaders, previousTable);

@@ -16,6 +16,10 @@ Open Squad → Other clubs or select a club in the league table to inspect its c
 
 The Academy tab provides four fictional scouting prospects per annual intake, with estimated current ability and future potential. Prospects develop in the academy or may be promoted to the senior squad. At the beginning of subsequent summer windows, older players may retire based on age, position, minutes and contract circumstances. Tracked CPU clubs replenish depleted positions with fictional prospects, and inactive foreign-league players develop on neutral age-based assumptions rather than invented match statistics. Future academy intakes are calibrated to keep long-term squad quality competitive. CPU recruitment now evaluates position-specific first-team quality, credible cover, succession needs and youth upside against each club’s current squad standard. Established players may move to higher-level clubs at a premium when appropriate; budgets, rivalry safeguards and transfer-volume rules still apply. Existing historical records remain intact.
 
+### Club management
+
+Open **Club** for the board outlook, captains, squad roles, development focuses and club inbox. Advisory is the default; Off hides optional feedback, while Active makes expectations more visible. Goals and confidence provide feedback only: no new sackings or penalties. Automatic captains and general development remain available. Optional development focuses redistribute existing review opportunities, not bonus rating growth. The inbox summarizes actual simulation events and actionable transfer, loan and contract decisions without new mandatory pauses.
+
 ### Transfer centre
 
 Use **Transfers → Transfer offers** for the inbox, loans and purchase options, squad listings and market watch. The centre shows the current window, budget, outstanding decisions and simulated deadlines. Competing bids for a player are grouped; previous offers can be filtered by window. Completed deals have recent/top rankings and incremental loading for longer careers.

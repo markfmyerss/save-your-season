@@ -171,7 +171,59 @@ function initialSkillPath({identity,role,position,age,overall,potential,priorAtt
   const max=potential===undefined?careerPotentialOverall(overall,age,position,identity):potential;
   return {role,attributes:fitSkillTarget(raw,role,overall),potential:max==null?null:Math.max(overall,max),reviewed:null};
 }
-function skillSeasonStep({state,identity,age,position,share,coverage=1,year,academy=false,earlyBreakthrough=true}){
+// Focus reallocation runs AFTER the existing seasonal caps, on integer
+// thousandths. Each move conserves both raw attribute points and the weighted
+// role score; only skills already growing/declining can participate.
+function redistributeSkillFocus(before,balanced,role,focus){
+  const fraction=evoBound(Number(focus?.fraction)||0,0,1);
+  if(!fraction)return balanced;
+  const keys=evoKeys(role),weights=evoWeight(role);
+  const start=keys.map(k=>Math.round(before[k]*1000)),base=keys.map(k=>Math.round(balanced[k]*1000));
+  const preference=keys.map(k=>evoBound(Number(focus?.weights?.[k])||0,0,1));
+  const result=base.slice();
+  const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+  for(const sign of [1,-1]){
+    const magnitude=base.map((v,i)=>Math.max(0,(v-start[i])*sign));
+    const used=magnitude.map(()=>0);
+    const eligible=keys.map((_,i)=>i).filter(i=>weights[i]>0&&magnitude[i]>0);
+    // Bounded reallocation only: no converting loss into gain, no training
+    // a skill that would naturally be flat, no free zero-weight skill gain.
+    const down=magnitude.map(v=>Math.min(Math.floor(v*.30*fraction),Math.floor(850*fraction)));
+    const up=magnitude.map((v,i)=>Math.min(Math.floor(v*.45*fraction),Math.floor(850*fraction),sign>0?99000-base[i]:base[i]-1000));
+    let budget=Math.floor(magnitude.reduce((s,n)=>s+n,0)*.25*fraction);
+    const candidates=[];
+    function add(vector){
+      const gain=vector.reduce((s,[i,n])=>s+n*preference[i]*sign,0);
+      const cost=vector.reduce((s,[,n])=>s+Math.max(0,n),0);
+      if(gain>1e-9&&cost>0)candidates.push({vector,gain:gain/cost,cost});
+    }
+    for(let x=0;x<eligible.length;x++)for(let y=x+1;y<eligible.length;y++){
+      const a=eligible[x],b=eligible[y];
+      if(weights[a]===weights[b]){add([[a,1],[b,-1]]);add([[a,-1],[b,1]]);}
+      for(let z=y+1;z<eligible.length;z++){
+        const [i,j,k]=[a,b,eligible[z]].sort((m,n)=>weights[m]-weights[n]||m-n);
+        const low=weights[j]-weights[i],high=weights[k]-weights[j];
+        if(!low||!high)continue;
+        const g=gcd(low,high),v=[[i,high/g],[j,-(low+high)/g],[k,low/g]];
+        add(v);add(v.map(([p,n])=>[p,-n]));
+      }
+    }
+    candidates.sort((a,b)=>b.gain-a.gain);
+    for(const {vector,cost} of candidates){
+      if(budget<cost)continue;
+      // Per-skill caps relative to the balanced result, not repeatedly
+      // compounded after each move. Also keep the sign of the natural delta.
+      const steps=Math.floor(Math.min(budget/cost,...vector.map(([i,n])=>n>0?(up[i]-used[i])/n:(down[i]+used[i])/-n)));
+      if(steps<=0)continue;
+      for(const [i,n] of vector)used[i]+=n*steps;
+      budget-=steps*cost;
+    }
+    used.forEach((v,i)=>result[i]+=v*sign);
+  }
+  return Object.fromEntries(keys.map((k,i)=>[k,result[i]/1000]));
+}
+
+function skillSeasonStep({state,identity,age,position,share,coverage=1,year,academy=false,earlyBreakthrough=true,focus=null}){
   const before=continuousSkillOverall(state.attributes,state.role);
   if(state.reviewed===year)return {state,overall:before,potential:state.potential,change:0};
   if(age==null||!Number.isFinite(age)||age<13||age>70){
@@ -231,7 +283,7 @@ function skillSeasonStep({state,identity,age,position,share,coverage=1,year,acad
   // A lower ability floor is handled by limiting decline, including for
   // established low-rated players. Never manufacture growth below the floor.
   const potential=effectiveAge>=29?overall:Math.max(overall,maxPotential);
-  const next={role:state.role,attributes,potential,reviewed:year};
+  const next={role:state.role,attributes:focus?redistributeSkillFocus(state.attributes,attributes,state.role,focus):attributes,potential,reviewed:year};
   return {state:next,overall,potential,change:overall-before};
 }
 
@@ -269,7 +321,9 @@ function trialSkillPath(player,club,entry,age){
 function trialDevelopmentSeasonStep({player,club,entry,age,share,coverage,year}){
   const identity=developmentIdentity(player,club),curve=trialDevelopmentCurve(player.position);
   const state=trialSkillPath(player,club,entry,age);
-  const result=careerSkillModel.skillSeasonStep({state,identity,age,position:player.position,share,coverage,year,academy:player.fictional===true||identity.startsWith("academy-")});
+  const focus=typeof trainingFocusForReview==="function"?trainingFocusForReview(identity,player.position,year):null;
+  const result=careerSkillModel.skillSeasonStep({state,identity,age,position:player.position,share,coverage,year,academy:player.fictional===true||identity.startsWith("academy-"),focus});
+  if(focus&&typeof trainingRecordReview==="function")trainingRecordReview(identity,year,state,result.state,focus);
   const ability=developmentRound(careerSkillModel.interpolateCurve(result.overall,curve,true));
   const potential=result.potential==null?null:Math.max(ability,developmentRound(careerSkillModel.interpolateCurve(result.potential,curve,true)));
   careerDevelopmentState.skillProfiles[identity]=result.state;
