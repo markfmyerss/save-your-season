@@ -535,6 +535,10 @@ simulationScopeMenu.addEventListener("keydown",event=>{
 });
 window.addEventListener("click",event=>{if(simulationScopeMenu.open&&!simulationScopeMenu.contains(event.target))simulationScopeMenu.open=false;});
 let timer;
+let goalHoldMatch=null,goalHoldUntil=0;
+function goalHoldRemaining(){
+  return active&&active===goalHoldMatch?Math.max(0,goalHoldUntil-performance.now()):0;
+}
 let active;
 let atEnd = restoredSeason?.clock.atEnd ?? seasonFixtures.length === 0;
 let selectedFixture;
@@ -885,7 +889,17 @@ function advanceSeason() {
   }
   if (active) {
     const cupRow=isCupCompetition(active.fixture.competition)?allCupState(seasonOpening,active.fixture.competition).fixtures.find(r=>r[4]===active.fixture.id):null;
+    const scoreBefore=matchScore(active);
     advanceFixtureMatch(active,cupRow);
+    if(matchScore(active)!==scoreBefore){
+      // Render the scoring minute, even if this is the last minute of the
+      // match. The next scheduled tick handles full time after the celebration.
+      if(selectedFixture===active.fixture)showFixture(active.fixture,true);
+      else selectFixture(active.fixture);
+      updateLiveFixture(active.fixture);
+      goalHoldMatch=active;goalHoldUntil=performance.now()+goalCelebrationDuration;
+      return true;
+    }
     const teams = active.sides.map(side => side.club);
     if (active.minute >= matchLength(active)) {
       const cupResult=cupRow?finishDomesticCupMatch(active,cupRow):null;
@@ -914,7 +928,7 @@ function advanceSeason() {
           document.querySelector("#match-announcement").textContent += " · "+saved.cupNote;
         }
       }else if(cupResult){if(cupMatchNote(cupRow,cupResult))document.querySelector("#match-announcement").textContent+=" · "+cupMatchNote(cupRow,cupResult);}else finishLeagueMatch(active);
-      active = null;
+      active = null;goalHoldMatch=null;goalHoldUntil=0;
       renderFitnessCalendar();
       selectFixture(finished);
       renderCalendar();
@@ -965,12 +979,17 @@ function advanceSeason() {
 }
 
 function play() {
-  if (!running || !tick()) return;
+  if (!running) return;
+  // A celebration is a clock hold, not a manual pause. Keep the Pause
+  // button available, and respect a user who pauses or changes speed.
+  const remaining=goalHoldRemaining();
+  if(remaining>0){timer=setTimeout(play,Math.ceil(remaining));return;}
+  if(!tick())return;
   const fast = matchSpeed.value === "fast";
   const delay = !active ? (fast ? 45 : 145)
     : matchAtBreak(active) ? (fast ? 200 : 650)
     : fast ? 50 : 170;
-  timer = setTimeout(play, delay);
+  timer = setTimeout(play,Math.max(delay,Math.ceil(goalHoldRemaining())));
 }
 
 const lineupDraftWarning=document.querySelector("#lineup-draft-warning");

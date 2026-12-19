@@ -71,6 +71,7 @@ function tlOfferArchive(offers) {
 }
 // Score transitions are presentation-only. A resumed or newly opened match
 // begins at its actual score; only a subsequent increase triggers a goal.
+const goalCelebrationDuration=2400;
 let tlGoalMatch=null,tlGoalScores=null,tlGoalTimer=null;
 function tlClearScoreboardGoal(board){
  if(tlGoalTimer!==null){clearTimeout(tlGoalTimer);tlGoalTimer=null;}
@@ -98,7 +99,7 @@ function tlScoreboardGoal(match,board){
  board.querySelector(".broadcast-score-label").textContent="GOAL!";
  const venue=team.querySelector(".broadcast-venue");venue.textContent="GOAL · "+matchClockMinute(match);
  board.querySelector(".broadcast-goal-announcement").textContent="Goal for "+match.sides[side].club+(event?.team===match.sides[side].club&&event.scorer?.name?" — "+event.scorer.name:"")+". Score "+scores.join("–")+".";
- tlGoalTimer=setTimeout(()=>tlClearScoreboardGoal(board),2400);
+ tlGoalTimer=setTimeout(()=>tlClearScoreboardGoal(board),goalCelebrationDuration);
 }
 function tlBroadcast(match) {
   const detail=document.querySelector("#fixture-detail"),board=document.querySelector("#broadcast-board");
