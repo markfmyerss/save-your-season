@@ -287,8 +287,10 @@ function marketCard(player,sortFacts=null) {
     card.style.setProperty("--card-kit-opacity",kit.opacity);
   }
   meta.className = "market-card-club";
+  const age=marketPlayerAge(player),ageLabel=age==null?"Age —":"Age "+age;
   meta.textContent = displayedClub + (overseas ? " · " + overseas.league : "")
-    + " · " + marketPositionLabel(player);
+    + " · " + marketPositionLabel(player) + " · " + ageLabel;
+  if(age==null)meta.title="Age unavailable";
   const value = document.createElement("small");
   value.className = "market-card-value";
   value.dataset.marketValue = player.marketId;
@@ -519,10 +521,13 @@ function marketPlayerById(id) {
   return id?.startsWith("squad-") ? squadProfilePlayer(id.slice(6)) : marketPlayers.find(player => player.marketId === id);
 }
 
+function marketPlayerAge(player){
+  return calculatePlayerAge(valuationBirthDate(player,player.club??managedClub),activeTransferWindow()==="summer"?marketToday():iso(simulationDate));
+}
 function renderProfileAge(player){
   const node=document.querySelector("#profile-age");
   if(!player){node.hidden=true;return;}
-  const age=calculatePlayerAge(valuationBirthDate(player,player.club??managedClub),activeTransferWindow()==="summer"?marketToday():iso(simulationDate));
+  const age=marketPlayerAge(player);
   node.hidden=false;node.textContent=age==null?" · Age unavailable":" · Age "+age;
 }
 function renderMarketProfile() {
