@@ -42,6 +42,8 @@ const marketQuery = document.querySelector("#market-query");
 const marketClub = document.querySelector("#market-club");
 const marketLeague = document.querySelector("#market-league");
 const marketPosition = document.querySelector("#market-position");
+const marketSort = document.querySelector("#market-sort");
+let marketSortLoading=false;
 const marketPrevious = document.querySelector("#market-prev");
 const marketNext = document.querySelector("#market-next");
 const marketPageSize = 24;
@@ -149,12 +151,57 @@ function currentMarketClub(player) {
 
 // Use the actual career roster record when it exists, so the card, profile
 // and match-day rating all refer to the same developed player identity.
-function marketAbilityRecord(player,club){
+function marketAbilityRecord(player,club,rosterCache=null){
   if(!player)return null;
   const owned=careerMarketPlayer(player);
   if(owned)return owned;
-  const roster=standings.has(club)?simulationSquad(club):marketCpuRoster(club);
+  let roster=rosterCache?.get(club);
+  if(!roster){
+    roster=standings.has(club)?simulationSquad(club):marketCpuRoster(club);
+    rosterCache?.set(club,roster);
+  }
   return roster.find(p=>sameLoanPlayer(p,player))??player;
+}
+
+// Match the card/profile rating without initializing thousands of development
+// entries merely because a manager sorts the market.
+function marketRatingFacts(player,club,rosterCache){
+  const record=marketAbilityRecord(player,club,rosterCache);
+  const key=developmentIdentity(record,club);
+  const entry=careerDevelopmentState.players[key];
+  const birth=valuationBirthDate(record,club);
+  const age=calculatePlayerAge(birth,activeTransferWindow()==="summer"?marketToday():iso(simulationDate));
+  const openingAge=calculatePlayerAge(birth,seasonOpening.startDate);
+  let ability=entry?.[0];
+  if(!Number.isFinite(ability)){
+    const initial=initialDevelopmentAbility(marketBasedImpact(record,club),openingAge,record.position,careerDevelopmentState.legacyBaseline);
+    ability=openingRatingForPlayer(record,club,initial,openingAge).ability;
+  }
+  let potential=entry?.[1];
+  if(potential==null)potential=trialPotentialAbility(ability,entry?age:openingAge,record.position,key);
+  const overall=developmentDisplay(ability,record.position);
+  return {overall,potential:age!=null&&Number.isFinite(potential)
+    ?(developmentAge(age,record.position)>=29?overall:developmentDisplay(Math.max(ability,potential),record.position)):null};
+}
+function marketSortRows(rows,mode){
+  if(!mode)return rows;
+  const [kind,direction]=mode.split("-"),sign=direction==="asc"?1:-1;
+  const cache=new Map();
+  for(const row of rows){
+    if(kind==="value")row.number=playerMarketValueEur(row.player);
+    else{
+      row.facts=marketRatingFacts(row.player,row.club,cache);
+      row.number=row.facts[kind];
+    }
+  }
+  return rows.sort((a,b)=>{
+    const ka=Number.isFinite(a.number),kb=Number.isFinite(b.number);
+    if(ka!==kb)return ka?-1:1; // Missing estimates last in either direction.
+    return (ka?sign*(a.number-b.number):0)
+      ||a.player.name.localeCompare(b.player.name)
+      ||a.club.localeCompare(b.club)
+      ||String(a.player.marketId).localeCompare(String(b.player.marketId));
+  });
 }
 
 function marketTransferAvailability(player) {
@@ -212,7 +259,7 @@ function removeSignedShortlistTargets() {
   }
 }
 
-function marketCard(player) {
+function marketCard(player,sortFacts=null) {
   const card = document.createElement("article");
   card.className = "target-card";
   const link = document.createElement("a");
@@ -251,6 +298,14 @@ function marketCard(player) {
   const facts=document.createElement("span");
   facts.className="market-card-facts";
   facts.append(value,playerAbilityBadge(marketAbilityRecord(player,displayedClub),displayedClub));
+  if(sortFacts){
+    const badge=document.createElement("span");badge.className="ability-badge market-potential-badge";
+    badge.title=sortFacts.potential==null?"Potential estimate unavailable":"Estimated potential ceiling: "+sortFacts.potential+" / 99";
+    badge.setAttribute("aria-label",badge.title);
+    const label=document.createElement("small");label.textContent="POT";
+    const number=document.createElement("span");number.textContent=sortFacts.potential??"—";
+    badge.append(label,number);facts.append(badge);
+  }
   copy.append(name,meta,facts);
   const trend=dynamicValuationDescription(player,player.club);
   if(trend){const change=document.createElement("small");change.className="market-value-trend";change.textContent=trend;copy.append(change);}
@@ -270,7 +325,7 @@ function renderShortlist() {
   document.querySelector("#shortlist-count").textContent = targets.length
     ? targets.length + (targets.length === 1 ? " target" : " targets")
     : "Your shortlist is empty. Add targets from player search.";
-  document.querySelector("#shortlist-results").replaceChildren(...targets.map(marketCard));
+  document.querySelector("#shortlist-results").replaceChildren(...targets.map(player=>marketCard(player)));
 }
 
 
@@ -334,6 +389,10 @@ function setupFilterMenu(select, key, onChange) {
 const populateClubMenu = setupFilterMenu(marketClub, "club");
 const populateLeagueMenu = setupFilterMenu(marketLeague, "league", renderMarketClubFilter);
 const populatePositionMenu = setupFilterMenu(marketPosition, "position");
+const populateSortMenu=setupFilterMenu(marketSort,"sort");
+populateSortMenu([["","Name (A–Z)"],["overall-desc","Overall · highest"],["overall-asc","Overall · lowest"],
+  ["value-desc","Market value · highest"],["value-asc","Market value · lowest"],
+  ["potential-desc","Potential · highest"],["potential-asc","Potential · lowest"]]);
 const scoutingSources = [
   "scouting/contracts.js?v=1",
   "scouting/pl-contract-expiries.js?v=1",
@@ -406,14 +465,30 @@ function renderMarketClubFilter() {
 function renderMarket() {
   if (!scoutingReady || document.querySelector("#view-transfers").hidden) return;
   const terms = normalize(marketQuery.value).trim().split(/\s+/).filter(Boolean);
-  const matches = marketPlayers.filter(player => {
-    const club = currentMarketClub(player);
-    return club!==retiredClub.name && !(signedMarketPlayer(player) && club === managedClub)
-      && (!marketLeague.value || currentMarketLeague(player, club) === marketLeague.value)
-      && (!marketClub.value || club === marketClub.value)
-      && matchesMarketPosition(player, marketPosition.value)
-      && terms.every(term => normalize(player.name + " " + club).includes(term));
-  });
+  const mode=marketSort.value,byPotential=mode.startsWith("potential"),byValue=mode.startsWith("value");
+  const waitingForValues=byValue&&(marketValueState==="idle"||marketValueState==="loading");
+  const note=document.querySelector("#market-sort-note");
+  note.hidden=!(byPotential||waitingForValues);
+  note.textContent=byPotential?"POT is the estimated achievable overall; not a guaranteed future rating. Unknown estimates appear last."
+    :waitingForValues?"Loading market valuations. Results will reorder when the remaining estimates arrive.":"";
+  if(waitingForValues&&!marketSortLoading){
+    marketSortLoading=true;
+    loadMarketValues().finally(()=>{
+      marketSortLoading=false;
+      if(marketSort.value.startsWith("value")&&!document.querySelector("#view-transfers").hidden){marketPage=0;renderMarket();}
+    });
+  }
+  const matches=[];
+  for(const player of marketPlayers){
+    const club=currentMarketClub(player);
+    if(club!==retiredClub.name && !(signedMarketPlayer(player) && club===managedClub)
+      && (!marketLeague.value || currentMarketLeague(player,club)===marketLeague.value)
+      && (!marketClub.value || club===marketClub.value)
+      && matchesMarketPosition(player,marketPosition.value)
+      && terms.every(term=>normalize(player.name+" "+club).includes(term)))matches.push({player,club});
+  }
+  marketSortRows(matches,mode);
+  marketPage=Math.min(marketPage,Math.max(0,Math.ceil(matches.length/marketPageSize)-1));
   const first = marketPage * marketPageSize;
   const visible = matches.slice(first, first + marketPageSize);
   document.querySelector("#market-count").textContent = matches.length
@@ -421,7 +496,7 @@ function renderMarket() {
     : "No players match these filters.";
   marketPrevious.disabled = marketPage === 0;
   marketNext.disabled = first + visible.length >= matches.length;
-  document.querySelector("#market-results").replaceChildren(...visible.map(marketCard));
+  document.querySelector("#market-results").replaceChildren(...visible.map(row=>marketCard(row.player,byPotential?row.facts:null)));
 }
 
 function managedPlayerByProfileId(id) {
@@ -510,7 +585,7 @@ function renderMarketProfile() {
     (player ? "This player is unavailable." : "");
 }
 
-for (const control of [marketQuery, marketLeague, marketClub, marketPosition]) {
+for (const control of [marketQuery, marketLeague, marketClub, marketPosition, marketSort]) {
   control.addEventListener(control === marketQuery ? "input" : "change", () => {
     marketPage = 0;
     if (control === marketLeague) renderMarketClubFilter();
