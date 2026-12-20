@@ -88,9 +88,19 @@ function recordRetirement(player,club,year){
   generationState.changedClubs[club]=true;
   return true;
 }
+function generationRetirementAge(player,club,date){
+  let birth=valuationBirthDate(player,club);
+  // Some legacy senior squad records omit a date that is present on the
+  // exact matched transfer/profile record. Use the same verified age source.
+  if(!birth&&club===managedClub&&player.currentClubId===managedClubId&&player.id){
+    const profile=squadProfilePlayer(encodeURIComponent(player.id));
+    if(profile)birth=valuationBirthDate(profile,profile.club??club);
+  }
+  return calculatePlayerAge(birth,date);
+}
 function generationRetirementCheck(player,club,year,shares){
   if(generationRetired(player,club)||realWorldLoanInfo(player,club))return false;
-  const date=year+"-07-01",age=calculatePlayerAge(valuationBirthDate(player,club),date);
+  const date=year+"-07-01",age=generationRetirementAge(player,club,date);
   if(age==null||age<33)return false;
   const key=generationPlayerKey(player,club),contract=player.careerContract?.expiry??(scoutingReady?contractExpiryForOffers(playerContractEnd({...player,club})):lookupPlayerMarketData({...player,club},valuationContractDates));
   return shouldRetirePlayer({age,position:player.position,ability:playerImpact(player,club),
@@ -157,11 +167,36 @@ function advanceGenerationSummer(){
   renderGenerationNotice();
   return true;
 }
+function reconcileSummerRetirementLimits(){
+  // Reopening an old save during an already-open summer may have missed the
+  // annual retirement pass. Repair mandatory retirements only, not rolls for
+  // ordinary players. Never take a player out of a match or midseason squad.
+  if(active||careerComplete()||activeTransferWindow()!=="summer")return false;
+  const year=atEnd?seasonYear+1:seasonYear,date=year+"-07-01";
+  const retired=[];
+  for(const p of managedPlayers()){
+    if(realWorldLoanInfo(p,managedClub)||activeIncomingLoanForPlayer(p)||signedInCurrentWindow(p))continue;
+    const already=generationRetired(p,managedClub);
+    const age=generationRetirementAge(p,managedClub,date);
+    if(!already&&(age==null||age<retirementAgeLimit(p.position)))continue;
+    if(already){
+      // A legacy snapshot may still hold a player already marked retired.
+      p.currentClubId=retiredClub.id;
+    }else if(!recordRetirement(p,managedClub,year))continue;
+    retired.push(p.name);
+  }
+  if(!retired.length)return false;
+  if(!snapshot.clubs.some(c=>c.id===retiredClub.id))snapshot.clubs.push(retiredClub);
+  generationState.summerCorrections??={};
+  generationState.summerCorrections[year]=[...new Set([...(generationState.summerCorrections[year]??[]),...retired])];
+  reconcileSavedLineupForRosterChange();
+  return true;
+}
 function renderGenerationNotice(){
   const note=document.querySelector("#retirement-notice");
   if(!note)return;
   const year=atEnd?seasonYear+1:seasonYear;
-  const names=generationState.summers[year]?.retirements??[];
+  const names=[...new Set([...(generationState.summers[year]?.retirements??[]),...(generationState.summerCorrections?.[year]??[])])];
   note.hidden=!names.length;
   note.textContent=names.length?"Retired at the end of last season: "+names.join(", ")+".":"";
 }

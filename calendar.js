@@ -1290,6 +1290,9 @@ async function finishSummerWindow() {
   }
   const startDate = nextSeasonKickoff;
   settleStartingLoans();
+  if(reconcileSummerRetirementLimits()){
+    renderGenerationNotice();syncGenerationMarket();storeSeason();render();
+  }
   const releases = expiringManagedPlayers(startDate);
   const loans = [];
   const promotionAdds = seasonYear===2026?(isLaLigaCareer ? laLigaPromotionRosters : promotionRosters):{};
@@ -1453,11 +1456,12 @@ function initializeSeason() {
   if(seasonOpening.loanReturns?.length)syncRealLoanMarketRecords();
   const migratedValuationReview=atEnd&&applySeasonValuations();
   if(reopenedSummer&&seasonYear===2029)advanceGenerationSummer();
+  const correctedRetirements=reconcileSummerRetirementLimits();
   syncGenerationMarket();renderGenerationNotice();
   expireCareerLoanOptions();
   if(realisticTransfers()&&activeTransferWindow())runTransferMarket();
   showDate();
-  if((restoredSeason&&scheduleMigrated)||reopenedAugust||closedSummer||reopenedSummer||migratedValuationReview||migratedLoans||(restoredSeason&&(migratedMarketClock||addedCupsAtStart)))storeSeason();
+  if((restoredSeason&&scheduleMigrated)||reopenedAugust||closedSummer||reopenedSummer||migratedValuationReview||migratedLoans||correctedRetirements||(restoredSeason&&(migratedMarketClock||addedCupsAtStart)))storeSeason();
   const currentFixture = active?.fixture ?? nextManagedFixture ?? fixtures.find(fixture => fixture.date === iso(simulationDate) && results.has(fixture.date));
   if (currentFixture) selectFixture(currentFixture);
   route();

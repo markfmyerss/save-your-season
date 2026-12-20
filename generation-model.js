@@ -9,14 +9,21 @@ function generationDraw(key,salt){
   return (hash>>>0)/4294967296;
 }
 const retirementBands={FWD:[33,38],MID:[34,39],DEF:[35,40],GK:[37,43]};
+function retirementAgeLimit(position){return (retirementBands[position]??retirementBands.MID)[1];}
 function retirementProbability({age,position,ability=.85,share=null,contractExpiring=false}){
   if(!Number.isFinite(age))return 0;
   const [first,last]=retirementBands[position]??retirementBands.MID;
   if(age<first)return 0;
   if(age>=last)return 1;
   const phase=(age-first)/(last-first);
-  const activity=share==null?0:(.5-generationClamp(share,0,1))*.16;
-  return generationClamp(.055+phase**1.45*.78+activity+(contractExpiring?.09:0)-generationClamp((ability-.85)*.18,-.06,.08),.025,.94);
+  // Goalkeepers can last longer, but regular minutes should not outweigh
+  // a substantial loss of ability. Keep the outfield model unchanged.
+  const activity=share==null?0:(.5-generationClamp(share,0,1))*(position==="GK"?.08:.16);
+  const current=Number.isFinite(ability)?ability:.85;
+  const abilityEffect=position==="GK"
+    ?generationClamp((.85-current)*(current<.85?.85:.55),-.18,.24)
+    :-generationClamp((current-.85)*.18,-.06,.08);
+  return generationClamp(.055+phase**1.45*.78+activity+(contractExpiring?.09:0)+abilityEffect,.025,.94);
 }
 function shouldRetirePlayer(player,seed){
   return generationDraw(seed,"retirement")<retirementProbability(player);
