@@ -71,7 +71,7 @@ function tlOfferArchive(offers) {
 }
 // Score transitions are presentation-only. A resumed or newly opened match
 // begins at its actual score; only a subsequent increase triggers a goal.
-const goalCelebrationDuration=2400;
+const goalCelebrationDuration=1500;
 let tlGoalMatch=null,tlGoalScores=null,tlGoalTimer=null;
 function tlClearScoreboardGoal(board){
  if(tlGoalTimer!==null){clearTimeout(tlGoalTimer);tlGoalTimer=null;}
