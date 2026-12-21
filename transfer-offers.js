@@ -417,7 +417,7 @@ function marketRandom(seed){
 function marketDatePlus(date,days){const d=new Date(date+"T00:00:00Z");d.setUTCDate(d.getUTCDate()+days);return iso(d);}
 function pendingMarketOffers(){
   const roster=new Map(managedPlayers().map(p=>[p.id,p]));
-  return transferMarketState.offers.filter(o=>o.status==="pending"&&o.windowKey===marketWindowKey()&&roster.has(o.playerId)&&!signedInCurrentWindow(roster.get(o.playerId)));
+  return transferMarketState.offers.filter(o=>o.status==="pending"&&o.windowKey===marketWindowKey()&&roster.has(o.playerId)&&(o.kind==="loan"||!signedInCurrentWindow(roster.get(o.playerId))));
 }
 function expireMarketOffers(){
   const date=marketToday(),window=marketWindowKey();
@@ -426,8 +426,8 @@ function expireMarketOffers(){
     const player=roster.get(offer.playerId);
     if(!player)offer.status="withdrawn";
     else if(offer.windowKey!==window||offer.deadline<date)offer.status="expired";
-    else if(signedInCurrentWindow(player)){
-      offer.status="withdrawn";offer.reason="Player joined this window · unavailable until the next window";
+    else if(offer.kind!=="loan"&&signedInCurrentWindow(player)){
+      offer.status="withdrawn";offer.reason="Player joined this window · permanent sale unavailable until the next window";
       offer.value=marketValueMillions(player,managedClub);
     } else if((signedDealForCareerPlayer(player)||dynamicValuationEntry(player,managedClub))&&Number.isFinite(offer.value)){
       const corrected=marketValueMillions(player,managedClub);
@@ -452,7 +452,7 @@ function expireMarketOffers(){
 }
 function generateManagedOffers(contexts,date){
   const open=pendingMarketOffers(),candidates=[];
-  const playerList=managedPlayers().filter(canDepart);
+  const playerList=managedPlayers().filter(p=>canDepart(p,marketStateFor(p).status==="loan"?"loan":"sale"));
   const activeOrder=reconciledOrder(savedTeamSheet.order,savedTeamSheet.formation,availableTeam());
   const sourceContext=preferenceClubContext(managedClub);
   for(const player of playerList){
@@ -630,7 +630,7 @@ function marketOfferMessage(message){tcFeedbackMessage(message,/(declin|withdraw
 function acceptMarketOffer(offer){
   expireMarketOffers();
   const player=managedPlayers().find(p=>p.id===offer.playerId);
-  if(offer.status!=="pending"||!player||!canDepart(player)||!activeTransferWindow()||offer.windowKey!==marketWindowKey()){marketOfferMessage("This offer is no longer available or would leave your squad short.");return false;}
+  if(offer.status!=="pending"||!player||!canDepart(player,offer.kind)||!activeTransferWindow()||offer.windowKey!==marketWindowKey()){marketOfferMessage("This offer is no longer available or would leave your squad short.");return false;}
   if(!offer.willing){
     if(offer.kind==="loan"){
       const other=transferMarketState.offers.filter(o=>o!==offer&&o.playerId===offer.playerId&&o.kind==="loan"&&o.windowKey===offer.windowKey&&o.status==="pending"&&!o.willing);
@@ -722,17 +722,30 @@ function renderOfferInbox(focusId){
   }));
   tcArrangeOffers(selection);
   const listings=document.querySelector("#offer-listings");
-  const rows=managedPlayers().filter(canDepart).sort((a,b)=>a.name.localeCompare(b.name)).map(player=>{
+  const rows=managedPlayers().sort((a,b)=>a.name.localeCompare(b.name)).map(player=>{
     const row=document.createElement("div");row.className="offer-listing";row.dataset.player=player.id;
-    const name=document.createElement("strong");name.textContent=player.name;
+    const canSell=canDepart(player,"sale"),canLoan=canDepart(player,"loan");
+    const identity=document.createElement("div");identity.className="tc-listing-player";
+    const name=document.createElement("strong");name.textContent=player.name;identity.append(name);
+    const restriction=departureRestriction(player);
+    if(restriction){const note=document.createElement("small");note.className="source";note.textContent=restriction;identity.append(note);}
     const status=document.createElement("select");status.setAttribute("aria-label",player.name+" transfer status");
-    for(const [value,label] of Object.entries(marketStatusLabels))status.append(selectOption(value,label));
-    const listing=marketStateFor(player);status.value=listing.status;
+    for(const [value,label] of Object.entries(marketStatusLabels)){
+      if(canLoan&&!canSell&&value==="listed")continue;
+      status.append(selectOption(value,canLoan&&!canSell&&value==="open"?"Sale locked · next window":label));
+    }
+    const listing=marketStateFor(player);status.value=canLoan&&!canSell&&listing.status==="listed"?"open":listing.status;
+    status.disabled=!canSell&&!canLoan;
     const ask=document.createElement("input");ask.type="number";ask.min=".05";ask.step=".05";ask.placeholder="Asking price ("+careerCurrencySymbol+"m)";
     ask.value=listing.asking?String(careerMoney(listing.asking)):"";ask.setAttribute("aria-label",player.name+" asking price");
-    const save=()=>{const before=transferMarketState.status[player.id];transferMarketState.status[player.id]={status:status.value,asking:Number(ask.value)>0?fromCareerMoney(Number(ask.value)):null};if(!storeSeason()){if(before)transferMarketState.status[player.id]=before;else delete transferMarketState.status[player.id];renderOfferInbox();marketOfferMessage("The listing could not be saved.");}else{tcFilterListings();tcFeedbackMessage(player.name+" · Listing updated","success");}};
+    ask.disabled=!canSell||status.value==="loan";
+    const save=()=>{
+      if(status.disabled||(!canSell&&status.value==="listed"))return;
+      ask.disabled=!canSell||status.value==="loan";
+      const before=transferMarketState.status[player.id];transferMarketState.status[player.id]={status:status.value,asking:Number(ask.value)>0?fromCareerMoney(Number(ask.value)):null};if(!storeSeason()){if(before)transferMarketState.status[player.id]=before;else delete transferMarketState.status[player.id];renderOfferInbox();marketOfferMessage("The listing could not be saved.");}else{tcFilterListings();tcFeedbackMessage(player.name+" · Listing updated","success");}
+    };
     status.addEventListener("change",save);ask.addEventListener("change",save);
-    row.append(name,status,ask);return row;
+    row.append(identity,status,ask);return row;
   });
   listings.replaceChildren(...rows);
   tcFilterListings();if(tcCurrentTab(focusId)==="market"){renderCpuDealPreview();tcRenderMarketWatch();}

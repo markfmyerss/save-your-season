@@ -47,7 +47,7 @@ function loanTermsForm(t,submit,{counter=false,optionAllowed=true}={}){
 function loanCounterOffer(offer,terms){
   expireMarketOffers();
   const player=managedPlayers().find(p=>p.id===offer.playerId);
-  if(offer.status!=="pending"||!player||!canDepart(player)||!offer.loanTerms)return false;
+  if(offer.status!=="pending"||!player||offer.kind!=="loan"||!canDepart(player,"loan")||!offer.loanTerms)return false;
   const old=structuredClone(offer),ctx=recruitmentContext(offer.club),fit=recruitmentScore(player,managedClub,ctx,"loan");
   const base=offer.loanTerms;
   if(!fit){marketOfferMessage("The destination no longer has space for this loan.");return false;}
@@ -73,7 +73,9 @@ function validateOutgoingLoan(offer,player){
 function settleOutgoingLoanOption(deal){
   const t=deal.loanTerms;
   if(!t?.optionFee||deal.converted||deal.returned||!activeTransferWindow()||careerComplete())return false;
-  const player=deal.player,ctx=recruitmentContext(deal.club);
+  const player=deal.player;
+  if(signedInCurrentWindow(player))return false;
+  const ctx=recruitmentContext(deal.club);
   const expiry=loanParentExpiry(player,managedClub)??t.parentExpiry;
   const value=marketValueMillions(player,managedClub),opportunity=preferenceOpportunity(player,deal.club,ctx,null,managedClub);
   const consent=assessCareerTransferPreference(player,preferenceClubContext(managedClub),ctx,null);

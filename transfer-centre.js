@@ -137,7 +137,7 @@ function tcFilterListings(){
  for(const row of document.querySelectorAll("#offer-listings .offer-listing")){
   ++total;const visible=(!query||normalize(row.querySelector("strong").textContent).includes(query))&&(status==="all"||row.querySelector("select").value===status);row.hidden=!visible;if(visible)shown++;
  }
- document.querySelector("#tc-listing-count").textContent=shown+" of "+total+" eligible players";document.querySelector("#tc-listing-empty").hidden=!!shown;
+ document.querySelector("#tc-listing-count").textContent=shown+" of "+total+" squad players";document.querySelector("#tc-listing-empty").hidden=!!shown;
 }
 function tcLoanCard(name,club,kind,desc,deadline,optionFee=null){
  const card=tcEl("article","tc-loan-card"),head=tcEl("div","tc-loan-header"),identity=tcEl("div","tc-loan-identity"),type=tcEl("span","trial-offer-status",kind);

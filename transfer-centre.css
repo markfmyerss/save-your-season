@@ -63,6 +63,8 @@
 .touchline #career-loans-list .career-loan-form{border-top:1px solid var(--line);padding-top:.55rem}
 .touchline #career-loans-list .career-loan-form p{color:var(--muted);font-size:.8rem}
 .touchline #offer-listings .offer-listing{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,.8fr);align-items:center;gap:.5rem;padding:.5rem;border-bottom:1px solid var(--line)}
+.touchline .tc-listing-player{display:grid;gap:.15rem;min-width:0;overflow-wrap:anywhere}
+.touchline .tc-listing-player small{margin:0;font-size:.74rem;line-height:1.35}
 .touchline #offer-listings .offer-listing input,.touchline #offer-listings .offer-listing select{min-width:0;width:100%;box-sizing:border-box;font-size:.85rem}
 .touchline .tc-listing-head{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,.8fr);gap:.5rem;font-size:.73rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:0 .5rem}
 .touchline .tc-bid-club{display:flex;gap:.35rem;align-items:center;min-width:0}
@@ -95,7 +97,7 @@
  .touchline .tc-player-grid{grid-template-columns:minmax(0,1fr)}
  .touchline .tc-loan-header .trial-offer-status{font-size:.62rem}
  .touchline #offer-listings .offer-listing{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
- .touchline #offer-listings .offer-listing strong{grid-column:1/-1}
+ .touchline #offer-listings .offer-listing .tc-listing-player{grid-column:1/-1}
  .touchline .tc-listing-head{display:none}
  .touchline .tc-step{padding:.42rem .3rem;gap:.2rem;font-size:.68rem}
  .touchline .tc-step b{height:1rem;width:1rem;flex-basis:1rem}

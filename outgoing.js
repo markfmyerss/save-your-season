@@ -31,9 +31,15 @@ function signedInCurrentWindow(player) {
   const window=activeTransferWindow(),deal=window&&signedDealForCareerPlayer(player);
   return Boolean(deal&&(deal.year??2026)===marketWindowYear()&&deal.window===window);
 }
-function canDepart(player) {
-  return player?.currentClubId === managedClubId && !signedInCurrentWindow(player) && !realWorldLoanInfo(player,managedClub) && !activeIncomingLoanForPlayer(player) && managedPlayers().length > 11
+// The same-window rule protects permanent ownership, not development loans.
+function canDepart(player,kind="sale") {
+  return player?.currentClubId === managedClubId && (kind==="loan"||!signedInCurrentWindow(player)) && !realWorldLoanInfo(player,managedClub) && !activeIncomingLoanForPlayer(player) && managedPlayers().length > 11
     && (player.position !== "GK" || managedPlayers().filter(entry => entry.position === "GK").length > 1);
+}
+function departureRestriction(player){
+  if(realWorldLoanInfo(player,managedClub)||activeIncomingLoanForPlayer(player))return "Borrowed player · cannot sell or loan out";
+  if(!canDepart(player,"loan"))return "Needed for full XI or goalkeeper cover";
+  return signedInCurrentWindow(player)?"Joined this window · loan only until next window":"";
 }
 
 function updateOutgoingWindow(window) {
@@ -122,8 +128,9 @@ function squadRosterRow(player) {
 function squadMoveActions(player) {
   const actions = document.createElement("div");
   actions.className = "squad-move-actions";
-  if (canDepart(player)) {
-    const actionsList=realisticTransfers()?[["offers","Manage offers"]]:[["sale","Sell"],["loan","Loan out"]];
+  const canSell=canDepart(player,"sale"),canLoan=canDepart(player,"loan");
+  if (canSell||canLoan) {
+    const actionsList=realisticTransfers()?[["offers","Manage offers"]]:[...(canSell?[["sale","Sell"]]:[]),...(canLoan?[["loan","Loan out"]]:[])];
     for (const [kind, label] of actionsList) {
       const link = document.createElement("a");
       link.className = "button";
@@ -132,10 +139,9 @@ function squadMoveActions(player) {
       link.setAttribute("aria-label", label + " " + player.name);
       actions.append(link);
     }
-  } else {
-    actions.textContent = signedInCurrentWindow(player) ? "Joined this window · available next window" : realWorldLoanInfo(player,managedClub) ? "On loan · cannot sell or loan out" : "Needed for full XI";
-    actions.classList.add("source");
   }
+  const restriction=departureRestriction(player);
+  if(restriction){const note=document.createElement("small");note.className="source";note.textContent=restriction;actions.append(note);}
   return actions;
 }
 
@@ -236,9 +242,9 @@ async function renderOutgoing(kind, id) {
   const title = document.querySelector("#outgoing-title");
   const status = document.querySelector("#outgoing-status");
   title.textContent = player ? (kind === "sale" ? "Sell " : "Loan out ") + player.name : "Outgoing transfer";
-  if (!window || !["sale","loan"].includes(kind) || !canDepart(player)) {
+  if (!window || !["sale","loan"].includes(kind) || !canDepart(player,kind)) {
     status.textContent = !window ? "The transfer window is closed."
-      : signedInCurrentWindow(player) ? "This player joined this window and cannot leave until the next transfer window."
+      : kind==="sale"&&signedInCurrentWindow(player) ? "This player joined this window and cannot be sold until the next transfer window."
       : "This player is unavailable for a move, or the squad would be left without a full XI or goalkeeper.";
     return;
   }
@@ -272,7 +278,7 @@ function completeOutgoingTransfer({player,kind,window,fee,club,wageShare=null,lo
   const premierClub = Object.hasOwn(leagueRosters, club) || Object.hasOwn(careerRosters, club);
   const overseasClub = europeanClubs.has(club)||marketArchiveClubs.has(marketCanonicalClub(club))||Boolean(europeanClubData[club]);
   if ((!premierClub && !overseasClub) || club === managedClub
-    || window !== activeTransferWindow() || !canDepart(player)) return false;
+    || !["sale","loan"].includes(kind) || window !== activeTransferWindow() || !canDepart(player,kind)) return false;
   const clubId = "outgoing:" + club;
   const roster = careerRosters[club]??marketExternalRoster(club,true);
   const arrival = {id:player.id,name:player.name,position:player.position,
