@@ -245,7 +245,7 @@ function renderTeamSheet() {
   name.className = "sheet-player-name";
   name.textContent = player.name;
   const primary = primaryPosition(player, managedClub);
-  const secondary = naturalSecondaryRoles[primary];
+  const secondary = secondaryRoleForPlayer(player,primary);
   const fit = role ? playerRoleFit(player, managedClub, role) : 0;
   details.replaceChildren(name, document.createTextNode(
     " · " + (primary ?? positions[player.position] ?? "Position unavailable")
@@ -283,8 +283,12 @@ function cpuPlayerProfile(player, club) {
 }
 
 const naturalSecondaryRoles = {LW:"RW", RW:"LW", CM:"DM", DM:"CM"};
+function secondaryRoleForPlayer(player,primary){
+  if(player&&!player.fictional&&valuationKey(player.name)==="lenyyoro")return "RB";
+  return naturalSecondaryRoles[primary];
+}
 function secondaryPosition(player, club) {
-  return naturalSecondaryRoles[primaryPosition(player, club)];
+  return secondaryRoleForPlayer(player,primaryPosition(player, club));
 }
 
 const compatibleRoles = {
@@ -316,19 +320,19 @@ function playerRoleFit(player, club, role) {
 
 function roleFit(player, role, primary, profile) {
   if (role === "GK" || player.position === "GK") return role === "GK" && player.position === "GK" ? 0 : 2;
-  if (primary === role || naturalSecondaryRoles[primary] === role) return 0;
+  if (primary === role || secondaryRoleForPlayer(player,primary) === role) return 0;
   if (compatibleRoles[role]?.includes(primary) || compatibleRoles[primary]?.includes(role)) return 1;
   if (!primary && (player.position === slotPosition[role] || profile?.[1].includes(slotPosition[role]))) return 1;
   return 2;
 }
 
-function rolePreference(fit, role, primary) {
+function rolePreference(fit, role, primary, secondary=naturalSecondaryRoles[primary]) {
   // Team selection prefers the primary role; both natural roles are equal in the match model.
-  return fit === 0 ? Number(naturalSecondaryRoles[primary] === role) : fit + 1;
+  return fit === 0 ? Number(primary!==role&&secondary===role) : fit + 1;
 }
 
 function playerRolePreference(player, club, role) {
-  return rolePreference(playerRoleFit(player, club, role), role, primaryPosition(player, club));
+  return rolePreference(playerRoleFit(player, club, role), role, primaryPosition(player, club),secondaryPosition(player,club));
 }
 
 function evaluateLineup(club, formation, lineup, bench, fit = (player, role) => playerRoleFit(player, club, role), fitness = () => 1) {
@@ -407,7 +411,7 @@ function cpuMatchPlan(club, roster = simulationSquad(club), context={}) {
       [role, roleFit(player, role, primary, profiles.get(player))]))];
   }));
   const fit = (player, role) => roleFits.get(player)?.[role] ?? 2;
-  const preference = (player, role) => rolePreference(fit(player, role), role, primaryByPlayer.get(player));
+  const preference = (player, role) => rolePreference(fit(player, role), role, primaryByPlayer.get(player),secondaryRoleForPlayer(player,primaryByPlayer.get(player)));
   const habits = seasonOpening.cpuSelection?.clubs[valuationClub(club)] ?? {};
   const plans = Object.entries(formations).map(([formation, shape]) => {
     const {lineup, bench} = pickCpuLineup(squad, shape.lines.flat(), preference);

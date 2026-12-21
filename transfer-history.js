@@ -157,7 +157,7 @@ async function renderTransferHistory(player) {
   status.textContent = player ? "Loading transfer history…" : "Transfer history unavailable.";
   if (!player) return;
   const careerReturn=realLoanReturnForPlayer(player,player.club);
-  const careerRows=cpuMovesFor(player).slice().reverse().map(move=>[move.date,move.from,move.to,"Transfer (career)",budgetLabel(move.fee)]);
+  const careerRows=cpuMovesFor(player).slice().reverse().map(move=>[move.date,move.from,move.to,move.kind==="release"?"Contract expired (career)":move.kind==="free-signing"?"Free transfer (career)":"Transfer (career)",move.fee?budgetLabel(move.fee):"—"]);
   careerRows.push(...careerLoanHistoryRows(player));
   if(careerReturn?.realLoanBorrower)careerRows.push([careerReturn.loanReturnDate??"2027-07-01",careerReturn.realLoanBorrower,careerReturn.club,"Loan return (career)","—"]);
   careerRows.sort((a,b)=>b[0].localeCompare(a[0]));

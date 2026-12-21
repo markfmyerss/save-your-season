@@ -144,6 +144,11 @@ function laLigaCapology(player) {
 }
 
 function playerWeeklyWage(player, waiting = false) {
+  const contract=cpuContractFromRoster(player);
+  if(contract)return {pounds:contract.weeklyGbp,source:null,agreed:true};
+  return sourcePlayerWeeklyWage(player?.marketId?{...player,careerContract:undefined}:player,waiting);
+}
+function sourcePlayerWeeklyWage(player, waiting = false) {
   if (player.careerContract) return {pounds:player.careerContract.weeklyGbp, source:null, agreed:true};
   const published = laLigaCapology(player);
   if (published?.weekly != null) return {pounds:published.weekly * poundsPerEuro, source:"https://capology.com/es/la-liga/salaries",
@@ -159,6 +164,13 @@ function playerWeeklyWage(player, waiting = false) {
 }
 
 function playerContractEnd(player) {
+  if(!player)return null;
+  const contract=cpuContractFromRoster(player);
+  if(contract)return [contract.expiry,"career"];
+  if(player.marketId&&currentMarketClub(player)===freeAgentClub.name)return null;
+  return sourcePlayerContractEnd(player.marketId?{...player,careerContract:undefined}:player);
+}
+function sourcePlayerContractEnd(player) {
   if (!player) return null;
   if (player.careerContract) return [player.careerContract.expiry, "career"];
   const published = laLigaCapology(player);
@@ -208,7 +220,7 @@ function renderContractFacts(player) {
   }
   wageFallback.hidden = !wage || wage.pounds === null || Boolean(wage.source) || Boolean(wage.agreed);
   document.querySelector("#profile-wage-agreed").hidden = !wage?.agreed;
-  document.querySelector("#profile-contract-end").textContent = waiting && !player?.careerContract ? "Loading…"
+  document.querySelector("#profile-contract-end").textContent = waiting && contract?.[1]!=="career" ? "Loading…"
     : contract ? contractDateText(contract[0]) : "Contract end unavailable";
   const careerLoan=player&&activeCareerLoanForMarketPlayer(player);
   const loanInfo=careerLoan?{parent:careerLoan.parentClub,expiry:careerLoan.expiry}:player&&realWorldLoanInfo(player,player.club??managedClub);

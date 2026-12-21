@@ -93,7 +93,9 @@ function commitCpuBid(group,bid,player,fit,date){
  if(!departure.allowed){noteReplacementInterest(sellerContext,sellerRoster[index],departure);return false;}
  const moved=sellerRoster[index],receipt={...moved,id:moved.id??'cpu-'+group.key,originalClub:moved.originalClub??group.from,valueEur:moved.valueEur??fit.value*1e6/poundsPerEuro,primaryPosition:primaryPosition(moved,group.from),fitnessIdentityKey:fitnessIdentity(moved,group.from),marketImpact:marketBasedImpact(moved,group.from),impact:playerImpact(moved,group.from),impactVersion:goalModelVersion};
  const requirements=recordReplacementDeparture(sellerContext,moved,departure);
+ receipt.careerContract=cpuNewContract(moved,group.from,bid.club,date);
  sellerRoster.splice(index,1);buyerRoster.push(receipt);
+ cpuContractSnapshotOwner(moved,group.from,bid.club,receipt.careerContract);
  const best=Math.max(...group.bids.filter(b=>b.status==='pending').map(b=>b.fee));
  if(best>bid.fee+1e-6)cpuBidStats(group.windowKey).lowerBidWon++;
  transferMarketState.cpuMoves.push({key:group.key,name:moved.name,player:{...moved},originalClub:moved.originalClub??group.from,transfermarktId:moved.transfermarktId,from:group.from,to:bid.club,fee:bid.fee,date,sequence:nextTransferDealSequence(),windowKey:group.windowKey,reason:fit.reason,recruitment:cpuBidRecruitment(fit),...(requirements.length?{replacementNeeds:[...new Set(requirements.map(n=>n.id))]}:{}),...(group.bids.length>1?{competition:{bidders:group.bids.length,clubs:group.bids.map(b=>b.club)}}:{})});

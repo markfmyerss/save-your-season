@@ -444,10 +444,7 @@ const populateSortMenu=setupFilterMenu(marketSort,"sort");
 populateSortMenu([["","Name (A–Z)"],["overall-desc","Overall · highest"],["overall-asc","Overall · lowest"],
   ["value-desc","Market value · highest"],["value-asc","Market value · lowest"],
   ["potential-desc","Potential · highest"],["potential-asc","Potential · lowest"]]);
-const scoutingSources = [
-  "scouting/contracts.js?v=1",
-  "scouting/pl-contract-expiries.js?v=1",
-];
+const scoutingSources = []; // Contract sources are loaded at career startup.
 const scoutingScripts = new Map();
 let scoutingReady = false;
 let scoutingRequest;

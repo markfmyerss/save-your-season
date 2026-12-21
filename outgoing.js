@@ -211,7 +211,7 @@ function renderSquadFinancial() {
     setCells(row, [
       marketValueText(profile),
       wage === null ? "Loading…" : weeklyWageText(wage),
-      waiting && !profile.careerContract ? "Loading…" : contract ? contractDateText(contract[0]) : "Unavailable",
+      waiting && contract?.[1]!=="career" ? "Loading…" : contract ? contractDateText(contract[0]) : "Unavailable",
     ]);
     if (wage !== null) {
       const label = document.createElement("small");
@@ -285,6 +285,13 @@ function completeOutgoingTransfer({player,kind,window,fee,club,wageShare=null,lo
     impact:playerImpact(player, managedClub),marketImpact:marketBasedImpact(player,managedClub),valueEur:careerValuationEur(player,managedClub)??undefined,impactVersion:goalModelVersion,selectionProfile:cpuPlayerProfile(player, managedClub),
     primaryPosition:primaryPosition(player, managedClub),fitnessIdentityKey:fitnessIdentity(player,managedClub),
     ...(player.fictional?{fictional:true,birthDate:player.birthDate,nationality:player.nationality,academyClub:player.academyClub,academyYear:player.academyYear,academyAbility:player.academyAbility,academyPotential:player.academyPotential,careerContract:player.careerContract,originalClub:player.originalClub}:{} )};
+  if(kind==="sale"){
+    const profile=squadProfilePlayer(encodeURIComponent(player.id));
+    arrival.originalClub=player.originalClub??player.valuationSourceClub??profile?.club??managedClub;
+    arrival.transfermarktId=player.transfermarktId??profile?.transfermarktId;
+    arrival.birthDate=player.birthDate??profile?.birthDate;
+    arrival.careerContract=cpuNewContract(player,managedClub,club,marketToday(),profile?playerWeeklyWage(profile).pounds:null);
+  }
   const newClub = !snapshot.clubs.some(entry => entry.id === clubId);
   const previousBudget = budget;
   const previousClubId = player.currentClubId;

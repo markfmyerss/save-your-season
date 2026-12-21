@@ -36,6 +36,7 @@ function transferDealRows(ownedOnly=false){
     add(d,{name:d.player.name,from,to:managedClub,fee:Math.max(0,Math.round(d.fee)),kind:"sale",own:true,side:"incoming"});
   }
   for(const m of ownedOnly?[]:transferMarketState.cpuMoves){
+    if(m.kind==="release")continue;
     add(m,{name:m.name,from:m.from,to:m.to,fee:Math.max(0,Math.round(m.fee*1e6)),kind:"sale",own:false,side:"cpu",competition:m.competition,recruitment:m.recruitment});
   }
   for(const l of careerLoans()){

@@ -158,13 +158,13 @@ function cpuRecruitmentPlan(ctx){
     formation:plan.formation,standard});
   ctx.needs.set("$formation-plan",result);return decorateReplacementPlan(ctx,result);
 }
-function formationRecruitmentFit(player,seller,ctx,record){
-  const fit=recruitmentScore(player,seller,ctx);
+function formationRecruitmentFit(player,seller,ctx,record,kind="sale"){
+  const fit=recruitmentScore(player,seller,ctx,kind);
   if(!fit)return null;
   const plan=cpuRecruitmentPlan(ctx);
   const candidate=record.trialRow??(record.trialRow=recruitmentPilotRow(record,seller,Object.keys(slotPosition)));
   const strategy=evaluateRecruitmentCandidate({candidate:{...candidate,age:fit.age},plan,
-    agePreference:ctx.profile.age,budget:ctx.budget,value:fit.value});
+    agePreference:ctx.profile.age,budget:kind==="free"?Math.max(1,ctx.budget):ctx.budget,value:kind==="free"?0:fit.value});
   if(!strategy)return null;
   const score=.88*strategy.score+.12*fit.score-rivalryFitPenalty(transferRivalry(seller,ctx.club))*.35-(record.sellerRisk??0)*.095;
   return {...fit,score,need:Math.max(fit.need,strategy.need),strategy:strategy.kind,ovr:candidate.ovr,standard:plan.standard,
@@ -248,6 +248,7 @@ const marketCanonicalClub=club=>marketClubAliases[club]??club;
 const marketArchiveClubs=new Map(europeanScouting.flatMap(l=>l.clubs.map(c=>[c.name,{...c,league:l.league,archiveKey:l.key}])));
 function marketClubLeague(club){
   club=marketCanonicalClub(club);
+  if(club==="Free agents")return club;
   if(relegatedClubs.includes(club))return careerSecondTier;
   if(standings.has(club))return careerLeagueName;
   if(Object.hasOwn(leagueRosters,club))return premierLeagueName;
@@ -288,7 +289,7 @@ function cpuMovesFor(player){
   });
 }
 function cpuCurrentMarketClub(player){return cpuMovesFor(player).at(-1)?.to;}
-function cpuPlayerMovedThisWindow(player){return Boolean(activeTransferWindow()&&cpuMovesFor(player).some(move=>move.windowKey===marketWindowKey()));}
+function cpuPlayerMovedThisWindow(player){return Boolean(activeTransferWindow()&&cpuMovesFor(player).some(move=>move.kind!=="release"&&move.windowKey===marketWindowKey()));}
 function cpuClubChanged(club){return transferMarketState.cpuMoves.some(m=>marketCanonicalClub(m.to)===marketCanonicalClub(club)||marketCanonicalClub(m.from)===marketCanonicalClub(club));}
 function syncCpuMarketRecords(){
   const byName=new Map(),ids=new Set();
@@ -363,6 +364,7 @@ function recruitmentScore(player,seller,ctx,kind="sale"){
   if(ctx.club==="Athletic Bilbao"&&player.originalClub!=="Athletic Bilbao"&&seller!=="Athletic Bilbao")return null;
   const value=marketValueMillions(player,seller),wage=marketWage(player,seller);
   if(kind==="sale"&&(value*.65>ctx.budget||wage>ctx.wageCap||wage>ctx.wageRoom))return null;
+  if(kind==="free"&&wage>Math.min(ctx.wageCap,ctx.wageRoom))return null;
   if(kind==="loan"&&wage*.55>Math.min(ctx.wageCap,ctx.wageRoom))return null;
   const role=primaryPosition(player,seller),group=ctx.byRole[player.position]??[];
   const exact=role?group.filter(p=>p.role===role):group;
@@ -380,7 +382,7 @@ function recruitmentScore(player,seller,ctx,kind="sale"){
   const valueQuality=Math.min(1,value/Math.max(1,starter)*.65+.2);
   const quality=.60*valueQuality+.40*abilityQuality;
   const ageFit=Math.max(.15,1-Math.abs(age-ctx.profile.age)*.085);
-  const affordability=kind==="loan"?.85:Math.min(1,ctx.budget/Math.max(value,1));
+  const affordability=kind==="free"?1:kind==="loan"?.85:Math.min(1,ctx.budget/Math.max(value,1));
   const wageFit=Math.max(0,1-wage/Math.max(ctx.wageCap,1)*.5);
   const stature=Math.min(1,ctx.average/Math.max(2,value)*.5+.35);
   const profile=cpuPlayerProfile(player,seller),performance=Math.min(1,Math.max(0,profile?.[0]??.5));
@@ -566,6 +568,7 @@ function runTransferMarket(force=false){
   expireCpuBidGroups();
   expireCareerLoanOptions();
   pruneReplacementNeeds();
+  if(activeTransferWindow()==="summer")reviewCpuContracts();
   if(!realisticTransfers()||!activeTransferWindow())return 0;
   const date=marketToday(),key=marketWindowKey();
   expireMarketOffers();
@@ -582,6 +585,7 @@ function runTransferMarket(force=false){
   const international=clubs.filter(c=>!standings.has(c)).sort((a,b)=>marketRandom(date+a+"pool")-marketRandom(date+b+"pool")).slice(0,summer?52:24);
   const refresh=(contexts,deal)=>deal?contexts.map(c=>c.club===deal.buyer||c.club===deal.seller?recruitmentContext(c.club):c):contexts;
   let contexts=[...domestic,...international].map(recruitmentContext);
+  for(const deal of recruitCpuFreeAgents(contexts,date)){completed.push(deal);contexts=refresh(contexts,deal);}
   const rounds=summer?Math.max(8,Math.min(18,Math.ceil(clubs.length*2.4/21))):2;
   const domesticRounds=summer?Math.max(1,Math.min(rounds-1,Math.round(rounds*domestic.length/clubs.length))):1;
   for(const [global,count] of [[false,domesticRounds],[true,rounds-domesticRounds]]){
