@@ -371,6 +371,7 @@ const careerDevelopmentState={
   players:existingDevelopment?.players??{},
   skillProfiles:existingDevelopment?.skillProfiles??{},
   openingSources:existingDevelopment?.openingSources??{},
+  identityAliases:existingDevelopment?.identityAliases??{},
   applied:existingDevelopment?.applied??{},
   season:seasonYear,
   cups:existingDevelopment?.season===seasonYear?existingDevelopment.cups??{}:{},
@@ -423,8 +424,46 @@ function playerAbilityBadge(player,club){
   return badge;
 }
 
+function resolveDevelopmentIdentity(key){
+  const aliases=careerDevelopmentState.identityAliases,seen=new Set();
+  while(typeof aliases[key]==="string"&&aliases[key]!==key&&!seen.has(key)){
+    seen.add(key);key=aliases[key];
+  }
+  return key;
+}
 function developmentIdentity(player,club){
-  return fitnessIdentity(player,club);
+  return resolveDevelopmentIdentity(fitnessIdentity(player,club));
+}
+function mergeLegacyDevelopmentAlias(marketKey,rosterKey){
+  const state=careerDevelopmentState;
+  marketKey=resolveDevelopmentIdentity(marketKey);rosterKey=resolveDevelopmentIdentity(rosterKey);
+  if(marketKey===rosterKey)return false;
+  // Preserve the already-displayed career profile, not the larger of two
+  // ratings or a fresh estimate. A saved market alias represented this
+  // exact player before the name-ownership correction.
+  const preferred=state.players[marketKey],old=state.players[rosterKey];
+  if(preferred&&Number.isFinite(preferred[0])){
+    const entry=preferred.slice();
+    if(Number.isFinite(old?.[2])&&(!Number.isFinite(entry[2])||old[2]>entry[2])){
+      // Do not roll an annual review twice merely because its prior alias
+      // had different match coverage.
+      entry[2]=old[2];entry[3]=0;
+    }
+    state.players[rosterKey]=entry;
+    if(state.skillProfiles[marketKey])state.skillProfiles[rosterKey]=state.skillProfiles[marketKey];
+    else delete state.skillProfiles[rosterKey];
+    if(state.openingSources[marketKey])state.openingSources[rosterKey]=state.openingSources[marketKey];
+    else delete state.openingSources[rosterKey];
+  }
+  const cup=state.cups[marketKey],other=state.cups[rosterKey];
+  if(cup){
+    // These could be overlapping copies of the same player's cup records;
+    // retain the greater recorded totals rather than counting them twice.
+    state.cups[rosterKey]=other?[Math.max(cup[0],other[0]),Math.max(cup[1],other[1]),Math.max(cup[2],other[2]),...other.slice(3)]:cup;
+  }
+  delete state.players[marketKey];delete state.skillProfiles[marketKey];delete state.openingSources[marketKey];delete state.cups[marketKey];
+  state.identityAliases[marketKey]=rosterKey;
+  return true;
 }
 function developmentEntry(player,club,discoverAge=false){
   if(!player?.name)return null;

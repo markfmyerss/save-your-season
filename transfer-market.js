@@ -151,17 +151,61 @@ function currentMarketClub(player) {
 
 // Use the actual career roster record when it exists, so the card, profile
 // and match-day rating all refer to the same developed player identity.
+function reconcileMarketDevelopmentIdentity(player,record,club){
+  if(!player||!record||player===record||player.fictional||record.fictional||!sameLoanPlayer(record,player))return false;
+  if(!/[ıİ]/.test(player.name)&&!/[ıİ]/.test(record.name))return false;
+  const id=transfermarktIdentity(player),other=transfermarktIdentity(record);
+  const birthMatch=validContractDate(player.birthDate)&&player.birthDate===record.birthDate;
+  if(!(id&&other&&id===other)&&!birthMatch)return false;
+  const marketKey=fitnessIdentity(player,club),rosterKey=fitnessIdentity(record,club);
+  if(resolveDevelopmentIdentity(marketKey)===resolveDevelopmentIdentity(rosterKey))return false;
+  // Restrict migration to verified versions of the same source-club name.
+  // This also covers a player signed after the ownership fix, whose saved
+  // fitness key is still ASCII even though the managed name is Turkish.
+  const origins=[player.originalClub,player.valuationSourceClub,player.club,record.originalClub,record.valuationSourceClub,club].filter(Boolean);
+  const allowed=new Set();
+  for(const origin of origins)for(const name of [player.name,record.name,player.name.replace(/[ıİ]/g,"i"),record.name.replace(/[ıİ]/g,"i")]){
+    allowed.add(statsIdentity(origin,name));allowed.add(statsIdentity(marketCanonicalClub(origin),name));
+  }
+  if(!allowed.has(marketKey)||!allowed.has(rosterKey)||marketKey.split(":")[0]!==rosterKey.split(":")[0])return false;
+  // A manager may have seen the old card without saving afterwards.
+  // If its exact source valuation and date are available, reproduce the
+  // previous card's existing estimate path instead of guessing an OVR.
+  if(!careerDevelopmentState.players[resolveDevelopmentIdentity(marketKey)]&&
+     Number.isFinite(player.valueEur)&&player.valueEur>0&&validContractDate(player.birthDate))developmentEntry(player,club);
+  return mergeLegacyDevelopmentAlias(marketKey,rosterKey);
+}
 function marketAbilityRecord(player,club,rosterCache=null){
   if(!player)return null;
   const owned=careerMarketPlayer(player);
-  if(owned)return owned;
+  if(owned){if(!rosterCache)reconcileMarketDevelopmentIdentity(player,owned,club);return owned;}
   let roster=rosterCache?.get(club);
   if(!roster){
     roster=standings.has(club)?simulationSquad(club):marketCpuRoster(club);
     rosterCache?.set(club,roster);
   }
-  const index=marketRosterPlayerIndex(roster,player);
-  return index>=0?roster[index]:player;
+  const index=marketRosterPlayerIndex(roster,player),record=index>=0?roster[index]:player;
+  if(!rosterCache)reconcileMarketDevelopmentIdentity(player,record,club);
+  return record;
+}
+// Reconcile only known name variants, before market rendering or a CPU round.
+// The static overseas archive is available even before the market page loads.
+function reconcileMarketDevelopmentRatings(){
+  const candidates=marketPlayers.filter(p=>/[ıİ]/.test(p.name));
+  const known=new Set(candidates.map(p=>p.marketId));
+  for(const [club,archive] of marketArchiveClubs)for(const [transfermarktId,name,position,birthDate,valueEur] of archive.players){
+    const marketId="tm-"+transfermarktId;
+    if(!/[ıİ]/.test(name)||known.has(marketId))continue;
+    candidates.push({club,name,position,birthDate,valueEur,transfermarktId,marketId});known.add(marketId);
+  }
+  const cache=new Map();let changed=false;
+  for(const p of candidates){
+    const club=currentMarketClub(p);
+    if(club===retiredClub.name||club===freeAgentClub.name)continue;
+    const record=marketAbilityRecord(p,club,cache);
+    if(reconcileMarketDevelopmentIdentity(p,record,club))changed=true;
+  }
+  return changed;
 }
 
 // Match the card/profile rating without initializing thousands of development
@@ -444,6 +488,7 @@ function loadScoutingData() {
     const returnedMarketPlayers=marketPlayers.filter(p=>p.realLoanReturned);
     registerDepartedMarketPlayers();
     syncGenerationMarket();
+    if(reconcileMarketDevelopmentRatings()&&lastStoredSeason!==null)storeSeason();
     populateLeagueMenu([["", "All leagues"], ...[...new Set([...domesticLeagues, freeAgentClub.name, ...europeanScouting.map(entry => entry.league), ...returnedMarketPlayers.map(player => player.league), ...marketPlayers.filter(p=>p.cpuOrigin).map(p=>p.league), ...transferMarketState.cpuMoves.map(m=>marketClubLeague(m.to))])]
       .map(league => [league, league])]);
     populatePositionMenu([["", "All positions"], ...Object.entries(positions),

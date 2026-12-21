@@ -1454,6 +1454,7 @@ function initializeSeason() {
   }
   const migratedLoans=(seasonYear>2026||atEnd)&&settleStartingLoans();
   if(seasonOpening.loanReturns?.length)syncRealLoanMarketRecords();
+  const correctedRatings=reconcileMarketDevelopmentRatings();
   const migratedValuationReview=atEnd&&applySeasonValuations();
   if(reopenedSummer&&seasonYear===2029)advanceGenerationSummer();
   const correctedRetirements=reconcileSummerRetirementLimits();
@@ -1461,7 +1462,7 @@ function initializeSeason() {
   expireCareerLoanOptions();
   if(realisticTransfers()&&activeTransferWindow())runTransferMarket();
   showDate();
-  if((restoredSeason&&scheduleMigrated)||reopenedAugust||closedSummer||reopenedSummer||migratedValuationReview||migratedLoans||correctedRetirements||(restoredSeason&&(migratedMarketClock||addedCupsAtStart)))storeSeason();
+  if((restoredSeason&&scheduleMigrated)||reopenedAugust||closedSummer||reopenedSummer||migratedValuationReview||migratedLoans||correctedRetirements||(restoredSeason&&correctedRatings)||(restoredSeason&&(migratedMarketClock||addedCupsAtStart)))storeSeason();
   const currentFixture = active?.fixture ?? nextManagedFixture ?? fixtures.find(fixture => fixture.date === iso(simulationDate) && results.has(fixture.date));
   if (currentFixture) selectFixture(currentFixture);
   route();
