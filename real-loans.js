@@ -33,15 +33,39 @@ function startingLoanRegistry(){
   }
   return startingLoanRegistryCache=loans;
 }
+// Comparison only: don't rewrite valuationKey, statsIdentity, save keys or
+// existing player's career attributes to normalize a display-name variant.
+function transferNameKey(name){return valuationKey(String(name??"").replace(/[ıİ]/g,"i"));}
+function transfermarktIdentity(player){
+  const id=player?.transfermarktId??(String(player?.id??"").startsWith("tm-")?String(player.id).slice(3):null);
+  return id==null||id===""?null:String(id);
+}
 function sameLoanPlayer(player,loan){
   if(!player?.name||!loan?.name)return false;
   // Fictional players can share ordinary names with other prospects or real
   // players. Their career identity, never a name match, determines ownership.
   if(player.fictional||loan.fictional)
     return Boolean(player.fictional&&loan.fictional&&player.fitnessIdentityKey&&player.fitnessIdentityKey===loan.fitnessIdentityKey);
-  const id=player.transfermarktId??(String(player.id??"").startsWith("tm-")?String(player.id).slice(3):null);
-  if(id&&loan.transfermarktId)return String(id)===String(loan.transfermarktId);
-  return valuationKey(player.name)===valuationKey(loan.name);
+  const a=transfermarktIdentity(player),b=transfermarktIdentity(loan);
+  if(a&&b)return a===b;
+  if(player.fitnessIdentityKey&&player.fitnessIdentityKey===loan.fitnessIdentityKey)return true;
+  if(validContractDate(player.birthDate)&&validContractDate(loan.birthDate)&&player.birthDate!==loan.birthDate)return false;
+  return transferNameKey(player.name)===transferNameKey(loan.name);
+}
+function marketRosterPlayerIndex(roster,player,buyback=null){
+  if(!roster?.length||!player)return -1;
+  if(buyback?.id){
+    const i=roster.findIndex(p=>p.id===buyback.id);
+    if(i>=0)return i;
+  }
+  const id=transfermarktIdentity(player);
+  if(id&&!player.fictional){
+    const exact=roster.flatMap((p,i)=>!p.fictional&&transfermarktIdentity(p)===id?[i]:[]);
+    if(exact.length===1)return exact[0];
+    if(exact.length>1)return -1;
+  }
+  const matches=roster.flatMap((p,i)=>sameLoanPlayer(p,player)?[i]:[]);
+  return matches.length===1?matches[0]:-1;
 }
 function realLoanReturnForPlayer(player,club=player?.club){
   const returns=seasonOpening.loanReturns??[];

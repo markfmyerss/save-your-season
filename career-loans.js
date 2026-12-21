@@ -30,7 +30,7 @@ function activeIncomingLoanForPlayer(p){return p&&careerLoans().find(l=>l.status
 function activeCareerLoanForMarketPlayer(p){return p&&careerLoans().find(l=>l.status==="active"&&(l.marketId===p.marketId||l.playerId===p.careerPlayerId||l.id===p.careerLoanId));}
 function protectedLoanOption(p,club){return p&&careerLoans().find(l=>l.status==="option available"&&marketCanonicalClub(l.parentClub)===marketCanonicalClub(club)&&(l.marketId===p.marketId||l.key===marketPlayerKey(p,club))&&activeTransferWindow()==="summer"&&l.optionWindow===marketWindowKey()&&marketToday()<=l.optionDeadline);}
 function expireCareerLoanOptions(){for(const l of careerLoans())if(l.status==="option available"&&(!activeTransferWindow()||l.optionWindow!==marketWindowKey()||marketToday()>l.optionDeadline))l.status="option expired";}
-function loanSellerRecord(p,club){return (careerRosters[club]??marketExternalRoster(club,true)??[]).find(x=>sameLoanPlayer(x,p));}
+function loanSellerRecord(p,club){const roster=careerRosters[club]??marketExternalRoster(club,true)??[];return roster[marketRosterPlayerIndex(roster,p)];}
 function loanTermsForm(t,submit,{counter=false,optionAllowed=true}={}){
   const form=document.createElement("form");form.className="career-loan-form stack";
   const row=document.createElement("div");row.className="career-loan-fields";

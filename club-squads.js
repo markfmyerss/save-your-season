@@ -29,7 +29,8 @@ function otherSquadProfileRecords(club){
   const profiles=new Map();
   for(const player of marketPlayers){
     if(currentMarketClub(player)!==club)continue;
-    profiles.set(valuationKey(player.name),player);
+    const key=transferNameKey(player.name);
+    if(!player.fictional)profiles.set(key,profiles.has(key)?null:player);
     if(player.fictional&&player.fitnessIdentityKey)profiles.set("academy:"+player.fitnessIdentityKey,player);
     if(player.transfermarktId)profiles.set("tm:"+player.transfermarktId,player);
   }
@@ -37,7 +38,8 @@ function otherSquadProfileRecords(club){
 }
 function otherSquadProfile(player,profiles){
   if(player.fictional)return profiles.get("academy:"+player.fitnessIdentityKey);
-  return (player.transfermarktId&&profiles.get("tm:"+player.transfermarktId))??profiles.get(valuationKey(player.name));
+  const record=(transfermarktIdentity(player)&&profiles.get("tm:"+transfermarktIdentity(player)))??profiles.get(transferNameKey(player.name));
+  return record&&sameLoanPlayer(player,record)?record:null;
 }
 function renderOtherSquads(requested){
   const clubs=otherSquadClubs(),select=document.querySelector("#other-squad-club");

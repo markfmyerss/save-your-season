@@ -138,9 +138,9 @@ function careerMarketPlayer(player) {
     return records.find(p=>p.id==="career-"+valuationKey(player.name))??
       records.find(p=>p.currentClubId===managedClubId)??records[0]??null;
   }
-  if (signedMarketPlayer(player)) return snapshot.players.find(entry => entry.id === "market-signing-" + player.marketId);
-  return player.club === managedClub ? snapshot.players.find(entry =>
-    valuationKey(entry.name) === valuationKey(player.name)) : null;
+  const deal=marketSigningForIdentity(player);
+  if(deal)return snapshot.players.find(entry=>entry.id===(deal.signedPlayerId??"market-signing-"+deal.player.marketId));
+  return player.club === managedClub ? snapshot.players[marketRosterPlayerIndex(snapshot.players,player)]??null : null;
 }
 
 function currentMarketClub(player) {
@@ -160,7 +160,8 @@ function marketAbilityRecord(player,club,rosterCache=null){
     roster=standings.has(club)?simulationSquad(club):marketCpuRoster(club);
     rosterCache?.set(club,roster);
   }
-  return roster.find(p=>sameLoanPlayer(p,player))??player;
+  const index=marketRosterPlayerIndex(roster,player);
+  return index>=0?roster[index]:player;
 }
 
 // Match the card/profile rating without initializing thousands of development
@@ -224,7 +225,11 @@ function marketTransferAvailability(player) {
     return {club, reason:"Sold to " + club + " this window. You can make an offer from the next transfer window."};
   }
   if (cpuPlayerMovedThisWindow(player)) return {club, reason:"Signed by " + club + " this window. Available again from the next transfer window."};
-  return {club, buyback:departure?.kind === "sale" ? record : null,
+  const buyback=departure?.kind==="sale"?record:null;
+  const roster=marketCpuRoster(club);
+  if((Object.hasOwn(careerRosters,club)||roster.length>=11)&&marketRosterPlayerIndex(roster,player,buyback)<0)
+    return {club,reason:"The player's ownership could not be confirmed in "+club+"'s current career squad. No offer can be made until the roster record is resolved."};
+  return {club, buyback,
     reason:window ? "" : "Offers open during the next transfer window."};
 }
 
@@ -511,7 +516,7 @@ function squadProfilePlayer(id) {
   const borrowed=activeIncomingLoanForPlayer(record);if(borrowed)return {...borrowed.marketPlayer,careerPlayerId:record.id,careerLoanId:borrowed.id,careerContract:record.careerContract};
   const signing = signedDealForCareerPlayer(record);
   const marketRecord = signing?.player ?? premierMarketPlayers.find(player =>
-    player.club === managedClub && valuationKey(player.name) === valuationKey(record.name));
+    player.club === managedClub && sameLoanPlayer(record,player));
   const savedValue=signing?careerValuationEur(record,managedClub):null;
   return marketRecord ? {...marketRecord, ...(savedValue?{valueEur:savedValue}:{}),careerContract:record.careerContract}
     : {...record, club:managedClub, league:careerLeagueName, marketId:"squad-" + id};

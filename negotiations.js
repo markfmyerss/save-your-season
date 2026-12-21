@@ -17,8 +17,22 @@ const feeLabel = pounds => new Intl.NumberFormat("en-GB",{
   style:"currency",currency:careerCurrency,maximumFractionDigits:0,
 }).format(careerMoney(pounds));
 
+function marketSigningForIdentity(player){
+  const direct=negotiatedSignings.get(player.marketId);
+  if(direct)return direct;
+  // Legacy alternate source records can share a person but not marketId.
+  // Don't match unrelated players with the same name across source clubs.
+  if(!player.cpuOrigin&&!player.realLoanReturned&&!/[ıİ]/.test(player.name??"")&&(!player.transfermarktId||player.marketId==="tm-"+player.transfermarktId))return null;
+  const id=transfermarktIdentity(player),source=marketCanonicalClub(player.originalClub??player.club);
+  return [...negotiatedSignings.values()].findLast(deal=>{
+    const original=deal.player;
+    if(!original||!sameLoanPlayer(player,original))return false;
+    const otherId=transfermarktIdentity(original);
+    return (id&&otherId&&id===otherId)||marketCanonicalClub(original.originalClub??original.club)===source;
+  })??null;
+}
 function signedMarketPlayer(player) {
-  return negotiatedSignings.has(player.marketId);
+  return Boolean(marketSigningForIdentity(player));
 }
 
 function updateNegotiationControls() {
@@ -218,10 +232,10 @@ personalTerms.addEventListener("submit", event => {
   const {buyback, club:currentSeller} = availability;
   const seller = careerRosters[currentSeller]??marketExternalRoster(currentSeller,true);
   const needsDomesticRoster = Boolean(careerRosters[currentSeller]) || Boolean(seller?.length>=11);
-  const sellerIndex = seller ? seller.findIndex(entry =>
-    buyback ? entry.id === buyback.id : player.transfermarktId ? entry.transfermarktId === player.transfermarktId || valuationKey(entry.name) === valuationKey(player.name) : valuationKey(entry.name) === valuationKey(player.name)) : -1;
+  const sellerIndex=marketRosterPlayerIndex(seller,player,buyback);
   if (needsDomesticRoster && sellerIndex < 0) {
-    outcome.textContent = "This player is no longer available from that club.";
+    personalTerms.hidden=true;offer.hidden=true;counterButton.hidden=true;
+    outcome.textContent = "The player’s current roster record could not be confirmed at "+currentSeller+". No transfer fee has been charged.";
     return;
   }
 

@@ -270,23 +270,42 @@ function marketExternalRoster(club,create=false){
 }
 const marketCpuRoster=club=>careerRosters[marketCanonicalClub(club)]??marketExternalRoster(club)??[];
 function marketPlayerKey(player,club){return valuationClub(marketCanonicalClub(player.originalClub??club))+":"+valuationKey(player.name);}
+function transferComparisonKey(player,club){
+  return valuationClub(marketCanonicalClub(player.originalClub??club))+":"+transferNameKey(player.name);
+}
 function cpuMovesFor(player){
-  const key=marketPlayerKey(player,player.club);
-  const identity=player.transfermarktId??(String(player.id??"").startsWith("tm-")?String(player.id).slice(3):null);
-  const legacyKey=valuationClub(player.originalClub??player.club)+":"+valuationKey(player.name);
-  return transferMarketState.cpuMoves.filter(move=>move.key===key||move.key===legacyKey||(identity&&move.transfermarktId&&String(identity)===String(move.transfermarktId)));
+  const key=marketPlayerKey(player,player.club),legacyKey=valuationClub(player.originalClub??player.club)+":"+valuationKey(player.name);
+  const identity=transfermarktIdentity(player),source=key.split(":")[0],legacySource=legacyKey.split(":")[0];
+  return transferMarketState.cpuMoves.filter(move=>{
+    if(player.fictional||move.player?.fictional)return sameLoanPlayer(player,move.player);
+    if(identity){const otherId=move.transfermarktId!=null?String(move.transfermarktId):transfermarktIdentity(move.player);if(otherId)return identity===otherId;}
+    if(move.key===key||move.key===legacyKey)return !move.player||sameLoanPlayer(player,move.player);
+    // A legacy ESPN move may have no Transfermarkt ID and use an ASCII name.
+    // Only compare within the same original club; never infer a move from an
+    // ordinary matching name at a different club.
+    const moveKey=String(move.key??"");
+    return (moveKey.startsWith(source+":")||moveKey.startsWith(legacySource+":"))&&(/[ıİ]/.test(player.name)||/[ıİ]/.test(move.name??move.player?.name??""))&&sameLoanPlayer(player,move.player??{name:move.name,transfermarktId:move.transfermarktId});
+  });
 }
 function cpuCurrentMarketClub(player){return cpuMovesFor(player).at(-1)?.to;}
 function cpuPlayerMovedThisWindow(player){return Boolean(activeTransferWindow()&&cpuMovesFor(player).some(move=>move.windowKey===marketWindowKey()));}
 function cpuClubChanged(club){return transferMarketState.cpuMoves.some(m=>marketCanonicalClub(m.to)===marketCanonicalClub(club)||marketCanonicalClub(m.from)===marketCanonicalClub(club));}
 function syncCpuMarketRecords(){
-  const keys=new Set(marketPlayers.map(p=>marketPlayerKey(p,p.club))),ids=new Set(marketPlayers.map(p=>p.transfermarktId).filter(Boolean));
+  const byName=new Map(),ids=new Set();
+  const index=p=>{
+    const id=transfermarktIdentity(p);if(id&&!p.fictional)ids.add(id);
+    const key=transferComparisonKey(p,p.club);
+    if(!byName.has(key))byName.set(key,[]);
+    byName.get(key).push(p);
+  };
+  marketPlayers.forEach(index);
   for(const move of transferMarketState.cpuMoves){
     if(!move.player)continue;
     const player={...move.player,club:move.originalClub??move.from,league:marketClubLeague(move.originalClub??move.from)};
-    if(keys.has(move.key)||(player.transfermarktId&&ids.has(player.transfermarktId)))continue;
-    marketPlayers.push({...player,marketId:"cpu-"+encodeURIComponent(move.key),cpuOrigin:true});
-    keys.add(move.key);if(player.transfermarktId)ids.add(player.transfermarktId);
+    const id=transfermarktIdentity(player);
+    if((id&&!player.fictional&&ids.has(id))||(byName.get(transferComparisonKey(player,player.club))??[]).some(p=>sameLoanPlayer(p,player)))continue;
+    const card={...player,marketId:"cpu-"+encodeURIComponent(move.key),cpuOrigin:true};
+    marketPlayers.push(card);index(card);
   }
 }
 function marketValueMillions(player,club){
