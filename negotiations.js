@@ -129,8 +129,12 @@ offer.addEventListener("submit", event => {
   }
   const competition=cpuBidFloor(player,availability.club);renderNegotiationCompetition(player,availability.club);
   if(amount<competition){sellerCounter=Math.max(sellerCounter,competition);negotiation.bestOffer=Math.max(negotiation.bestOffer??0,amount);counterButton.hidden=false;outcome.textContent=availability.club+" has a competing offer of "+feeLabel(competition)+". Match or improve it to keep negotiating.";return;}
+  const replacement=managedReplacementAssessment(player,availability.club,true,{fee:amount,marketValue:fees.market});
+  if(!replacement.allowed&&!replacement.requiredFee){counterButton.hidden=true;outcome.textContent=availability.club+" will not release this player yet. "+replacement.reason+" Try again after they recruit cover.";return;}
+  const minimum=Math.max(terms.minimum,replacement.requiredFee??0);
+  if(sellerCounter&&replacement.requiredFee)sellerCounter=Math.max(sellerCounter,minimum);
   const previousCounter = sellerCounter;
-  const response = respondToTransferOffer(amount, terms.minimum, sellerCounter, negotiation.bestOffer,terms.guarded);
+  const response = respondToTransferOffer(amount, minimum, sellerCounter, negotiation.bestOffer,terms.guarded);
   if(response.refused){
     negotiation.bestOffer=response.bestOffer;counterButton.hidden=true;
     outcome.textContent=availability.club+" rejected the bid without a counter. They are reluctant to sell a key player to a major rival; a substantially stronger offer may reopen talks.";
@@ -143,18 +147,18 @@ offer.addEventListener("submit", event => {
     const decision = !previousCounter ? " countered at "
       : sellerCounter < previousCounter ? " lowered their counter to " : " held their counter at ";
     outcome.textContent = availability.club + decision + feeLabel(sellerCounter) + ". "
-      + (!previousCounter ? (terms.reasons[0] ?? "They want a fee closer to the player’s market value.") + " " : "")
+      + (!previousCounter ? (replacement.requiredFee?"The fee must give the club room to recruit a credible replacement.":(terms.reasons[0] ?? "They want a fee closer to the player’s market value.")) + " " : "")
       + (sellerCounter > Math.round(budget * 1e6) ? "Their counter is above your budget. " : "")
       + "You can make another offer.";
     return;
   }
 
-  const replacement=managedReplacementAssessment(player,availability.club,true);
-  if(!replacement.allowed){counterButton.hidden=true;outcome.textContent=availability.club+" will not release this player yet. "+replacement.reason+" Try again after they recruit cover.";return;}
-  showPersonalTerms(amount, availability);
+  // Rounding/previous counters must never bypass the new replacement floor.
+  if(!replacement.allowed){sellerCounter=Math.max(minimum,sellerCounter);counterButton.hidden=false;outcome.textContent=availability.club+" requires "+feeLabel(sellerCounter)+" to finance a replacement.";return;}
+  showPersonalTerms(amount, availability,replacement);
 });
 
-function showPersonalTerms(amount, availability) {
+function showPersonalTerms(amount, availability,replacement=null) {
   const {player} = negotiation;
   const profile = availability.buyback?.careerContract
     ? {...player, careerContract:availability.buyback.careerContract} : player;
@@ -168,7 +172,7 @@ function showPersonalTerms(amount, availability) {
   offer.hidden = true;
   counterButton.hidden = true;
   personalTerms.hidden = false;
-  outcome.textContent = amount ? "Transfer fee agreed at " + feeLabel(amount) + ". Agree personal terms to complete the signing."
+  outcome.textContent = amount ? "Transfer fee agreed at " + feeLabel(amount) + ". "+(replacement?.fundedSale?"The selling club plans to reinvest in a replacement. ":"")+"Agree personal terms to complete the signing."
     : "Agree personal terms to complete the free transfer.";
   showSigningExpiry();renderPersonalPreference();
   personalYears.focus();
@@ -203,8 +207,13 @@ personalTerms.addEventListener("submit", event => {
     return;
   }
   if(realisticTransfers()){const decision=managedIncomingPreference(player,availability.club,weeklyGbp,years);renderPersonalPreference();if(!decision.willing){outcome.textContent=player.name+" is not willing to agree to this move. "+decision.reason+". You can revise the personal terms or pursue another player.";return;}}
-  const replacement=managedReplacementAssessment(player,availability.club,true);
-  if(!replacement.allowed){personalTerms.hidden=true;offer.hidden=false;counterButton.hidden=true;outcome.textContent=availability.club+" no longer has sufficient cover. "+replacement.reason;return;}
+  const replacement=managedReplacementAssessment(player,availability.club,true,{fee:amount,marketValue:negotiation.fees?.market});
+  if(!replacement.allowed){
+    personalTerms.hidden=true;offer.hidden=false;counterButton.hidden=!replacement.requiredFee;
+    if(replacement.requiredFee){sellerCounter=Math.max(replacement.requiredFee,negotiation.terms?.minimum??0);outcome.textContent=availability.club+" now requires "+feeLabel(sellerCounter)+" to fund a replacement.";}
+    else outcome.textContent=availability.club+" no longer has sufficient cover. "+replacement.reason;
+    return;
+  }
   const careerContract = {expiry:newSigningExpiry(window, years), weeklyGbp};
   const {buyback, club:currentSeller} = availability;
   const seller = careerRosters[currentSeller]??marketExternalRoster(currentSeller,true);

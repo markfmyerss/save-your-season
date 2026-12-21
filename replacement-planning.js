@@ -112,10 +112,12 @@ function addReplacementNeed(club,player,target,stage,formation){
   // Multiple departures in a role raise the target, rather than creating
   // two promises which the same new player could appear to fulfil twice.
   existing.floor=Math.max(existing.floor,target.floor);existing.count=Math.max(existing.count,target.count);
+  if(target.fundedSale)existing.fundedSale=true;
   return existing;
  }
  if(stage==="before"&&currentReplacementNeeds(club).filter(n=>n.stage==="before").length>=2)return null;
  const record={id:++transferMarketState.replacementSequence,club,role:target.role,kind:target.kind,floor:target.floor,count:target.count,stage,formation,excludeSource:!!target.excludeSource,sourceName:player.name,sourceIdentity:fitnessIdentity(player,club),windowKey:key,date:marketToday(),status:"open"};
+ if(target.fundedSale)record.fundedSale=true;
  all.push(record);return record;
 }
 function noteReplacementInterest(ctx,player,assessment){
@@ -127,7 +129,7 @@ function recordReplacementDeparture(ctx,player,assessment){
  // A concluded departure supersedes a prior pre-sale intention.
  const identity=fitnessIdentity(player,ctx.club);
  for(const n of currentReplacementNeeds(ctx.club))if(n.stage==="before"&&n.sourceIdentity===identity)finishReplacementNeed(n,"superseded");
- return assessment.targets.map(t=>addReplacementNeed(ctx.club,player,t,"after",cpuRecruitmentPlan(ctx).formation)).filter(Boolean);
+ return assessment.targets.map(t=>addReplacementNeed(ctx.club,player,assessment.fundedSale?{...t,fundedSale:true}:t,"after",cpuRecruitmentPlan(ctx).formation)).filter(Boolean);
 }
 function replacementContractExpiry(row,club){
  const p=row?.player;if(!p)return null;
@@ -181,16 +183,54 @@ function replacementClubPriority(ctx){
 function refreshReplacementClub(club){
  if(club!==managedClub&&currentReplacementNeeds(club).length)cpuRecruitmentPlan(recruitmentContext(club));
 }
-function managedReplacementAssessment(player,club,register=false){
+// A sale can finance its replacement. This quote never credits hypothetical
+// proceeds to any budget; only the ordinary completed deal does that.
+function fundedReplacementQuote({window,daysLeft,marketValue,availableBudget,clubAverage,sellerHistory,buyerHistory,sellerStandard,buyerStandard,rivalry,seniorCount,keeperCount,defenders,midfielders,forwards,position,openVacancies,sameRole}){
+ if(window!=="summer"||daysLeft<7||rivalry==="major"||sameRole||openVacancies>=2)return null;
+ if(seniorCount<20||keeperCount<(position==="GK"?2:1)||defenders<3||midfielders<2||forwards<2)return null;
+ if(!Number.isFinite(marketValue)||marketValue<=0)return null;
+ const smaller=sellerHistory<=80&&(buyerHistory>=sellerHistory+6||buyerStandard>=sellerStandard+4);
+ const leading=sellerHistory>=86;
+ const ratio=(smaller?1.06:leading?1.28:1.16)+(daysLeft<14?.16:daysLeft<25?.06:0)+(rivalry==="regional"?.08:0);
+ // A normal club-standard replacement, not another player as expensive
+ // as the outgoing star. Existing uncommitted funds also count.
+ const replacementCost=Math.min(marketValue,Math.max(1500000,clubAverage*1e6*1.12));
+ return Math.ceil(Math.max(marketValue*ratio,replacementCost-Math.max(0,availableBudget)*1e6)/1000)*1000;
+}
+function managedFundedReplacement(ctx,player,assessment,group,offer){
+ if(assessment.allowed||!assessment.starter||!assessment.preTargets.length||!offer)return assessment;
+ const pending=new Set(pendingCpuBidGroups().filter(g=>g.from===ctx.club&&g.id!==group?.id).map(g=>g.identity));
+ const remaining=ctx.roster.filter(p=>p!==player&&!pending.has(fitnessIdentity(p,ctx.club)));
+ const counts=position=>remaining.filter(p=>p.position===position).length;
+ const outstanding=currentReplacementNeeds(ctx.club).filter(n=>n.fundedSale&&n.stage==="after"&&n.kind==="starter");
+ const buyer=preferenceClubContext(managedClub);
+ const daysLeft=Math.max(0,Math.round((Date.parse(cpuBidClosing())-Date.parse(marketToday()))/86400000));
+ const requiredFee=fundedReplacementQuote({window:activeTransferWindow(),daysLeft,marketValue:offer.marketValue,
+  availableBudget:unreservedRecruitBudget(ctx.club,group?.id),clubAverage:ctx.average,
+  sellerHistory:historicalClubStature(ctx.club,ctx.standard),buyerHistory:historicalClubStature(managedClub,buyer.standard),
+  sellerStandard:ctx.standard,buyerStandard:buyer.standard,rivalry:transferRivalry(ctx.club,managedClub),
+  seniorCount:remaining.length,keeperCount:counts("GK"),defenders:counts("DEF"),midfielders:counts("MID"),forwards:counts("FWD"),
+  position:player.position,openVacancies:outstanding.length,sameRole:outstanding.some(n=>assessment.targets.some(t=>t.role===n.role))});
+ if(!requiredFee)return assessment;
+ const allowed=offer.fee>=requiredFee;
+ return {...assessment,allowed,requiredFee,fundedSale:allowed,
+  reason:"The club is prepared to sell and use the proceeds to recruit a replacement.",
+  // The new cover should match the club's actual level, not the unique
+  // departing star. Keep a credible first-team replacement target.
+  targets:assessment.targets.map(t=>({...t,floor:Math.min(t.floor,Math.round(ctx.standard-(t.kind==="starter"?3:ctx.standard>=83?5:7)))}))};
+}
+function managedReplacementAssessment(player,club,register=false,offer=null){
  if(!realisticTransfers()||club===freeAgentClub.name)return {allowed:true};
  const roster=marketCpuRoster(club);
  // Partial/untracked external rosters are not reliable enough to invent
  // a hard refusal. Tracked active clubs always have authoritative squads.
  if(roster.length<15)return {allowed:true};
  const p=roster.find(r=>sameLoanPlayer(r,player));if(!p)return {allowed:true};
- const ctx=recruitmentContext(club),group=activeCpuBidForPlayer(player,club),assessment=replacementAssessment(ctx,p,group?.id);
+ const ctx=recruitmentContext(club),group=activeCpuBidForPlayer(player,club);
+ let assessment=replacementAssessment(ctx,p,group?.id);
  if(roster.length<=18){assessment.allowed=false;assessment.reason="The club needs sufficient senior squad depth before another departure.";}
- if(register&&!assessment.allowed)noteReplacementInterest(ctx,p,assessment);
+ else assessment=managedFundedReplacement(ctx,p,assessment,group,offer);
+ if(register&&!assessment.allowed&&!assessment.requiredFee)noteReplacementInterest(ctx,p,assessment);
  return {ctx,player:p,...assessment};
 }
 function managedReplacementDeparture(info){
@@ -201,12 +241,19 @@ function managedReplacementDeparture(info){
  return ()=>{transferMarketState.replacementNeeds=before;transferMarketState.replacementSequence=sequence;};
 }
 
+function fundedReplacementIds(ctx){
+ const needs=new Set(currentReplacementNeeds(ctx.club).filter(n=>n.fundedSale&&n.stage==="after").map(n=>n.id));
+ if(!needs.size)return new Set();
+ return new Set(cpuRecruitmentPlan(ctx).slots.filter(s=>s.replacement&&needs.has(s.replacement.id)).map(s=>s.replacement.id));
+}
 function replacementBudgetAllows(ctx,fit,fee){
   // Keep a modest portion of current, uncommitted funds available for an
   // outstanding first-team hole. No projected outgoing fee is spendable.
+  const funded=fundedReplacementIds(ctx);
+  if(funded.size&&ctx.roster.length>=29&&!funded.has(fit.replacementId))return false;
   if(fit.replacementId||!currentReplacementNeeds(ctx.club).some(n=>n.stage==="after"&&n.kind==="starter"))return true;
   const urgent=cpuRecruitmentPlan(ctx).slots.some(s=>s.replacement?.stage==="after"&&s.replacement.kind==="starter");
-  return !urgent||fee<=ctx.budget*.82+1e-7;
+  return !urgent||fee<=ctx.budget*(funded.size?.50:.82)+1e-7;
 }
 function managedOfferReplacementFit(player,ctx,fit){
  if(!currentReplacementNeeds(ctx.club).length)return null;

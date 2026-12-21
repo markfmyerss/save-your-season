@@ -510,7 +510,9 @@ function runCpuTransfer(contexts,date,global=false,summerBatch=false){
     for(const deal of outgoingDeals)if(deal.kind==="sale"&&(deal.year??2026)===marketWindowYear()&&deal.window==="summer")activePurchases.set(marketCanonicalClub(deal.club),(activePurchases.get(marketCanonicalClub(deal.club))??0)+1);
   }
   if(summerBatch)for(const g of pendingGroups)for(const b of g.bids)if(b.status==="pending")activePurchases.set(b.club,(activePurchases.get(b.club)??0)+1);
-  const buyers=domestic.map(c=>({...c,budget:Math.max(0,c.budget-reserved(c.club)),pendingBidCount:pendingCpuBidsForClub(c.club),replacementPriority:replacementClubPriority(c)})).sort((a,b)=>{
+  const buyers=domestic.map(c=>({...c,budget:Math.max(0,c.budget-reserved(c.club)),pendingBidCount:pendingCpuBidsForClub(c.club),replacementPriority:replacementClubPriority(c),fundedTargets:fundedReplacementIds(c)})).sort((a,b)=>{
+    const funded=Number(b.fundedTargets.size>0)-Number(a.fundedTargets.size>0);
+    if(funded)return funded;
     const activity=summerBatch?(activePurchases.get(a.club)??0)-(activePurchases.get(b.club)??0):0;
     if(activity&&Math.abs(activity)>1)return activity;
     const urgency=(b.replacementPriority??0)-(a.replacementPriority??0);
@@ -532,7 +534,8 @@ function runCpuTransfer(contexts,date,global=false,summerBatch=false){
       if(seller.club===ctx.club||global&&(standings.has(seller.club)&&standings.has(ctx.club)))continue;
       for(const record of candidates){const candidate=cpuBidCandidate(record.player,record,seller,ctx,date,global);if(candidate)choices.push(candidate);}
     }
-    choices.sort((a,b)=>(b.fit.score+(b.fit.strategy==="First-team upgrade"?.035:0))-(a.fit.score+(a.fit.strategy==="First-team upgrade"?.035:0)));
+    const score=c=>c.fit.score+(c.fit.strategy==="First-team upgrade"?.035:0)+(ctx.fundedTargets.has(c.fit.replacementId)?.45:0);
+    choices.sort((a,b)=>score(b)-score(a));
     const choice=choices[0];if(!choice)continue;
     const group=createCpuBidGroup(choice,buyers,date,global);
     if(group.bids.length===1){if(commitCpuBid(group,group.bids[0],choice.player,choice.fit,date)){pruneCpuBidGroups();return {buyer:ctx.club,seller:choice.seller.club,completed:true};}closeCpuBidGroup(group,"withdrawn");continue;}
