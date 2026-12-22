@@ -16,6 +16,20 @@ const aliases = {
 // https://www.premierleague.com/en/clubs/9/stats
 const verifiedFinals = new Map([
   ["125", ["2026-12-01", "Coventry City", "Ipswich Town", 2, 0]],
+  // Matchweek 16 — official Premier League match results, December 19–20;
+  // December 21 Chelsea/Villa final independently confirmed by Reuters/AP.
+  // https://www.premierleague.com/en/matches/premier-league/2026-27?cl=15&co=1
+  // https://www.reuters.com/sports/soccer/alysson-brace-gives-emerys-10-man-villa-early-christmas-present-chelsea-2026-12-21/
+  ["151", ["2026-12-20", "Arsenal", "Manchester United", 3, 2]],
+  ["152", ["2026-12-19", "AFC Bournemouth", "Coventry City", 1, 1]],
+  ["153", ["2026-12-19", "Brentford", "Newcastle United", 1, 4]],
+  ["154", ["2026-12-20", "Brighton & Hove Albion", "Ipswich Town", 4, 0]],
+  ["155", ["2026-12-21", "Chelsea", "Aston Villa", 0, 2]],
+  ["156", ["2026-12-19", "Leeds United", "Fulham", 3, 0]],
+  ["157", ["2026-12-19", "Liverpool", "Tottenham Hotspur", 2, 1]],
+  ["158", ["2026-12-19", "Manchester City", "Hull City", 2, 1]],
+  ["159", ["2026-12-20", "Nottingham Forest", "Everton", 2, 1]],
+  ["160", ["2026-12-20", "Sunderland", "Crystal Palace", 2, 2]],
 ]);
 const londonDate = new Intl.DateTimeFormat("en-CA", {
   timeZone: "Europe/London", year: "numeric", month: "2-digit", day: "2-digit",

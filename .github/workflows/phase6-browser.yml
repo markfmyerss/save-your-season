@@ -1,0 +1,43 @@
+name: Phase 6H-2 browser acceptance (test branch only)
+on:
+  push:
+    branches: [phase6h2-browser-checks]
+permissions:
+  contents: read
+jobs:
+  chrome-acceptance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Prepare disposable baseline and candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          root="$RUNNER_TEMP/phase6-browser"
+          mkdir -p "$root/baseline" "$root/candidate"
+          git archive ffa9c598706f1b90afc6cc5f529445c55b1a6c9a | tar -x -C "$root/baseline"
+          git archive HEAD | tar -x -C "$root/candidate"
+          curl --fail --silent --show-error --location --retry 3 --max-time 90 \
+            https://raw.githubusercontent.com/oladeeayo/pl-catalogue/main/data/2026-27/players.csv \
+            -o "$root/public-market-fixture.csv"
+          test -s "$root/public-market-fixture.csv"
+          echo "PHASE6_TEST_ROOT=$root" >> "$GITHUB_ENV"
+      - name: Native browser acceptance
+        shell: bash
+        run: |
+          set -euo pipefail
+          export CHROME="$(command -v google-chrome || command -v google-chrome-stable || command -v chromium)"
+          "$CHROME" --version
+          node .github/ci/check-phase6h2-browser.cjs "$PHASE6_TEST_ROOT"
+      - name: Upload browser results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase6h2-browser-results
+          path: ${{ runner.temp }}/phase6-browser/browser-results/
+          if-no-files-found: ignore
+          retention-days: 7

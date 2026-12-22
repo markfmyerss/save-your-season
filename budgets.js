@@ -7,23 +7,25 @@ const budgetFormat = new Intl.NumberFormat("en-GB", {maximumFractionDigits:2});
 const budgetLabel = amount => careerCurrencySymbol + budgetFormat.format(careerMoney(amount)) + "m";
 
 const averageSpending = amounts => amounts.reduce((total, amount) => total + amount, 0) / amounts.length;
-const promotedJanuaryAverage = isLaLigaCareer
+const promotedJanuaryAverage = isSecondTierCareer?.5:isContinentalCareer?3*poundsPerEuro:isLaLigaCareer
   ? averageSpending(laLigaCareerData.promotedJanuaryEurMillions) * poundsPerEuro
   : averageSpending(promotedJanuarySpending);
-function clubBudget(history, position = history.priorPosition, summerBalance = history.summerBalanceEurMillions * poundsPerEuro, simulated = false) {
+function clubBudget(history, position = history.priorPosition, summerBalance = history.summerBalanceEurMillions * poundsPerEuro, simulated = false, leagueId=careerLeagueId) {
+  const definition=worldLeagueDefinition(leagueId),lower=worldSecondTier(leagueId);
+  const januaryFloor=lower?.5:leagueId==="la-liga"?averageSpending(laLigaCareerData.promotedJanuaryEurMillions)*poundsPerEuro:leagueId==="premier-league"?averageSpending(promotedJanuarySpending):3*poundsPerEuro;
   const fcSummer = Math.round(history.summerEurMillions * poundsPerEuro);
-  const januaryAverage = history.january.length ? averageSpending(history.january) : promotedJanuaryAverage;
-  const historicalJanuary = Math.round(Math.max(promotedJanuaryAverage, 0.7 * januaryAverage + 0.06 * fcSummer));
+  const januaryAverage = history.january.length ? averageSpending(history.january) : januaryFloor;
+  const historicalJanuary = Math.round(Math.max(januaryFloor, 0.7 * januaryAverage + 0.06 * fcSummer));
   const trialAnnual = 0.12 * history.squadValueGbpMillions;
-  const summerFinishFactor = simulated ? 1.15 - 0.30 * (position - 1) / 19 : 1;
+  const summerFinishFactor = simulated ? 1.15 - 0.30 * (position - 1) / (definition.clubCount-1) : 1;
   const trialSummer = 0.75 * trialAnnual * summerFinishFactor;
-  const trialJanuary = 0.25 * trialAnnual * (position <= 3 || position >= 17 ? 1.25 : 0.75);
+  const trialJanuary = 0.25 * trialAnnual * (position <= 3 || position >= definition.clubCount-3 ? 1.25 : 0.75);
   const januaryBase = 0.7 * historicalJanuary + 0.3 * trialJanuary;
   // Net spend reduces January room. Keep the lower bound playable and
   // limit how much of a summer sales surplus carries into January.
   const adjusted = Math.max(januaryBase * 0.5, Math.min(januaryBase * 1.25, januaryBase + 0.1 * summerBalance));
   return {
-    january:Math.round(Math.max(5, adjusted)),
+    january:Math.round(Math.max(lower?.5:5, adjusted)),
     summer:Math.round(0.75 * fcSummer + 0.25 * trialSummer),
     summerBalance,
     ...(simulated ? {position} : {}),
@@ -33,8 +35,9 @@ function clubBudget(history, position = history.priorPosition, summerBalance = h
 const clubBudgets = new Map(Object.entries(careerBudgetHistory).map(([club, history]) => [club, clubBudget(history)]));
 
 function calculateFollowOnBudgets(finalTable, includeLegacySales = false, promoted = [], relegated = [], sourceYear=seasonYear) {
+  if(seasonOpening?.destinationPriorTable)return calculateMembershipBudgets(seasonTable.map(r=>r[0]),careerLeagueId,seasonOpening.destinationPriorTable,sourceYear);
   const ranked = finalTable.filter(([club]) => !relegated.includes(club));
-  if (!isLaLigaCareer) ranked.sort((a, b) =>
+  if (isPremierCareer) ranked.sort((a, b) =>
     b[7] - a[7] || (b[5] - b[6]) - (a[5] - a[6]) || b[5] - a[5] || a[0].localeCompare(b[0]));
   const clubs = [...ranked.map(([club]) => club), ...promoted];
   const balances = new Map(clubs.map(club => [club, 0]));
@@ -54,6 +57,28 @@ function calculateFollowOnBudgets(finalTable, includeLegacySales = false, promot
   return clubs.map((club, index) => [
     club, clubBudget(careerBudgetHistory[club] ?? (isLaLigaCareer ? laLigaPromotionBudgetHistory[club] : promotionSpendingHistory[club]), index + 1, balances.get(club), true),
   ]);
+}
+
+// The upcoming division sets the next club allocation. The current live
+// summer wallet stays unchanged until the deadline, with deals carried once.
+function calculateMembershipBudgets(clubs,id,priorRows,sourceYear){
+  const def=worldLeagueDefinition(id),lower=worldSecondTier(id),original=runtimeLeagueProviders[id].budgetHistory();
+  const balances=new Map(clubs.map(c=>[c,0]));
+  const record=(buyer,seller,fee)=>{if(balances.has(buyer))balances.set(buyer,balances.get(buyer)-fee);if(balances.has(seller))balances.set(seller,balances.get(seller)+fee);};
+  for(const d of negotiatedSignings.values())if(d.window==="summer"&&d.year===sourceYear)record(managedClub,d.sellerClub??d.player.club,d.fee/1e6);
+  for(const d of outgoingDeals)if(d.kind==="sale"&&d.window==="summer"&&(d.year===sourceYear||sourceYear===2026&&d.year==null))record(d.club,managedClub,d.fee);
+  for(const move of transferMarketState.cpuMoves)if(move.windowKey===sourceYear+":summer")record(move.to,move.from,move.fee);
+  return clubs.map(club=>{
+    const prior=priorRows.findIndex(r=>r[0]===club),position=prior>=0?Math.min(def.clubCount,prior+1):lower?3:def.clubCount-3;
+    const existing=original[club];
+    let inputs=existing;
+    if(!inputs){
+      const players=club===managedClub?managedPlayers():marketCpuRoster(club);
+      const value=Math.max(lower?3:12,players.reduce((n,p)=>n+marketValueMillions(p,club),0));
+      inputs={summerEurMillions:Math.max(lower?1:5,value*(lower?.08:.11)/poundsPerEuro),summerBalanceEurMillions:0,january:[Math.max(lower?.5:3,value*(lower?.025:.035))],squadValueGbpMillions:value,priorPosition:position};
+    }
+    return [club,clubBudget(inputs,position,balances.get(club),true,id)];
+  });
 }
 
 function currentClubBudgets() {
@@ -82,7 +107,7 @@ function renderBudgetSettings() {
 }
 
 budgetMode.addEventListener("change", renderBudgetSettings);
-budgetForm.addEventListener("submit", event => {
+budgetForm.addEventListener("submit", async event => {
   event.preventDefault();
   if (careerComplete() || (!atEnd&&activeTransferWindow()==="summer") || signed || outgoingDeals.length > 0) return;
   if (budgetMode.value === "custom") {
@@ -98,10 +123,10 @@ budgetForm.addEventListener("submit", event => {
     budgetPlan = realisticPlan();
   }
   budget = budgetPlan[atEnd ? "summer" : "january"];
-  autosaveCareerChange();
+  const saved=await autosaveCareerChange();
   showDate();
   renderBudgetSettings();
-  budgetMessage.textContent = "Budget settings applied.";
+  budgetMessage.textContent = saved?"Budget settings applied.":"Budget settings applied for this tab; career not saved.";
 });
 
 const budgetColumns = [...document.querySelectorAll("[data-budget-sort]")];

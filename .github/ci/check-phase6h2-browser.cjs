@@ -1,0 +1,51 @@
+// Chromium acceptance on a fresh ephemeral profile and loopback origin.
+const assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path"),withPreview=require("./with-phase6h2-preview.cjs");
+const preload=`{const f=globalThis.fetch;globalThis.fetch=function(url,options){return f.call(this,String(url)==='https://raw.githubusercontent.com/oladeeayo/pl-catalogue/main/data/2026-27/players.csv'?'/public-market-fixture.csv':url,options);};}`;
+const ready=`typeof careerBootPromise!=="undefined"&&await careerBootPromise&&typeof storeSeason==="function"`;
+const id="ca7d420c-fde5-4f82-be32-0000000062a0",candidate="/candidate/career.html?save="+id,baseline="/baseline/career.html?save="+id+"&club=Arsenal";
+withPreview(async({root,origin,navigate,evaluate,until,command,delay})=>{
+ const out=path.join(root,"browser-results");fs.mkdirSync(out,{recursive:true});const results={cases:[]};const write=()=>fs.writeFileSync(path.join(out,"browser-check.json"),JSON.stringify(results,null,2));const pass=(label,data={})=>{results.cases.push({label,...data});write();console.log(label);};
+ const shot=async name=>{const s=await command("Page.captureScreenshot",{format:"png",fromSurface:true,captureBeyondViewport:false});fs.writeFileSync(path.join(out,name+".png"),Buffer.from(s.data,"base64"))};
+ const display=async(w,h,mobile)=>command("Emulation.setDeviceMetricsOverride",{width:w,height:h,deviceScaleFactor:1,mobile});
+ const boot=`(async()=>${ready})()`;
+ await navigate(baseline,"typeof storeSeason==='function'&&document.getElementById('managed-club-name')?.innerText==='Arsenal'");
+ const state=await evaluate(`(()=>{reconcileSavedLineupForRosterChange();while(!active&&!atEnd)advanceSeason();while(active.minute<20)advanceSeason();if(!storeSeason())throw Error("legacy save failed");const raw=localStorage.getItem(seasonSaveKey);localStorage.setItem("phase6h2-trial:season:"+careerId,raw);localStorage.setItem("phase6h2-trial:shortlist:v1:save:"+careerId,'["browser-target"]');return {minute:active.minute,score:matchScore(active),budget,players:JSON.stringify(snapshot.players.map(p=>[p.id,p.currentClubId])),raw};})()`);
+ await navigate(candidate,boot);await evaluate("loadScoutingData()");await until("!careerWriteInFlight");
+ const current=await evaluate(`({minute:active.minute,score:matchScore(active),budget,players:JSON.stringify(snapshot.players.map(p=>[p.id,p.currentClubId])),shortlist:shortlist.has("browser-target"),source:localStorage.getItem(seasonSaveKey),production:localStorage.getItem("pl-transfer-simulator:season:"+careerId),raw:(await getCareerRecord(careerId)).raw})`.replace(/^\(/,"(async()=>(").replace(/\)$/,"))()"));
+ assert.equal(current.minute,state.minute);assert.equal(current.score,state.score);assert.equal(current.budget,state.budget);assert.equal(current.players,state.players);assert(current.shortlist);assert.equal(current.source,null);assert.equal(current.production,state.raw);
+ pass("Live baseline active match migration, exact roster, score, funds and shortlist; production key untouched");
+ assert(await evaluate("storeSeason()"));await shot("desktop-calendar");
+ const summary=await evaluate(`(async()=>{const x=await getCareerRecord(careerId);return {revision:x.revision,raw:x.raw,shortlist:x.shortlist}})()`);
+ // An independent browser tab shares this origin and IndexedDB but has its own runtime and revision.
+ const {targetId}=await command("Target.createTarget",{url:"about:blank"});
+ const {sessionId:second}=await command("Target.attachToTarget",{targetId,flatten:true});
+ const ev2=async expression=>{const r=await command("Runtime.evaluate",{expression,returnByValue:true,awaitPromise:true},second);if(r.exceptionDetails)throw Error(r.exceptionDetails.exception?.description??r.exceptionDetails.text);return r.result.value;};
+ await command("Page.enable",{},second);await command("Page.addScriptToEvaluateOnNewDocument",{source:preload},second);
+ await command("Page.navigate",{url:origin+candidate},second);
+ for(let i=0;i<600;i++){try{if(await ev2(boot))break;}catch{}if(i===599)throw Error("Second tab boot timed out");await delay(100);}
+ const previous=await ev2("lastStoredRevision");assert.equal(previous,summary.revision);
+ assert(await evaluate("storeSeason()"));assert.equal(await ev2("storeSeason()"),false);assert(await ev2("blockedSeasonSave"));pass("Native independent-tab revision conflict rejected");
+ await command("Target.closeTarget",{targetId});
+ // Native transaction failure after a payload write, before index update.
+ const abort=await evaluate(`(async()=>{const before=await getCareerRecord(careerId),put=IDBObjectStore.prototype.put;IDBObjectStore.prototype.put=function(value){if(this.name==="careers")throw new DOMException("Injected quota failure","QuotaExceededError");return put.call(this,value);};let saved;try{saved=await storeSeason();}finally{IDBObjectStore.prototype.put=put;}const after=await getCareerRecord(careerId);return {saved,old:before.revision===after.revision&&before.raw===after.raw,alert:!document.getElementById("career-save-alert").hidden,retry:!document.getElementById("career-retry-save").hidden,recovery:!document.getElementById("career-recovery-export").hidden};})()`);
+ assert.deepEqual(abort,{saved:false,old:true,alert:true,retry:true,recovery:true});await shot("desktop-save-error");assert(await evaluate("storeSeason()"));pass("Actual IndexedDB transaction abort rolls back payload and index; retry recovers");
+ const delayed=await evaluate(`(async()=>{const original=commitCareerRecord;let finish;commitCareerRecord=async(...a)=>{await new Promise(r=>finish=r);return original(...a)};const before=lastStoredRevision,promise=storeSeason(),during=Boolean(careerWriteInFlight),status=seasonSaveStatus.textContent;const duplicate=await storeSeason();finish();const saved=await promise;commitCareerRecord=original;return {during,status,duplicate,saved,advanced:before!==lastStoredRevision};})()`);
+ assert.equal(delayed.during,true);assert.equal(delayed.duplicate,false);assert.equal(delayed.saved,true);assert(delayed.advanced);assert(delayed.status.includes("Saving"));pass("Delayed write blocks double save until committed",delayed);
+ for(const league of ["premier-league","la-liga","bundesliga","serie-a","ligue-1","championship","segunda-division"]){
+  await evaluate(`location.hash="#table/background/"+${JSON.stringify(league)}+"/2026"`);
+  await until(`!document.querySelector("#view-table").hidden&&worldBrowseState.league===${JSON.stringify(league)}&&document.querySelector("#world-fixture-list").children.length>0`);
+  assert(await evaluate('document.querySelector("#world-fixture-club").options.length>10'));
+ }
+ pass("Seven world routes render");
+ await display(390,844,true);await shot("mobile-world");
+ const width=await evaluate("({viewport:innerWidth,scroll:document.documentElement.scrollWidth})");assert(width.scroll<=width.viewport+1,JSON.stringify(width));pass("Mobile world route geometry",width);
+ await evaluate('location.hash="#club-hub"');await until('!document.getElementById("view-club-hub").hidden');await shot("mobile-hub");assert(await evaluate("document.documentElement.scrollWidth<=innerWidth+1"));
+ await display(1280,940,false);
+ const big=await evaluate(`(async()=>{const base=JSON.parse((await getCareerRecord(careerId)).raw);const padding="x".repeat(12*1024*1024);const raw=JSON.stringify({...base,auditPadding:padding}),meta=careerMetadata(parseSeasonSave(raw));const cases=[];for(let i=1;i<=3;i++){const key=crypto.randomUUID(),t=performance.now(),record=await commitCareerRecord(key,null,raw,[],meta);const done=performance.now();const read=await getCareerRecord(key);if(read.raw!==raw)throw Error("large raw mismatch");cases.push({chars:raw.length,commitMs:done-t,readMs:performance.now()-done,revision:record.revision});}return cases;})()`);
+ assert.equal(big.length,3);pass("Three 12 MiB size-probe records on native IndexedDB (synthetic padding, not 14 seasons)",{records:big});
+ // My Saves import to a fresh UUID, export action and deletion invalidation.
+ await navigate("/candidate/index.html#my-saves","typeof readCareers==='function'&&document.getElementById('saves-dialog').open");
+ const imported=await evaluate(`(async()=>{const before=await listCareerRecords(),source=await getCareerRecord(${JSON.stringify(id)});const file=new File([JSON.stringify({format:"save-your-season-career",version:1,save:JSON.parse(source.raw),shortlist:source.shortlist})],"test.json",{type:"application/json"});await importCareerFile(file);const after=await listCareerRecords(),added=after.find(r=>!before.some(x=>x.id===r.id));const restored=await getCareerRecord(added.id);return {id:added.id,revision:added.revision,same:JSON.stringify(JSON.parse(restored.raw))===JSON.stringify(JSON.parse(source.raw)),list:JSON.stringify(restored.shortlist)===JSON.stringify(source.shortlist)};})()`);
+ assert(imported.same&&imported.list);await shot("desktop-my-saves");
+ const removed=await evaluate(`(async()=>{const rec=await getCareerRecord(${JSON.stringify(imported.id)});await removeCareerRecord(rec.id,rec.revision);let blocked=false;try{await commitCareerRecord(rec.id,rec.revision,rec.raw,rec.shortlist,rec)}catch(e){blocked=e.name==="CareerConflictError"}return blocked&&await getCareerRecord(rec.id)===null})()`);assert(removed);pass("Portable import fresh identity and stale deleted write rejected");results.complete=true;write();
+},{preload}).catch(error=>{console.error(error);process.exitCode=1;});

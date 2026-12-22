@@ -40,7 +40,8 @@ function rankLaLiga(rows, matches, overallOrder) {
   return [...groups.values()].flatMap(resolveTie);
 }
 
-function winterTransferWindow(year, laLiga) {
+function winterTransferWindow(year, laLiga, id) {
+  if(id==="serie-a")return {opening:year+"-12-28",closing:(year+1)+"-02-01"};
   // La Liga's 2026/27 dates are confirmed. The same dates are used for the simulated 2027/28 season.
   const day = laLiga ? "02" : "01";
   return {opening:(year + 1) + "-01-" + day, closing:(year + 1) + "-02-" + day};

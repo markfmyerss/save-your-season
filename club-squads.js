@@ -3,12 +3,13 @@
 let inspectedClub=null;
 function otherSquadClubs(){
   return [...new Set([...standings.keys(),...Object.keys(careerRosters),...Object.keys(leagueRosters),
-    ...historicalPromotionClubs,...Object.keys(europeanClubData),...europeanClubs.keys(),
+    ...Object.keys(secondTierRosters),...Object.keys(boundaryRosters),...careerWorldMembership.keys(),...historicalPromotionClubs,...Object.keys(europeanClubData),...europeanClubs.keys(),
     ...Object.keys(transferMarketState.externalRosters)].map(marketCanonicalClub))]
     .filter(club=>club!==managedClub&&marketCpuRoster(club).length)
     .sort((a,b)=>a.localeCompare(b,"en-GB"));
 }
 function otherSquadLeague(club){
+  const membership=worldClubLeagueName(club);if(membership)return membership;
   if(standings.has(club))return careerLeagueName;
   if(relegatedClubs.includes(club))return careerSecondTier;
   if(Object.hasOwn(leagueRosters,club))return premierLeagueName;
@@ -41,7 +42,7 @@ function otherSquadProfile(player,profiles){
   const record=(transfermarktIdentity(player)&&profiles.get("tm:"+transfermarktIdentity(player)))??profiles.get(transferNameKey(player.name));
   return record&&sameLoanPlayer(player,record)?record:null;
 }
-function renderOtherSquads(requested){
+function renderOtherSquads(requested,origin=null){
   const clubs=otherSquadClubs(),select=document.querySelector("#other-squad-club");
   const club=clubs.includes(requested)?requested:clubs.includes(inspectedClub)?inspectedClub:clubs.find(c=>standings.has(c))??clubs[0];
   inspectedClub=club??null;
@@ -54,6 +55,10 @@ function renderOtherSquads(requested){
   select.disabled=!club;select.value=club??"";
   const heading=document.querySelector("#other-squad-identity"),body=document.querySelector("#other-squad-rows"),status=document.querySelector("#other-squad-status");
   heading.hidden=!club;if(!club){body.replaceChildren();status.textContent="No other club rosters are available.";return;}
+  const actual=careerWorldMembership.get(club),back=document.querySelector("#other-squad-world-back"),leagueLink=document.querySelector("#other-squad-league-link");
+  back.href=worldReturnPath(origin)??"#table/background";leagueLink.hidden=!actual;if(actual)leagueLink.href=worldPath(actual,seasonYear);
+  const history=worldClubHistory(club),historySection=document.querySelector("#other-squad-history");historySection.hidden=!history.length;
+  document.querySelector("#other-squad-history-list").replaceChildren(...history.map(h=>{const li=document.createElement("li"),a=worldBrowseLink(careerSeasonLabel(h.year)+" · "+worldLeagueDefinition(h.id).name,worldPath(h.id,h.year));li.append(a,document.createTextNode(" #"+h.rank+" · "+h.points+" pts"+(h.current?" · current":" · final")));return li;}));
   const roster=otherSquadRoster(club),profiles=otherSquadProfileRecords(club);
   heading.removeAttribute("style");tlClubStyle(heading,club,"--other-kit");
   heading.replaceChildren(tlCrest(club),tlElement("div","other-squad-name"));
@@ -79,7 +84,7 @@ function renderOtherSquads(requested){
     }
     const row=document.createElement("tr");
     const name=document.createElement("th");name.scope="row";
-    if(profile){const link=document.createElement("a");link.href="#player/"+profile.marketId+"/clubs/"+encodeURIComponent(club);link.textContent=player.name;name.append(link);}else name.textContent=player.name;
+    if(profile){const link=document.createElement("a");link.href="#player/"+profile.marketId+"/clubs/"+encodeURIComponent(club)+(worldReturnPath(origin)?"/"+encodeURIComponent(origin):"");link.textContent=player.name;name.append(link);}else name.textContent=player.name;
     row.append(name);
     for(const text of [specificPositions[primaryPosition(player,club)]?.[0]??positions[player.position]??"—",age??"—",ovr,value?number.format(careerMoney(value*poundsPerEuro)):"—"]){
       const cell=row.insertCell();cell.textContent=text;
@@ -88,4 +93,4 @@ function renderOtherSquads(requested){
   }
   body.replaceChildren(...nodes);
 }
-document.querySelector("#other-squad-club").addEventListener("change",event=>{location.hash=otherSquadRoute(event.target.value);});
+document.querySelector("#other-squad-club").addEventListener("change",event=>{location.hash=otherSquadRoute(event.target.value)+(worldReturnPath(worldDecode(location.hash.split("/")[3]))?"/"+location.hash.split("/")[3]:"");});

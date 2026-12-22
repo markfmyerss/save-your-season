@@ -166,3 +166,71 @@ function unpackCareerSaveSections(save){
   if(declared>archivePackingLimit*2)throw Error("Career exceeds the supported decoded size");
   return {...save,...Object.fromEntries(careerSectionKeys.filter(key=>Object.hasOwn(save,key)).map(key=>[key,unpackCareerSection(key,save[key])]))};
 }
+
+// V7 writes completed seasons independently instead of compressing one growing
+// recursive history. Legacy recursive lz1/lz2 records remain readable.
+const careerArchiveChunksCodec="history-chunks-v1";
+const careerArchiveYearCache=new WeakMap();
+const careerHistoryChunkLimit=20;
+const careerDecodedHistoryLimit=256*1024*1024;
+function packCareerArchiveYears(archive){
+  if(!archive)return undefined;
+  const chunks=[], seen=new Set();
+  for(let node=archive;node;node=node.prior){
+    if(chunks.length>=careerHistoryChunkLimit||seen.has(node)||!Number.isInteger(node.year))throw Error("Invalid career archive chain");
+    seen.add(node);
+    let packed=careerArchiveYearCache.get(node);
+    if(!packed){
+      const {prior,...year}=node,bytes=new TextEncoder().encode(JSON.stringify(year));
+      if(bytes.length>archivePackingLimit)throw Error("Completed season exceeds the supported size");
+      packed=packCareerData(archivePackingVersion,bytes);
+      careerArchiveYearCache.set(node,packed);
+    }
+    chunks.push(packed);
+  }
+  const stored={codec:careerArchiveChunksCodec,chunks};
+  validateHistoryChunks(chunks,careerHistoryChunkLimit);
+  return stored;
+}
+function validateHistoryChunks(chunks,max){
+  if(!Array.isArray(chunks)||chunks.length>max||chunks.some(c=>!c||!Number.isInteger(c.size)||c.size<0||c.size>archivePackingLimit||typeof c.data!=="string"||c.data.length>archivePackingLimit*2)||chunks.reduce((n,c)=>n+c.size,0)>careerDecodedHistoryLimit)throw Error("Invalid career history chunks");
+}
+function unpackCareerArchiveYears(record){
+  if(record?.codec!==careerArchiveChunksCodec)return unpackCareerArchive(record);
+  validateHistoryChunks(record.chunks,careerHistoryChunkLimit);
+  let prior,yearAfter=Infinity;const years=[];
+  for(const chunk of record.chunks){
+    if(chunk.codec!==archivePackingVersion)throw Error("Unsupported archive chunk");
+    const year=JSON.parse(unpackCareerData(chunk,legacyArchivePackingVersion));
+    if(!year||!Number.isInteger(year.year)||year.year>=yearAfter||!Array.isArray(year.matches)||Object.hasOwn(year,"prior"))throw Error("Invalid archive year");
+    yearAfter=year.year;years.push(year);
+  }
+  for(let i=record.chunks.length-1;i>=0;i--){
+    const chunk=record.chunks[i],year=years[i];
+    const node=prior?{...year,prior}:year;
+    careerArchiveYearCache.set(node,chunk);prior=node;
+  }
+  return prior;
+}
+const worldHistoryChunkCodec="world-history-chunks-v1";
+const worldHistoryChunkCache=new WeakMap();
+function packWorldHistoryChunks(records){
+  const chunks=records.map(record=>{
+    let packed=worldHistoryChunkCache.get(record);
+    if(!packed){const bytes=new TextEncoder().encode(JSON.stringify(record));if(bytes.length>archivePackingLimit)throw Error("World history year too large");packed=packCareerData(careerSectionCodec,bytes);worldHistoryChunkCache.set(record,packed);}
+    return packed;
+  });
+  validateHistoryChunks(chunks,140);
+  return {codec:worldHistoryChunkCodec,chunks};
+}
+function unpackWorldHistoryChunks(value){
+  if(value?.codec!==worldHistoryChunkCodec)return unpackCareerSection("world-history",value)?.records;
+  validateHistoryChunks(value.chunks,140);
+  return value.chunks.map(chunk=>{
+    if(chunk.codec!==careerSectionCodec)throw Error("Unsupported world history chunk");
+    const record=JSON.parse(unpackCareerData(chunk,legacyCareerSectionCodec));
+    if(!record||typeof record!=="object"||Array.isArray(record))throw Error("Invalid world history record");
+    worldHistoryChunkCache.set(record,chunk);
+    return record;
+  });
+}

@@ -83,7 +83,7 @@ document.querySelector("#cancel-contract-extension").addEventListener("click", (
   openExtension.focus();
 });
 
-extensionForm.addEventListener("submit", event => {
+extensionForm.addEventListener("submit", async event => {
   event.preventDefault();
   const current = activeExtensionPlayer();
   if (extensionForm.hidden || !current) return;
@@ -97,7 +97,7 @@ extensionForm.addEventListener("submit", event => {
   const previous = player.careerContract;
   const expiry = extensionExpiry(profile, years);
   player.careerContract = {expiry, weeklyGbp};
-  if (!autosaveCareerChange()) {
+  if (!await autosaveCareerChange()) {
     if (previous) player.careerContract = previous;
     else delete player.careerContract;
     setExtensionStatus("The extension could not be saved. Reopen the career or check browser storage.");

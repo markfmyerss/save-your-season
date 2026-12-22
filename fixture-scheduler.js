@@ -18,12 +18,14 @@ function scheduleCareerFixtures({league, european, cups, realResults, current, o
   ];
   const book = (row, day, tracked=true) => {
     if(tracked && row[7]===1 && tieKey(row)) tieDates.set(tieKey(row),day);
-    for (const club of [row[1],row[2]]) {
+    for (const raw of [row[1],row[2]]) {
+      const club=typeof worldCanonicalClub==="function"?worldCanonicalClub(raw):raw;
       if (!occupied.has(club)) occupied.set(club,new Set());
       occupied.get(club).add(day);
     }
   };
-  const isFree = (row, day) => [row[1],row[2]].every(club => {
+  const isFree = (row, day) => [row[1],row[2]].every(raw => {
+    const club=typeof worldCanonicalClub==="function"?worldCanonicalClub(raw):raw;
     const dates = occupied.get(club);
     if (!dates) return true;
     for (let offset=-2;offset<=2;offset++) if (dates.has(day+offset)) return false;

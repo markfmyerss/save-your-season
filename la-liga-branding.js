@@ -1,5 +1,5 @@
 const laLigaClubNames = new Set(europeanScouting[0].clubs.map(club => club.name));
-for (const {name, abbreviation, color, accent, crestId} of europeanScouting[0].clubs) {
+for (const {name, abbreviation, color, accent, crestId} of europeanScouting.flatMap(l=>l.clubs)) {
   clubBranding[name] = [abbreviation, color, accent];
   clubCrestUrls[name] = "https://a.espncdn.com/i/teamlogos/soccer/500/" + crestId + ".png";
 }
@@ -14,4 +14,9 @@ const laLigaPromotionBranding = {
 for (const [club, [code, color, accent, id]] of Object.entries(laLigaPromotionBranding)) {
   clubBranding[club] = [code, color, accent];
   clubCrestUrls[club] = "https://a.espncdn.com/i/teamlogos/soccer/500/" + id + ".png";
+}
+
+for(const [club,[code,color,accent,id]] of Object.entries(secondTierClubBranding)){
+  clubBranding[club]=[code,color,accent];
+  clubCrestUrls[club]="https://a.espncdn.com/i/teamlogos/soccer/500/"+id+".png";
 }

@@ -5,7 +5,7 @@ let displayedReview;
 
 function reviewSeason(year, table, actual, simulated, historyAvailable) {
   const standings = [...table];
-  if (!isLaLigaCareer) standings.sort(compareStanding);
+  if ((year===seasonYear?careerLeagueId:managedArchiveLeague(year))==="premier-league"&&!(year===seasonYear?seasonOpening.leagueDeciders:archiveForYear(year)?.leagueDeciders)) standings.sort(compareStanding);
   const place = standings.findIndex(row => row.club === managedClub);
   const games = actual.filter(isManagedFixture).map(([date, home, away, homeGoals, awayGoals]) => ({
     date, home, away, homeGoals, awayGoals, real:true,
@@ -24,7 +24,10 @@ function reviewSeason(year, table, actual, simulated, historyAvailable) {
     });
   }
   games.sort((a, b) => a.date.localeCompare(b.date));
-  return {year, place:place + 1, record:standings[place], games, actual, historyAvailable,complete:year!==seasonYear||atEnd};
+  const deciders=year===seasonYear?seasonOpening.leagueDeciders:archiveForYear(year)?.leagueDeciders;
+  const resolved=Boolean(deciders&&(year!==seasonYear||seasonOpening.decidersPlanned)&&deciders.every(d=>d.order));
+  const titleProvisional=(year===seasonYear?careerLeagueId:managedArchiveLeague(year))==="serie-a"&&place===0&&standings[1]?.points===standings[0]?.points&&!resolved;
+  return {year, place:place + 1, record:standings[place], games, actual, historyAvailable,titleProvisional,complete:year!==seasonYear||atEnd};
 }
 
 function reviewScore(game) {
@@ -178,8 +181,8 @@ async function renderCareerReview() {
   document.querySelector("#review-title").textContent=careerComplete()?"Save Your Season Review":"Career history";
   const seasonTrophies=season=>{
     const opening=season.year===seasonYear?seasonOpening:archiveForYear(season.year),trophies=[];
-    if(season.complete&&season.place===1)trophies.push(careerLeagueName);
-    for(const cup of Object.values(opening?.cups??{}))if(cup.winner===managedClub)trophies.push(cupConfigs[cup.key]?.label??cup.key);
+    if(season.complete&&season.place===1&&!season.titleProvisional)trophies.push(worldLeagueDefinition(season.year===seasonYear?careerLeagueId:managedArchiveLeague(season.year)).name);
+    for(const cup of Object.values(opening?.cups??{}))if(cup.winner===managedClub&&!isPromotionPlayoff(cup.key))trophies.push(cupConfigs[cup.key]?.label??cup.key);
     for(const key of europeanKeys)if(opening?.[key]?.winner===managedClub)trophies.push(europeanCompetitions[key].label);
     return trophies;
   };
@@ -188,7 +191,7 @@ async function renderCareerReview() {
   document.querySelector("#review-career-summary").replaceChildren(...summary.map(([label,value])=>{const node=reviewElement("div","","panel review-legacy-stat");node.append(reviewElement("small",label,"source"),reviewElement("strong",String(value)));return node;}));
   document.querySelector("#review-records").replaceChildren(...seasons.map(season => {
     const card = reviewElement("article", "", "panel review-record");
-    card.append(reviewElement("h3", careerSeasonLabel(season.year)));
+    card.append(reviewElement("h3",careerSeasonLabel(season.year)+" · "+worldLeagueDefinition(season.year===seasonYear?careerLeagueId:managedArchiveLeague(season.year)).name));
     if (season.record) {
       card.append(reviewElement("strong", (season.complete?"Finished #":"Current #") + season.place + " · " + season.record.points + " pts"),
         reviewElement("p", reviewRecordText(season.record)),

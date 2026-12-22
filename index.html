@@ -4,42 +4,53 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Save Your Season</title>
-<meta name="description" content="Take over a Premier League or La Liga club midseason in a free football career simulator.">
+<meta name="description" content="Take over a club from seven English and European leagues midseason in a free football career simulator.">
 <link rel="apple-touch-icon" sizes="192x192" href="/save-your-season/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/save-your-season/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://markfmyerss.github.io/save-your-season/">
 <meta property="og:title" content="Save Your Season">
-<meta property="og:description" content="Take over a Premier League or La Liga club midseason in a free football career simulator.">
+<meta property="og:description" content="Take over a club from seven English and European leagues midseason in a free football career simulator.">
 <meta property="og:image" content="https://markfmyerss.github.io/save-your-season/season-preview-v2.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Save Your Season. Take over a Premier League or La Liga club midseason.">
+<meta property="og:image:alt" content="Save Your Season. Take over a club from seven English and European leagues midseason.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@markfm18">
 <meta name="twitter:title" content="Save Your Season">
-<meta name="twitter:description" content="Take over a Premier League or La Liga club midseason in a free football career simulator.">
+<meta name="twitter:description" content="Take over a club from seven English and European leagues midseason in a free football career simulator.">
 <meta name="twitter:image" content="https://markfmyerss.github.io/save-your-season/season-preview-v2.jpg">
-<meta name="twitter:image:alt" content="Save Your Season. Take over a Premier League or La Liga club midseason.">
+<meta name="twitter:image:alt" content="Save Your Season. Take over a club from seven English and European leagues midseason.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="club-selection.css?v=8">
+<link rel="stylesheet" href="club-selection.css?v=9">
 <link rel="stylesheet" href="site-backdrop.css?v=2">
 <script>const europeanScouting = [];</script>
-<script defer src="league-data.js?v=3"></script>
+<script defer src="league-data.js?v=6h2r2"></script>
 <script defer src="scouting/la-liga.js?v=1"></script>
-<script defer src="club-branding.js?v=9"></script>
+<script defer src="scouting/bundesliga.js?v=1"></script>
+<script defer src="scouting/serie-a.js?v=1"></script>
+<script defer src="scouting/ligue-1.js?v=1"></script>
+<script defer src="club-branding.js?v=11"></script>
 <script defer src="scouting/home-kit-themes.js?v=1"></script>
-<script defer src="la-liga-branding.js?v=1"></script>
-<script defer src="career-archive-codec.js?v=3"></script>
+<script defer src="second-tier-data.js?v=1"></script>
+<script defer src="la-liga-branding.js?v=3"></script>
+<script defer src="career-archive-codec.js?v=6h2"></script>
 <script defer src="career-skill-save.js?v=1"></script>
-<script defer src="public-rating-input.js?v=6"></script>
-<script defer src="career-clubs.js?v=14"></script>
-<script defer src="club-selection.js?v=8"></script>
-<link rel="stylesheet" href="touchline.css?v=19">
+<script defer src="public-rating-input.js?v=6h2"></script>
+<script defer src="league-world.js?v=3"></script>
+<script defer src="world-league-ledger.js?v=1"></script>
+<script defer src="la-liga-rules.js?v=2"></script>
+<script defer src="continental-rules.js?v=3"></script>
+<script defer src="promotion-world.js?v=1"></script>
+<script defer src="world-season.js?v=6h2"></script>
+<script defer src="career-clubs.js?v=6h2"></script>
+<script defer src="career-storage.js?v=6h2"></script>
+<script defer src="club-selection.js?v=6h2"></script>
+<link rel="stylesheet" href="touchline.css?v=20">
 </head>
 <body>
 <div class="site-backdrop home-backdrop" aria-hidden="true"></div>
@@ -63,6 +74,11 @@
     <div id="competition-choice" class="league-picker" role="group" aria-label="Choose a league">
       <button type="button" data-league="premier" aria-pressed="true">Premier League</button>
       <button type="button" data-league="laliga" aria-pressed="false">La Liga</button>
+<button type="button" data-league="bundesliga" aria-pressed="false">Bundesliga</button>
+<button type="button" data-league="serie-a" aria-pressed="false">Serie A</button>
+<button type="button" data-league="ligue-1" aria-pressed="false">Ligue 1</button>
+<button type="button" data-league="championship" aria-pressed="false">Championship</button>
+<button type="button" data-league="segunda-division" aria-pressed="false">Segunda División</button>
     </div>
     <details class="ratings-import"><summary>Optional · Import custom starting ratings</summary><p>Start with independent simulation ratings or load your own CSV or JSON file. Only new careers are affected; the file stays in this browser.</p><div class="ratings-import-actions"><button id="custom-ratings-choose" type="button" class="saves-button">Choose ratings file</button><input id="custom-ratings-file" type="file" accept=".csv,.json,text/csv,application/json" hidden><button id="custom-ratings-clear" type="button" class="saves-button" hidden>Use default ratings</button></div><p id="custom-ratings-feedback" role="status">CSV columns: club,name,birthDate,position,overall. Birth date uses YYYY-MM-DD.</p></details>
     <p id="career-feedback" class="feedback" role="status"></p>

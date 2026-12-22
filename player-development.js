@@ -572,7 +572,8 @@ function reviewDevelopmentPlayer(player,club,{age,share,minutes,goals,assists,ga
   const actualShare=domestic&&games>=6?developmentClamp(totalMinutes/Math.max(1,(games+cupGames)*90),0,1):share;
   // Live-start careers begin partway through 2026/27. Use the amount of
   // simulated season available; overseas domestic calendars are not modeled.
-  const coverage=domestic?developmentClamp(games/38,.35,1):.65;
+  const fullSeason=typeof careerLeagueDefinition==="undefined"?38:2*(careerLeagueDefinition.clubCount-1);
+  const coverage=domestic?developmentClamp(games/fullSeason,.35,1):.65;
   const result=trialDevelopmentSeasonStep({player,club,entry,age,share:actualShare,coverage,year:seasonYear});
   careerDevelopmentState.players[key]=[result.ability,result.potential,seasonYear,result.change,result.stalled];
   return result.change;

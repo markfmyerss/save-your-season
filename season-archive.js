@@ -26,13 +26,14 @@ function archiveCompletedSeason() {
     const signing = negotiatedSignings.get(player.id.replace(/^market-signing-/, ""));
     return signing?.year !== seasonYear || signing?.window !== "summer";
   }).map(({id, name}) => ({id, name}));
-  return {year:seasonYear,cups:seasonOpening.cups, table:rankedStandings().map(({club,played,wins,draws,losses,gf,ga,points})=>[club,played,wins,draws,losses,gf,ga,points]), ...(previousSeasonArchive?{prior:{...previousSeasonArchive,table:previousSeasonArchive.table??seasonOpening.ratingTable}}:{}), ...Object.fromEntries(europeanKeys.map(key=>[key,seasonOpening[key]])), realResults:seasonRealResults, players, matches, squad};
+  return {year:seasonYear,leagueId:careerLeagueId,transition:seasonOpening.transition,cups:seasonOpening.cups,leagueDeciders:seasonOpening.leagueDeciders, table:rankedStandings().map(({club,played,wins,draws,losses,gf,ga,points})=>[club,played,wins,draws,losses,gf,ga,points]), ...(previousSeasonArchive?{prior:{...previousSeasonArchive,table:previousSeasonArchive.table??seasonOpening.ratingTable}}:{}), ...Object.fromEntries(europeanKeys.map(key=>[key,seasonOpening[key]])), realResults:seasonRealResults, players, matches, squad};
 }
 
 const previousSeasonArchive = restoredSeason?.archive ?? null;
 const careerArchives=new Map();
 for(let archive=previousSeasonArchive;archive;archive=archive.prior)careerArchives.set(archive.year,archive);
 const archiveForYear=year=>careerArchives.get(Number(year))??null;
+const managedArchiveLeague=year=>archiveForYear(year)?.leagueId??(Number(year)===seasonYear-1?seasonOpening.ratingTableLeagueId:null)??careerLeagueCatalog.leagueFor(managedClub)?.id??careerLeagueId;
 const historyTable=year=>archiveForYear(year)?.table??(Number(year)===seasonYear-1?seasonOpening.ratingTable:null);
 const historyYears=()=>[...new Set([...careerArchives.keys(),...(seasonOpening.ratingTable?[seasonYear-1]:[])])].sort((a,b)=>b-a);
 const archivedReportsFor=year=>new Map((archiveForYear(year)?.matches??[]).map(match=>[match[0],match]));

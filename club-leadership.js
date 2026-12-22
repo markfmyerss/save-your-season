@@ -64,7 +64,7 @@ function leadershipModeChanged(mode,previousMode){
  if(mode==="off")leadershipState().pending=null;
  else if(previousMode==="off")leadershipState().trackingSince=leadershipDate();
 }
-function leadershipSetPair(captainId,viceId){
+async function leadershipSetPair(captainId,viceId){
  if(captainId&&captainId===viceId)return "Choose two different players, or use Automatic.";
  const state=leadershipState(),rows=leadershipRows();
  const ref=id=>{const p=rows.find(r=>r.id===id);return p?{id:p.id,name:p.name}:null;};
@@ -72,10 +72,10 @@ function leadershipSetPair(captainId,viceId){
  if(captainId&&!captain||viceId&&!vice)return "A selected player is no longer in the senior squad.";
  const before={captain:state.captain,vice:state.vice};
  state.captain=captain;state.vice=vice;
- if(!storeSeason()){Object.assign(state,before);return "Could not save your choices. Your previous captaincy is unchanged.";}
+ if(!await storeSeason()){Object.assign(state,before);return "Could not save your choices. Your previous captaincy is unchanged.";}
  return null;
 }
-function leadershipSetRole(id,value){
+async function leadershipSetRole(id,value){
  const state=leadershipState(),row=leadershipRows().find(r=>r.id===id);
  if(clubManagementState.mode==="off"||!row||leadershipRole(row).locked)return "This role cannot be changed.";
  if(value!=="auto"&&!leadershipRoleValid(value))return "Select a valid squad role.";
@@ -83,7 +83,7 @@ function leadershipSetRole(id,value){
  if(value==="auto")delete roles[id];
  else if(roles[id]?.role!==value)roles[id]={role:value,since:leadershipDate()};
  state.roles=roles;
- if(!storeSeason()){state.roles=previous;return "Could not save the role. Your previous preference is unchanged.";}
+ if(!await storeSeason()){state.roles=previous;return "Could not save the role. Your previous preference is unchanged.";}
  return null;
 }
 function leadershipCurrentPair(){return leadershipPair(leadershipRows(),leadershipState());}
@@ -158,12 +158,12 @@ function leadershipRender(){
  const expiries=rows.filter(r=>leadershipExpiry(r));
  cmText("cm-role-alert",[concerns.length?concerns.length+" playing-time concern"+(concerns.length===1?"":"s")+" ("+concerns.slice(0,3).map(r=>r.name).join(", ")+(concerns.length>3?", +"+(concerns.length-3)+" more":"")+")":"",expiries.length?expiries.length+" contract"+(expiries.length===1?"":"s")+" expiring within 90 days":""].filter(Boolean).join(" · ")||"No current role or contract concerns.");
 }
-document.getElementById("cm-leadership-form").addEventListener("submit",e=>{
- e.preventDefault();const error=leadershipSetPair(document.getElementById("cm-captain").value,document.getElementById("cm-vice").value);
+document.getElementById("cm-leadership-form").addEventListener("submit",async e=>{
+ e.preventDefault();const error=await leadershipSetPair(document.getElementById("cm-captain").value,document.getElementById("cm-vice").value);
  leadershipRender();cmText("cm-captain-feedback",error??"Captaincy saved.");
 });
 document.getElementById("cm-role-player").addEventListener("change",()=>{leadershipRenderRole(leadershipRows());cmText("cm-role-feedback","");});
-document.getElementById("cm-role-form").addEventListener("submit",e=>{
- e.preventDefault();const error=leadershipSetRole(document.getElementById("cm-role-player").value,document.getElementById("cm-role-value").value);
+document.getElementById("cm-role-form").addEventListener("submit",async e=>{
+ e.preventDefault();const error=await leadershipSetRole(document.getElementById("cm-role-player").value,document.getElementById("cm-role-value").value);
  leadershipRender();cmText("cm-role-feedback",error??"Squad role saved.");
 });

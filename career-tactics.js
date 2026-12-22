@@ -47,10 +47,10 @@ function renderTacticsSettings(){
 function initializeTacticsUI(){
   const form=document.querySelector("#tactics-form");
   if(!form)return;
-  form.addEventListener("submit",event=>{
+  form.addEventListener("submit",async event=>{
     event.preventDefault();if(active||running)return;
     const before=careerTactics;careerTactics=normalizeTactics(Object.fromEntries(new FormData(form)));
-    if(!storeSeason()){careerTactics=before;document.querySelector("#tactics-feedback").textContent="Tactics could not be saved.";}
+    if(!await storeSeason()){careerTactics=before;document.querySelector("#tactics-feedback").textContent="Tactics could not be saved.";}
     else document.querySelector("#tactics-feedback").textContent="Tactics saved for your next match.";
     renderTacticsSettings();
   });

@@ -35,42 +35,37 @@ function startCareer(club, card) {
   location.assign(careerUrl(id, club));
 }
 
-function readCareers() {
-  const careers = [];
-  for (let index = 0; index < localStorage.length; index++) {
-    const key = localStorage.key(index);
-    const id = key === legacySaveKey ? legacyCareerId
-      : key?.startsWith(careerSavePrefix) ? key.slice(careerSavePrefix.length) : null;
-    if (!validCareerId(id) || key !== careerStorageKey(id)) continue;
-    const raw = localStorage.getItem(key);
-    if (raw === null) continue;
-    try {
-      const save = parseSeasonSave(raw);
-      careers.push({id, raw, club:save.managedClub ?? originalManagedClub, date:save.clock.date,
-        complete:save.clock.atEnd, savedAt:Number(save.savedAt) || 0});
-    } catch {
-      careers.push({id, raw, club:null, savedAt:0});
+let careerLibraryWarning="";
+async function readCareers() {
+  let records=[];
+  careerLibraryWarning="";
+  try{records=await listCareerRecords();}catch{careerLibraryWarning="Career storage is unavailable. Legacy copies can still be exported if accessible.";}
+  const ids=new Set(records.map(r=>r.id)),careers=records.map(r=>({...r,source:"durable"}));
+  try{
+    for(let index=0;index<localStorage.length;index++){
+      const key=localStorage.key(index),id=key===legacySaveKey?legacyCareerId:key?.startsWith(careerSavePrefix)?key.slice(careerSavePrefix.length):null;
+      if(!validCareerId(id)||key!==careerStorageKey(id))continue;
+      const raw=localStorage.getItem(key);if(raw===null)continue;
+      try{careers.push({...readLegacyCareer(id,raw),source:"legacy",conflict:ids.has(id)});}
+      catch{careers.push({id,raw,source:"legacy",conflict:ids.has(id),club:null,savedAt:0});}
     }
-  }
-  return careers.sort((a, b) => b.savedAt - a.savedAt || (b.date ?? "").localeCompare(a.date ?? ""));
+  }catch{careerLibraryWarning+=(careerLibraryWarning?" ":"")+"Legacy browser storage is unavailable.";}
+  return careers.sort((a,b)=>b.savedAt-a.savedAt||(b.date??"").localeCompare(a.date??""));
 }
-
-function deleteCareer(career) {
-  if (!window.confirm("Delete " + (career.club ? "this " + career.club + " career" : "this unreadable save") + "?")) return;
-  try {
-    const key = careerStorageKey(career.id);
-    if (localStorage.getItem(key) !== career.raw) {
-      renderSaves();
-      savesFeedback.textContent = "This save changed in another tab. Review it before deleting.";
-      return;
+async function deleteCareer(career){
+  if(!window.confirm("Delete "+(career.club?"this "+career.club+" career":"this unreadable save")+"?"))return;
+  try{
+    if(career.source==="durable"){
+      if(legacyCareerRaw(career.id)!==null)throw Error("A separate legacy copy remains. Export or delete that copy first.");
+      await removeCareerRecord(career.id,career.revision);
+    }else{
+      if(localStorage.getItem(careerStorageKey(career.id))!==career.raw)throw new CareerConflictError();
+      if(career.club){if(!cleanLegacyCareer(career))throw new CareerConflictError();}
+      else localStorage.removeItem(careerStorageKey(career.id));
     }
-    localStorage.removeItem(key);
-    if (career.id !== legacyCareerId) localStorage.removeItem(shortlistKey(career.id, career.club));
-    renderSaves();
-    savesFeedback.textContent = "Career deleted." + (savesList.children.length ? "" : " Choose a club to start a new one.");
-  } catch {
-    savesFeedback.textContent = "The browser could not delete this save.";
-  }
+    await renderSaves();
+    savesFeedback.textContent="Career deleted."+(savesList.children.length?"":" Choose a club to start a new one.");
+  }catch(error){savesFeedback.textContent=error.name==="CareerConflictError"?"This save changed in another tab. Reopen My Saves before deleting.":error.message||"The browser could not delete this save.";}
 }
 
 // Backups carry the unmodified compact save and its separate shortlist.
@@ -89,27 +84,23 @@ function readBackupShortlist(raw) {
   }
   return [...new Set(items)];
 }
-function exportCareer(career) {
-  try {
-    const raw = localStorage.getItem(careerStorageKey(career.id));
-    if (raw === null) throw new Error("Save missing");
-    const save = parseSeasonSave(raw);
-    const club = save.managedClub ?? originalManagedClub;
-    const shortlist = readBackupShortlist(localStorage.getItem(shortlistKey(career.id, club)));
-    const payload = {format:careerBackupFormat, version:careerBackupVersion, exportedAt:new Date().toISOString(),
-      save:JSON.parse(raw), shortlist};
-    const blob = new Blob([JSON.stringify(payload)], {type:"application/json"});
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = "save-your-season-" + club.toLowerCase().replace(/[^a-z0-9]+/g,"-") + "-" + save.clock.date + ".json";
-    document.body.append(link);
-    link.click();
-    link.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-    savesFeedback.textContent = "Career backup downloaded. Keep it somewhere safe.";
-  } catch {
-    savesFeedback.textContent = "This career could not be exported. It may have changed or become unreadable.";
+async function exportCareer(career){
+  try{
+    const record=career.source==="durable"?await getCareerRecord(career.id):readLegacyCareer(career.id);
+    if(!record)throw Error("Save missing");
+    const save=parseSeasonSave(record.raw),club=save.managedClub??originalManagedClub;
+    downloadCareerPayload(record.raw,record.shortlist,"save-your-season-"+club.toLowerCase().replace(/[^a-z0-9]+/g,"-")+"-"+save.clock.date+".json");
+    savesFeedback.textContent="Career backup downloaded. Keep it somewhere safe.";
+  }catch{
+    // Preserve access to the bytes even if validation failed; raw recovery is
+    // not presented as a valid playable backup.
+    try{
+      const raw=career.source==="durable"?(await getCareerRecord(career.id))?.raw:legacyCareerRaw(career.id);
+      if(typeof raw!=="string")throw Error();
+      const url=URL.createObjectURL(new Blob([raw],{type:"application/json"})),link=document.createElement("a");
+      link.href=url;link.download="save-your-season-unreadable-"+career.id+".json";document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+      savesFeedback.textContent="Downloaded raw recovery data. This copy did not pass save validation.";
+    }catch{savesFeedback.textContent="This career could not be exported.";}
   }
 }
 
@@ -118,45 +109,28 @@ async function importCareerFile(file) {
   importingCareer = true;
   importSaveButton.disabled = true;
   savesFeedback.textContent = "Checking career backup…";
-  let raw, shortlist, club;
+  let raw, shortlist, club, meta;
   try {
-    if (file.size > 20 * 1024 * 1024) throw new Error("Backup too large");
+    if (file.size > careerBackupLimit) throw new Error("Backup too large");
     const data = JSON.parse(await file.text());
     const wrapped = data?.format === careerBackupFormat;
     if (wrapped && data.version !== careerBackupVersion) throw new Error("Unsupported backup version");
     // Also accept an older raw career JSON backup. Never rewrite the compact league.
     raw = JSON.stringify(wrapped ? data.save : data);
     const save = parseSeasonSave(raw);
-    // Older backup files may contain a large uncompressed history. Preserve
-    // the compact league and only migrate its immutable archive.
-    const compact=JSON.parse(raw);
-    if(save.archive&&!compact.archive?.codec){
-      compact.archive=packCareerArchive(save.archive);
-      raw=JSON.stringify(compact);
-    }
-    raw=JSON.stringify(packCareerSaveSections(JSON.parse(raw)));
-    club = save.managedClub ?? originalManagedClub;
-    shortlist = readBackupShortlist(wrapped ? data.shortlist : []);
+    club=save.managedClub??originalManagedClub;meta=careerMetadata(save);
+    shortlist=validateCareerShortlist(wrapped?readBackupShortlist(data.shortlist):[]);
   } catch {
     savesFeedback.textContent = "This file is not a valid or supported Save Your Season career backup. No saves were changed.";
     importingCareer = false;importSaveButton.disabled = false;
     return;
   }
-  let id, saveKey, listKey;
   try {
-    do { id = crypto.randomUUID(); saveKey = careerStorageKey(id); listKey = shortlistKey(id, club); }
-    while (localStorage.getItem(saveKey) !== null || localStorage.getItem(listKey) !== null);
-    // Write the two keys as one logical import; roll back only new keys on failure.
-    localStorage.setItem(saveKey, raw);
-    try {
-      if (shortlist.length) localStorage.setItem(listKey, JSON.stringify(shortlist));
-    } catch (error) {
-      localStorage.removeItem(saveKey);
-      localStorage.removeItem(listKey);
-      throw error;
-    }
-    renderSaves();
-    savesFeedback.textContent = club + " career imported as a new save. Your existing saves are unchanged.";
+    let id;
+    do{id=crypto.randomUUID();}while(legacyCareerRaw(id)!==null);
+    await commitCareerRecord(id,null,raw,shortlist,meta);
+    await renderSaves();
+    savesFeedback.textContent=club+" career imported as a new save. Your existing saves are unchanged.";
   } catch {
     savesFeedback.textContent = "This browser could not store the backup. It may be out of storage. Your existing saves are unchanged.";
   } finally {
@@ -181,7 +155,7 @@ function saveListItem(career) {
   const details = document.createElement("span");
   details.className = "save-details";
   const name = document.createElement("strong");
-  name.textContent = career.club ?? "Unreadable save";
+  name.textContent = (career.club ?? "Unreadable save")+(career.source==="legacy"?(career.conflict?" · Separate legacy copy":" · Legacy save"):"");
   details.append(name);
 
   if (career.club) {
@@ -195,9 +169,9 @@ function saveListItem(career) {
       timestamp.textContent = "Saved " + savedTimeFormat.format(savedAt);
       details.append(timestamp);
     }
-    const resume = document.createElement("a");
+    const resume = document.createElement(career.conflict||careerLibraryWarning&&career.source==="legacy"?"span":"a");
     resume.className = "save-link";
-    resume.href = careerUrl(career.id);
+    if(!career.conflict&&!(careerLibraryWarning&&career.source==="legacy"))resume.href = careerUrl(career.id);
     resume.setAttribute("aria-label", "Open " + career.club + " career · " + dateText
       + (career.savedAt && Number.isFinite(savedAt.getTime()) ? " · Saved " + savedTimeFormat.format(savedAt) : ""));
     resume.append(clubCrest(career.club), details);
@@ -207,10 +181,10 @@ function saveListItem(career) {
   }
 
   const controls = document.createElement("div");controls.className="save-entry-actions";
-  if (career.club) {
+  {
     const download=document.createElement("button");
     download.type="button";download.className="saves-button save-export";download.textContent="Export";
-    download.setAttribute("aria-label","Export "+career.club+" save");
+    download.setAttribute("aria-label","Export "+(career.club??"unreadable")+" save");
     download.addEventListener("click",()=>exportCareer(career));
     controls.append(download);
   }
@@ -224,11 +198,15 @@ function saveListItem(career) {
   return row;
 }
 
-function renderSaves() {
+let renderSavesSequence=0;
+async function renderSaves() {
+  const sequence=++renderSavesSequence;
   try {
-    const careers = readCareers();
+    savesFeedback.textContent="Loading saved careers…";
+    const careers = await readCareers();
+    if(sequence!==renderSavesSequence)return;
     savesList.replaceChildren(...careers.map(saveListItem));
-    savesFeedback.textContent = careers.length ? "" : "No saved careers yet. Choose a club to start one.";
+    savesFeedback.textContent = careerLibraryWarning||(careers.length ? "" : "No saved careers yet. Choose a club to start one.");
   } catch {
     savesList.replaceChildren();
     savesFeedback.textContent = "Browser storage is unavailable.";
@@ -256,7 +234,7 @@ const leagueChoices = document.querySelectorAll("#competition-choice button");
 function renderClubChoices(league) {
   resetClubSelection();
   for (const button of leagueChoices) button.setAttribute("aria-pressed", String(button.dataset.league === league));
-  const clubs = careerClubs.filter(club => laLigaClubNames.has(club) === (league === "laliga"));
+  const clubs = careerLeagueCatalog.clubsFor(careerLeagueCatalog.bySelection(league)?.id);
   clubGrid.replaceChildren(...clubs.map(club => {
     const card = document.createElement("button");
     card.type = "button";

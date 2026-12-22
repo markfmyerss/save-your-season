@@ -26,11 +26,11 @@ function projectedSeasonDate(date,years,season){
   return next.toISOString().slice(0,10);
 }
 for(const config of Object.values(europeanCompetitions))for(let year=2028;year<=2039;year++)config.dates[year]=Object.fromEntries(Object.entries(config.dates[2027]).map(([stage,dates])=>[stage,dates.map(d=>projectedSeasonDate(d,year-2027,year))]));
-const europeanClubData=Object.assign({},...Object.values(europeanCompetitions).map(c=>c.data.clubs));
+const europeanClubData=Object.fromEntries(Object.entries(Object.assign({},...Object.values(europeanCompetitions).map(c=>c.data.clubs))).map(([club,data])=>[worldCanonicalClub(club),data]));
 const europeanFixtures=opening=>europeanKeys.flatMap(key=>opening[key]?.fixtures??[]);
 const europeanCompetitionOf=state=>state.competition??"champions";
 const championsStageNames = {league:"League phase",playoff:"Knockout play-off",round16:"Round of 16",quarter:"Quarter-final",semi:"Semi-final",final:"Final"};
-for (const [name, club] of Object.entries(europeanClubData)) {
+for (const [name, club] of Object.entries(Object.assign({},...Object.values(europeanCompetitions).map(c=>c.data.clubs),europeanClubData))) {
   clubBranding[name] ??= [club.code,club.color,club.accent];
   clubCrestUrls[name] ??= "https://a.espncdn.com/i/teamlogos/soccer/500/" + club.id + ".png";
 }
@@ -39,42 +39,33 @@ function championsRow(date,home,away,id,stage="league",tie=null,leg=0,competitio
 }
 function newChampionsSeason(start,competition="champions") {
   const data=europeanCompetitions[competition].data;
-  const state = {year:2026, competition, clubs:Object.keys(data.clubs), fixtures:[], matches:{}, ties:{}, winner:null};
+  const state = {year:2026, competition, clubs:Object.keys(data.clubs).map(worldCanonicalClub), fixtures:[], matches:{}, ties:{}, winner:null};
   for (const [date,home,away,id,hg,ag] of [...data.fixtures,...data.real]) {
-    const row = championsRow(date,home,away,id,"league",null,0,competition);
+    const row = championsRow(date,worldCanonicalClub(home),worldCanonicalClub(away),id,"league",null,0,competition);
     state.fixtures.push(row);
     if (hg !== undefined && date <= start) {
       state.matches[id] = {homeGoals:hg,awayGoals:ag,real:true,events:(data.reports[id] ?? []).map(([team,scorer,assist])=>({
-        team,scorer:scorer && {id:scorer[0],name:scorer[1]},assist:assist && {id:assist[0],name:assist[1]},
+        team:worldCanonicalClub(team),scorer:scorer && {id:scorer[0],name:scorer[1]},assist:assist && {id:assist[0],name:assist[1]},
       }))};
     }
   }
   state.fixtures.sort((a,b)=>a[0].localeCompare(b[0]));
   return state;
 }
-// Keep the 2026/27 association slot allocation for the generated season. Domestic titles and cup
-// title holders take priority, with no club appearing in two European competitions.
+// Reuse the fixture template, not last year's club identities. The allocation
+// is globally unique before any fixtures are generated.
 function nextEuropeanSeasons(ranked) {
-  const domestic=new Set(ranked.map(row=>row.club));
-  const originalDomestic=new Set(careerLeagueData.table.map(([club])=>club));
-  const eligibility=Object.fromEntries(europeanKeys.map(key=>[key,Object.keys(europeanCompetitions[key].data.clubs).filter(club=>originalDomestic.has(club))]));
-  const nextYear=seasonYear+1;
-  const assigned=new Set();
-  const result={};
+  const qualification=currentEuropeanQualification(ranked),nextYear=seasonYear+1,result={};
   for(const key of europeanKeys){
-    const config=europeanCompetitions[key],old=eligibility[key];
-    const priority=key==="champions"?[seasonOpening.champions?.winner,seasonOpening.europa?.winner]:
-      key==="europa"?[seasonOpening.conference?.winner,seasonOpening.cups?.[isLaLigaCareer?"copa":"fa"]?.winner]:[seasonOpening.cups?.carabao?.winner];
-    const cupWinners=new Set(Object.values(seasonOpening.cups??{}).map(s=>s.winner).filter(Boolean));
-    const qualifiers=[...new Set([...priority.filter(club=>(domestic.has(club)||cupWinners.has(club))&&!assigned.has(club)),...ranked.map(r=>r.club).filter(club=>!assigned.has(club))])].slice(0,old.length);
-    qualifiers.forEach(club=>assigned.add(club));
-    const replacements=new Map(old.map((club,i)=>[club,qualifiers[i]]));
-    const previous=newChampionsSeason("1900-01-01",key);
+    const config=europeanCompetitions[key],previous=newChampionsSeason("1900-01-01",key);
+    const entrants=qualification.fields[key],clubs=entrants.map(r=>r.club);
+    const replacements=assignEuropeanTemplateSlots(previous,entrants,qualification.association);
     const sourceDates=[...new Set(previous.fixtures.map(r=>r[0]))].sort();
     if(sourceDates.length!==config.nextDates.length)throw Error("European season calendar mismatch: "+key);
     const dateMap=new Map(sourceDates.map((date,i)=>[date,projectedSeasonDate(config.nextDates[i],nextYear-2027,nextYear)]));
-    result[key]={year:nextYear,competition:key,clubs:previous.clubs.map(club=>replacements.get(club)??club),matches:{},ties:{},winner:null,
-      fixtures:previous.fixtures.map(([date,home,away,,id])=>championsRow(dateMap.get(date),replacements.get(home)??home,replacements.get(away)??away,"next-"+id,"league",null,0,key))};
+    result[key]={year:nextYear,competition:key,clubs,matches:{},ties:{},winner:null,
+      qualification:entrants,qualificationCoverage:qualification.coverage,
+      fixtures:previous.fixtures.map(([date,home,away,,id])=>championsRow(dateMap.get(date),replacements.get(home),replacements.get(away),"next-"+id,"league",null,0,key))};
   }
   return result;
 }
@@ -144,7 +135,7 @@ function finishChampionsMatch(match,row) {
   const [,home,away,competition,id,stage,tie,leg]=row;
   const state=seasonOpening[competition];
   const result={homeGoals:match.sides[0].goals,awayGoals:match.sides[1].goals,...([home,away].includes(managedClub)?{incidents:match.incidents??[]}:{}),
-    events:match.events.map(({team,scorer,assist,minute,clock})=>({team,scorer:scorer&&{id:scorer.id,name:scorer.name},assist:assist&&{id:assist.id,name:assist.name},minute,clock}))};
+    events:match.events.map(({team,scorer,assist,minute,clock})=>({team:worldCanonicalClub(team),scorer:scorer&&{id:scorer.id,name:scorer.name},assist:assist&&{id:assist.id,name:assist.name},minute,clock}))};
   state.matches[id]=result;
   if (tie && (leg===2 || stage==="final")) {
     const t=state.ties[tie], totals=Object.fromEntries(t.clubs.map(club=>[club,0]));
@@ -182,7 +173,7 @@ function renderChampions(previous=false,competition="champions") {
   document.querySelector("#champions-content").hidden=!state;
   if(!state){status.textContent="This competition is available in new careers or from the next season rollover.";return;}
   status.textContent=(state.winner?"Champions: "+state.winner:state.clubs.includes(managedClub)?managedClub+" qualified":managedClub+" did not qualify")
-    +" · "+Object.keys(state.matches).length+" results · "+(state.year===2026?"Real starting results; remaining matches simulated.":"Simulated European season.");
+    +" · "+Object.keys(state.matches).length+" results · "+(state.year===2026?"Real starting results; remaining matches simulated.":"Simulated European season.")+(state.qualification?.find(r=>r.club===managedClub)?" · "+state.qualification.find(r=>r.club===managedClub).reason:"")+(state.qualificationCoverage&&Object.values(state.qualificationCoverage).some(c=>!c.standings||!c.cup||c.leagueCup===false)?" · Some previous-season cup/league records unavailable":"");
   document.querySelector("#champions-table").replaceChildren(...championsTable(state).map((club,i)=>{
     const tr=document.createElement("tr");if(club.club===managedClub)tr.className="united";
     setCells(tr,[i+1]);tr.insertCell().append(labeledClub(club.club));setCells(tr,[club.p,club.w,club.d,club.l,club.gf,club.ga,club.gf-club.ga,club.pts,(Object.keys(state.matches).length>=state.fixtures.filter(r=>r[5]==="league").length?"":"Provisional · ")+(i<8?"Round of 16":i<24?"Play-off":"Eliminated")]);return tr;

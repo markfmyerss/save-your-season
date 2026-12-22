@@ -1,5 +1,5 @@
 // Local-only optional rating input. No remote requests or bundled external database.
-function customRatingKey(id){return "pl-transfer-simulator:rating-draft:"+id;}
+function customRatingKey(id){return "phase6h2-trial:rating-draft:"+id;}
 function ratingInputFold(value){return String(value??"").normalize("NFKD").replace(/\p{M}/gu,"").toLowerCase().replace(/[^a-z0-9]/g,"");}
 function customRatingPosition(value){const p=String(value??"").trim().toUpperCase();return ({GK:"GK",DEF:"DEF",CB:"DEF",LB:"DEF",RB:"DEF",LWB:"DEF",RWB:"DEF",MID:"MID",DM:"MID",CM:"MID",AM:"MID",LM:"MID",RM:"MID",FWD:"FWD",ST:"FWD",CF:"FWD",SS:"FWD",LW:"FWD",RW:"FWD"})[p]??null;}
 function parseRatingCsv(text){
