@@ -25,8 +25,8 @@ h1 {margin:0;font:700 clamp(2.4rem,6vw,4.15rem)/1 "IBM Plex Sans Condensed",syst
 .intro {margin:.75rem 0 0;color:#c0c8d9}
 .feedback {margin:.5rem 0;color:#dbe3f5}
 .feedback:empty {display:none}
-.league-picker {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,7.5rem),1fr));width:min(100%,49rem);gap:.25rem;padding:.25rem;margin:0 0 .9rem;border:1px solid #b9c8ee45;border-radius:.7rem;background:#101c34b8}
-.league-picker button {line-height:1.2;font-family:inherit;font-size:1rem;font-weight:600;border:1px solid transparent;border-radius:.45rem;padding:.6rem .65rem;color:#c6d1e6;background:transparent;cursor:pointer}
+.league-picker {display:flex;flex-wrap:nowrap;width:100%;overflow-x:auto;gap:.25rem;padding:.25rem;margin:0 0 .9rem;border:1px solid #b9c8ee45;border-radius:.7rem;background:#101c34b8}
+.league-picker button {flex:1 0 auto;white-space:nowrap;line-height:1.2;font-family:inherit;font-size:1rem;font-weight:600;border:1px solid transparent;border-radius:.45rem;padding:.6rem .65rem;color:#c6d1e6;background:transparent;cursor:pointer}
 .league-picker button:hover {color:#fff;background:#ffffff12}
 .league-picker button[aria-pressed="true"] {color:#172239;background:#e7efff;border-color:#fff}
 .league-picker button:focus-visible {outline:2px solid #fff;outline-offset:2px}
