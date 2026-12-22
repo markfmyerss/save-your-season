@@ -31,12 +31,10 @@ withPreview(async({root,origin,navigate,evaluate,until,command,delay})=>{
  assert.deepEqual(abort,{saved:false,old:true,alert:true,retry:true,recovery:true});await shot("desktop-save-error");assert(await evaluate("storeSeason()"));pass("Actual IndexedDB transaction abort rolls back payload and index; retry recovers");
  const delayed=await evaluate(`(async()=>{const original=commitCareerRecord;let finish;commitCareerRecord=async(...a)=>{await new Promise(r=>finish=r);return original(...a)};const before=lastStoredRevision,promise=storeSeason(),during=Boolean(careerWriteInFlight),status=seasonSaveStatus.textContent;const duplicate=await storeSeason();finish();const saved=await promise;commitCareerRecord=original;return {during,status,duplicate,saved,advanced:before!==lastStoredRevision};})()`);
  assert.equal(delayed.during,true);assert.equal(delayed.duplicate,false);assert.equal(delayed.saved,true);assert(delayed.advanced);assert(delayed.status.includes("Saving"));pass("Delayed write blocks double save until committed",delayed);
- for(const league of ["premier-league","la-liga","bundesliga","serie-a","ligue-1","championship","segunda-division"]){
-  await evaluate(`location.hash="#table/background/"+${JSON.stringify(league)}+"/2026"`);
-  await until(`!document.querySelector("#view-table").hidden&&worldBrowseState.league===${JSON.stringify(league)}&&document.querySelector("#world-fixture-list").children.length>0`);
-  assert(await evaluate('document.querySelector("#world-fixture-club").options.length>10'));
- }
- pass("Seven world routes render");
+ await evaluate('location.hash="#table/background/segunda-division/2026"');
+ await until('worldBrowseState.league==="segunda-division"');
+ assert(await evaluate('worldBrowseState.record===null&&document.querySelector("#background-league-data").hidden&&document.querySelector("#world-coverage").textContent==="Not tracked"'));
+ pass("Legacy world coverage explicitly marked untracked");
  await display(390,844,true);await shot("mobile-world");
  const width=await evaluate("({viewport:innerWidth,scroll:document.documentElement.scrollWidth})");assert(width.scroll<=width.viewport+1,JSON.stringify(width));pass("Mobile world route geometry",width);
  await evaluate('location.hash="#club-hub"');await until('!document.getElementById("view-club-hub").hidden');await shot("mobile-hub");assert(await evaluate("document.documentElement.scrollWidth<=innerWidth+1"));
@@ -47,5 +45,24 @@ withPreview(async({root,origin,navigate,evaluate,until,command,delay})=>{
  await navigate("/candidate/index.html#my-saves","typeof readCareers==='function'&&document.getElementById('saves-dialog').open");
  const imported=await evaluate(`(async()=>{const before=await listCareerRecords(),source=await getCareerRecord(${JSON.stringify(id)});const file=new File([JSON.stringify({format:"save-your-season-career",version:1,save:JSON.parse(source.raw),shortlist:source.shortlist})],"test.json",{type:"application/json"});await importCareerFile(file);const after=await listCareerRecords(),added=after.find(r=>!before.some(x=>x.id===r.id));const restored=await getCareerRecord(added.id);return {id:added.id,revision:added.revision,same:JSON.stringify(JSON.parse(restored.raw))===JSON.stringify(JSON.parse(source.raw)),list:JSON.stringify(restored.shortlist)===JSON.stringify(source.shortlist)};})()`);
  assert(imported.same&&imported.list);await shot("desktop-my-saves");
- const removed=await evaluate(`(async()=>{const rec=await getCareerRecord(${JSON.stringify(imported.id)});await removeCareerRecord(rec.id,rec.revision);let blocked=false;try{await commitCareerRecord(rec.id,rec.revision,rec.raw,rec.shortlist,rec)}catch(e){blocked=e.name==="CareerConflictError"}return blocked&&await getCareerRecord(rec.id)===null})()`);assert(removed);pass("Portable import fresh identity and stale deleted write rejected");results.complete=true;write();
+ const removed=await evaluate(`(async()=>{const rec=await getCareerRecord(${JSON.stringify(imported.id)});await removeCareerRecord(rec.id,rec.revision);let blocked=false;try{await commitCareerRecord(rec.id,rec.revision,rec.raw,rec.shortlist,rec)}catch(e){blocked=e.name==="CareerConflictError"}return blocked&&await getCareerRecord(rec.id)===null})()`);assert(removed);pass("Portable import fresh identity and stale deleted write rejected");
+ const freshId="ca7d420c-fde5-4f82-be32-0000000062a1";
+ await navigate("/candidate/career.html?save="+freshId+"&club=Arsenal",boot);
+ await evaluate("loadScoutingData()");await until("!careerWriteInFlight");
+ const expected={"premier-league":380,"la-liga":380,"bundesliga":306,"serie-a":380,"ligue-1":306,"championship":552,"segunda-division":462};
+ const actual={};
+ for(const [league,count] of Object.entries(expected)){
+  await evaluate("location.hash="+JSON.stringify("#table/background/"+league+"/2026"));
+  await until(`!document.querySelector("#view-table").hidden&&worldBrowseState.league===${JSON.stringify(league)}&&worldBrowseState.record!==null&&!document.querySelector("#background-league-data").hidden`);
+  const data=await evaluate('({fixtures:worldBrowseState.record.fixtures.length,clubs:worldBrowseState.record.table.length,rows:document.querySelector("#background-standings").children.length,played:worldBrowseState.record.fixtures.filter(f=>f.score).length})');
+  assert.equal(data.fixtures,count,league);assert.equal(data.rows,data.clubs,league);assert(data.played>0,league);
+  await evaluate('document.querySelector("#world-fixture-status").value="all";document.querySelector("#world-fixture-status").dispatchEvent(new Event("change"))');
+  assert.equal(await evaluate('document.querySelector("#world-fixture-count").textContent'),count+" matches",league);
+  actual[league]=data;
+ }
+ pass("Fresh career: seven populated league routes and all 2,766 fixture rows accessible",actual);
+ await display(390,844,true);await shot("mobile-world-populated");
+ assert(await evaluate("document.documentElement.scrollWidth<=innerWidth+1"));
+ pass("Populated mobile league width check");
+ results.complete=true;write();
 },{preload}).catch(error=>{console.error(error);process.exitCode=1;});
