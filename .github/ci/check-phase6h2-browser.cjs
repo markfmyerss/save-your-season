@@ -64,6 +64,8 @@ withPreview(async({root,origin,navigate,evaluate,until,command,delay})=>{
  await display(390,844,true);await shot("mobile-world-populated");
  assert(await evaluate("document.documentElement.scrollWidth<=innerWidth+1"));
  pass("Populated mobile league width check");
+ const locked=await evaluate(`(async()=>{const before=lastStoredRevision;preparingSeasonRollover=true;try{return {rejected:!await storeSeason(),same:before===lastStoredRevision}}finally{preparingSeasonRollover=false}})()`);
+ assert(locked.rejected&&locked.same);pass("Background save cannot enter the transition writer boundary");
  // Real native runtime through the end of a fresh career. Use manual
  // transfer mode to isolate sporting/calendar flow; the local full-season
  // audits exercise the realistic shared CPU market.

@@ -26,8 +26,10 @@ const managedClub = restoredSeason ? (restoredSeason.managedClub ?? originalMana
   : canStartCareer ? requestedClub : null;
 const managedClubId = managedClub === originalManagedClub ? "manchester-united" : "managed:" + managedClub;
 
-function storeSeason(rollover = {}) {
-  if(blockedSeasonSave||careerWriteInFlight)return Promise.resolve(false);
+function storeSeason(rollover = {}, transitionWriter = false) {
+  // Once the transition owns the write boundary, background scouting loads
+  // and other old-season callbacks cannot overwrite its committed successor.
+  if(blockedSeasonSave||careerWriteInFlight||(!transitionWriter&&typeof preparingSeasonRollover!=="undefined"&&preparingSeasonRollover))return Promise.resolve(false);
   const operation=careerFailedRollover?retryRolloverCommit():performSeasonSave(rollover);
   careerWriteInFlight=operation;
   operation.finally(()=>{if(careerWriteInFlight===operation)careerWriteInFlight=null;});

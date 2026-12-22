@@ -1362,7 +1362,7 @@ async function finishSummerWindow() {
   // old season before building an irreversible new-season payload.
   if(matchSavePromise&&!await matchSavePromise)return false;
   if(careerWriteInFlight&&!await careerWriteInFlight)return false;
-  if(careerSaveFailed||blockedSeasonSave||!await storeSeason())return false;
+  if(careerSaveFailed||blockedSeasonSave||!await storeSeason({},true))return false;
   pendingMatchSave=false;
   const startDate = summerMarketStart(seasonYear);
   // Saved summer careers may already have progressed into August. Use their
@@ -1370,7 +1370,7 @@ async function finishSummerWindow() {
   const transitionDate = [startDate,marketToday(),iso(simulationDate)].sort().at(-1);
   settleStartingLoans();
   if(reconcileSummerRetirementLimits()){
-    renderGenerationNotice();syncGenerationMarket();if(!await storeSeason()){showRolloverStatus(seasonSaveError.textContent);return;}render();
+    renderGenerationNotice();syncGenerationMarket();if(!await storeSeason({},true)){showRolloverStatus(seasonSaveError.textContent);return;}render();
   }
   // Managers have the July/August market to fill vacancies; enforce the
   // first-team minimum at kickoff, not when creating the next season.
@@ -1415,7 +1415,7 @@ async function finishSummerWindow() {
   const careerClubsAfterExpiry = releases.length && !snapshot.clubs.some(club => club.id === freeAgentClub.id)
     ? [...snapshot.clubs, freeAgentClub] : snapshot.clubs;
   const archive = archiveCompletedSeason();
-  if (!await storeSeason({opening,clock,league,rosters,players,clubs:careerClubsAfterExpiry,budget,plan,archive,world:nextWorld,market:{...transferMarketState,externalRosters}})) {
+  if (!await storeSeason({opening,clock,league,rosters,players,clubs:careerClubsAfterExpiry,budget,plan,archive,world:nextWorld,market:{...transferMarketState,externalRosters}},true)) {
     showRolloverStatus(seasonSaveError.textContent);
     updateTransfers();
     return false;
