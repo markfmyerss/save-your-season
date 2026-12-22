@@ -82,6 +82,8 @@ function realWorldLoanInfo(player,club=player?.club??managedClub){
 function realLoanClubChanged(club){return (seasonOpening.loanReturns??[]).some(r=>r.club===club||r.realLoanBorrower===club);}
 function realLoanReturnLeague(player){
   const club=player.club;
+  const league=worldClubLeagueName(club);if(league)return league;
+  if(worldBoundaryCandidates.includes(club)||worldReserveClub(club)&&seasonYear>2026)return "Primera Federación (untracked)";
   if(relegatedClubs.includes(club))return careerSecondTier;
   if(Object.hasOwn(careerRosters,club))return careerLeagueName;
   if(Object.hasOwn(leagueRosters,club))return premierLeagueName;
@@ -100,7 +102,7 @@ function syncRealLoanMarketRecords(){
       marketPlayers.push({...returned,league:realLoanReturnLeague(returned),marketId:returned.id??"loan-return-"+valuationKey(returned.name)});
     }
   }
-  try{localStorage.setItem(shortlistStorageKey,JSON.stringify([...shortlist]));}catch{}
+  // Shortlist remapping is persisted atomically with the next career save.
 }
 function openingLoanReturnDate(expiry){
   // Season-long June 30 loans end on summer-market opening day in the career.

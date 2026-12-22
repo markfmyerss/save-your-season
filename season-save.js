@@ -6,52 +6,61 @@ const requestedCareerId = careerParams.get("save");
 const careerId = validCareerId(requestedCareerId) ? requestedCareerId : legacyCareerId;
 const canStartCareer = validCareerId(requestedCareerId) && careerId !== legacyCareerId && careerClubs.includes(requestedClub);
 const seasonSaveKey = careerStorageKey(careerId);
-let lastStoredSeason = null;
+let lastStoredSeason = careerInitialRecord?.raw??null;
+let lastStoredRevision = careerInitialRecord?.revision??null;
+let careerWriteInFlight=null;
 let blockedSeasonSave = false;
-
+let careerSaveFailed=false;
+let careerRecoveryRaw=null;
+let careerRecoveryShortlist=[];
+let careerFailedRollover=null;
 function showSeasonSaveError(message) {
   seasonSaveError.textContent = message;
   seasonSaveError.hidden = false;
+  document.querySelector("#career-save-alert").hidden=false;
+  document.querySelector("#career-retry-save").hidden=blockedSeasonSave||Boolean(careerFailedRollover&&!careerRecoveryRaw);
 }
 
-function readSeasonSave() {
-  try {
-    lastStoredSeason = localStorage.getItem(seasonSaveKey);
-  } catch {
-    showSeasonSaveError("Browser storage is unavailable. This season can only be played in this tab.");
-    return null;
-  }
-  if (lastStoredSeason === null) return null;
-  try {
-    return parseSeasonSave(lastStoredSeason);
-  } catch {
-    blockedSeasonSave = true;
-    showSeasonSaveError("This career could not be opened. You can choose another career in My Saves.");
-    return null;
-  }
-}
-
-const restoredSeason = readSeasonSave();
+const restoredSeason = lastStoredSeason===null?null:(careerInitialRecord?.decodedSave??parseSeasonSave(lastStoredSeason));
 const managedClub = restoredSeason ? (restoredSeason.managedClub ?? originalManagedClub)
   : canStartCareer ? requestedClub : null;
 const managedClubId = managedClub === originalManagedClub ? "manchester-united" : "managed:" + managedClub;
 
-function storeSeason(rollover = {}) {
-  if (blockedSeasonSave) return false;
+function storeSeason(rollover = {}, transitionWriter = false) {
+  // Once the transition owns the write boundary, background scouting loads
+  // and other old-season callbacks cannot overwrite its committed successor.
+  if(blockedSeasonSave||careerWriteInFlight||(!transitionWriter&&typeof preparingSeasonRollover!=="undefined"&&preparingSeasonRollover))return Promise.resolve(false);
+  const operation=careerFailedRollover?retryRolloverCommit():performSeasonSave(rollover);
+  careerWriteInFlight=operation;
+  operation.finally(()=>{if(careerWriteInFlight===operation)careerWriteInFlight=null;});
+  return operation;
+}
+async function retryRolloverCommit(){
+  if(!careerRecoveryRaw)return false;
+  try{
+    const record=await commitCareerRecord(careerId,lastStoredRevision,careerRecoveryRaw,careerRecoveryShortlist,careerFailedRollover);
+    lastStoredRevision=record.revision;lastStoredSeason=record.raw;careerSaveFailed=false;careerFailedRollover=null;
+    careerRecoveryRaw=null;pendingMatchSave=false;
+    location.hash="#calendar";location.reload();return true;
+  }catch(error){
+    if(error.name==="CareerConflictError")blockedSeasonSave=true;
+    showSeasonSaveError(blockedSeasonSave?error.message:"Could not commit the next season. Your previous save remains intact. Retry or export the prepared next-season backup.");
+    return false;
+  }
+}
+async function performSeasonSave(rollover){
   let save,newsSaved;
+  seasonSaveStatus.textContent="Saving career…";
+  careerRecoveryRaw=null;careerRecoveryShortlist=[];
   try {
-    if (localStorage.getItem(seasonSaveKey) !== lastStoredSeason) {
-      blockedSeasonSave = true;
-      showSeasonSaveError("This career changed in another tab. Reopen it from My Saves to continue.");
-      return false;
-    }
     boardUpdate();
     newsSaved=newsSaveState();
     save = JSON.stringify(packCareerSaveSections({
       version: seasonSaveVersion,
       managedClub,
+      world:worldSaveState(rollover.world??careerWorld),
       savedAt:Date.now(),
-      archive:packCareerArchive(rollover.archive ?? previousSeasonArchive),
+      archive:packCareerArchiveYears(rollover.archive ?? previousSeasonArchive),
       opening: rollover.opening ?? seasonOpening,
       clock: rollover.clock ?? {
         date: iso(simulationDate), atEnd,
@@ -61,7 +70,7 @@ function storeSeason(rollover = {}) {
       league: compactCareerLeague(rollover.league ?? {standings: [...standings], results: [...results], reports: [...reports]}),
       transfers: {
         budget: rollover.budget ?? budget, plan: rollover.plan ?? budgetPlan, players: rollover.players ?? snapshot.players, clubs: rollover.clubs ?? snapshot.clubs, rosters: rollover.rosters ?? careerRosters,
-        outgoing: outgoingDeals, signings: [...negotiatedSignings], market:transferMarketState, valuations:careerValuationState,
+        outgoing: outgoingDeals, signings: [...negotiatedSignings], market:rollover.market??transferMarketState, valuations:careerValuationState,
       },
       teamSheet: savedTeamSheet,
       fitness: rollover.opening ? compactFitnessState(fixtureDayNumber(rollover.opening.startDate)) : careerFitnessState,
@@ -72,14 +81,31 @@ function storeSeason(rollover = {}) {
       generations:generationState,
       clubManagement:clubManagementSaveState(newsSaved),
     }));
-    localStorage.setItem(seasonSaveKey, save);
-    if(typeof clearOpeningRatingDraft==="function")clearOpeningRatingDraft();
-  } catch {
-    showSeasonSaveError("This career could not be saved. Check available browser storage in My Saves.");
+    // A rollover is rare and irreversible after navigation: validate its full
+    // serialized form before replacing the current season.
+    if(rollover.opening)parseSeasonSave(save);
+    const signedKeys=new Set([...negotiatedSignings.values()].filter(({player})=>currentMarketClub(player)===managedClub).map(({player})=>marketKey(player)));
+    const list=[...shortlist].filter(key=>!signedKeys.has(key));
+    careerRecoveryRaw=save;careerRecoveryShortlist=list;
+    const record=await commitCareerRecord(careerId,lastStoredRevision,save,list,{club:managedClub,date:rollover.clock?.date??iso(simulationDate),complete:rollover.clock?.atEnd??atEnd,savedAt:Date.now()});
+    lastStoredRevision=record.revision;
+    lastStoredSeason=save;
+    careerRecoveryRaw=null;careerSaveFailed=false;
+    document.querySelector("#career-recovery-export").hidden=true;
+    try{if(typeof clearOpeningRatingDraft==="function")clearOpeningRatingDraft();}catch{}
+  } catch(error) {
+    careerSaveFailed=true;
+    if(rollover.opening)careerFailedRollover={club:managedClub,date:rollover.clock.date,complete:rollover.clock.atEnd,savedAt:Date.now()};
+    if(error.name==="CareerConflictError")blockedSeasonSave=true;
+    // Stop advancing without recursively trying to save the failed mutation.
+    clearTimeout(timer);running=false;simulationRunPurpose=null;
+    try{tlBroadcastRunState();renderSimulationControls();}catch{}
+    seasonSaveStatus.textContent="Progress not saved";
+    showSeasonSaveError(blockedSeasonSave?error.message:"The career could not be saved. Your last committed save is unchanged. Retry Save or export a recovery backup before leaving.");
+    document.querySelector("#career-recovery-export").hidden=!careerRecoveryRaw;
     return false;
   }
   clubManagementState.news=newsSaved;
-  lastStoredSeason = save;
   if (canStartCareer && careerParams.has("club")) {
     const params = new URLSearchParams(careerParams);
     params.delete("club");
@@ -90,15 +116,16 @@ function storeSeason(rollover = {}) {
       // The career was saved; a browser history update is optional.
     }
   }
-  const status = "Saved through " + seasonDateLabel();
+  const status = "Saved through " + (rollover.clock?.date??seasonDateLabel());
   if (seasonSaveStatus.textContent !== status) seasonSaveStatus.textContent = status;
   seasonSaveError.hidden = true;
+  document.querySelector("#career-save-alert").hidden=true;
   return true;
 }
 
-function autosaveCareerChange() {
-  // Changes in a new career stay in this tab until the simulation advances or the career is saved manually.
-  return lastStoredSeason === null || storeSeason();
+async function autosaveCareerChange() {
+  // Explicit career mutations are durable even before the first simulation tick.
+  return await storeSeason();
 }
 
 function unsavedCareerNote() {
@@ -115,6 +142,7 @@ function restoreSeasonTransfers(save) {
   budgetPlan = transfers.plan;
   snapshot.players = transfers.players;
   snapshot.clubs = transfers.clubs;
+  for(const club of Object.keys(careerRosters))delete careerRosters[club];
   Object.assign(careerRosters, transfers.rosters);
   const playersById = new Map(snapshot.players.map(player => [player.id, player]));
   for (const deal of transfers.outgoing) {
@@ -124,4 +152,32 @@ function restoreSeasonTransfers(save) {
   signed = negotiatedSignings.size > 0;
 }
 
-document.querySelector("#save-season").addEventListener("click", () => storeSeason());
+async function retryCareerSave(){
+  const prepared=Boolean(careerFailedRollover);
+  if(await storeSeason()){
+    pendingMatchSave=false;
+    if(!prepared){renderSimulationControls();updateTransfers();scheduleAutomaticRollover();}
+  }
+}
+document.querySelector("#save-season").addEventListener("click",retryCareerSave);
+document.querySelector("#career-retry-save").addEventListener("click",retryCareerSave);
+document.querySelector("#career-recovery-export").addEventListener("click",()=>{
+  if(careerRecoveryRaw)downloadCareerPayload(careerRecoveryRaw,careerRecoveryShortlist,"save-your-season-recovery-"+careerId+".json");
+});
+// Mutations are serialized during a pending write. UI events cannot start a
+// second change while the first transaction is settling. Pause remains usable.
+for(const type of ["click","submit","change","keydown"])document.addEventListener(type,event=>{
+  if(!careerWriteInFlight&&!preparingSeasonRollover){
+    if(!careerSaveFailed)return;
+    const target=event.target;
+    if(event.type==="click"&&(target.closest?.("#career-save-alert, #save-season")||target.closest?.("a[href]")&&!target.closest("a[href]").getAttribute("href")?.startsWith("#")))return;
+    if(event.type==="keydown"&&(["Tab","Escape"].includes(event.key)||target.closest?.("#career-save-alert, #save-season")))return;
+    event.preventDefault();event.stopImmediatePropagation();return;
+  }
+  if(event.type==="click"&&(event.target===advance||advance.contains(event.target))&&running){event.preventDefault();event.stopImmediatePropagation();pause();return;}
+  event.preventDefault();event.stopImmediatePropagation();
+},true);
+window.addEventListener("beforeunload",event=>{
+  if(careerWriteInFlight||careerSaveFailed||pendingMatchSave){event.preventDefault();event.returnValue="";}
+});
+

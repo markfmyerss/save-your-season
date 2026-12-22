@@ -16,13 +16,13 @@ function cmUpdateMode(){
  for(const b of document.querySelectorAll("[data-cm-mode]"))b.setAttribute("aria-pressed",String(b.dataset.cmMode===clubManagementState.mode));
  cmText("cm-mode-label",mode.label);cmText("cm-mode-detail",mode.detail);cmText("cm-calendar-mode",mode.label);
 }
-function cmSetMode(mode){
+async function cmSetMode(mode){
  if(!Object.hasOwn(clubManagementModes,mode)||mode===clubManagementState.mode)return;
  trainingUpdate();newsUpdate();
  const old=clubManagementState.mode,oldBoard=structuredClone(clubManagementState.board),oldLeadership=structuredClone(clubManagementState.leadership),oldTraining=structuredClone(clubManagementState.training),oldNews=structuredClone(clubManagementState.news);clubManagementState.mode=mode;
  leadershipModeChanged(mode,old);
  if(mode==="off"&&clubManagementState.board.current&&!clubManagementState.board.current.finalized)clubManagementState.board.current.paused=true;
- if(!storeSeason()){clubManagementState.mode=old;clubManagementState.board=oldBoard;clubManagementState.leadership=oldLeadership;clubManagementState.training=oldTraining;clubManagementState.news=oldNews;cmUpdateMode();boardRender();leadershipRender();trainingRender();newsRender();cmText("cm-mode-feedback","Could not save the setting. Your previous preference is unchanged.");return;}
+ if(!await storeSeason()){clubManagementState.mode=old;clubManagementState.board=oldBoard;clubManagementState.leadership=oldLeadership;clubManagementState.training=oldTraining;clubManagementState.news=oldNews;cmUpdateMode();boardRender();leadershipRender();trainingRender();newsRender();cmText("cm-mode-feedback","Could not save the setting. Your previous preference is unchanged.");return;}
  cmUpdateMode();boardRender();leadershipRender();trainingRender();newsRender();cmText("cm-mode-feedback",clubManagementModes[mode].label+" management preference saved.");
 }
 function cmCurrentFixture(){

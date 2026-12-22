@@ -75,7 +75,7 @@ function trainingRecordReview(identity,year,before,after,focus){
  p.review={year,days:focus.days,focuses:focus.focuses,
    changes:Object.keys(after.attributes).map(k=>[k,Math.round((after.attributes[k]-before.attributes[k])*1000)/1000])};
 }
-function trainingSetPlan(id,focus){
+async function trainingSetPlan(id,focus){
  if(clubManagementState.mode==="off")return "Enable Advisory or Active management to set a focus.";
  if(active||running)return "Pause between matches to change a development plan.";
  if(careerComplete())return "This career is complete.";
@@ -92,7 +92,7 @@ function trainingSetPlan(id,focus){
    p=state.plans[key]={position:player.position,focus:"auto",year:seasonYear,lastDate:iso(simulationDate),changed:today,present:true,exposure:{},monthly:null,review:null};
  }
  p.focus=focus;p.changed=today;
- if(!storeSeason()){clubManagementState.training=previous;return "Could not save the plan. Your previous preference is unchanged.";}
+ if(!await storeSeason()){clubManagementState.training=previous;return "Could not save the plan. Your previous preference is unchanged.";}
  return null;
 }
 function trainingViewPlayer(id){return managedPlayers().find(p=>p.id===id)??null;}
@@ -141,9 +141,9 @@ function trainingRenderProfile(player){
 document.getElementById("cm-training-player").addEventListener("change",e=>{
  trainingSelected=e.target.value;trainingRenderEditor("cm-training",trainingViewPlayer(trainingSelected));cmText("cm-training-feedback","");
 });
-document.getElementById("cm-training-editor").addEventListener("submit",e=>{
- e.preventDefault();const error=trainingSetPlan(trainingSelected,document.getElementById("cm-training-focus").value);trainingRender();cmText("cm-training-feedback",error??"Development plan saved.");
+document.getElementById("cm-training-editor").addEventListener("submit",async e=>{
+ e.preventDefault();const error=await trainingSetPlan(trainingSelected,document.getElementById("cm-training-focus").value);trainingRender();cmText("cm-training-feedback",error??"Development plan saved.");
 });
-document.getElementById("profile-training-editor").addEventListener("submit",e=>{
- e.preventDefault();const error=trainingSetPlan(trainingProfileId,document.getElementById("profile-training-focus").value);trainingRenderProfile(trainingViewPlayer(trainingProfileId));cmText("profile-training-feedback",error??"Development plan saved.");
+document.getElementById("profile-training-editor").addEventListener("submit",async e=>{
+ e.preventDefault();const error=await trainingSetPlan(trainingProfileId,document.getElementById("profile-training-focus").value);trainingRenderProfile(trainingViewPlayer(trainingProfileId));cmText("profile-training-feedback",error??"Development plan saved.");
 });

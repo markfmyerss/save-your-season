@@ -18,6 +18,7 @@ function bracketRoundTies(state,stage){
   });
 }
 function bracketExpectedTies(stage,key){
+  if(isPromotionPlayoff(key))return ({eliminator:2,semifinals:2,final:1})[stage]??0;
   if(key==="copa")return ({"first-round":56,"second-round":28,"round-of-32":16,"round-of-16":8})[stage]??({quarterfinals:4,semifinals:2,final:1})[stage]??0;
   if(key==="fa")return ({"third-round":32,"fourth-round":16,"fifth-round":8,quarterfinals:4,semifinals:2,final:1})[stage]??0;
   if(key==="carabao")return ({"second-round":23,"third-round":16,"fourth-round":8,quarterfinals:4,semifinals:2,final:1})[stage]??0;
@@ -59,7 +60,7 @@ function makeBracketTie(tie,state,stage,index){
         footer.append(leg);
       }
     }
-    const note=tie.last?.shootout?"Pens "+tie.last.shootout.join("–")+" · "+(tie.winner??""):tie.last?.penalties?tie.last.penalties+" won on penalties":tie.last?.extraTime?"After extra time":tie.complete&&tie.winner?(stage==="final"?"Winner":"Advanced"):tie.played.length?"First leg complete":null;
+    const note=tie.last?.higherSeed?"Higher league finisher advances":tie.last?.shootout?"Pens "+tie.last.shootout.join("–")+" · "+(tie.winner??""):tie.last?.penalties?tie.last.penalties+" won on penalties":tie.last?.extraTime?"After extra time":tie.complete&&tie.winner?(stage==="final"?"Winner":"Advanced"):tie.played.length?"First leg complete":null;
     if(note){const text=document.createElement("span");text.className="knockout-tie-note";text.textContent=note;footer.append(text);}
     if(tie.played.length&&tie.played.every(r=>state.matches[r[4]]?.real)){const real=document.createElement("span");real.textContent="Real result";footer.append(real);}
     if(footer.children.length)card.append(footer);

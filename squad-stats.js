@@ -1,4 +1,4 @@
-let squadStatsRequest;
+const squadStatsRequests=new Map();
 const statsSquadSort = {column:"goals", direction:-1};
 bindSquadSort("#squad-stats", statsSquadSort, renderSquadStats);
 const statsNameAliases = {
@@ -12,17 +12,15 @@ function statsNameKey(name) {
   return statsNameAliases[key] ?? key;
 }
 
-function loadRealPlayerStats() {
-  return squadStatsRequest ??= fetch(isLaLigaCareer ? "la-liga-match-details.json" : "player-stats-data.json", {cache:"no-cache", signal:AbortSignal.timeout(12000)})
-    .then(response => {
-      if (!response.ok) throw new Error("Real player stats unavailable.");
-      return response.json();
-    }).then(({matches}) => isLaLigaCareer
-      ? Object.fromEntries(Object.entries(matches).filter(([,match]) => match.events).map(([key,match]) => [key,match.events]))
-      : matches).catch(error => {
-      squadStatsRequest = null;
-      throw error;
-    });
+function loadRealPlayerStats(leagueId=careerLeagueCatalog.leagueFor(managedClub)?.id??careerLeagueId) {
+  if(!["premier-league","la-liga"].includes(leagueId))return Promise.resolve({});
+  if(squadStatsRequests.has(leagueId))return squadStatsRequests.get(leagueId);
+  const spain=leagueId==="la-liga";
+  const request=fetch(spain?"la-liga-match-details.json":"player-stats-data.json",{cache:"no-cache",signal:AbortSignal.timeout(12000)})
+    .then(response=>{if(!response.ok)throw new Error("Real player stats unavailable.");return response.json();})
+    .then(({matches})=>spain?Object.fromEntries(Object.entries(matches).filter(([,match])=>match.events).map(([key,match])=>[key,match.events])):matches)
+    .catch(error=>{squadStatsRequests.delete(leagueId);throw error;});
+  squadStatsRequests.set(leagueId,request);return request;
 }
 
 function statsIdentity(club, name) {
@@ -181,9 +179,9 @@ async function renderSquadStats() {
   if (archive) document.querySelector("#squad-player-count").textContent = archive.squad.length + " players";
   let data;
   if (count) {
-    if (!squadStatsRequest) status.textContent = "Loading season totals…";
+    if (!squadStatsRequests.size) status.textContent = "Loading season totals…";
     try {
-      data = await loadRealPlayerStats();
+      data = await loadRealPlayerStats(archive?managedArchiveLeague(archive.year):careerLeagueId);
     } catch {
       // The saved match reports can still supply the simulated portion.
     }
@@ -192,7 +190,7 @@ async function renderSquadStats() {
 
   const real = realStatsForSave(data, realFixtures);
   const season = careerSeasonLabel(archive?.year ?? seasonYear);
-  const summary = season + " " + careerLeagueName;
+  const summary=season+" "+worldLeagueDefinition(archive?managedArchiveLeague(archive.year):careerLeagueId).name;
   status.textContent = !count || real.covered === count ? summary
     : summary + " · Starting player records are incomplete. Some totals may be low.";
 
@@ -304,9 +302,9 @@ async function renderLeagueLeaders(showingPrevious) {
   const unavailable = showingPrevious && !archive;
   let data;
   if (realFixtures.length) {
-    if (!squadStatsRequest) status.textContent = "Loading season totals…";
+    if (!squadStatsRequests.size) status.textContent = "Loading season totals…";
     try {
-      data = await loadRealPlayerStats();
+      data = await loadRealPlayerStats(archive?managedArchiveLeague(archive.year):careerLeagueId);
     } catch {
       // Completed simulated matches remain available.
     }

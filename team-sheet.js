@@ -541,14 +541,14 @@ function automaticSubstitutions(side, opponent, minute, aggregateLead=0) {
   return makeMatchSubstitutions(side,minute,count,differential);
 }
 
-saveSheet.addEventListener("click", () => {
+saveSheet.addEventListener("click", async () => {
   if (saveSheet.disabled) return;
   reconcileTeamOrder();
   savedTeamSheet = {formation:chosenFormation,order:teamOrder.slice()};
   manualLineupDraft = false;
   selectedSlot = null;
   // The explicit Save lineup action must persist even before the first simulation tick.
-  sheetStatus.textContent = storeSeason() ? "Lineup saved for the next kick-off."
+  sheetStatus.textContent = await storeSeason() ? "Lineup saved for the next kick-off."
     : "Lineup applied for this tab. The season could not be saved.";
   renderTeamSheet();
 });

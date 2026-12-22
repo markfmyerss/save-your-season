@@ -44,7 +44,7 @@ function loanTermsForm(t,submit,{counter=false,optionAllowed=true}={}){
   form.addEventListener("submit",e=>{e.preventDefault();if(form.reportValidity())submit({wageShare:Number(share.value),expectedRole:role.value,optionFee:Number(option.value)>0?roundTransferFee(fromCareerMoney(Number(option.value))):null});});
   return form;
 }
-function loanCounterOffer(offer,terms){
+async function loanCounterOffer(offer,terms){
   expireMarketOffers();
   const player=managedPlayers().find(p=>p.id===offer.playerId);
   if(offer.status!=="pending"||!player||offer.kind!=="loan"||!canDepart(player,"loan")||!offer.loanTerms)return false;
@@ -61,7 +61,7 @@ function loanCounterOffer(offer,terms){
   const consent=loanConsent(player,managedClub,ctx.club,Math.min(opportunity,loanRoleCeiling[terms.expectedRole]),preferenceOpportunity(player,managedClub,preferenceClubContext(managedClub)));
   if(declinedLoansFor(player.id)>0&&!consent.willing){marketOfferMessage("The revised terms would not resolve the player’s playing-time concerns.");return false;}
   offer.loanTerms=proposed;offer.wageShare=proposed.wageShare;offer.willing=consent.willing;offer.loanInterest=consent.interest;offer.loanReason=consent.reason;offer.loanDecisionVersion=2;offer.counters++;
-  if(!storeSeason()){Object.assign(offer,old);return false;}
+  if(!await storeSeason()){Object.assign(offer,old);return false;}
   renderOfferInbox();marketOfferMessage(offer.club+" agreed to the revised loan terms. Player consent is based on the agreed role and does not reroll.");return true;
 }
 function validateOutgoingLoan(offer,player){
@@ -90,7 +90,7 @@ function settleOutgoingLoanOption(deal){
   budget=Math.round((budget+t.optionFee)*1e6)/1e6;
   return true;
 }
-function requestIncomingLoan(player,terms){
+async function requestIncomingLoan(player,terms){
   const availability=marketTransferAvailability(player),parent=availability.club;
   const fail=message=>({ok:false,message});
   if(!realisticTransfers()||availability.reason||availability.freeAgent||!activeTransferWindow()||availability.buyback)return fail(availability.reason||"This player is unavailable for a loan.");
@@ -121,7 +121,7 @@ function requestIncomingLoan(player,terms){
   if(!parentExpiry)delete signing.careerContract;
   const index=roster.indexOf(entry);roster.splice(index,1);snapshot.players.push(signing);careerLoans().push(loan);
   const rollbackLineup=reconcileSavedLineupForRosterChange();
-  if(!autosaveCareerChange()){rollbackLineup();careerLoans().pop();snapshot.players.pop();roster.splice(index,0,entry);return fail("The loan could not be saved.");}
+  if(!await autosaveCareerChange()){rollbackLineup();careerLoans().pop();snapshot.players.pop();roster.splice(index,0,entry);return fail("The loan could not be saved.");}
   renderOutgoingLog();render();renderMarket();renderShortlist();showDate();return {ok:true,message:player.name+" joined on loan. No permanent transfer fee was paid."};
 }
 function returnCareerLoans(){
@@ -140,7 +140,7 @@ function returnCareerLoans(){
   if(changed)reconcileSavedLineupForRosterChange();
   return changed;
 }
-function exerciseIncomingOption(l,years,weeklyGbp){
+async function exerciseIncomingOption(l,years,weeklyGbp){
   const fail=message=>({ok:false,message});
   expireCareerLoanOptions();
   if(l.status!=="option available"||!protectedLoanOption(l.marketPlayer,l.parentClub))return fail("The purchase option has expired.");
@@ -160,7 +160,7 @@ function exerciseIncomingOption(l,years,weeklyGbp){
   negotiatedSignings.set(purchaseId,{player:l.marketPlayer,signedPlayerId:id,fee:amount,year:marketWindowYear(),window:activeTransferWindow(),date:marketToday(),sequence:nextTransferDealSequence(),sellerClub:l.parentClub,valuationEur:careerValuationEur(entry,l.parentClub),loanOption:true});
   refreshReplacementClub(l.parentClub);
   const rollback=reconcileSavedLineupForRosterChange();
-  if(!autosaveCareerChange()){rollback();rollbackReplacement();l.status="option available";negotiatedSignings.delete(purchaseId);snapshot.players.pop();roster.splice(index,0,entry);budget=prev;return fail("The signing could not be saved.");}
+  if(!await autosaveCareerChange()){rollback();rollbackReplacement();l.status="option available";negotiatedSignings.delete(purchaseId);snapshot.players.pop();roster.splice(index,0,entry);budget=prev;return fail("The signing could not be saved.");}
   renderOutgoingLog();render();renderMarket();showDate();return {ok:true,message:l.name+" signed permanently for "+budgetLabel(l.optionFee)+"."};
 }
 function renderLoanRequest(player,availability){
@@ -170,7 +170,7 @@ function renderLoanRequest(player,availability){
   const parent=availability.club,playerRecord=marketAbilityRecord(player,parent),context=preferenceClubContext(managedClub);
   const role=loanRole(preferenceOpportunity(playerRecord,managedClub,context,null,parent));
   const feedback=document.createElement("p");feedback.setAttribute("role","status");
-  details.append(description,loanTermsForm({wageShare:65,expectedRole:role,optionFee:null},terms=>{const result=requestIncomingLoan(player,terms);if(result.ok){renderMarketProfile();document.querySelector("#player-market-status").textContent=result.message;}else feedback.textContent=result.message;}),feedback);panel.append(details);
+  details.append(description,loanTermsForm({wageShare:65,expectedRole:role,optionFee:null},async terms=>{const result=await requestIncomingLoan(player,terms);if(result.ok){renderMarketProfile();document.querySelector("#player-market-status").textContent=result.message;}else feedback.textContent=result.message;}),feedback);panel.append(details);
 }
 function renderLoanDashboard(){
   expireCareerLoanOptions();
@@ -184,7 +184,7 @@ function renderLoanDashboard(){
     if(l.status==="option available"){
       const form=document.createElement("form");form.className="career-loan-form";const yrs=document.createElement("select"),wage=document.createElement("input"),label=document.createElement("label"),wlabel=document.createElement("label"),b=document.createElement("button");
       for(let i=1;i<=5;i++)yrs.append(selectOption(i,i+" years"));yrs.value="3";label.textContent="Contract";label.append(yrs);wage.type="number";wage.min=Math.ceil(careerMoney(l.weeklyGbp));wage.step="1";wage.value=Math.ceil(careerMoney(l.weeklyGbp*1.1));wlabel.textContent="Weekly salary ("+careerCurrencySymbol+")";wlabel.append(wage);b.textContent="Exercise purchase option";b.className="primary";b.type="submit";const feedback=document.createElement("p");feedback.setAttribute("role","status");
-      form.append(label,wlabel,b,feedback);form.addEventListener("submit",e=>{e.preventDefault();const result=exerciseIncomingOption(l,Number(yrs.value),careerPounds(Number(wage.value)));if(result.ok){renderLoanDashboard();tcRenderSummary();marketOfferMessage(result.message);}else feedback.textContent=result.message;});el.append(form);
+      form.append(label,wlabel,b,feedback);form.addEventListener("submit",async e=>{e.preventDefault();const result=await exerciseIncomingOption(l,Number(yrs.value),careerPounds(Number(wage.value)));if(result.ok){renderLoanDashboard();tcRenderSummary();marketOfferMessage(result.message);}else feedback.textContent=result.message;});el.append(form);
     }rows.push(el);
   }
   list.replaceChildren(...rows);if(!rows.length)list.textContent="No active loan agreements or purchase options.";

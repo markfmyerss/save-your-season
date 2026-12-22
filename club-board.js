@@ -44,10 +44,12 @@ function boardCreate(now,history){
  const squads=now.table.map(r=>({club:r.club,quality:boardSquadStrength(r.club)})).sort((a,b)=>b.quality-a.quality||a.club.localeCompare(b.club));
  const strengthRank=squads.findIndex(r=>r.club===managedClub)+1,stature=historicalClubStature(managedClub);
  const promoted=(seasonOpening.promoted??[]).includes(managedClub);
- const lastTable=seasonOpening.ratingTable??[];
+ const moved=seasonOpening.transition?.from!==undefined&&seasonOpening.transition.from!==careerLeagueId;
+ const lastTable=moved?(seasonOpening.destinationPriorTable??[]):seasonOpening.ratingTable??[];
  const previousIndex=lastTable.findIndex(row=>row[0]===managedClub);
- const priorRank=history.at(-1)?.finalRank??(previousIndex>=0?previousIndex+1:null);
+ const priorRank=(!moved?history.at(-1)?.finalRank:null)??(previousIndex>=0?previousIndex+1:null);
  const goal=boardLeagueGoal({...now,strengthRank,stature,promoted,priorRank});
+ if(isSecondTierCareer&&goal.label==="Stay in the top flight")goal.label="Avoid the relegation places";
  const eligible=boardCompetitions().filter(c=>!c.eliminated&&!c.won&&c.reached<c.stages.length-1);
  // One secondary goal at most; weaker teams are judged on league survival alone.
  const c=strengthRank<=12?eligible[0]:null;

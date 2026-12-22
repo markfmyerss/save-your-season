@@ -106,7 +106,7 @@ function advanceMatchAvailability(match){
     }
     const eligible=side.onPitch.filter(Boolean);
     if(eligible.length<8)continue;
-    const leagueFactor=typeof isLaLigaCareer!=="undefined"&&isLaLigaCareer&&!europeanKeys.includes(match.competition)?1.12:1;
+    const leagueFactor=typeof isSpanishCareer!=="undefined"&&isSpanishCareer&&!europeanKeys.includes(match.competition)?1.12:1;
     const draw=Math.random();
     if(draw>=(rules.red+rules.yellow)*leagueFactor)continue;
     const incidents=match.incidents??[];
@@ -164,12 +164,12 @@ function renderAvailabilitySettings(){
   note.hidden=!statuses.length;note.textContent=[injuries?injuries+" injured":"",bans?bans+" suspended for the next match":""].filter(Boolean).join(" · ");
 }
 function initializeAvailabilityUI(){
-  for(const b of document.querySelectorAll("[data-availability-mode]"))b.addEventListener("click",()=>{
+  for(const b of document.querySelectorAll("[data-availability-mode]"))b.addEventListener("click",async()=>{
     if(active||running)return;
     const mode=b.dataset.availabilityMode;if(!Object.hasOwn(availabilityRules,mode))return;
     const previous=careerAvailabilityState.mode,players=careerAvailabilityState.players;careerAvailabilityState.mode=mode;
     if(mode==="off")careerAvailabilityState.players={};
-    if(!storeSeason()){careerAvailabilityState.mode=previous;careerAvailabilityState.players=players;}
+    if(!await storeSeason()){careerAvailabilityState.mode=previous;careerAvailabilityState.players=players;}
     renderAvailabilitySettings();renderTeamSheet();renderSquad();
   });
 }

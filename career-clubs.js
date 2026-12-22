@@ -24,9 +24,10 @@ function shortlistKey(id, club) {
 
 const originalManagedClub = "Manchester United";
 const premierCareerClubs = startingTable.map(([club]) => club);
-const careerClubs = [...premierCareerClubs, ...laLigaClubNames].sort((a, b) => a.localeCompare(b, "en-GB"));
+const careerLeagueCatalog = createWorldOpeningCatalog({...Object.fromEntries(Object.entries(secondTierLeagueData).map(([id,d])=>[id,d.table.map(r=>r[0])])),"premier-league":premierCareerClubs,"la-liga":[...laLigaClubNames],...Object.fromEntries(europeanScouting.filter(l=>worldContinentalLeague(l.key)).map(l=>[l.key,l.clubs.map(c=>c.name)]))});
+const careerClubs = careerLeagueCatalog.clubs();
 
-const seasonSaveVersion = 1;
+const seasonSaveVersion = 7;
 
 function seasonDate(value) {
   return typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value)
@@ -74,17 +75,49 @@ function expandCareerLeague(league){
   const expanded={...league,reports:league.reports.map(report),results:league.results.map(report)};delete expanded.reportPlayers;return expanded;
 }
 
+// V4 adds cup and qualification records to the existing compressed opening.
+function validatePhase6dOpening(opening,clock,leagueId){
+  const keys=["fa","carabao","copa","dfb","coppa","cdf",...Object.values(worldPlayoffKeys)];
+  if(opening.cups!==undefined){
+    if(!opening.cups||typeof opening.cups!=="object"||Array.isArray(opening.cups))throw Error("Invalid cup collection");
+    for(const [key,state] of Object.entries(opening.cups)){
+      if(!keys.includes(key)||state.key!==key||state.year!==(opening.year??2026)||!Array.isArray(state.clubs)||new Set(state.clubs).size!==state.clubs.length||!Array.isArray(state.fixtures)||!state.matches||state.background!==undefined&&typeof state.background!=="boolean")throw Error("Invalid cup state");
+      const ids=new Set();
+      for(const row of state.fixtures){
+        if(!seasonDate(row[0])||row[3]!==key||!state.clubs.includes(row[1])||!state.clubs.includes(row[2])||row[1]===row[2]||ids.has(row[4]))throw Error("Invalid cup fixture");
+        ids.add(row[4]);
+        const m=state.matches[row[4]];
+        if(m&&(!Number.isInteger(m.homeGoals)||!Number.isInteger(m.awayGoals)||Math.min(m.homeGoals,m.awayGoals)<0||m.winner&&!row.slice(1,3).includes(m.winner)||row[0]>clock.date))throw Error("Invalid cup result");
+      }
+      if(Object.keys(state.matches).some(k=>!ids.has(k))||state.winner&&!state.clubs.includes(state.winner))throw Error("Invalid cup result identity");
+    }
+  }
+  validateLeagueDeciders(opening.leagueDeciders,leagueId,opening.table.map(r=>r[0]),clock.atEnd,clock.date);
+  const covered=["champions","europa","conference"].filter(k=>opening[k]?.qualification);
+  if(covered.length){
+    const seen=new Set();
+    if(covered.length!==3)throw Error("Incomplete European qualification");
+    for(const key of covered){
+      const state=opening[key],q=state.qualification;
+      if(!Array.isArray(q)||q.length!==36||state.clubs?.length!==36||q.some((r,i)=>r.club!==state.clubs[i]||typeof r.reason!=="string"||seen.has(r.club)||(seen.add(r.club),false)))throw Error("Invalid European qualification");
+    }
+  }
+}
+
 function parseSeasonSave(raw) {
   const save = unpackCareerSaveSections(JSON.parse(raw));
   const {opening, clock, league, transfers, teamSheet} = save;
-  if (save.version !== seasonSaveVersion || !seasonDate(opening.startDate) || !seasonDate(clock.date)
-    || !careerClubs.includes(save.managedClub ?? originalManagedClub)
+  const originalLeague=careerLeagueCatalog.leagueFor(save.managedClub ?? originalManagedClub);
+  const leagueDefinition=save.version>=5?worldLeagueDefinition(save.world?.primaryLeagueId):originalLeague;
+  if(!leagueDefinition?.enabled||!originalLeague||leagueDefinition.country!==originalLeague.country||save.version<6&&leagueDefinition.id!==originalLeague.id)throw Error("Invalid managed league identity");
+  if (![1,2,3,4,5,6,seasonSaveVersion].includes(save.version) || (save.version<3&&worldContinentalLeague(leagueDefinition?.id)) || (save.version<5&&worldSecondTier(leagueDefinition?.id)) || !seasonDate(opening.startDate) || !seasonDate(clock.date)
+    || !leagueDefinition || !careerClubs.includes(save.managedClub ?? originalManagedClub)
     || !opening.table?.some(([club]) => club === (save.managedClub ?? originalManagedClub))
-    || !Array.isArray(opening.fixtures) || !Array.isArray(opening.realResults) || opening.table?.length !== 20
-    || opening.fixtures.length + opening.realResults.length !== 380
+    || !Array.isArray(opening.fixtures) || !Array.isArray(opening.realResults) || opening.table?.length !== leagueDefinition.clubCount
+    || opening.fixtures.length + opening.realResults.length !== leagueDefinition.fixtureCount
     || !Array.isArray(clock.otherMatches) || typeof clock.atEnd !== "boolean"
     || (clock.active && !seasonDate(clock.active.fixture?.date))
-    || !seasonEntries(league.standings) || league.standings.length !== 20
+    || !seasonEntries(league.standings) || league.standings.length !== leagueDefinition.clubCount
     || !seasonEntries(league.results) || !seasonEntries(league.reports)
     || !Number.isFinite(transfers.budget) || !Number.isFinite(transfers.plan?.january)
     || !Number.isFinite(transfers.plan?.summer) || !["realistic", "custom"].includes(transfers.plan.mode)
@@ -93,7 +126,10 @@ function parseSeasonSave(raw) {
     || !transfers.rosters || !Array.isArray(teamSheet.order) || typeof teamSheet.formation !== "string") {
     throw new Error("Invalid season save");
   }
-  if(save.archive!==undefined)save.archive=unpackCareerArchive(save.archive);
+  if(save.archive!==undefined)save.archive=unpackCareerArchiveYears(save.archive);
+  save.world=save.version===1?restoreCareerWorld(save,careerLeagueCatalog):save.version===2?worldRestoreV2(save,leagueDefinition.id):worldRestoreV3(save,leagueDefinition.id);
+  if(save.version>=4)validatePhase6dOpening(opening,clock,leagueDefinition.id);
+  if(save.version>=6)validateMovementSave(save,originalLeague.id);
   save.league=expandCareerLeague(league);
   if(save.development?.customRatings!==undefined){
     if(!Array.isArray(save.development.customRatings))throw Error("Invalid custom ratings");

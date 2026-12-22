@@ -199,7 +199,7 @@ function showSigningExpiry() {
 
 personalYears.addEventListener("change",()=>{showSigningExpiry();renderPersonalPreference();});
 personalWage.addEventListener("input",()=>renderPersonalPreference());
-personalTerms.addEventListener("submit", event => {
+personalTerms.addEventListener("submit", async event => {
   event.preventDefault();
   if (!negotiation || personalTerms.hidden || negotiation.window !== activeTransferWindow()) return;
   const {player, fee:amount, minimumWage, sellerClub, window} = negotiation;
@@ -244,7 +244,7 @@ personalTerms.addEventListener("submit", event => {
   const valuationEur=playerMarketValueEur(player)??careerValuationEur(player,currentSeller);
   const signing = buyback ?? {
     id:"market-signing-" + player.marketId,name:player.name,position:player.position,
-    currentClubId:managedClubId,valuationSourceClub:player.club,fitnessIdentityKey:fitnessIdentity(seller?.[sellerIndex]??player,currentSeller), ...(valuationEur?{valueEur:valuationEur}:{}),impact:playerImpact(seller?.[sellerIndex]??player,currentSeller),marketImpact:valuationEur?marketTalent(valuationEur):marketBasedImpact(seller?.[sellerIndex]??player,currentSeller),
+    currentClubId:managedClubId,valuationSourceClub:player.club,...(player.birthDate?{birthDate:player.birthDate}:{}),...(player.modeledValue?{modeledValue:true}:{}),fitnessIdentityKey:fitnessIdentity(seller?.[sellerIndex]??player,currentSeller), ...(valuationEur?{valueEur:valuationEur}:{}),impact:playerImpact(seller?.[sellerIndex]??player,currentSeller),marketImpact:valuationEur?marketTalent(valuationEur):marketBasedImpact(seller?.[sellerIndex]??player,currentSeller),
     impactVersion:goalModelVersion,
     selectionProfile:cpuPlayerProfile(player, player.club), primaryPosition:primaryPosition(player), registration:{category:"pending",homegrown:null},
     ...(player.transfermarktId ? {transfermarktId:player.transfermarktId} : {}),
@@ -267,7 +267,7 @@ personalTerms.addEventListener("submit", event => {
   });
   if(replacement.ctx)refreshReplacementClub(currentSeller);
   const rollbackLineup = reconcileSavedLineupForRosterChange();
-  if (!autosaveCareerChange()) {
+  if (!await autosaveCareerChange()) {
     rollbackLineup();rollbackBidRace();rollbackReplacement();
     negotiatedSignings.delete(purchaseId);
     if (buyback) {

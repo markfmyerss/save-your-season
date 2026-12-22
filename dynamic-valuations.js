@@ -122,7 +122,7 @@ function applySeasonValuations(){
     }
   }
   const finalRanks=new Map(rankedStandings().map((r,i)=>[r.club,i+1]));
-  const prior=seasonOpening.ratingTable??seasonTable;
+  const prior=seasonOpening.destinationPriorTable??seasonOpening.ratingTable??seasonTable;
   const openingRanks=new Map(prior.slice().sort((a,b)=>b[7]-a[7]||(b[5]-b[6])-(a[5]-a[6])).map((r,i)=>[r[0],i+1]));
   const at=iso(simulationDate);
   let up=0,down=0,unchanged=0;

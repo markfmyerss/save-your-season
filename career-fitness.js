@@ -211,7 +211,7 @@ function initializeFitnessUI(){
   document.querySelector("#fixture-fitness").addEventListener("toggle",()=>renderLiveFitness(active));
   document.querySelector("#recommend-rotation").addEventListener("click",recommendRotation);
   document.querySelector("#squad-fitness-sort").addEventListener("change",renderSquad);
-  for(const button of document.querySelectorAll("[data-fitness-mode]"))button.addEventListener("click",()=>{
+  for(const button of document.querySelectorAll("[data-fitness-mode]"))button.addEventListener("click",async()=>{
     if(active||running)return;
     const next=button.dataset.fitnessMode,old=careerFitnessState.mode;
     if(next===old)return;
@@ -219,7 +219,7 @@ function initializeFitnessUI(){
     const updated={};
     if(next!=="off"&&old!=="off")for(const [key,entry] of Object.entries(beforePlayers))updated[key]=recoverFitnessEntry(entry,day,old);
     careerFitnessState.mode=next;careerFitnessState.players=updated;
-    if(!storeSeason()){careerFitnessState.mode=old;careerFitnessState.players=beforePlayers;}
+    if(!await storeSeason()){careerFitnessState.mode=old;careerFitnessState.players=beforePlayers;}
     renderFitnessCalendar();
     renderTeamSheet();renderSquad();
   });

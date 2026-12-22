@@ -235,24 +235,20 @@ const marketToday=()=>{
   if(activeTransferWindow()!=="summer"||!atEnd)return iso(simulationDate);
   const date=new Date(summerMarketStart(seasonYear)+"T00:00:00Z");
   date.setUTCDate(date.getUTCDate()+(transferMarketState.summerDays[seasonYear]??0));
-  return iso(date);
+  return [iso(date),iso(simulationDate)].sort().at(-1);
 };
 // Canonical names follow the scouting catalogue so a European competition alias
 // cannot maintain a second roster, budget or market identity.
-const marketClubAliases={
-  "Juventus":"Juventus FC","Atalanta":"Atalanta BC","Bayer Leverkusen":"Bayer 04 Leverkusen",
-  "Lyon":"Olympique Lyon","Marseille":"Olympique Marseille","Stade Rennais":"Stade Rennais FC",
-  "TSG Hoffenheim":"TSG 1899 Hoffenheim",
-};
-const marketCanonicalClub=club=>marketClubAliases[club]??club;
+const marketCanonicalClub=worldCanonicalClub;
 const marketArchiveClubs=new Map(europeanScouting.flatMap(l=>l.clubs.map(c=>[c.name,{...c,league:l.league,archiveKey:l.key}])));
 function marketClubLeague(club){
   club=marketCanonicalClub(club);
   if(club==="Free agents")return club;
-  if(relegatedClubs.includes(club))return careerSecondTier;
-  if(standings.has(club))return careerLeagueName;
+  const current=worldLeagueDefinition(careerWorldMembership.get(club));
+  if(current)return current.name;
+  if(worldBoundaryCandidates.includes(club)||worldReserveClub(club)&&careerWorld.year>2026)return "Primera Federación (untracked)";
   if(Object.hasOwn(leagueRosters,club))return premierLeagueName;
-  return marketArchiveClubs.get(club)?.league??"Other clubs";
+  return careerLeagueCatalog.leagueFor(club)?.name??marketArchiveClubs.get(club)?.league??"Other clubs";
 }
 function marketExternalRoster(club,create=false){
   club=marketCanonicalClub(club);
@@ -261,7 +257,7 @@ function marketExternalRoster(club,create=false){
   if(saved)return transferMarketState.externalRosters[saved];
   const archived=marketArchiveClubs.get(club);
   const euro=Object.keys(europeanClubData).find(c=>marketCanonicalClub(c)===club);
-  const baseline=leagueRosters[club]??promotionRosters[club]??laLigaPromotionRosters[club]??(archived?.players.map(([transfermarktId,name,position,birthDate,valueEur])=>({id:"tm-"+transfermarktId,transfermarktId,name,position,birthDate,valueEur,archiveKey:archived.archiveKey})))??europeanClubData[euro]?.players;
+  const baseline=leagueRosters[club]??secondTierRosters[club]??boundaryRosters[club]??promotionRosters[club]??laLigaPromotionRosters[club]??(archived?.players.map(([transfermarktId,name,position,birthDate,valueEur])=>({id:"tm-"+transfermarktId,transfermarktId,name,position,birthDate,valueEur,archiveKey:archived.archiveKey})))??europeanClubData[euro]?.players;
   if(!baseline)return null;
   // Older saves did not always remove purchases from an unmaterialized overseas roster.
   const sold=[...negotiatedSignings.values()].filter(d=>marketCanonicalClub(d.sellerClub??d.player.club)===club);
@@ -327,7 +323,8 @@ function clubRecruitBudget(club){
   const domestic=(window==="summer"&&!atEnd?null:currentClubBudgets().get(club)?.[window]);
   if(Number.isFinite(domestic))return cache[club]=domestic;
   const total=marketCpuRoster(club).reduce((n,p)=>n+marketValueMillions(p,club),0);
-  return cache[club]=Math.max(window==="summer"?5:2,Math.min(window==="summer"?150:60,total*(window==="summer"?.18:.075)));
+  const tier=worldSecondTier(careerWorldMembership.get(club)??careerLeagueCatalog.leagueFor(club)?.id);
+  return cache[club]=tier?Math.max(window==="summer"?1:.5,total*(window==="summer"?.08:.025)):Math.max(window==="summer"?5:2,Math.min(window==="summer"?150:60,total*(window==="summer"?.18:.075)));
 }
 function remainingRecruitBudget(club){
   const key=marketWindowKey(),base=clubRecruitBudget(club);
@@ -576,7 +573,7 @@ function runTransferMarket(force=false){
   const previous=transferMarketState.lastRun[key];
   if(previous===date||!force&&previous&&date<marketDatePlus(previous,3)){refreshCompletedMarketDeals(completed);return 0;}
   transferMarketState.lastRun[key]=date;
-  const clubs=[...new Set([...standings.keys(),...Object.keys(leagueRosters),...marketArchiveClubs.keys(),...Object.keys(europeanClubData)].map(marketCanonicalClub))].filter(c=>c!==managedClub&&marketCpuRoster(c).length>=15);
+  const clubs=[...new Set([...standings.keys(),...careerWorldMembership.keys(),...Object.keys(leagueRosters),...marketArchiveClubs.keys(),...Object.keys(europeanClubData)].map(marketCanonicalClub))].filter(c=>c!==managedClub&&marketCpuRoster(c).length>=15);
   // Roughly two to three recruits per eligible club over a fully advanced
   // summer, attempted through the same transfer rules. January retains its
   // smaller existing volume. A failed recruitment round is never forced.
@@ -612,11 +609,12 @@ function refreshCompletedMarketDeals(completed){
     renderMarketClubFilter();
   }
 }
+let summerAdvancing=false;
 function summerAdvanceAvailable(){
-  return activeTransferWindow()==="summer"&&(atEnd||!active&&!nextManagedFixture&&!running);
+  return !summerAdvancing&&activeTransferWindow()==="summer"&&(atEnd||!active&&!nextManagedFixture&&!running);
 }
 function summerAdvanceDays(){
-  if(atEnd)return Math.max(0,Math.min(3,summerMarketMaxDays()-(transferMarketState.summerDays[seasonYear]??0)));
+  if(atEnd)return Math.max(0,Math.min(3,Math.round((Date.parse(marketDatePlus(nextSeasonKickoff,-1))-Date.parse(marketToday()))/86400000)));
   const today=marketToday(),end=summerMarketEnd(marketWindowYear());
   return Math.max(0,Math.min(3,Math.round((Date.parse(end)-Date.parse(today))/86400000)));
 }
@@ -624,7 +622,7 @@ function renderSummerAdvanceButton(){
   const button=document.querySelector("#calendar-summer-advance");
   const days=activeTransferWindow()==="summer"?summerAdvanceDays():0;
   button.hidden=!summerAdvanceAvailable()||!days;
-  button.disabled=preparingSeasonRollover||!days;
+  button.disabled=preparingSeasonRollover||careerSaveFailed||blockedSeasonSave||!days;
   if(days)button.textContent="Advance "+days+" days";
 }
 function renderSummerCalendarControls(){
@@ -666,13 +664,13 @@ function renderMarketOfferNotice(){
   if(description)description.textContent=realisticTransfers()?"Review and negotiate incoming bids":"Manage your transfer system";
   tcRenderSummary();
 }
-function updateOfferStatus(offer,status){
+async function updateOfferStatus(offer,status){
   const before=offer.status;offer.status=status;
-  if(!storeSeason()){offer.status=before;marketOfferMessage("The offer decision could not be saved.");return false;}
+  if(!await storeSeason()){offer.status=before;marketOfferMessage("The offer decision could not be saved.");return false;}
   renderOfferInbox();renderMarketOfferNotice();if(status==="rejected")tcFeedbackMessage("Rejected the "+offer.kind+" offer from "+offer.club+" for "+offer.playerName+".","info");return true;
 }
 function marketOfferMessage(message){tcFeedbackMessage(message,/(declin|withdraw|no longer|could not|cannot|unable|exceeds|invalid|enter a|insufficient)/i.test(message)?"warn":/(has joined|signed permanently|agreed|now offering)/i.test(message)?"success":"info");}
-function acceptMarketOffer(offer){
+async function acceptMarketOffer(offer){
   expireMarketOffers();
   const player=managedPlayers().find(p=>p.id===offer.playerId);
   if(offer.status!=="pending"||!player||!canDepart(player,offer.kind)||!activeTransferWindow()||offer.windowKey!==marketWindowKey()){marketOfferMessage("This offer is no longer available or would leave your squad short.");return false;}
@@ -681,30 +679,30 @@ function acceptMarketOffer(offer){
       const other=transferMarketState.offers.filter(o=>o!==offer&&o.playerId===offer.playerId&&o.kind==="loan"&&o.windowKey===offer.windowKey&&o.status==="pending"&&!o.willing);
       const original=other.map(o=>({o,status:o.status,reason:o.reason}));
       other.forEach(o=>{o.status="withdrawn";o.reason="Club withdrew after preliminary talks with the player";});
-      if(!updateOfferStatus(offer,"player declined"))original.forEach(({o,status,reason})=>{o.status=status;o.reason=reason;});
+      if(!await updateOfferStatus(offer,"player declined"))original.forEach(({o,status,reason})=>{o.status=status;o.reason=reason;});
       marketOfferMessage(offer.playerName+" declined the loan. "+(offer.loanReason??"Clubs will now look for a better destination."));
     }else{
-      updateOfferStatus(offer,"player declined");marketOfferMessage(offer.playerName+" declined the proposed move. "+(offer.playerReason??"The player preferred to stay."));
+      await updateOfferStatus(offer,"player declined");marketOfferMessage(offer.playerName+" declined the proposed move. "+(offer.playerReason??"The player preferred to stay."));
     }
     return false;
   }
-  if(offer.fee>unreservedRecruitBudget(offer.club,null,offer.id)+1e-7){updateOfferStatus(offer,"withdrawn");marketOfferMessage(offer.club+" can no longer afford the offer.");return false;}
+  if(offer.fee>unreservedRecruitBudget(offer.club,null,offer.id)+1e-7){await updateOfferStatus(offer,"withdrawn");marketOfferMessage(offer.club+" can no longer afford the offer.");return false;}
   if(offer.kind==="loan"&&!validateOutgoingLoan(offer,player)){marketOfferMessage("The borrower can no longer meet the agreed wage or role terms, or the parent contract is too short.");return false;}
   const previous=offer.status;offer.status="accepted";
   const other=pendingMarketOffers().filter(o=>o.playerId===offer.playerId);
   other.forEach(o=>o.status="withdrawn");
-  const ok=completeOutgoingTransfer({player,kind:offer.kind,window:activeTransferWindow(),fee:offer.fee,club:offer.club,wageShare:offer.wageShare,loanTerms:offer.loanTerms,offerId:offer.id});
+  const ok=await completeOutgoingTransfer({player,kind:offer.kind,window:activeTransferWindow(),fee:offer.fee,club:offer.club,wageShare:offer.wageShare,loanTerms:offer.loanTerms,offerId:offer.id});
   if(!ok){offer.status=previous;other.forEach(o=>o.status="pending");}
   renderOfferInbox();renderMarketOfferNotice();marketOfferMessage(ok?offer.playerName+" has joined "+offer.club+".":"The deal could not be completed or saved.");return ok;
 }
-function counterMarketOffer(offer,fee){
+async function counterMarketOffer(offer,fee){
   if(offer.status!=="pending"||offer.kind!=="sale"||!Number.isFinite(fee)||fee<=offer.fee){marketOfferMessage("Enter a counteroffer above the current fee.");return false;}
   const old={...offer};offer.counters++;
   const limit=Math.floor(Math.min(offer.ceiling,unreservedRecruitBudget(offer.club,null,offer.id))*20)/20;
   if(fee<=limit)offer.fee=Math.min(limit,roundTransferFee(fee));
   else if(offer.counters>=3||limit<=offer.fee)offer.status="withdrawn";
   else offer.fee=Math.min(limit,roundTransferFee(offer.fee+(limit-offer.fee)*.55));
-  if(!storeSeason()){Object.assign(offer,old);return false;}
+  if(!await storeSeason()){Object.assign(offer,old);return false;}
   renderOfferInbox();renderMarketOfferNotice();
   marketOfferMessage(offer.status==="withdrawn"?offer.club+" withdrew from negotiations.":offer.club+" is now offering "+budgetLabel(offer.fee)+".");return true;
 }
@@ -720,7 +718,7 @@ function renderOfferInbox(focusId){
   const marketAdvance=document.querySelector("#offer-advance");
   const daysLeft=activeTransferWindow()==="summer"?summerAdvanceDays():0;
   marketAdvance.hidden=!summerAdvanceAvailable()||!realisticTransfers()||!daysLeft;
-  marketAdvance.disabled=preparingSeasonRollover||!daysLeft;
+  marketAdvance.disabled=preparingSeasonRollover||careerSaveFailed||blockedSeasonSave||!daysLeft;
   marketAdvance.textContent="Advance summer market "+daysLeft+" days";
   if(!realisticTransfers())return;
   const list=document.querySelector("#offer-list");
@@ -784,10 +782,10 @@ function renderOfferInbox(focusId){
     const ask=document.createElement("input");ask.type="number";ask.min=".05";ask.step=".05";ask.placeholder="Asking price ("+careerCurrencySymbol+"m)";
     ask.value=listing.asking?String(careerMoney(listing.asking)):"";ask.setAttribute("aria-label",player.name+" asking price");
     ask.disabled=!canSell||status.value==="loan";
-    const save=()=>{
+    const save=async()=>{
       if(status.disabled||(!canSell&&status.value==="listed"))return;
       ask.disabled=!canSell||status.value==="loan";
-      const before=transferMarketState.status[player.id];transferMarketState.status[player.id]={status:status.value,asking:Number(ask.value)>0?fromCareerMoney(Number(ask.value)):null};if(!storeSeason()){if(before)transferMarketState.status[player.id]=before;else delete transferMarketState.status[player.id];renderOfferInbox();marketOfferMessage("The listing could not be saved.");}else{tcFilterListings();tcFeedbackMessage(player.name+" · Listing updated","success");}
+      const before=transferMarketState.status[player.id];transferMarketState.status[player.id]={status:status.value,asking:Number(ask.value)>0?fromCareerMoney(Number(ask.value)):null};if(!await storeSeason()){if(before)transferMarketState.status[player.id]=before;else delete transferMarketState.status[player.id];renderOfferInbox();marketOfferMessage("The listing could not be saved.");}else{tcFilterListings();tcFeedbackMessage(player.name+" · Listing updated","success");}
     };
     status.addEventListener("change",save);ask.addEventListener("change",save);
     row.append(identity,status,ask);return row;
@@ -796,36 +794,48 @@ function renderOfferInbox(focusId){
   tcFilterListings();if(tcCurrentTab(focusId)==="market"){renderCpuDealPreview();tcRenderMarketWatch();}
   if(focusId&&!tcTabs.has(focusId))rows.find(r=>r.dataset.player===focusId)?.scrollIntoView({block:"center"});
 }
-document.querySelector("#transfer-realism").addEventListener("change",event=>{
+document.querySelector("#transfer-realism").addEventListener("change",async event=>{
   const before=transferMarketState.mode,groups=structuredClone(transferMarketState.cpuBidGroups),stats=structuredClone(transferMarketState.cpuBidStats);transferMarketState.mode=event.target.value;
-  expireCpuBidGroups();if(!storeSeason()){transferMarketState.mode=before;transferMarketState.cpuBidGroups=groups;transferMarketState.cpuBidStats=stats;}
-  if(realisticTransfers()&&activeTransferWindow()){runTransferMarket(true);storeSeason();}
+  expireCpuBidGroups();if(!await storeSeason()){transferMarketState.mode=before;transferMarketState.cpuBidGroups=groups;transferMarketState.cpuBidStats=stats;renderOfferInbox();render();return;}
+  if(realisticTransfers()&&activeTransferWindow()){runTransferMarket(true);await storeSeason();}
   renderOfferInbox();render();
 });
-document.querySelector("#offer-pause").addEventListener("change",event=>{transferMarketState.pause=event.target.checked;storeSeason();});
-function advanceSummerMarket(){
-  if(!summerAdvanceAvailable()||preparingSeasonRollover)return;
+document.querySelector("#offer-pause").addEventListener("change",async event=>{transferMarketState.pause=event.target.checked;await storeSeason();});
+async function advanceSummerMarket(){
+  if(!summerAdvanceAvailable()||preparingSeasonRollover||careerWriteInFlight||careerSaveFailed||blockedSeasonSave)return false;
   const days=summerAdvanceDays();
-  if(!days)return;
-  if(atEnd){
-    // Old saves that could not yet roll over retain their previous controls.
-    transferMarketState.summerDays[seasonYear]=(transferMarketState.summerDays[seasonYear]??0)+days;
-    runTransferMarket(true);storeSeason();showDate();
-  }else{
-    if(teamSheetHasDraft()){
-      location.hash="#calendar";
-      lineupDraftWarning.hidden=false;
-      return;
-    }
-    const target=marketDatePlus(iso(simulationDate),days);
-    simulationRunPurpose="calendar";
-    // Use the same matchday and transfer processing as normal simulation.
-    // Stop on a managed fixture or a transfer offer that pauses the career.
-    while(iso(simulationDate)<target&&tick()){}
-    simulationRunPurpose=null;
-    renderSimulationControls();
+  if(!days)return false;
+  if(!atEnd&&teamSheetHasDraft()){
+    location.hash="#calendar";lineupDraftWarning.hidden=false;return false;
   }
-  if(location.hash.startsWith("#offers"))renderOfferInbox();
+  summerAdvancing=true;
+  renderSummerAdvanceButton();
+  try{
+    if(atEnd){
+      // Legacy/untracked boundary summer: never move the market backwards.
+      const day=marketDatePlus(marketToday(),days);
+      transferMarketState.summerDays[seasonYear]=Math.round((Date.parse(day)-Date.parse(summerMarketStart(seasonYear)))/86400000);
+      runTransferMarket(true);
+      if(!await storeSeason())return false;
+      showDate();
+    }else{
+      const target=marketDatePlus(iso(simulationDate),days);
+      simulationRunPurpose="calendar";
+      // A tick can start an async durable write. Wait for that write before
+      // the next tick to advance all leagues, cups, and the shared market.
+      while(iso(simulationDate)<target&&!atEnd){
+        const more=tick();
+        const write=matchSavePromise??careerWriteInFlight;
+        if(write&&!await write)return false;
+        if(!more)break;
+      }
+    }
+    return !careerSaveFailed;
+  }finally{
+    summerAdvancing=false;simulationRunPurpose=null;
+    renderSimulationControls();
+    if(location.hash.startsWith("#offers"))renderOfferInbox();
+  }
 }
 document.querySelector("#offer-advance").addEventListener("click",advanceSummerMarket);
 document.querySelector("#calendar-summer-advance").addEventListener("click",advanceSummerMarket);

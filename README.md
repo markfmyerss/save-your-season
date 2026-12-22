@@ -2,7 +2,10 @@
 
 [Play Save Your Season](https://markfmyerss.github.io/save-your-season/)
 
-Save Your Season is a free browser-based football career simulator. Pick any of the 20 Premier League or 20 La Liga clubs and take over midseason in 2026/27. Your career opens from the latest published results and standings, then you play out the rest of the season and, if your club stays up, up to 14 seasons, through 2039/40.
+Save Your Season is a free browser-based football career simulator. Pick any of the 142 clubs across the Premier League, La Liga, Bundesliga, Serie A, Ligue 1, Championship or Segunda División and take over midseason in 2026/27. Your career opens from the latest published results and standings, then you play out the rest of the season and continue for up to 14 seasons, through 2039/40.
+
+## Phase 6G private preview
+All seven divisions run together on one career date, with full detailed simulation in the managed division and compact score-only simulation elsewhere. Open World (or League → World) to browse all seven leagues and saved seasons. Opening fixtures and scores for Germany, Italy and France come from [open-matchday](https://github.com/oladeeayo/open-matchday); squads are the existing November 2026 scouting snapshot. Starting budgets in these three countries are modeled from squad value, not actual club accounts. Domestic cups and dynamic European qualification are active. England and Spain now exchange clubs based on final standings and completed promotion playoffs; Germany, Italy and France retain fixed top-flight membership because their lower tiers are not modeled. Individual opening match-stat coverage is unavailable for the new divisions.
 
 ## What you can do
 
@@ -10,7 +13,7 @@ Save Your Season is a free browser-based football career simulator. Pick any of 
 - Compete in the Champions League, Europa League or Conference League if your club qualifies. European matches share your domestic calendar and team sheet, but have separate 36-club league tables, branded knockout brackets, and goal/assist leaders. Generated European qualification keeps the 2026/27 domestic association slots, with domestic title holders prioritized; other associations’ fields remain fixed. Existing careers that already advanced add missing competitions at their next rollover. National cup opening draws and final scores are refreshed on a dedicated scheduled job.
 - Compete in the FA Cup and Carabao Cup in English careers, or Copa del Rey in Spanish careers. The initial 2026/27 draws begin with the confirmed FA Cup third round, Carabao Cup quarter-finals and Copa del Rey round of 32. Future seasons include generated entry rounds, branded knockout brackets with linked rounds, aggregate scores, separate goals and assist leaders, live extra time at the selected match speed and penalty shootouts, two-legged Carabao and Copa semi-finals, and European qualification priority for cup winners. Lower-tier squads use ESPN roster data and estimated ratings.
 - Scout and shortlist players, negotiate transfer fees and wages, extend contracts and manage incoming and outgoing loans. New careers default to realistic transfers; manual transfers remain available in Transfer settings. Your existing career retains its selected transfer system.
-- Open Career history at any point to view completed seasons, current results, titles, win percentage, top players and transfers, academy graduates, and downloadable career summary graphics. At the first La Liga rollover, Almería, Granada, and Girona enter the league. The three clubs relegated in each season return two seasons later (the existing alternating promotion/relegation model); future fixture calendars retain their normal weekdays and months. Tracked real-world loanees return to their parent clubs. Starting loans are unavailable for sale or extension at the borrower and return when the 2027 summer market opens on July 1 (including loans with June 30 contractual expiries); Premier League loan owners come from the current-club transfer register, with season-end dates used where exact expiries are unavailable.
+- Open Career history at any point to view completed seasons, current results, titles, win percentage, top players and transfers, academy graduates, and downloadable career summary graphics. The bottom three Premier League and La Liga clubs drop into their playable second tier; the top two eligible lower-tier clubs and the playoff winner go up. Your club, squad, budget, transfers and history follow you into the new division. Future fixture calendars retain league-specific schedules. Tracked real-world loanees return to their parent clubs. Starting loans are unavailable for sale or extension at the borrower and return when the 2027 summer market opens on July 1 (including loans with June 30 contractual expiries); Premier League loan owners come from the current-club transfer register, with season-end dates used where exact expiries are unavailable.
 
 Open Squad → Other clubs or select a club in the league table to inspect its current career roster. Player profiles are available for matched market records.
 
@@ -64,3 +67,46 @@ See [Roster snapshots and data sources](ROSTERS.md) for source coverage, estimat
 From the repository root, run `python3 -m http.server 8000` and open `http://localhost:8000` in a browser. The site uses HTML, CSS, and JavaScript and runs without a build step.
 
 Built by [markfm18](https://x.com/markfm18).
+
+### Private Phase 6D: domestic cups and UEFA qualification
+
+All six domestic cups share the career calendar; the managed country's cup games use the detailed match engine, other countries use deterministic score-only results (no fictional individual statistics). For Germany and Italy the 2026/27 snapshot starts at the verified quarter-final/round-of-16 draw; France starts at the round of 64. In later seasons DFB-Pokal, Coppa Italia and Coupe de France begin with respectively 64, 44 and 64 clubs. Lower entrants use the 2026/27 pools and modeled strength; if an opponent has no available roster, a stable labeled fictional cup-only roster is used in detailed matches, never imported into the player market. No lower-division league data are constructed here.
+
+European places now derive from all five final league tables, cup winners and UEFA titleholders. A 36-team field for each competition is generated with no overlap and no same tracked association league-phase fixtures. The modeled 2026/27 access profile fixes England/Spain's two performance spots and treats France's fourth-place qualifying path as a Europa League slot (UEFA qualifying rounds themselves are not run). Other domestic slots and cup pass-down follow league and cup outcomes; automatic titleholder promotions remove their lower entitlement. Untracked associations retain the verified opening fields where capacity permits, with explicit vacancy/displacement rules. Future coefficient changes and qualifying tournaments are not simulated. Each entrant has a stored qualification reason and coverage metadata. Where exact sporting dead heats affect places, score-only deciding fixtures are scheduled after the season; fair-play data are unavailable and last-resort deciders are modeled. Promotion playoffs for the playable lower tiers are covered in Phase 6F. Legacy saves already advanced retain prior cups and activate missing cups next season; no invented past results. Version 4 reads versions 1–3 and prevents loss on downgrade.
+
+New cup data are a manual snapshot dated 20 December 2026. Refresh sources and any conditional draws before release. Phase 6D is private, not the published site. Browser/mobile and end-to-end storage gates are Phase 6H.
+
+
+### Private Phase 6F: promotion and relegation
+
+Seven active leagues, 142 clubs and 2,766 regular-season fixtures. England uses the new six-team Championship playoff (fifth–eighth single-match eliminators, two-legged semifinals, Wembley-style neutral final; semifinal reseeding is a modeled assumption until the detailed draw regulation is verified). Spain uses four eligible Segunda clubs and two-legged semifinals/final; after extra time, a tied aggregate favors the better regular-season finisher. Reserve clubs cannot promote or share a division with their senior side. If a senior club drops into Segunda, its reserve is forced below the modeled world; an explicitly labeled modeled vacancy admission uses a sourced real Primera Federación club, not invented third-tier match results. If the managed reserve is displaced, retain its season/career and stop at the untracked division boundary. Ordinary second-tier-to-third-tier relegation and lower divisions in Germany, Italy and France are deferred.
+
+Managed-division playoff games are detailed, elsewhere score-only. Both playoffs must resolve before normal season rollover, and the new career save validates prior sporting movement and new membership. Old version 5 and earlier backups remain readable; the new version 6 envelope prevents older loaders silently stripping the movement state. The new primary fixture schedule, club roster partition and archives follow the destination division. Advanced imports with missing sporting history defer movements rather than fabricate scores. Dynamic European qualification continues independently.
+
+The phase is private. Actual Chrome/mobile, long-term browser storage, and a fresh-source release audit remain required in 6H.
+
+
+### Private Phase 6G: world browsing
+
+World uses the selected league and saved season, not the managed club's current division, to display standings and fixtures. Switch among seven leagues, filter completed or upcoming matches by club, page through all results, and open available detailed reports, playoff brackets or current squads. A club's league history shows recorded season membership, points and rank, with links back to that league/season. Historical club links always inspect the current roster; historic squad snapshots and background individual match statistics are not fabricated. Actual promotion/relegation movement is displayed where saved. Untracked historic leagues are explicitly unavailable. The save format is unchanged (v6/world v5); no new persisted history or simulation state. World browsing pauses simulation.
+
+Phase 6G remains private. Native desktop/mobile browser and storage acceptance are deferred to 6H.
+
+### Phase 6H-1 private persistence candidate
+
+Career saves and their shortlists now commit through IndexedDB rather than
+large localStorage values. The same-origin legacy namespace is the migration
+source; opening a valid legacy career copies it transactionally before removing
+the unchanged old keys. Imports always create a distinct career. Exported
+backups retain the portable version-1 wrapper. Save envelope v7 independently
+encodes each completed managed season and background league-season; v1–v6
+remain readable. A stale tab cannot overwrite or resurrect a committed career.
+A rejected write halts advancement and keeps the last committed snapshot.
+Rollover reload waits for the next-season commit; a failed rollover can retry
+the exact prepared snapshot or export it. Browser storage can still be cleared
+or evicted, so export regular backups. This is an isolated trial
+(`phase6h1-trial:`), not a release.
+
+### Phase 6H-2 summer transition integration
+
+After the entire tracked football world has completed its season and playoffs, the next season opens automatically in July with the shared summer market still open until 1 September. League fixtures begin in August; domestic and European matches retain their scheduled competition dates. The summer advance control uses the same shared time and fixture engine as normal play and waits for storage commits, stopping at a managed match or a paused offer. If too few senior players remain after contracts expire, sign or promote players before kickoff. Promotion/relegation is resolved from actual tracked results, and a failed transition retains the last committed season for retry or recovery.

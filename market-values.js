@@ -129,7 +129,9 @@ function estimateWeeklyWageGbp(player) {
   const baseline = euroValue
     ? 8000 + 26000 * (euroValue * poundsPerEuro / 1e7) ** 0.76
     : ({GK:16000,DEF:23000,MID:25000,FWD:26000})[player.position] ?? 23000;
-  return Math.round(baseline * multiplier / 1000) * 1000;
+  const tier=typeof careerWorldMembership!=="undefined"?careerWorldMembership.get(player.club??managedClub):null;
+  const factor=tier==="championship"?.50:tier==="segunda-division"?.32:1;
+  return Math.max(500,Math.round(baseline * multiplier * factor / 500) * 500);
 }
 
 function weeklyWageText(pounds) {
@@ -255,7 +257,7 @@ function marketValueText(player) {
   if (!eur) return "Market value unavailable";
   return new Intl.NumberFormat("en-GB", {
     style:"currency", currency:careerCurrency, notation:"compact", maximumFractionDigits:0,
-  }).format(careerMoney(eur * poundsPerEuro));
+  }).format(careerMoney(eur * poundsPerEuro))+(player.modeledValue?" (estimate)":"");
 }
 
 let marketValueRequest;

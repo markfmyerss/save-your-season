@@ -273,11 +273,11 @@ outgoingForm.addEventListener("submit", event => {
   if (!outgoingSelection||realisticTransfers()) return;
   completeOutgoingTransfer({...outgoingSelection,club:outgoingDestination.value});
 });
-function completeOutgoingTransfer({player,kind,window,fee,club,wageShare=null,loanTerms=null,offerId=null}) {
+async function completeOutgoingTransfer({player,kind,window,fee,club,wageShare=null,loanTerms=null,offerId=null}) {
   if(realisticTransfers()&&!offerId)return false;
   const premierClub = Object.hasOwn(leagueRosters, club) || Object.hasOwn(careerRosters, club);
   const overseasClub = europeanClubs.has(club)||marketArchiveClubs.has(marketCanonicalClub(club))||Boolean(europeanClubData[club]);
-  if ((!premierClub && !overseasClub) || club === managedClub
+  if ((!premierClub && !overseasClub && !careerWorldMembership.has(marketCanonicalClub(club))) || club === managedClub
     || !["sale","loan"].includes(kind) || window !== activeTransferWindow() || !canDepart(player,kind)) return false;
   const clubId = "outgoing:" + club;
   const roster = careerRosters[club]??marketExternalRoster(club,true);
@@ -304,7 +304,7 @@ function completeOutgoingTransfer({player,kind,window,fee,club,wageShare=null,lo
   const previousRequirements=structuredClone(replacementLedger());
   if(kind==="sale"||kind==="loan")refreshReplacementClub(club);
   const rollbackLineup = reconcileSavedLineupForRosterChange();
-  if (!(offerId?storeSeason():autosaveCareerChange())) {
+  if (!await (offerId?storeSeason():autosaveCareerChange())) {
     rollbackLineup();transferMarketState.replacementNeeds=previousRequirements;
     budget = previousBudget;
     player.currentClubId = previousClubId;
@@ -353,9 +353,7 @@ function returnWindowLoans(window,year=seasonYear) {
 }
 
 function updateOutgoingDestinations() {
-  const domestic = domesticLeagues.includes(outgoingLeague.value);
-  const clubs = domestic ? [...new Set([...Object.keys(leagueRosters), ...Object.keys(careerRosters)])].filter(club => club !== managedClub && domesticLeague(club) === outgoingLeague.value)
-    : [...europeanClubs].filter(([, club]) => club.league === outgoingLeague.value).map(([name]) => name);
+  const clubs=[...new Set([...Object.keys(leagueRosters),...Object.keys(careerRosters),...europeanClubs.keys(),...historicalPromotionClubs].map(marketCanonicalClub))].filter(club=>club!==managedClub&&marketClubLeague(club)===outgoingLeague.value);
   clubs.sort((a, b) => a.localeCompare(b, "en-GB"));
   outgoingDestination.replaceChildren(selectOption("", "Select a club"), ...clubs.map(club => selectOption(club)));
   outgoingDestination.value = "";

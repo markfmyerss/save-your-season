@@ -4,10 +4,10 @@ const premierLeagueName = "Premier League";
 const championshipName = "Championship";
 const promotedClubs = seasonOpening.promoted ?? [];
 const relegatedClubs = seasonOpening.relegated ?? [];
-const careerSecondTier = isLaLigaCareer ? "Segunda División" : championshipName;
-const domesticLeague = club => relegatedClubs.includes(club) ? careerSecondTier
-  : isLaLigaCareer && Object.hasOwn(careerRosters, club) ? careerLeagueName : premierLeagueName;
-const domesticLeagues = [careerLeagueName, ...(isLaLigaCareer ? [premierLeagueName] : []), ...(relegatedClubs.length ? [careerSecondTier] : [])];
+const careerSecondTier = worldLeagueDefinition(careerLeagueDefinition.secondTier)?.name??"Other clubs";
+const worldClubLeagueName=club=>worldLeagueDefinition(careerWorldMembership.get(worldCanonicalClub(club)))?.name;
+const domesticLeague = club => worldClubLeagueName(club)??(relegatedClubs.includes(club)?careerSecondTier:Object.hasOwn(careerRosters,club)?careerLeagueName:premierLeagueName);
+const domesticLeagues = [...new Set([careerLeagueName,"Championship","Segunda División","Primera Federación (untracked)",...[...careerWorldMembership.values()].map(id=>worldLeagueDefinition(id).name),...(isLaLigaCareer?[premierLeagueName]:[])])];
 const europeanClubs = new Map();
 const loanReturns = seasonOpening.loanReturns ??= [];
 const replacedByLoanReturn = player => Boolean(realLoanReturnForPlayer(player,player.club));
@@ -17,9 +17,10 @@ const premierMarketPlayers = Object.entries(leagueRosters)
   .flatMap(([club, roster]) => roster.map(player => ({...player, club, league:domesticLeague(club)})))
   .map((player, index) => ({...player, marketId:String(index + 1)}))
   .filter(player => !inactiveYouthKeys.has(JSON.stringify([player.club, player.name])) && !replacedByLoanReturn(player));
-const historicalPromotionClubs=[...new Set([...promotedClubs,...(seasonOpening.firstPromoted??[])])];
-const promotedMarketPlayers = historicalPromotionClubs.flatMap(club => ((isLaLigaCareer ? laLigaPromotionRosters : promotionRosters)[club]??[])
-  .map(player => ({...player, club, league:relegatedClubs.includes(club)?careerSecondTier:careerLeagueName, marketId:player.id}))
+const backgroundPromotions=[...careerWorld.history,...careerWorld.current].flatMap(w=>[...w.ledger.clubs,...w.relegated]).filter(c=>Object.hasOwn(promotionRosters,c)||Object.hasOwn(laLigaPromotionRosters,c));
+const historicalPromotionClubs=[...new Set([...promotedClubs,...(seasonOpening.firstPromoted??[]),...backgroundPromotions])];
+const promotedMarketPlayers = [...new Set([...Object.keys(secondTierRosters),...Object.keys(boundaryRosters),...historicalPromotionClubs])].flatMap(club => (secondTierRosters[club]??boundaryRosters[club]??promotionRosters[club]??laLigaPromotionRosters[club]??[])
+  .map(player => ({...player, club, league:worldClubLeagueName(club)??(worldBoundaryCandidates.includes(club)||worldReserveClub(club)&&careerWorld.year>2026?"Primera Federación (untracked)":careerLeagueCatalog.leagueFor(club)?.name??(Object.hasOwn(laLigaPromotionRosters,club)?"Segunda División":"Championship")), marketId:player.id}))
   .filter(player => !expiredRealWorldLoan(player) && !replacedByLoanReturn(player)));
 const specificPositions = {
   CB:["Centre-back", "DEF"], LB:["Left-back", "DEF"], RB:["Right-back", "DEF"],
@@ -49,16 +50,8 @@ const marketNext = document.querySelector("#market-next");
 const marketPageSize = 24;
 let marketPage = 0;
 
-const shortlistStorageKey = shortlistKey(careerId, managedClub);
 const marketKey = player => JSON.stringify([player.club, player.name]);
-function loadShortlist() {
-  try {
-    const items = JSON.parse(localStorage.getItem(shortlistStorageKey) ?? "[]");
-    return new Set(Array.isArray(items) ? items.filter(item => typeof item === "string") : []);
-  } catch {
-    return new Set();
-  }
-}
+function loadShortlist(){return new Set(careerInitialRecord?.shortlist??[]);}
 const shortlist = loadShortlist();
 let shortlistFeedbackTimer, shortlistFeedbackPersistent=false;
 function clearShortlistFeedback(){
@@ -86,11 +79,8 @@ function restoreReturnedLoanShortlistEntries() {
     }
   }
   if (!changed) return;
-  try {
-    localStorage.setItem(shortlistStorageKey, JSON.stringify([...shortlist]));
-  } catch {
-    showShortlistFeedback("The updated shortlist could only be saved for this visit.",true);
-  }
+  // Derived changes are included in the next career commit.
+
 }
 restoreReturnedLoanShortlistEntries();
 
@@ -101,22 +91,18 @@ function shortlistButton(player) {
   button.dataset.shortlist = marketKey(player);
   button.setAttribute("aria-label", "Shortlist " + player.name);
   updateShortlistButton(button);
-  button.addEventListener("click", () => {
+  button.addEventListener("click", async () => {
     const key = marketKey(player);
     const saved = !shortlist.delete(key);
     if (saved) shortlist.add(key);
-    let storageMessage = "";
-    try {
-      localStorage.setItem(shortlistStorageKey, JSON.stringify([...shortlist]));
-    } catch {
-      storageMessage = " Browser storage is unavailable, so this change only lasts for this visit.";
-    }
+    const persisted=await storeSeason();
+    if(!persisted){if(saved)shortlist.delete(key);else shortlist.add(key);}
+    const storageMessage=persisted?"":" This shortlist change could not be saved.";
     for (const control of document.querySelectorAll("[data-shortlist]")) updateShortlistButton(control);
     const onShortlist = location.hash === "#shortlist";
     renderShortlist();
     if (onShortlist) document.querySelector("#shortlist-title").focus();
-    showShortlistFeedback(player.name
-      + (saved ? " added to your shortlist." : " removed from your shortlist.") + storageMessage,Boolean(storageMessage));
+    showShortlistFeedback(persisted?player.name+(saved?" added to your shortlist.":" removed from your shortlist."):storageMessage,!persisted);
   });
   return button;
 }
@@ -292,7 +278,7 @@ function registerDepartedMarketPlayers() {
 
 function currentMarketLeague(player, club) {
   if(club===freeAgentClub.name)return freeAgentClub.name;
-  return club === marketCanonicalClub(player.club) ? player.league : marketClubLeague(club);
+  return worldClubLeagueName(club)??(club === marketCanonicalClub(player.club) ? player.league : marketClubLeague(club));
 }
 
 function removeSignedShortlistTargets() {
@@ -301,11 +287,8 @@ function removeSignedShortlistTargets() {
     if (currentMarketClub(player) === managedClub && shortlist.delete(marketKey(player))) changed = true;
   }
   if (!changed) return;
-  try {
-    localStorage.setItem(shortlistStorageKey, JSON.stringify([...shortlist]));
-  } catch {
-    showShortlistFeedback("The updated shortlist could only be saved for this visit.",true);
-  }
+  // Derived changes are included in the next career commit.
+
 }
 
 function marketCard(player,sortFacts=null) {
@@ -467,7 +450,7 @@ function loadScoutingScript(source) {
 }
 
 function loadScoutingData() {
-  return scoutingRequest ??= Promise.all(scoutingSources.map(loadScoutingScript)).then(() => {
+  return scoutingRequest ??= Promise.all(scoutingSources.map(loadScoutingScript)).then(async () => {
     const scoutingOrder = ["La Liga", "Serie A", "Bundesliga", "Ligue 1"];
     europeanScouting.sort((a, b) => scoutingOrder.indexOf(a.league) - scoutingOrder.indexOf(b.league));
     for (const {league, clubs} of europeanScouting) {
@@ -475,7 +458,7 @@ function loadScoutingData() {
     }
     const overseasMarketPlayers = europeanScouting.flatMap(({league, key, clubs}) =>
       clubs.flatMap(club => club.players.map(([transfermarktId, name, position, birthDate, valueEur]) => ({
-        club:club.name, league:isLaLigaCareer && relegatedClubs.includes(club.name) ? careerSecondTier : league, archiveKey:key, transfermarktId, name, position, birthDate, valueEur,
+        club:club.name, league:worldClubLeagueName(club.name)??league, archiveKey:key, transfermarktId, name, position, birthDate, valueEur,
         marketId:"tm-" + transfermarktId,
       })))
     ).filter(player => !expiredRealWorldLoan(player) && !replacedByLoanReturn(player));
@@ -485,7 +468,10 @@ function loadScoutingData() {
     const returnedMarketPlayers=marketPlayers.filter(p=>p.realLoanReturned);
     registerDepartedMarketPlayers();
     syncGenerationMarket();
-    if(reconcileMarketDevelopmentRatings()&&lastStoredSeason!==null)storeSeason();
+    if(reconcileMarketDevelopmentRatings()&&lastStoredSeason!==null){
+      if(careerWriteInFlight)await careerWriteInFlight;
+      if(!careerSaveFailed)await storeSeason();
+    }
     populateLeagueMenu([["", "All leagues"], ...[...new Set([...domesticLeagues, freeAgentClub.name, ...europeanScouting.map(entry => entry.league), ...returnedMarketPlayers.map(player => player.league), ...marketPlayers.filter(p=>p.cpuOrigin).map(p=>p.league), ...transferMarketState.cpuMoves.map(m=>marketClubLeague(m.to))])]
       .map(league => [league, league])]);
     populatePositionMenu([["", "All positions"], ...Object.entries(positions),
@@ -501,8 +487,8 @@ function loadScoutingData() {
 
 function renderMarketClubFilter() {
   const allClubs = [
-    ...[...new Set([...Object.keys(leagueRosters), ...Object.keys(careerRosters), ...promotedClubs])].map(club => [club, domesticLeague(club)]),
-    ...[...europeanClubs].filter(([club]) => !Object.hasOwn(careerRosters, club)).map(([club, record]) => [club, record.league]),
+    ...[...new Set([...Object.keys(leagueRosters), ...Object.keys(careerRosters), ...Object.keys(secondTierRosters), ...Object.keys(boundaryRosters), ...historicalPromotionClubs])].map(club => [club, marketClubLeague(club)]),
+    ...[...europeanClubs].filter(([club]) => !Object.hasOwn(careerRosters, club)).map(([club, record]) => [club, worldClubLeagueName(club)??record.league]),
     ...transferMarketState.cpuMoves.map(move=>[marketCanonicalClub(move.to),marketClubLeague(move.to)]),
     ...marketPlayers.filter(player => player.league === "Other clubs"||player.cpuOrigin).map(player => {const club=currentMarketClub(player);return [club,marketClubLeague(club)];}),
     [freeAgentClub.name, freeAgentClub.name],
@@ -578,7 +564,7 @@ function renderProfileAge(player){
   node.hidden=false;node.textContent=age==null?" · Age unavailable":" · Age "+age;
 }
 function renderMarketProfile() {
-  const [view, id, fromView, fromClub] = location.hash.slice(1).split("/");
+  const [view, id, fromView, fromClub, fromWorld] = location.hash.slice(1).split("/");
   if (["transfers", "shortlist"].includes(view)) loadMarketValues();
   if (view === "shortlist") renderShortlist();
   const fromSquad = view === "squad-player";
@@ -586,7 +572,7 @@ function renderMarketProfile() {
   const back = document.querySelector("#player-back");
   back.href = fromSquad ? (squadView(fromView) === "roster" ? "#squad" : "#squad/" + squadView(fromView)) : "#transfers";
   back.textContent = fromSquad ? "Back to squad" : "Back to player search";
-  if(!fromSquad&&fromView==="clubs"&&fromClub){back.href="#squad/clubs/"+fromClub;back.textContent="Back to club squad";}
+  if(!fromSquad&&fromView==="clubs"&&fromClub){back.href="#squad/clubs/"+fromClub+(worldReturnPath(worldDecode(fromWorld))?"/"+fromWorld:"");back.textContent="Back to club squad";}
   const player = fromSquad ? squadProfilePlayer(id) : marketPlayerById(id);
   if (player && !player.transfermarktId) loadMarketValues();
   document.querySelector("#player-title").textContent = player?.name ?? "Player unavailable";

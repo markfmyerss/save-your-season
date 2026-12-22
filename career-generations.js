@@ -127,7 +127,7 @@ function advanceGenerationSummer(){
   for(const p of managedPlayers())if(generationRetirementCheck(p,managedClub,year,shares)&&recordRetirement(p,managedClub,year))retirements.push(p.name);
   // Free agents must also eventually leave the active transfer market.
   for(const p of snapshot.players.filter(p=>p.currentClubId===freeAgentClub.id))if(generationRetirementCheck(p,managedClub,year,shares))recordRetirement(p,managedClub,year);
-  const clubs=new Set([...standings.keys(),...(seasonOpening.relegated??[]),...historicalPromotionClubs,
+  const clubs=new Set([...careerWorldMembership.keys(),...standings.keys(),...(seasonOpening.relegated??[]),...historicalPromotionClubs,
     ...europeanKeys.flatMap(key=>seasonOpening[key]?.clubs??[]),...Object.keys(leagueRosters),...marketArchiveClubs.keys(),
     ...Object.keys(transferMarketState.externalRosters),...Object.values(seasonOpening.cups??{}).flatMap(c=>c.clubs??[])].map(marketCanonicalClub));
   for(const club of clubs){
@@ -200,7 +200,7 @@ function renderGenerationNotice(){
   note.hidden=!names.length;
   note.textContent=names.length?"Retired at the end of last season: "+names.join(", ")+".":"";
 }
-function promoteAcademyPlayer(id){
+async function promoteAcademyPlayer(id){
   if(active||running)return false;
   const index=generationState.academy.findIndex(p=>p.id===id);
   if(index<0)return false;
@@ -208,17 +208,17 @@ function promoteAcademyPlayer(id){
   generationState.academy.splice(index,1);snapshot.players.push(record);generationState.market.push(p);seedAcademyDevelopment(p);
   // Promotion populates genuine reserves; it must not overwrite a saved XI.
   const undo=reconcileSavedLineupForRosterChange();
-  if(!storeSeason()){
+  if(!await storeSeason()){
     undo();generationState.market.pop();snapshot.players.pop();generationState.academy.splice(index,0,p);return false;
   }
   syncGenerationMarket();render();renderAcademy();return true;
 }
-function releaseAcademyPlayer(id){
+async function releaseAcademyPlayer(id){
   if(active||running)return false;
   const index=generationState.academy.findIndex(p=>p.id===id);if(index<0)return false;
   const p=generationState.academy[index];if(!confirm("Release "+p.name+" from the academy?"))return false;
   generationState.academy.splice(index,1);
-  if(!storeSeason()){generationState.academy.splice(index,0,p);return false;}
+  if(!await storeSeason()){generationState.academy.splice(index,0,p);return false;}
   renderAcademy();return true;
 }
 function renderAcademy(){
@@ -236,7 +236,7 @@ function renderAcademy(){
     const ratings=tlElement("div","academy-ratings");ratings.append(tlElement("span","","OVR "+ability),tlElement("span","","Potential "+ceiling),academyPotentialTag(ceiling));card.append(ratings);
     const actions=tlElement("div","academy-actions");const promote=tlElement("button","primary","Promote"),release=tlElement("button","","Release");promote.type=release.type="button";
     promote.disabled=release.disabled=Boolean(active||running);
-    promote.addEventListener("click",()=>{if(!promoteAcademyPlayer(p.id))document.querySelector("#academy-feedback").textContent="Promotion could not be saved.";else document.querySelector("#academy-feedback").textContent=p.name+" promoted to your senior squad.";});
+    promote.addEventListener("click",async()=>{if(!await promoteAcademyPlayer(p.id))document.querySelector("#academy-feedback").textContent="Promotion could not be saved.";else document.querySelector("#academy-feedback").textContent=p.name+" promoted to your senior squad.";});
     release.addEventListener("click",()=>releaseAcademyPlayer(p.id));actions.append(promote,release);card.append(actions);return card;
   }));
   if(!players.length)list.append(tlElement("p","source","No prospects currently in your academy. The next intake arrives in summer."));

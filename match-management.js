@@ -21,13 +21,13 @@ function refreshManagedMatchMeans(){
   const [home,away]=active.sides;
   [home.mean,away.mean]=matchExpectedMeans(home.club,away.club,plans,active.neutral);
 }
-function managementCommit(message){
+async function managementCommit(message){
   const feedback=document.querySelector("#match-management-feedback");
-  const saved=storeSeason();
+  const saved=await storeSeason();
   showFixture(active.fixture,true);
   feedback.textContent=message+(saved?"":" · Applied for this tab, but the career could not be saved.");
 }
-function manualMatchSubstitute(side,outSlot,inId){
+async function manualMatchSubstitute(side,outSlot,inId){
   if(!managementCanEdit(side))return false;
   const limits=managementLimits(side);
   const outgoing=side.onPitch[outSlot],incoming=managementEligibleBench(side,outSlot).find(p=>String(substitutionKey(p))===String(inId));
@@ -37,10 +37,10 @@ function manualMatchSubstitute(side,outSlot,inId){
   side.subs.push({in:incoming,out:outgoing,minute:limits.minute});
   refreshManagedMatchMeans();
   addMatchCommentary(active,"substitution",managedClub+" bring on "+incoming.name+" for "+outgoing.name+".");
-  managementCommit(incoming.name+" replaces "+outgoing.name+".");
+  await managementCommit(incoming.name+" replaces "+outgoing.name+".");
   return true;
 }
-function manualMatchTactics(side,formation,values){
+async function manualMatchTactics(side,formation,values){
   if(!managementCanEdit(side)||!Object.hasOwn(formations,formation))return false;
   side.tactics=normalizeTactics(values);
   if(side.formation!==formation){
@@ -53,7 +53,7 @@ function manualMatchTactics(side,formation,values){
   const change=managedClub+" change their instructions to "+formation+" · "+tacticsSummary(side.tactics)+".";
   active.changes?.push([matchClockMinute(active),change]);
   addMatchCommentary(active,"tactics",change);
-  managementCommit("Match instructions applied. Your saved tactics are unchanged.");
+  await managementCommit("Match instructions applied. Your saved tactics are unchanged.");
   return true;
 }
 let renderedManagementSignature="";
@@ -87,18 +87,18 @@ function refreshManagementIncoming(side,editable=managementCanEdit(side),limits=
 function initializeMatchManagement(){
   const mode=document.querySelector("#live-substitution-mode");
   document.querySelector("#live-substitute-form [name=outgoing]").addEventListener("change",()=>{const side=managedLiveSide();if(side)refreshManagementIncoming(side);});
-  mode.addEventListener("change",()=>{
+  mode.addEventListener("change",async()=>{
     const side=managedLiveSide();if(!managementCanEdit(side))return;
     side.manualSubs=mode.value==="manual";
-    managementCommit(side.manualSubs?"Automatic tactical substitutions are off. Emergency injury replacements remain automatic.":"Automatic tactical substitutions are on.");
+    await managementCommit(side.manualSubs?"Automatic tactical substitutions are off. Emergency injury replacements remain automatic.":"Automatic tactical substitutions are on.");
   });
-  document.querySelector("#live-substitute-form").addEventListener("submit",event=>{
+  document.querySelector("#live-substitute-form").addEventListener("submit",async event=>{
     event.preventDefault();const form=event.currentTarget,side=managedLiveSide();
-    if(!side||!manualMatchSubstitute(side,Number(form.elements.namedItem("outgoing").value),form.elements.namedItem("incoming").value))
+    if(!side||!await manualMatchSubstitute(side,Number(form.elements.namedItem("outgoing").value),form.elements.namedItem("incoming").value))
       document.querySelector("#match-management-feedback").textContent="That substitution is not available.";
   });
-  document.querySelector("#live-tactics-form").addEventListener("submit",event=>{
+  document.querySelector("#live-tactics-form").addEventListener("submit",async event=>{
     event.preventDefault();const form=event.currentTarget,side=managedLiveSide();
-    if(side)manualMatchTactics(side,form.elements.namedItem("formation").value,Object.fromEntries(new FormData(form)));
+    if(side)await manualMatchTactics(side,form.elements.namedItem("formation").value,Object.fromEntries(new FormData(form)));
   });
 }

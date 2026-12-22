@@ -1,0 +1,120 @@
+// Fixed 2026/27 access profile, dynamic sporting entrants. The game does not
+// model UEFA coefficient changes or qualifying rounds outside the five leagues.
+const europeanAccessProfile={
+  "premier-league":[5,2,1],"la-liga":[5,2,1],bundesliga:[4,2,1],
+  "serie-a":[4,2,1],"ligue-1":[3,3,1]
+};
+function allocateEuropeanPlaces({rankings,cupWinners,titleholders,template,association,carry=template}){
+  const keys=["champions","europa","conference"],assigned=new Set(),result=Object.fromEntries(keys.map(k=>[k,[]])),coverage={};
+  const canonical=c=>c&&worldCanonicalClub(c);
+  function put(key,club,reason,league=null){
+    club=canonical(club);
+    if(!club||assigned.has(club)||result[key].length>=36)return false;
+    result[key].push({club,reason,league});assigned.add(club);return true;
+  }
+  for(const id of Object.keys(europeanAccessProfile)){
+    coverage[id]={standings:Boolean(rankings[id]),cup:Boolean(cupWinners[id]),leagueCup:id==="premier-league"?Boolean(cupWinners.carabao):undefined};
+  }
+  function leagueSlots(key,slot){
+    for(const [id,quota] of Object.entries(europeanAccessProfile)){
+      const ranked=rankings[id],clubs=ranked??carry[key].filter(c=>association[canonical(c)]===id);
+      let count=0;
+      if(slot===1&&ranked&&put(key,cupWinners[id],"Domestic cup winner",id))count++;
+      if(slot===2&&id==="premier-league"&&ranked&&put(key,cupWinners.carabao,"League cup winner",id))count++;
+      for(const [i,club] of clubs.entries()){
+        if(count>=quota[slot])break;
+        if(put(key,club,ranked?"League position "+(i+1):"Untracked league carryover",id))count++;
+      }
+      if(count!==quota[slot])coverage[id]["vacant"+key]=quota[slot]-count;
+    }
+  }
+  // First determine the domestic entitlement independently of European
+  // titleholders. Promoting a holder out of a lower tournament removes that
+  // lower entitlement rather than silently handing it to another club.
+  leagueSlots("champions",0);leagueSlots("europa",1);leagueSlots("conference",2);
+  function promote(key,club,reason){
+    club=canonical(club);if(!club)return;
+    const prior=keys.find(k=>result[k].some(r=>r.club===club));
+    if(prior&&keys.indexOf(prior)<=keys.indexOf(key))return;
+    if(prior){result[prior]=result[prior].filter(r=>r.club!==club);assigned.delete(club);}
+    put(key,club,reason,association[club]??null);
+  }
+  promote("champions",titleholders.champions,"Champions League holder");
+  promote("champions",titleholders.europa,"Europa League holder");
+  promote("europa",titleholders.conference,"Conference League holder");
+  // Protect each fixed foreign field unless an automatic entitlement forces
+  // a vacancy or displacement. Only then use an explicitly modeled fallback.
+  for(const key of keys)for(const club of template[key])if(!association[canonical(club)])put(key,club,"Fixed untracked association");
+  for(const key of keys){
+    const foreign=keys.flatMap(k=>template[k]).filter(c=>!association[canonical(c)]);
+    for(const club of foreign)put(key,club,"Untracked vacancy replacement");
+    // Qualifying-path coefficients are not simulated. If there is no fixed
+    // outsider left, use the best remaining domestic finishing position;
+    // ties rotate the association order by competition.
+    const ids=Object.keys(europeanAccessProfile),offset=keys.indexOf(key);
+    const vacancies=ids.flatMap((id,j)=>(rankings[id]??[]).map((club,i)=>({id,club,i,order:(j-offset+ids.length)%ids.length}))).sort((a,b)=>a.i-b.i||a.order-b.order);
+    for(const {id,club,i} of vacancies)put(key,club,"Modeled vacancy · league position "+(i+1),id);
+    if(result[key].length!==36)throw Error("Unable to fill European field: "+key);
+  }
+  return {fields:result,coverage,association};
+}
+function currentEuropeanQualification(ranked){
+  const rankings=isSecondTierCareer?{}:{[careerLeagueId]:ranked.map(r=>r.club)},association={},cupWinners={};
+  for(const [club,id] of careerWorldMembership)association[club]=worldTopFlight(id);
+  for(const id of worldTopLeagues){
+    for(const row of runtimeLeagueProviders[id].openingData().table)association[row[0]]=id;
+    for(const key of worldCupLeagueKeys[id])for(const club of domesticCupData[key].pool.map(cupName))association[club]=id;
+    const state=seasonOpening.cups?.[worldCupLeagueKeys[id][0]];cupWinners[id]=state?.winner??null;
+  }
+  cupWinners.carabao=seasonOpening.cups?.carabao?.winner??null;
+  for(const rec of careerWorld.current){
+    if(rec.ledger.scores.some(s=>s===null))throw Error("Background qualification before season completion");
+    if(!worldSecondTier(rec.ledger.leagueId))rankings[rec.ledger.leagueId]=worldRank(rec.ledger,rec.deciders).map(r=>r.club);
+  }
+  for(const [id,clubs] of Object.entries(rankings))for(const club of clubs)association[club]=id;
+  // An already-completed pre-6D save cannot retroactively play a decider.
+  // If an exact tie remained, keep that association's field rather than
+  // treating a provisional display order as a verified sporting result.
+  if(!seasonOpening.decidersPlanned){
+    const finalists=europeanKeys.flatMap(k=>(seasonOpening[k]?.fixtures??[]).filter(r=>r[5]==="final").flatMap(r=>[r[1],r[2]]));
+    if(leagueDecidingGroups(careerLeagueId,ranked,primaryLeagueMatches(),finalists).length)delete rankings[careerLeagueId];
+    for(const r of careerWorld.current){
+      const matches=worldLedgerFixtures(r.ledger).filter(f=>f.score).map(f=>[f.home,f.away,...f.score]);
+      if(leagueDecidingGroups(r.ledger.leagueId,worldRank(r.ledger),matches,finalists).length)delete rankings[r.ledger.leagueId];
+    }
+  }
+  const template=Object.fromEntries(europeanKeys.map(k=>[k,Object.keys(europeanCompetitions[k].data.clubs).map(worldCanonicalClub)]));
+  const carry=Object.fromEntries(europeanKeys.map(k=>[k,seasonOpening[k]?.clubs??template[k]]));
+  return allocateEuropeanPlaces({rankings,cupWinners,titleholders:Object.fromEntries(europeanKeys.map(k=>[k,seasonOpening[k]?.winner])),template,association,carry});
+}
+
+// Preserve association slots in the source league-phase draw wherever
+// possible, including identical foreign entrants. Extra titleholders can
+// require local swaps. Refuse a tracked-country intra-association fixture.
+function assignEuropeanTemplateSlots(previous,entrants,association){
+  const slots=previous.clubs.slice(),pool=new Set(entrants.map(r=>r.club)),mapped=new Map();
+  const group=c=>association[c]??null;
+  for(const c of slots)if(pool.has(c)){mapped.set(c,c);pool.delete(c);}
+  for(const c of slots){
+    if(mapped.has(c)||!group(c))continue;
+    const next=[...pool].find(t=>group(t)===group(c));
+    if(next){mapped.set(c,next);pool.delete(next);}
+  }
+  for(const c of slots)if(!mapped.has(c)){const next=pool.values().next().value;mapped.set(c,next);pool.delete(next);}
+  const edges=previous.fixtures.map(r=>[r[1],r[2]]);
+  const cost=()=>edges.reduce((n,[a,b])=>n+Number(Boolean(group(mapped.get(a)))&&group(mapped.get(a))===group(mapped.get(b))),0);
+  let bad=cost();
+  while(bad){
+    let best=bad,swap=null;
+    // Search pair swaps over 36 slots. Deterministic, no primary RNG.
+    for(let i=0;i<slots.length;i++)for(let j=i+1;j<slots.length;j++){
+      const a=slots[i],b=slots[j],x=mapped.get(a),y=mapped.get(b);
+      if(group(x)===group(y))continue;
+      mapped.set(a,y);mapped.set(b,x);const score=cost();mapped.set(a,x);mapped.set(b,y);
+      if(score<best){best=score;swap=[a,b];}
+    }
+    if(!swap)throw Error("European fixture template could not resolve tracked association conflict");
+    const [a,b]=swap,x=mapped.get(a);mapped.set(a,mapped.get(b));mapped.set(b,x);bad=best;
+  }
+  return mapped;
+}
