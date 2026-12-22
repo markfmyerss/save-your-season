@@ -64,5 +64,28 @@ withPreview(async({root,origin,navigate,evaluate,until,command,delay})=>{
  await display(390,844,true);await shot("mobile-world-populated");
  assert(await evaluate("document.documentElement.scrollWidth<=innerWidth+1"));
  pass("Populated mobile league width check");
- results.complete=true;write();
+ // Real native runtime through the end of a fresh career. Use manual
+ // transfer mode to isolate sporting/calendar flow; the local full-season
+ // audits exercise the realistic shared CPU market.
+ await display(1280,940,false);
+ await evaluate('location.hash="#calendar"');await until('!document.querySelector("#view-calendar").hidden');
+ const terminal=await evaluate(`(()=>{let seed=43115;Math.random=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
+   transferMarketState.mode="manual";transferMarketState.pause=false;reconcileSavedLineupForRosterChange();
+   renderCalendar=()=>{};renderStandings=(sorted=rankedStandings())=>sorted.findIndex(c=>c.club===managedClub)+1;renderFitnessCalendar=()=>{};renderSimulationControls=()=>{};showFixture=()=>{};updateLiveFixture=()=>{};selectFixture=f=>{selectedFixture=f};addReportToView=()=>{};renderManagedDealSummaries=()=>{previousSummaryWindow=displayedDealWindow()};
+   simulationRunPurpose="continuous";let steps=0;
+   while(!atEnd){if(active){const row=isCupCompetition(active.fixture.competition)?allCupState(seasonOpening,active.fixture.competition).fixtures.find(r=>r[4]===active.fixture.id):null;while(active.minute+1<matchLength(active))advanceFixtureMatch(active,row);}
+     advanceSeason();if(++steps>60000)throw Error("Native season did not finish");
+   }
+   return {date:iso(simulationDate),primary:careerLeagueId,destination:completedMovementPlan().primary,total:[...standings.values()].reduce((n,x)=>n+x.played,0)/2+careerWorld.current.reduce((n,r)=>n+r.ledger.scores.filter(Boolean).length,0),cups:Object.values(seasonOpening.cups).every(c=>c.winner&&Object.keys(c.matches).length===c.fixtures.length)};
+ })()`);
+ assert.equal(terminal.total,2766);assert(terminal.cups);pass("Native accelerated full sporting season settled before auto rollover",terminal);
+ await until('(async()=>typeof careerBootPromise!=="undefined"&&await careerBootPromise&&seasonYear===2027&&!careerWriteInFlight)()');
+ const july=await evaluate('({year:seasonYear,date:iso(simulationDate),start:seasonOpening.startDate,league:careerLeagueId,first:seasonFixtures[0][0],window:marketWindowKey(),history:careerWorld.history.length,archive:previousSeasonArchive.year,calendar:scheduleView,clubs:careerWorldMembership.size,fixtures:seasonFixtures.length+careerWorld.current.reduce((n,r)=>n+r.ledger.days.length,0),button:!document.querySelector("#calendar-summer-advance").hidden})');
+ assert.equal(july.league,terminal.destination);assert.equal(july.start,"2027-07-01");assert(july.date>=july.start&&july.date>=terminal.date&&july.first>="2027-08-01");assert.equal(july.window,"2026:summer");assert.equal(july.archive,2026);assert.equal(july.history,6);assert.equal(july.clubs,142);assert.equal(july.fixtures,2766);assert.equal(july.calendar,"grid");assert(july.button);await shot("desktop-july-opening");pass("Native atomic auto-July transition and reload",july);
+ const before=await evaluate("iso(simulationDate)"),target=await evaluate("marketDatePlus(iso(simulationDate),3)");
+ await evaluate('document.querySelector("#calendar-summer-advance").click()');
+ await until(`iso(simulationDate)===${JSON.stringify(target)}&&!summerAdvancing&&!careerWriteInFlight`);
+ const savedDate=await evaluate('(async()=>JSON.parse((await getCareerRecord(careerId)).raw).clock.date)()');assert.equal(savedDate,target);await shot("desktop-july-advanced");
+ await display(390,844,true);await shot("mobile-july-advanced");assert(await evaluate("document.documentElement.scrollWidth<=innerWidth+1"));pass("Native summer advance click persists three days, desktop and mobile",{before,target,savedDate});
+  results.complete=true;write();
 },{preload}).catch(error=>{console.error(error);process.exitCode=1;});

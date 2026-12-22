@@ -19,7 +19,7 @@ jobs:
           set -euo pipefail
           root="$RUNNER_TEMP/phase6-browser"
           mkdir -p "$root/baseline" "$root/candidate"
-          git archive ffa9c598706f1b90afc6cc5f529445c55b1a6c9a | tar -x -C "$root/baseline"
+          git archive 8948e47e6a098ee638de61042ac0b3430f2fefd5 | tar -x -C "$root/baseline"
           git archive HEAD | tar -x -C "$root/candidate"
           curl --fail --silent --show-error --location --retry 3 --max-time 90 \
             https://raw.githubusercontent.com/oladeeayo/pl-catalogue/main/data/2026-27/players.csv \

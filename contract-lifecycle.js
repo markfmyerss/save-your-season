@@ -3,9 +3,10 @@ const freeAgentClub = {id:"free-agent", name:"Free agents"};
 
 function expiringManagedPlayers(cutoff) {
   return managedPlayers().filter(player => {
-    if(activeIncomingLoanForPlayer(player))return false;
+    if(activeIncomingLoanForPlayer(player)||realWorldLoanInfo(player,managedClub))return false;
     const profile = squadProfilePlayer(encodeURIComponent(player.id));
-    const expiry = contractExpiryForOffers(playerContractEnd(profile));
+    const expiry = contractExpiryForOffers(playerContractEnd(profile))
+      ?? (profile?lookupPlayerMarketData(profile,valuationContractDates):null);
     return expiry && expiry < cutoff;
   });
 }

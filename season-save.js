@@ -150,7 +150,13 @@ function restoreSeasonTransfers(save) {
   signed = negotiatedSignings.size > 0;
 }
 
-async function retryCareerSave(){if(await storeSeason())pendingMatchSave=false;}
+async function retryCareerSave(){
+  const prepared=Boolean(careerFailedRollover);
+  if(await storeSeason()){
+    pendingMatchSave=false;
+    if(!prepared){renderSimulationControls();updateTransfers();scheduleAutomaticRollover();}
+  }
+}
 document.querySelector("#save-season").addEventListener("click",retryCareerSave);
 document.querySelector("#career-retry-save").addEventListener("click",retryCareerSave);
 document.querySelector("#career-recovery-export").addEventListener("click",()=>{
