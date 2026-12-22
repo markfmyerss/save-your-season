@@ -447,7 +447,7 @@ function goalEvent(team, lineup, minute, roles) {
 const calendar = document.querySelector("#calendar");
 const title = document.querySelector("#month");
 const previousMonth = document.querySelector("#previous");
-const firstSeasonMonth = new Date(seasonYear + "-08-01T00:00:00Z");
+const firstSeasonMonth = new Date(seasonYear + (seasonYear>2026?"-07-01T00:00:00Z":"-08-01T00:00:00Z"));
 const matchSpeed = document.querySelector("#match-speed");
 const matchSpeedMenu = document.querySelector("#match-speed-menu");
 const matchSpeedSummary = matchSpeedMenu.querySelector("summary");
@@ -519,10 +519,15 @@ function renderSimulationControls(){
   }
   if(running||atEnd||active)simulationScopeMenu.open=false;
   const notice=document.querySelector("#kickoff-ready");
-  notice.hidden=!ready||running;
-  if(ready&&!running){
+  const shortSquad=ready&&!managedSquadReady();
+  const squadWarning=document.querySelector("#season-squad-warning");
+  squadWarning.hidden=!shortSquad;
+  advance.disabled=atEnd||shortSquad;
+  notice.hidden=!ready||running||shortSquad;
+  if(ready&&!running&&!shortSquad){
     renderMatchBriefing(notice,nextManagedFixture);
   }
+  renderSummerAdvanceButton();
 }
 for(const option of simulationScopeMenu.querySelectorAll("[data-scope]"))option.addEventListener("click",()=>{
   if(running)return;
@@ -542,7 +547,7 @@ function goalHoldRemaining(){
 let active;
 let atEnd = restoredSeason?.clock.atEnd ?? seasonFixtures.length === 0;
 let selectedFixture;
-let scheduleView = "matchdays";
+let scheduleView = seasonOpening.inheritedSummerWindow&&!seasonOpening.inheritedSummerClosed?"grid":"matchdays";
 
 
 function showFixture(fixture, updateOnly = false) {
@@ -682,7 +687,9 @@ function renderCalendar() {
   document.querySelector("#matchdays").hidden=preseason||scheduleView!=="matchdays";
   calendar.hidden=!preseason&&scheduleView!=="grid";
   document.querySelector("#fixture-detail").hidden=preseason;
-  document.querySelector("#calendar-summer-note").hidden=!preseason;
+  document.querySelector("#calendar-summer-note").hidden=!summer;
+  document.querySelector("#matchday-view").setAttribute("aria-pressed",String(scheduleView==="matchdays"));
+  document.querySelector("#grid-view").setAttribute("aria-pressed",String(scheduleView==="grid"));
   document.querySelector("#calendar-match-note").hidden=preseason;
   document.querySelector("#next").disabled=preseason&&iso(month).slice(0,7)>=nextSeasonKickoff.slice(0,7);
 
@@ -734,9 +741,12 @@ function renderCalendar() {
         if (result) day.dataset.result = result.outcome;
         day.append(score);
       }
-    } else if (summer&&key>=summerStart&&key<=summerEnd) {
-      day.classList.add("summer-market-day");
-      day.classList.toggle("past",key<today);
+    }
+    if (summer&&key>=summerStart&&key<=summerEnd) {
+      if(!fixture){
+        day.classList.add("summer-market-day");
+        day.classList.toggle("past",key<today);
+      }
       const label=(text,extra="")=>{const mark=document.createElement("span");mark.className="summer-day-mark "+extra;mark.textContent=text;day.append(mark);};
       if(key===summerStart)label("Opens");
       if(key===summerEnd)label("Closes");
@@ -889,6 +899,10 @@ function updateLiveFixture(fixture) {
 
 function advanceSeason() {
   if (nextManagedFixture) {
+    if(!managedSquadReady()){
+      pause();
+      return false;
+    }
     kickOffManagedFixture(nextManagedFixture);
     nextManagedFixture = undefined;
     return true;
@@ -969,15 +983,18 @@ function advanceSeason() {
     if(!careerComplete())runTransferMarket(true);
     showDate();
     pause();
+    // The current tick persists the completed season before preparing the new
+    // one. Deferring rollover also prevents that tick from overwriting it.
+    if(canRollOverSeason())queueMicrotask(finishSummerWindow);
     return false;
   }
   simulationDate.setUTCDate(simulationDate.getUTCDate() + 1);
   if(simulationDate.getUTCDate()===1)compactFitnessState(fixtureDayNumber(iso(simulationDate)));
   closeInheritedSummerIfDue();
-  showDate();
   const date = iso(simulationDate);
   queueMatchday(date);
   const arrivals=runTransferMarket();
+  showDate();
   if ((date === januaryOpening && simulationRunPurpose!=="continuous") || (arrivals&&transferMarketState.pause)) {
     if(arrivals)document.querySelector("#match-announcement").textContent="New transfer offers have arrived.";
     pause();
@@ -1045,7 +1062,11 @@ function updateTransfers() {
   windowLink.textContent = window === "summer" ? "Summer transfers" : "January transfers";
   const readyForRollover = atEnd && seasonYear < finalSeasonYear;
   const managedClubRelegated = readyForRollover && rankedStandings().slice(-3).some(row => row.club === managedClub);
-  for (const button of nextSeasonButtons) {button.hidden = !readyForRollover || managedClubRelegated;button.textContent="Start "+careerSeasonLabel(seasonYear+1);}
+  for (const button of nextSeasonButtons) {
+    button.hidden = !readyForRollover || managedClubRelegated;
+    button.disabled=preparingSeasonRollover;
+    button.textContent="Retry "+careerSeasonLabel(seasonYear+1)+" transition";
+  }
   for (const notice of document.querySelectorAll(".relegation-notice")) {
     notice.hidden = !managedClubRelegated;
     notice.textContent = managedClubRelegated
@@ -1272,29 +1293,28 @@ function showRolloverStatus(message) {
   }
 }
 
-async function finishSummerWindow() {
-  if (!atEnd || seasonYear >= finalSeasonYear || preparingSeasonRollover) return;
+function canRollOverSeason(){
+  return atEnd&&seasonYear<finalSeasonYear&&!rankedStandings().slice(-3).some(row=>row.club===managedClub);
+}
+function managedSquadReady(){
+  const roster=managedPlayers();
+  return roster.length>=11&&roster.some(player=>player.position==="GK");
+}
+function finishSummerWindow() {
+  if(!canRollOverSeason()||preparingSeasonRollover)return false;
   const ranked = rankedStandings();
   const relegated = ranked.slice(-3).map(({club}) => club);
-  if (relegated.includes(managedClub)) return;
   preparingSeasonRollover = true;
-  showRolloverStatus("Checking contracts for next season…");
-  try {
-    await loadScoutingData();
-    await loadMarketValues();
-  } catch {
-    showRolloverStatus("Contract data couldn’t load. Try closing the window again.");
-    return;
-  } finally {
-    preparingSeasonRollover = false;
-  }
-  const startDate = nextSeasonKickoff;
+  showRolloverStatus("Preparing next season’s fixtures…");
+  const startDate = summerMarketStart(seasonYear);
+  // Saved summer careers may already have progressed into August. Use their
+  // existing transfer date, so the new calendar never rewinds the window.
+  const transitionDate = marketToday()<startDate?startDate:marketToday();
   settleStartingLoans();
   if(reconcileSummerRetirementLimits()){
     renderGenerationNotice();syncGenerationMarket();storeSeason();render();
   }
-  const releases = expiringManagedPlayers(startDate);
-  const loans = [];
+  const releases = expiringManagedPlayers(transitionDate);
   const promotionAdds = seasonYear===2026?(isLaLigaCareer ? laLigaPromotionRosters : promotionRosters):{};
   const rosters = {...careerRosters};
   for(const [club,baseline] of Object.entries(promotionAdds))rosters[club]=transferMarketState.externalRosters[club]?.length>=11?transferMarketState.externalRosters[club]:baseline;
@@ -1307,27 +1327,14 @@ async function finishSummerWindow() {
       if((!current||current.some(p=>sameLoanPlayer(p,returned)))&&!rosters[club].some(p=>sameLoanPlayer(p,returned)))rosters[club]=[...rosters[club],returned];
     }
   }
-  const managedReturns = [];
-  const roster = managedPlayers().filter(player => !releases.includes(player) && !loans.includes(player))
-    .concat(managedReturns);
-  if (roster.length < 11 || !roster.some(player => player.position === "GK")) {
-    showRolloverStatus("You need eleven players and a goalkeeper after expiring contracts. Renew or sign players before closing the window.");
-    return;
-  }
-  showRolloverStatus("");
-  const departures = [
-    releases.length ? "Contracts ending: " + releases.map(player => player.name).join(", ") : "",
-    loans.length ? "Loans ending: " + loans.map(player => player.name).join(", ") : "",
-    managedReturns.length ? "Returning from loan: " + managedReturns.map(player => player.name).join(", ") : "",
-  ].filter(Boolean);
-  const warning = departures.length ? "\n\n" + departures.join("\n") : "";
-  if (!window.confirm("Start "+careerSeasonLabel(seasonYear+1)+"? The summer transfer window stays open until 1 September." + warning)) return;
+  // The summer transfer window gives the manager time to fill vacancies.
+  // Enforce the existing eleven-player/keeper requirement at kick-off.
   const promoted = seasonYear===2026?(isLaLigaCareer?Object.keys(laLigaPromotionRosters):fixedPromotions):seasonOpening.relegated;
   const clubs = [...ranked.slice(0, -3).map(({club}) => club), ...promoted];
   const ratingTable = ranked.map(({club, played, wins, draws, losses, gf, ga, points}) =>
     [club, played, wins, draws, losses, gf, ga, points]);
   const table = clubs.map(club => [club, 0, 0, 0, 0, 0, 0, 0]);
-  const fixtures = generateNextFixtures(clubs, startDate + "T00:00:00Z");
+  const fixtures = generateNextFixtures(clubs, nextSeasonKickoff + "T00:00:00Z");
   const followOnBudgets = calculateFollowOnBudgets(ratingTable, true, promoted, relegated);
   const plan = budgetPlan.mode === "custom" ? budgetPlan : realisticPlan(new Map(followOnBudgets));
   const lineupReferences = rolloverLineupReferences(clubs);
@@ -1337,22 +1344,34 @@ async function finishSummerWindow() {
   const summerCache=transferMarketState.windowBudgets[marketWindowKey()]??={};
   for(const [club,clubPlan] of currentClubBudgets())summerCache[club]??=clubPlan.summer;
   const opening = {...seasonOpening, ...european,cups, inheritedSummerWindow:true,inheritedSummerClosed:false, lineupReferences, fixtureScheduleOrigins:{}, year:seasonYear+1, startDate, fixtures, table, ratingTable, followOnBudgets, promoted, relegated, firstPromoted:seasonOpening.firstPromoted??(seasonYear===2026?promoted:seasonOpening.promoted), firstRelegated:seasonOpening.firstRelegated??(seasonYear===2026?relegated:seasonOpening.relegated), summerWindowOpened:false, realResults:[], behind:false, rescheduledFixtures:[]};
-  const clock = {date:startDate, atEnd:false, otherMatches:fixtures.filter(fixture =>
-    fixture[0] === startDate && !isManagedFixture(fixture)), nextUnitedFixture:startDate};
+  // In a late legacy summer save, move any fixtures that would already have
+  // passed to the earliest valid dates. They must all still be played.
+  const continental=europeanFixtures(opening),domestic=cupFixtures(opening);
+  scheduleCareerFixtures({league:fixtures,european:continental,cups:domestic,realResults:[],
+    current:marketDatePlus(transitionDate,-1),origins:opening.fixtureScheduleOrigins,newDraw:true});
+  fixtures.sort((a,b)=>a[0].localeCompare(b[0]));
+  for(const state of [...europeanKeys.map(key=>opening[key]).filter(Boolean),...Object.values(cups)])state.fixtures.sort((a,b)=>a[0].localeCompare(b[0]));
+  const matchday=[...fixtures,...continental,...domestic].filter(row=>row[0]===transitionDate);
+  const clock = {date:transitionDate,atEnd:false,otherMatches:matchday.filter(row=>!isManagedFixture(row)),
+    nextUnitedFixture:matchday.some(isManagedFixture)?transitionDate:undefined};
   const league = {standings:table.map(([club]) => [club, {club, played:0, wins:0, draws:0, losses:0, gf:0, ga:0, points:0}]),
     results:[], reports:[]};
-  const players = snapshot.players.filter(player => !loans.includes(player))
-    .map(player => releases.includes(player) ? {...player, currentClubId:freeAgentClub.id} : player);
+  const players = snapshot.players.map(player => releases.includes(player)
+    ? {...player,currentClubId:freeAgentClub.id} : player);
   opening.loanReturns = seasonOpening.loanReturns??[];
   const careerClubsAfterExpiry = releases.length && !snapshot.clubs.some(club => club.id === freeAgentClub.id)
     ? [...snapshot.clubs, freeAgentClub] : snapshot.clubs;
   const archive = archiveCompletedSeason();
   if (!storeSeason({opening, clock, league, rosters, players, clubs:careerClubsAfterExpiry, budget, plan, archive})) {
+    preparingSeasonRollover=false;
     showRolloverStatus(seasonSaveError.textContent);
-    return;
+    updateTransfers();
+    return false;
   }
+  pendingMatchSave=false;
   location.hash = "#calendar";
   location.reload();
+  return true;
 }
 for (const button of nextSeasonButtons) button.addEventListener("click", finishSummerWindow);
 
@@ -1467,4 +1486,5 @@ function initializeSeason() {
   const currentFixture = active?.fixture ?? nextManagedFixture ?? fixtures.find(fixture => fixture.date === iso(simulationDate) && results.has(fixture.date));
   if (currentFixture) selectFixture(currentFixture);
   route();
+  if(canRollOverSeason())queueMicrotask(finishSummerWindow);
 }

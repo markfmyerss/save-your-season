@@ -225,6 +225,7 @@ button.club-day::before{content:"";position:absolute;inset:0 0 0 40%;z-index:-1;
 .summer-calendar-progress{display:grid;gap:.35rem}.summer-calendar-progress p{font-size:.85rem}.summer-calendar-progress progress{width:100%;height:.48rem;accent-color:var(--accent)}
 .summer-calendar-links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem}.summer-calendar-links .button{text-align:center}
 .day.summer-market-day{background:#1c3049}.day.summer-market-day.past{background:#1b2a3d}.day.summer-market-day .summer-day-mark{display:block;font-size:.72rem;line-height:1.15;margin-top:.25rem;color:#b8d6ff}.day.summer-market-day.today{background:#2b4766}.day.summer-market-day .summer-day-deadline{color:#ffcf86}
+.calendar .club-day .summer-day-mark{display:block;font-size:.68rem;line-height:1.15;color:inherit;overflow-wrap:anywhere}
 @media(max-width:550px){.summer-calendar-info>span{padding:.48rem .4rem}.summer-calendar-info small{font-size:.68rem}.summer-calendar-info strong{font-size:1rem}.summer-calendar-links{grid-template-columns:repeat(2,minmax(0,1fr))}.day.summer-market-day .summer-day-mark{font-size:.62rem}}
 
 .calendar-control-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.75rem 1.25rem}
@@ -475,10 +476,10 @@ button.club-day::before{content:"";position:absolute;inset:0 0 0 40%;z-index:-1;
 <button type="button" id="calendar-finish-summer" data-next-season hidden>Finish summer</button>
 </div>
 </div>
-<section id="kickoff-ready" aria-label="Match briefing" hidden></section><div id="lineup-draft-warning" class="lineup-draft-warning stack" role="status" hidden><strong>Unsaved lineup changes</strong><p>Choose whether to apply your team sheet before the next kick-off.</p><div class="season-save-actions"><button class="primary" type="button" id="lineup-save-continue">Save lineup &amp; continue</button><button type="button" id="lineup-discard-continue">Use last saved lineup</button></div></div>
+<section id="kickoff-ready" aria-label="Match briefing" hidden></section><p id="season-squad-warning" class="source" role="status" hidden>Sign or promote players to field at least eleven senior players and a goalkeeper before kick-off. <a href="#transfers">Find players</a> · <a href="#squad/academy">Academy</a></p><div id="lineup-draft-warning" class="lineup-draft-warning stack" role="status" hidden><strong>Unsaved lineup changes</strong><p>Choose whether to apply your team sheet before the next kick-off.</p><div class="season-save-actions"><button class="primary" type="button" id="lineup-save-continue">Save lineup &amp; continue</button><button type="button" id="lineup-discard-continue">Use last saved lineup</button></div></div>
 <div id="summer-calendar-panel" class="summer-calendar-panel" hidden><p id="retirement-notice" class="source" hidden></p>
 <div class="summer-calendar-info"><span><small>Transfer budget</small><strong id="summer-calendar-budget"></strong></span><span><small>Offers awaiting decision</small><strong id="summer-calendar-offers">0</strong></span><span><small>Completed moves</small><strong id="summer-calendar-moves">0</strong></span></div>
-<div class="summer-calendar-progress"><p id="summer-calendar-progress-label"></p><progress id="summer-calendar-progress" value="0" max="1" aria-label="Summer transfer window progress"></progress></div>
+<p id="summer-calendar-next-fixture" class="source"></p><div class="summer-calendar-progress"><p id="summer-calendar-progress-label"></p><progress id="summer-calendar-progress" value="0" max="1" aria-label="Summer transfer window progress"></progress></div>
 <nav class="summer-calendar-links" aria-label="Summer transfer shortcuts"><a class="button" href="#transfers">Find players</a><a class="button" href="#offers">Transfer offers</a><a class="button" href="#deals">Transfer deals</a><a class="button" href="#shortlist">My shortlist</a></nav>
 <p data-rollover-status class="source" role="status" hidden></p>
 </div>
@@ -505,7 +506,7 @@ button.club-day::before{content:"";position:absolute;inset:0 0 0 40%;z-index:-1;
 <div id="schedule-view-switch" class="view-switch" aria-label="Schedule view"><button type="button" id="matchday-view" aria-pressed="true">Matchdays</button><button type="button" id="grid-view" aria-pressed="false">Calendar grid</button></div></div><div id="matchdays" class="matchdays"></div><div class="calendar" id="calendar" hidden></div><div id="fixture-detail"><div id="broadcast-board" class="panel broadcast-board" hidden></div><strong id="fixture-title">Match details</strong><div id="fixture-clubs" class="match-clubs" hidden></div><p id="fixture-note">Select a fixture to see the full result.</p><p id="cm-live-captain" class="cm-live-captain" hidden></p><details id="match-management" class="match-management" hidden><summary>Match management</summary><p id="match-management-status" class="source"></p><label class="live-mode-label">Substitution control <select id="live-substitution-mode"><option value="automatic">Automatic</option><option value="manual">Manual</option></select></label>
 <div class="live-management-grid"><form id="live-substitute-form"><h4>Make a substitution</h4><label>Off <select name="outgoing"></select></label><label>On <select name="incoming"></select></label><button type="submit" class="primary">Make substitution</button><p class="source">Making a substitution switches tactical substitutions to manual. Emergency injury replacements remain automatic.</p></form>
 <form id="live-tactics-form"><h4>Change tactics</h4><div class="live-tactics-grid"><label>Formation <select name="formation"><option>4-2-3-1</option><option>4-3-3</option><option>4-4-2</option><option>3-4-2-1</option><option>4-3-2-1</option><option>5-4-1</option><option>5-3-2</option></select></label><label>Mentality<select name="mentality"><option>Balanced</option><option>Attacking</option><option>Defensive</option></select></label><label>Pressing<select name="press"><option>Balanced</option><option>High press</option><option>Low block</option></select></label><label>Build-up<select name="style"><option>Balanced</option><option>Possession</option><option>Direct</option><option>Counterattack</option></select></label><label>Defensive line<select name="line"><option>Balanced</option><option>High line</option><option>Deep line</option></select></label><label>Width<select name="width"><option>Balanced</option><option>Wide</option><option>Narrow</option></select></label></div><button type="submit" class="primary">Apply match tactics</button><p class="source">Changes only affect the current match.</p></form></div><p id="match-management-feedback" role="status" class="source"></p></details><section id="fixture-analysis" hidden></section><section class="incident-summary match-incident-strip" hidden><h4>Injuries &amp; cards</h4><ol id="fixture-incidents"></ol></section><div class="broadcast-information"><section id="fixture-commentary" aria-labelledby="commentary-title" hidden><h4 id="commentary-title">Match commentary</h4><ol id="commentary-events"></ol></section><ol id="goal-events"></ol><details id="fixture-fitness" hidden><summary id="fixture-fitness-summary">On-pitch fitness</summary><ul id="fixture-fitness-list"></ul></details></div><section class="substitution-summary" hidden><h4>Substitutions</h4><ol id="fixture-subs"></ol></section></div></div>
-<p id="calendar-summer-note" class="source" hidden>Dates with transfer activity show completed moves and offer deadlines. Advance three days to simulate the next round of business.</p><p id="calendar-match-note" class="source">The calendar marks real scores for your club. Remaining fixtures are simulated. <a id="calendar-data-source" href="https://github.com/oladeeayo/pl-catalogue">Fixtures and results feed</a></p>
+<p id="calendar-summer-note" class="source" hidden>The calendar shows fixtures, completed transfer moves and offer deadlines. Advance up to three days or simulate to your next match.</p><p id="calendar-match-note" class="source">The calendar marks real scores for your club. Remaining fixtures are simulated. <a id="calendar-data-source" href="https://github.com/oladeeayo/pl-catalogue">Fixtures and results feed</a></p>
 </section>
 <section id="view-table" class="panel stack" aria-labelledby="table-title" hidden>
 <h2 id="table-title">Premier League</h2>
@@ -910,7 +911,7 @@ const europeanScouting = [];
 <script src="touchline-ui.js?v=7"></script>
 <script src="matchday-model.js?v=1"></script>
 <script src="matchday-ui.js?v=1"></script>
-<script src="calendar.js?v=92"></script>
+<script src="calendar.js?v=93"></script>
 <script src="market-u21-exclusions.js?v=1"></script>
 <script src="transfer-history.js?v=12"></script>
 <script src="premier-starting-loans.js?v=1"></script>
@@ -923,12 +924,12 @@ const europeanScouting = [];
 <script src="career-loans.js?v=3"></script>
 <script src="replacement-planning.js?v=2"></script>
 <script src="competitive-bids.js?v=3"></script>
-<script src="transfer-offers.js?v=26"></script>
+<script src="transfer-offers.js?v=27"></script>
 <script src="transfer-deals.js?v=9"></script>
 <script src="transfer-centre.js?v=2"></script>
 <script src="squad-stats.js?v=9"></script>
 <script src="contract-extension.js?v=6"></script>
-<script src="contract-lifecycle.js?v=5"></script>
+<script src="contract-lifecycle.js?v=6"></script>
 <script src="season-archive.js?v=9"></script>
 <script src="career-review.js?v=8"></script>
 <script src="dynamic-valuations.js?v=4"></script>

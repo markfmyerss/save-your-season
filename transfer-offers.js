@@ -612,22 +612,44 @@ function refreshCompletedMarketDeals(completed){
     renderMarketClubFilter();
   }
 }
+function summerAdvanceAvailable(){
+  return activeTransferWindow()==="summer"&&(atEnd||!active&&!nextManagedFixture&&!running);
+}
+function summerAdvanceDays(){
+  if(atEnd)return Math.max(0,Math.min(3,summerMarketMaxDays()-(transferMarketState.summerDays[seasonYear]??0)));
+  const today=marketToday(),end=summerMarketEnd(marketWindowYear());
+  return Math.max(0,Math.min(3,Math.round((Date.parse(end)-Date.parse(today))/86400000)));
+}
+function renderSummerAdvanceButton(){
+  const button=document.querySelector("#calendar-summer-advance");
+  const days=activeTransferWindow()==="summer"?summerAdvanceDays():0;
+  button.hidden=!summerAdvanceAvailable()||!days;
+  button.disabled=preparingSeasonRollover||!days;
+  if(days)button.textContent="Advance "+days+" days";
+}
 function renderSummerCalendarControls(){
   const summer=activeTransferWindow()==="summer";
   const panel=document.querySelector("#summer-calendar-panel");
-  const button=document.querySelector("#calendar-summer-advance");
-  panel.hidden=!summer;button.hidden=!summer||!atEnd;
+  panel.hidden=!summer;
+  renderSummerAdvanceButton();
   if(!summer)return;
   const day=Math.max(0,Math.round((Date.parse(marketToday())-Date.parse(summerMarketStart(marketWindowYear())))/86400000)), max=Math.round((Date.parse(summerMarketEnd(marketWindowYear()))-Date.parse(summerMarketStart(marketWindowYear())))/86400000);
-  const preDays=transferMarketState.summerDays[seasonYear]??0,preMax=summerMarketMaxDays();
-  button.disabled=preDays>=preMax;
-  button.textContent=preDays>=preMax?"Ready for kick-off":"Advance "+Math.min(3,preMax-preDays)+" days";
+  const fixtureNote=document.querySelector("#summer-calendar-next-fixture");
+  if(atEnd){
+    fixtureNote.textContent="League kick-off scheduled for "+format({day:"numeric",month:"long"}).format(new Date(nextSeasonKickoff));
+  }else{
+    const first=seasonFixtures[0]?.[0];
+    const next=fixtures.find(f=>f.date>=marketToday()&&!results.has(f.date));
+    const dateText=date=>format({day:"numeric",month:"long"}).format(new Date(date));
+    fixtureNote.textContent=(first?"League opens "+dateText(first):"")
+      +(next?(first?" · ":"")+"Next match: "+next.opponent+" ("+(next.home?"H":"A")+") · "+dateText(next.date):"");
+  }
   document.querySelector("#summer-calendar-budget").textContent=budgetLabel(budget);
   document.querySelector("#summer-calendar-offers").textContent=realisticTransfers()?pendingMarketOffers().length:0;
   document.querySelector("#summer-calendar-moves").textContent=transferDealRows().filter(r=>r.windowKey===marketWindowKey()).length;
   const progress=document.querySelector("#summer-calendar-progress");
   progress.max=Math.max(1,max);progress.value=Math.min(day,max);
-  document.querySelector("#summer-calendar-progress-label").textContent=day>=max?"Deadline day · closes tonight":(max-day)+" days remaining · closes 1 September"+(atEnd&&preDays>=preMax?" · Start the season to continue":"");
+  document.querySelector("#summer-calendar-progress-label").textContent=day>=max?"Deadline day · closes tonight":(max-day)+" days remaining · closes 1 September" ;
 }
 function renderMarketOfferNotice(){
   const notice=document.querySelector("#offer-notice");
@@ -696,10 +718,10 @@ function renderOfferInbox(focusId){
   tcRenderNavigation(focusId);
   document.querySelector("#offer-window").textContent=activeTransferWindow()?marketToday()+" · "+activeTransferWindow()+" window":"Offers arrive during open transfer windows.";
   const marketAdvance=document.querySelector("#offer-advance");
-  marketAdvance.hidden=activeTransferWindow()!=="summer"||!atEnd||!realisticTransfers();
-  const daysLeft=summerMarketMaxDays()-(transferMarketState.summerDays[seasonYear]??0);
-  marketAdvance.disabled=daysLeft<=0;
-  marketAdvance.textContent=daysLeft<=0?"Ready for kick-off":"Advance summer market "+Math.min(3,daysLeft)+" days";
+  const daysLeft=activeTransferWindow()==="summer"?summerAdvanceDays():0;
+  marketAdvance.hidden=!summerAdvanceAvailable()||!realisticTransfers()||!daysLeft;
+  marketAdvance.disabled=preparingSeasonRollover||!daysLeft;
+  marketAdvance.textContent="Advance summer market "+daysLeft+" days";
   if(!realisticTransfers())return;
   const list=document.querySelector("#offer-list");
   const selection=tcOfferSelection(),offers=selection.offers;
@@ -782,10 +804,27 @@ document.querySelector("#transfer-realism").addEventListener("change",event=>{
 });
 document.querySelector("#offer-pause").addEventListener("change",event=>{transferMarketState.pause=event.target.checked;storeSeason();});
 function advanceSummerMarket(){
-  if(activeTransferWindow()!=="summer"||!atEnd)return;
-  const n=transferMarketState.summerDays[seasonYear]??0;if(n>=summerMarketMaxDays())return;
-  transferMarketState.summerDays[seasonYear]=Math.min(summerMarketMaxDays(),n+3);
-  runTransferMarket(true);storeSeason();showDate();
+  if(!summerAdvanceAvailable()||preparingSeasonRollover)return;
+  const days=summerAdvanceDays();
+  if(!days)return;
+  if(atEnd){
+    // Old saves that could not yet roll over retain their previous controls.
+    transferMarketState.summerDays[seasonYear]=(transferMarketState.summerDays[seasonYear]??0)+days;
+    runTransferMarket(true);storeSeason();showDate();
+  }else{
+    if(teamSheetHasDraft()){
+      location.hash="#calendar";
+      lineupDraftWarning.hidden=false;
+      return;
+    }
+    const target=marketDatePlus(iso(simulationDate),days);
+    simulationRunPurpose="calendar";
+    // Use the same matchday and transfer processing as normal simulation.
+    // Stop on a managed fixture or a transfer offer that pauses the career.
+    while(iso(simulationDate)<target&&tick()){}
+    simulationRunPurpose=null;
+    renderSimulationControls();
+  }
   if(location.hash.startsWith("#offers"))renderOfferInbox();
 }
 document.querySelector("#offer-advance").addEventListener("click",advanceSummerMarket);
