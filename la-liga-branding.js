@@ -17,6 +17,7 @@ for (const [club, [code, color, accent, id]] of Object.entries(laLigaPromotionBr
 }
 
 for(const [club,[code,color,accent,id]] of Object.entries(secondTierClubBranding)){
-  clubBranding[club]=[code,color,accent];
+  const kit=homeKitThemes[club];
+  clubBranding[club]=[code,kit?.base??color,kit?.trim??accent];
   clubCrestUrls[club]="https://a.espncdn.com/i/teamlogos/soccer/500/"+id+".png";
 }

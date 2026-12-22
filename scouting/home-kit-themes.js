@@ -3,6 +3,9 @@
 // https://www.footylogos.com/football-kits/serie-a-2026-27
 // https://www.footylogos.com/football-kits/bundesliga-2026-27
 // https://www.footylogos.com/football-kits/ligue-1-2026-27
+// https://www.footballkitarchive.com/championship-kits-2026-27-l61/
+// https://www.footballkitarchive.com/la-liga-2-kits-2026-27-l151/
+// Second-tier patterns also draw on club and manufacturer home-kit launch descriptions.
 const overseasHomeKitThemes = (() => {
   const kit = (base, trim, motif, opacity = 0.52) => ({base, trim, motif, opacity});
   const stripe = (ink, width, period, angle = 90) =>
@@ -98,5 +101,55 @@ const overseasHomeKitThemes = (() => {
     "RC Strasbourg Alsace": kit("#133778", "#edf3f9", edge("#f1f6fb", "#4e76ba"), 0.36),
     "Stade Brestois 29": kit("#aa1825", "#f5efe8", stripe("#d94b4c", 2, 12) + ", " + edge("#f8ece3"), 0.43),
     "Stade Rennais FC": kit("#b6202e", "#26252a", checks("#e44d55", 22) + ", " + edge("#25252b"), 0.55),
+
+    // Championship. Original abstract patterns inspired by the home strips.
+    "Birmingham City": kit("#1645a4", "#f1f5fe", checks("#3469cf", 26) + ", " + stripe("#3972d0", 2, 15, 135), 0.40),
+    "Blackburn Rovers": kit("#164a9b", "#e7edf5", "linear-gradient(90deg, transparent 0 50%, #f5f5f3 50% 91%, #c92b3c 91% 94%, #f5f5f3 94%)", 0.65),
+    "Bolton Wanderers": kit("#f7f6f4", "#192a48", edge("#192a48", "#bc2538"), 0.55),
+    "Bristol City": kit("#b71928", "#f6f2ec", checks("#d83e47", 15) + ", " + edge("#f6f2ec"), 0.43),
+    "Burnley": kit("#641b40", "#92c8ea", "linear-gradient(90deg, transparent 0 79%, #94c9e9 79% 87%, #fbf4f2 87% 91%, #94c9e9 91%)", 0.60),
+    "Cardiff City": kit("#1554ad", "#f4f8fc", "linear-gradient(130deg, transparent 0 50%, #e9f0f7 50% 61%, transparent 61% 86%, #e9f0f7 86%)", 0.47),
+    "Charlton Athletic": kit("#bf1934", "#f4efea", stripe("#d64b5b", 1, 10, 132) + ", " + edge("#f4efea", "#202329"), 0.50),
+    "Derby County": kit("#f5f5f1", "#202124", stripe("#798086", 1, 9) + ", " + stripe("#24252a", 2, 27), 0.47),
+    "Lincoln City": kit("#b61d31", "#181b20", "repeating-linear-gradient(90deg, #f4f3ee 0 10px, #252525 10px 12px, transparent 12px 27px, #252525 27px 29px)", 0.50),
+    "Middlesbrough": kit("#bd2032", "#cba552", checks("#db4350", 18) + ", " + edge("#d1ae63"), 0.45),
+    "Millwall": kit("#142b50", "#f0f4fa", stripe("#2c5f9e", 13, 26) + ", " + stripe("#accee7", 1, 13), 0.63),
+    "Norwich City": kit("#f4d930", "#147244", "radial-gradient(ellipse at 75% 25%, #76af54 0%, transparent 38%), radial-gradient(ellipse at 100% 80%, #16814a 0%, transparent 52%), " + stripe("#dcbe31", 2, 14, 125), 0.55),
+    "Portsmouth": kit("#163e9b", "#cfaa57", "linear-gradient(90deg, transparent 0 70%, #f2f4f6 70% 85%, #c9a658 85% 88%, #f2f4f6 88%)", 0.50),
+    "Preston North End": kit("#f7f7f2", "#1b3150", checks("#d7dde0", 18) + ", " + edge("#1c3151", "#bfa94e"), 0.44),
+    "Queens Park Rangers": kit("#17428d", "#cba455", stripe("#f7f8fb", 12, 25, 0), 0.53),
+    "Sheffield United": kit("#b51e2b", "#f6f6ef", "repeating-linear-gradient(90deg, #f6f5ef 0 10px, #252323 10px 12px, transparent 12px 28px, #252323 28px 30px)", 0.53),
+    "Southampton": kit("#b51d36", "#f5f4ef", stripe("#f6f4ee", 17, 33) + ", " + stripe("#bcbdbe", 1, 17), 0.49),
+    "Stoke City": kit("#bf1e30", "#f7f6f2", stripe("#f6f4f0", 13, 28), 0.55),
+    "Swansea City": kit("#f8f7f3", "#a97148", "repeating-linear-gradient(90deg, #262522 0 1px, transparent 1px 8px, #ac744c 8px 9px, transparent 9px 20px)", 0.46),
+    "Watford": kit("#f1d039", "#24201d", "linear-gradient(125deg, transparent 0 60%, #2a2926 60% 66%, #bf2835 66% 70%, transparent 70% 85%, #24201d 85% 90%, #bf2835 90% 94%, transparent 94%)", 0.57),
+    "West Bromwich Albion": kit("#182d50", "#b51a34", stripe("#f5f5f1", 12, 25) + ", " + edge("#b51a34"), 0.53),
+    "West Ham United": kit("#641e3b", "#89c5e9", "linear-gradient(90deg, transparent 0 56%, #8cc8e8 56% 88%, #e8f0f4 88% 91%, #8cc8e8 91%)", 0.53),
+    "Wolverhampton Wanderers": kit("#d5a039", "#242120", checks("#be8730", 20) + ", " + edge("#282321"), 0.40),
+    "Wrexham": kit("#b91d32", "#f6f4ef", stripe("#d44a55", 2, 14, 45) + ", " + edge("#f6f4ef"), 0.47),
+
+    // Segunda División / La Liga 2.
+    "Albacete": kit("#f7f6f2", "#78243d", edge("#78243d") + ", " + stripe("#a04d60", 1, 16, 135), 0.43),
+    "Almería": kit("#bd2035", "#f8f5ef", stripe("#f6f3ee", 13, 27) + ", " + stripe("#e06561", 2, 9, 132), 0.50),
+    "Burgos": kit("#f6f6f2", "#252526", "linear-gradient(90deg, transparent 0 80%, #252526 80% 87%, transparent 87% 92%, #252526 92%)", 0.40),
+    "Cádiz": kit("#f5d832", "#194ba1", edge("#194ba1") + ", " + stripe("#e0bb2e", 2, 18, 42), 0.49),
+    "Castellón": kit("#252526", "#f0ede9", stripe("#f0ede9", 10, 23) + ", " + stripe("#7a7a78", 2, 10, 135), 0.53),
+    "CD Sabadell": kit("#1d4e91", "#f7f7f4", checks("#f2f3f1", 42), 0.58),
+    "Ceuta": kit("#f5f5f3", "#292a2c", checks("#d2d3d1", 13) + ", " + edge("#292a2c", "#b92636"), 0.31),
+    "Córdoba": kit("#15734e", "#f6f5f0", stripe("#f5f6f1", 14, 29), 0.55),
+    "Eibar": kit("#1c3165", "#a82c42", stripe("#ab263d", 13, 26) + ", " + stripe("#425c98", 2, 26), 0.64),
+    "Eldense": kit("#253666", "#992947", "linear-gradient(90deg, transparent 0 50%, #a72b43 50%), " + stripe("#6277aa", 1, 13, 135), 0.64),
+    "FC Andorra": kit("#162d56", "#e8c230", "linear-gradient(90deg, transparent 0 76%, #f1cd38 76% 84%, #bf263a 84% 88%, #f1cd38 88% 93%, transparent 93%)", 0.68),
+    "Girona": kit("#bc2034", "#235494", stripe("#f6f5ef", 12, 24), 0.54),
+    "Granada": kit("#b61e32", "#234d9d", stripe("#f6f4ee", 19, 38, 0), 0.52),
+    "Las Palmas": kit("#f2d43c", "#1d4b9b", band("#24579e", 0), 0.63),
+    "Leganés": kit("#f6f7f2", "#1e4b94", "linear-gradient(90deg, transparent 0 38%, #1c55a5 38% 78%, #c5a157 78% 81%, transparent 81%)", 0.54),
+    "Mallorca": kit("#bc2334", "#222427", checks("#d23d46", 20) + ", " + edge("#222427"), 0.48),
+    "RC Celta Fortuna": kit("#96c9e9", "#a92b42", edge("#eef4f7", "#9f2942"), 0.46),
+    "Real Oviedo": kit("#1649a2", "#f6f7f0", stripe("#3679c3", 2, 12, 45) + ", " + edge("#f4f5f1"), 0.40),
+    "Real Sociedad II": kit("#1a4f9c", "#f5f5f0", stripe("#f5f5f0", 12, 27), 0.48),
+    "Real Valladolid": kit("#674095", "#f7f5f2", stripe("#f7f5f2", 15, 30) + ", " + stripe("#b6a0cf", 1, 15, 132), 0.54),
+    "Sporting Gijón": kit("#bd2537", "#f5f3ef", stripe("#f5f3ef", 15, 31) + ", " + checks("#d7616c", 12), 0.53),
+    "Tenerife": kit("#20538e", "#f2f6f8", "radial-gradient(ellipse at 70% 5%, #f4f7f7 0%, transparent 53%), radial-gradient(ellipse at 95% 80%, #ebf6fa 0%, transparent 48%), " + stripe("#80b3d7", 3, 17, 84), 0.68),
   };
 })();
