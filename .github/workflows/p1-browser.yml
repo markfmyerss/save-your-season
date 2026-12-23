@@ -1,0 +1,39 @@
+name: P1 release browser smoke (test branch only)
+on:
+  push:
+    branches: [p1-release-browser-checks]
+permissions:
+  contents: read
+jobs:
+  chrome-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Prepare isolated baseline and candidate
+        run: |
+          set -euo pipefail
+          root="$RUNNER_TEMP/p1-browser"
+          mkdir -p "$root/baseline" "$root/candidate"
+          git archive 7cfa444b03f6bcbeff8733b2927af8cd4ebcfc95 | tar -x -C "$root/baseline"
+          git archive HEAD | tar -x -C "$root/candidate"
+          curl --fail --silent --show-error --location --retry 3 --max-time 90 https://raw.githubusercontent.com/oladeeayo/pl-catalogue/main/data/2026-27/players.csv -o "$root/public-market-fixture.csv"
+          test -s "$root/public-market-fixture.csv"
+          echo "P1_TEST_ROOT=$root" >> "$GITHUB_ENV"
+      - name: Run native smoke
+        run: |
+          set -euo pipefail
+          export CHROME="$(command -v google-chrome || command -v google-chrome-stable || command -v chromium)"
+          "$CHROME" --version
+          node .github/ci/check-p1-browser.cjs "$P1_TEST_ROOT"
+      - name: Upload browser results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: p1-browser-results
+          path: ${{ runner.temp }}/p1-browser/browser-results/
+          if-no-files-found: ignore
+          retention-days: 7
