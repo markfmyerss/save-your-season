@@ -144,7 +144,7 @@ offer.addEventListener("submit", event => {
   const competition=cpuBidFloor(player,availability.club);renderNegotiationCompetition(player,availability.club);
   if(amount<competition){sellerCounter=Math.max(sellerCounter,competition);negotiation.bestOffer=Math.max(negotiation.bestOffer??0,amount);counterButton.hidden=false;outcome.textContent=availability.club+" has a competing offer of "+feeLabel(competition)+". Match or improve it to keep negotiating.";return;}
   const replacement=managedReplacementAssessment(player,availability.club,true,{fee:amount,marketValue:fees.market});
-  if(!replacement.allowed&&!replacement.requiredFee){counterButton.hidden=true;outcome.textContent=availability.club+" will not release this player yet. "+replacement.reason+" Try again after they recruit cover.";return;}
+  if(!replacement.allowed&&!replacement.requiredFee){counterButton.hidden=true;outcome.textContent=replacementRefusalMessage(availability.club,replacement);return;}
   const minimum=Math.max(terms.minimum,replacement.requiredFee??0);
   if(sellerCounter&&replacement.requiredFee)sellerCounter=Math.max(sellerCounter,minimum);
   const previousCounter = sellerCounter;
@@ -225,7 +225,7 @@ personalTerms.addEventListener("submit", async event => {
   if(!replacement.allowed){
     personalTerms.hidden=true;offer.hidden=false;counterButton.hidden=!replacement.requiredFee;
     if(replacement.requiredFee){sellerCounter=Math.max(replacement.requiredFee,negotiation.terms?.minimum??0);outcome.textContent=availability.club+" now requires "+feeLabel(sellerCounter)+" to fund a replacement.";}
-    else outcome.textContent=availability.club+" no longer has sufficient cover. "+replacement.reason;
+    else outcome.textContent=replacementRefusalMessage(availability.club,replacement);
     return;
   }
   const careerContract = {expiry:newSigningExpiry(window, years), weeklyGbp};

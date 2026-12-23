@@ -94,15 +94,31 @@ function replacementProjectedPlan(ctx,excludeGroup=null){
  ctx.needs.set(key,plan);return plan;
 }
 function replacementAssessment(ctx,player,excludeGroup=null){
- const actual=cpuRecruitmentPlan(ctx),projected=replacementProjectedPlan(ctx,excludeGroup);
- const find=plan=>plan.slots.flatMap(s=>[s.starter,s.cover]).concat(plan.reserves).find(r=>r?.player===player);
- const row=find(projected);
- if(!row)return {allowed:false,risk:1,starter:false,reason:"The player is already committed in another negotiation.",targets:[],preTargets:[]};
- const result=replacementDecisionForRow(projected,row),actualRow=find(actual);
+ const actual=cpuRecruitmentPlan(ctx);
+ const blocked=(reason,blockType)=>({allowed:false,risk:1,starter:false,reason,blockType,targets:[],preTargets:[]});
+ // Archive rosters are reconstructed on read. Resolve to the context's
+ // authoritative record before comparing the plan's internal row references.
+ const index=ctx.roster.indexOf(player),resolved=index>=0?index:marketRosterPlayerIndex(ctx.roster,player);
+ if(resolved<0)return blocked("The player's current roster record could not be confirmed.","roster");
+ const record=ctx.roster[resolved];
+ const find=plan=>plan.slots.flatMap(s=>[s.starter,s.cover]).concat(plan.reserves).find(r=>r?.player===record);
+ const actualRow=find(actual);
+ if(!actualRow)return blocked("The player's role in the selling club's squad could not be confirmed.","roster");
+ const projected=replacementProjectedPlan(ctx,excludeGroup),row=find(projected);
+ if(!row){
+  const pending=pendingCpuBidGroups().some(g=>g.from===ctx.club&&g.id!==excludeGroup&&g.identity===fitnessIdentity(record,ctx.club));
+  return pending?blocked("The player is already committed in another negotiation.","competition"):blocked("The player's projected squad role could not be confirmed.","roster");
+ }
+ const result=replacementDecisionForRow(projected,row);
  // Actual roster loss is the anchor for the post-sale requirement, rather
  // than the hypothetical roster with multiple pending sales.
- const targets=actualRow?replacementDecisionForRow(actual,actualRow).targets:result.targets;
- return {...result,targets};
+ const targets=replacementDecisionForRow(actual,actualRow).targets;
+ return {...result,targets,...(!result.allowed?{blockType:"cover"}:{})};
+}
+function replacementRefusalMessage(club,assessment){
+ if(assessment.blockType==="roster")return assessment.reason+" Reopen negotiations to refresh the player record.";
+ if(assessment.blockType==="competition")return assessment.reason+" Reopen negotiations to check competing bids.";
+ return club+" will not release this player yet. "+assessment.reason+(assessment.blockType==="cover"&&assessment.preTargets?.length?" Try again after they recruit cover.":"");
 }
 function addReplacementNeed(club,player,target,stage,formation){
  if(!activeTransferWindow())return null;
@@ -225,10 +241,11 @@ function managedReplacementAssessment(player,club,register=false,offer=null){
  // Partial/untracked external rosters are not reliable enough to invent
  // a hard refusal. Tracked active clubs always have authoritative squads.
  if(roster.length<15)return {allowed:true};
- const p=roster.find(r=>sameLoanPlayer(r,player));if(!p)return {allowed:true};
- const ctx=recruitmentContext(club),group=activeCpuBidForPlayer(player,club);
+ const ctx=recruitmentContext(club),index=marketRosterPlayerIndex(ctx.roster,player);
+ if(index<0)return {allowed:false,blockType:"roster",reason:"The player's current roster record could not be confirmed.",targets:[],preTargets:[]};
+ const p=ctx.roster[index],group=activeCpuBidForPlayer(p,club);
  let assessment=replacementAssessment(ctx,p,group?.id);
- if(roster.length<=18){assessment.allowed=false;assessment.reason="The club needs sufficient senior squad depth before another departure.";}
+ if(roster.length<=18&&(!assessment.blockType||assessment.blockType==="cover")){assessment.allowed=false;assessment.blockType="depth";assessment.reason="The club needs sufficient senior squad depth before another departure.";}
  else assessment=managedFundedReplacement(ctx,p,assessment,group,offer);
  if(register&&!assessment.allowed&&!assessment.requiredFee)noteReplacementInterest(ctx,p,assessment);
  return {ctx,player:p,...assessment};
