@@ -1,0 +1,25 @@
+name: Mobile career layout smoke
+on:
+  push:
+    branches: [mobile-layout-browser-checks]
+permissions:
+  contents: read
+jobs:
+  chrome-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Prepare candidate
+        run: |
+          root="$RUNNER_TEMP/mobile"
+          mkdir -p "$root/candidate"
+          git archive HEAD | tar -x -C "$root/candidate"
+          curl --fail --silent --show-error --location --retry 3 --max-time 90 https://raw.githubusercontent.com/oladeeayo/pl-catalogue/main/data/2026-27/players.csv -o "$root/public-market-fixture.csv"
+          echo "MOBILE_TEST_ROOT=$root" >> "$GITHUB_ENV"
+      - name: Run native Chrome smoke
+        run: |
+          export CHROME="$(command -v google-chrome || command -v google-chrome-stable || command -v chromium)"
+          node .github/ci/check-mobile.cjs "$MOBILE_TEST_ROOT"
