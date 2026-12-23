@@ -96,19 +96,100 @@ function reactToMatch(match,minute,force){
   return changed;
 }
 
+// Premier League regular-season close chase. Version each new match so a
+// match already underway when this rule ships keeps its original simulation.
+// During the second half a side trailing by exactly one can improve its share
+// of chances by choosing Attacking; the total chance/goal hazard is unchanged.
+// No adjustment to kickoff odds, other tactical ratings, or the final score.
+const closeChaseVersion=1;
+function closeChaseEnabledForMatch(leagueId,neutral,competition){
+  return leagueId==="premier-league"&&!neutral&&competition==null;
+}
+function closeChaseShotMeans(match,leagueId){
+  const [home,away]=match.sides;
+  const h=home.mean,a=away.mean;
+  if(match.closeChaseVersion!==closeChaseVersion||
+    !closeChaseEnabledForMatch(leagueId,match.neutral,match.competition)||
+    match.fixture?.competition||match.tie?.knockout||match.extraTime||
+    match.minute<=matchHalfEnd(match)||match.minute>regulationMatchLength(match)||
+    !Number.isFinite(h)||!Number.isFinite(a)||h<=0||a<=0)return [h,a];
+  const difference=home.goals-away.goals;
+  if(Math.abs(difference)!==1||
+    match.sides[difference<0?0:1].tactics?.mentality!=="Attacking")return [h,a];
+  const total=h+a,odds=h/a*(difference<0?1.30:1/1.30);
+  const adjustedHome=total*odds/(1+odds);
+  return [adjustedHome,total-adjustedHome];
+}
+
 // The goal hazard stays identical to goalSideForMinute. Sample an attempt first,
 // then convert it with its own quality. The three quality factors average one.
+function shotQuality(total){return bounded(.075+.014*total,.085,.17);}
 function shotForMinute(home,away,duration,random=Math.random){
   const total=home+away;
   if(!total)return null;
   const goalRate=-Math.expm1(-total/duration);
-  const quality=bounded(.075+.014*total,.085,.17);
+  const quality=shotQuality(total);
   if(random()>=goalRate/quality)return null;
   const index=Number(random()>=home/total);
   const draw=random();
   const xg=quality*(draw<.4?.5:draw<.8?1:2);
   const goal=random()<xg;
   return {index,xg,goal,onTarget:goal||random()<.27};
+}
+// P1D: match statistics for new detailed regular league matches only.
+// Calibration uses the opening seven-league sample, not a different goal model.
+// Lower mean shot quality implies more attempts at the same scoring hazard.
+const matchStatModelVersion=1;
+const matchStatFoulFactors=Object.freeze({
+  "premier-league":1.08,"la-liga":1.12,"bundesliga":1,"serie-a":1,
+  "ligue-1":1.12,"championship":1,"segunda-division":1.25
+});
+function matchStatScope(leagueId,neutral,competition){
+  return !neutral&&competition==null&&Object.hasOwn(matchStatFoulFactors,leagueId);
+}
+function matchStatFoulFactor(match,leagueId){
+  return match.statModelVersion===matchStatModelVersion&&
+    Number.isInteger(match.statSeed)&&match.statSeed>=0&&match.statSeed<=0xffffffff&&
+    matchStatScope(leagueId,match.neutral,match.competition)&&
+    !match.fixture?.competition&&!match.tie?.knockout&&!match.extraTime
+    ?matchStatFoulFactors[leagueId]:null;
+}
+// Derive stat-only draws from the already sampled kickoff clock rolls. Each
+// minute/channel has a separate stat draw; save/reload needs no RNG cursor.
+// These draws never consume gameplay RNG (goals, cards, substitutions, market).
+function matchStatHash(value){
+  value=Math.imul(value^(value>>>16),0x7feb352d);
+  value=Math.imul(value^(value>>>15),0x846ca68b);
+  return (value^(value>>>16))>>>0;
+}
+function matchStatSeed(firstRoll,secondRoll){
+  return matchStatHash((firstRoll*0x100000000)^matchStatHash(secondRoll*0x100000000));
+}
+function matchStatRandom(match,channel){
+  return matchStatHash(match.statSeed^Math.imul(match.minute,0x9e3779b9)^Math.imul(channel+1,0x85ebca6b))/0x100000000;
+}
+// Sample a larger attempt distribution *conditional* on the existing sporting
+// outcome. The original shot sampler supplies the scoring decision and side.
+// A goal is always a shot. For a non-goal minute add an attempt with exactly
+// the conditional mass needed for the new, lower mean chance quality. Sample
+// xG with the appropriate Bayes weights given goal/miss; hence E[goals|xG]=xG,
+// not decorative misses or fabricated xG. Goal/side and shared RNG are exact.
+function calibratedMatchShot(match,original,home,away,duration,random=channel=>matchStatRandom(match,channel)){
+  const total=home+away;
+  if(!(total>0)||!(duration>0))return original;
+  const goalRate=-Math.expm1(-total/duration),oldQuality=shotQuality(total);
+  const oldAttempt=Math.min(1,goalRate/oldQuality);
+  const scoring=oldAttempt*oldQuality;
+  const quality=Math.max(oldQuality*.91,scoring);
+  const attempt=Math.min(1,scoring/quality);
+  if(!original&&!(oldAttempt<1&&random(0)<(attempt-oldAttempt)/(1-oldAttempt)))return null;
+  const index=original?.index??Number(random(1)>=home/total);
+  const goal=original?.goal??false;
+  // Unconditional tier weights .4/.4/.2, factors .5/1/2, mean one.
+  const first=goal ? .2 : .4*(1-.5*quality)/(1-quality);
+  const second=goal ? .6 : first+.4;
+  const roll=random(2),xg=quality*(roll<first ? .5 : roll<second ? 1 : 2);
+  return {index,goal,xg,onTarget:goal||random(3)<.255};
 }
 function newMatchStats(){
   return {ball:0,shots:0,onTarget:0,xg:0,corners:0,fouls:0};
@@ -118,18 +199,20 @@ function ballControl(side){
   return (t.style==="Possession"?9:t.style==="Counterattack"?-4:t.style==="Direct"?-3:0)
     +(t.press==="High press"?3:t.press==="Low block"?-4:0)+Math.log(Math.max(.15,side.mean))*5;
 }
-function trackMatchMinute(match,shot){
+function trackMatchMinute(match,shot,foulFactor=null,original=shot){
   const [home,away]=match.sides;
   const share=bounded(50+ballControl(home)-ballControl(away),27,73);
   const ball=bounded(share+(Math.random()-.5)*60,0,100);
   for(const [i,side] of match.sides.entries()){
     const s=match.stats[i];
     s.ball+=i?100-ball:ball;
-    if(Math.random()<(side.tactics.press==="High press"?.109:.088))s.fouls++;
+    if(Math.random()<(side.tactics.press==="High press"?.109:.088)*(foulFactor??1))s.fouls++;
     if(Math.random()<.026)s.corners++;
     if(shot?.index!==i)continue;
     s.shots++;s.xg+=shot.xg;s.onTarget+=Number(shot.onTarget);
-    if(!shot.goal&&Math.random()<.21)s.corners++;
+    // Keep the baseline sporting RNG consumption for original attempts.
+    // Newly sampled misses use stat-only randomness for their corner.
+    if(!shot.goal&&(original?Math.random():matchStatRandom(match,4))<(foulFactor===null?.21:.20))s.corners++;
   }
 }
 function matchStatLines(match){

@@ -343,6 +343,21 @@ function prepareMatch(home, away, neutral=false, context={}) {
   const means = matchExpectedMeans(home,away,plans,neutral);
   return {clubs,rosters,plans,means,tie,tactics};
 }
+// P1F: calibrate assist attribution by on-pitch role, not roster labels.
+// New Premier League regular fixtures only; scorer and assist-occurrence draws stay intact.
+const assistModelVersion=1;
+const premierAssistRoleFactors=Object.freeze({
+  CB:1.6, LB:1.3, RB:1.3, LWB:1.3, RWB:1.3,
+  DM:.9, CM:.82, AM:.82, LM:.9, RM:.9, LW:1.08, RW:1.08, ST:1.12,
+});
+function assistCalibrationScope(leagueId,neutral,competition){
+  return leagueId==="premier-league"&&!neutral&&competition==null;
+}
+function calibratedAssistMatch(match,leagueId){
+  return match.assistModelVersion===assistModelVersion&&match.modelVersion===goalModelVersion&&
+    assistCalibrationScope(leagueId,match.neutral,match.competition)&&
+    !match.fixture?.competition&&!match.tie?.knockout&&!match.extraTime;
+}
 function createLeagueMatch(home, away, neutral=false, context={}) {
   const {clubs,rosters,plans,means,tie,tactics}=prepareMatch(home,away,neutral,context);
   clubs.forEach((club,index)=>serveMatchSuspensions(rosters[index],club,context.competition));
@@ -353,10 +368,15 @@ function createLeagueMatch(home, away, neutral=false, context={}) {
     side.subPlan=newSubstitutionPlan(side);
     return side;
   });
+  const firstRoll=Math.random(),secondRoll=Math.random();
   return {
     sides, tie, stats:sides.map(newMatchStats), changes:[], minute:0, events:[], incidents:[], competition:context.competition??null, availabilityMode:careerAvailabilityState.mode, fitnessMode:careerFitnessState.mode, modelVersion:goalModelVersion,...(neutral?{neutral:true}:{}),
-    firstStoppage:1 + Math.floor(Math.random() * 3),
-    secondStoppage:3 + Math.floor(Math.random() * 5),
+    ...(closeChaseEnabledForMatch(careerLeagueId,neutral,context.competition)?{closeChaseVersion}:{}),
+    ...(assistCalibrationScope(careerLeagueId,neutral,context.competition)?{assistModelVersion}:{}),
+    ...(matchStatScope(careerLeagueId,neutral,context.competition)?{statModelVersion:matchStatModelVersion,statSeed:matchStatSeed(firstRoll,secondRoll)}:{}),
+    ...(careerAvailabilityState.mode==="realistic"&&disciplineCalibrationScope(careerLeagueId,neutral,context.competition)?{disciplineModelVersion}:{}),
+    firstStoppage:1 + Math.floor(firstRoll * 3),
+    secondStoppage:3 + Math.floor(secondRoll * 5),
   };
 }
 
@@ -374,14 +394,17 @@ function advanceLeagueMatch(match) {
   const extraMinute = extraTimeMinute(match);
   const duration = extraMinute === null ? regulationMatchLength(match) : 90;
   const goaltender = side => side.onPitch[side.roles.indexOf("GK")];
-  const shot=shotForMinute(home.mean,away.mean,duration);
+  const [shotHome,shotAway]=closeChaseShotMeans(match,careerLeagueId);
+  const originalShot=shotForMinute(shotHome,shotAway,duration);
+  const foulFactor=match.stats?matchStatFoulFactor(match,careerLeagueId):null;
+  const shot=foulFactor===null?originalShot:calibratedMatchShot(match,originalShot,shotHome,shotAway,duration);
   // A legacy match already in progress has no record of its earlier attempts.
-  if(match.stats)trackMatchMinute(match,shot);
+  if(match.stats)trackMatchMinute(match,shot,foulFactor,originalShot);
   const goalSide=shot?.goal?shot.index:null;
   if (goalSide !== null) {
     const side = match.sides[goalSide];
     const roles = match.modelVersion === goalModelVersion ? side.roles : null;
-    const event = goalEvent(side.club, side.onPitch, extraMinute ?? match.minute, roles);
+    const event = goalEvent(side.club, side.onPitch, extraMinute ?? match.minute, roles, calibratedAssistMatch(match,careerLeagueId));
     event.clock = matchClockMinute(match);
     side.goals++;
     match.events.push(event);
@@ -396,7 +419,8 @@ function advanceLeagueMatch(match) {
       defending.saves??={};
       defending.saves[key]=(defending.saves[key]??0)+1;
     }
-    const shooter = pickPlayer(side.onPitch, player => scoringWeights[player.position] ?? 0);
+    const shooter = pickPlayer(side.onPitch, player => scoringWeights[player.position] ?? 0,
+      originalShot?Math.random:()=>matchStatRandom(match,5));
     if (shooter) {
       const key=substitutionKey(shooter);
       side.shotImpact??={};
@@ -457,20 +481,20 @@ function simulateOtherMatch(home, away) {
 
 const scoringWeights = {GK:0, DEF:1, MID:3, FWD:7};
 const assistWeights = {GK:0, DEF:2, MID:6, FWD:4};
-function pickPlayer(players, weightOf) {
+function pickPlayer(players, weightOf, random=Math.random) {
   const weights = players.map((player, index) => player ? weightOf(player, index) : 0);
-  let pick = Math.random() * weights.reduce((sum, value) => sum + value, 0);
+  let pick = random() * weights.reduce((sum, value) => sum + value, 0);
   return players.find((player, index) => (pick -= weights[index]) < 0);
 }
 
-function goalEvent(team, lineup, minute, roles) {
+function goalEvent(team, lineup, minute, roles, calibratedAssist=false) {
   const weight = (player, index, field, legacy) => roles?.[index]
     ? matchRoleWeights[roles[index]][field] * playerImpact(player, team) ** 2
       * (player.position === "GK" ? 0 : 1 - 0.2 * playerRoleFit(player, team, roles[index]))
     : legacy[player.position] ?? 0;
   const scorer = pickPlayer(lineup, (player, index) => weight(player, index, 2, scoringWeights) * careerGoalAttribution(player, team, roles?.[index], "scorer"));
   const assist = scorer && Math.random() < 0.75
-    ? pickPlayer(lineup, (player, index) => player === scorer ? 0 : weight(player, index, 3, assistWeights) * careerGoalAttribution(player, team, roles?.[index], "assist")) : null;
+    ? pickPlayer(lineup, (player, index) => player === scorer ? 0 : weight(player, index, 3, assistWeights) * careerGoalAttribution(player, team, roles?.[index], "assist") * (calibratedAssist ? premierAssistRoleFactors[roles?.[index]] ?? 1 : 1)) : null;
   return {team, scorer, assist, minute};
 }
 

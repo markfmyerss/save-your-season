@@ -4,6 +4,30 @@
 // booking: cautioned players moderate their challenges, and a short-handed
 // side tends to play more carefully. No hard cap on exceptional dismissals.
 const availabilityRules={balanced:{injury:.0015,yellow:.017,red:.00028,secondYellow:.20},realistic:{injury:.0033,yellow:.022,red:.00038,secondYellow:.25},off:null};
+// Realistic cards are calibrated only for newly created, detailed regular
+// league matches. Absolute per-side/minute rates (already league-aware).
+// Injury rates, default Balanced and Off, cups and saved active matches keep
+// their original rules. Retain cautious targets where provider red/yellow
+// definitions or small samples are uncertain.
+const disciplineModelVersion=1;
+const realisticDisciplineProfiles=Object.freeze({
+  "premier-league":Object.freeze({yellow:.0225,red:.00043,secondYellow:.25}),
+  "la-liga":Object.freeze({yellow:.0250,red:.00067,secondYellow:.275}),
+  "bundesliga":Object.freeze({yellow:.0200,red:.00044,secondYellow:.25}),
+  "serie-a":Object.freeze({yellow:.0185,red:.00030,secondYellow:.23}),
+  "ligue-1":Object.freeze({yellow:.0200,red:.00036,secondYellow:.25}),
+  "championship":Object.freeze({yellow:.0210,red:.00036,secondYellow:.25}),
+  "segunda-division":Object.freeze({yellow:.0295,red:.00061,secondYellow:.27})
+});
+function disciplineCalibrationScope(leagueId,neutral,competition){
+  return !neutral&&competition==null&&Object.hasOwn(realisticDisciplineProfiles,leagueId);
+}
+function realisticDisciplineProfile(match,leagueId){
+  return match.availabilityMode==="realistic"&&match.disciplineModelVersion===disciplineModelVersion&&
+    disciplineCalibrationScope(leagueId,match.neutral,match.competition)&&
+    !match.fixture?.competition&&!match.tie?.knockout&&!match.extraTime
+      ?realisticDisciplineProfiles[leagueId]:null;
+}
 function availabilityCardWeight(player,booked,rules,straight=false){
   // Goalkeepers are much less exposed to ordinary tackling fouls.
   const position=player.position;
@@ -92,6 +116,8 @@ function advanceMatchAvailability(match){
   const rules=availabilityRules[match.availabilityMode??"off"];
   if(!rules||!availabilityEnabled())return false;
   if(!match.sides.every(s=>s.formation&&s.roles?.length&&s.bench))return false;
+  const profile=realisticDisciplineProfile(match,typeof careerLeagueId==="undefined"?null:careerLeagueId);
+  const cards=profile??rules;
   const day=fixtureDayNumber(match.fixture?.date??iso(simulationDate));
   let changed=false;
   for(const side of match.sides){
@@ -106,9 +132,9 @@ function advanceMatchAvailability(match){
     }
     const eligible=side.onPitch.filter(Boolean);
     if(eligible.length<8)continue;
-    const leagueFactor=typeof isSpanishCareer!=="undefined"&&isSpanishCareer&&!europeanKeys.includes(match.competition)?1.12:1;
+    const leagueFactor=profile?1:typeof isSpanishCareer!=="undefined"&&isSpanishCareer&&!europeanKeys.includes(match.competition)?1.12:1;
     const draw=Math.random();
-    if(draw>=(rules.red+rules.yellow)*leagueFactor)continue;
+    if(draw>=(cards.red+cards.yellow)*leagueFactor)continue;
     const incidents=match.incidents??[];
     const teamCards=incidents.filter(e=>e.club===side.club&&e.type!=="injury");
     const cautions=new Set(teamCards.filter(e=>e.type==="yellow").map(e=>e.key));
@@ -117,17 +143,22 @@ function advanceMatchAvailability(match){
     const reds=incidents.filter(e=>e.type==="red").length;
     // Once a team has lost a player, further reckless challenges are less
     // likely. This tapers repeat dismissals, rather than making them impossible.
-    const redRestraint=Math.pow(.52,ownReds)*Math.pow(.85,reds-ownReds);
-    const straightRate=rules.red*leagueFactor*redRestraint;
-    const yellowRate=rules.yellow*leagueFactor*(teamCards.length>=4?.70:1);
-    const rawWeight=eligible.reduce((sum,p)=>sum+availabilityCardWeight(p,false,rules),0);
-    const moderatedWeight=eligible.reduce((sum,p)=>sum+availabilityCardWeight(p,booked.has(p),rules),0);
+    // Higher first-dismissal rates in some leagues must not make a slew
+    // of reds on one team common. Stronger taper in calibrated Realistic
+    // play only; after two own reds, a third is exceptional, not impossible.
+    const redRestraint=profile
+      ?Math.pow(.25,ownReds)*Math.pow(.40,Math.max(0,ownReds-1))*Math.pow(.85,reds-ownReds)
+      :Math.pow(.52,ownReds)*Math.pow(.85,reds-ownReds);
+    const straightRate=cards.red*leagueFactor*redRestraint;
+    const yellowRate=cards.yellow*leagueFactor*(teamCards.length>=4?.70:1);
+    const rawWeight=eligible.reduce((sum,p)=>sum+availabilityCardWeight(p,false,cards),0);
+    const moderatedWeight=eligible.reduce((sum,p)=>sum+availabilityCardWeight(p,booked.has(p),cards),0);
     // Lower total foul-to-booking hazard for cautioned players, rather than
     // transferring all of the avoided bookings onto their teammates.
     const bookingRate=yellowRate*moderatedWeight/rawWeight;
     if(draw<straightRate+bookingRate){
       const straight=draw<straightRate;
-      const p=availabilityCardPlayer(eligible,booked,rules,straight);
+      const p=availabilityCardPlayer(eligible,booked,cards,straight);
       const second=!straight&&booked.has(p);
       // After a dismissal a second caution is also less likely to become a
       // reckless challenge. Do not turn it into an extra first caution.

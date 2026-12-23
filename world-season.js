@@ -128,9 +128,27 @@ function worldPoisson(mean,random){
   do{k++;p*=random();}while(p>limit&&k<30);
   return k-1;
 }
-function worldScore(home,away,key){
-  const random=worldRandom(key),ratio=Math.max(.5,Math.min(2,Math.pow(home/away,2.7)));
-  return [worldPoisson(Math.max(.25,Math.min(3.4,1.47*ratio)),random),worldPoisson(Math.max(.25,Math.min(3.4,1.16/ratio)),random)];
+// Regular background league scoring: fitted to two completed seasons plus
+// the 2026/27 opening snapshot, accounting for opening-squad strength spread.
+// Equal-strength scoring bases (home, away). Strength elasticity and bounds
+// are unchanged; cups and deciders omit the league ID and retain legacy bases.
+const worldLeagueScoringProfiles=Object.freeze({
+  "premier-league":Object.freeze([1.45174, 1.22868]), // target 1.532, 1.297 H/A goals per match
+  "la-liga":Object.freeze([1.40633, 1.09288]), // target 1.542, 1.199 H/A goals per match
+  "bundesliga":Object.freeze([1.62069, 1.33198]), // target 1.784, 1.466 H/A goals per match
+  "serie-a":Object.freeze([1.25446, 1.12628]), // target 1.373, 1.233 H/A goals per match
+  "ligue-1":Object.freeze([1.47267, 1.20450]), // target 1.592, 1.302 H/A goals per match
+  "championship":Object.freeze([1.41039, 1.11393]), // target 1.455, 1.149 H/A goals per match
+  "segunda-division":Object.freeze([1.46741, 1.13453]), // target 1.470, 1.136 H/A goals per match
+});
+function worldScoreMeans(home,away,leagueId){
+  const profile=Object.hasOwn(worldLeagueScoringProfiles,leagueId)?worldLeagueScoringProfiles[leagueId]:[1.47,1.16];
+  const ratio=Math.max(.5,Math.min(2,Math.pow(home/away,2.7)));
+  return [Math.max(.25,Math.min(3.4,profile[0]*ratio)),Math.max(.25,Math.min(3.4,profile[1]/ratio))];
+}
+function worldScore(home,away,key,leagueId){
+  const random=worldRandom(key),[homeMean,awayMean]=worldScoreMeans(home,away,leagueId);
+  return [worldPoisson(homeMean,random),worldPoisson(awayMean,random)];
 }
 function worldRank(ledger,deciders=[]){
   const table=worldLedgerStandings(ledger);
@@ -182,7 +200,7 @@ function worldAdvanceRecord(record,through,strength=worldClubStrength){
   if(!record)return 0;
   const fixtures=worldLedgerFixtures(record.ledger,through,true),cache=new Map();
   const ability=c=>{if(!cache.has(c))cache.set(c,strength(c));return cache.get(c);};
-  for(const f of fixtures)recordWorldLeagueScore(record.ledger,f.index,...worldScore(ability(f.home),ability(f.away),f.key));
+  for(const f of fixtures)recordWorldLeagueScore(record.ledger,f.index,...worldScore(ability(f.home),ability(f.away),f.key,record.ledger.leagueId));
   return fixtures.length;
 }
 const worldAllSettled=records=>records.flatMap(worldSettledRows);
