@@ -1,0 +1,83 @@
+{
+  "sourceRows": 4095,
+  "eligibleRows": 3733,
+  "pendingRows": 362,
+  "excludedEarlier": [
+    {
+      "key": "rcceltafortuna:hugolopez",
+      "name": "Hugo López",
+      "club": "RC Celta Fortuna",
+      "league": "segunda-division",
+      "oldPosition": "MID",
+      "oldBirth": "2009-04-03",
+      "status": "excluded",
+      "authority": "user",
+      "reason": "User directed exclusion from the opening senior-player pool because he has not made a senior appearance and regularly plays for the U19 team. Keep the original record in the frozen source/audit trail, never import the conflicting namesake, and omit this exact key from new careers only; existing saves remain untouched."
+    }
+  ],
+  "clubs": 142,
+  "manuallyVerified": 71,
+  "byLeague": {
+    "segunda-division": {
+      "source": 709,
+      "eligible": 568,
+      "pending": 141
+    },
+    "ligue-1": {
+      "source": 478,
+      "eligible": 446,
+      "pending": 32
+    },
+    "bundesliga": {
+      "source": 505,
+      "eligible": 459,
+      "pending": 46
+    },
+    "premier-league": {
+      "source": 576,
+      "eligible": 565,
+      "pending": 11
+    },
+    "serie-a": {
+      "source": 578,
+      "eligible": 538,
+      "pending": 40
+    },
+    "la-liga": {
+      "source": 515,
+      "eligible": 508,
+      "pending": 7
+    },
+    "championship": {
+      "source": 734,
+      "eligible": 649,
+      "pending": 85
+    }
+  },
+  "clubsUnder11": [],
+  "clubsUnder2GK": [
+    {
+      "club": "RC Celta Fortuna",
+      "league": "segunda-division",
+      "source": 30,
+      "eligible": 15,
+      "eligibleGK": 1
+    },
+    {
+      "club": "OGC Nice",
+      "league": "ligue-1",
+      "source": 29,
+      "eligible": 25,
+      "eligibleGK": 1
+    },
+    {
+      "club": "Real Valladolid",
+      "league": "segunda-division",
+      "source": 35,
+      "eligible": 26,
+      "eligibleGK": 1
+    }
+  ],
+  "pending85Plus": [],
+  "productionReady": false
+}
