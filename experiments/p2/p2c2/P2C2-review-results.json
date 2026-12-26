@@ -1,0 +1,3944 @@
+{
+  "meta": {
+    "version": "independent-v2-p2c2-v0.3",
+    "cutoff": "2026-12-26",
+    "inputs": {
+      "evidence": "5b485051b87c542aa221b49dda9a198319132c34eaf22f09a5c4b6677c8c0bf0",
+      "baseline": "11e574dfe62c51a66f62410e5c0313c62b841cf42b15810bf53358a52f226fd7",
+      "anchors": "a6c9016dacb724b55fcadbb5cbdf7e479a84dd2a125ec6fc6773bef869cefeb0"
+    },
+    "scope": "offline 4096-row catalogue, not a production rating map"
+  },
+  "total": {
+    "players": 4096,
+    "meanOld": 73.05,
+    "meanP2A": 69.49,
+    "meanCandidate": 72.68,
+    "bands": {
+      "92–94": {
+        "old": 0,
+        "candidate": 2
+      },
+      "89–91": {
+        "old": 26,
+        "candidate": 13
+      },
+      "86–88": {
+        "old": 46,
+        "candidate": 30
+      },
+      "83–85": {
+        "old": 93,
+        "candidate": 74
+      },
+      "80–82": {
+        "old": 185,
+        "candidate": 309
+      },
+      "76–79": {
+        "old": 545,
+        "candidate": 841
+      },
+      "72–75": {
+        "old": 1546,
+        "candidate": 1256
+      },
+      "65–71": {
+        "old": 1652,
+        "candidate": 1216
+      },
+      "60–64": {
+        "old": 3,
+        "candidate": 265
+      },
+      "below 60": {
+        "old": 0,
+        "candidate": 90
+      }
+    },
+    "worldClassOld": 72,
+    "worldClassCandidate": 45,
+    "down5": 423,
+    "up5": 213,
+    "down10": 92,
+    "up10": 0,
+    "unchanged": 521,
+    "identityHolds": 2,
+    "anchors": 113,
+    "priceExposureConflicts": 314,
+    "noPricePrior": 1032,
+    "modeledNoPricePrior": 951,
+    "provisionalRegularsWithoutPrice": 362
+  },
+  "leagues": {
+    "premier-league": {
+      "players": 576,
+      "meanOld": 76.85,
+      "meanP2A": 75.68,
+      "meanCandidate": 77.76,
+      "bands": {
+        "92–94": {
+          "old": 0,
+          "candidate": 1
+        },
+        "89–91": {
+          "old": 13,
+          "candidate": 3
+        },
+        "86–88": {
+          "old": 27,
+          "candidate": 16
+        },
+        "83–85": {
+          "old": 49,
+          "candidate": 43
+        },
+        "80–82": {
+          "old": 102,
+          "candidate": 166
+        },
+        "76–79": {
+          "old": 134,
+          "candidate": 215
+        },
+        "72–75": {
+          "old": 143,
+          "candidate": 52
+        },
+        "65–71": {
+          "old": 107,
+          "candidate": 69
+        },
+        "60–64": {
+          "old": 1,
+          "candidate": 11
+        },
+        "below 60": {
+          "old": 0,
+          "candidate": 0
+        }
+      },
+      "worldClassOld": 40,
+      "worldClassCandidate": 20,
+      "down5": 48,
+      "up5": 127,
+      "down10": 3,
+      "up10": 0,
+      "unchanged": 58,
+      "identityHolds": 1,
+      "anchors": 51,
+      "priceExposureConflicts": 7,
+      "noPricePrior": 40,
+      "modeledNoPricePrior": 0,
+      "provisionalRegularsWithoutPrice": 0
+    },
+    "la-liga": {
+      "players": 515,
+      "meanOld": 74.44,
+      "meanP2A": 71.78,
+      "meanCandidate": 74.29,
+      "bands": {
+        "92–94": {
+          "old": 0,
+          "candidate": 1
+        },
+        "89–91": {
+          "old": 12,
+          "candidate": 7
+        },
+        "86–88": {
+          "old": 11,
+          "candidate": 4
+        },
+        "83–85": {
+          "old": 11,
+          "candidate": 12
+        },
+        "80–82": {
+          "old": 33,
+          "candidate": 36
+        },
+        "76–79": {
+          "old": 153,
+          "candidate": 122
+        },
+        "72–75": {
+          "old": 114,
+          "candidate": 214
+        },
+        "65–71": {
+          "old": 179,
+          "candidate": 101
+        },
+        "60–64": {
+          "old": 2,
+          "candidate": 15
+        },
+        "below 60": {
+          "old": 0,
+          "candidate": 3
+        }
+      },
+      "worldClassOld": 23,
+      "worldClassCandidate": 12,
+      "down5": 42,
+      "up5": 42,
+      "down10": 0,
+      "up10": 0,
+      "unchanged": 64,
+      "identityHolds": 0,
+      "anchors": 17,
+      "priceExposureConflicts": 79,
+      "noPricePrior": 0,
+      "modeledNoPricePrior": 0,
+      "provisionalRegularsWithoutPrice": 0
+    },
+    "bundesliga": {
+      "players": 505,
+      "meanOld": 74.1,
+      "meanP2A": 71.08,
+      "meanCandidate": 73.2,
+      "bands": {
+        "92–94": {
+          "old": 0,
+          "candidate": 0
+        },
+        "89–91": {
+          "old": 1,
+          "candidate": 1
+        },
+        "86–88": {
+          "old": 3,
+          "candidate": 3
+        },
+        "83–85": {
+          "old": 12,
+          "candidate": 6
+        },
+        "80–82": {
+          "old": 19,
+          "candidate": 41
+        },
+        "76–79": {
+          "old": 82,
+          "candidate": 131
+        },
+        "72–75": {
+          "old": 313,
+          "candidate": 171
+        },
+        "65–71": {
+          "old": 75,
+          "candidate": 112
+        },
+        "60–64": {
+          "old": 0,
+          "candidate": 23
+        },
+        "below 60": {
+          "old": 0,
+          "candidate": 17
+        }
+      },
+      "worldClassOld": 4,
+      "worldClassCandidate": 4,
+      "down5": 76,
+      "up5": 2,
+      "down10": 20,
+      "up10": 0,
+      "unchanged": 85,
+      "identityHolds": 0,
+      "anchors": 7,
+      "priceExposureConflicts": 47,
+      "noPricePrior": 2,
+      "modeledNoPricePrior": 0,
+      "provisionalRegularsWithoutPrice": 0
+    },
+    "serie-a": {
+      "players": 578,
+      "meanOld": 74.26,
+      "meanP2A": 72,
+      "meanCandidate": 73.95,
+      "bands": {
+        "92–94": {
+          "old": 0,
+          "candidate": 0
+        },
+        "89–91": {
+          "old": 0,
+          "candidate": 0
+        },
+        "86–88": {
+          "old": 1,
+          "candidate": 3
+        },
+        "83–85": {
+          "old": 10,
+          "candidate": 9
+        },
+        "80–82": {
+          "old": 25,
+          "candidate": 47
+        },
+        "76–79": {
+          "old": 130,
+          "candidate": 195
+        },
+        "72–75": {
+          "old": 326,
+          "candidate": 189
+        },
+        "65–71": {
+          "old": 86,
+          "candidate": 92
+        },
+        "60–64": {
+          "old": 0,
+          "candidate": 27
+        },
+        "below 60": {
+          "old": 0,
+          "candidate": 16
+        }
+      },
+      "worldClassOld": 1,
+      "worldClassCandidate": 3,
+      "down5": 68,
+      "up5": 5,
+      "down10": 22,
+      "up10": 0,
+      "unchanged": 79,
+      "identityHolds": 0,
+      "anchors": 8,
+      "priceExposureConflicts": 37,
+      "noPricePrior": 0,
+      "modeledNoPricePrior": 0,
+      "provisionalRegularsWithoutPrice": 0
+    },
+    "ligue-1": {
+      "players": 478,
+      "meanOld": 73.24,
+      "meanP2A": 69.96,
+      "meanCandidate": 72.21,
+      "bands": {
+        "92–94": {
+          "old": 0,
+          "candidate": 0
+        },
+        "89–91": {
+          "old": 0,
+          "candidate": 2
+        },
+        "86–88": {
+          "old": 4,
+          "candidate": 4
+        },
+        "83–85": {
+          "old": 11,
+          "candidate": 3
+        },
+        "80–82": {
+          "old": 6,
+          "candidate": 19
+        },
+        "76–79": {
+          "old": 45,
+          "candidate": 118
+        },
+        "72–75": {
+          "old": 301,
+          "candidate": 158
+        },
+        "65–71": {
+          "old": 111,
+          "candidate": 117
+        },
+        "60–64": {
+          "old": 0,
+          "candidate": 31
+        },
+        "below 60": {
+          "old": 0,
+          "candidate": 26
+        }
+      },
+      "worldClassOld": 4,
+      "worldClassCandidate": 6,
+      "down5": 82,
+      "up5": 3,
+      "down10": 32,
+      "up10": 0,
+      "unchanged": 62,
+      "identityHolds": 0,
+      "anchors": 11,
+      "priceExposureConflicts": 60,
+      "noPricePrior": 12,
+      "modeledNoPricePrior": 0,
+      "provisionalRegularsWithoutPrice": 0
+    },
+    "championship": {
+      "players": 734,
+      "meanOld": 70.51,
+      "meanP2A": 64.94,
+      "meanCandidate": 70.4,
+      "bands": {
+        "92–94": {
+          "old": 0,
+          "candidate": 0
+        },
+        "89–91": {
+          "old": 0,
+          "candidate": 0
+        },
+        "86–88": {
+          "old": 0,
+          "candidate": 0
+        },
+        "83–85": {
+          "old": 0,
+          "candidate": 1
+        },
+        "80–82": {
+          "old": 0,
+          "candidate": 0
+        },
+        "76–79": {
+          "old": 1,
+          "candidate": 52
+        },
+        "72–75": {
+          "old": 238,
+          "candidate": 272
+        },
+        "65–71": {
+          "old": 495,
+          "candidate": 338
+        },
+        "60–64": {
+          "old": 0,
+          "candidate": 59
+        },
+        "below 60": {
+          "old": 0,
+          "candidate": 12
+        }
+      },
+      "worldClassOld": 0,
+      "worldClassCandidate": 0,
+      "down5": 41,
+      "up5": 32,
+      "down10": 7,
+      "up10": 0,
+      "unchanged": 90,
+      "identityHolds": 0,
+      "anchors": 13,
+      "priceExposureConflicts": 32,
+      "noPricePrior": 420,
+      "modeledNoPricePrior": 413,
+      "provisionalRegularsWithoutPrice": 169
+    },
+    "segunda-division": {
+      "players": 710,
+      "meanOld": 69.74,
+      "meanP2A": 64.03,
+      "meanCandidate": 68.68,
+      "bands": {
+        "92–94": {
+          "old": 0,
+          "candidate": 0
+        },
+        "89–91": {
+          "old": 0,
+          "candidate": 0
+        },
+        "86–88": {
+          "old": 0,
+          "candidate": 0
+        },
+        "83–85": {
+          "old": 0,
+          "candidate": 0
+        },
+        "80–82": {
+          "old": 0,
+          "candidate": 0
+        },
+        "76–79": {
+          "old": 0,
+          "candidate": 8
+        },
+        "72–75": {
+          "old": 111,
+          "candidate": 200
+        },
+        "65–71": {
+          "old": 599,
+          "candidate": 387
+        },
+        "60–64": {
+          "old": 0,
+          "candidate": 99
+        },
+        "below 60": {
+          "old": 0,
+          "candidate": 16
+        }
+      },
+      "worldClassOld": 0,
+      "worldClassCandidate": 0,
+      "down5": 66,
+      "up5": 2,
+      "down10": 8,
+      "up10": 0,
+      "unchanged": 83,
+      "identityHolds": 1,
+      "anchors": 6,
+      "priceExposureConflicts": 52,
+      "noPricePrior": 558,
+      "modeledNoPricePrior": 538,
+      "provisionalRegularsWithoutPrice": 193
+    }
+  },
+  "positions": {
+    "GK": {
+      "players": 444,
+      "meanOld": 72.93,
+      "meanP2A": 66.66,
+      "meanCandidate": 71.05,
+      "bands": {
+        "92–94": {
+          "old": 0,
+          "candidate": 0
+        },
+        "89–91": {
+          "old": 3,
+          "candidate": 2
+        },
+        "86–88": {
+          "old": 3,
+          "candidate": 5
+        },
+        "83–85": {
+          "old": 12,
+          "candidate": 6
+        },
+        "80–82": {
+          "old": 16,
+          "candidate": 25
+        },
+        "76–79": {
+          "old": 53,
+          "candidate": 71
+        },
+        "72–75": {
+          "old": 199,
+          "candidate": 105
+        },
+        "65–71": {
+          "old": 158,
+          "candidate": 164
+        },
+        "60–64": {
+          "old": 0,
+          "candidate": 44
+        },
+        "below 60": {
+          "old": 0,
+          "candidate": 22
+        }
+      },
+      "worldClassOld": 6,
+      "worldClassCandidate": 7,
+      "down5": 113,
+      "up5": 23,
+      "down10": 25,
+      "up10": 0,
+      "unchanged": 22,
+      "identityHolds": 0,
+      "anchors": 31,
+      "priceExposureConflicts": 18,
+      "noPricePrior": 121,
+      "modeledNoPricePrior": 103,
+      "provisionalRegularsWithoutPrice": 27
+    },
+    "DEF": {
+      "players": 1364,
+      "meanOld": 73.2,
+      "meanP2A": 69.9,
+      "meanCandidate": 73.13,
+      "bands": {
+        "92–94": {
+          "old": 0,
+          "candidate": 0
+        },
+        "89–91": {
+          "old": 4,
+          "candidate": 0
+        },
+        "86–88": {
+          "old": 15,
+          "candidate": 8
+        },
+        "83–85": {
+          "old": 34,
+          "candidate": 23
+        },
+        "80–82": {
+          "old": 72,
+          "candidate": 120
+        },
+        "76–79": {
+          "old": 189,
+          "candidate": 286
+        },
+        "72–75": {
+          "old": 524,
+          "candidate": 459
+        },
+        "65–71": {
+          "old": 526,
+          "candidate": 377
+        },
+        "60–64": {
+          "old": 0,
+          "candidate": 79
+        },
+        "below 60": {
+          "old": 0,
+          "candidate": 12
+        }
+      },
+      "worldClassOld": 19,
+      "worldClassCandidate": 8,
+      "down5": 102,
+      "up5": 54,
+      "down10": 14,
+      "up10": 0,
+      "unchanged": 190,
+      "identityHolds": 0,
+      "anchors": 23,
+      "priceExposureConflicts": 109,
+      "noPricePrior": 348,
+      "modeledNoPricePrior": 320,
+      "provisionalRegularsWithoutPrice": 146
+    },
+    "MID": {
+      "players": 1193,
+      "meanOld": 73.02,
+      "meanP2A": 69.79,
+      "meanCandidate": 72.79,
+      "bands": {
+        "92–94": {
+          "old": 0,
+          "candidate": 0
+        },
+        "89–91": {
+          "old": 11,
+          "candidate": 6
+        },
+        "86–88": {
+          "old": 11,
+          "candidate": 11
+        },
+        "83–85": {
+          "old": 31,
+          "candidate": 26
+        },
+        "80–82": {
+          "old": 51,
+          "candidate": 80
+        },
+        "76–79": {
+          "old": 156,
+          "candidate": 260
+        },
+        "72–75": {
+          "old": 426,
+          "candidate": 360
+        },
+        "65–71": {
+          "old": 505,
+          "candidate": 345
+        },
+        "60–64": {
+          "old": 2,
+          "candidate": 77
+        },
+        "below 60": {
+          "old": 0,
+          "candidate": 28
+        }
+      },
+      "worldClassOld": 22,
+      "worldClassCandidate": 17,
+      "down5": 105,
+      "up5": 69,
+      "down10": 28,
+      "up10": 0,
+      "unchanged": 158,
+      "identityHolds": 1,
+      "anchors": 36,
+      "priceExposureConflicts": 104,
+      "noPricePrior": 302,
+      "modeledNoPricePrior": 284,
+      "provisionalRegularsWithoutPrice": 109
+    },
+    "FWD": {
+      "players": 1095,
+      "meanOld": 72.96,
+      "meanP2A": 69.81,
+      "meanCandidate": 72.67,
+      "bands": {
+        "92–94": {
+          "old": 0,
+          "candidate": 2
+        },
+        "89–91": {
+          "old": 8,
+          "candidate": 5
+        },
+        "86–88": {
+          "old": 17,
+          "candidate": 6
+        },
+        "83–85": {
+          "old": 16,
+          "candidate": 19
+        },
+        "80–82": {
+          "old": 46,
+          "candidate": 84
+        },
+        "76–79": {
+          "old": 147,
+          "candidate": 224
+        },
+        "72–75": {
+          "old": 397,
+          "candidate": 332
+        },
+        "65–71": {
+          "old": 463,
+          "candidate": 330
+        },
+        "60–64": {
+          "old": 1,
+          "candidate": 65
+        },
+        "below 60": {
+          "old": 0,
+          "candidate": 28
+        }
+      },
+      "worldClassOld": 25,
+      "worldClassCandidate": 13,
+      "down5": 103,
+      "up5": 67,
+      "down10": 25,
+      "up10": 0,
+      "unchanged": 151,
+      "identityHolds": 1,
+      "anchors": 23,
+      "priceExposureConflicts": 83,
+      "noPricePrior": 261,
+      "modeledNoPricePrior": 244,
+      "provisionalRegularsWithoutPrice": 80
+    }
+  },
+  "clubProbes": [
+    {
+      "club": "AFC Bournemouth",
+      "league": "premier-league",
+      "meanOld": 74.97,
+      "meanCandidate": 77.27,
+      "xiOld": 81,
+      "xiCandidate": 80.91,
+      "xiCount": 11,
+      "identityHolds": 1,
+      "xiHolds": 0
+    },
+    {
+      "club": "Arsenal",
+      "league": "premier-league",
+      "meanOld": 83.67,
+      "meanCandidate": 82.88,
+      "xiOld": 87.45,
+      "xiCandidate": 86,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "Aston Villa",
+      "league": "premier-league",
+      "meanOld": 77.88,
+      "meanCandidate": 76.88,
+      "xiOld": 82.55,
+      "xiCandidate": 80.64,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "Brentford",
+      "league": "premier-league",
+      "meanOld": 74.52,
+      "meanCandidate": 77.17,
+      "xiOld": 80.45,
+      "xiCandidate": 81,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "Brighton & Hove Albion",
+      "league": "premier-league",
+      "meanOld": 74.65,
+      "meanCandidate": 77.84,
+      "xiOld": 79.45,
+      "xiCandidate": 80.55,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "Chelsea",
+      "league": "premier-league",
+      "meanOld": 78.77,
+      "meanCandidate": 78.29,
+      "xiOld": 83.73,
+      "xiCandidate": 83.64,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "Coventry City",
+      "league": "premier-league",
+      "meanOld": 74,
+      "meanCandidate": 75.15,
+      "xiOld": 78.36,
+      "xiCandidate": 78.73,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "Crystal Palace",
+      "league": "premier-league",
+      "meanOld": 75.21,
+      "meanCandidate": 78.32,
+      "xiOld": 79.64,
+      "xiCandidate": 80.64,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "Everton",
+      "league": "premier-league",
+      "meanOld": 75.61,
+      "meanCandidate": 77.48,
+      "xiOld": 79.82,
+      "xiCandidate": 81,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "Fulham",
+      "league": "premier-league",
+      "meanOld": 75.3,
+      "meanCandidate": 76.93,
+      "xiOld": 78.91,
+      "xiCandidate": 79.82,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "Hull City",
+      "league": "premier-league",
+      "meanOld": 72.73,
+      "meanCandidate": 74.7,
+      "xiOld": 77.73,
+      "xiCandidate": 78.18,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "Ipswich Town",
+      "league": "premier-league",
+      "meanOld": 74.54,
+      "meanCandidate": 76.82,
+      "xiOld": 78.18,
+      "xiCandidate": 79.09,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "Leeds United",
+      "league": "premier-league",
+      "meanOld": 76.21,
+      "meanCandidate": 78.04,
+      "xiOld": 80.36,
+      "xiCandidate": 80.09,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "Liverpool",
+      "league": "premier-league",
+      "meanOld": 80.97,
+      "meanCandidate": 79.03,
+      "xiOld": 87.82,
+      "xiCandidate": 84.55,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "Manchester City",
+      "league": "premier-league",
+      "meanOld": 82.48,
+      "meanCandidate": 80.26,
+      "xiOld": 88.45,
+      "xiCandidate": 85.73,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "Manchester United",
+      "league": "premier-league",
+      "meanOld": 78.5,
+      "meanCandidate": 77.24,
+      "xiOld": 83,
+      "xiCandidate": 82.36,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "Newcastle United",
+      "league": "premier-league",
+      "meanOld": 79.32,
+      "meanCandidate": 79.48,
+      "xiOld": 83,
+      "xiCandidate": 81.64,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "Nottingham Forest",
+      "league": "premier-league",
+      "meanOld": 76.17,
+      "meanCandidate": 79.21,
+      "xiOld": 79.91,
+      "xiCandidate": 80.91,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "Sunderland",
+      "league": "premier-league",
+      "meanOld": 74.41,
+      "meanCandidate": 75.63,
+      "xiOld": 78.09,
+      "xiCandidate": 80.27,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "Tottenham Hotspur",
+      "league": "premier-league",
+      "meanOld": 78.9,
+      "meanCandidate": 79.14,
+      "xiOld": 84,
+      "xiCandidate": 82.27,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "Athletic Bilbao",
+      "league": "la-liga",
+      "meanOld": 77.08,
+      "meanCandidate": 74.69,
+      "xiOld": 81.09,
+      "xiCandidate": 78.27,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "Atlético de Madrid",
+      "league": "la-liga",
+      "meanOld": 76.38,
+      "meanCandidate": 79.42,
+      "xiOld": 80.55,
+      "xiCandidate": 82.64,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "CA Osasuna",
+      "league": "la-liga",
+      "meanOld": 72.8,
+      "meanCandidate": 72.16,
+      "xiOld": 77.36,
+      "xiCandidate": 74.91,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "Celta de Vigo",
+      "league": "la-liga",
+      "meanOld": 73.15,
+      "meanCandidate": 74.73,
+      "xiOld": 76,
+      "xiCandidate": 76.82,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "Deportivo A Coruña",
+      "league": "la-liga",
+      "meanOld": 72.48,
+      "meanCandidate": 72.52,
+      "xiOld": 76.64,
+      "xiCandidate": 76,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "Deportivo Alavés",
+      "league": "la-liga",
+      "meanOld": 73.25,
+      "meanCandidate": 71.67,
+      "xiOld": 76.82,
+      "xiCandidate": 74.73,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "Elche CF",
+      "league": "la-liga",
+      "meanOld": 71.68,
+      "meanCandidate": 70.32,
+      "xiOld": 75.82,
+      "xiCandidate": 73.18,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "FC Barcelona",
+      "league": "la-liga",
+      "meanOld": 81.7,
+      "meanCandidate": 80.44,
+      "xiOld": 88.36,
+      "xiCandidate": 85.45,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "Getafe CF",
+      "league": "la-liga",
+      "meanOld": 72.96,
+      "meanCandidate": 72.68,
+      "xiOld": 76.82,
+      "xiCandidate": 75.45,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "Levante UD",
+      "league": "la-liga",
+      "meanOld": 71.79,
+      "meanCandidate": 71.88,
+      "xiOld": 75.45,
+      "xiCandidate": 74.55,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "Málaga CF",
+      "league": "la-liga",
+      "meanOld": 71.64,
+      "meanCandidate": 69.75,
+      "xiOld": 75,
+      "xiCandidate": 73.36,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "Racing Santander",
+      "league": "la-liga",
+      "meanOld": 72.83,
+      "meanCandidate": 72.54,
+      "xiOld": 76.27,
+      "xiCandidate": 75.18,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "Rayo Vallecano",
+      "league": "la-liga",
+      "meanOld": 72.93,
+      "meanCandidate": 72.3,
+      "xiOld": 77,
+      "xiCandidate": 75.27,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "RCD Espanyol Barcelona",
+      "league": "la-liga",
+      "meanOld": 72.96,
+      "meanCandidate": 73.68,
+      "xiOld": 76.18,
+      "xiCandidate": 75.91,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "Real Betis Balompié",
+      "league": "la-liga",
+      "meanOld": 74.56,
+      "meanCandidate": 76.04,
+      "xiOld": 78.36,
+      "xiCandidate": 78.09,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "Real Madrid",
+      "league": "la-liga",
+      "meanOld": 83.15,
+      "meanCandidate": 82.31,
+      "xiOld": 87.73,
+      "xiCandidate": 86.27,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "Real Sociedad",
+      "league": "la-liga",
+      "meanOld": 73.73,
+      "meanCandidate": 75.35,
+      "xiOld": 77.64,
+      "xiCandidate": 78.09,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "Sevilla FC",
+      "league": "la-liga",
+      "meanOld": 73.24,
+      "meanCandidate": 74.4,
+      "xiOld": 78,
+      "xiCandidate": 76.73,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "Valencia CF",
+      "league": "la-liga",
+      "meanOld": 72.79,
+      "meanCandidate": 72.86,
+      "xiOld": 77.45,
+      "xiCandidate": 76,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "Villarreal CF",
+      "league": "la-liga",
+      "meanOld": 77.92,
+      "meanCandidate": 76.75,
+      "xiOld": 81.73,
+      "xiCandidate": 79.09,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "1.FC Köln",
+      "league": "bundesliga",
+      "meanOld": 72.72,
+      "meanCandidate": 71.34,
+      "xiOld": 74.36,
+      "xiCandidate": 75.27,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "1.FC Union Berlin",
+      "league": "bundesliga",
+      "meanOld": 72.93,
+      "meanCandidate": 71.1,
+      "xiOld": 74.27,
+      "xiCandidate": 75.18,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "1.FSV Mainz 05",
+      "league": "bundesliga",
+      "meanOld": 73.5,
+      "meanCandidate": 72.81,
+      "xiOld": 74.64,
+      "xiCandidate": 76.27,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "Bayer 04 Leverkusen",
+      "league": "bundesliga",
+      "meanOld": 75.14,
+      "meanCandidate": 76.86,
+      "xiOld": 76.91,
+      "xiCandidate": 80,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "Borussia Dortmund",
+      "league": "bundesliga",
+      "meanOld": 77.5,
+      "meanCandidate": 75.3,
+      "xiOld": 80.91,
+      "xiCandidate": 80.91,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "Borussia Mönchengladbach",
+      "league": "bundesliga",
+      "meanOld": 72.73,
+      "meanCandidate": 72.1,
+      "xiOld": 74.36,
+      "xiCandidate": 75.45,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "Eintracht Frankfurt",
+      "league": "bundesliga",
+      "meanOld": 73.27,
+      "meanCandidate": 74.15,
+      "xiOld": 75.36,
+      "xiCandidate": 78.09,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "FC Augsburg",
+      "league": "bundesliga",
+      "meanOld": 72.78,
+      "meanCandidate": 72.52,
+      "xiOld": 74.36,
+      "xiCandidate": 76.09,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "FC Bayern Munich",
+      "league": "bundesliga",
+      "meanOld": 82.91,
+      "meanCandidate": 81.3,
+      "xiOld": 85.09,
+      "xiCandidate": 84.36,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "FC Schalke 04",
+      "league": "bundesliga",
+      "meanOld": 72.74,
+      "meanCandidate": 70.56,
+      "xiOld": 73.82,
+      "xiCandidate": 74.18,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "Hamburger SV",
+      "league": "bundesliga",
+      "meanOld": 72.96,
+      "meanCandidate": 72.41,
+      "xiOld": 74.64,
+      "xiCandidate": 75.27,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "RB Leipzig",
+      "league": "bundesliga",
+      "meanOld": 77.66,
+      "meanCandidate": 75.86,
+      "xiOld": 80.18,
+      "xiCandidate": 79.82,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "SC Freiburg",
+      "league": "bundesliga",
+      "meanOld": 74.04,
+      "meanCandidate": 74.81,
+      "xiOld": 75.36,
+      "xiCandidate": 78.09,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "SC Paderborn 07",
+      "league": "bundesliga",
+      "meanOld": 71.75,
+      "meanCandidate": 67.63,
+      "xiOld": 73.09,
+      "xiCandidate": 72.09,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "SV 07 Elversberg",
+      "league": "bundesliga",
+      "meanOld": 72.7,
+      "meanCandidate": 69.7,
+      "xiOld": 73.73,
+      "xiCandidate": 73.45,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "SV Werder Bremen",
+      "league": "bundesliga",
+      "meanOld": 72.6,
+      "meanCandidate": 72.2,
+      "xiOld": 74.36,
+      "xiCandidate": 75.45,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "TSG 1899 Hoffenheim",
+      "league": "bundesliga",
+      "meanOld": 73.33,
+      "meanCandidate": 74.59,
+      "xiOld": 75.09,
+      "xiCandidate": 77.91,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "VfB Stuttgart",
+      "league": "bundesliga",
+      "meanOld": 74.03,
+      "meanCandidate": 74.57,
+      "xiOld": 76.09,
+      "xiCandidate": 79,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "AC Milan",
+      "league": "serie-a",
+      "meanOld": 78.04,
+      "meanCandidate": 77.21,
+      "xiOld": 80.55,
+      "xiCandidate": 81.09,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "AC Monza",
+      "league": "serie-a",
+      "meanOld": 72.03,
+      "meanCandidate": 70.97,
+      "xiOld": 73.55,
+      "xiCandidate": 74.09,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "ACF Fiorentina",
+      "league": "serie-a",
+      "meanOld": 74.24,
+      "meanCandidate": 75.88,
+      "xiOld": 75.36,
+      "xiCandidate": 78.27,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "AS Roma",
+      "league": "serie-a",
+      "meanOld": 78.24,
+      "meanCandidate": 76.68,
+      "xiOld": 80.18,
+      "xiCandidate": 80.45,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "Atalanta BC",
+      "league": "serie-a",
+      "meanOld": 75.6,
+      "meanCandidate": 77.32,
+      "xiOld": 77.18,
+      "xiCandidate": 80,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "Bologna FC 1909",
+      "league": "serie-a",
+      "meanOld": 73.64,
+      "meanCandidate": 74.46,
+      "xiOld": 75.55,
+      "xiCandidate": 77.64,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "Cagliari Calcio",
+      "league": "serie-a",
+      "meanOld": 72.67,
+      "meanCandidate": 71.4,
+      "xiOld": 73.82,
+      "xiCandidate": 75.27,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "Como 1907",
+      "league": "serie-a",
+      "meanOld": 75.11,
+      "meanCandidate": 77.33,
+      "xiOld": 76.82,
+      "xiCandidate": 80.18,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "Frosinone Calcio",
+      "league": "serie-a",
+      "meanOld": 72.76,
+      "meanCandidate": 71.34,
+      "xiOld": 73.91,
+      "xiCandidate": 74.45,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "Genoa CFC",
+      "league": "serie-a",
+      "meanOld": 72.36,
+      "meanCandidate": 71.06,
+      "xiOld": 74.82,
+      "xiCandidate": 76.45,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "Inter Milan",
+      "league": "serie-a",
+      "meanOld": 82.17,
+      "meanCandidate": 80.08,
+      "xiOld": 83.82,
+      "xiCandidate": 82.55,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "Juventus FC",
+      "league": "serie-a",
+      "meanOld": 75.93,
+      "meanCandidate": 78.17,
+      "xiOld": 77.45,
+      "xiCandidate": 80.64,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "Parma Calcio 1913",
+      "league": "serie-a",
+      "meanOld": 72.39,
+      "meanCandidate": 72,
+      "xiOld": 74,
+      "xiCandidate": 75.82,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "SS Lazio",
+      "league": "serie-a",
+      "meanOld": 73.52,
+      "meanCandidate": 72.33,
+      "xiOld": 75.91,
+      "xiCandidate": 78.36,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "SSC Napoli",
+      "league": "serie-a",
+      "meanOld": 75.37,
+      "meanCandidate": 77.48,
+      "xiOld": 76.91,
+      "xiCandidate": 80.27,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "Torino FC",
+      "league": "serie-a",
+      "meanOld": 73.07,
+      "meanCandidate": 73.34,
+      "xiOld": 74.64,
+      "xiCandidate": 76.55,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "Udinese Calcio",
+      "league": "serie-a",
+      "meanOld": 73.39,
+      "meanCandidate": 73.32,
+      "xiOld": 74.82,
+      "xiCandidate": 76.27,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "US Lecce",
+      "league": "serie-a",
+      "meanOld": 72,
+      "meanCandidate": 68.81,
+      "xiOld": 73.36,
+      "xiCandidate": 74,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "US Sassuolo",
+      "league": "serie-a",
+      "meanOld": 73.41,
+      "meanCandidate": 73.53,
+      "xiOld": 74.91,
+      "xiCandidate": 76.82,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "Venezia FC",
+      "league": "serie-a",
+      "meanOld": 72.71,
+      "meanCandidate": 71.03,
+      "xiOld": 74,
+      "xiCandidate": 75.09,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "AJ Auxerre",
+      "league": "ligue-1",
+      "meanOld": 71.59,
+      "meanCandidate": 69.31,
+      "xiOld": 73.55,
+      "xiCandidate": 74.45,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "Angers SCO",
+      "league": "ligue-1",
+      "meanOld": 71.78,
+      "meanCandidate": 69.74,
+      "xiOld": 73.64,
+      "xiCandidate": 73.91,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "AS Monaco",
+      "league": "ligue-1",
+      "meanOld": 73.62,
+      "meanCandidate": 75.23,
+      "xiOld": 76,
+      "xiCandidate": 78.91,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "ESTAC Troyes",
+      "league": "ligue-1",
+      "meanOld": 71.86,
+      "meanCandidate": 67.14,
+      "xiOld": 73.36,
+      "xiCandidate": 72.55,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "FC Lorient",
+      "league": "ligue-1",
+      "meanOld": 72.42,
+      "meanCandidate": 71.31,
+      "xiOld": 73.36,
+      "xiCandidate": 74,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "FC Toulouse",
+      "league": "ligue-1",
+      "meanOld": 71.92,
+      "meanCandidate": 71.25,
+      "xiOld": 73.36,
+      "xiCandidate": 73.91,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "Le Havre AC",
+      "league": "ligue-1",
+      "meanOld": 71.79,
+      "meanCandidate": 67.75,
+      "xiOld": 73.45,
+      "xiCandidate": 73.36,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "Le Mans FC",
+      "league": "ligue-1",
+      "meanOld": 72.59,
+      "meanCandidate": 69.41,
+      "xiOld": 73.73,
+      "xiCandidate": 72.64,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "LOSC Lille",
+      "league": "ligue-1",
+      "meanOld": 73.35,
+      "meanCandidate": 74.69,
+      "xiOld": 75.36,
+      "xiCandidate": 78.27,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "OGC Nice",
+      "league": "ligue-1",
+      "meanOld": 72.97,
+      "meanCandidate": 71.62,
+      "xiOld": 74.82,
+      "xiCandidate": 76.91,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "Olympique Lyon",
+      "league": "ligue-1",
+      "meanOld": 73.43,
+      "meanCandidate": 73.86,
+      "xiOld": 75.64,
+      "xiCandidate": 78.18,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "Olympique Marseille",
+      "league": "ligue-1",
+      "meanOld": 73.79,
+      "meanCandidate": 73.21,
+      "xiOld": 75.55,
+      "xiCandidate": 77.45,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "Paris FC",
+      "league": "ligue-1",
+      "meanOld": 73.36,
+      "meanCandidate": 73.92,
+      "xiOld": 74.64,
+      "xiCandidate": 77,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "Paris Saint-Germain",
+      "league": "ligue-1",
+      "meanOld": 82.36,
+      "meanCandidate": 80,
+      "xiOld": 85.27,
+      "xiCandidate": 85.45,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "RC Lens",
+      "league": "ligue-1",
+      "meanOld": 73.48,
+      "meanCandidate": 74,
+      "xiOld": 75,
+      "xiCandidate": 77.27,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "RC Strasbourg Alsace",
+      "league": "ligue-1",
+      "meanOld": 72.52,
+      "meanCandidate": 73.41,
+      "xiOld": 74.64,
+      "xiCandidate": 77.18,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "Stade Brestois 29",
+      "league": "ligue-1",
+      "meanOld": 72.33,
+      "meanCandidate": 70.88,
+      "xiOld": 73.91,
+      "xiCandidate": 74.82,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "Stade Rennais FC",
+      "league": "ligue-1",
+      "meanOld": 73.77,
+      "meanCandidate": 73.92,
+      "xiOld": 75.64,
+      "xiCandidate": 78.18,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "Birmingham City",
+      "league": "championship",
+      "meanOld": 71.31,
+      "meanCandidate": 71.77,
+      "xiOld": 72.36,
+      "xiCandidate": 73.91,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "Blackburn Rovers",
+      "league": "championship",
+      "meanOld": 70.24,
+      "meanCandidate": 69.47,
+      "xiOld": 71.55,
+      "xiCandidate": 72.36,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "Bolton Wanderers",
+      "league": "championship",
+      "meanOld": 70.26,
+      "meanCandidate": 70.81,
+      "xiOld": 71.27,
+      "xiCandidate": 73.09,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "Bristol City",
+      "league": "championship",
+      "meanOld": 70.03,
+      "meanCandidate": 69.67,
+      "xiOld": 71.09,
+      "xiCandidate": 72.64,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "Burnley",
+      "league": "championship",
+      "meanOld": 71.14,
+      "meanCandidate": 71.41,
+      "xiOld": 72.82,
+      "xiCandidate": 75.73,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "Cardiff City",
+      "league": "championship",
+      "meanOld": 69.19,
+      "meanCandidate": 68.23,
+      "xiOld": 71,
+      "xiCandidate": 72.36,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "Charlton Athletic",
+      "league": "championship",
+      "meanOld": 70.42,
+      "meanCandidate": 69.76,
+      "xiOld": 71.55,
+      "xiCandidate": 72.45,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "Derby County",
+      "league": "championship",
+      "meanOld": 71.19,
+      "meanCandidate": 71.19,
+      "xiOld": 72.45,
+      "xiCandidate": 73.73,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "Lincoln City",
+      "league": "championship",
+      "meanOld": 70.07,
+      "meanCandidate": 69.75,
+      "xiOld": 71.45,
+      "xiCandidate": 72.36,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "Middlesbrough",
+      "league": "championship",
+      "meanOld": 70.73,
+      "meanCandidate": 70.87,
+      "xiOld": 72.27,
+      "xiCandidate": 74.45,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "Millwall",
+      "league": "championship",
+      "meanOld": 69.89,
+      "meanCandidate": 69.22,
+      "xiOld": 71.27,
+      "xiCandidate": 72.09,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "Norwich City",
+      "league": "championship",
+      "meanOld": 69.79,
+      "meanCandidate": 69.58,
+      "xiOld": 71.45,
+      "xiCandidate": 73.55,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "Portsmouth",
+      "league": "championship",
+      "meanOld": 70.08,
+      "meanCandidate": 69.11,
+      "xiOld": 71.55,
+      "xiCandidate": 72.27,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "Preston North End",
+      "league": "championship",
+      "meanOld": 70.1,
+      "meanCandidate": 70.1,
+      "xiOld": 71.45,
+      "xiCandidate": 72.45,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "Queens Park Rangers",
+      "league": "championship",
+      "meanOld": 70.32,
+      "meanCandidate": 70.07,
+      "xiOld": 71.27,
+      "xiCandidate": 72.73,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "Sheffield United",
+      "league": "championship",
+      "meanOld": 70.97,
+      "meanCandidate": 70.83,
+      "xiOld": 72,
+      "xiCandidate": 73.45,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "Southampton",
+      "league": "championship",
+      "meanOld": 71.15,
+      "meanCandidate": 71.7,
+      "xiOld": 72,
+      "xiCandidate": 75.27,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "Stoke City",
+      "league": "championship",
+      "meanOld": 71.07,
+      "meanCandidate": 70.4,
+      "xiOld": 72.18,
+      "xiCandidate": 73.55,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "Swansea City",
+      "league": "championship",
+      "meanOld": 70.48,
+      "meanCandidate": 70.31,
+      "xiOld": 72,
+      "xiCandidate": 73.73,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "Watford",
+      "league": "championship",
+      "meanOld": 70.09,
+      "meanCandidate": 69.64,
+      "xiOld": 71.55,
+      "xiCandidate": 73.36,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "West Bromwich Albion",
+      "league": "championship",
+      "meanOld": 70.31,
+      "meanCandidate": 70,
+      "xiOld": 71.09,
+      "xiCandidate": 72.73,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "West Ham United",
+      "league": "championship",
+      "meanOld": 71.43,
+      "meanCandidate": 73.04,
+      "xiOld": 73.91,
+      "xiCandidate": 78.36,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "Wolverhampton Wanderers",
+      "league": "championship",
+      "meanOld": 71.34,
+      "meanCandidate": 72.03,
+      "xiOld": 73.36,
+      "xiCandidate": 77.36,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "Wrexham",
+      "league": "championship",
+      "meanOld": 71.1,
+      "meanCandidate": 71.59,
+      "xiOld": 71.91,
+      "xiCandidate": 73.27,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "Albacete",
+      "league": "segunda-division",
+      "meanOld": 69.94,
+      "meanCandidate": 69.22,
+      "xiOld": 71.64,
+      "xiCandidate": 72.64,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "Almería",
+      "league": "segunda-division",
+      "meanOld": 70.47,
+      "meanCandidate": 69.81,
+      "xiOld": 72,
+      "xiCandidate": 72.55,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "Burgos",
+      "league": "segunda-division",
+      "meanOld": 69.87,
+      "meanCandidate": 69.16,
+      "xiOld": 71,
+      "xiCandidate": 71.82,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "Cádiz",
+      "league": "segunda-division",
+      "meanOld": 69.52,
+      "meanCandidate": 68.97,
+      "xiOld": 70.82,
+      "xiCandidate": 71.45,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "Castellón",
+      "league": "segunda-division",
+      "meanOld": 70.11,
+      "meanCandidate": 69.03,
+      "xiOld": 71.55,
+      "xiCandidate": 72.82,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "CD Sabadell",
+      "league": "segunda-division",
+      "meanOld": 70.47,
+      "meanCandidate": 69.84,
+      "xiOld": 71.45,
+      "xiCandidate": 72.55,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "Ceuta",
+      "league": "segunda-division",
+      "meanOld": 70.16,
+      "meanCandidate": 69.47,
+      "xiOld": 71.18,
+      "xiCandidate": 72.27,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "Córdoba",
+      "league": "segunda-division",
+      "meanOld": 69.9,
+      "meanCandidate": 69.53,
+      "xiOld": 71.09,
+      "xiCandidate": 72.18,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "Eibar",
+      "league": "segunda-division",
+      "meanOld": 70.52,
+      "meanCandidate": 69.72,
+      "xiOld": 71.64,
+      "xiCandidate": 72.36,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "Eldense",
+      "league": "segunda-division",
+      "meanOld": 69.63,
+      "meanCandidate": 69.22,
+      "xiOld": 70.73,
+      "xiCandidate": 71.91,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "FC Andorra",
+      "league": "segunda-division",
+      "meanOld": 69.85,
+      "meanCandidate": 69.11,
+      "xiOld": 71,
+      "xiCandidate": 71.73,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "Girona",
+      "league": "segunda-division",
+      "meanOld": 69.56,
+      "meanCandidate": 68.62,
+      "xiOld": 71.82,
+      "xiCandidate": 74.27,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "Granada",
+      "league": "segunda-division",
+      "meanOld": 70,
+      "meanCandidate": 68.88,
+      "xiOld": 71.27,
+      "xiCandidate": 72.27,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "Las Palmas",
+      "league": "segunda-division",
+      "meanOld": 69.79,
+      "meanCandidate": 67.74,
+      "xiOld": 71.64,
+      "xiCandidate": 71.45,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "Leganés",
+      "league": "segunda-division",
+      "meanOld": 70.16,
+      "meanCandidate": 69.55,
+      "xiOld": 71.45,
+      "xiCandidate": 72.64,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "Mallorca",
+      "league": "segunda-division",
+      "meanOld": 69.86,
+      "meanCandidate": 69.25,
+      "xiOld": 71.64,
+      "xiCandidate": 73.09,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "RC Celta Fortuna",
+      "league": "segunda-division",
+      "meanOld": 67.35,
+      "meanCandidate": 63.68,
+      "xiOld": 68.55,
+      "xiCandidate": 67.91,
+      "xiCount": 11,
+      "identityHolds": 1,
+      "xiHolds": 0
+    },
+    {
+      "club": "Real Oviedo",
+      "league": "segunda-division",
+      "meanOld": 70.27,
+      "meanCandidate": 69.82,
+      "xiOld": 71.55,
+      "xiCandidate": 73.18,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "Real Sociedad II",
+      "league": "segunda-division",
+      "meanOld": 67.63,
+      "meanCandidate": 63.78,
+      "xiOld": 68.73,
+      "xiCandidate": 67.36,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "Real Valladolid",
+      "league": "segunda-division",
+      "meanOld": 69.4,
+      "meanCandidate": 68.17,
+      "xiOld": 71.18,
+      "xiCandidate": 71.64,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "Sporting Gijón",
+      "league": "segunda-division",
+      "meanOld": 69.68,
+      "meanCandidate": 69,
+      "xiOld": 71.36,
+      "xiCandidate": 72.36,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    },
+    {
+      "club": "Tenerife",
+      "league": "segunda-division",
+      "meanOld": 70.19,
+      "meanCandidate": 69.68,
+      "xiOld": 71.55,
+      "xiCandidate": 72.73,
+      "xiCount": 11,
+      "identityHolds": 0,
+      "xiHolds": 0
+    }
+  ],
+  "top": [
+    {
+      "name": "Erling Haaland",
+      "club": "Manchester City",
+      "position": "FWD",
+      "old": 91,
+      "overall": 92,
+      "proxy": 89,
+      "anchorReason": "Exceptional established scorer; keep generational band separate from ordinary high market values.",
+      "releaseHold": false
+    },
+    {
+      "name": "Kylian Mbappé",
+      "club": "Real Madrid",
+      "position": "FWD",
+      "old": 91,
+      "overall": 92,
+      "proxy": 88,
+      "anchorReason": "Exceptional established attacker; generational band rather than treating every expensive forward as comparable.",
+      "releaseHold": false
+    },
+    {
+      "name": "Harry Kane",
+      "club": "FC Bayern Munich",
+      "position": "FWD",
+      "old": 90,
+      "overall": 90,
+      "proxy": 86,
+      "anchorReason": "Retain established elite striker benchmark; veteran market discount understates current ability.",
+      "releaseHold": false
+    },
+    {
+      "name": "Lamine Yamal",
+      "club": "FC Barcelona",
+      "position": "FWD",
+      "old": 90,
+      "overall": 90,
+      "proxy": 84,
+      "anchorReason": "Retain previous elite assessment; current impact and substantial senior evidence justify an exception to the youth resale discount.",
+      "releaseHold": false
+    },
+    {
+      "name": "Vinicius Junior",
+      "club": "Real Madrid",
+      "position": "FWD",
+      "old": 90,
+      "overall": 90,
+      "proxy": 86,
+      "anchorReason": "Established top-end wide attacker; use agreed 89–90 review range rather than market proxy alone.",
+      "releaseHold": false
+    },
+    {
+      "name": "Bruno Fernandes",
+      "club": "Manchester United",
+      "position": "MID",
+      "old": 89,
+      "overall": 89,
+      "proxy": 84,
+      "anchorReason": "Retain established top-end creative midfield benchmark; age-discounted price should not force a mid-80s downgrade.",
+      "releaseHold": false
+    },
+    {
+      "name": "Bukayo Saka",
+      "club": "Arsenal",
+      "position": "FWD",
+      "old": 83,
+      "overall": 89,
+      "proxy": 86,
+      "anchorReason": "Approved review range 88–89; established elite winger, partial-season minutes are not a reason to downgrade.",
+      "releaseHold": false
+    },
+    {
+      "name": "Federico Valverde",
+      "club": "Real Madrid",
+      "position": "MID",
+      "old": 91,
+      "overall": 89,
+      "proxy": 85,
+      "anchorReason": "Approved review range 88–89; established elite two-way midfield benchmark with sustained playing evidence.",
+      "releaseHold": false
+    },
+    {
+      "name": "Gianluigi Donnarumma",
+      "club": "Manchester City",
+      "position": "GK",
+      "old": 90,
+      "overall": 89,
+      "proxy": 86,
+      "anchorReason": "Established elite keeper benchmark; goalkeeper market price and saves are incomplete quality measures.",
+      "releaseHold": false
+    },
+    {
+      "name": "Jude Bellingham",
+      "club": "Real Madrid",
+      "position": "MID",
+      "old": 89,
+      "overall": 89,
+      "proxy": 86,
+      "anchorReason": "Retain elite midfield assessment; no additional bonus for transfer value or club.",
+      "releaseHold": false
+    },
+    {
+      "name": "Ousmane Dembélé",
+      "club": "Paris Saint-Germain",
+      "position": "FWD",
+      "old": 87,
+      "overall": 89,
+      "proxy": 85,
+      "anchorReason": "Established top-end attacking benchmark; partial current-season availability does not erase demonstrated quality.",
+      "releaseHold": false
+    },
+    {
+      "name": "Pedri",
+      "club": "FC Barcelona",
+      "position": "MID",
+      "old": 86,
+      "overall": 89,
+      "proxy": 86,
+      "anchorReason": "Established top-end technical midfielder; prioritize individual control and creation over club floor.",
+      "releaseHold": false
+    },
+    {
+      "name": "Rodri",
+      "club": "FC Barcelona",
+      "position": "MID",
+      "old": 89,
+      "overall": 89,
+      "proxy": 85,
+      "anchorReason": "Retain established world-class/elite holding-midfield anchor; availability separate from capability.",
+      "releaseHold": false
+    },
+    {
+      "name": "Thibaut Courtois",
+      "club": "Real Madrid",
+      "position": "GK",
+      "old": 89,
+      "overall": 89,
+      "proxy": 83,
+      "anchorReason": "Retain elite goalkeeper anchor; older keeper fee is a poor current-ability proxy.",
+      "releaseHold": false
+    },
+    {
+      "name": "Vitinha",
+      "club": "Paris Saint-Germain",
+      "position": "MID",
+      "old": 88,
+      "overall": 89,
+      "proxy": 86,
+      "anchorReason": "Established elite midfield control/creation benchmark, distinct from the other player named Vitinha.",
+      "releaseHold": false
+    },
+    {
+      "name": "Achraf Hakimi",
+      "club": "Paris Saint-Germain",
+      "position": "DEF",
+      "old": 86,
+      "overall": 88,
+      "proxy": 85,
+      "anchorReason": "World-class full-back benchmark; assess dynamic role rather than raw goals or position price.",
+      "releaseHold": false
+    },
+    {
+      "name": "Alisson",
+      "club": "Liverpool",
+      "position": "GK",
+      "old": 87,
+      "overall": 88,
+      "proxy": 84,
+      "anchorReason": "Established world-class keeper benchmark despite age/resale discount.",
+      "releaseHold": false
+    },
+    {
+      "name": "Declan Rice",
+      "club": "Arsenal",
+      "position": "MID",
+      "old": 88,
+      "overall": 88,
+      "proxy": 86,
+      "anchorReason": "Retain established world-class midfield anchor.",
+      "releaseHold": false
+    },
+    {
+      "name": "Khvicha Kvaratskhelia",
+      "club": "Paris Saint-Germain",
+      "position": "FWD",
+      "old": 87,
+      "overall": 88,
+      "proxy": 86,
+      "anchorReason": "Established world-class winger; current selection sample does not define ability.",
+      "releaseHold": false
+    },
+    {
+      "name": "Lautaro Martínez",
+      "club": "Inter Milan",
+      "position": "FWD",
+      "old": 86,
+      "overall": 88,
+      "proxy": 84,
+      "anchorReason": "Established world-class striker; veteran/resale-price proxy understates current finishing and role.",
+      "releaseHold": false
+    },
+    {
+      "name": "Michael Olise",
+      "club": "FC Bayern Munich",
+      "position": "FWD",
+      "old": 88,
+      "overall": 88,
+      "proxy": 87,
+      "anchorReason": "Established world-class attacker, consistent with previous assessment without automatic 90 from fee.",
+      "releaseHold": false
+    },
+    {
+      "name": "Raphinha",
+      "club": "FC Barcelona",
+      "position": "FWD",
+      "old": 89,
+      "overall": 88,
+      "proxy": 84,
+      "anchorReason": "Established world-class wide attacking benchmark.",
+      "releaseHold": false
+    },
+    {
+      "name": "William Saliba",
+      "club": "Arsenal",
+      "position": "DEF",
+      "old": 85,
+      "overall": 88,
+      "proxy": 86,
+      "anchorReason": "World-class centre-back benchmark; limited current starts should not dominate assessment.",
+      "releaseHold": false
+    },
+    {
+      "name": "Alessandro Bastoni",
+      "club": "Inter Milan",
+      "position": "DEF",
+      "old": 85,
+      "overall": 87,
+      "proxy": 83,
+      "anchorReason": "World-class centre-back and progression benchmark.",
+      "releaseHold": false
+    },
+    {
+      "name": "Alexander Isak",
+      "club": "Liverpool",
+      "position": "FWD",
+      "old": 91,
+      "overall": 87,
+      "proxy": 85,
+      "anchorReason": "Established world-class striker benchmark rather than 91 from club and selection.",
+      "releaseHold": false
+    },
+    {
+      "name": "Bruno Guimarães",
+      "club": "Arsenal",
+      "position": "MID",
+      "old": 90,
+      "overall": 87,
+      "proxy": 85,
+      "anchorReason": "World-class midfield benchmark independent of his current team.",
+      "releaseHold": false
+    },
+    {
+      "name": "Elliot Anderson",
+      "club": "Manchester City",
+      "position": "MID",
+      "old": 91,
+      "overall": 87,
+      "proxy": 86,
+      "anchorReason": "User-approved 87 OVR: elite current midfield ability, backed by substantial senior participation; not a club or resale-value boost.",
+      "releaseHold": false
+    },
+    {
+      "name": "Florian Wirtz",
+      "club": "Liverpool",
+      "position": "MID",
+      "old": 90,
+      "overall": 87,
+      "proxy": 84,
+      "anchorReason": "World-class creative benchmark; high valuation and elite-club status do not establish 90+ alone.",
+      "releaseHold": false
+    },
+    {
+      "name": "Gabriel",
+      "club": "Arsenal",
+      "position": "DEF",
+      "old": 90,
+      "overall": 87,
+      "proxy": 86,
+      "anchorReason": "Established world-class centre-back instead of automatic 90 in an elite squad.",
+      "releaseHold": false
+    },
+    {
+      "name": "Jamal Musiala",
+      "club": "FC Bayern Munich",
+      "position": "MID",
+      "old": 85,
+      "overall": 87,
+      "proxy": 84,
+      "anchorReason": "World-class creative benchmark; limited recent participation is reason to review availability, not reduce underlying skill.",
+      "releaseHold": false
+    },
+    {
+      "name": "Julián Álvarez",
+      "club": "Atlético de Madrid",
+      "position": "FWD",
+      "old": 79,
+      "overall": 87,
+      "proxy": 86,
+      "anchorReason": "Established versatile forward in agreed 85–87 range; remove the prior lower club classification.",
+      "releaseHold": false
+    },
+    {
+      "name": "Martin Ødegaard",
+      "club": "Arsenal",
+      "position": "MID",
+      "old": 90,
+      "overall": 87,
+      "proxy": 85,
+      "anchorReason": "World-class creator benchmark; do not inflate to 90 from selection alone.",
+      "releaseHold": false
+    },
+    {
+      "name": "Moisés Caicedo",
+      "club": "Chelsea",
+      "position": "MID",
+      "old": 88,
+      "overall": 87,
+      "proxy": 86,
+      "anchorReason": "Established world-class midfield benchmark.",
+      "releaseHold": false
+    },
+    {
+      "name": "Nuno Mendes",
+      "club": "Paris Saint-Germain",
+      "position": "DEF",
+      "old": 85,
+      "overall": 87,
+      "proxy": 84,
+      "anchorReason": "World-class full-back benchmark; availability is not an automatic reduction.",
+      "releaseHold": false
+    },
+    {
+      "name": "Virgil van Dijk",
+      "club": "Liverpool",
+      "position": "DEF",
+      "old": 87,
+      "overall": 87,
+      "proxy": 84,
+      "anchorReason": "Retain veteran defensive benchmark; do not treat low resale fee as current ability.",
+      "releaseHold": false
+    },
+    {
+      "name": "Aurélien Tchouaméni",
+      "club": "Real Madrid",
+      "position": "MID",
+      "old": 88,
+      "overall": 86,
+      "proxy": 83,
+      "anchorReason": "World-class holding-midfield benchmark; evaluate role rather than pure fee.",
+      "releaseHold": false
+    },
+    {
+      "name": "Cole Palmer",
+      "club": "Chelsea",
+      "position": "MID",
+      "old": 86,
+      "overall": 86,
+      "proxy": 86,
+      "anchorReason": "Retain established world-class attacking assessment; no automatic change for fee.",
+      "releaseHold": false
+    },
+    {
+      "name": "David Raya",
+      "club": "Arsenal",
+      "position": "GK",
+      "old": 89,
+      "overall": 86,
+      "proxy": 84,
+      "anchorReason": "Established world-class keeper benchmark below the very highest tier.",
+      "releaseHold": false
+    },
+    {
+      "name": "Gregor Kobel",
+      "club": "Borussia Dortmund",
+      "position": "GK",
+      "old": 83,
+      "overall": 86,
+      "proxy": 84,
+      "anchorReason": "Established world-class keeper benchmark; compare role rather than raw market fee.",
+      "releaseHold": false
+    },
+    {
+      "name": "Jan Oblak",
+      "club": "Atlético de Madrid",
+      "position": "GK",
+      "old": 82,
+      "overall": 86,
+      "proxy": 82,
+      "anchorReason": "Established world-class keeper benchmark; late-career fee does not equal performance.",
+      "releaseHold": false
+    },
+    {
+      "name": "João Neves",
+      "club": "Paris Saint-Germain",
+      "position": "MID",
+      "old": 85,
+      "overall": 86,
+      "proxy": 85,
+      "anchorReason": "World-class midfield benchmark with senior evidence rather than youth price alone.",
+      "releaseHold": false
+    },
+    {
+      "name": "Joško Gvardiol",
+      "club": "Manchester City",
+      "position": "DEF",
+      "old": 88,
+      "overall": 86,
+      "proxy": 85,
+      "anchorReason": "Provisional world-class versatile defender assessment; source DOB conflict explicitly blocks release pending reconciliation.",
+      "releaseHold": false
+    },
+    {
+      "name": "Mike Maignan",
+      "club": "AC Milan",
+      "position": "GK",
+      "old": 81,
+      "overall": 86,
+      "proxy": 82,
+      "anchorReason": "Established world-class keeper benchmark; veteran fee correction.",
+      "releaseHold": false
+    },
+    {
+      "name": "Rúben Dias",
+      "club": "Manchester City",
+      "position": "DEF",
+      "old": 87,
+      "overall": 86,
+      "proxy": 84,
+      "anchorReason": "Established world-class defensive benchmark; price alone understates veteran experience.",
+      "releaseHold": false
+    },
+    {
+      "name": "Sandro Tonali",
+      "club": "Tottenham Hotspur",
+      "position": "MID",
+      "old": 87,
+      "overall": 86,
+      "proxy": 85,
+      "anchorReason": "World-class midfield benchmark, not tied to the club badge.",
+      "releaseHold": false
+    }
+  ],
+  "contextChecks": 28672,
+  "pricedChecks": 20657,
+  "sensitivity": {
+    "players": 2951,
+    "within1": 2926,
+    "within2": 2951,
+    "transitions": 185,
+    "maxMovement": 2
+  },
+  "identity": {
+    "originalHolds": 40,
+    "remainingHolds": 2,
+    "correctedPositionCount": 7,
+    "originalXIWithHold": 4,
+    "newXIWithHold": 0,
+    "remaining": [
+      {
+        "key": "afcbournemouth:danieljebbison",
+        "club": "AFC Bournemouth",
+        "name": "Daniel Jebbison",
+        "position": "FWD",
+        "birth": "2003-07-11",
+        "old": 70,
+        "overall": 70,
+        "identityMatch": "conflicting-birth"
+      },
+      {
+        "key": "rcceltafortuna:hugolopez",
+        "club": "RC Celta Fortuna",
+        "name": "Hugo López",
+        "position": "MID",
+        "birth": "2009-04-03",
+        "old": 66,
+        "overall": 67,
+        "identityMatch": "conflicting-birth"
+      }
+    ]
+  },
+  "changed": 71,
+  "priorAnchorsPreserved": 100,
+  "newAnchors": 13,
+  "review": {
+    "rows": 890,
+    "byCategory": {
+      "adult-keeper-prior": 36,
+      "developing-player-low-confidence": 78,
+      "existing-editorial-low-confidence": 1,
+      "identity-hold": 2,
+      "identity-reviewed": 36,
+      "individual-evidence-review": 13,
+      "keeper-band-review": 350,
+      "other-large-drop-low-confidence": 11,
+      "regular-no-price-prior": 362,
+      "senior-reserve-keeper-review": 1
+    },
+    "priorLargeDrops": 107,
+    "remainingLargeDrops": 92,
+    "remainingU21": 79,
+    "remainingGK": 25,
+    "remainingStrongParticipation": 0,
+    "regularWithoutPrice": 362,
+    "regularLeagues": {
+      "championship": 169,
+      "segunda-division": 193
+    },
+    "regularBands": {
+      "65": 12,
+      "67": 9,
+      "68": 21,
+      "69": 1,
+      "70": 30,
+      "71": 38,
+      "72": 84,
+      "73": 166,
+      "76": 1
+    },
+    "keeperCount": 444,
+    "keeperLowPriceRuleCount": 40,
+    "keeperRegularWithoutPrice": 27
+  },
+  "selected": [
+    {
+      "name": "Daniel Jebbison",
+      "club": "AFC Bournemouth",
+      "key": "afcbournemouth:danieljebbison",
+      "position": "FWD",
+      "old": 70,
+      "p2c": 70,
+      "p2c2": 70,
+      "releaseHold": true,
+      "reason": null,
+      "review": [
+        "identity or age conflict: hold for reconciliation; price and participation not used",
+        "no individual price: provisional only",
+        "age unknown"
+      ]
+    },
+    {
+      "name": "George Hemmings",
+      "club": "Aston Villa",
+      "key": "astonvilla:georgehemmings",
+      "position": "MID",
+      "old": 72,
+      "p2c": 70,
+      "p2c2": 75,
+      "releaseHold": false,
+      "reason": null,
+      "review": []
+    },
+    {
+      "name": "Ellery Balcombe",
+      "club": "Brentford",
+      "key": "brentford:ellerybalcombe",
+      "position": "GK",
+      "old": 70,
+      "p2c": 66,
+      "p2c2": 67,
+      "releaseHold": false,
+      "reason": null,
+      "review": [
+        "GK price proxy requires role review",
+        "adult GK low fee: provisional role-prior reconciliation"
+      ]
+    },
+    {
+      "name": "Malick Yalcouyé",
+      "club": "Brighton & Hove Albion",
+      "key": "brightonhovealbion:malickyalcouye",
+      "position": "MID",
+      "old": 70,
+      "p2c": 70,
+      "p2c2": 78,
+      "releaseHold": false,
+      "reason": null,
+      "review": []
+    },
+    {
+      "name": "Brandon Thomas-Asante",
+      "club": "Coventry City",
+      "key": "coventrycity:brandonthomasasante",
+      "position": "FWD",
+      "old": 80,
+      "p2c": 70,
+      "p2c2": 78,
+      "releaseHold": false,
+      "reason": null,
+      "review": []
+    },
+    {
+      "name": "Remi Matthews",
+      "club": "Crystal Palace",
+      "key": "crystalpalace:remimatthews",
+      "position": "GK",
+      "old": 70,
+      "p2c": 64,
+      "p2c2": 66,
+      "releaseHold": false,
+      "reason": null,
+      "review": [
+        "GK price proxy requires role review",
+        "adult GK low fee: provisional role-prior reconciliation"
+      ]
+    },
+    {
+      "name": "Tom King",
+      "club": "Everton",
+      "key": "everton:tomking",
+      "position": "GK",
+      "old": 70,
+      "p2c": 61,
+      "p2c2": 65,
+      "releaseHold": false,
+      "reason": null,
+      "review": [
+        "GK price proxy requires role review",
+        "adult GK low fee: provisional role-prior reconciliation"
+      ]
+    },
+    {
+      "name": "Tyler Dibling",
+      "club": "Everton",
+      "key": "everton:tylerdibling",
+      "position": "FWD",
+      "old": 76,
+      "p2c": 70,
+      "p2c2": 76,
+      "releaseHold": false,
+      "reason": null,
+      "review": []
+    },
+    {
+      "name": "Manuel Ángel",
+      "club": "Fulham",
+      "key": "fulham:manuelangel",
+      "position": "MID",
+      "old": 70,
+      "p2c": 70,
+      "p2c2": 73,
+      "releaseHold": false,
+      "reason": null,
+      "review": []
+    },
+    {
+      "name": "Dillon Phillips",
+      "club": "Hull City",
+      "key": "hullcity:dillonphillips",
+      "position": "GK",
+      "old": 70,
+      "p2c": 64,
+      "p2c2": 66,
+      "releaseHold": false,
+      "reason": null,
+      "review": [
+        "GK price proxy requires role review",
+        "adult GK low fee: provisional role-prior reconciliation"
+      ]
+    },
+    {
+      "name": "Matt Crooks",
+      "club": "Hull City",
+      "key": "hullcity:mattcrooks",
+      "position": "MID",
+      "old": 77,
+      "p2c": 70,
+      "p2c2": 73,
+      "releaseHold": false,
+      "reason": null,
+      "review": [
+        "participation conflicts with low price proxy; broad provisional reconciliation"
+      ]
+    },
+    {
+      "name": "Nobel Mendy",
+      "club": "Hull City",
+      "key": "hullcity:nobelmendy",
+      "position": "DEF",
+      "old": 78,
+      "p2c": 70,
+      "p2c2": 79,
+      "releaseHold": false,
+      "reason": null,
+      "review": []
+    },
+    {
+      "name": "David Button",
+      "club": "Ipswich Town",
+      "key": "ipswichtown:davidbutton",
+      "position": "GK",
+      "old": 70,
+      "p2c": 63,
+      "p2c2": 65,
+      "releaseHold": false,
+      "reason": null,
+      "review": [
+        "GK price proxy requires role review",
+        "adult GK low fee: provisional role-prior reconciliation"
+      ]
+    },
+    {
+      "name": "Alex Cairns",
+      "club": "Leeds United",
+      "key": "leedsunited:alexcairns",
+      "position": "GK",
+      "old": 70,
+      "p2c": 59,
+      "p2c2": 64,
+      "releaseHold": false,
+      "reason": null,
+      "review": [
+        "GK price proxy requires role review",
+        "adult GK low fee: provisional role-prior reconciliation"
+      ]
+    },
+    {
+      "name": "Harvey Davies",
+      "club": "Liverpool",
+      "key": "liverpool:harveydavies",
+      "position": "GK",
+      "old": 73,
+      "p2c": 70,
+      "p2c2": 65,
+      "releaseHold": false,
+      "reason": null,
+      "review": [
+        "GK price proxy requires role review"
+      ]
+    },
+    {
+      "name": "Allan",
+      "club": "Manchester City",
+      "key": "manchestercity:allan",
+      "position": "FWD",
+      "old": 80,
+      "p2c": 70,
+      "p2c2": 79,
+      "releaseHold": false,
+      "reason": null,
+      "review": []
+    },
+    {
+      "name": "Joško Gvardiol",
+      "club": "Manchester City",
+      "key": "manchestercity:joskogvardiol",
+      "position": "DEF",
+      "old": 88,
+      "p2c": 86,
+      "p2c2": 86,
+      "releaseHold": false,
+      "reason": "Provisional world-class versatile defender assessment; source DOB conflict explicitly blocks release pending reconciliation.",
+      "review": [
+        "individual assessment: review before release"
+      ]
+    },
+    {
+      "name": "Shea Lacey",
+      "club": "Manchester United",
+      "key": "manchesterunited:shealacey",
+      "position": "FWD",
+      "old": 71,
+      "p2c": 70,
+      "p2c2": 74,
+      "releaseHold": false,
+      "reason": null,
+      "review": []
+    },
+    {
+      "name": "Mark Gillespie",
+      "club": "Newcastle United",
+      "key": "newcastleunited:markgillespie",
+      "position": "GK",
+      "old": 74,
+      "p2c": 63,
+      "p2c2": 66,
+      "releaseHold": false,
+      "reason": null,
+      "review": [
+        "GK price proxy requires role review",
+        "adult GK low fee: provisional role-prior reconciliation"
+      ]
+    },
+    {
+      "name": "Xaver Schlager",
+      "club": "Nottingham Forest",
+      "key": "nottinghamforest:xaverschlager",
+      "position": "MID",
+      "old": 80,
+      "p2c": 70,
+      "p2c2": 79,
+      "releaseHold": false,
+      "reason": null,
+      "review": []
+    },
+    {
+      "name": "Germán Parreño",
+      "club": "Deportivo A Coruña",
+      "key": "deportivoacoruna:germanparreno",
+      "position": "GK",
+      "old": 70,
+      "p2c": 65,
+      "p2c2": 67,
+      "releaseHold": false,
+      "reason": null,
+      "review": [
+        "GK price proxy requires role review",
+        "adult GK low fee: provisional role-prior reconciliation"
+      ]
+    },
+    {
+      "name": "Adrián Rodríguez",
+      "club": "Deportivo Alavés",
+      "key": "deportivoalaves:adrianrodriguez",
+      "position": "GK",
+      "old": 72,
+      "p2c": 63,
+      "p2c2": 64,
+      "releaseHold": false,
+      "reason": null,
+      "review": [
+        "GK price proxy requires role review",
+        "adult GK low fee: provisional role-prior reconciliation"
+      ]
+    },
+    {
+      "name": "Jon Gorrotxategi",
+      "club": "Real Sociedad",
+      "key": "realsociedad:jongorrotxategi",
+      "position": "MID",
+      "old": 79,
+      "p2c": 70,
+      "p2c2": 79,
+      "releaseHold": false,
+      "reason": null,
+      "review": []
+    },
+    {
+      "name": "Aarón Mayol",
+      "club": "Valencia CF",
+      "key": "valenciacf:aaronmayol",
+      "position": "MID",
+      "old": 66,
+      "p2c": 70,
+      "p2c2": 70,
+      "releaseHold": false,
+      "reason": null,
+      "review": []
+    },
+    {
+      "name": "Cristian Rivero",
+      "club": "Valencia CF",
+      "key": "valenciacf:cristianrivero",
+      "position": "GK",
+      "old": 70,
+      "p2c": 61,
+      "p2c2": 65,
+      "releaseHold": false,
+      "reason": null,
+      "review": [
+        "GK price proxy requires role review",
+        "adult GK low fee: provisional role-prior reconciliation"
+      ]
+    },
+    {
+      "name": "Gideon Mensah",
+      "club": "1.FC Köln",
+      "key": "1fckoln:gideonmensah",
+      "position": "DEF",
+      "old": 74,
+      "p2c": 70,
+      "p2c2": 74,
+      "releaseHold": false,
+      "reason": null,
+      "review": []
+    },
+    {
+      "name": "Reigan Heskey",
+      "club": "1.FC Köln",
+      "key": "1fckoln:reiganheskey",
+      "position": "FWD",
+      "old": 68,
+      "p2c": 70,
+      "p2c2": 65,
+      "releaseHold": false,
+      "reason": null,
+      "review": []
+    },
+    {
+      "name": "Matthias Köbbing",
+      "club": "1.FC Köln",
+      "key": "1fckoln:matthiaskobbing",
+      "position": "GK",
+      "old": 74,
+      "p2c": 61,
+      "p2c2": 65,
+      "releaseHold": false,
+      "reason": null,
+      "review": [
+        "GK price proxy requires role review",
+        "adult GK low fee: provisional role-prior reconciliation"
+      ]
+    },
+    {
+      "name": "Niklas Lomb",
+      "club": "Bayer 04 Leverkusen",
+      "key": "bayer04leverkusen:niklaslomb",
+      "position": "GK",
+      "old": 74,
+      "p2c": 67,
+      "p2c2": 68,
+      "releaseHold": false,
+      "reason": null,
+      "review": [
+        "GK price proxy requires role review",
+        "adult GK low fee: provisional role-prior reconciliation"
+      ]
+    },
+    {
+      "name": "Leopold Zingerle",
+      "club": "RB Leipzig",
+      "key": "rbleipzig:leopoldzingerle",
+      "position": "GK",
+      "old": 77,
+      "p2c": 67,
+      "p2c2": 68,
+      "releaseHold": false,
+      "reason": null,
+      "review": [
+        "GK price proxy requires role review",
+        "adult GK low fee: provisional role-prior reconciliation"
+      ]
+    },
+    {
+      "name": "Nyamekye Awortwie-Grant",
+      "club": "SC Paderborn 07",
+      "key": "scpaderborn07:nyamekyeawortwiegrant",
+      "position": "DEF",
+      "old": 73,
+      "p2c": 63,
+      "p2c2": 67,
+      "releaseHold": false,
+      "reason": "Club confirms 33 prior third-tier appearances; current prospect for higher level rather than proven top-flight regular.",
+      "review": [
+        "individual assessment: review before release"
+      ]
+    },
+    {
+      "name": "Tim Boss",
+      "club": "SV 07 Elversberg",
+      "key": "sv07elversberg:timboss",
+      "position": "GK",
+      "old": 74,
+      "p2c": 66,
+      "p2c2": 67,
+      "releaseHold": false,
+      "reason": null,
+      "review": [
+        "GK price proxy requires role review",
+        "adult GK low fee: provisional role-prior reconciliation"
+      ]
+    },
+    {
+      "name": "Marius Funk",
+      "club": "VfB Stuttgart",
+      "key": "vfbstuttgart:mariusfunk",
+      "position": "GK",
+      "old": 74,
+      "p2c": 66,
+      "p2c2": 67,
+      "releaseHold": false,
+      "reason": null,
+      "review": [
+        "GK price proxy requires role review",
+        "adult GK low fee: provisional role-prior reconciliation"
+      ]
+    },
+    {
+      "name": "Stefan Drljaca",
+      "club": "VfB Stuttgart",
+      "key": "vfbstuttgart:stefandrljaca",
+      "position": "GK",
+      "old": 73,
+      "p2c": 65,
+      "p2c2": 66,
+      "releaseHold": false,
+      "reason": null,
+      "review": [
+        "GK price proxy requires role review",
+        "adult GK low fee: provisional role-prior reconciliation"
+      ]
+    },
+    {
+      "name": "Eddy Kouadio",
+      "club": "AC Monza",
+      "key": "acmonza:eddykouadio",
+      "position": "DEF",
+      "old": 72,
+      "p2c": 70,
+      "p2c2": 73,
+      "releaseHold": false,
+      "reason": null,
+      "review": []
+    },
+    {
+      "name": "Luca Lezzerini",
+      "club": "ACF Fiorentina",
+      "key": "acffiorentina:lucalezzerini",
+      "position": "GK",
+      "old": 74,
+      "p2c": 67,
+      "p2c2": 68,
+      "releaseHold": false,
+      "reason": null,
+      "review": [
+        "GK price proxy requires role review",
+        "adult GK low fee: provisional role-prior reconciliation"
+      ]
+    },
+    {
+      "name": "Paul Mendy",
+      "club": "Cagliari Calcio",
+      "key": "cagliaricalcio:paulmendy",
+      "position": "FWD",
+      "old": 71,
+      "p2c": 70,
+      "p2c2": 74,
+      "releaseHold": false,
+      "reason": null,
+      "review": []
+    },
+    {
+      "name": "Demi Akarakiri",
+      "club": "Cagliari Calcio",
+      "key": "cagliaricalcio:demiakarakiri",
+      "position": "MID",
+      "old": 68,
+      "p2c": 70,
+      "p2c2": 60,
+      "releaseHold": false,
+      "reason": null,
+      "review": []
+    },
+    {
+      "name": "Matteo Pisseri",
+      "club": "Frosinone Calcio",
+      "key": "frosinonecalcio:matteopisseri",
+      "position": "GK",
+      "old": 74,
+      "p2c": 66,
+      "p2c2": 67,
+      "releaseHold": false,
+      "reason": null,
+      "review": [
+        "GK price proxy requires role review",
+        "adult GK low fee: provisional role-prior reconciliation"
+      ]
+    },
+    {
+      "name": "Daniele Sommariva",
+      "club": "Genoa CFC",
+      "key": "genoacfc:danielesommariva",
+      "position": "GK",
+      "old": 74,
+      "p2c": 61,
+      "p2c2": 65,
+      "releaseHold": false,
+      "reason": null,
+      "review": [
+        "GK price proxy requires role review",
+        "adult GK low fee: provisional role-prior reconciliation"
+      ]
+    },
+    {
+      "name": "Nikita Contini",
+      "club": "SSC Napoli",
+      "key": "sscnapoli:nikitacontini",
+      "position": "GK",
+      "old": 74,
+      "p2c": 67,
+      "p2c2": 68,
+      "releaseHold": false,
+      "reason": null,
+      "review": [
+        "GK price proxy requires role review",
+        "adult GK low fee: provisional role-prior reconciliation"
+      ]
+    },
+    {
+      "name": "Marco Bleve",
+      "club": "US Lecce",
+      "key": "uslecce:marcobleve",
+      "position": "GK",
+      "old": 74,
+      "p2c": 66,
+      "p2c2": 67,
+      "releaseHold": false,
+      "reason": null,
+      "review": [
+        "GK price proxy requires role review",
+        "adult GK low fee: provisional role-prior reconciliation"
+      ]
+    },
+    {
+      "name": "Matías Moreno",
+      "club": "Venezia FC",
+      "key": "veneziafc:matiasmoreno",
+      "position": "DEF",
+      "old": 73,
+      "p2c": 70,
+      "p2c2": 74,
+      "releaseHold": false,
+      "reason": null,
+      "review": []
+    },
+    {
+      "name": "Matteo Grandi",
+      "club": "Venezia FC",
+      "key": "veneziafc:matteograndi",
+      "position": "GK",
+      "old": 74,
+      "p2c": 61,
+      "p2c2": 65,
+      "releaseHold": false,
+      "reason": null,
+      "review": [
+        "GK price proxy requires role review",
+        "adult GK low fee: provisional role-prior reconciliation"
+      ]
+    },
+    {
+      "name": "Rayan Mandengue",
+      "club": "AJ Auxerre",
+      "key": "ajauxerre:rayanmandengue",
+      "position": "FWD",
+      "old": 70,
+      "p2c": 60,
+      "p2c2": 65,
+      "releaseHold": false,
+      "reason": "Recent Ligue 1 debut and prior third-tier senior season; avoid treating sparse top-flight minutes as academy-only.",
+      "review": [
+        "participation conflicts with low price proxy; broad provisional reconciliation",
+        "individual assessment: review before release"
+      ]
+    },
+    {
+      "name": "Alexandre Phliponeau",
+      "club": "ESTAC Troyes",
+      "key": "estactroyes:alexandrephliponeau",
+      "position": "MID",
+      "old": 73,
+      "p2c": 63,
+      "p2c2": 67,
+      "releaseHold": false,
+      "reason": "Verified adult professional midfield history and Ligue 2 title; no claim of proven top-flight quality.",
+      "review": [
+        "individual assessment: review before release"
+      ]
+    },
+    {
+      "name": "Zacharie Boucher",
+      "club": "ESTAC Troyes",
+      "key": "estactroyes:zacharieboucher",
+      "position": "GK",
+      "old": 74,
+      "p2c": 63,
+      "p2c2": 66,
+      "releaseHold": false,
+      "reason": null,
+      "review": [
+        "GK price proxy requires role review",
+        "adult GK low fee: provisional role-prior reconciliation"
+      ]
+    },
+    {
+      "name": "Arsène Kouassi",
+      "club": "FC Lorient",
+      "key": "fclorient:arsenekouassi",
+      "position": "DEF",
+      "old": 73,
+      "p2c": 70,
+      "p2c2": 77,
+      "releaseHold": false,
+      "reason": null,
+      "review": []
+    },
+    {
+      "name": "Formose Mendy",
+      "club": "FC Lorient",
+      "key": "fclorient:formosemendy",
+      "position": "DEF",
+      "old": 72,
+      "p2c": 70,
+      "p2c2": 70,
+      "releaseHold": false,
+      "reason": null,
+      "review": []
+    },
+    {
+      "name": "Bandiougou Fadiga",
+      "club": "FC Lorient",
+      "key": "fclorient:bandiougoufadiga",
+      "position": "MID",
+      "old": 72,
+      "p2c": 59,
+      "p2c2": 65,
+      "releaseHold": false,
+      "reason": "Prior senior top-flight and Greek league experience; sparse present usage is not evidence of academy ability.",
+      "review": [
+        "individual assessment: review before release"
+      ]
+    },
+    {
+      "name": "Adil Bourabaa",
+      "club": "Le Mans FC",
+      "key": "lemansfc:adilbourabaa",
+      "position": "MID",
+      "old": 71,
+      "p2c": 70,
+      "p2c2": 71,
+      "releaseHold": false,
+      "reason": null,
+      "review": []
+    },
+    {
+      "name": "William Harhouz",
+      "club": "Le Mans FC",
+      "key": "lemansfc:williamharhouz",
+      "position": "FWD",
+      "old": 73,
+      "p2c": 63,
+      "p2c2": 66,
+      "releaseHold": false,
+      "reason": "Prior lower-tier senior production and Ligue 2 rotation; current sparse usage leaves uncertainty.",
+      "review": [
+        "individual assessment: review before release"
+      ]
+    },
+    {
+      "name": "Teddy Boulhendi",
+      "club": "OGC Nice",
+      "key": "ogcnice:teddyboulhendi",
+      "position": "GK",
+      "old": 72,
+      "p2c": 64,
+      "p2c2": 65,
+      "releaseHold": false,
+      "reason": null,
+      "review": [
+        "GK price proxy requires role review",
+        "adult GK low fee: provisional role-prior reconciliation"
+      ]
+    },
+    {
+      "name": "Théo Vermot",
+      "club": "Olympique Marseille",
+      "key": "olympiquemarseille:theovermot",
+      "position": "GK",
+      "old": 74,
+      "p2c": 65,
+      "p2c2": 67,
+      "releaseHold": false,
+      "reason": null,
+      "review": [
+        "GK price proxy requires role review",
+        "adult GK low fee: provisional role-prior reconciliation"
+      ]
+    },
+    {
+      "name": "Jhon Solis",
+      "club": "Birmingham City",
+      "key": "birminghamcity:jhonsolis",
+      "position": "MID",
+      "old": 73,
+      "p2c": 67,
+      "p2c2": 74,
+      "releaseHold": false,
+      "reason": "Corrected identity; 49 prior LaLiga appearances and present senior starts, not the wrong archival namesake.",
+      "review": [
+        "no individual price: provisional only",
+        "individual assessment: review before release"
+      ]
+    },
+    {
+      "name": "Josh Cullen",
+      "club": "Burnley",
+      "key": "burnley:joshcullen",
+      "position": "MID",
+      "old": 66,
+      "p2c": 67,
+      "p2c2": 75,
+      "releaseHold": false,
+      "reason": "Corrected identity; established senior midfielder with top-flight experience, not teenage defender.",
+      "review": [
+        "no individual price: provisional only",
+        "individual assessment: review before release"
+      ]
+    },
+    {
+      "name": "Matthew Turner",
+      "club": "Cardiff City",
+      "key": "cardiffcity:matthewturner",
+      "position": "GK",
+      "old": 66,
+      "p2c": 67,
+      "p2c2": 67,
+      "releaseHold": false,
+      "reason": null,
+      "review": [
+        "no individual price: provisional only",
+        "GK-specific assessment required"
+      ]
+    },
+    {
+      "name": "Radek Vítek",
+      "club": "Middlesbrough",
+      "key": "middlesbrough:radekvitek",
+      "position": "GK",
+      "old": 70,
+      "p2c": 68,
+      "p2c2": 73,
+      "releaseHold": false,
+      "reason": "Full prior Championship season and 22 current starts support senior starter band; not evidence of elite shot stopping.",
+      "review": [
+        "no individual price: provisional only",
+        "GK-specific assessment required",
+        "individual assessment: review before release"
+      ]
+    },
+    {
+      "name": "Daniel Kelly",
+      "club": "Millwall",
+      "key": "millwall:danielkelly",
+      "position": "MID",
+      "old": 68,
+      "p2c": 67,
+      "p2c2": 66,
+      "releaseHold": false,
+      "reason": null,
+      "review": [
+        "no individual price: provisional only"
+      ]
+    },
+    {
+      "name": "Pape Diallo",
+      "club": "Norwich City",
+      "key": "norwichcity:papediallo",
+      "position": "FWD",
+      "old": 71,
+      "p2c": 67,
+      "p2c2": 68,
+      "releaseHold": false,
+      "reason": null,
+      "review": [
+        "no individual price: provisional only"
+      ]
+    },
+    {
+      "name": "Adam Davies",
+      "club": "Sheffield United",
+      "key": "sheffieldunited:adamdavies",
+      "position": "GK",
+      "old": 72,
+      "p2c": 67,
+      "p2c2": 70,
+      "releaseHold": false,
+      "reason": null,
+      "review": [
+        "no individual price: provisional only",
+        "GK-specific assessment required"
+      ]
+    },
+    {
+      "name": "Michael Cooper",
+      "club": "Sheffield United",
+      "key": "sheffieldunited:michaelcooper",
+      "position": "GK",
+      "old": 72,
+      "p2c": 72,
+      "p2c2": 75,
+      "releaseHold": false,
+      "reason": "Established full-season Championship starter; repeated substantial minutes and clean sheets support upper starter range.",
+      "review": [
+        "no individual price: provisional only",
+        "GK-specific assessment required",
+        "individual assessment: review before release"
+      ]
+    },
+    {
+      "name": "Ben Gibson",
+      "club": "Stoke City",
+      "key": "stokecity:bengibson",
+      "position": "DEF",
+      "old": 71,
+      "p2c": 67,
+      "p2c2": 70,
+      "releaseHold": false,
+      "reason": null,
+      "review": [
+        "no individual price: provisional only"
+      ]
+    },
+    {
+      "name": "Max Kilman",
+      "club": "West Ham United",
+      "key": "westhamunited:maxkilman",
+      "position": "DEF",
+      "old": 73,
+      "p2c": 73,
+      "p2c2": 77,
+      "releaseHold": false,
+      "reason": "Substantial prior Premier League experience and present senior role; 73 prior is too generic.",
+      "review": [
+        "no individual price: provisional only",
+        "individual assessment: review before release"
+      ]
+    },
+    {
+      "name": "Valentín Castellanos",
+      "club": "West Ham United",
+      "key": "westhamunited:valentincastellanos",
+      "position": "FWD",
+      "old": 73,
+      "p2c": 73,
+      "p2c2": 78,
+      "releaseHold": false,
+      "reason": "Established senior striker with multiple top-flight leagues and scoring history; no fee or club bonus.",
+      "review": [
+        "no individual price: provisional only",
+        "individual assessment: review before release"
+      ]
+    },
+    {
+      "name": "Ladislav Krejcí",
+      "club": "Wolverhampton Wanderers",
+      "key": "wolverhamptonwanderers:ladislavkrejci",
+      "position": "DEF",
+      "old": 75,
+      "p2c": 67,
+      "p2c2": 79,
+      "releaseHold": false,
+      "reason": null,
+      "review": []
+    },
+    {
+      "name": "Toti Gomes",
+      "club": "Wolverhampton Wanderers",
+      "key": "wolverhamptonwanderers:totigomes",
+      "position": "DEF",
+      "old": 73,
+      "p2c": 73,
+      "p2c2": 76,
+      "releaseHold": false,
+      "reason": "Over 100 Premier League appearances, established defender rather than generic second-tier regular.",
+      "review": [
+        "no individual price: provisional only",
+        "individual assessment: review before release"
+      ]
+    },
+    {
+      "name": "Sergio Arribas",
+      "club": "Almería",
+      "key": "almeria:sergioarribas",
+      "position": "MID",
+      "old": 72,
+      "p2c": 72,
+      "p2c2": 76,
+      "releaseHold": false,
+      "reason": "Documented standout Segunda scoring production from attacking midfield; distinct from Cádiz namesake.",
+      "review": [
+        "no individual price: provisional only",
+        "individual assessment: review before release"
+      ]
+    },
+    {
+      "name": "Marc Vidal",
+      "club": "CD Sabadell",
+      "key": "cdsabadell:marcvidal",
+      "position": "GK",
+      "old": 71,
+      "p2c": 65,
+      "p2c2": 66,
+      "releaseHold": false,
+      "reason": null,
+      "review": [
+        "GK price proxy requires role review",
+        "adult GK low fee: provisional role-prior reconciliation",
+        "old/weak price"
+      ]
+    },
+    {
+      "name": "Lucas Núñez",
+      "club": "Eibar",
+      "key": "eibar:lucasnunez",
+      "position": "MID",
+      "old": 70,
+      "p2c": 67,
+      "p2c2": 64,
+      "releaseHold": false,
+      "reason": null,
+      "review": [
+        "no individual price: provisional only"
+      ]
+    },
+    {
+      "name": "Iker Garcia",
+      "club": "Granada",
+      "key": "granada:ikergarcia",
+      "position": "GK",
+      "old": 70,
+      "p2c": 67,
+      "p2c2": 60,
+      "releaseHold": false,
+      "reason": null,
+      "review": [
+        "no individual price: provisional only",
+        "GK-specific assessment required"
+      ]
+    },
+    {
+      "name": "Elias Romero",
+      "club": "Las Palmas",
+      "key": "laspalmas:eliasromero",
+      "position": "FWD",
+      "old": 68,
+      "p2c": 67,
+      "p2c2": 67,
+      "releaseHold": false,
+      "reason": null,
+      "review": [
+        "no individual price: provisional only"
+      ]
+    },
+    {
+      "name": "Aldrine Kibet",
+      "club": "RC Celta Fortuna",
+      "key": "rcceltafortuna:aldrinekibet",
+      "position": "FWD",
+      "old": 66,
+      "p2c": 67,
+      "p2c2": 62,
+      "releaseHold": false,
+      "reason": null,
+      "review": [
+        "no individual price: provisional only"
+      ]
+    },
+    {
+      "name": "Hugo López",
+      "club": "RC Celta Fortuna",
+      "key": "rcceltafortuna:hugolopez",
+      "position": "MID",
+      "old": 66,
+      "p2c": 67,
+      "p2c2": 67,
+      "releaseHold": true,
+      "reason": null,
+      "review": [
+        "identity or age conflict: hold for reconciliation; price and participation not used",
+        "no individual price: provisional only",
+        "age unknown"
+      ]
+    },
+    {
+      "name": "Aitor Fraga",
+      "club": "Real Sociedad II",
+      "key": "realsociedadii:aitorfraga",
+      "position": "GK",
+      "old": 70,
+      "p2c": 67,
+      "p2c2": 66,
+      "releaseHold": false,
+      "reason": null,
+      "review": [
+        "no individual price: provisional only",
+        "GK-specific assessment required"
+      ]
+    },
+    {
+      "name": "Egoitz Arana",
+      "club": "Sporting Gijón",
+      "key": "sportinggijon:egoitzarana",
+      "position": "GK",
+      "old": 70,
+      "p2c": 60,
+      "p2c2": 61,
+      "releaseHold": false,
+      "reason": null,
+      "review": [
+        "GK price proxy requires role review",
+        "adult GK low fee: provisional role-prior reconciliation",
+        "old/weak price"
+      ]
+    },
+    {
+      "name": "Ignacio Martín",
+      "club": "Sporting Gijón",
+      "key": "sportinggijon:ignaciomartin",
+      "position": "MID",
+      "old": 70,
+      "p2c": 67,
+      "p2c2": 69,
+      "releaseHold": false,
+      "reason": null,
+      "review": [
+        "no individual price: provisional only"
+      ]
+    },
+    {
+      "name": "Jorge Moreno",
+      "club": "Tenerife",
+      "key": "tenerife:jorgemoreno",
+      "position": "DEF",
+      "old": 70,
+      "p2c": 67,
+      "p2c2": 70,
+      "releaseHold": false,
+      "reason": null,
+      "review": [
+        "no individual price: provisional only"
+      ]
+    }
+  ]
+}
