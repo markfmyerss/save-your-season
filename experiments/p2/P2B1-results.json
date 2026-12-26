@@ -1,0 +1,407 @@
+{
+  "meta": {
+    "asOf": "2026-12-26",
+    "version": "opening-evidence-p2b1",
+    "catalogueScope": "fixed opening catalogue at audited December revision; not historical roster reconstruction",
+    "archive": {
+      "window": {
+        "start": "2025-07-01",
+        "end": "2026-07-06"
+      },
+      "gameCount": 7052,
+      "competitionCount": 31,
+      "sha256": {
+        "players": "d22e407981d5b51a79bf8ff59835729f3526f7dc3495a6d8ed2f852ed2e86403",
+        "competitions": "8924ddfbc0e9989f4a42a3c32ebb6faa671614625086d7fa84353f955352ea88",
+        "games": "142561989017d379bcf9e72bad0b87e0996bae0e7b710ebb3def9255f464c741",
+        "appearances": "e096c2b158fc3d52c4550526c4d4850dd62f31007652f4bcae112eadb1646802",
+        "player_valuations": "608e32e5ad2231074f3505c469ad727be66d7e6efda6af918afd85379439631d"
+      }
+    },
+    "pl": {
+      "date": "2026-12-21",
+      "retrieved": "2026-12-26",
+      "matchCount": 160,
+      "unmatched": 141,
+      "duplicate": 0,
+      "sha256": {
+        "players": "6a0003bf7b69364eb7743b49514123e23e97da7bc9c27f7351e455ac2753c168",
+        "fixtures": "71fd50a081a03b3aa51a911b307f78e7aa3c722c4876816804d47f1abdd04117"
+      }
+    },
+    "laLiga": {
+      "windowStart": "2026-08-15",
+      "windowEnd": "2026-12-21",
+      "matchCount": 172,
+      "eligibleSides": 344,
+      "unmatched": 198,
+      "ambiguous": 0,
+      "conflictedKeys": 0,
+      "usedAliases": 280,
+      "sha256": "7445a904eee0b7610dd2be687e0da2db1b58909a6c3ce12b76d42603df5e8c27"
+    }
+  },
+  "summary": {
+    "premier-league": {
+      "players": 576,
+      "birthKnown": 545,
+      "birthRecovered": 1,
+      "bundledObservedValue": 530,
+      "bundledUndatedValue": 0,
+      "modeled": 0,
+      "recentSelection": 545,
+      "currentMinutesReported": 545,
+      "currentPositiveMinutes": 459,
+      "currentExplicitZero": 86,
+      "historicalIdentity": 516,
+      "historicalValue": 481,
+      "historicalMinutes": 428,
+      "modeledWithPriorValue": 0,
+      "modeledWithPriorMinutes": 0,
+      "modeledWithAnyHistoricalEvidence": 0,
+      "historicalId": 505,
+      "historicalNameBirth": 11,
+      "rejectedHistoricalConflict": 13
+    },
+    "la-liga": {
+      "players": 515,
+      "birthKnown": 515,
+      "birthRecovered": 0,
+      "bundledObservedValue": 514,
+      "bundledUndatedValue": 0,
+      "modeled": 0,
+      "recentSelection": 514,
+      "currentMinutesReported": 456,
+      "currentPositiveMinutes": 455,
+      "currentExplicitZero": 1,
+      "historicalIdentity": 477,
+      "historicalValue": 421,
+      "historicalMinutes": 396,
+      "modeledWithPriorValue": 0,
+      "modeledWithPriorMinutes": 0,
+      "modeledWithAnyHistoricalEvidence": 0,
+      "historicalId": 477,
+      "historicalNameBirth": 0,
+      "rejectedHistoricalConflict": 2
+    },
+    "bundesliga": {
+      "players": 505,
+      "birthKnown": 505,
+      "birthRecovered": 0,
+      "bundledObservedValue": 503,
+      "bundledUndatedValue": 0,
+      "modeled": 0,
+      "recentSelection": 0,
+      "currentMinutesReported": 0,
+      "currentPositiveMinutes": 0,
+      "currentExplicitZero": 0,
+      "historicalIdentity": 439,
+      "historicalValue": 396,
+      "historicalMinutes": 340,
+      "modeledWithPriorValue": 0,
+      "modeledWithPriorMinutes": 0,
+      "modeledWithAnyHistoricalEvidence": 0,
+      "historicalId": 439,
+      "historicalNameBirth": 0,
+      "rejectedHistoricalConflict": 0
+    },
+    "serie-a": {
+      "players": 578,
+      "birthKnown": 578,
+      "birthRecovered": 0,
+      "bundledObservedValue": 578,
+      "bundledUndatedValue": 0,
+      "modeled": 0,
+      "recentSelection": 0,
+      "currentMinutesReported": 0,
+      "currentPositiveMinutes": 0,
+      "currentExplicitZero": 0,
+      "historicalIdentity": 547,
+      "historicalValue": 477,
+      "historicalMinutes": 424,
+      "modeledWithPriorValue": 0,
+      "modeledWithPriorMinutes": 0,
+      "modeledWithAnyHistoricalEvidence": 0,
+      "historicalId": 547,
+      "historicalNameBirth": 0,
+      "rejectedHistoricalConflict": 1
+    },
+    "ligue-1": {
+      "players": 478,
+      "birthKnown": 478,
+      "birthRecovered": 0,
+      "bundledObservedValue": 466,
+      "bundledUndatedValue": 0,
+      "modeled": 0,
+      "recentSelection": 0,
+      "currentMinutesReported": 0,
+      "currentPositiveMinutes": 0,
+      "currentExplicitZero": 0,
+      "historicalIdentity": 429,
+      "historicalValue": 364,
+      "historicalMinutes": 327,
+      "modeledWithPriorValue": 0,
+      "modeledWithPriorMinutes": 0,
+      "modeledWithAnyHistoricalEvidence": 0,
+      "historicalId": 429,
+      "historicalNameBirth": 0,
+      "rejectedHistoricalConflict": 0
+    },
+    "championship": {
+      "players": 734,
+      "birthKnown": 694,
+      "birthRecovered": 0,
+      "bundledObservedValue": 0,
+      "bundledUndatedValue": 68,
+      "modeled": 666,
+      "recentSelection": 0,
+      "currentMinutesReported": 0,
+      "currentPositiveMinutes": 0,
+      "currentExplicitZero": 0,
+      "historicalIdentity": 486,
+      "historicalValue": 307,
+      "historicalMinutes": 147,
+      "modeledWithPriorValue": 247,
+      "modeledWithPriorMinutes": 104,
+      "modeledWithAnyHistoricalEvidence": 258,
+      "historicalId": 79,
+      "historicalNameBirth": 407,
+      "rejectedHistoricalConflict": 0
+    },
+    "segunda-division": {
+      "players": 710,
+      "birthKnown": 646,
+      "birthRecovered": 0,
+      "bundledObservedValue": 0,
+      "bundledUndatedValue": 51,
+      "modeled": 659,
+      "recentSelection": 0,
+      "currentMinutesReported": 0,
+      "currentPositiveMinutes": 0,
+      "currentExplicitZero": 0,
+      "historicalIdentity": 334,
+      "historicalValue": 152,
+      "historicalMinutes": 104,
+      "modeledWithPriorValue": 122,
+      "modeledWithPriorMinutes": 78,
+      "modeledWithAnyHistoricalEvidence": 137,
+      "historicalId": 60,
+      "historicalNameBirth": 274,
+      "rejectedHistoricalConflict": 0
+    },
+    "total": {
+      "players": 4096,
+      "birthKnown": 3961,
+      "birthRecovered": 1,
+      "bundledObservedValue": 2591,
+      "bundledUndatedValue": 119,
+      "modeled": 1325,
+      "recentSelection": 1059,
+      "currentMinutesReported": 1001,
+      "currentPositiveMinutes": 914,
+      "currentExplicitZero": 87,
+      "historicalIdentity": 3228,
+      "historicalValue": 2598,
+      "historicalMinutes": 2166,
+      "modeledWithPriorValue": 369,
+      "modeledWithPriorMinutes": 182,
+      "modeledWithAnyHistoricalEvidence": 395,
+      "historicalId": 2536,
+      "historicalNameBirth": 692,
+      "rejectedHistoricalConflict": 16
+    }
+  },
+  "checks": 57344,
+  "examples": [
+    {
+      "name": "Bukayo Saka",
+      "club": "Arsenal",
+      "current": {
+        "source": "pl-catalogue",
+        "match": "club-name-birth",
+        "windowStart": "2026-08-21",
+        "windowEnd": "2026-12-21",
+        "asOf": "2026-12-26",
+        "minutes": 596,
+        "starts": 7,
+        "reportedClubFixtures": 16,
+        "coverage": "season totals; may include prior club; not availability rate"
+      },
+      "historical": {
+        "tmId": "433177",
+        "match": "provider-id",
+        "window": {
+          "start": "2025-07-01",
+          "end": "2026-07-06"
+        },
+        "priorValue": {
+          "date": "2026-06-03",
+          "eur": 110000000,
+          "competition": "GB1",
+          "source": "dcaribou-archive",
+          "kind": "historical-valuation"
+        },
+        "priorUsage": [
+          {
+            "competition": "GB1",
+            "minutes": 2226,
+            "appearances": 31,
+            "first": "2025-08-17",
+            "last": "2026-05-18"
+          }
+        ]
+      },
+      "birth": "2001-09-05",
+      "modeled": false
+    },
+    {
+      "name": "Dermot Mee",
+      "club": "Manchester United",
+      "current": null,
+      "historical": {
+        "tmId": "620362",
+        "match": "name-and-birth",
+        "window": {
+          "start": "2025-07-01",
+          "end": "2026-07-06"
+        },
+        "priorValue": null,
+        "priorUsage": []
+      },
+      "birth": "2002-11-20",
+      "modeled": false
+    },
+    {
+      "name": "Diogo Dalot",
+      "club": "Manchester United",
+      "current": {
+        "source": "pl-catalogue",
+        "match": "club-name-birth",
+        "windowStart": "2026-08-21",
+        "windowEnd": "2026-12-21",
+        "asOf": "2026-12-26",
+        "minutes": 1173,
+        "starts": 13,
+        "reportedClubFixtures": 16,
+        "coverage": "season totals; may include prior club; not availability rate"
+      },
+      "historical": {
+        "tmId": "357147",
+        "match": "provider-id",
+        "window": {
+          "start": "2025-07-01",
+          "end": "2026-07-06"
+        },
+        "priorValue": {
+          "date": "2026-06-03",
+          "eur": 30000000,
+          "competition": "GB1",
+          "source": "dcaribou-archive",
+          "kind": "historical-valuation"
+        },
+        "priorUsage": [
+          {
+            "competition": "GB1",
+            "minutes": 2616,
+            "appearances": 34,
+            "first": "2025-08-17",
+            "last": "2026-05-17"
+          }
+        ]
+      },
+      "birth": "1999-03-18",
+      "modeled": false
+    },
+    {
+      "name": "Federico Valverde",
+      "club": "Real Madrid",
+      "current": {
+        "source": "bundled-la-liga-match-details",
+        "match": "club-name-or-reviewed-id-alias",
+        "windowStart": "2026-08-15",
+        "windowEnd": "2026-12-21",
+        "asOf": "2026-12-21",
+        "minutes": 1374,
+        "starts": 16,
+        "reportedAppearances": 17,
+        "reportedBenchZero": 0,
+        "reportedClubFixtures": 18,
+        "coverage": "reported minutes for opening club only; not availability rate"
+      },
+      "historical": {
+        "tmId": "369081",
+        "match": "provider-id",
+        "window": {
+          "start": "2025-07-01",
+          "end": "2026-07-06"
+        },
+        "priorValue": {
+          "date": "2026-06-05",
+          "eur": 90000000,
+          "competition": "ES1",
+          "source": "dcaribou-archive",
+          "kind": "historical-valuation"
+        },
+        "priorUsage": [
+          {
+            "competition": "ES1",
+            "minutes": 2747,
+            "appearances": 33,
+            "first": "2025-08-19",
+            "last": "2026-05-23"
+          }
+        ]
+      },
+      "birth": "1998-07-22",
+      "modeled": false
+    },
+    {
+      "name": "Ryan Allsop",
+      "club": "Birmingham City",
+      "current": null,
+      "historical": {
+        "tmId": "111073",
+        "match": "name-and-birth",
+        "window": {
+          "start": "2025-07-01",
+          "end": "2026-07-06"
+        },
+        "priorValue": null,
+        "priorUsage": []
+      },
+      "birth": "1992-06-17",
+      "modeled": true
+    },
+    {
+      "name": "Martin Valjent",
+      "club": "Mallorca",
+      "current": null,
+      "historical": {
+        "tmId": "277384",
+        "match": "name-and-birth",
+        "window": {
+          "start": "2025-07-01",
+          "end": "2026-07-06"
+        },
+        "priorValue": {
+          "date": "2026-06-05",
+          "eur": 3000000,
+          "competition": "ES1",
+          "source": "dcaribou-archive",
+          "kind": "historical-valuation"
+        },
+        "priorUsage": [
+          {
+            "competition": "ES1",
+            "minutes": 3309,
+            "appearances": 37,
+            "first": "2025-08-16",
+            "last": "2026-05-23"
+          }
+        ]
+      },
+      "birth": "1995-12-11",
+      "modeled": true
+    }
+  ]
+}
