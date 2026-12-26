@@ -215,32 +215,54 @@ body {margin:0;background:transparent}
  .touchline .trial-calendar-toolbar .view-switch button{flex:1}
 }
 
-/* Integrated club masthead: club colours become an accent rather than a competing page theme. */
+/* Integrated club masthead: one compact identity group at every viewport. */
 .touchline .club-banner{
- background:linear-gradient(105deg,var(--trial-chrome) 0%,var(--trial-chrome) 45%,color-mix(in srgb,var(--hero-kit-base,#172822) 29%,var(--trial-chrome)) 100%);
+ background:linear-gradient(105deg,var(--trial-chrome) 0%,var(--trial-chrome) 54%,color-mix(in srgb,var(--hero-kit-base,#172822) 15%,var(--trial-chrome)) 100%);
  color:var(--text);
- border-bottom:1px solid color-mix(in srgb,var(--hero-kit-base,#355348) 42%,var(--line));
- box-shadow:inset 4px 0 0 var(--hero-kit-base,#bce96d);
+ border-bottom:1px solid color-mix(in srgb,var(--hero-kit-base,#355348) 30%,var(--line));
+ box-shadow:inset 3px 0 0 var(--hero-kit-base,#bce96d);
 }
-.touchline .club-banner::before{
- background:var(--hero-kit-pattern,none);
- opacity:calc(var(--hero-kit-opacity,.68) * .22);
- mask-image:linear-gradient(90deg,transparent 0%,transparent 48%,#000 100%);
+.touchline .club-banner::before{background:none}
+.touchline body.career-ui .club-hero{
+ grid-template-columns:auto minmax(0,1fr);
+ grid-template-rows:auto auto;
+ align-items:center;
+ align-content:center;
+ gap:.2rem .85rem;
+ padding-block:.75rem;
 }
-.touchline .club-hero .crest-large{
+.touchline .club-hero #united-crest{
+ grid-column:1;grid-row:1 / span 2;
+ align-self:center;display:flex;align-items:center;
+}
+.touchline body.career-ui .club-hero .crest-large{
+ width:3.25rem;height:3.25rem;padding:.3rem;border-radius:.65rem;
  background:#f3f5ee;
- box-shadow:0 0 0 2px color-mix(in srgb,var(--hero-kit-base,#355348) 68%,var(--line)),0 3px 12px #040b0866;
+ box-shadow:0 0 0 1px color-mix(in srgb,var(--hero-kit-base,#355348) 55%,var(--line));
 }
-.touchline .club-hero h1{color:var(--text);text-shadow:none}
-.touchline .club-hero .hero-competition{
- background:color-mix(in srgb,var(--trial-chrome) 85%,transparent);
- color:var(--muted);
- border:1px solid color-mix(in srgb,var(--hero-kit-base,#355348) 22%,var(--line));
- border-radius:.35rem;
- padding:.35rem .6rem;
+.touchline body.career-ui .club-hero h1{
+ grid-column:2;grid-row:1;
+ min-width:0;overflow-wrap:anywhere;
+ font-size:clamp(1.4rem,2.4vw,2.15rem);
+ line-height:1.1;color:var(--text);text-shadow:none;
 }
+.touchline body.career-ui .club-hero .hero-competition{
+ grid-column:2;grid-row:2;justify-self:start;
+ min-width:0;max-width:100%;white-space:normal;
+ gap:.4rem;padding:0;background:none;border:0;border-radius:0;
+ color:var(--muted);font-size:.88rem;font-weight:600;line-height:1.25;
+}
+.touchline .club-hero #league-crest{flex:none;display:flex;align-items:center}
 .touchline .club-hero .hero-competition .crest-box{
+ width:1.2rem;height:1.2rem;padding:.08rem;
  background:#f3f5ee;border-radius:.2rem;
+}
+@media(max-width:749px){
+ .touchline body.career-ui .club-hero{gap:.15rem .6rem;padding-block:.5rem}
+ .touchline body.career-ui .club-hero .crest-large{width:2.55rem;height:2.55rem;padding:.2rem;border-radius:.5rem}
+ .touchline body.career-ui .club-hero h1{font-size:clamp(1.15rem,5.2vw,1.55rem)}
+ .touchline body.career-ui .club-hero .hero-competition{font-size:.78rem;gap:.3rem}
+ .touchline .club-hero .hero-competition .crest-box{width:1.05rem;height:1.05rem}
 }
 
 /* Broadcast match centre, using real match data from the disposable demo. */
