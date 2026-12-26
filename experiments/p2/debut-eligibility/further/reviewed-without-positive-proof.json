@@ -12,9 +12,69 @@
     "eligible": false
   },
   {
-    "key": "chelsea:olutayosuboloye",
+    "key": "chelsea:olutayosubuloye",
     "source": "https://fbref.com/en/players/ccb69c71/matchlogs/2026-2027/c690/summary/Olutayo-Subuloye-Match-Logs",
     "finding": "Unused against Liverpool Carabao; September report said no competitive debut. Friendly appearances not qualifying.",
-    "eligible": true
+    "eligible": false
+  },
+  {
+    "key": "astonvilla:masoncotcher",
+    "source": "https://www.avfc.co.uk/",
+    "finding": "Search returned academy history without a verified senior competitive appearance; keep pending.",
+    "eligible": false
+  },
+  {
+    "key": "coventrycity:georgeshepherd",
+    "source": "https://www.ccfc.co.uk/",
+    "finding": "Search returned youth-level evidence; older namesake not same player.",
+    "eligible": false
+  },
+  {
+    "key": "everton:harveyfoster",
+    "source": "https://www.evertonfc.com/",
+    "finding": "Friendly/academy evidence only; no positive senior competitive proof.",
+    "eligible": false
+  },
+  {
+    "key": "manchesterunited:danarmer",
+    "source": "https://www.manutd.com/",
+    "finding": "Bench and age-group match evidence only; no positive senior competitive proof.",
+    "eligible": false
+  },
+  {
+    "key": "manchesterunited:jaydankamason",
+    "source": "https://www.manutd.com/",
+    "finding": "Unused Europa League bench and academy evidence not qualifying.",
+    "eligible": false
+  },
+  {
+    "key": "manchesterunited:tynanthompson",
+    "source": "https://www.manutd.com/",
+    "finding": "Spurs bench and preseason friendly evidence only; no positive senior competitive proof.",
+    "eligible": false
+  },
+  {
+    "key": "uslecce:nikokovac",
+    "source": "https://theanalyst.com/players/14062/niko-kovac/career",
+    "finding": "47 youth-team matches and zero Serie A minutes in 2025/26. Do not confuse with the older Croatian manager.",
+    "eligible": false
+  },
+  {
+    "key": "sslazio:federicoserra",
+    "source": "https://www.mondoprimavera.com/calciomercato/federico-serra-futuro-serie-c/",
+    "finding": "June 2026 reports prospective Serie C move as first senior opportunity; no positive match evidence.",
+    "eligible": false
+  },
+  {
+    "key": "sslazio:valeriofarcomeni",
+    "source": "https://www.tuttoreggina.com/serie-a/reggino-farcomeni-festeggiare-supercoppa-lazio-2006-reggina-manca-debutto-110151",
+    "finding": "December 2026 report explicitly says no debut despite senior squad participation.",
+    "eligible": false
+  },
+  {
+    "key": "uslecce:elijahscott",
+    "source": "https://theanalyst.com/players/5625/elijah-scott/career",
+    "finding": "Primavera and UEFA Youth League evidence only; zero Serie A minutes.",
+    "eligible": false
   }
 ]
