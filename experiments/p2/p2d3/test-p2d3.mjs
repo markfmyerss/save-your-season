@@ -1,0 +1,22 @@
+import fs from 'node:fs';import assert from 'node:assert/strict';import crypto from 'node:crypto';
+import {createPrimaryProjection,PRIMARY_PROJECTION_VERSION} from '../p2d2/primary-roster-projection.mjs';
+const root=process.argv[2]??'p2-work',prev=root+'/p2d2',dir=root+'/p2d3';
+const read=p=>JSON.parse(fs.readFileSync(p)),load=f=>read(dir+'/'+f+'.json');
+const base=read(prev+'/P2D2-opening-candidate.json'),baseE=read(prev+'/P2D2-evidence.json'),oldG=read(prev+'/senior-debut-eligibility.json');
+const c=load('P2D3-opening-candidate'),e=load('P2D3-evidence'),g=load('senior-debut-eligibility'),s=load('primary-summary'),a=load('new-player-ratings');
+assert.equal(c.rows.length,4140);assert.equal(g.admittedCount,4071);assert.equal(g.pendingCount,69);assert.equal(a.length,29);
+assert.deepEqual(c.rows.slice(0,4111),base.rows);assert.deepEqual(e.rows.slice(0,4111),baseE.rows);assert.deepEqual(g.pendingKeys,oldG.pendingKeys);assert.deepEqual(g.previouslyExcludedKeys,oldG.previouslyExcludedKeys);
+assert.equal(g.evidenceSHA256,crypto.createHash('sha256').update(fs.readFileSync(dir+'/P2D3-evidence.json')).digest('hex'));
+assert.equal(a.filter(r=>r.valuationEur!==null).length,24);assert.equal(a.filter(r=>r.confidence==='insufficient-evidence').length,5);
+for(const [name,overall] of [['Bukayo Saka',89],['Federico Valverde',89],['Elliot Anderson',87],['Piero Hincapié',83]])assert.equal(c.rows.find(r=>r.name===name).overall,overall);
+const p=createPrimaryProjection({candidate:c,registry:g,evidence:e});let n=0;
+for(const club of new Set(c.rows.map(r=>r.club))){const old=[{id:'old'}];assert.strictEqual(p.project(club,old,'legacy'),old);const rows=p.project(club,old,PRIMARY_PROJECTION_VERSION);assert(rows.length>=11&&rows.filter(r=>r.position==='GK').length>=2);assert(rows.every(r=>r.verifiedSenior));n+=rows.length;}
+assert.equal(n,4071);assert.equal(s.clubs,142);assert.equal(Object.keys(s.byLeague).length,7);assert.equal(s.byLeague.championship.pending,27);assert.equal(s.byLeague['segunda-division'].pending,5);
+assert.equal(p.project('Inter Milan',[],PRIMARY_PROJECTION_VERSION).filter(r=>['Leonardo Bovo','Leonardo Bovio'].includes(r.name)).length,2);
+assert(!p.project('RC Lens',[],PRIMARY_PROJECTION_VERSION).some(r=>r.name==='Moussa Diarra'));assert(!p.project('Atalanta BC',[],PRIMARY_PROJECTION_VERSION).some(r=>r.name==='Francesco Rossi'));assert(!p.project('Atlético de Madrid',[],PRIMARY_PROJECTION_VERSION).some(r=>r.name==='Arnau Solà'));assert(!p.project('Manchester United',[],PRIMARY_PROJECTION_VERSION).some(r=>['Dan Armer','Daniel Armer','Jaydan Kamason','Tynan Thompson'].includes(r.name)));
+assert.throws(()=>p.project('Real Zaragoza',[],PRIMARY_PROJECTION_VERSION),/External club/);
+const ex=load('external-proof-summary');assert.equal(ex.positiveEvidence,1872);assert.equal(ex.unverified,4016);assert.equal(ex.clubsBelow11Or2GK,148);assert.equal(ex.boundary['FC Cartagena'].after.keepers,2);assert.equal(ex.boundary['Real Zaragoza'].after.keepers,3);
+let ep=load('external-positive-proofs');assert.equal(new Set(ep.map(x=>x.key)).size,1872);
+const er=load('external-boundary-review');assert.equal(er.length,15);assert(er.every(x=>x.allowRuntimeIntake===false&&x.espnId===null));assert.equal(er.find(x=>x.name==='Marcos Marian Manolache').birth,'2008-02-12');
+const as=load('alternate-summary');assert.equal(as.remainingUnresolved,223);assert(load('alternate-key-decisions').every(x=>x.allowAlternateIntake===false));
+console.log('P2D3 tests pass; 4,111 candidate and evidence rows unchanged, 29 admitted, 69 pending unchanged, 142 clubs, separate outside proofs, 5 reserved low-confidence ratings, legacy untouched.');
