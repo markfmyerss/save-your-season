@@ -30,14 +30,14 @@
   {
     "key": "laspalmas:jorgecruz",
     "source": "https://www.udlaspalmas.es/noticias/jorge-cruz-renueva-su-vinculacion-con-la-ud-las-palmas-hasta-2031",
-    "finding": "Frozen DOB 2000-01-24 DEF appears to belong to a different player; club's youth winger Jorge Cruz born 2009 per https://www.udlaspalmas.net/2026/12/04/las-palmas-apuesta-por-jorge-cruz-y-lo-renueva-hasta-2031/ and played Las Palmas C. Verify exact identity/competition before admission.",
+    "finding": "Frozen DOB 2000-01-24 DEF appears to belong to a different player; club's youth winger Jorge Cruz born 2009 per https://www.udlaspalmas.net/2026/12/04/las-palmas-apuesta-por-jorge-cruz-y-lo-renueva-hasta-2031/ DOB 2009-10-24; club reports senior Las Palmas C Tercera debut. Correct identity and rerate before admission.",
     "status": "identity-replacement",
     "eligible": false
   },
   {
     "key": "castellon:axelperez",
     "source": "https://www.lapreferente.com/J641094C11541/cd-castellon/axel.html",
-    "finding": "Frozen DOB 2002-02-18, page appears to describe younger Castellón B player; verify full name/DOB and club before transferring evidence.",
+    "finding": "Frozen DOB 2002-02-18, real Axel Pérez Menéndez DOB 2007-01-15; BDFutbol confirms 16 minutes in senior Segunda Federación. Correct DOB and rating before admitting.",
     "status": "identity-correction",
     "eligible": false
   },
@@ -53,6 +53,13 @@
     "source": "https://theanalyst.com/players/7764/kenan-toibibou/career",
     "finding": "Same club, DOB 2004-12-09 and position; standard spelling Kenan Toibibou (rather than Toubibou). Admit existing stable key and later correct display.",
     "status": "verified-alias",
+    "eligible": true
+  },
+  {
+    "key": "millwall:jackhowland",
+    "source": "https://www.soccerbase.com/players/player.sd?player_id=207892",
+    "finding": "Frozen DOB 2006-02-16; Soccerbase lists 2006-08-08. Club and profile agree on identity and senior appearances; verify exact DOB separately.",
+    "status": "verified-dob-discrepancy",
     "eligible": true
   }
 ]
