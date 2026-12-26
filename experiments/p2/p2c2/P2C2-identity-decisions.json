@@ -1,0 +1,659 @@
+[
+  {
+    "key": "fulham:manuelangel",
+    "name": "Manuel Ángel",
+    "oldBirth": "1952-11-03",
+    "oldPosition": "MID",
+    "status": "reconciled",
+    "birth": "2004-03-15",
+    "position": "MID",
+    "sources": [
+      "https://www.fulhamfc.com/teams/men/manuelangel"
+    ],
+    "note": "Fulham and Premier League confirm 15 Mar 2004; Madrid English page differs by one day, Spanish page agrees.",
+    "reviewedAsOf": "2026-12-26",
+    "candidateEspnId": null,
+    "priorArchiveBirth": "2004-03-15"
+  },
+  {
+    "key": "manchestercity:allan",
+    "name": "Allan",
+    "oldBirth": "1991-01-08",
+    "oldPosition": "FWD",
+    "status": "reconciled",
+    "birth": "2004-04-19",
+    "position": "FWD",
+    "sources": [
+      "https://www.mancity.com/news/mens/allan-elias-signs-for-manchester-city-63923773",
+      "https://www.soccerbase.com/players/player.sd?player_id=191345"
+    ],
+    "note": "Club identifies 22-year-old Allan Elias primarily as a winger; retain FWD despite MID in price source.",
+    "reviewedAsOf": "2026-12-26",
+    "candidateEspnId": null,
+    "priorArchiveBirth": "2004-04-19"
+  },
+  {
+    "key": "burnley:joshcullen",
+    "name": "Josh Cullen",
+    "oldBirth": "2008-03-30",
+    "oldPosition": "DEF",
+    "status": "reconciled",
+    "birth": "1996-04-07",
+    "position": "MID",
+    "sources": [
+      "https://www.burnleyfootballclub.com/mens-squad"
+    ],
+    "note": "Official squad matches ESPN DOB and midfielder; not the teenage defender.",
+    "reviewedAsOf": "2026-12-26",
+    "candidateEspnId": "207146",
+    "priorArchiveBirth": null
+  },
+  {
+    "key": "sportinggijon:ignaciomartin",
+    "name": "Ignacio Martín",
+    "oldBirth": "2002-03-19",
+    "oldPosition": "MID",
+    "status": "reconciled",
+    "birth": "2002-03-19",
+    "position": "MID",
+    "sources": [
+      "https://www.laliga.com/en-GB/player/ignacio-martin"
+    ],
+    "note": "LaLiga confirms Nacho Martín at Sporting; reject wrong ESPN namesake.",
+    "reviewedAsOf": "2026-12-26",
+    "candidateEspnId": null,
+    "priorArchiveBirth": null
+  },
+  {
+    "key": "stokecity:bengibson",
+    "name": "Ben Gibson",
+    "oldBirth": "2003-07-14",
+    "oldPosition": "FWD",
+    "status": "reconciled",
+    "birth": "1993-01-15",
+    "position": "DEF",
+    "sources": [
+      "https://www.premierleague.com/en/players/83312/ben-gibson/overview"
+    ],
+    "note": "League profile confirms senior defender and ESPN date.",
+    "reviewedAsOf": "2026-12-26",
+    "candidateEspnId": "147131",
+    "priorArchiveBirth": null
+  },
+  {
+    "key": "millwall:danielkelly",
+    "name": "Daniel Kelly",
+    "oldBirth": "2005-10-03",
+    "oldPosition": "MID",
+    "status": "reconciled",
+    "birth": "2005-10-03",
+    "position": "MID",
+    "sources": [
+      "https://www.celticfc.com/players/celtic-b/daniel-kelly/"
+    ],
+    "note": "Celtic youth midfielder born 3 Oct 2005; reject wrong ESPN namesake.",
+    "reviewedAsOf": "2026-12-26",
+    "candidateEspnId": null,
+    "priorArchiveBirth": null
+  },
+  {
+    "key": "fclorient:formosemendy",
+    "name": "Formose Mendy",
+    "oldBirth": "2001-01-02",
+    "oldPosition": "DEF",
+    "status": "reconciled",
+    "birth": "2001-01-02",
+    "position": "DEF",
+    "sources": [
+      "https://www.fclorient.bzh/joueur/formose-mendy/",
+      "https://www.fff.fr/equipe-nationale/joueur/6932-mendy-formose/fiche.html"
+    ],
+    "note": "Lorient confirms Senegal defender; FFF profile identifies distinct 1993 namesake.",
+    "reviewedAsOf": "2026-12-26",
+    "candidateEspnId": null,
+    "priorArchiveBirth": "2001-01-02"
+  },
+  {
+    "key": "wolverhamptonwanderers:ladislavkrejci",
+    "name": "Ladislav Krejcí",
+    "oldBirth": "1999-04-20",
+    "oldPosition": "DEF",
+    "status": "reconciled",
+    "birth": "1999-04-20",
+    "position": "DEF",
+    "sources": [
+      "https://www.wolves.co.uk/teams/mens-first-team/ladislav-krejci/"
+    ],
+    "note": "Club confirms defender born 1999; reject 1992 namesake.",
+    "reviewedAsOf": "2026-12-26",
+    "candidateEspnId": null,
+    "priorArchiveBirth": "1999-04-20"
+  },
+  {
+    "key": "birminghamcity:jhonsolis",
+    "name": "Jhon Solis",
+    "oldBirth": "1999-02-12",
+    "oldPosition": "MID",
+    "status": "reconciled",
+    "birth": "2004-10-03",
+    "position": "MID",
+    "sources": [
+      "https://www.gironafc.cat/en/news/agreement-with-birmingham-city-for-the-transfer-of-jhon-solis",
+      "https://theanalyst.com/players/1449/jhon-solis"
+    ],
+    "note": "Girona confirms 2004 midfielder transferred to Birmingham; Opta exact date; discard wrong historical namesake.",
+    "reviewedAsOf": "2026-12-26",
+    "candidateEspnId": "285048",
+    "priorArchiveBirth": null
+  },
+  {
+    "key": "cardiffcity:matthewturner",
+    "name": "Matthew Turner",
+    "oldBirth": "2007-06-19",
+    "oldPosition": "GK",
+    "status": "reconciled",
+    "birth": "2002-03-27",
+    "position": "GK",
+    "sources": [
+      "https://www.soccerbase.com/players/player.sd?player_id=135734",
+      "https://www.sofascore.com/football/player/matthew-turner/1461535"
+    ],
+    "note": "Two profiles agree with cached ESPN and Cardiff goalkeeper.",
+    "reviewedAsOf": "2026-12-26",
+    "candidateEspnId": "290843",
+    "priorArchiveBirth": null
+  },
+  {
+    "key": "sheffieldunited:adamdavies",
+    "name": "Adam Davies",
+    "oldBirth": "1996-10-13",
+    "oldPosition": "FWD",
+    "status": "reconciled",
+    "birth": "1992-07-17",
+    "position": "GK",
+    "sources": [
+      "https://www.soccerbase.com/players/player.sd?player_id=67979",
+      "https://www.foxsports.com/soccer/adam-davies-player-bio"
+    ],
+    "note": "Two external profiles agree with cached ESPN and Sheffield United goalkeeper.",
+    "reviewedAsOf": "2026-12-26",
+    "candidateEspnId": "45548",
+    "priorArchiveBirth": null
+  },
+  {
+    "key": "tenerife:jorgemoreno",
+    "name": "Jorge Moreno",
+    "oldBirth": "2001-07-25",
+    "oldPosition": "DEF",
+    "status": "reconciled",
+    "birth": "2001-07-25",
+    "position": "DEF",
+    "sources": [
+      "https://www.laliga.com/en-US/player/jorge-moreno"
+    ],
+    "note": "League confirms DOB and Tenerife, lists midfielder; retain existing DEF as role disagreement, reject goalkeeper namesake.",
+    "reviewedAsOf": "2026-12-26",
+    "candidateEspnId": null,
+    "priorArchiveBirth": null
+  },
+  {
+    "key": "veneziafc:matiasmoreno",
+    "name": "Matías Moreno",
+    "oldBirth": "2003-09-24",
+    "oldPosition": "DEF",
+    "status": "reconciled",
+    "birth": "2003-09-24",
+    "position": "DEF",
+    "sources": [
+      "https://www.legaseriea.it/players/matias-agustin-moreno"
+    ],
+    "note": "League confirms defender; reject forward namesake.",
+    "reviewedAsOf": "2026-12-26",
+    "candidateEspnId": null,
+    "priorArchiveBirth": "2003-09-24"
+  },
+  {
+    "key": "granada:ikergarcia",
+    "name": "Iker Garcia",
+    "oldBirth": "2003-06-13",
+    "oldPosition": "MID",
+    "status": "reconciled",
+    "birth": "2006-04-02",
+    "position": "GK",
+    "sources": [
+      "https://www.laliga.com/en-GB/player/iker-garcia",
+      "https://www.granadacf.es/noticias/comunicado-oficial-or-renovacion-de-iker-garcia"
+    ],
+    "note": "Official league and club confirm Granada goalkeeper, not a midfielder.",
+    "reviewedAsOf": "2026-12-26",
+    "candidateEspnId": "392986",
+    "priorArchiveBirth": null
+  },
+  {
+    "key": "1fckoln:gideonmensah",
+    "name": "Gideon Mensah",
+    "oldBirth": "1998-07-18",
+    "oldPosition": "DEF",
+    "status": "reconciled",
+    "birth": "1998-07-18",
+    "position": "DEF",
+    "sources": [
+      "https://www.bundesliga.com/en/player/gideon-mensah/"
+    ],
+    "note": "Official league confirms 1998 defender; reject ESPN 2000 match.",
+    "reviewedAsOf": "2026-12-26",
+    "candidateEspnId": null,
+    "priorArchiveBirth": "1998-07-18"
+  },
+  {
+    "key": "rcceltafortuna:hugolopez",
+    "name": "Hugo López",
+    "oldBirth": "2009-04-03",
+    "oldPosition": "MID",
+    "status": "hold",
+    "birth": null,
+    "position": null,
+    "sources": [
+      "https://rccelta.es/en/fundacion/actualidad/celta-fortunas-squad-numbers-for-the-2026-27-season/",
+      "https://www.sofascore.com/football/player/hugo-lopez/2711311"
+    ],
+    "note": "Club confirms name but exact DOB not corroborated; reject apparent 2007 namesake and keep identity hold.",
+    "reviewedAsOf": "2026-12-26",
+    "candidateEspnId": null,
+    "priorArchiveBirth": null
+  },
+  {
+    "key": "norwichcity:papediallo",
+    "name": "Pape Diallo",
+    "oldBirth": "2002-12-26",
+    "oldPosition": "FWD",
+    "status": "reconciled",
+    "birth": "2004-06-25",
+    "position": "FWD",
+    "sources": [
+      "https://www.canaries.co.uk/player/papa-amadou-diallo"
+    ],
+    "note": "Club confirms winger Papa Amadou Diallo and ESPN date.",
+    "reviewedAsOf": "2026-12-26",
+    "candidateEspnId": "362253",
+    "priorArchiveBirth": null
+  },
+  {
+    "key": "eibar:lucasnunez",
+    "name": "Lucas Núñez",
+    "oldBirth": "2001-06-09",
+    "oldPosition": "MID",
+    "status": "reconciled",
+    "birth": "2006-03-18",
+    "position": "MID",
+    "sources": [
+      "https://www.laliga.com/jugador/lucas-nunez",
+      "https://www.sdeibar.com/noticias/dorsales-definitivos-para-el-curso-2627-en-laliga-hypermotion"
+    ],
+    "note": "Official league and club confirm Eibar player; neither old DOB nor ESPN DOB matches; discard mismatched stats.",
+    "reviewedAsOf": "2026-12-26",
+    "candidateEspnId": null,
+    "priorArchiveBirth": null
+  },
+  {
+    "key": "nottinghamforest:xaverschlager",
+    "name": "Xaver Schlager",
+    "oldBirth": "1998-09-28",
+    "oldPosition": "MID",
+    "status": "reconciled",
+    "birth": "1997-09-28",
+    "position": "MID",
+    "sources": [
+      "https://www.uefa.com/uefanationsleague/teams/players/250065408--xaver-schlager/"
+    ],
+    "note": "UEFA confirms date and position; cached PL/market ID same person.",
+    "reviewedAsOf": "2026-12-26",
+    "candidateEspnId": null,
+    "priorArchiveBirth": "1997-09-28"
+  },
+  {
+    "key": "rcceltafortuna:aldrinekibet",
+    "name": "Aldrine Kibet",
+    "oldBirth": "2007-06-13",
+    "oldPosition": "MID",
+    "status": "reconciled",
+    "birth": "2007-06-13",
+    "position": "FWD",
+    "sources": [
+      "https://www.laliga.com/en-FR/player/aldrine-kibet",
+      "https://rccelta.es/fundacion/actualidad/aldrine-kibet-nuevo-refuerzo-para-el-filial-celeste/"
+    ],
+    "note": "League and club confirm winger; reject ESPN conflicting date.",
+    "reviewedAsOf": "2026-12-26",
+    "candidateEspnId": null,
+    "priorArchiveBirth": null
+  },
+  {
+    "key": "cagliaricalcio:demiakarakiri",
+    "name": "Demi Akarakiri",
+    "oldBirth": "2007-09-29",
+    "oldPosition": "MID",
+    "status": "reconciled",
+    "birth": "2007-09-29",
+    "position": "MID",
+    "sources": [
+      "https://cagliaricalcio.com/en/news/akarakiri-joins-cagliari/"
+    ],
+    "note": "Club confirms existing date, reject ESPN conflicting date.",
+    "reviewedAsOf": "2026-12-26",
+    "candidateEspnId": null,
+    "priorArchiveBirth": null
+  },
+  {
+    "key": "laspalmas:eliasromero",
+    "name": "Elias Romero",
+    "oldBirth": "2005-02-08",
+    "oldPosition": "MID",
+    "status": "reconciled",
+    "birth": "2004-05-11",
+    "position": "FWD",
+    "sources": [
+      "https://www.udlaspalmas.es/jugadores/elias-romero-1"
+    ],
+    "note": "Club confirms forward and date.",
+    "reviewedAsOf": "2026-12-26",
+    "candidateEspnId": "241461",
+    "priorArchiveBirth": null
+  },
+  {
+    "key": "fclorient:arsenekouassi",
+    "name": "Arsène Kouassi",
+    "oldBirth": "2004-01-02",
+    "oldPosition": "DEF",
+    "status": "reconciled",
+    "birth": "2004-09-11",
+    "position": "DEF",
+    "sources": [
+      "https://www.fclorient.bzh/joueur/arsene-kouassi/"
+    ],
+    "note": "Club confirms ESPN date; discard historical conflicting-DOB usage.",
+    "reviewedAsOf": "2026-12-26",
+    "candidateEspnId": "381626",
+    "priorArchiveBirth": "2004-01-02"
+  },
+  {
+    "key": "realsociedad:jongorrotxategi",
+    "name": "Jon Gorrotxategi",
+    "oldBirth": "2002-09-02",
+    "oldPosition": "MID",
+    "status": "reconciled",
+    "birth": "2002-09-02",
+    "position": "MID",
+    "sources": [
+      "https://www.realsociedad.eus/es/equipo/jugador/real-sociedad/jon-gorrotxategi-etxaniz",
+      "https://www.laliga.com/en-GB/player/jon-gorrotxategi"
+    ],
+    "note": "Club and league agree with catalogue date; reject archive dissent.",
+    "reviewedAsOf": "2026-12-26",
+    "candidateEspnId": null,
+    "priorArchiveBirth": "2002-02-02"
+  },
+  {
+    "key": "manchestercity:joskogvardiol",
+    "name": "Joško Gvardiol",
+    "oldBirth": "2002-06-23",
+    "oldPosition": "DEF",
+    "status": "reconciled",
+    "birth": "2002-01-23",
+    "position": "DEF",
+    "sources": [
+      "https://www.mancity.com/players/josko-gvardiol",
+      "https://hns.team/en/players/178851/josko-gvardiol/"
+    ],
+    "note": "Club and federation agree; preserve existing editorial rating.",
+    "reviewedAsOf": "2026-12-26",
+    "candidateEspnId": null,
+    "priorArchiveBirth": "2002-01-23"
+  },
+  {
+    "key": "lemansfc:adilbourabaa",
+    "name": "Adil Bourabaa",
+    "oldBirth": "2005-03-09",
+    "oldPosition": "MID",
+    "status": "reconciled",
+    "birth": "2005-03-09",
+    "position": "MID",
+    "sources": [
+      "https://www.lequipe.fr/fiche/adil-bourabaa/138449",
+      "https://ligue1.com/fr/articles/l1_article_4235-"
+    ],
+    "note": "L'Equipe exact DOB and league transfer announcement age support existing record; reject ESPN dissent.",
+    "reviewedAsOf": "2026-12-26",
+    "candidateEspnId": null,
+    "priorArchiveBirth": null
+  },
+  {
+    "key": "hullcity:mattcrooks",
+    "name": "Matt Crooks",
+    "oldBirth": "1994-04-20",
+    "oldPosition": "MID",
+    "status": "reconciled",
+    "birth": "1994-01-20",
+    "position": "MID",
+    "sources": [
+      "https://www.skysports.com/football/player/100977/matt-crooks",
+      "https://www.soccerbase.com/players/player.sd?player_id=60015"
+    ],
+    "note": "Two profiles corroborate archive date.",
+    "reviewedAsOf": "2026-12-26",
+    "candidateEspnId": null,
+    "priorArchiveBirth": "1994-01-20"
+  },
+  {
+    "key": "afcbournemouth:danieljebbison",
+    "name": "Daniel Jebbison",
+    "oldBirth": "2003-07-11",
+    "oldPosition": "FWD",
+    "status": "hold",
+    "birth": null,
+    "position": null,
+    "sources": [
+      "https://canadasoccer.com/profile/57099/daniel-jebbison/?camp=1930",
+      "https://www.soccerbase.com/players/player.sd?player_id=137139"
+    ],
+    "note": "Canada federation 11 July and archive/Soccerbase 13 August conflict; same age but preserve explicit hold pending primary reconciliation.",
+    "reviewedAsOf": "2026-12-26",
+    "candidateEspnId": null,
+    "priorArchiveBirth": "2003-08-13"
+  },
+  {
+    "key": "valenciacf:aaronmayol",
+    "name": "Aarón Mayol",
+    "oldBirth": "2008-04-03",
+    "oldPosition": "MID",
+    "status": "reconciled",
+    "birth": "2008-03-04",
+    "position": "MID",
+    "sources": [
+      "https://www.valenciacf.com/comunicado-oficial-aaron-mayol1"
+    ],
+    "note": "Club announcement confirms 4 March 2008.",
+    "reviewedAsOf": "2026-12-26",
+    "candidateEspnId": null,
+    "priorArchiveBirth": "2008-03-03"
+  },
+  {
+    "key": "astonvilla:georgehemmings",
+    "name": "George Hemmings",
+    "oldBirth": "2007-03-04",
+    "oldPosition": "FWD",
+    "status": "reconciled",
+    "birth": "2007-04-03",
+    "position": "MID",
+    "sources": [
+      "https://www.uefa.com/uefachampionsleague/clubs/players/250199792--george-hemmings/"
+    ],
+    "note": "UEFA confirms midfielder and date.",
+    "reviewedAsOf": "2026-12-26",
+    "candidateEspnId": null,
+    "priorArchiveBirth": "2007-04-03"
+  },
+  {
+    "key": "everton:tylerdibling",
+    "name": "Tyler Dibling",
+    "oldBirth": "2006-03-12",
+    "oldPosition": "FWD",
+    "status": "reconciled",
+    "birth": "2006-02-17",
+    "position": "FWD",
+    "sources": [
+      "https://www.premierleague.com/en/players/496661/tyler-dibling/stats"
+    ],
+    "note": "League confirms date and forward classification; do not switch to MID based on archive.",
+    "reviewedAsOf": "2026-12-26",
+    "candidateEspnId": null,
+    "priorArchiveBirth": "2006-02-17"
+  },
+  {
+    "key": "liverpool:harveydavies",
+    "name": "Harvey Davies",
+    "oldBirth": "2003-09-23",
+    "oldPosition": "GK",
+    "status": "reconciled",
+    "birth": "2003-09-03",
+    "position": "GK",
+    "sources": [
+      "https://www.soccerbase.com/players/player.sd?player_id=138359",
+      "https://cms.aleagues.com/player/h-davies/",
+      "https://www.liverpoolfc.com/teams/mens-team/harvey-davies"
+    ],
+    "note": "Two data profiles corroborate archive; club confirms GK and career.",
+    "reviewedAsOf": "2026-12-26",
+    "candidateEspnId": null,
+    "priorArchiveBirth": "2003-09-03"
+  },
+  {
+    "key": "hullcity:nobelmendy",
+    "name": "Nobel Mendy",
+    "oldBirth": "2004-08-16",
+    "oldPosition": "DEF",
+    "status": "reconciled",
+    "birth": "2004-09-03",
+    "position": "DEF",
+    "sources": [
+      "https://www.laliga.com/en-GB/player/nobel-mendy"
+    ],
+    "note": "League confirms defender and correct date.",
+    "reviewedAsOf": "2026-12-26",
+    "candidateEspnId": null,
+    "priorArchiveBirth": "2004-09-03"
+  },
+  {
+    "key": "manchesterunited:shealacey",
+    "name": "Shea Lacey",
+    "oldBirth": "2007-04-27",
+    "oldPosition": "FWD",
+    "status": "reconciled",
+    "birth": "2007-04-14",
+    "position": "FWD",
+    "sources": [
+      "https://www.manutd.com/en/teams/mens-team/shea-lacey"
+    ],
+    "note": "Club confirms DOB and winger/forward role.",
+    "reviewedAsOf": "2026-12-26",
+    "candidateEspnId": null,
+    "priorArchiveBirth": "2007-04-14"
+  },
+  {
+    "key": "cagliaricalcio:paulmendy",
+    "name": "Paul Mendy",
+    "oldBirth": "2007-01-13",
+    "oldPosition": "FWD",
+    "status": "reconciled",
+    "birth": "2007-01-13",
+    "position": "FWD",
+    "sources": [
+      "https://cagliaricalcio.com/en/news/mendy-renews-his-contract-with-cagliari/"
+    ],
+    "note": "Club confirms existing date and striker; reject conflicting ESPN date.",
+    "reviewedAsOf": "2026-12-26",
+    "candidateEspnId": null,
+    "priorArchiveBirth": "2007-01-13"
+  },
+  {
+    "key": "brightonhovealbion:malickyalcouye",
+    "name": "Malick Yalcouyé",
+    "oldBirth": "2005-11-25",
+    "oldPosition": "MID",
+    "status": "reconciled",
+    "birth": "2005-11-18",
+    "position": "MID",
+    "sources": [
+      "https://www.uefa.com/uefaconferenceleague/clubs/players/250200228--malick-yalcouye/"
+    ],
+    "note": "UEFA confirms date and midfielder.",
+    "reviewedAsOf": "2026-12-26",
+    "candidateEspnId": null,
+    "priorArchiveBirth": "2005-11-18"
+  },
+  {
+    "key": "acmonza:eddykouadio",
+    "name": "Eddy Kouadio",
+    "oldBirth": "2006-05-03",
+    "oldPosition": "DEF",
+    "status": "reconciled",
+    "birth": "2006-05-03",
+    "position": "DEF",
+    "sources": [
+      "https://www.acmonza.com/en/news/eddy-kouadio-joins-ac-monza/"
+    ],
+    "note": "Club transfer announcement supports existing date; reject dissenting archive and ESPN date.",
+    "reviewedAsOf": "2026-12-26",
+    "candidateEspnId": null,
+    "priorArchiveBirth": "2006-05-07"
+  },
+  {
+    "key": "coventrycity:brandonthomasasante",
+    "name": "Brandon Thomas-Asante",
+    "oldBirth": "1999-01-01",
+    "oldPosition": "FWD",
+    "status": "reconciled",
+    "birth": "1998-12-29",
+    "position": "FWD",
+    "sources": [
+      "https://fdp.fifa.org/assetspublic/ce281/pdf/SquadLists-English.pdf?gsid=c5f9c828-193b-4b9f-8f23-8428c013a839#page=21"
+    ],
+    "note": "FIFA squad list confirms DOB and forward.",
+    "reviewedAsOf": "2026-12-26",
+    "candidateEspnId": null,
+    "priorArchiveBirth": "1998-12-29"
+  },
+  {
+    "key": "realsociedadii:aitorfraga",
+    "name": "Aitor Fraga",
+    "oldBirth": "2003-03-09",
+    "oldPosition": "GK",
+    "status": "reconciled",
+    "birth": "2003-03-12",
+    "position": "GK",
+    "sources": [
+      "https://es.uefa.com/uefaeuropaleague/clubs/players/250136441--aitor-fraga/"
+    ],
+    "note": "UEFA confirms date and goalkeeper; discard conflicting historical match.",
+    "reviewedAsOf": "2026-12-26",
+    "candidateEspnId": "368327",
+    "priorArchiveBirth": null
+  },
+  {
+    "key": "1fckoln:reiganheskey",
+    "name": "Reigan Heskey",
+    "oldBirth": "2008-01-19",
+    "oldPosition": "FWD",
+    "status": "reconciled",
+    "birth": "2008-01-18",
+    "position": "FWD",
+    "sources": [
+      "https://fc.de/en/news/all-news/reigan-heskey-joins-fc",
+      "https://www.bundesliga.com/en/player/reigan-heskey/"
+    ],
+    "note": "Club and league agree with ESPN; DFB archive differs by a day. Retain FWD as winger despite MID registration.",
+    "reviewedAsOf": "2026-12-26",
+    "candidateEspnId": "378369",
+    "priorArchiveBirth": "2008-01-19"
+  }
+]
