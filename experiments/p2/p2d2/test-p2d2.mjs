@@ -1,0 +1,25 @@
+import fs from 'node:fs';import assert from 'node:assert/strict';
+import {createPrimaryProjection,PRIMARY_PROJECTION_VERSION} from './primary-roster-projection.mjs';
+const root=process.argv[2]??'p2-work',dir=root+'/p2d2';
+const read=p=>JSON.parse(fs.readFileSync(p,'utf8')),load=f=>read(dir+'/'+f+'.json');
+const base=read(root+'/p2c4/P2C4-opening-candidate.json'),c=load('P2D2-opening-candidate'),e=load('P2D2-evidence'),g=load('senior-debut-eligibility'),summ=load('primary-summary'),a=load('reconciliation-summary'),ext=load('external-corrected-proof-summary'),add=load('new-player-ratings');
+assert.equal(base.rows.length,4095);assert.equal(c.rows.length,4111);assert.deepEqual(c.rows.slice(0,4095),base.rows);assert.equal(add.length,16);
+assert.equal(g.admittedCount,4042);assert.equal(g.pendingCount,69);assert.equal(summ.clubs,142);
+assert.deepEqual(summ.byLeague.championship, {source:734,eligible:707,pending:27});assert.deepEqual(summ.byLeague['segunda-division'],{source:709,eligible:704,pending:5});
+for(const [name,overall] of [['Bukayo Saka',89],['Federico Valverde',89],['Elliot Anderson',87]])assert.equal(c.rows.find(r=>r.name===name).overall,overall);
+const project=createPrimaryProjection({candidate:c,registry:g,evidence:e}),clubs=new Set(c.rows.map(r=>r.club));let count=0;
+for(const club of clubs){const old=[{name:'old saved player',id:'old',position:'GK'}];assert.strictEqual(project.project(club,old,'legacy'),old);const rows=project.project(club,old,PRIMARY_PROJECTION_VERSION);assert(rows.length>=11&&rows.filter(r=>r.position==='GK').length>=2);assert(rows.every(r=>r.verifiedSenior&&r.openingKey&&Number.isInteger(r.openingOverall)));count+=rows.length;}
+assert.equal(count,4042);assert.throws(()=>project.project('Unknown external club',[],PRIMARY_PROJECTION_VERSION),/External club/);
+const man=project.project('Manchester United',[],PRIMARY_PROJECTION_VERSION);assert(man.some(r=>r.name==='Bendito Mantato'));assert(!man.some(r=>['Dan Armer','Daniel Armer','Jaydan Kamason','Tynan Thompson'].includes(r.name)));
+assert(!project.project('Brighton & Hove Albion',[],PRIMARY_PROJECTION_VERSION).some(r=>r.name==='Diego Coppola'));assert(project.project('Paris FC',[],PRIMARY_PROJECTION_VERSION).some(r=>r.name==='Diego Coppola'));
+assert(!project.project('Chelsea',[],PRIMARY_PROJECTION_VERSION).some(r=>r.name==='Shumaira Mheuka'));assert(!project.project('Nottingham Forest',[],PRIMARY_PROJECTION_VERSION).some(r=>r.name==='Omar Richards'));
+assert(project.project('Arsenal',[],PRIMARY_PROJECTION_VERSION).some(r=>r.name==='Piero Hincapié'&&r.openingOverall===83));
+assert(!project.project('RC Celta Fortuna',[],PRIMARY_PROJECTION_VERSION).some(r=>r.name==='Hugo López'));
+const corrected=project.project('Almería',[],PRIMARY_PROJECTION_VERSION).find(r=>r.name==='Kassoum Koné');assert(corrected&&corrected.birthDate==='2007-01-07'&&corrected.openingOverall===62);
+const dec=load('all-intake-decisions');assert.equal(dec.length,a.rawSourceRows);assert(dec.every(r=>r.allowAlternateIntake===false));
+assert.equal(a.coveredClubDatedConflicts.length,18);assert.equal(a.priorAlternateUniqueKeys,320);
+assert.equal(a.previousAlternateDispositions['reviewed-alias']+a.previousAlternateDispositions['hold-reviewed-alias'],34);
+assert.equal(a.previousAlternateDispositions['hold-confirmed-pre-debut-alias'],1);
+assert.equal(ext.identityCorrections,5);assert.equal(ext.positiveEvidence,1857);assert.equal(ext.unverified,4031);assert.equal(ext.namesakeProofsRevoked,3);
+const proof=load('external-corrected-positive-proofs');assert(!proof.some(r=>r.key==='stockportcounty:alfiejones'));for(const key of ['shakhtardonetsk:lassinatraore','rbsalzburg:lassinatraore','exetercity:jacktaylor','realavila:mamadousarr'])assert(proof.some(r=>r.key===key));
+console.log('P2D2 tests pass: 16 verified additions, 4,095 old candidate rows unchanged, 4,042 eligible / 69 held, seven-league projection, alias/loan/duplicate guards, 5 external corrections, legacy mock untouched. No runtime integration.');
