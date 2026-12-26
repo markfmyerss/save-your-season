@@ -116,4 +116,6 @@ Uses committed roster snapshots and the current v1 pure formula/market and posit
 
 **P2B1 checkpoint completed:** [Evidence and canonical identity review](P2B1-evidence-review.md). Offline resolver, dated prior-season/current-season observations, source coverage and ambiguity tests are recorded. Of 1,325 modeled prices, 395 have historical individual evidence; 930 still lack it. Runtime canonical source preservation and all version/save work remain open.
 
-**Next checkpoint:** P2B2 — Expand current-season evidence and establish missing-data/age-of-evidence rules, prioritizing the second tiers. No default rating switch before the P2C review and P2D validation.
+**P2B2 checkpoint completed:** [Current participation expansion and confidence policy](P2B2-evidence-review.md). Verified 102 additional team rosters, 3,590/4,096 current participation records, and 1,060/1,325 modeled-price records with current positive or historical individual evidence. 265 raw-evidence gaps and 956 modeled-price rows without eligible individual prices remain for review; no new ratings assigned.
+
+**Next checkpoint:** P2C — calibrate position-aware overalls and missing-evidence priors, review elite players and credible starters across seven leagues, then compare all-player distributions. No default rating switch before P2D simulation/save tests and publication approval.
