@@ -637,5 +637,851 @@
     "source": "https://www.fcandorra.com/en/news/pau-lopez-benvingut",
     "evidence": "Official signing confirms senior career (same club/name/position; source DOB differs from frozen candidate, flagged separately)",
     "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "rcceltafortuna:caiobarone",
+    "name": "Caio Barone",
+    "club": "RC Celta Fortuna",
+    "status": "verified-debut",
+    "source": "https://www.lapreferente.com/J631639C26701/rc-celta-fortuna/caio-barone.html",
+    "evidence": "2025/26 Primera Federación Fortuna appearance (90 minutes)",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "rcceltafortuna:marcosgonzalez",
+    "name": "Marcos González",
+    "club": "RC Celta Fortuna",
+    "status": "verified-debut",
+    "source": "https://rccelta.es/en/fundacion/actualidad/marcos-gonzalez-will-remain-with-the-sky-blue-through-2030/",
+    "evidence": "Celta official announcement confirms Fortuna senior debut May 2026",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "ogcnice:teddyboulhendi",
+    "name": "Teddy Boulhendi",
+    "club": "OGC Nice",
+    "status": "verified-debut",
+    "source": "https://theanalyst.com/players/3449/teddy-boulhendi/career",
+    "evidence": "30 Ligue 3 appearances for Bourg-Péronnas in 2025/26",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "realvalladolid:danielmartin",
+    "name": "Daniel Martín",
+    "club": "Real Valladolid",
+    "status": "verified-debut",
+    "source": "https://fbref.com/en/squads/17859612/2026-2027/roster/Valladolid-Roster-Details",
+    "evidence": "Huesca 2025/26 Segunda (4 matches 360 minutes), Marbella Copa del Rey",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "realvalladolid:hugowauthier",
+    "name": "Hugo Wauthier",
+    "club": "Real Valladolid",
+    "status": "verified-debut",
+    "source": "https://www.realvalladolid.es/noticias/hugo-wauthier-se-estrena-como-blanquivioleta",
+    "evidence": "Official Valladolid Promesas Segunda Federación debut; debut release DOB differs by one day from signing announcement and frozen DOB; exact same full name/club/position",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "sunderland:felixscott",
+    "name": "Felix Scott",
+    "club": "Sunderland",
+    "status": "verified-debut",
+    "source": "https://fbref.com/en/players/a1e47882/matchlogs/2026-2027/c690/summary/Felix-Scott-Match-Logs",
+    "evidence": "2026-10-28 Carabao Cup vs Brentford, one minute on pitch",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "derbycounty:richardodonnell",
+    "name": "Richard O'Donnell",
+    "club": "Derby County",
+    "status": "verified-debut",
+    "source": "https://www.dcfc.co.uk/news/2026/03/new-contract-richard-odonnell-pens-new-derby-county-deal",
+    "evidence": "Approaching 500 senior career appearances",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "southampton:jamiejones",
+    "name": "Jamie Jones",
+    "club": "Southampton",
+    "status": "verified-debut",
+    "source": "https://www.southamptonfc.com/en/news/article/jones-returns-on-one-year-deal",
+    "evidence": "350+ EFL appearances",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "sv07elversberg:franklehmann",
+    "name": "Frank Lehmann",
+    "club": "SV 07 Elversberg",
+    "status": "verified-debut",
+    "source": "https://sv07elversberg.de/frank-lehmann-bleibt-der-sv-elversberg-erhalten/",
+    "evidence": "48 league appearances for Elversberg II senior pyramid",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "veneziafc:matteograndi",
+    "name": "Matteo Grandi",
+    "club": "Venezia FC",
+    "status": "verified-debut",
+    "source": "https://www.veneziafc.it/news/matteo-grandi-al-venezia-fc",
+    "evidence": "Serie B appearances for Vicenza and Latina",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "portsmouth:benkillip",
+    "name": "Ben Killip",
+    "club": "Portsmouth",
+    "status": "verified-debut",
+    "source": "https://www.soccerbase.com/players/player.sd?player_id=88940&season_id=158",
+    "evidence": "133 Hartlepool league appearances, 25 Barnsley",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "lemansfc:edwinquarshie",
+    "name": "Edwin Quarshie",
+    "club": "Le Mans FC",
+    "status": "verified-debut",
+    "source": "https://www.statscrew.com/worldfootball/stats/p-quarsedw001",
+    "evidence": "Le Mans National appearances, 2022/23 31 matches",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "wrexham:callumburton",
+    "name": "Callum Burton",
+    "club": "Wrexham",
+    "status": "verified-debut",
+    "source": "https://www.wrexhamafc.co.uk/news/2026/november/25/callum-burton-signs-new-contract-to-extend-wrexham-stay/",
+    "evidence": "League appearances for Wrexham in promotion season",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "fcschalke04:janikbachmann",
+    "name": "Janik Bachmann",
+    "club": "FC Schalke 04",
+    "status": "verified-debut",
+    "source": "https://datencenter.dfb.de/en/data-center/people/janik-bachmann/player",
+    "evidence": "77 second-tier appearances Sandhausen; 48 Schalke",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "stadebrestois29:romaincagnon",
+    "name": "Romain Cagnon",
+    "club": "Stade Brestois 29",
+    "status": "verified-debut",
+    "source": "https://footamateur.ouest-france.fr/romain-cagnon-jai-envie-dapporter-a-un-groupe/",
+    "evidence": "National 2 and National career games",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "bristolcity:lewisthomas",
+    "name": "Lewis Thomas",
+    "club": "Bristol City",
+    "status": "verified-debut",
+    "source": "https://www.soccerbase.com/players/player.sd?player_id=99922",
+    "evidence": "Forest Green league and cup appearances, Bromley senior",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "middlesbrough:samedmundson",
+    "name": "Sam Edmundson",
+    "club": "Middlesbrough",
+    "status": "verified-debut",
+    "source": "https://www.itfc.co.uk/players/georgeedmundson/",
+    "evidence": "34 first-season Ipswich appearances; Samuel George Alan Edmundson matches DOB and current club. Sam is an alias, not second player",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "1fckoln:matthiaskobbing",
+    "name": "Matthias Köbbing",
+    "club": "1.FC Köln",
+    "status": "verified-debut",
+    "source": "https://rwe-portal.de/spieler/matthias-koebbing/statistiken",
+    "evidence": "2022/23 Köln II Regionalliga West, one appearance 90 minutes",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "swanseacity:andrewfisher",
+    "name": "Andrew Fisher",
+    "club": "Swansea City",
+    "status": "verified-debut",
+    "source": "https://theanalyst.com/players/5800/andy-fisher/career",
+    "evidence": "46 Swansea appearances 2021–2024/25",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "girona:sergipuig",
+    "name": "Sergi Puig",
+    "club": "Girona",
+    "status": "verified-debut",
+    "source": "https://www.lapreferente.com/J221119C19928/girona-fc/sergi-puig.html",
+    "evidence": "Sestao River Primera Federación 34 matches and 2997 minutes",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "scpaderborn07:sebastianklaas",
+    "name": "Sebastian Klaas",
+    "club": "SC Paderborn 07",
+    "status": "verified-debut",
+    "source": "https://datencenter.dfb.de/en/data-center/people/sebastian-klaas/player",
+    "evidence": "82 appearances in 2. Bundesliga 2023–2026",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "scpaderborn07:timurgayret",
+    "name": "Timur Gayret",
+    "club": "SC Paderborn 07",
+    "status": "verified-debut",
+    "source": "https://www.scp07.de/Teams/Profis/News-Profis/Gayret-kommt-aus-Verl.html",
+    "evidence": "67 third-tier Halle appearances",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "derbycounty:derryjohnmurkin",
+    "name": "Derry John Murkin",
+    "club": "Derby County",
+    "status": "verified-debut",
+    "source": "https://www.soccerbase.com/players/player.sd?player_id=161798",
+    "evidence": "Utrecht senior league appearances 2025/26",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "cordoba:franckfomeyem",
+    "name": "Franck Fomeyem",
+    "club": "Córdoba",
+    "status": "verified-debut",
+    "source": "https://www.cordobacf.com/noticias/fomeyem-nuevo-jugador-del-cordoba-cf",
+    "evidence": "Official senior debut 2017 (Cameroon top tier)",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "scpaderborn07:marcelhoffmeier",
+    "name": "Marcel Hoffmeier",
+    "club": "SC Paderborn 07",
+    "status": "verified-debut",
+    "source": "https://www.scp07.de/Teams/Profis/News-Profis/Langfristig-im-Team.html",
+    "evidence": "89 second-tier matches Paderborn",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "vfbstuttgart:stefandrljaca",
+    "name": "Stefan Drljaca",
+    "club": "VfB Stuttgart",
+    "status": "verified-debut",
+    "source": "https://www.vfb.de/en/vfb/latest/news/professionals/2324/verpflichtung-stefan-drljaca/",
+    "evidence": "69 3. Liga appearances and 49 Regionalliga",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "rcdespanyolbarcelona:alexcalatrava",
+    "name": "Álex Calatrava",
+    "club": "RCD Espanyol Barcelona",
+    "status": "verified-debut",
+    "source": "https://www.laliga.com/jugador/cala",
+    "evidence": "Official 2026/27 La Liga 3 appearances and goal",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "borussiamonchengladbach:enzoleopold",
+    "name": "Enzo Leopold",
+    "club": "Borussia Mönchengladbach",
+    "status": "verified-debut",
+    "source": "https://datencenter.dfb.de/en/people/enzo-leopold/player",
+    "evidence": "120 second-tier games 2022–2026",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "sv07elversberg:lukaspinckert",
+    "name": "Lukas Pinckert",
+    "club": "SV 07 Elversberg",
+    "status": "verified-debut",
+    "source": "https://sv07elversberg.de/verteidiger-lukas-pinckert-bleibt-in-elversberg/",
+    "evidence": "2. Bundesliga 14 appearances and DFB-Pokal",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "fcandorra:theolenormand",
+    "name": "Théo Le Normand",
+    "club": "FC Andorra",
+    "status": "verified-debut",
+    "source": "https://fbref.com/en/squads/73178cb3/2025-2026/roster/Andorra-Roster-Details",
+    "evidence": "2025/26 Segunda 31 matches",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "boltonwanderers:davidharrington",
+    "name": "David Harrington",
+    "club": "Bolton Wanderers",
+    "status": "verified-debut",
+    "source": "https://fbref.com/en/squads/445d3104/2026-2027/roster/Bolton-Wanderers-Roster-Details",
+    "evidence": "20 League Two appearances in 2024/25",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "lincolncity:jamespardington",
+    "name": "James Pardington",
+    "club": "Lincoln City",
+    "status": "verified-debut",
+    "source": "https://www.weareimps.com/player/80",
+    "evidence": "Played Mansfield league match vs Port Vale in 2021/22",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "middlesbrough:solomonbrynn",
+    "name": "Solomon Brynn",
+    "club": "Middlesbrough",
+    "status": "verified-debut",
+    "source": "https://fbref.com/en/squads/7f59c601/2026-2027/roster/Middlesbrough-Roster-Details",
+    "evidence": "46 Championship apps in 2025/26",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "parmacalcio1913:simoneghidotti",
+    "name": "Simone Ghidotti",
+    "club": "Parma Calcio 1913",
+    "status": "verified-debut",
+    "source": "https://www.parmacalcio1913.com/en/main-news/simone-ghidotti-e-un-nuovo-calciatore-del-parma-calcio/",
+    "evidence": "Professional career with Pergolettese, Gubbio, Como and Avellino in Serie C/B",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "veneziafc:alessiopozzi",
+    "name": "Alessio Pozzi",
+    "club": "Venezia FC",
+    "status": "verified-debut",
+    "source": "https://theanalyst.com/players/19955/alessio-pozzi/career",
+    "evidence": "35 appearances Vis Pesaro, Serie C",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "cdsabadell:marcvidal",
+    "name": "Marc Vidal",
+    "club": "CD Sabadell",
+    "status": "verified-debut",
+    "source": "https://www.cesabadellfc.com/es/marc-vidal-nuevo-jugador-del-ce-sabadell/",
+    "evidence": "Official confirms played at Betis Deportivo in Primera RFEF and FC Andorra Segunda",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "cordoba:enolrodriguez",
+    "name": "Enol Rodríguez",
+    "club": "Córdoba",
+    "status": "verified-debut",
+    "source": "https://www.soccerbase.com/players/player.sd?player_id=174778",
+    "evidence": "Huesca and Real Oviedo senior league games",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "genoacfc:franzstolz",
+    "name": "Franz Stolz",
+    "club": "Genoa CFC",
+    "status": "verified-debut",
+    "source": "https://theanalyst.com/players/4687/franz-stolz/career",
+    "evidence": "15 Austrian Bundesliga matches 2025/26",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "stokecity:joshuagriffiths",
+    "name": "Joshua Griffiths",
+    "club": "Stoke City",
+    "status": "verified-debut",
+    "source": "https://www.stokecityfc.com/news/2026/june/25/potters-secure-griffiths-signature/",
+    "evidence": "191 senior appearances confirmed by signing announcement",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "fcschalke04:adriangantenbein",
+    "name": "Adrian Gantenbein",
+    "club": "FC Schalke 04",
+    "status": "verified-debut",
+    "source": "https://datencenter.dfb.de/en/data-center/people/425957/player",
+    "evidence": "39 second Bundesliga matches 2024–26",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "angerssco:usmansimbakoli",
+    "name": "Usman Simbakoli",
+    "club": "Angers SCO",
+    "status": "verified-debut",
+    "source": "https://angers-sco.fr/bienvenue-usman/",
+    "evidence": "15 matches Servette; 29 senior matches in Belgium",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "fcschalke04:soufianeelfaouzi",
+    "name": "Soufiane El-Faouzi",
+    "club": "FC Schalke 04",
+    "status": "verified-debut",
+    "source": "https://datencenter.dfb.de/datencenter/personen/soufiane-el-faouzi/spieler",
+    "evidence": "34 2. Bundesliga and 36 3. Liga games",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "lemansfc:augustindelbecque",
+    "name": "Augustin Delbecque",
+    "club": "Le Mans FC",
+    "status": "verified-debut",
+    "source": "https://theanalyst.com/players/19791/augustin-delbecque/career",
+    "evidence": "2 Le Mans senior appearances 180 minutes; Lens II senior pyramid",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "burgos:mariocantero",
+    "name": "Mario Cantero",
+    "club": "Burgos",
+    "status": "verified-debut",
+    "source": "https://fbref.com/en/squads/d9fac124/2026-2027/roster/Burgos-Roster-Details",
+    "evidence": "10 Segunda matches 2025/26 with Burgos",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "rcceltafortuna:joellopez",
+    "name": "Joel López",
+    "club": "RC Celta Fortuna",
+    "status": "verified-debut",
+    "source": "https://rccelta.es/fundacion/actualidad/joel-lopez/",
+    "evidence": "23 Cultural Leonesa games and 1601 minutes",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "realvalladolid:guillermobueno",
+    "name": "Guillermo Bueno",
+    "club": "Real Valladolid",
+    "status": "verified-debut",
+    "source": "https://theanalyst.com/players/5918/guille-bueno/career",
+    "evidence": "22 Darmstadt 2. Bundesliga games 2024/25",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "sportinggijon:ignaciomartin",
+    "name": "Ignacio Martín",
+    "club": "Sporting Gijón",
+    "status": "verified-debut",
+    "source": "https://www.bdfutbol.com/en/j/j43013.html?p=stats",
+    "evidence": "Segunda senior appearance records",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "tenerife:alassanmanjamgutierrez",
+    "name": "Alassán Manjam Gutiérrez",
+    "club": "Tenerife",
+    "status": "verified-debut",
+    "source": "https://www.clubdeportivotenerife.es/es/jugadores/alassan",
+    "evidence": "Official first-team debut v Real Zaragoza 2022/23",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "cardiffcity:matthewturner",
+    "name": "Matthew Turner",
+    "club": "Cardiff City",
+    "status": "verified-debut",
+    "source": "https://theanalyst.com/players/708/matthew-turner/career",
+    "evidence": "Cardiff 3 League One appearances in 2025/26 (270 min)",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "almeria:jesuslopez",
+    "name": "Jesus Lopez",
+    "club": "Almería",
+    "status": "verified-debut",
+    "source": "https://golmetro.com/player/jesus-lopez/348328",
+    "evidence": "Almería II 2024/25 34 matches, 3031 min; Elche II prior matches",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "leganes:alejandrogonzalezgorrin",
+    "name": "Alejandro González Gorrin",
+    "club": "Leganés",
+    "status": "verified-debut",
+    "source": "https://www.cdleganes.com/en/17872118160667150",
+    "evidence": "Official 61 matches over past two seasons in senior pyramid",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "veneziafc:simonepanada",
+    "name": "Simone Panada",
+    "club": "Venezia FC",
+    "status": "verified-debut",
+    "source": "https://www.veneziafc.it/news/panada-al-venezia-fc-restera-in-prestito-all-atalanta-fino-a-giugno",
+    "evidence": "12 Modena appearances 2022/23; Sampdoria matches",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "ussassuolo:yefersonpaz",
+    "name": "Yeferson Paz",
+    "club": "US Sassuolo",
+    "status": "verified-debut",
+    "source": "https://fbref.com/en/squads/e2befd26/2026-2027/roster/Sassuolo-Roster-Details",
+    "evidence": "13 Serie B games 2024/25 with Sassuolo",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "parmacalcio1913:davidromero",
+    "name": "David Romero",
+    "club": "Parma Calcio 1913",
+    "status": "verified-debut",
+    "source": "https://www.parmacalcio1913.com/en/main-news/jose-david-romero-joins-parma-calcio/",
+    "evidence": "11 senior Union La Calera appearances, 7 goals",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "fclorient:nosaedwardobaretin",
+    "name": "Nosa Edward Obaretin",
+    "club": "FC Lorient",
+    "status": "verified-debut",
+    "source": "https://theanalyst.com/players/6284/nosa-obaretin/career",
+    "evidence": "29 Serie B games 2025/26; Ligue 1 appearances in 2026/27",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "deportivoacoruna:danibarcia",
+    "name": "Dani Barcia",
+    "club": "Deportivo A Coruña",
+    "status": "verified-debut",
+    "source": "https://theanalyst.com/players/19188/dani-barcia/career",
+    "evidence": "25 Segunda games in 2025/26",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "frosinonecalcio:sebastianodesplanches",
+    "name": "Sebastiano Desplanches",
+    "club": "Frosinone Calcio",
+    "status": "verified-debut",
+    "source": "https://fbref.com/en/squads/6a7ad59d/2026-2027/roster/Frosinone-Roster-Details",
+    "evidence": "25 Serie B games 2025/26 for Pescara",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "tenerife:oiergastesi",
+    "name": "Oier Gastesi",
+    "club": "Tenerife",
+    "status": "verified-debut",
+    "source": "https://www.athletic-club.eus/en/players/oier-gastesi-serrano/",
+    "evidence": "15 Arenas Club Primera RFEF games 2025/26",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "borussiadortmund:silasostrzinski",
+    "name": "Silas Ostrzinski",
+    "club": "Borussia Dortmund",
+    "status": "verified-debut",
+    "source": "https://datencenter.dfb.de/en/data-center/people/392394/player",
+    "evidence": "22 3. Liga matches with Dortmund II",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "lemansfc:martinrossignol",
+    "name": "Martin Rossignol",
+    "club": "Le Mans FC",
+    "status": "verified-debut",
+    "source": "https://theanalyst.com/players/19782/martin-rossignol/career",
+    "evidence": "24 Ligue 2 matches 2025/26",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "1fsvmainz05:maximiliankinzig",
+    "name": "Maximilian Kinzig",
+    "club": "1.FSV Mainz 05",
+    "status": "verified-debut",
+    "source": "https://datencenter.dfb.de/en/data-center/people/maximilian-kinzig/player",
+    "evidence": "35 Regionalliga Northeast appearances for Viktoria Berlin",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "scpaderborn07:tristanzobel",
+    "name": "Tristan Zobel",
+    "club": "SC Paderborn 07",
+    "status": "verified-debut",
+    "source": "https://datencenter.dfb.de/datencenter/personen/tristan-zobel/spieler",
+    "evidence": "36 3. Liga matches 2025/26 and 25 Rot-Weiß Koblenz matches",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "uslecce:alexandruborbei",
+    "name": "Alexandru Borbei",
+    "club": "US Lecce",
+    "status": "verified-debut",
+    "source": "https://theanalyst.com/players/4941/alexandru-borbei/career",
+    "evidence": "13 Serie C matches in 2025/26, 1170 minutes",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "eintrachtfrankfurt:jeremiahamaluze",
+    "name": "Jeremiaha Maluze",
+    "club": "Eintracht Frankfurt",
+    "status": "verified-debut",
+    "source": "https://en.eintracht.de/news/vertragsverlaengerung-jeremiaha-maluze-178927/",
+    "evidence": "Official senior debut in Oberliga 2023/24",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "albacete:vicentevidal",
+    "name": "Vicente Vidal",
+    "club": "Albacete",
+    "status": "verified-debut",
+    "source": "https://www.lapreferente.com/J346428/atletico-albacete/vicente.html",
+    "evidence": "26 Tercera Federación games with Atlético Albacete (2257 min)",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "olympiquemarseille:jellevanneck",
+    "name": "Jelle Van Neck",
+    "club": "Olympique Marseille",
+    "status": "verified-debut",
+    "source": "https://theanalyst.com/players/8195/jelle-van-neck/career",
+    "evidence": "Marseille II National 2, 13 appearances 2025/26",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "cordoba:jacobomarti",
+    "name": "Jacobo Martí",
+    "club": "Córdoba",
+    "status": "verified-debut",
+    "source": "https://www.footballtransfers.com/en/players/jacobo-marti-7/stats",
+    "evidence": "Levante II Tercera 2023/24 games",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "cadiz:bojankovacevic",
+    "name": "Bojan Kovacevic",
+    "club": "Cádiz",
+    "status": "verified-debut",
+    "source": "https://www.soccerbase.com/players/player.sd?player_id=145159",
+    "evidence": "Cádiz Segunda and Čukarički senior league appearances",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "castellon:jaimeperez",
+    "name": "Jaime Pérez",
+    "club": "Castellón",
+    "status": "verified-debut",
+    "source": "https://www.lapreferente.com/J80878C5397/cd-castellon/jaime.html",
+    "evidence": "Castellón B Segunda Federación 15 matches 1041 min; matching DOB 2004-02-20",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "cadiz:kenantoubibou",
+    "name": "Kenan Toubibou",
+    "club": "Cádiz",
+    "status": "verified-debut",
+    "source": "https://theanalyst.com/players/7764/kenan-toibibou/career",
+    "evidence": "Bravo Slovenian league 38 games; same player Kenan Toibibou (matching DOB)",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "angerssco:josephkalulu",
+    "name": "Joseph Kalulu",
+    "club": "Angers SCO",
+    "status": "verified-debut",
+    "source": "https://theanalyst.com/players/19752/joseph-kalulu/career",
+    "evidence": "33 Ligue 2 matches with Pau 2025/26",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "watford:jamesclarridge",
+    "name": "James Clarridge",
+    "club": "Watford",
+    "status": "verified-debut",
+    "source": "https://theanalyst.com/players/5032/james-clarridge/career",
+    "evidence": "12 National League appearances 2025/26",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "mallorca:franciscotafalla",
+    "name": "Francisco Tafalla",
+    "club": "Mallorca",
+    "status": "verified-debut",
+    "source": "https://www.lapreferente.com/J315153C22301/rcd-mallorca-b/fran-tafalla.html",
+    "evidence": "26 Lorca Deportiva Segunda Federación matches 2025/26",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "mallorca:aimarpena",
+    "name": "Aimar Peña",
+    "club": "Mallorca",
+    "status": "verified-debut",
+    "source": "https://www--worldfootball--net.c.hs-data.com/person/pe734746/aimar-pena/",
+    "evidence": "40 Segunda Federación Group 2 matches",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "realsociedadii:jakesgorosabel",
+    "name": "Jakes Gorosabel",
+    "club": "Real Sociedad II",
+    "status": "verified-debut",
+    "source": "https://fbref.com/en/players/1d6af71c/",
+    "evidence": "7 Segunda games 2025/26 for Real Sociedad B; possible later transfer flagged separately",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "realsociedadii:alexlebarbier",
+    "name": "Alex Lebarbier",
+    "club": "Real Sociedad II",
+    "status": "verified-debut",
+    "source": "https://theanalyst.com/players/12038/alex-lebarbier/career",
+    "evidence": "70 Real Sociedad II senior appearances; senior first-team appearance",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "realvalladolid:brainobosso",
+    "name": "Brain Obosso",
+    "club": "Real Valladolid",
+    "status": "verified-debut",
+    "source": "https://fbref.com/en/players/ffaa7a59/Brain-Obosso",
+    "evidence": "1 Segunda game 2025/26, 10 minutes",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "laspalmas:eliasromero",
+    "name": "Elias Romero",
+    "club": "Las Palmas",
+    "status": "verified-debut",
+    "source": "https://fbref.com/en/squads/0049d422/2026-2027/roster/Las-Palmas-Roster-Details",
+    "evidence": "16 Segunda games 2026/27 and 2 cup appearances",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "rcceltafortuna:quiqueribes",
+    "name": "Quique Ribes",
+    "club": "RC Celta Fortuna",
+    "status": "verified-debut",
+    "source": "https://theanalyst.com/players/19627/quique-ribes/career",
+    "evidence": "42 Real Madrid Castilla games 2023–2025",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "albacete:marioramos",
+    "name": "Mario Ramos",
+    "club": "Albacete",
+    "status": "verified-debut",
+    "source": "https://www.lapreferente.com/J308197C20607/albacete-balompie/ramos.html",
+    "evidence": "30 Tercera Federación appearances in 2025/26",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "castellon:sergitorner",
+    "name": "Sergi Torner",
+    "club": "Castellón",
+    "status": "verified-debut",
+    "source": "https://www.cdcastellon.com/sergi-torner-renueva-con-el-cd-castellon/",
+    "evidence": "Official reserve side games in Tercera and Segunda RFEF",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "eldense:davidbernabeu",
+    "name": "David Bernabeu",
+    "club": "Eldense",
+    "status": "verified-debut",
+    "source": "https://www.lapreferente.com/J491166C9181/cd-eldense/david-bernabeu.html",
+    "evidence": "14 Tercera Federación games with Jove Español",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "parisfc:yoankore",
+    "name": "Yoan Koré",
+    "club": "Paris FC",
+    "status": "verified-debut",
+    "source": "https://theanalyst.com/players/6124/yoan-kore/career",
+    "evidence": "8 Ligue 2 appearances 2025/26 708 min",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "tsg1899hoffenheim:lukaspetersson",
+    "name": "Lúkas Petersson",
+    "club": "TSG 1899 Hoffenheim",
+    "status": "verified-debut",
+    "source": "https://datencenter.dfb.de/en/data-center/people/397920/player",
+    "evidence": "32 Regionalliga Southwest matches 2023–2025",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "blackburnrovers:felixgoddard",
+    "name": "Felix Goddard",
+    "club": "Blackburn Rovers",
+    "status": "verified-debut",
+    "source": "https://fbref.com/en/squads/e090f40b/2026-2027/roster/Blackburn-Rovers-Roster-Details",
+    "evidence": "6 Irish Premier Division appearances Dundalk, 540 minutes",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "swanseacity:evanwatts",
+    "name": "Evan Watts",
+    "club": "Swansea City",
+    "status": "verified-debut",
+    "source": "https://www.soccerbase.com/players/player.sd?player_id=201494",
+    "evidence": "21 Galway senior league appearances on loan",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "fcaugsburg:simasuso",
+    "name": "Sima Suso",
+    "club": "FC Augsburg",
+    "status": "verified-debut",
+    "source": "https://www.fcaugsburg.de/en/article/courage-versatility-and-potential-suso-in-focus-23246",
+    "evidence": "Official senior debut and 11 3. Liga appearances Hansa Rostock",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "scpaderborn07:albertmillgramm",
+    "name": "Albert Millgramm",
+    "club": "SC Paderborn 07",
+    "status": "verified-debut",
+    "source": "https://www.scp07.de/Newsarchiv/SCP07-holt-Millgramm.html",
+    "evidence": "Official 2 second Bundesliga games, 19 Regionalliga games",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "scfreiburg:berkayyilmaz",
+    "name": "Berkay Yılmaz",
+    "club": "SC Freiburg",
+    "status": "verified-debut",
+    "source": "https://datencenter.dfb.de/personen/berkay-yilmaz-390218/spieler",
+    "evidence": "15 Freiburg II senior-pyramid appearances before loan to Nürnberg",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "acmonza:foeondoa",
+    "name": "Foe Ondoa",
+    "club": "AC Monza",
+    "status": "verified-debut",
+    "source": "https://www.acmonza.com/en/news/manga-foe-ondoa-joins-ac-monza/",
+    "evidence": "Official professional debut and 15 Ligue 2 games for Valenciennes",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "sv07elversberg:luisseifert",
+    "name": "Luis Seifert",
+    "club": "SV 07 Elversberg",
+    "status": "verified-debut",
+    "source": "https://theanalyst.com/players/19560/luis-seifert/career",
+    "evidence": "72 HSV II senior-pyramid appearances",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "realvalladolid:lucaslavagnino",
+    "name": "Lucas Lavagnino",
+    "club": "Real Valladolid",
+    "status": "verified-debut",
+    "source": "https://www.lapreferente.com/J719219C8135/real-valladolid-b/lavagnino.html",
+    "evidence": "6 Segunda Federación appearances Valladolid B (540 min); Argentina reserve games not counted",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "genoacfc:franzethanmeichtry",
+    "name": "Franz-Ethan Meichtry",
+    "club": "Genoa CFC",
+    "status": "verified-debut",
+    "source": "https://fbref.com/en/squads/658bf2de/2026-2027/roster/Genoa-Roster-Details",
+    "evidence": "10 Serie A games for Genoa in 2026/27",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "atleticodemadrid:salviesquivel",
+    "name": "Salvi Esquivel",
+    "club": "Atlético de Madrid",
+    "status": "verified-debut",
+    "source": "https://theanalyst.com/players/8388/salvi-esquivel/career",
+    "evidence": "Primera Federación appearance 2024/25, 90 minutes",
+    "verifiedAsOf": "2026-12-26"
   }
 ]
