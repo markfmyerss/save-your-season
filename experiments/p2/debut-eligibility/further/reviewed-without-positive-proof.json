@@ -1,0 +1,20 @@
+[
+  {
+    "key": "birminghamcity:bradleymayo",
+    "source": "https://www.soccerbase.com/players/player.sd?player_id=182799",
+    "finding": "No competitive senior career appearance recorded; https://the72.co.uk/2026/03/30/birmingham-city-loan-opinion-bradley-mayo/ notes no first-team appearance and whole career at Birmingham as of March 2026. Keep pending; no evidence of later senior debut.",
+    "eligible": false
+  },
+  {
+    "key": "chelsea:denner",
+    "source": "https://www.chelseafc.com/en/news/article/denner-signs-for-chelsea",
+    "finding": "Signing describes youth-only career, corroborated by https://www.ogol.com.br/jogador/denner/1042184?epoca_id=150. No positive competitive senior appearance found.",
+    "eligible": false
+  },
+  {
+    "key": "chelsea:olutayosuboloye",
+    "source": "https://fbref.com/en/players/ccb69c71/matchlogs/2026-2027/c690/summary/Olutayo-Subuloye-Match-Logs",
+    "finding": "Unused against Liverpool Carabao; September report said no competitive debut. Friendly appearances not qualifying.",
+    "eligible": true
+  }
+]
