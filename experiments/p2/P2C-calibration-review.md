@@ -15,14 +15,14 @@
 | Segunda División | 69.74 | 64.03 | 68.69 |
 | **Total** | **73.05** | **69.49** | **72.63** |
 
-OVR 86+ (world class): 72 → 44. 85+: 100 → 50. 92–94: 0 → 2. 5+ point decreases: 1,914 in P2A → 433 in P2C; 210 increases by 5 or more. 107 decreases by at least 10 (79 are age 21 or under; 32 are keepers; categories overlap; three have corroborating positive participation confidence ≥.35). They're explicitly on the review queue, not individually approved. 523 unchanged. No target mean/ranking was enforced; the numbers follow the experimental heuristics.
+OVR 86+ (world class): 72 → 45. 85+: 100 → 51. 92–94: 0 → 2. 5+ point decreases: 1,914 in P2A → 432 in P2C; 210 increases by 5 or more. 107 decreases by at least 10 (79 are age 21 or under; 32 are keepers; categories overlap; three have corroborating positive participation confidence ≥.35). They're explicitly on the review queue, not individually approved. 523 unchanged. No target mean/ranking was enforced; the numbers follow the experimental heuristics.
 
 | Band | Current | P2C |
 |---|---:|---:|
 | 92–94 generational | 0 | 2 |
 | 89–91 among world's very best | 26 | 13 |
-| 86–88 established world class | 46 | 29 |
-| 83–85 excellent top-flight | 93 | 75 |
+| 86–88 established world class | 46 | 30 |
+| 83–85 excellent top-flight | 93 | 74 |
 | 80–82 good top-flight starter | 185 | 309 |
 | 76–79 solid top-flight | 545 | 828 |
 | 72–75 rotation/lower-end top-flight | 1,546 | 1,249 |
@@ -32,7 +32,7 @@ OVR 86+ (world class): 72 → 44. 85+: 100 → 50. 92–94: 0 → 2. 5+ point de
 
 ## Player review
 
-All 44 candidate 86+ players received an explicit individual assessment. Existing 17 editorial anchors have been retained or reviewed as individual judgments. Examples, including non-elite and keeper cases:
+All 45 candidate 86+ players received an explicit individual assessment. Existing 17 editorial anchors have been retained or reviewed as individual judgments. Examples, including non-elite and keeper cases:
 
 | Player | v1 | P2A | P2C |
 |---|---:|---:|---:|
@@ -42,7 +42,7 @@ All 44 candidate 86+ players received an explicit individual assessment. Existin
 | Federico Valverde | 91 | 85 | 89 |
 | Bruno Fernandes | 89 | 89 | 89 |
 | Julián Álvarez | 79 | 85 | 87 |
-| Elliot Anderson | 91 | 85 | 83 |
+| Elliot Anderson | 91 | 85 | 87 |
 | Marc Guehi | 90 | 85 | 83 |
 | Diogo Dalot | 84 | 81 | 80 |
 | Dermot Mee | 78 | 64 | 65 |
@@ -51,7 +51,7 @@ All 44 candidate 86+ players received an explicit individual assessment. Existin
 | Martin Valjent | 72 | 66 | 75 |
 | Adam Smith | 78 | 63 | 74 |
 
-Elliot Anderson and Marc Guehi show why big-club/selection inflation matters; Bowen and Valjent show why relegation should not itself downgrade a player's current ability. Mee is deliberately low-confidence (59–71 review band) because public roster identity/age evidence is not quality evidence; no precise new rating is claimed as objectively established.
+Anderson was explicitly revised from 83 to 87 at the user’s request (26 Dec 2026); this is an individual editorial assessment, not a change to the formula. Marc Guehi illustrates why big-club/selection inflation matters; Bowen and Valjent show why relegation should not itself downgrade a player's current ability. Mee is deliberately low-confidence (59–71 review band) because public roster identity/age evidence is not quality evidence; no precise new rating is claimed as objectively established.
 
 All ranges/assessments remain provisional, including the user-agreed elite target range of 88–89 for Saka and Valverde. Haaland/Mbappé 92 and the other manually chosen values are new design choices offered for review. No claim of independent statistical scouting accuracy. Current-season participation and history are used as corroboration or experience context, not a direct measured quality metric. 29 keeper-specific judgments are included, but the keeper population still needs review (mean 72.93 → 70.95; 32 of 107 large drops).
 
@@ -61,7 +61,7 @@ Fixed highest-rated 4-3-3 XI (1 GK, 4 DEF, 3 MID, 3 FWD); **not** simulated line
 
 | League | Club | Old XI mean | Candidate XI mean |
 |---|---|---:|---:|
-| Premier League | Manchester City | 88.45 | 85.45 |
+| Premier League | Manchester City | 88.45 | 85.73 |
 | Premier League | Manchester United | 83.00 | 82.36 |
 | Premier League | Nottingham Forest | 79.91 | 80.91 |
 | La Liga | Real Madrid | 87.73 | 86.27 |
