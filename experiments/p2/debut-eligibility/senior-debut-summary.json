@@ -1,7 +1,7 @@
 {
   "sourceRows": 4095,
-  "eligibleRows": 3733,
-  "pendingRows": 362,
+  "eligibleRows": 3827,
+  "pendingRows": 268,
   "excludedEarlier": [
     {
       "key": "rcceltafortuna:hugolopez",
@@ -16,68 +16,46 @@
     }
   ],
   "clubs": 142,
-  "manuallyVerified": 71,
+  "manuallyVerified": 165,
   "byLeague": {
     "segunda-division": {
       "source": 709,
-      "eligible": 568,
-      "pending": 141
-    },
-    "ligue-1": {
-      "source": 478,
-      "eligible": 446,
-      "pending": 32
-    },
-    "bundesliga": {
-      "source": 505,
-      "eligible": 459,
-      "pending": 46
+      "eligible": 601,
+      "pending": 108
     },
     "premier-league": {
       "source": 576,
-      "eligible": 565,
-      "pending": 11
+      "eligible": 566,
+      "pending": 10
+    },
+    "ligue-1": {
+      "source": 478,
+      "eligible": 456,
+      "pending": 22
     },
     "serie-a": {
       "source": 578,
-      "eligible": 538,
-      "pending": 40
+      "eligible": 549,
+      "pending": 29
+    },
+    "bundesliga": {
+      "source": 505,
+      "eligible": 479,
+      "pending": 26
     },
     "la-liga": {
       "source": 515,
-      "eligible": 508,
-      "pending": 7
+      "eligible": 511,
+      "pending": 4
     },
     "championship": {
       "source": 734,
-      "eligible": 649,
-      "pending": 85
+      "eligible": 665,
+      "pending": 69
     }
   },
   "clubsUnder11": [],
-  "clubsUnder2GK": [
-    {
-      "club": "RC Celta Fortuna",
-      "league": "segunda-division",
-      "source": 30,
-      "eligible": 15,
-      "eligibleGK": 1
-    },
-    {
-      "club": "OGC Nice",
-      "league": "ligue-1",
-      "source": 29,
-      "eligible": 25,
-      "eligibleGK": 1
-    },
-    {
-      "club": "Real Valladolid",
-      "league": "segunda-division",
-      "source": 35,
-      "eligible": 26,
-      "eligibleGK": 1
-    }
-  ],
+  "clubsUnder2GK": [],
   "pending85Plus": [],
   "productionReady": false
 }
