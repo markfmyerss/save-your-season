@@ -1,0 +1,24 @@
+{
+  "priorUnmatchedKeys": 254,
+  "reviewedKeys": 32,
+  "newCanonicalAdds": 29,
+  "confirmedStale": 1,
+  "loanReview": 1,
+  "correctedUnverifiedSenior": 1,
+  "remainingUnresolved": 223,
+  "byStatus": {
+    "reviewed-canonical-addition": 29,
+    "unmatched-covered-club-source-only": 222,
+    "reviewed-alias": 33,
+    "confirmed-stale-registration": 3,
+    "canonical-position-conflict": 4,
+    "same-person-registration-review": 9,
+    "canonical-exact-key": 12,
+    "corrected-identity-unverified-senior": 1,
+    "hold-confirmed-pre-debut-alias": 1,
+    "confirmed-loan-awaiting-runtime": 1,
+    "hold-reviewed-alias": 1,
+    "confirmed-loan-parent-only": 4
+  },
+  "productionReady": false
+}
