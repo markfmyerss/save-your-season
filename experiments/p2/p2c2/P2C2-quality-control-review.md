@@ -2,7 +2,13 @@
 
 **Offline experimental candidate, not published.** Input: the frozen P2B2 evidence (December 26, 2026), pinned main revision `ebc18c611d46addc4f4d44d54f2bf2e9ac8f0aa9`, and P2C v0.2 after the user-approved Anderson adjustment. P2C remains reproducible in its original directory. This phase lives under `experiments/p2/p2c2/`.
 
-## Identity audit
+## Final user resolution (December 26, 2026)
+
+The user has closed the two outstanding identity cases: **Daniel Jebbison** — use August 13, 2003 (user decision, acknowledging Canada Soccer's conflicting date), retain the original opening key, use the eligible frozen current evidence and do not reattach unverified historical records; candidate overall becomes 75 rather than the quarantined placeholder 70. **Hugo López** — explicitly exclude exact key `rcceltafortuna:hugolopez` from the new-career senior opening pool based on the user's assessment of his U19 status and lack of senior appearances. Retain the frozen source record and audit trail. Never treat exclusion as a low rating or omit a similarly named different player. Existing saves remain untouched.
+
+Final active candidate: **4,095 players, zero identity holds, 72.69 mean OVR, 51 at 85+, 45 at 86+, 113 individual assessments**. 39 identities reconciled (including Jebbison by user direction), 1 explicitly excluded. All retained rows except Jebbison are exactly unchanged from the preceding P2C2 candidate; 28,665 manager-context checks and 20,664 cross-source-league price-proxy checks pass. Sensitivity: 2,952 tested, all within two points and 2,927 within one. The audit scripts support both the original 4,096-row run and the updated explicit exclusion in the identity overlay. The updated checkpoint and `P2C2-review-results.json` are the definitive P2D inputs. The initial quality-control metrics below describe the earlier run unless updated by this addendum.
+
+## Initial identity audit (before user resolution)
 
 Reviewed all 40 previously quarantined records against current/past official club, league and federation profiles where available, and independent player-profile sources otherwise. Exact sources and individual reasoning are recorded in `P2C2-identity-decisions.json`.
 
@@ -82,4 +88,4 @@ node experiments/p2/p2c2/review-p2c2.mjs /tmp/P2C-opening-candidate.json /tmp/P2
 
 Identity overlay and candidate regenerate byte-for-byte; prior anchor values preserved exactly. 28,672 manager-context equality checks, 20,657 source-league price-proxy checks; price perturbation ±20% for 2,951 unanchored priced rows all ≤2 points, 2,926 ≤1. Full report stats and input hashes in `P2C2-review-results.json`. New adult GK tests prove bounded monotonic behavior and no club/tier boost. No browser, runtime, or active career tests have been run.
 
-**Next: P2D versioned immutable opening map and isolated integration.** Implement original identity key persistence, explicit legacy fallbacks for unresolved identity records, unchanged custom rating precedence, seven-league context transfer checks, new-career and existing-save compatibility, and simulation balance tests. Do not publish or silently migrate old saves. The two unresolved identities and low-confidence groups remain reviewable before production release.
+**Next: P2D versioned immutable opening map and isolated integration.** Implement original identity key persistence, exact-key Hugo López exclusion for new careers (no existing save deletion), Jebbison DOB correction in new-career data, unchanged custom rating precedence, seven-league context transfer checks, new-career and existing-save compatibility, and simulation balance tests. Do not publish or silently migrate old saves. No unresolved identity holds remain; low-confidence groups remain reviewable before production release.
