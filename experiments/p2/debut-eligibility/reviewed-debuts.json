@@ -2842,5 +2842,374 @@
     "source": "https://www.lapreferente.com/J514437C4578/real-sociedad-c/hodei.html",
     "evidence": "12 senior Tercera Federación appearances (670 min, seven goals)",
     "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "1fckoln:gilneves",
+    "name": "Gil Neves",
+    "club": "1.FC Köln",
+    "status": "verified-debut",
+    "source": "https://datencenter.dfb.de/datencenter/regionalliga-west/2026-2027/19/1-fc-koeln-ii-borussia-dortmund-ii-2425546",
+    "evidence": "DFB Regionalliga West match sheet lists Gil Neves in starting XI for Köln II vs Dortmund II",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "1fckoln:martinjames",
+    "name": "Martin James",
+    "club": "1.FC Köln",
+    "status": "verified-debut",
+    "source": "https://datencenter.dfb.de/en/data-center/people/437245/player",
+    "evidence": "Five senior Regionalliga West games through November 8 2026",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "1fsvmainz05:raelnakuzola",
+    "name": "Rael Nakuzola",
+    "club": "1.FSV Mainz 05",
+    "status": "verified-debut",
+    "source": "https://datencenter.dfb.de/datencenter/personen/rael-tshimbela-nakuzola/spieler",
+    "evidence": "Four senior Mainz II games recorded by DFB",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "borussiadortmund:mussakaba",
+    "name": "Mussa Kaba",
+    "club": "Borussia Dortmund",
+    "status": "verified-debut",
+    "source": "https://www.bvb.de/de/de/mannschaften/fussball/spieler/mussa-kaba.html",
+    "evidence": "Club confirms senior Regionalliga West experience in 2025/26",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "eintrachtfrankfurt:malikpimpong",
+    "name": "Malik Pimpong",
+    "club": "Eintracht Frankfurt",
+    "status": "verified-debut",
+    "source": "https://datencenter.dfb.de/datencenter/personen/malik-pimpong/spieler",
+    "evidence": "Three senior Regionalliga Südwest games through November 1 2026",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "fcaugsburg:tomwisbereit",
+    "name": "Tom Wisbereit",
+    "club": "FC Augsburg",
+    "status": "verified-debut",
+    "source": "https://datencenter.dfb.de/personen/tom-wisbereit/spieler",
+    "evidence": "16 senior Regionalliga Bayern games through November 21 2026",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "fcschalke04:lucavozar",
+    "name": "Luca Vozar",
+    "club": "FC Schalke 04",
+    "status": "verified-debut",
+    "source": "https://medien.schalke04.de/pressreleases/seit-elf-jahren-auf-schalke-luca-vozar-verlaengert-bis-2029-3467669",
+    "evidence": "Official club confirms Bundesliga debut against Bayern Munich September 5 2026",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "hamburgersv:fernandodickes",
+    "name": "Fernando Dickes",
+    "club": "Hamburger SV",
+    "status": "verified-debut",
+    "source": "https://datencenter.dfb.de/datencenter/personen/fernando-dickes/spieler",
+    "evidence": "14 senior Hamburger SV II games",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "scpaderborn07:lasseeickel",
+    "name": "Lasse Eickel",
+    "club": "SC Paderborn 07",
+    "status": "verified-debut",
+    "source": "https://www.scp07.de/Teams/Profis/News-Profis/Eickel-unterschreibt.html",
+    "evidence": "Club confirms nine senior Regionalliga West appearances and two goals",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "sv07elversberg:eliasetringer",
+    "name": "Elias Etringer",
+    "club": "SV 07 Elversberg",
+    "status": "verified-debut",
+    "source": "https://www.fupa.net/player/elias-etringer-1753367",
+    "evidence": "19 senior Oberliga Rheinland-Pfalz/Saar games for Elversberg II through December 7",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "svwerderbremen:paulerevbenagie",
+    "name": "Paul Erevbenagie",
+    "club": "SV Werder Bremen",
+    "status": "verified-debut",
+    "source": "https://datencenter.dfb.de/datencenter/personen/paul-erevbenagie/spieler",
+    "evidence": "20 senior Werder Bremen II appearances",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "tsg1899hoffenheim:natnaelabraha",
+    "name": "Natnael Abraha",
+    "club": "TSG 1899 Hoffenheim",
+    "status": "verified-debut",
+    "source": "https://datencenter.dfb.de/personen/natnael-abraha/spieler",
+    "evidence": "18 senior TSG Hoffenheim II games; one Europa League game November 2026",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "acmonza:aljazstrajnar",
+    "name": "Aljaz Strajnar",
+    "club": "AC Monza",
+    "status": "verified-debut",
+    "source": "https://www.acmonza.com/en/news/aljaz-strainar-joins-ac-monza/",
+    "evidence": "Club confirms Slovenian top-flight debut April 28 2025 and five starts for Mura",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "genoacfc:marcelovaz",
+    "name": "Marcelo Vaz",
+    "club": "Genoa CFC",
+    "status": "verified-debut",
+    "source": "https://www.seried24.com/calciomercato/genoa-colpo-d-ufficiale-l-acquisto-marcelo-vaz-varesina-348115",
+    "evidence": "29 senior Serie D appearances for Varesina",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "ajauxerre:xiangxinwei",
+    "name": "Xiangxin Wei",
+    "club": "AJ Auxerre",
+    "status": "verified-debut",
+    "source": "https://m.dongqiudi.com/en/player/50981892",
+    "evidence": "17 senior Chinese Super League games and goal for Meizhou Hakka 2025",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "ajauxerre:ackahtidianezoukrou",
+    "name": "Ackah-Tidiane Zoukrou",
+    "club": "AJ Auxerre",
+    "status": "verified-debut",
+    "source": "https://thefootdata.com/joueurs/4436035517309867",
+    "evidence": "One senior National 2 start for Auxerre as of 2026/27; exact full name and DOB",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "asmonaco:samuelnibombe",
+    "name": "Samuel Nibombe",
+    "club": "AS Monaco",
+    "status": "verified-debut",
+    "source": "https://www.asmonaco.com/en/joueurs/samuel-nibombe",
+    "evidence": "Club confirms Champions League debut against PSG February 25 2026 and Ligue 1 debut three days later",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "fctoulouse:aymenamaaouch",
+    "name": "Aymen Amaaouch",
+    "club": "FC Toulouse",
+    "status": "verified-debut",
+    "source": "https://fbref.com/en/players/100f8218/matchlogs/2026-2027/summary/Aymen-Amaaouch-Match-Logs",
+    "evidence": "1 minute in senior Ligue 1 match against Strasbourg November 6 2026",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "ogcnice:xaviermandza",
+    "name": "Xavier Mandza",
+    "club": "OGC Nice",
+    "status": "verified-debut",
+    "source": "https://fbref.com/en/players/d4d8ceda/matchlogs/2026-2027/Xavier-Mandza-Tsiendi-Match-Logs",
+    "evidence": "87 minutes as starter in senior Ligue 1 match vs Lorient August 22 2026",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "stadebrestois29:noepoillion",
+    "name": "Noé Poillion",
+    "club": "Stade Brestois 29",
+    "status": "verified-debut",
+    "source": "https://www.ouest-france.fr/sport/football/stade-brestois/stade-brestois-un-jeune-gardien-sengage-pour-trois-ans-ab41b968-7600-11f1-9172-187ee382b87f",
+    "evidence": "Five senior National 2 games for Metz prior to transfer",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "bristolcity:leopecover",
+    "name": "Leo Pecover",
+    "club": "Bristol City",
+    "status": "verified-debut",
+    "source": "https://wsmafc.co.uk/leo-pecover-signs-for-the-seagulls-on-loan/",
+    "evidence": "Official loan club confirms three senior Bristol City substitute appearances",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "bristolcity:rhysknight",
+    "name": "Rhys Knight",
+    "club": "Bristol City",
+    "status": "verified-debut",
+    "source": "https://www.braywanderersfc.ie/news/off-the-pitch/bray-wanderers-confirms-transfer-of-rhys-knight-to-bristol-city/",
+    "evidence": "Former club confirms 46 senior Bray Wanderers appearances; first-team debut April 2024 against Finn Harps",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "burnley:ellisclark",
+    "name": "Ellis Clark",
+    "club": "Burnley",
+    "status": "verified-debut",
+    "source": "https://www.burnleyfootballclub.com/media-article/clark-joins-u21s-squad",
+    "evidence": "Club confirms senior experience on Turriff United Highland League loan; Wick Academy competitive match sheet March 1 2025 corroborates",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "cardiffcity:noahdafyddanyadike",
+    "name": "Noah Dafydd Anyadike",
+    "club": "Cardiff City",
+    "status": "verified-debut",
+    "source": "https://en.wikipedia.org/wiki/Noah_Anyadike",
+    "evidence": "Senior EFL Cup debut as centre-back against Norwich August 25 2026",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "charltonathletic:robertjuniornkeng",
+    "name": "Robert Junior Nkeng",
+    "club": "Charlton Athletic",
+    "status": "verified-debut",
+    "source": "https://www.soccerbase.com/players/player.sd?player_id=185542",
+    "evidence": "Three senior Chelmsford league appearances and two 2026/27 senior games",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "charltonathletic:joshuamichaelhebert",
+    "name": "Joshua Michael Hebert",
+    "club": "Charlton Athletic",
+    "status": "verified-debut",
+    "source": "https://www.soccerbase.com/players/player.sd?player_id=209056",
+    "evidence": "11 senior Dorking Wanderers appearances; official signing notice corroborates",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "derbycounty:raymondoffor",
+    "name": "Raymond Offor",
+    "club": "Derby County",
+    "status": "verified-debut",
+    "source": "https://www.dcfc.co.uk/teams/player/raymond-offor",
+    "evidence": "Club confirms FAI Cup first-team debut for Shelbourne in July 2025",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "middlesbrough:cruzibeh",
+    "name": "Cruz Ibeh",
+    "club": "Middlesbrough",
+    "status": "verified-debut",
+    "source": "https://www.mfc.co.uk/news/2026/january/11/cruz-ibeh-makes-senior-boro-debut/",
+    "evidence": "Official Boro confirms senior FA Cup debut January 2026",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "millwall:tristanparkes",
+    "name": "Tristan Parkes",
+    "club": "Millwall",
+    "status": "verified-debut",
+    "source": "https://southwarknews.co.uk/sport/football/millwall/millwalls-tristan-parkes-reflects-on-his-first-team-debut-and-why-ramos-is-his-footballing-idol/",
+    "evidence": "Senior debut against Newcastle United in Carabao Cup",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "millwall:reganmontyanderson",
+    "name": "Regan Monty Anderson",
+    "club": "Millwall",
+    "status": "verified-debut",
+    "source": "https://southwarknews.co.uk/sport/football/millwall/news-at-den-plus/millwall-youngsters-have-already-beaten-formidable-odds-they-should-lean-on-lovelace-and-esse-for-what-comes-next/",
+    "evidence": "Senior Millwall EFL Cup debut against Newcastle in September 2026",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "portsmouth:michaelani",
+    "name": "Michael Ani",
+    "club": "Portsmouth",
+    "status": "verified-debut",
+    "source": "https://havantandwaterloovillefc.co.uk/thankyou-michael-ani/",
+    "evidence": "Official club confirms senior FA Trophy debut for Havant & Waterlooville vs Taunton Town",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "portsmouth:nathanielchioma",
+    "name": "Nathaniel Chioma",
+    "club": "Portsmouth",
+    "status": "verified-debut",
+    "source": "https://havantandwaterloovillefc.co.uk/nathaniel-chioma-signs-loan/",
+    "evidence": "Official club confirms Poole Town senior league debut goal and five matches",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "portsmouth:brandonpeterdowney",
+    "name": "Brandon Peter Downey",
+    "club": "Portsmouth",
+    "status": "verified-debut",
+    "source": "https://www.portsmouth.co.uk/sport/football/portsmouth-fc/portsmouth-fc-news-transfers-brandon-downey-championship-5305684",
+    "evidence": "12 senior competitive appearances for Northern Irish Premiership side Crusaders",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "prestonnorthend:nathansnowball",
+    "name": "Nathan Snowball",
+    "club": "Preston North End",
+    "status": "verified-debut",
+    "source": "https://www.pnefc.net/news/2025/august/21/nathan-snowball-and-olly-tonkin-sign/",
+    "evidence": "Senior Morecambe EFL Trophy debut in November 2024; senior Morpeth Town loan",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "prestonnorthend:theocarrol",
+    "name": "Theo Carrol",
+    "club": "Preston North End",
+    "status": "verified-debut",
+    "source": "https://www.pnefc.net/news/2026/may/08/loan-watch---2025-26-round-up/",
+    "evidence": "Official loan review confirms one competitive senior Curzon Ashton game; spelling Carroll",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "queensparkrangers:coryadjeteybrew",
+    "name": "Cory Adjetey-Brew",
+    "club": "Queens Park Rangers",
+    "status": "verified-debut",
+    "source": "https://worthingfc.com/2026/10/reds-agree-adjetey-brew-loan-extension/",
+    "evidence": "Official club confirms started all 13 senior Worthing league games before October 2026 loan extension",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "stokecity:laurencegiani",
+    "name": "Laurence Giani",
+    "club": "Stoke City",
+    "status": "verified-debut",
+    "source": "https://theanalyst.com/players/1229/laurence-giani/stats",
+    "evidence": "81 minutes as starter in senior Carabao Cup vs Hull City August 25 2026",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "watford:tomiwaakinyimika",
+    "name": "Tomiwa Akinyimika",
+    "club": "Watford",
+    "status": "verified-debut",
+    "source": "https://www.watfordfc.com/news/2026/november/07/academy-two-loan-deals-agreed/",
+    "evidence": "Official first-team Carabao Cup debut vs Peterborough August 2026",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "watford:raphaellondon",
+    "name": "Raphael London",
+    "club": "Watford",
+    "status": "verified-debut",
+    "source": "https://www.wfc.net/Reports/Academy_Players.php",
+    "evidence": "First-team match archive records senior debut August 25 2026 and one start",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "portsmouth:chineduagu",
+    "name": "Chinedu Agu",
+    "club": "Portsmouth",
+    "status": "verified-debut",
+    "source": "https://btfc.co.uk/updates/match-report-malvern-home/",
+    "evidence": "Club match report confirms Southern League Premier South debut for Basingstoke Town on October 10 2026",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "westbromwichalbion:bencisse",
+    "name": "Ben Cisse",
+    "club": "West Bromwich Albion",
+    "status": "verified-debut",
+    "source": "https://www.aylesburyunitedarchive.com/appearances/alvechurch/202425",
+    "evidence": "Three senior league starts for Alvechurch during 2024/25 loan",
+    "verifiedAsOf": "2026-12-26"
   }
 ]
