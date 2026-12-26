@@ -1,10 +1,10 @@
 # P2C3 senior debut investigation — continuation checkpoint
 
 As of the same 2026-12-26 baseline: originally 3,733 eligible, 362 pending.
-94 additional competitive senior appearance verifications, 3,827 eligible,
-268 pending. All 142 opening clubs have at least eleven eligible real players
+147 additional competitive senior appearance verifications, 3,880 eligible,
+215 pending. All 142 opening clubs have at least eleven eligible real players
 and at least two verified goalkeepers. Candidate ratings remain unchanged.
-Do not publish: the remaining 268 include genuine pre-debut prospects,
+Do not publish: the remaining 215 include genuine pre-debut prospects,
 incomplete history and identity corrections, and P2D runtime integration
 has not yet occurred.
 
@@ -22,7 +22,7 @@ has not yet occurred.
   approved ratings. Existing saves and main untouched.
 
 ## Resume
-See `admissions.tsv` (the incremental 94), `identity-exceptions.json` and
+See `admissions.tsv` (the incremental 147), `identity-exceptions.json` and
 `reviewed-without-positive-proof.json`. The parent directory's
 `reviewed-debuts.json`, `senior-debut-eligibility.json`, and
 `senior-debut-summary.json` incorporate the updated review. The private
