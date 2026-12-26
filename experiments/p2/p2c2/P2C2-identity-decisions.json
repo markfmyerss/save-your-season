@@ -250,17 +250,18 @@
     "name": "Hugo López",
     "oldBirth": "2009-04-03",
     "oldPosition": "MID",
-    "status": "hold",
+    "status": "excluded",
     "birth": null,
     "position": null,
     "sources": [
       "https://rccelta.es/en/fundacion/actualidad/celta-fortunas-squad-numbers-for-the-2026-27-season/",
       "https://www.sofascore.com/football/player/hugo-lopez/2711311"
     ],
-    "note": "Club confirms name but exact DOB not corroborated; reject apparent 2007 namesake and keep identity hold.",
+    "note": "User directed exclusion from the opening senior-player pool because he has not made a senior appearance and regularly plays for the U19 team. Keep the original record in the frozen source/audit trail, never import the conflicting namesake, and omit this exact key from new careers only; existing saves remain untouched.",
     "reviewedAsOf": "2026-12-26",
     "candidateEspnId": null,
-    "priorArchiveBirth": null
+    "priorArchiveBirth": null,
+    "decisionAuthority": "user"
   },
   {
     "key": "norwichcity:papediallo",
@@ -449,17 +450,18 @@
     "name": "Daniel Jebbison",
     "oldBirth": "2003-07-11",
     "oldPosition": "FWD",
-    "status": "hold",
-    "birth": null,
-    "position": null,
+    "status": "reconciled",
+    "birth": "2003-08-13",
+    "position": "FWD",
     "sources": [
       "https://canadasoccer.com/profile/57099/daniel-jebbison/?camp=1930",
       "https://www.soccerbase.com/players/player.sd?player_id=137139"
     ],
-    "note": "Canada federation 11 July and archive/Soccerbase 13 August conflict; same age but preserve explicit hold pending primary reconciliation.",
+    "note": "User explicitly selected 13 August 2003, matching the archived DOB and Soccerbase; Canada Soccer lists 11 July. Preserve the original person key, retain eligible current evidence and do not reconstruct missing archive evidence.",
     "reviewedAsOf": "2026-12-26",
     "candidateEspnId": null,
-    "priorArchiveBirth": "2003-08-13"
+    "priorArchiveBirth": "2003-08-13",
+    "decisionAuthority": "user"
   },
   {
     "key": "valenciacf:aaronmayol",
