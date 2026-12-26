@@ -4,7 +4,10 @@ const [beforeFile,afterFile,anchorsFile,decisionsFile,sensitivityFile,outputPref
 const read=f=>JSON.parse(fs.readFileSync(f,'utf8'));
 const before=read(beforeFile),after=read(afterFile),anchors=read(anchorsFile),decisions=read(decisionsFile),sensitivity=read(sensitivityFile);
 const old=new Map(before.rows.map(r=>[r.key,r])),a=new Map(anchors.map(r=>[r.key,r])),d=new Map(decisions.map(r=>[r.key,r]));
-assert.equal(old.size,4096);assert.equal(after.rows.length,4096);
+const excluded=decisions.filter(d=>d.status==='excluded'),excludedKeys=new Set(excluded.map(d=>d.key));
+assert.equal(old.size,4096);assert.equal(after.rows.length,old.size-excluded.length);
+assert.deepEqual([...excludedKeys].sort(),(after.meta.excludedOpeningPlayers??[]).map(d=>d.key).sort());
+for(const x of excluded){assert.equal(x.decisionAuthority,'user');assert.ok(old.has(x.key));assert.ok(!after.rows.some(r=>r.key===x.key));}
 for(const r of after.rows){const prev=old.get(r.key);assert.ok(prev);if(prev.anchorReason){assert.equal(r.overall,prev.overall,'prior editorial rating changed '+r.key);assert.ok(r.anchorReason);}}
 assert.equal(after.rows.find(r=>r.key==='manchestercity:elliotanderson').overall,87);
 assert.equal(after.summary.top.filter(r=>!r.anchorReason).length,0);
@@ -30,14 +33,14 @@ const regular=after.rows.filter(r=>!r.releaseHold&&r.normalizedEur===null&&!r.an
 const keepers=after.rows.filter(r=>r.position==='GK');
 const large=after.rows.filter(r=>r.delta<=-10);
 const results={meta:after.meta,total:after.summary.total,leagues:after.summary.leagues,positions:after.summary.positions,clubProbes:after.summary.clubs.map(({topXI,...r})=>r),top:after.summary.top,contextChecks:after.summary.contextChecks,pricedChecks:after.summary.pricedChecks,sensitivity:sensitivity.total,
- identity:{originalHolds:count(before.rows,r=>r.releaseHold),remainingHolds:count(after.rows,r=>r.releaseHold),correctedPositionCount:count(decisions,d=>d.status==='reconciled'&&d.oldPosition!==d.position),originalXIWithHold:count(before.summary.clubs,r=>r.xiHolds>0),newXIWithHold:count(after.summary.clubs,r=>r.xiHolds>0),remaining:after.summary.identityHolds},
+ identity:{originalHolds:count(before.rows,r=>r.releaseHold),remainingHolds:count(after.rows,r=>r.releaseHold),correctedPositionCount:count(decisions,d=>d.status==='reconciled'&&d.oldPosition!==d.position),originalXIWithHold:count(before.summary.clubs,r=>r.xiHolds>0),newXIWithHold:count(after.summary.clubs,r=>r.xiHolds>0),remaining:after.summary.identityHolds,...(excluded.length?{excludedOpeningPlayers:after.meta.excludedOpeningPlayers}:{})},
  changed:count(after.rows,r=>r.overall!==old.get(r.key).overall),priorAnchorsPreserved:count(before.rows,r=>!!r.anchorReason),newAnchors:anchors.length-count(before.rows,r=>!!r.anchorReason),
  review:{rows:rows.length,byCategory:group(rows,'category'),priorLargeDrops:count(rows,r=>r.priorLargeDrop),remainingLargeDrops:large.length,remainingU21:count(large,r=>(r.age??99)<=21),remainingGK:count(large,r=>r.position==='GK'),remainingStrongParticipation:count(large,r=>r.participationConfidence>=.35),regularWithoutPrice:regular.length,regularLeagues:group(regular,'league'),regularBands:group(regular,'overall'),keeperCount:keepers.length,keeperLowPriceRuleCount:count(keepers,r=>r.review.some(x=>x.includes('adult GK low fee'))),keeperRegularWithoutPrice:count(regular,r=>r.position==='GK')},
  selected:after.rows.filter(r=>d.has(r.key)||a.get(r.key)?.sources?.length||r.position==='GK'&&r.overall!==old.get(r.key).overall).map(r=>({name:r.name,club:r.club,key:r.key,position:r.position,old:r.old,p2c:old.get(r.key).overall,p2c2:r.overall,releaseHold:r.releaseHold,reason:r.anchorReason,review:r.review})),
 };
 assert.equal(results.review.priorLargeDrops,107);
 assert.equal(results.review.remainingLargeDrops,92);
-assert.equal(results.identity.remainingHolds,2);
+assert.equal(results.identity.remainingHolds,count(decisions,d=>d.status==='hold'));
 assert.equal(results.priorAnchorsPreserved,100);
 const columns=Object.keys(rows[0]);const esc=x=>'"'+String(x??'').replaceAll('"','""')+'"';
 fs.writeFileSync(outputPrefix+'.csv',[columns.map(esc).join(','),...rows.map(r=>columns.map(k=>esc(r[k])).join(','))].join('\n')+'\n');
