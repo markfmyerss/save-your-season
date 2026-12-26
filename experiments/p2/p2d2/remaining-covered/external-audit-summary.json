@@ -1,0 +1,320 @@
+{
+  "asOf": "2026-12-26",
+  "rawRows": 240,
+  "clubs": 41,
+  "archiveConfirmed": 28,
+  "UEFAVerifiedFinals": 324,
+  "UEFAReports": 324,
+  "newUEFAProofs": 3,
+  "domesticCupFinals": 162,
+  "domesticCupReports": 20,
+  "newCupProofs": 0,
+  "newPositiveProofs": 3,
+  "positiveCombined": 31,
+  "unverified": 209,
+  "clubsBelow11Or2GK": 41,
+  "bySource": {
+    "domestic-cup-fallback": {
+      "rows": 4,
+      "archiveConfirmed": 1,
+      "additionalGoalProof": 0,
+      "unverified": 3
+    },
+    "european-fallback": {
+      "rows": 236,
+      "archiveConfirmed": 27,
+      "additionalGoalProof": 3,
+      "unverified": 206
+    }
+  },
+  "coverage": [
+    {
+      "club": "Preston North End",
+      "source": "domestic-cup-fallback",
+      "rows": 1,
+      "confirmed": 1,
+      "keepers": 0
+    },
+    {
+      "club": "Derby County",
+      "source": "domestic-cup-fallback",
+      "rows": 2,
+      "confirmed": 0,
+      "keepers": 0
+    },
+    {
+      "club": "Bolton Wanderers",
+      "source": "domestic-cup-fallback",
+      "rows": 1,
+      "confirmed": 0,
+      "keepers": 0
+    },
+    {
+      "club": "SC Freiburg",
+      "source": "european-fallback",
+      "rows": 1,
+      "confirmed": 0,
+      "keepers": 0
+    },
+    {
+      "club": "Atalanta BC",
+      "source": "european-fallback",
+      "rows": 14,
+      "confirmed": 3,
+      "keepers": 1
+    },
+    {
+      "club": "Brighton & Hove Albion",
+      "source": "european-fallback",
+      "rows": 2,
+      "confirmed": 0,
+      "keepers": 0
+    },
+    {
+      "club": "Getafe CF",
+      "source": "european-fallback",
+      "rows": 14,
+      "confirmed": 1,
+      "keepers": 0
+    },
+    {
+      "club": "AS Monaco",
+      "source": "european-fallback",
+      "rows": 6,
+      "confirmed": 2,
+      "keepers": 0
+    },
+    {
+      "club": "Real Sociedad",
+      "source": "european-fallback",
+      "rows": 1,
+      "confirmed": 0,
+      "keepers": 0
+    },
+    {
+      "club": "AFC Bournemouth",
+      "source": "european-fallback",
+      "rows": 4,
+      "confirmed": 0,
+      "keepers": 0
+    },
+    {
+      "club": "Crystal Palace",
+      "source": "european-fallback",
+      "rows": 6,
+      "confirmed": 1,
+      "keepers": 0
+    },
+    {
+      "club": "Juventus FC",
+      "source": "european-fallback",
+      "rows": 9,
+      "confirmed": 0,
+      "keepers": 0
+    },
+    {
+      "club": "TSG 1899 Hoffenheim",
+      "source": "european-fallback",
+      "rows": 8,
+      "confirmed": 1,
+      "keepers": 0
+    },
+    {
+      "club": "Olympique Marseille",
+      "source": "european-fallback",
+      "rows": 9,
+      "confirmed": 1,
+      "keepers": 0
+    },
+    {
+      "club": "Sunderland",
+      "source": "european-fallback",
+      "rows": 4,
+      "confirmed": 0,
+      "keepers": 0
+    },
+    {
+      "club": "Stade Rennais FC",
+      "source": "european-fallback",
+      "rows": 3,
+      "confirmed": 0,
+      "keepers": 0
+    },
+    {
+      "club": "Olympique Lyon",
+      "source": "european-fallback",
+      "rows": 7,
+      "confirmed": 1,
+      "keepers": 0
+    },
+    {
+      "club": "Bayer 04 Leverkusen",
+      "source": "european-fallback",
+      "rows": 4,
+      "confirmed": 0,
+      "keepers": 0
+    },
+    {
+      "club": "AC Milan",
+      "source": "european-fallback",
+      "rows": 9,
+      "confirmed": 1,
+      "keepers": 0
+    },
+    {
+      "club": "Celta de Vigo",
+      "source": "european-fallback",
+      "rows": 3,
+      "confirmed": 0,
+      "keepers": 0
+    },
+    {
+      "club": "RC Lens",
+      "source": "european-fallback",
+      "rows": 2,
+      "confirmed": 1,
+      "keepers": 0
+    },
+    {
+      "club": "Manchester United",
+      "source": "european-fallback",
+      "rows": 1,
+      "confirmed": 0,
+      "keepers": 0
+    },
+    {
+      "club": "Como 1907",
+      "source": "european-fallback",
+      "rows": 8,
+      "confirmed": 1,
+      "keepers": 0
+    },
+    {
+      "club": "RB Leipzig",
+      "source": "european-fallback",
+      "rows": 1,
+      "confirmed": 0,
+      "keepers": 0
+    },
+    {
+      "club": "AS Roma",
+      "source": "european-fallback",
+      "rows": 5,
+      "confirmed": 0,
+      "keepers": 0
+    },
+    {
+      "club": "FC Bayern Munich",
+      "source": "european-fallback",
+      "rows": 8,
+      "confirmed": 2,
+      "keepers": 0
+    },
+    {
+      "club": "Paris Saint-Germain",
+      "source": "european-fallback",
+      "rows": 3,
+      "confirmed": 0,
+      "keepers": 0
+    },
+    {
+      "club": "Liverpool",
+      "source": "european-fallback",
+      "rows": 2,
+      "confirmed": 0,
+      "keepers": 0
+    },
+    {
+      "club": "SSC Napoli",
+      "source": "european-fallback",
+      "rows": 6,
+      "confirmed": 0,
+      "keepers": 0
+    },
+    {
+      "club": "Atlético de Madrid",
+      "source": "european-fallback",
+      "rows": 6,
+      "confirmed": 2,
+      "keepers": 0
+    },
+    {
+      "club": "Arsenal",
+      "source": "european-fallback",
+      "rows": 8,
+      "confirmed": 1,
+      "keepers": 0
+    },
+    {
+      "club": "FC Barcelona",
+      "source": "european-fallback",
+      "rows": 8,
+      "confirmed": 0,
+      "keepers": 0
+    },
+    {
+      "club": "Inter Milan",
+      "source": "european-fallback",
+      "rows": 9,
+      "confirmed": 4,
+      "keepers": 0
+    },
+    {
+      "club": "VfB Stuttgart",
+      "source": "european-fallback",
+      "rows": 28,
+      "confirmed": 4,
+      "keepers": 0
+    },
+    {
+      "club": "Real Madrid",
+      "source": "european-fallback",
+      "rows": 10,
+      "confirmed": 2,
+      "keepers": 0
+    },
+    {
+      "club": "Manchester City",
+      "source": "european-fallback",
+      "rows": 2,
+      "confirmed": 0,
+      "keepers": 0
+    },
+    {
+      "club": "Villarreal CF",
+      "source": "european-fallback",
+      "rows": 8,
+      "confirmed": 1,
+      "keepers": 1
+    },
+    {
+      "club": "Real Betis Balompié",
+      "source": "european-fallback",
+      "rows": 9,
+      "confirmed": 1,
+      "keepers": 0
+    },
+    {
+      "club": "LOSC Lille",
+      "source": "european-fallback",
+      "rows": 4,
+      "confirmed": 0,
+      "keepers": 0
+    },
+    {
+      "club": "Aston Villa",
+      "source": "european-fallback",
+      "rows": 1,
+      "confirmed": 0,
+      "keepers": 0
+    },
+    {
+      "club": "Borussia Dortmund",
+      "source": "european-fallback",
+      "rows": 3,
+      "confirmed": 0,
+      "keepers": 0
+    }
+  ],
+  "note": "Positive data only. The unresolved rows are not confirmed pre-debut; eligibility gate not ready for outside clubs."
+}
