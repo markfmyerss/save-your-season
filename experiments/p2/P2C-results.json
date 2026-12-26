@@ -5,7 +5,7 @@
     "inputs": {
       "evidence": "b888827630ffe5a9e60500b368cf09d2ed1ecf8a734b4a2f233415ec0b503f3b",
       "baseline": "11e574dfe62c51a66f62410e5c0313c62b841cf42b15810bf53358a52f226fd7",
-      "anchors": "e7b484b0f5338db89a878e2a0b3366f7c12a1e842092c910f4d226a384500216"
+      "anchors": "cd7dfe56759e70510a5c920ac1f32dd463ec43d8d338e4373621e94db9168223"
     },
     "scope": "offline 4096-row catalogue, not a production rating map"
   },
@@ -25,11 +25,11 @@
       },
       "86–88": {
         "old": 46,
-        "candidate": 29
+        "candidate": 30
       },
       "83–85": {
         "old": 93,
-        "candidate": 75
+        "candidate": 74
       },
       "80–82": {
         "old": 185,
@@ -57,8 +57,8 @@
       }
     },
     "worldClassOld": 72,
-    "worldClassCandidate": 44,
-    "down5": 433,
+    "worldClassCandidate": 45,
+    "down5": 432,
     "up5": 210,
     "down10": 107,
     "up10": 0,
@@ -87,11 +87,11 @@
         },
         "86–88": {
           "old": 27,
-          "candidate": 15
+          "candidate": 16
         },
         "83–85": {
           "old": 49,
-          "candidate": 44
+          "candidate": 43
         },
         "80–82": {
           "old": 102,
@@ -119,8 +119,8 @@
         }
       },
       "worldClassOld": 40,
-      "worldClassCandidate": 19,
-      "down5": 56,
+      "worldClassCandidate": 20,
+      "down5": 55,
       "up5": 126,
       "down10": 8,
       "up10": 0,
@@ -638,11 +638,11 @@
         },
         "86–88": {
           "old": 11,
-          "candidate": 10
+          "candidate": 11
         },
         "83–85": {
           "old": 31,
-          "candidate": 27
+          "candidate": 26
         },
         "80–82": {
           "old": 51,
@@ -670,8 +670,8 @@
         }
       },
       "worldClassOld": 22,
-      "worldClassCandidate": 16,
-      "down5": 108,
+      "worldClassCandidate": 17,
+      "down5": 107,
       "up5": 67,
       "down10": 31,
       "up10": 0,
@@ -1006,6 +1006,16 @@
       "overall": 87,
       "proxy": 85,
       "anchorReason": "World-class midfield benchmark independent of his current team.",
+      "releaseHold": false
+    },
+    {
+      "name": "Elliot Anderson",
+      "club": "Manchester City",
+      "position": "MID",
+      "old": 91,
+      "overall": 87,
+      "proxy": 86,
+      "anchorReason": "User-approved 87 OVR: elite current midfield ability, backed by substantial senior participation; not a club or resale-value boost.",
       "releaseHold": false
     },
     {
@@ -1348,9 +1358,9 @@
       "club": "Manchester City",
       "league": "premier-league",
       "meanOld": 82.48,
-      "meanCandidate": 79.78,
+      "meanCandidate": 79.93,
       "xiOld": 88.45,
-      "xiCandidate": 85.45,
+      "xiCandidate": 85.73,
       "xiCount": 11,
       "identityHolds": 2,
       "xiHolds": 1
@@ -2796,11 +2806,11 @@
       "position": "MID",
       "old": 91,
       "p2a": 85,
-      "overall": 83,
+      "overall": 87,
       "confidence": "editorial-review",
       "releaseHold": false,
       "priceConflict": false,
-      "anchorReason": "Excellent senior midfielder with upside; separate current quality from large valuation."
+      "anchorReason": "User-approved 87 OVR: elite current midfield ability, backed by substantial senior participation; not a club or resale-value boost."
     },
     {
       "name": "Gianluigi Donnarumma",
