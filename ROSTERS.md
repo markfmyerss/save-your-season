@@ -181,3 +181,21 @@ The La Liga live-start workflow checks for fixture and result changes hourly.
 New saves use the latest published snapshot. Existing saves keep their
 starting data, with the usual exception for late confirmations of a fixture
 that was moved and is still waiting to play.
+
+### End-of-matchweek senior-debut eligibility (opening-ratings preview)
+
+Keep pre-debut real players in source files only. The opening roster,
+CPU and transfer-market pools admit them after a verified competitive
+senior club appearance, including senior loans and senior-pyramid reserve
+teams. Youth games, friendlies, unused substitutes and registrations do
+not count. Existing players without enough historical proof require review
+rather than assuming they have never debuted. Existing saves remain intact.
+
+At every end-of-matchweek roster audit, check official completed match
+reports for newly debuted players, verify identities and fixture evidence,
+add newly eligible players through the normal rating and profile process,
+rebuild the eligibility registry and check all opening pools and squad
+coverage. Record additions and evidence in the changelog. The full
+[debut audit checklist and release gate](experiments/p2/debut-eligibility/MATCHWEEK-DEBUT-AUDIT.md)
+defines the P2C3 policy and P2D integration requirements. Do not publish
+the experimental gate before the coverage review and runtime tests.
