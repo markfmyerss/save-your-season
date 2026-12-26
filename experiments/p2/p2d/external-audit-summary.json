@@ -1,0 +1,1397 @@
+{
+  "asOf": "2026-12-26",
+  "rawRows": 5888,
+  "clubs": 194,
+  "archiveConfirmed": 1680,
+  "UEFAVerifiedFinals": 324,
+  "UEFAReports": 324,
+  "newUEFAProofs": 166,
+  "domesticCupFinals": 162,
+  "domesticCupReports": 20,
+  "newCupProofs": 10,
+  "newPositiveProofs": 176,
+  "positiveCombined": 1856,
+  "unverified": 4032,
+  "clubsBelow11Or2GK": 150,
+  "bySource": {
+    "boundary": {
+      "rows": 57,
+      "archiveConfirmed": 14,
+      "additionalGoalProof": 2,
+      "unverified": 41
+    },
+    "european-fallback": {
+      "rows": 2307,
+      "archiveConfirmed": 1224,
+      "additionalGoalProof": 166,
+      "unverified": 917
+    },
+    "domestic-cup-fallback": {
+      "rows": 3524,
+      "archiveConfirmed": 442,
+      "additionalGoalProof": 8,
+      "unverified": 3074
+    }
+  },
+  "coverage": [
+    {
+      "club": "Real Zaragoza",
+      "source": "boundary",
+      "rows": 30,
+      "confirmed": 7,
+      "keepers": 0
+    },
+    {
+      "club": "FC Cartagena",
+      "source": "boundary",
+      "rows": 27,
+      "confirmed": 9,
+      "keepers": 0
+    },
+    {
+      "club": "AEK Athens",
+      "source": "european-fallback",
+      "rows": 32,
+      "confirmed": 26,
+      "keepers": 2
+    },
+    {
+      "club": "LASK Linz",
+      "source": "european-fallback",
+      "rows": 30,
+      "confirmed": 16,
+      "keepers": 0
+    },
+    {
+      "club": "Club Brugge",
+      "source": "european-fallback",
+      "rows": 33,
+      "confirmed": 23,
+      "keepers": 2
+    },
+    {
+      "club": "FC Porto",
+      "source": "european-fallback",
+      "rows": 35,
+      "confirmed": 28,
+      "keepers": 4
+    },
+    {
+      "club": "Feyenoord Rotterdam",
+      "source": "european-fallback",
+      "rows": 33,
+      "confirmed": 25,
+      "keepers": 2
+    },
+    {
+      "club": "Viking FK",
+      "source": "european-fallback",
+      "rows": 39,
+      "confirmed": 23,
+      "keepers": 2
+    },
+    {
+      "club": "Galatasaray",
+      "source": "european-fallback",
+      "rows": 34,
+      "confirmed": 29,
+      "keepers": 3
+    },
+    {
+      "club": "Slovan Bratislava",
+      "source": "european-fallback",
+      "rows": 38,
+      "confirmed": 14,
+      "keepers": 1
+    },
+    {
+      "club": "Sporting CP",
+      "source": "european-fallback",
+      "rows": 36,
+      "confirmed": 31,
+      "keepers": 2
+    },
+    {
+      "club": "Fenerbahce",
+      "source": "european-fallback",
+      "rows": 28,
+      "confirmed": 23,
+      "keepers": 3
+    },
+    {
+      "club": "Shakhtar Donetsk",
+      "source": "european-fallback",
+      "rows": 33,
+      "confirmed": 22,
+      "keepers": 2
+    },
+    {
+      "club": "Bodo/Glimt",
+      "source": "european-fallback",
+      "rows": 36,
+      "confirmed": 18,
+      "keepers": 0
+    },
+    {
+      "club": "PSV Eindhoven",
+      "source": "european-fallback",
+      "rows": 31,
+      "confirmed": 26,
+      "keepers": 2
+    },
+    {
+      "club": "Sabah FK",
+      "source": "european-fallback",
+      "rows": 32,
+      "confirmed": 21,
+      "keepers": 1
+    },
+    {
+      "club": "Slavia Prague",
+      "source": "european-fallback",
+      "rows": 38,
+      "confirmed": 23,
+      "keepers": 2
+    },
+    {
+      "club": "Ararat-Armenia",
+      "source": "european-fallback",
+      "rows": 34,
+      "confirmed": 16,
+      "keepers": 0
+    },
+    {
+      "club": "Sparta Prague",
+      "source": "european-fallback",
+      "rows": 34,
+      "confirmed": 23,
+      "keepers": 1
+    },
+    {
+      "club": "Omonia Nicosia",
+      "source": "european-fallback",
+      "rows": 35,
+      "confirmed": 20,
+      "keepers": 2
+    },
+    {
+      "club": "Anderlecht",
+      "source": "european-fallback",
+      "rows": 33,
+      "confirmed": 24,
+      "keepers": 2
+    },
+    {
+      "club": "NK Celje",
+      "source": "european-fallback",
+      "rows": 30,
+      "confirmed": 16,
+      "keepers": 2
+    },
+    {
+      "club": "Benfica",
+      "source": "european-fallback",
+      "rows": 32,
+      "confirmed": 26,
+      "keepers": 2
+    },
+    {
+      "club": "Jagiellonia Bialystok",
+      "source": "european-fallback",
+      "rows": 37,
+      "confirmed": 23,
+      "keepers": 1
+    },
+    {
+      "club": "Hapoel Be'er",
+      "source": "european-fallback",
+      "rows": 35,
+      "confirmed": 13,
+      "keepers": 1
+    },
+    {
+      "club": "SK Sturm Graz",
+      "source": "european-fallback",
+      "rows": 35,
+      "confirmed": 18,
+      "keepers": 0
+    },
+    {
+      "club": "Dinamo Zagreb",
+      "source": "european-fallback",
+      "rows": 39,
+      "confirmed": 28,
+      "keepers": 4
+    },
+    {
+      "club": "Olympiacos",
+      "source": "european-fallback",
+      "rows": 36,
+      "confirmed": 25,
+      "keepers": 2
+    },
+    {
+      "club": "AZ Alkmaar",
+      "source": "european-fallback",
+      "rows": 35,
+      "confirmed": 29,
+      "keepers": 4
+    },
+    {
+      "club": "RB Salzburg",
+      "source": "european-fallback",
+      "rows": 34,
+      "confirmed": 24,
+      "keepers": 2
+    },
+    {
+      "club": "Levski Sofia",
+      "source": "european-fallback",
+      "rows": 29,
+      "confirmed": 15,
+      "keepers": 1
+    },
+    {
+      "club": "Besiktas",
+      "source": "european-fallback",
+      "rows": 30,
+      "confirmed": 25,
+      "keepers": 2
+    },
+    {
+      "club": "OFI Crete",
+      "source": "european-fallback",
+      "rows": 37,
+      "confirmed": 20,
+      "keepers": 2
+    },
+    {
+      "club": "Celtic",
+      "source": "european-fallback",
+      "rows": 33,
+      "confirmed": 28,
+      "keepers": 3
+    },
+    {
+      "club": "NEC Nijmegen",
+      "source": "european-fallback",
+      "rows": 30,
+      "confirmed": 24,
+      "keepers": 2
+    },
+    {
+      "club": "Ferencvaros",
+      "source": "european-fallback",
+      "rows": 35,
+      "confirmed": 18,
+      "keepers": 1
+    },
+    {
+      "club": "Lech Poznan",
+      "source": "european-fallback",
+      "rows": 32,
+      "confirmed": 19,
+      "keepers": 2
+    },
+    {
+      "club": "Lillestrom",
+      "source": "european-fallback",
+      "rows": 30,
+      "confirmed": 11,
+      "keepers": 1
+    },
+    {
+      "club": "Torreense",
+      "source": "european-fallback",
+      "rows": 43,
+      "confirmed": 20,
+      "keepers": 2
+    },
+    {
+      "club": "Viktoria Plzen",
+      "source": "european-fallback",
+      "rows": 28,
+      "confirmed": 23,
+      "keepers": 2
+    },
+    {
+      "club": "Union St.-Gilloise",
+      "source": "european-fallback",
+      "rows": 31,
+      "confirmed": 22,
+      "keepers": 2
+    },
+    {
+      "club": "FC Lugano",
+      "source": "european-fallback",
+      "rows": 32,
+      "confirmed": 18,
+      "keepers": 0
+    },
+    {
+      "club": "CSKA Sofia",
+      "source": "european-fallback",
+      "rows": 28,
+      "confirmed": 13,
+      "keepers": 0
+    },
+    {
+      "club": "Egnatia",
+      "source": "european-fallback",
+      "rows": 28,
+      "confirmed": 12,
+      "keepers": 1
+    },
+    {
+      "club": "FC Midtjylland",
+      "source": "european-fallback",
+      "rows": 31,
+      "confirmed": 21,
+      "keepers": 3
+    },
+    {
+      "club": "KAA Gent",
+      "source": "european-fallback",
+      "rows": 35,
+      "confirmed": 21,
+      "keepers": 1
+    },
+    {
+      "club": "AGF",
+      "source": "european-fallback",
+      "rows": 33,
+      "confirmed": 23,
+      "keepers": 1
+    },
+    {
+      "club": "Red Star Belgrade",
+      "source": "european-fallback",
+      "rows": 30,
+      "confirmed": 22,
+      "keepers": 2
+    },
+    {
+      "club": "Ajax Amsterdam",
+      "source": "european-fallback",
+      "rows": 34,
+      "confirmed": 30,
+      "keepers": 2
+    },
+    {
+      "club": "Hajduk Split",
+      "source": "european-fallback",
+      "rows": 33,
+      "confirmed": 19,
+      "keepers": 1
+    },
+    {
+      "club": "Inter D'Escaldes",
+      "source": "european-fallback",
+      "rows": 30,
+      "confirmed": 7,
+      "keepers": 0
+    },
+    {
+      "club": "Mjällby AIF",
+      "source": "european-fallback",
+      "rows": 34,
+      "confirmed": 11,
+      "keepers": 0
+    },
+    {
+      "club": "KuPS Kuopio",
+      "source": "european-fallback",
+      "rows": 33,
+      "confirmed": 7,
+      "keepers": 0
+    },
+    {
+      "club": "Panathinaikos",
+      "source": "european-fallback",
+      "rows": 36,
+      "confirmed": 30,
+      "keepers": 3
+    },
+    {
+      "club": "Trabzonspor",
+      "source": "european-fallback",
+      "rows": 43,
+      "confirmed": 27,
+      "keepers": 3
+    },
+    {
+      "club": "Borac Banja Luka",
+      "source": "european-fallback",
+      "rows": 30,
+      "confirmed": 9,
+      "keepers": 1
+    },
+    {
+      "club": "Kairat Almaty",
+      "source": "european-fallback",
+      "rows": 27,
+      "confirmed": 10,
+      "keepers": 1
+    },
+    {
+      "club": "Universitatea Craiova",
+      "source": "european-fallback",
+      "rows": 28,
+      "confirmed": 18,
+      "keepers": 3
+    },
+    {
+      "club": "Riga FC",
+      "source": "european-fallback",
+      "rows": 41,
+      "confirmed": 17,
+      "keepers": 2
+    },
+    {
+      "club": "Pafos",
+      "source": "european-fallback",
+      "rows": 35,
+      "confirmed": 21,
+      "keepers": 2
+    },
+    {
+      "club": "F.C. København",
+      "source": "european-fallback",
+      "rows": 30,
+      "confirmed": 19,
+      "keepers": 1
+    },
+    {
+      "club": "Kauno Zalgiris",
+      "source": "european-fallback",
+      "rows": 30,
+      "confirmed": 12,
+      "keepers": 1
+    },
+    {
+      "club": "FC Thun",
+      "source": "european-fallback",
+      "rows": 32,
+      "confirmed": 10,
+      "keepers": 0
+    },
+    {
+      "club": "FC Nordsjælland",
+      "source": "european-fallback",
+      "rows": 31,
+      "confirmed": 22,
+      "keepers": 3
+    },
+    {
+      "club": "Braga",
+      "source": "european-fallback",
+      "rows": 31,
+      "confirmed": 26,
+      "keepers": 3
+    },
+    {
+      "club": "Heart of Midlothian",
+      "source": "european-fallback",
+      "rows": 35,
+      "confirmed": 24,
+      "keepers": 3
+    },
+    {
+      "club": "FC Twente",
+      "source": "european-fallback",
+      "rows": 30,
+      "confirmed": 24,
+      "keepers": 3
+    },
+    {
+      "club": "Sint-Truidense",
+      "source": "european-fallback",
+      "rows": 27,
+      "confirmed": 18,
+      "keepers": 1
+    },
+    {
+      "club": "Jablonec",
+      "source": "european-fallback",
+      "rows": 33,
+      "confirmed": 12,
+      "keepers": 0
+    },
+    {
+      "club": "Iberia 1999",
+      "source": "european-fallback",
+      "rows": 36,
+      "confirmed": 8,
+      "keepers": 0
+    },
+    {
+      "club": "SK Brann",
+      "source": "european-fallback",
+      "rows": 31,
+      "confirmed": 12,
+      "keepers": 0
+    },
+    {
+      "club": "Lincoln Red Imps",
+      "source": "european-fallback",
+      "rows": 25,
+      "confirmed": 9,
+      "keepers": 0
+    },
+    {
+      "club": "Barnet",
+      "source": "domestic-cup-fallback",
+      "rows": 29,
+      "confirmed": 5,
+      "keepers": 1
+    },
+    {
+      "club": "Luton Town",
+      "source": "domestic-cup-fallback",
+      "rows": 33,
+      "confirmed": 14,
+      "keepers": 1
+    },
+    {
+      "club": "Shrewsbury Town",
+      "source": "domestic-cup-fallback",
+      "rows": 29,
+      "confirmed": 3,
+      "keepers": 1
+    },
+    {
+      "club": "Mansfield Town",
+      "source": "domestic-cup-fallback",
+      "rows": 30,
+      "confirmed": 11,
+      "keepers": 1
+    },
+    {
+      "club": "Leyton Orient",
+      "source": "domestic-cup-fallback",
+      "rows": 32,
+      "confirmed": 8,
+      "keepers": 1
+    },
+    {
+      "club": "York City",
+      "source": "domestic-cup-fallback",
+      "rows": 32,
+      "confirmed": 2,
+      "keepers": 0
+    },
+    {
+      "club": "Exeter City",
+      "source": "domestic-cup-fallback",
+      "rows": 31,
+      "confirmed": 7,
+      "keepers": 0
+    },
+    {
+      "club": "Reading",
+      "source": "domestic-cup-fallback",
+      "rows": 37,
+      "confirmed": 6,
+      "keepers": 1
+    },
+    {
+      "club": "Notts County",
+      "source": "domestic-cup-fallback",
+      "rows": 34,
+      "confirmed": 4,
+      "keepers": 0
+    },
+    {
+      "club": "Chesterfield",
+      "source": "domestic-cup-fallback",
+      "rows": 30,
+      "confirmed": 4,
+      "keepers": 0
+    },
+    {
+      "club": "Blackpool",
+      "source": "domestic-cup-fallback",
+      "rows": 35,
+      "confirmed": 12,
+      "keepers": 2
+    },
+    {
+      "club": "Wigan Athletic",
+      "source": "domestic-cup-fallback",
+      "rows": 34,
+      "confirmed": 12,
+      "keepers": 0
+    },
+    {
+      "club": "Leicester City",
+      "source": "domestic-cup-fallback",
+      "rows": 34,
+      "confirmed": 19,
+      "keepers": 3
+    },
+    {
+      "club": "Grimsby Town",
+      "source": "domestic-cup-fallback",
+      "rows": 43,
+      "confirmed": 4,
+      "keepers": 0
+    },
+    {
+      "club": "Bradford City",
+      "source": "domestic-cup-fallback",
+      "rows": 32,
+      "confirmed": 8,
+      "keepers": 1
+    },
+    {
+      "club": "Milton Keynes Dons",
+      "source": "domestic-cup-fallback",
+      "rows": 31,
+      "confirmed": 11,
+      "keepers": 1
+    },
+    {
+      "club": "Crewe Alexandra",
+      "source": "domestic-cup-fallback",
+      "rows": 34,
+      "confirmed": 3,
+      "keepers": 1
+    },
+    {
+      "club": "Rotherham United",
+      "source": "domestic-cup-fallback",
+      "rows": 33,
+      "confirmed": 8,
+      "keepers": 0
+    },
+    {
+      "club": "Newport County",
+      "source": "domestic-cup-fallback",
+      "rows": 31,
+      "confirmed": 3,
+      "keepers": 0
+    },
+    {
+      "club": "Barrow",
+      "source": "domestic-cup-fallback",
+      "rows": 31,
+      "confirmed": 3,
+      "keepers": 0
+    },
+    {
+      "club": "Doncaster Rovers",
+      "source": "domestic-cup-fallback",
+      "rows": 33,
+      "confirmed": 7,
+      "keepers": 0
+    },
+    {
+      "club": "Stevenage",
+      "source": "domestic-cup-fallback",
+      "rows": 29,
+      "confirmed": 9,
+      "keepers": 1
+    },
+    {
+      "club": "Rochdale",
+      "source": "domestic-cup-fallback",
+      "rows": 37,
+      "confirmed": 2,
+      "keepers": 0
+    },
+    {
+      "club": "Plymouth Argyle",
+      "source": "domestic-cup-fallback",
+      "rows": 28,
+      "confirmed": 7,
+      "keepers": 0
+    },
+    {
+      "club": "Bristol Rovers",
+      "source": "domestic-cup-fallback",
+      "rows": 30,
+      "confirmed": 8,
+      "keepers": 0
+    },
+    {
+      "club": "Oxford United",
+      "source": "domestic-cup-fallback",
+      "rows": 35,
+      "confirmed": 14,
+      "keepers": 1
+    },
+    {
+      "club": "Cheltenham Town",
+      "source": "domestic-cup-fallback",
+      "rows": 29,
+      "confirmed": 4,
+      "keepers": 0
+    },
+    {
+      "club": "Oldham Athletic",
+      "source": "domestic-cup-fallback",
+      "rows": 32,
+      "confirmed": 4,
+      "keepers": 0
+    },
+    {
+      "club": "Huddersfield Town",
+      "source": "domestic-cup-fallback",
+      "rows": 39,
+      "confirmed": 11,
+      "keepers": 2
+    },
+    {
+      "club": "Colchester United",
+      "source": "domestic-cup-fallback",
+      "rows": 32,
+      "confirmed": 4,
+      "keepers": 0
+    },
+    {
+      "club": "Swindon Town",
+      "source": "domestic-cup-fallback",
+      "rows": 35,
+      "confirmed": 5,
+      "keepers": 1
+    },
+    {
+      "club": "Peterborough United",
+      "source": "domestic-cup-fallback",
+      "rows": 35,
+      "confirmed": 6,
+      "keepers": 0
+    },
+    {
+      "club": "Wycombe Wanderers",
+      "source": "domestic-cup-fallback",
+      "rows": 35,
+      "confirmed": 13,
+      "keepers": 3
+    },
+    {
+      "club": "Port Vale",
+      "source": "domestic-cup-fallback",
+      "rows": 36,
+      "confirmed": 8,
+      "keepers": 0
+    },
+    {
+      "club": "Cambridge United",
+      "source": "domestic-cup-fallback",
+      "rows": 29,
+      "confirmed": 7,
+      "keepers": 1
+    },
+    {
+      "club": "Northampton Town",
+      "source": "domestic-cup-fallback",
+      "rows": 32,
+      "confirmed": 7,
+      "keepers": 0
+    },
+    {
+      "club": "Gillingham",
+      "source": "domestic-cup-fallback",
+      "rows": 35,
+      "confirmed": 4,
+      "keepers": 0
+    },
+    {
+      "club": "Barnsley",
+      "source": "domestic-cup-fallback",
+      "rows": 35,
+      "confirmed": 7,
+      "keepers": 1
+    },
+    {
+      "club": "Sheffield Wednesday",
+      "source": "domestic-cup-fallback",
+      "rows": 42,
+      "confirmed": 19,
+      "keepers": 2
+    },
+    {
+      "club": "Stockport County",
+      "source": "domestic-cup-fallback",
+      "rows": 36,
+      "confirmed": 6,
+      "keepers": 0
+    },
+    {
+      "club": "Walsall",
+      "source": "domestic-cup-fallback",
+      "rows": 29,
+      "confirmed": 6,
+      "keepers": 0
+    },
+    {
+      "club": "Burton Albion",
+      "source": "domestic-cup-fallback",
+      "rows": 36,
+      "confirmed": 5,
+      "keepers": 0
+    },
+    {
+      "club": "Crawley Town",
+      "source": "domestic-cup-fallback",
+      "rows": 29,
+      "confirmed": 8,
+      "keepers": 1
+    },
+    {
+      "club": "Accrington Stanley",
+      "source": "domestic-cup-fallback",
+      "rows": 27,
+      "confirmed": 5,
+      "keepers": 1
+    },
+    {
+      "club": "Bromley",
+      "source": "domestic-cup-fallback",
+      "rows": 39,
+      "confirmed": 7,
+      "keepers": 1
+    },
+    {
+      "club": "AFC Wimbledon",
+      "source": "domestic-cup-fallback",
+      "rows": 30,
+      "confirmed": 9,
+      "keepers": 1
+    },
+    {
+      "club": "Fleetwood Town",
+      "source": "domestic-cup-fallback",
+      "rows": 34,
+      "confirmed": 1,
+      "keepers": 0
+    },
+    {
+      "club": "Salford City",
+      "source": "domestic-cup-fallback",
+      "rows": 32,
+      "confirmed": 7,
+      "keepers": 1
+    },
+    {
+      "club": "Numancia",
+      "source": "domestic-cup-fallback",
+      "rows": 25,
+      "confirmed": 2,
+      "keepers": 0
+    },
+    {
+      "club": "Recreativo Huelva",
+      "source": "domestic-cup-fallback",
+      "rows": 29,
+      "confirmed": 1,
+      "keepers": 0
+    },
+    {
+      "club": "Pontevedra",
+      "source": "domestic-cup-fallback",
+      "rows": 31,
+      "confirmed": 1,
+      "keepers": 0
+    },
+    {
+      "club": "Xerez",
+      "source": "domestic-cup-fallback",
+      "rows": 25,
+      "confirmed": 3,
+      "keepers": 0
+    },
+    {
+      "club": "Conquense",
+      "source": "domestic-cup-fallback",
+      "rows": 27,
+      "confirmed": 0,
+      "keepers": 0
+    },
+    {
+      "club": "Mirandés",
+      "source": "domestic-cup-fallback",
+      "rows": 31,
+      "confirmed": 8,
+      "keepers": 1
+    },
+    {
+      "club": "Real Jaen CF",
+      "source": "domestic-cup-fallback",
+      "rows": 27,
+      "confirmed": 1,
+      "keepers": 0
+    },
+    {
+      "club": "Huesca",
+      "source": "domestic-cup-fallback",
+      "rows": 30,
+      "confirmed": 6,
+      "keepers": 0
+    },
+    {
+      "club": "Barakaldo",
+      "source": "domestic-cup-fallback",
+      "rows": 27,
+      "confirmed": 1,
+      "keepers": 0
+    },
+    {
+      "club": "Sant Andreu",
+      "source": "domestic-cup-fallback",
+      "rows": 27,
+      "confirmed": 5,
+      "keepers": 1
+    },
+    {
+      "club": "Ponferradina",
+      "source": "domestic-cup-fallback",
+      "rows": 27,
+      "confirmed": 5,
+      "keepers": 1
+    },
+    {
+      "club": "Portugalete",
+      "source": "domestic-cup-fallback",
+      "rows": 23,
+      "confirmed": 0,
+      "keepers": 0
+    },
+    {
+      "club": "Badajoz",
+      "source": "domestic-cup-fallback",
+      "rows": 29,
+      "confirmed": 2,
+      "keepers": 0
+    },
+    {
+      "club": "Gimnastica Segoviana",
+      "source": "domestic-cup-fallback",
+      "rows": 23,
+      "confirmed": 2,
+      "keepers": 1
+    },
+    {
+      "club": "Alcoyano",
+      "source": "domestic-cup-fallback",
+      "rows": 24,
+      "confirmed": 1,
+      "keepers": 0
+    },
+    {
+      "club": "Sestao",
+      "source": "domestic-cup-fallback",
+      "rows": 25,
+      "confirmed": 0,
+      "keepers": 0
+    },
+    {
+      "club": "Guijuelo",
+      "source": "domestic-cup-fallback",
+      "rows": 24,
+      "confirmed": 1,
+      "keepers": 0
+    },
+    {
+      "club": "Peña Sport",
+      "source": "domestic-cup-fallback",
+      "rows": 22,
+      "confirmed": 0,
+      "keepers": 0
+    },
+    {
+      "club": "UD Logroñés",
+      "source": "domestic-cup-fallback",
+      "rows": 30,
+      "confirmed": 4,
+      "keepers": 0
+    },
+    {
+      "club": "Real Unión Irun",
+      "source": "domestic-cup-fallback",
+      "rows": 32,
+      "confirmed": 4,
+      "keepers": 0
+    },
+    {
+      "club": "Coruxo",
+      "source": "domestic-cup-fallback",
+      "rows": 25,
+      "confirmed": 0,
+      "keepers": 0
+    },
+    {
+      "club": "Rayo Majadahonda",
+      "source": "domestic-cup-fallback",
+      "rows": 32,
+      "confirmed": 4,
+      "keepers": 1
+    },
+    {
+      "club": "Don Benito",
+      "source": "domestic-cup-fallback",
+      "rows": 22,
+      "confirmed": 0,
+      "keepers": 0
+    },
+    {
+      "club": "Poblense",
+      "source": "domestic-cup-fallback",
+      "rows": 26,
+      "confirmed": 1,
+      "keepers": 0
+    },
+    {
+      "club": "Antequera CF",
+      "source": "domestic-cup-fallback",
+      "rows": 32,
+      "confirmed": 5,
+      "keepers": 1
+    },
+    {
+      "club": "Cultural Leonesa",
+      "source": "domestic-cup-fallback",
+      "rows": 34,
+      "confirmed": 6,
+      "keepers": 1
+    },
+    {
+      "club": "CD Tudelano",
+      "source": "domestic-cup-fallback",
+      "rows": 24,
+      "confirmed": 0,
+      "keepers": 0
+    },
+    {
+      "club": "Amorebieta",
+      "source": "domestic-cup-fallback",
+      "rows": 26,
+      "confirmed": 2,
+      "keepers": 0
+    },
+    {
+      "club": "Atlético Baleares",
+      "source": "domestic-cup-fallback",
+      "rows": 25,
+      "confirmed": 1,
+      "keepers": 0
+    },
+    {
+      "club": "Zamora CF",
+      "source": "domestic-cup-fallback",
+      "rows": 27,
+      "confirmed": 3,
+      "keepers": 0
+    },
+    {
+      "club": "CD Varea",
+      "source": "domestic-cup-fallback",
+      "rows": 25,
+      "confirmed": 0,
+      "keepers": 0
+    },
+    {
+      "club": "Gimnástica Torrelavega",
+      "source": "domestic-cup-fallback",
+      "rows": 30,
+      "confirmed": 1,
+      "keepers": 0
+    },
+    {
+      "club": "Trival Valderas",
+      "source": "domestic-cup-fallback",
+      "rows": 36,
+      "confirmed": 0,
+      "keepers": 0
+    },
+    {
+      "club": "CD Laredo",
+      "source": "domestic-cup-fallback",
+      "rows": 22,
+      "confirmed": 0,
+      "keepers": 0
+    },
+    {
+      "club": "AE Prat",
+      "source": "domestic-cup-fallback",
+      "rows": 22,
+      "confirmed": 0,
+      "keepers": 0
+    },
+    {
+      "club": "San Sebastián de los Reyes",
+      "source": "domestic-cup-fallback",
+      "rows": 26,
+      "confirmed": 0,
+      "keepers": 0
+    },
+    {
+      "club": "CD Artistico Navalcarnero",
+      "source": "domestic-cup-fallback",
+      "rows": 28,
+      "confirmed": 0,
+      "keepers": 0
+    },
+    {
+      "club": "Unionistas de Salamanca",
+      "source": "domestic-cup-fallback",
+      "rows": 33,
+      "confirmed": 5,
+      "keepers": 0
+    },
+    {
+      "club": "Anaitasuna",
+      "source": "domestic-cup-fallback",
+      "rows": 24,
+      "confirmed": 0,
+      "keepers": 0
+    },
+    {
+      "club": "Coria",
+      "source": "domestic-cup-fallback",
+      "rows": 27,
+      "confirmed": 2,
+      "keepers": 0
+    },
+    {
+      "club": "Llanera",
+      "source": "domestic-cup-fallback",
+      "rows": 24,
+      "confirmed": 0,
+      "keepers": 0
+    },
+    {
+      "club": "CE Europa",
+      "source": "domestic-cup-fallback",
+      "rows": 28,
+      "confirmed": 2,
+      "keepers": 0
+    },
+    {
+      "club": "CS Puertollano",
+      "source": "domestic-cup-fallback",
+      "rows": 24,
+      "confirmed": 0,
+      "keepers": 0
+    },
+    {
+      "club": "Aguilas",
+      "source": "domestic-cup-fallback",
+      "rows": 27,
+      "confirmed": 2,
+      "keepers": 0
+    },
+    {
+      "club": "Manacor",
+      "source": "domestic-cup-fallback",
+      "rows": 25,
+      "confirmed": 0,
+      "keepers": 0
+    },
+    {
+      "club": "Atlético Paso",
+      "source": "domestic-cup-fallback",
+      "rows": 26,
+      "confirmed": 2,
+      "keepers": 0
+    },
+    {
+      "club": "Manresa",
+      "source": "domestic-cup-fallback",
+      "rows": 24,
+      "confirmed": 2,
+      "keepers": 1
+    },
+    {
+      "club": "Utebo",
+      "source": "domestic-cup-fallback",
+      "rows": 27,
+      "confirmed": 1,
+      "keepers": 0
+    },
+    {
+      "club": "Mijas Las Lagunas",
+      "source": "domestic-cup-fallback",
+      "rows": 25,
+      "confirmed": 1,
+      "keepers": 0
+    },
+    {
+      "club": "Arosa",
+      "source": "domestic-cup-fallback",
+      "rows": 23,
+      "confirmed": 1,
+      "keepers": 0
+    },
+    {
+      "club": "Covadonga",
+      "source": "domestic-cup-fallback",
+      "rows": 28,
+      "confirmed": 0,
+      "keepers": 0
+    },
+    {
+      "club": "CD Extremadura",
+      "source": "domestic-cup-fallback",
+      "rows": 28,
+      "confirmed": 2,
+      "keepers": 0
+    },
+    {
+      "club": "CD Cuarte",
+      "source": "domestic-cup-fallback",
+      "rows": 23,
+      "confirmed": 0,
+      "keepers": 0
+    },
+    {
+      "club": "CD Minera",
+      "source": "domestic-cup-fallback",
+      "rows": 23,
+      "confirmed": 0,
+      "keepers": 0
+    },
+    {
+      "club": "Real Ávila",
+      "source": "domestic-cup-fallback",
+      "rows": 29,
+      "confirmed": 2,
+      "keepers": 0
+    },
+    {
+      "club": "Salamanca UDS",
+      "source": "domestic-cup-fallback",
+      "rows": 26,
+      "confirmed": 2,
+      "keepers": 0
+    },
+    {
+      "club": "Atlético Calatayud",
+      "source": "domestic-cup-fallback",
+      "rows": 22,
+      "confirmed": 0,
+      "keepers": 0
+    },
+    {
+      "club": "Alcalá",
+      "source": "domestic-cup-fallback",
+      "rows": 26,
+      "confirmed": 0,
+      "keepers": 0
+    },
+    {
+      "club": "Atlético Tordesillas",
+      "source": "domestic-cup-fallback",
+      "rows": 31,
+      "confirmed": 0,
+      "keepers": 0
+    },
+    {
+      "club": "Cieza",
+      "source": "domestic-cup-fallback",
+      "rows": 24,
+      "confirmed": 0,
+      "keepers": 0
+    },
+    {
+      "club": "Reus FC Reddis",
+      "source": "domestic-cup-fallback",
+      "rows": 25,
+      "confirmed": 4,
+      "keepers": 0
+    },
+    {
+      "club": "UD Ourense",
+      "source": "domestic-cup-fallback",
+      "rows": 28,
+      "confirmed": 4,
+      "keepers": 0
+    },
+    {
+      "club": "Sporting Hortaleza",
+      "source": "domestic-cup-fallback",
+      "rows": 23,
+      "confirmed": 0,
+      "keepers": 0
+    },
+    {
+      "club": "Atlético Pinatarense",
+      "source": "domestic-cup-fallback",
+      "rows": 24,
+      "confirmed": 0,
+      "keepers": 0
+    },
+    {
+      "club": "Ciudad De Lucena",
+      "source": "domestic-cup-fallback",
+      "rows": 26,
+      "confirmed": 1,
+      "keepers": 0
+    },
+    {
+      "club": "CD Pamplona",
+      "source": "domestic-cup-fallback",
+      "rows": 24,
+      "confirmed": 0,
+      "keepers": 0
+    },
+    {
+      "club": "CD Tarancon",
+      "source": "domestic-cup-fallback",
+      "rows": 25,
+      "confirmed": 0,
+      "keepers": 0
+    },
+    {
+      "club": "CF Calamocha",
+      "source": "domestic-cup-fallback",
+      "rows": 25,
+      "confirmed": 0,
+      "keepers": 0
+    },
+    {
+      "club": "Ribadesella",
+      "source": "domestic-cup-fallback",
+      "rows": 22,
+      "confirmed": 0,
+      "keepers": 0
+    },
+    {
+      "club": "Sporting de Alcázar",
+      "source": "domestic-cup-fallback",
+      "rows": 22,
+      "confirmed": 0,
+      "keepers": 0
+    },
+    {
+      "club": "UB Lebrijana",
+      "source": "domestic-cup-fallback",
+      "rows": 24,
+      "confirmed": 0,
+      "keepers": 0
+    },
+    {
+      "club": "UD Castellonense",
+      "source": "domestic-cup-fallback",
+      "rows": 24,
+      "confirmed": 0,
+      "keepers": 0
+    },
+    {
+      "club": "Tavernes de la Valldigna",
+      "source": "domestic-cup-fallback",
+      "rows": 24,
+      "confirmed": 0,
+      "keepers": 0
+    },
+    {
+      "club": "Auriense Cented Academy",
+      "source": "domestic-cup-fallback",
+      "rows": 26,
+      "confirmed": 0,
+      "keepers": 0
+    }
+  ],
+  "note": "Positive data only. The unresolved rows are not confirmed pre-debut; eligibility gate not ready for outside clubs."
+}
