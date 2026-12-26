@@ -1,7 +1,7 @@
 {
   "sourceRows": 4095,
-  "eligibleRows": 4019,
-  "pendingRows": 76,
+  "eligibleRows": 4020,
+  "pendingRows": 75,
   "excludedEarlier": [
     {
       "key": "rcceltafortuna:hugolopez",
@@ -16,7 +16,7 @@
     }
   ],
   "clubs": 142,
-  "manuallyVerified": 357,
+  "manuallyVerified": 358,
   "byLeague": {
     "premier-league": {
       "source": 576,
@@ -45,8 +45,8 @@
     },
     "championship": {
       "source": 734,
-      "eligible": 706,
-      "pending": 28
+      "eligible": 707,
+      "pending": 27
     },
     "segunda-division": {
       "source": 709,
