@@ -9,7 +9,7 @@
   {
     "key": "almeria:kassoumkone",
     "source": "https://www.laliga.com/en-US/player/kassoum-kone",
-    "finding": "Official league DOB 2007-01-07 vs frozen 1996-12-22, same Almería midfielder; local source reports 45 minutes with Almería B (https://www.lavozdealmeria.com/ud-almeria/690403/jugador-esconde-almeria.html). Verify competition and correct DOB/rating before admission.",
+    "finding": "Official league DOB 2007-01-07 vs frozen 1996-12-22, same Almería midfielder; local source reports 45 minutes with Almería B (https://www.lavozdealmeria.com/ud-almeria/690403/jugador-esconde-almeria.html). LaPreferente confirms five Tercera Federación appearances (156 minutes): https://www.lapreferente.com/J723750C2375/ud-almeria-b/kassoum.html. Correct DOB/rating before admission.",
     "status": "identity-correction",
     "eligible": false
   },
@@ -37,7 +37,7 @@
   {
     "key": "castellon:axelperez",
     "source": "https://www.lapreferente.com/J641094C11541/cd-castellon/axel.html",
-    "finding": "Frozen DOB 2002-02-18, real Axel Pérez Menéndez DOB 2007-01-15; BDFutbol confirms 16 minutes in senior Segunda Federación. Correct DOB and rating before admitting.",
+    "finding": "Frozen DOB 2002-02-18, real Axel Pérez Menéndez DOB 2007-01-15; BDFutbol confirms senior matches: https://www.bdfutbol.com/es/p/j211011.html. Correct DOB and rating before admitting.",
     "status": "identity-correction",
     "eligible": false
   },
@@ -60,6 +60,41 @@
     "source": "https://www.soccerbase.com/players/player.sd?player_id=207892",
     "finding": "Frozen DOB 2006-02-16; Soccerbase lists 2006-08-08. Club and profile agree on identity and senior appearances; verify exact DOB separately.",
     "status": "verified-dob-discrepancy",
+    "eligible": true
+  },
+  {
+    "key": "stokecity:freddieanderson",
+    "source": "https://www.stokecityfc.com/news/2023/october/24/freddie-anderson-signs-first-professional-contract/",
+    "finding": "Frozen DOB 2006-10-13; official club indicates 2006-10-23 (17th birthday on Monday 23 October 2023). Same player, senior cup debut verified. Review DOB separately.",
+    "status": "verified-dob-discrepancy",
+    "eligible": true
+  },
+  {
+    "key": "ceuta:alejandrocamacho",
+    "source": "https://adceutafc.com/alex-camacho-refuerzo-de-lujo-para-la-ad-ceuta-fc/",
+    "finding": "Official Ceuta and LaLiga confirm actual Alejandro Camacho Ramírez born 1998-01-31 vs frozen DOB 2008-07-24. 34 senior Primera Federación games in prior season. Hold erroneous youth DOB record until correction and independent rerating.",
+    "status": "identity-correction",
+    "eligible": false
+  },
+  {
+    "key": "albacete:miguelscottbelemescribano",
+    "source": "https://www.albacetebalompie.es/noticias/scott-un-joven-valor-que-seguira-creciendo-en-el-albacete-balompie",
+    "finding": "Club identifies Scott as left-sided defender, while frozen roster position FWD. Same full name; verified senior games; correct source position and rerate separately.",
+    "status": "verified-position-discrepancy",
+    "eligible": true
+  },
+  {
+    "key": "castellon:oscaralbiolginer",
+    "source": "https://www.lapreferente.com/J561260C16916/cd-castellon-b/oscar.html",
+    "finding": "Source FWD, frozen MID; same full name and senior games confirmed. Review position and current club separately.",
+    "status": "verified-position-discrepancy",
+    "eligible": true
+  },
+  {
+    "key": "eldense:ikercarbonellgarcia",
+    "source": "https://www.lapreferente.com/J316080C13120/cd-eldense/iker.html",
+    "finding": "Source wide midfielder, frozen DEF; full name matches; verify latest position before rating update.",
+    "status": "verified-position-discrepancy",
     "eligible": true
   }
 ]
