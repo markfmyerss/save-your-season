@@ -1,0 +1,1802 @@
+[
+  {
+    "key": "manchestercity:erlinghaaland",
+    "name": "Erling Haaland",
+    "club": "Manchester City",
+    "position": "FWD",
+    "birth": "2000-07-21",
+    "overall": 92,
+    "reviewedAsOf": "2026-12-26",
+    "reason": "Exceptional established scorer; keep generational band separate from ordinary high market values.",
+    "uncertainty": 3,
+    "evidenceSummary": {
+      "currentStarts": 16,
+      "currentMinutes": 1429,
+      "priorMinutes": 2959,
+      "eligibleValuationEur": 220000000,
+      "evidenceBand": "price-and-participation"
+    }
+  },
+  {
+    "key": "realmadrid:kylianmbappe",
+    "name": "Kylian Mbappé",
+    "club": "Real Madrid",
+    "position": "FWD",
+    "birth": "1998-12-20",
+    "overall": 92,
+    "reviewedAsOf": "2026-12-26",
+    "reason": "Exceptional established attacker; generational band rather than treating every expensive forward as comparable.",
+    "uncertainty": 3,
+    "evidenceSummary": {
+      "currentStarts": 17,
+      "currentMinutes": 1523,
+      "priorMinutes": 2606,
+      "eligibleValuationEur": 200000000,
+      "evidenceBand": "price-and-participation"
+    }
+  },
+  {
+    "key": "fcbarcelona:lamineyamal",
+    "name": "Lamine Yamal",
+    "club": "FC Barcelona",
+    "position": "FWD",
+    "birth": "2007-07-13",
+    "overall": 90,
+    "reviewedAsOf": "2026-12-26",
+    "reason": "Retain previous elite assessment; current impact and substantial senior evidence justify an exception to the youth resale discount.",
+    "uncertainty": 3,
+    "evidenceSummary": {
+      "currentStarts": 15,
+      "currentMinutes": 1237,
+      "priorMinutes": 2270,
+      "eligibleValuationEur": 220000000,
+      "evidenceBand": "price-and-participation"
+    }
+  },
+  {
+    "key": "fcbayernmunich:harrykane",
+    "name": "Harry Kane",
+    "club": "FC Bayern Munich",
+    "position": "FWD",
+    "birth": "1993-07-28",
+    "overall": 90,
+    "reviewedAsOf": "2026-12-26",
+    "reason": "Retain established elite striker benchmark; veteran market discount understates current ability.",
+    "uncertainty": 3,
+    "evidenceSummary": {
+      "currentStarts": 9,
+      "currentMinutes": null,
+      "priorMinutes": 2382,
+      "eligibleValuationEur": 60000000,
+      "evidenceBand": "price-and-participation"
+    }
+  },
+  {
+    "key": "manchesterunited:brunofernandes",
+    "name": "Bruno Fernandes",
+    "club": "Manchester United",
+    "position": "MID",
+    "birth": "1994-09-08",
+    "overall": 89,
+    "reviewedAsOf": "2026-12-26",
+    "reason": "Retain established top-end creative midfield benchmark; age-discounted price should not force a mid-80s downgrade.",
+    "uncertainty": 3,
+    "evidenceSummary": {
+      "currentStarts": 15,
+      "currentMinutes": 1350,
+      "priorMinutes": 3068,
+      "eligibleValuationEur": 35000000,
+      "evidenceBand": "price-and-participation"
+    }
+  },
+  {
+    "key": "realmadrid:federicovalverde",
+    "name": "Federico Valverde",
+    "club": "Real Madrid",
+    "position": "MID",
+    "birth": "1998-07-22",
+    "overall": 89,
+    "reviewedAsOf": "2026-12-26",
+    "reason": "Approved review range 88–89; established elite two-way midfield benchmark with sustained playing evidence.",
+    "uncertainty": 3,
+    "evidenceSummary": {
+      "currentStarts": 16,
+      "currentMinutes": 1374,
+      "priorMinutes": 2747,
+      "eligibleValuationEur": 90000000,
+      "evidenceBand": "price-and-participation"
+    }
+  },
+  {
+    "key": "arsenal:bukayosaka",
+    "name": "Bukayo Saka",
+    "club": "Arsenal",
+    "position": "FWD",
+    "birth": "2001-09-05",
+    "overall": 89,
+    "reviewedAsOf": "2026-12-26",
+    "reason": "Approved review range 88–89; established elite winger, partial-season minutes are not a reason to downgrade.",
+    "uncertainty": 3,
+    "evidenceSummary": {
+      "currentStarts": 7,
+      "currentMinutes": 596,
+      "priorMinutes": 2226,
+      "eligibleValuationEur": 110000000,
+      "evidenceBand": "price-and-participation"
+    }
+  },
+  {
+    "key": "realmadrid:viniciusjunior",
+    "name": "Vinicius Junior",
+    "club": "Real Madrid",
+    "position": "FWD",
+    "birth": "2000-07-12",
+    "overall": 90,
+    "reviewedAsOf": "2026-12-26",
+    "reason": "Established top-end wide attacker; use agreed 89–90 review range rather than market proxy alone.",
+    "uncertainty": 3,
+    "evidenceSummary": {
+      "currentStarts": 11,
+      "currentMinutes": 968,
+      "priorMinutes": 2825,
+      "eligibleValuationEur": 130000000,
+      "evidenceBand": "price-and-participation"
+    }
+  },
+  {
+    "key": "atleticodemadrid:julianalvarez",
+    "name": "Julián Álvarez",
+    "club": "Atlético de Madrid",
+    "position": "FWD",
+    "birth": "2000-01-31",
+    "overall": 87,
+    "reviewedAsOf": "2026-12-26",
+    "reason": "Established versatile forward in agreed 85–87 range; remove the prior lower club classification.",
+    "uncertainty": 3,
+    "evidenceSummary": {
+      "currentStarts": 6,
+      "currentMinutes": 709,
+      "priorMinutes": 1903,
+      "eligibleValuationEur": 110000000,
+      "evidenceBand": "price-and-participation"
+    }
+  },
+  {
+    "key": "fcbarcelona:pedri",
+    "name": "Pedri",
+    "club": "FC Barcelona",
+    "position": "MID",
+    "birth": "2002-11-25",
+    "overall": 89,
+    "reviewedAsOf": "2026-12-26",
+    "reason": "Established top-end technical midfielder; prioritize individual control and creation over club floor.",
+    "uncertainty": 3,
+    "evidenceSummary": {
+      "currentStarts": 13,
+      "currentMinutes": 1167,
+      "priorMinutes": 2110,
+      "eligibleValuationEur": 150000000,
+      "evidenceBand": "price-and-participation"
+    }
+  },
+  {
+    "key": "parissaintgermain:vitinha",
+    "name": "Vitinha",
+    "club": "Paris Saint-Germain",
+    "position": "MID",
+    "birth": "2000-02-13",
+    "overall": 89,
+    "reviewedAsOf": "2026-12-26",
+    "reason": "Established elite midfield control/creation benchmark, distinct from the other player named Vitinha.",
+    "uncertainty": 3,
+    "evidenceSummary": {
+      "currentStarts": 10,
+      "currentMinutes": null,
+      "priorMinutes": 2121,
+      "eligibleValuationEur": 140000000,
+      "evidenceBand": "price-and-participation"
+    }
+  },
+  {
+    "key": "parissaintgermain:ousmanedembele",
+    "name": "Ousmane Dembélé",
+    "club": "Paris Saint-Germain",
+    "position": "FWD",
+    "birth": "1997-05-15",
+    "overall": 89,
+    "reviewedAsOf": "2026-12-26",
+    "reason": "Established top-end attacking benchmark; partial current-season availability does not erase demonstrated quality.",
+    "uncertainty": 3,
+    "evidenceSummary": {
+      "currentStarts": 5,
+      "currentMinutes": null,
+      "priorMinutes": 1063,
+      "eligibleValuationEur": 100000000,
+      "evidenceBand": "price-and-participation"
+    }
+  },
+  {
+    "key": "realmadrid:judebellingham",
+    "name": "Jude Bellingham",
+    "club": "Real Madrid",
+    "position": "MID",
+    "birth": "2003-06-29",
+    "overall": 89,
+    "reviewedAsOf": "2026-12-26",
+    "reason": "Retain elite midfield assessment; no additional bonus for transfer value or club.",
+    "uncertainty": 3,
+    "evidenceSummary": {
+      "currentStarts": 16,
+      "currentMinutes": 1394,
+      "priorMinutes": 1918,
+      "eligibleValuationEur": 160000000,
+      "evidenceBand": "price-and-participation"
+    }
+  },
+  {
+    "key": "arsenal:declanrice",
+    "name": "Declan Rice",
+    "club": "Arsenal",
+    "position": "MID",
+    "birth": "1999-01-14",
+    "overall": 88,
+    "reviewedAsOf": "2026-12-26",
+    "reason": "Retain established world-class midfield anchor.",
+    "uncertainty": 3,
+    "evidenceSummary": {
+      "currentStarts": 14,
+      "currentMinutes": 1211,
+      "priorMinutes": 3099,
+      "eligibleValuationEur": 120000000,
+      "evidenceBand": "price-and-participation"
+    }
+  },
+  {
+    "key": "liverpool:virgilvandijk",
+    "name": "Virgil van Dijk",
+    "club": "Liverpool",
+    "position": "DEF",
+    "birth": "1991-07-08",
+    "overall": 87,
+    "reviewedAsOf": "2026-12-26",
+    "reason": "Retain veteran defensive benchmark; do not treat low resale fee as current ability.",
+    "uncertainty": 3,
+    "evidenceSummary": {
+      "currentStarts": 14,
+      "currentMinutes": 1260,
+      "priorMinutes": 3420,
+      "eligibleValuationEur": 15000000,
+      "evidenceBand": "price-and-participation"
+    }
+  },
+  {
+    "key": "fcbarcelona:rodri",
+    "name": "Rodri",
+    "club": "FC Barcelona",
+    "position": "MID",
+    "birth": "1996-06-22",
+    "overall": 89,
+    "reviewedAsOf": "2026-12-26",
+    "reason": "Retain established world-class/elite holding-midfield anchor; availability separate from capability.",
+    "uncertainty": 3,
+    "evidenceSummary": {
+      "currentStarts": 12,
+      "currentMinutes": 1017,
+      "priorMinutes": 1514,
+      "eligibleValuationEur": 60000000,
+      "evidenceBand": "price-and-participation"
+    }
+  },
+  {
+    "key": "chelsea:colepalmer",
+    "name": "Cole Palmer",
+    "club": "Chelsea",
+    "position": "MID",
+    "birth": "2002-05-06",
+    "overall": 86,
+    "reviewedAsOf": "2026-12-26",
+    "reason": "Retain established world-class attacking assessment; no automatic change for fee.",
+    "uncertainty": 3,
+    "evidenceSummary": {
+      "currentStarts": 15,
+      "currentMinutes": 1348,
+      "priorMinutes": 1965,
+      "eligibleValuationEur": 110000000,
+      "evidenceBand": "price-and-participation"
+    }
+  },
+  {
+    "key": "chelsea:morganrogers",
+    "name": "Morgan Rogers",
+    "club": "Chelsea",
+    "position": "MID",
+    "birth": "2002-07-26",
+    "overall": 84,
+    "reviewedAsOf": "2026-12-26",
+    "reason": "Retain excellent top-flight assessment; high potential/price does not by itself prove world class.",
+    "uncertainty": 3,
+    "evidenceSummary": {
+      "currentStarts": 16,
+      "currentMinutes": 1420,
+      "priorMinutes": 3285,
+      "eligibleValuationEur": 120000000,
+      "evidenceBand": "price-and-participation"
+    }
+  },
+  {
+    "key": "manchesterunited:bryanmbeumo",
+    "name": "Bryan Mbeumo",
+    "club": "Manchester United",
+    "position": "FWD",
+    "birth": "1999-08-07",
+    "overall": 83,
+    "reviewedAsOf": "2026-12-26",
+    "reason": "Retain excellent senior attacking assessment rather than price-induced elite rank.",
+    "uncertainty": 3,
+    "evidenceSummary": {
+      "currentStarts": 14,
+      "currentMinutes": 1246,
+      "priorMinutes": 2625,
+      "eligibleValuationEur": 75000000,
+      "evidenceBand": "price-and-participation"
+    }
+  },
+  {
+    "key": "manchesterunited:matheuscunha",
+    "name": "Matheus Cunha",
+    "club": "Manchester United",
+    "position": "FWD",
+    "birth": "1999-05-27",
+    "overall": 84,
+    "reviewedAsOf": "2026-12-26",
+    "reason": "Retain excellent versatile attacking assessment.",
+    "uncertainty": 3,
+    "evidenceSummary": {
+      "currentStarts": 10,
+      "currentMinutes": 883,
+      "priorMinutes": 2503,
+      "eligibleValuationEur": 75000000,
+      "evidenceBand": "price-and-participation"
+    }
+  },
+  {
+    "key": "manchesterunited:benjaminsesko",
+    "name": "Benjamin Šeško",
+    "club": "Manchester United",
+    "position": "FWD",
+    "birth": "2003-05-31",
+    "overall": 82,
+    "reviewedAsOf": "2026-12-26",
+    "reason": "Retain good senior starter assessment; separate development potential and current availability.",
+    "uncertainty": 3,
+    "evidenceSummary": {
+      "currentStarts": 0,
+      "currentMinutes": 76,
+      "priorMinutes": 1637,
+      "eligibleValuationEur": 75000000,
+      "evidenceBand": "price-and-participation"
+    }
+  },
+  {
+    "key": "manchesterunited:sennelammens",
+    "name": "Senne Lammens",
+    "club": "Manchester United",
+    "position": "GK",
+    "birth": "2002-07-07",
+    "overall": 80,
+    "reviewedAsOf": "2026-12-26",
+    "reason": "Retain good goalkeeper starter benchmark; market fee alone not proof of elite shot-stopping.",
+    "uncertainty": 3,
+    "evidenceSummary": {
+      "currentStarts": 16,
+      "currentMinutes": 1440,
+      "priorMinutes": 2880,
+      "eligibleValuationEur": 35000000,
+      "evidenceBand": "price-and-participation"
+    }
+  },
+  {
+    "key": "acmilan:lukamodric",
+    "name": "Luka Modrić",
+    "club": "AC Milan",
+    "position": "MID",
+    "birth": "1985-09-09",
+    "overall": 83,
+    "reviewedAsOf": "2026-12-26",
+    "reason": "Retain veteran technical ability benchmark pending availability and physical decline review.",
+    "uncertainty": 3,
+    "evidenceSummary": {
+      "currentStarts": 12,
+      "currentMinutes": null,
+      "priorMinutes": 2816,
+      "eligibleValuationEur": 3500000,
+      "evidenceBand": "price-and-participation"
+    }
+  },
+  {
+    "key": "fcbayernmunich:michaelolise",
+    "name": "Michael Olise",
+    "club": "FC Bayern Munich",
+    "position": "FWD",
+    "birth": "2001-12-12",
+    "overall": 88,
+    "reviewedAsOf": "2026-12-26",
+    "reason": "Established world-class attacker, consistent with previous assessment without automatic 90 from fee.",
+    "uncertainty": 3,
+    "evidenceSummary": {
+      "currentStarts": 11,
+      "currentMinutes": null,
+      "priorMinutes": 2320,
+      "eligibleValuationEur": 180000000,
+      "evidenceBand": "price-and-participation"
+    }
+  },
+  {
+    "key": "parissaintgermain:khvichakvaratskhelia",
+    "name": "Khvicha Kvaratskhelia",
+    "club": "Paris Saint-Germain",
+    "position": "FWD",
+    "birth": "2001-02-12",
+    "overall": 88,
+    "reviewedAsOf": "2026-12-26",
+    "reason": "Established world-class winger; current selection sample does not define ability.",
+    "uncertainty": 3,
+    "evidenceSummary": {
+      "currentStarts": 5,
+      "currentMinutes": null,
+      "priorMinutes": 1482,
+      "eligibleValuationEur": 140000000,
+      "evidenceBand": "price-and-participation"
+    }
+  },
+  {
+    "key": "fcbayernmunich:jamalmusiala",
+    "name": "Jamal Musiala",
+    "club": "FC Bayern Munich",
+    "position": "MID",
+    "birth": "2003-02-26",
+    "overall": 87,
+    "reviewedAsOf": "2026-12-26",
+    "reason": "World-class creative benchmark; limited recent participation is reason to review availability, not reduce underlying skill.",
+    "uncertainty": 3,
+    "evidenceSummary": {
+      "currentStarts": 1,
+      "currentMinutes": null,
+      "priorMinutes": 679,
+      "eligibleValuationEur": 80000000,
+      "evidenceBand": "price-and-participation"
+    }
+  },
+  {
+    "key": "liverpool:florianwirtz",
+    "name": "Florian Wirtz",
+    "club": "Liverpool",
+    "position": "MID",
+    "birth": "2003-05-03",
+    "overall": 87,
+    "reviewedAsOf": "2026-12-26",
+    "reason": "World-class creative benchmark; high valuation and elite-club status do not establish 90+ alone.",
+    "uncertainty": 3,
+    "evidenceSummary": {
+      "currentStarts": 16,
+      "currentMinutes": 1321,
+      "priorMinutes": 2390,
+      "eligibleValuationEur": 85000000,
+      "evidenceBand": "price-and-participation"
+    }
+  },
+  {
+    "key": "liverpool:alexanderisak",
+    "name": "Alexander Isak",
+    "club": "Liverpool",
+    "position": "FWD",
+    "birth": "1999-09-21",
+    "overall": 87,
+    "reviewedAsOf": "2026-12-26",
+    "reason": "Established world-class striker benchmark rather than 91 from club and selection.",
+    "uncertainty": 3,
+    "evidenceSummary": {
+      "currentStarts": 15,
+      "currentMinutes": 1229,
+      "priorMinutes": 702,
+      "eligibleValuationEur": 90000000,
+      "evidenceBand": "price-and-participation"
+    }
+  },
+  {
+    "key": "intermilan:lautaromartinez",
+    "name": "Lautaro Martínez",
+    "club": "Inter Milan",
+    "position": "FWD",
+    "birth": "1997-08-22",
+    "overall": 88,
+    "reviewedAsOf": "2026-12-26",
+    "reason": "Established world-class striker; veteran/resale-price proxy understates current finishing and role.",
+    "uncertainty": 3,
+    "evidenceSummary": {
+      "currentStarts": 8,
+      "currentMinutes": null,
+      "priorMinutes": 2178,
+      "eligibleValuationEur": 85000000,
+      "evidenceBand": "price-and-participation"
+    }
+  },
+  {
+    "key": "fcbarcelona:raphinha",
+    "name": "Raphinha",
+    "club": "FC Barcelona",
+    "position": "FWD",
+    "birth": "1996-12-14",
+    "overall": 88,
+    "reviewedAsOf": "2026-12-26",
+    "reason": "Established world-class wide attacking benchmark.",
+    "uncertainty": 3,
+    "evidenceSummary": {
+      "currentStarts": 15,
+      "currentMinutes": 1263,
+      "priorMinutes": 1389,
+      "eligibleValuationEur": 70000000,
+      "evidenceBand": "price-and-participation"
+    }
+  },
+  {
+    "key": "arsenal:williamsaliba",
+    "name": "William Saliba",
+    "club": "Arsenal",
+    "position": "DEF",
+    "birth": "2001-03-24",
+    "overall": 88,
+    "reviewedAsOf": "2026-12-26",
+    "reason": "World-class centre-back benchmark; limited current starts should not dominate assessment.",
+    "uncertainty": 3,
+    "evidenceSummary": {
+      "currentStarts": 2,
+      "currentMinutes": 180,
+      "priorMinutes": 2615,
+      "eligibleValuationEur": 100000000,
+      "evidenceBand": "price-and-participation"
+    }
+  },
+  {
+    "key": "arsenal:gabriel",
+    "name": "Gabriel",
+    "club": "Arsenal",
+    "position": "DEF",
+    "birth": "1997-12-19",
+    "overall": 87,
+    "reviewedAsOf": "2026-12-26",
+    "reason": "Established world-class centre-back instead of automatic 90 in an elite squad.",
+    "uncertainty": 3,
+    "evidenceSummary": {
+      "currentStarts": 16,
+      "currentMinutes": 1440,
+      "priorMinutes": 2751,
+      "eligibleValuationEur": 75000000,
+      "evidenceBand": "price-and-participation"
+    }
+  },
+  {
+    "key": "manchestercity:rubendias",
+    "name": "Rúben Dias",
+    "club": "Manchester City",
+    "position": "DEF",
+    "birth": "1997-05-14",
+    "overall": 86,
+    "reviewedAsOf": "2026-12-26",
+    "reason": "Established world-class defensive benchmark; price alone understates veteran experience.",
+    "uncertainty": 3,
+    "evidenceSummary": {
+      "currentStarts": 14,
+      "currentMinutes": 1252,
+      "priorMinutes": 2140,
+      "eligibleValuationEur": 50000000,
+      "evidenceBand": "price-and-participation"
+    }
+  },
+  {
+    "key": "parissaintgermain:achrafhakimi",
+    "name": "Achraf Hakimi",
+    "club": "Paris Saint-Germain",
+    "position": "DEF",
+    "birth": "1998-11-04",
+    "overall": 88,
+    "reviewedAsOf": "2026-12-26",
+    "reason": "World-class full-back benchmark; assess dynamic role rather than raw goals or position price.",
+    "uncertainty": 3,
+    "evidenceSummary": {
+      "currentStarts": 10,
+      "currentMinutes": null,
+      "priorMinutes": 1374,
+      "eligibleValuationEur": 80000000,
+      "evidenceBand": "price-and-participation"
+    }
+  },
+  {
+    "key": "parissaintgermain:nunomendes",
+    "name": "Nuno Mendes",
+    "club": "Paris Saint-Germain",
+    "position": "DEF",
+    "birth": "2002-06-19",
+    "overall": 87,
+    "reviewedAsOf": "2026-12-26",
+    "reason": "World-class full-back benchmark; availability is not an automatic reduction.",
+    "uncertainty": 3,
+    "evidenceSummary": {
+      "currentStarts": 4,
+      "currentMinutes": null,
+      "priorMinutes": 1250,
+      "eligibleValuationEur": 80000000,
+      "evidenceBand": "price-and-participation"
+    }
+  },
+  {
+    "key": "intermilan:alessandrobastoni",
+    "name": "Alessandro Bastoni",
+    "club": "Inter Milan",
+    "position": "DEF",
+    "birth": "1999-04-13",
+    "overall": 87,
+    "reviewedAsOf": "2026-12-26",
+    "reason": "World-class centre-back and progression benchmark.",
+    "uncertainty": 3,
+    "evidenceSummary": {
+      "currentStarts": 11,
+      "currentMinutes": null,
+      "priorMinutes": 2249,
+      "eligibleValuationEur": 65000000,
+      "evidenceBand": "price-and-participation"
+    }
+  },
+  {
+    "key": "manchestercity:joskogvardiol",
+    "name": "Joško Gvardiol",
+    "club": "Manchester City",
+    "position": "DEF",
+    "birth": "2002-06-23",
+    "overall": 86,
+    "reviewedAsOf": "2026-12-26",
+    "reason": "Provisional world-class versatile defender assessment; source DOB conflict explicitly blocks release pending reconciliation.",
+    "uncertainty": 5,
+    "evidenceSummary": {
+      "currentStarts": 12,
+      "currentMinutes": 1096,
+      "priorMinutes": null,
+      "eligibleValuationEur": 75000000,
+      "evidenceBand": "price-and-participation"
+    }
+  },
+  {
+    "key": "fcbayernmunich:dayotupamecano",
+    "name": "Dayot Upamecano",
+    "club": "FC Bayern Munich",
+    "position": "DEF",
+    "birth": "1998-10-27",
+    "overall": 85,
+    "reviewedAsOf": "2026-12-26",
+    "reason": "Excellent top-flight centre-back; do not make all high-price defenders world class.",
+    "uncertainty": 3,
+    "evidenceSummary": {
+      "currentStarts": 12,
+      "currentMinutes": null,
+      "priorMinutes": 1798,
+      "eligibleValuationEur": 75000000,
+      "evidenceBand": "price-and-participation"
+    }
+  },
+  {
+    "key": "manchestercity:marcguehi",
+    "name": "Marc Guehi",
+    "club": "Manchester City",
+    "position": "DEF",
+    "birth": "2000-07-13",
+    "overall": 83,
+    "reviewedAsOf": "2026-12-26",
+    "reason": "Excellent top-flight centre-back, well below previous 90 name/selection inflation.",
+    "uncertainty": 3,
+    "evidenceSummary": {
+      "currentStarts": 15,
+      "currentMinutes": 1260,
+      "priorMinutes": 3150,
+      "eligibleValuationEur": 75000000,
+      "evidenceBand": "price-and-participation"
+    }
+  },
+  {
+    "key": "arsenal:jurrientimber",
+    "name": "Jurriën Timber",
+    "club": "Arsenal",
+    "position": "DEF",
+    "birth": "2001-06-17",
+    "overall": 84,
+    "reviewedAsOf": "2026-12-26",
+    "reason": "Excellent versatile top-flight defender benchmark.",
+    "uncertainty": 3,
+    "evidenceSummary": {
+      "currentStarts": 6,
+      "currentMinutes": 649,
+      "priorMinutes": 2457,
+      "eligibleValuationEur": 70000000,
+      "evidenceBand": "price-and-participation"
+    }
+  },
+  {
+    "key": "realmadrid:marccucurella",
+    "name": "Marc Cucurella",
+    "club": "Real Madrid",
+    "position": "DEF",
+    "birth": "1998-07-22",
+    "overall": 84,
+    "reviewedAsOf": "2026-12-26",
+    "reason": "Excellent top-flight full-back, not elite solely due to club.",
+    "uncertainty": 3,
+    "evidenceSummary": {
+      "currentStarts": 12,
+      "currentMinutes": 1220,
+      "priorMinutes": 2710,
+      "eligibleValuationEur": 60000000,
+      "evidenceBand": "price-and-participation"
+    }
+  },
+  {
+    "key": "fcbarcelona:juleskounde",
+    "name": "Jules Koundé",
+    "club": "FC Barcelona",
+    "position": "DEF",
+    "birth": "1998-11-12",
+    "overall": 85,
+    "reviewedAsOf": "2026-12-26",
+    "reason": "Excellent top-flight defensive benchmark; lower than club-inflated 89.",
+    "uncertainty": 3,
+    "evidenceSummary": {
+      "currentStarts": 7,
+      "currentMinutes": 738,
+      "priorMinutes": 2261,
+      "eligibleValuationEur": 55000000,
+      "evidenceBand": "price-and-participation"
+    }
+  },
+  {
+    "key": "realmadrid:aurelientchouameni",
+    "name": "Aurélien Tchouaméni",
+    "club": "Real Madrid",
+    "position": "MID",
+    "birth": "2000-01-27",
+    "overall": 86,
+    "reviewedAsOf": "2026-12-26",
+    "reason": "World-class holding-midfield benchmark; evaluate role rather than pure fee.",
+    "uncertainty": 3,
+    "evidenceSummary": {
+      "currentStarts": 11,
+      "currentMinutes": 886,
+      "priorMinutes": 2623,
+      "eligibleValuationEur": 70000000,
+      "evidenceBand": "price-and-participation"
+    }
+  },
+  {
+    "key": "chelsea:moisescaicedo",
+    "name": "Moisés Caicedo",
+    "club": "Chelsea",
+    "position": "MID",
+    "birth": "2001-11-02",
+    "overall": 87,
+    "reviewedAsOf": "2026-12-26",
+    "reason": "Established world-class midfield benchmark.",
+    "uncertainty": 3,
+    "evidenceSummary": {
+      "currentStarts": 11,
+      "currentMinutes": 896,
+      "priorMinutes": 2802,
+      "eligibleValuationEur": 100000000,
+      "evidenceBand": "price-and-participation"
+    }
+  },
+  {
+    "key": "tottenhamhotspur:sandrotonali",
+    "name": "Sandro Tonali",
+    "club": "Tottenham Hotspur",
+    "position": "MID",
+    "birth": "2000-05-08",
+    "overall": 86,
+    "reviewedAsOf": "2026-12-26",
+    "reason": "World-class midfield benchmark, not tied to the club badge.",
+    "uncertainty": 3,
+    "evidenceSummary": {
+      "currentStarts": 14,
+      "currentMinutes": 1237,
+      "priorMinutes": 2545,
+      "eligibleValuationEur": 90000000,
+      "evidenceBand": "price-and-participation"
+    }
+  },
+  {
+    "key": "arsenal:martinodegaard",
+    "name": "Martin Ødegaard",
+    "club": "Arsenal",
+    "position": "MID",
+    "birth": "1998-12-17",
+    "overall": 87,
+    "reviewedAsOf": "2026-12-26",
+    "reason": "World-class creator benchmark; do not inflate to 90 from selection alone.",
+    "uncertainty": 3,
+    "evidenceSummary": {
+      "currentStarts": 16,
+      "currentMinutes": 1293,
+      "priorMinutes": 1371,
+      "eligibleValuationEur": 80000000,
+      "evidenceBand": "price-and-participation"
+    }
+  },
+  {
+    "key": "arsenal:brunoguimaraes",
+    "name": "Bruno Guimarães",
+    "club": "Arsenal",
+    "position": "MID",
+    "birth": "1997-11-16",
+    "overall": 87,
+    "reviewedAsOf": "2026-12-26",
+    "reason": "World-class midfield benchmark independent of his current team.",
+    "uncertainty": 3,
+    "evidenceSummary": {
+      "currentStarts": 10,
+      "currentMinutes": 856,
+      "priorMinutes": 2460,
+      "eligibleValuationEur": 75000000,
+      "evidenceBand": "price-and-participation"
+    }
+  },
+  {
+    "key": "liverpool:dominikszoboszlai",
+    "name": "Dominik Szoboszlai",
+    "club": "Liverpool",
+    "position": "MID",
+    "birth": "2000-10-25",
+    "overall": 85,
+    "reviewedAsOf": "2026-12-26",
+    "reason": "Excellent senior midfielder; no automatic 91 for club and starts.",
+    "uncertainty": 3,
+    "evidenceSummary": {
+      "currentStarts": 13,
+      "currentMinutes": 1098,
+      "priorMinutes": 3233,
+      "eligibleValuationEur": 100000000,
+      "evidenceBand": "price-and-participation"
+    }
+  },
+  {
+    "key": "manchestercity:enzofernandez",
+    "name": "Enzo Fernández",
+    "club": "Manchester City",
+    "position": "MID",
+    "birth": "2001-01-17",
+    "overall": 85,
+    "reviewedAsOf": "2026-12-26",
+    "reason": "Excellent top-flight midfielder; high price does not by itself establish generational ability.",
+    "uncertainty": 3,
+    "evidenceSummary": {
+      "currentStarts": 12,
+      "currentMinutes": 1004,
+      "priorMinutes": 3121,
+      "eligibleValuationEur": 120000000,
+      "evidenceBand": "price-and-participation"
+    }
+  },
+  {
+    "key": "manchestercity:elliotanderson",
+    "name": "Elliot Anderson",
+    "club": "Manchester City",
+    "position": "MID",
+    "birth": "2002-11-06",
+    "overall": 83,
+    "reviewedAsOf": "2026-12-26",
+    "reason": "Excellent senior midfielder with upside; separate current quality from large valuation.",
+    "uncertainty": 3,
+    "evidenceSummary": {
+      "currentStarts": 15,
+      "currentMinutes": 1302,
+      "priorMinutes": 3335,
+      "eligibleValuationEur": 120000000,
+      "evidenceBand": "price-and-participation"
+    }
+  },
+  {
+    "key": "parissaintgermain:joaoneves",
+    "name": "João Neves",
+    "club": "Paris Saint-Germain",
+    "position": "MID",
+    "birth": "2004-09-27",
+    "overall": 86,
+    "reviewedAsOf": "2026-12-26",
+    "reason": "World-class midfield benchmark with senior evidence rather than youth price alone.",
+    "uncertainty": 3,
+    "evidenceSummary": {
+      "currentStarts": 9,
+      "currentMinutes": null,
+      "priorMinutes": 1286,
+      "eligibleValuationEur": 140000000,
+      "evidenceBand": "price-and-participation"
+    }
+  },
+  {
+    "key": "chelsea:joaopedro",
+    "name": "João Pedro",
+    "club": "Chelsea",
+    "position": "FWD",
+    "birth": "2001-09-26",
+    "overall": 83,
+    "reviewedAsOf": "2026-12-26",
+    "reason": "Excellent top-flight attacker; expensive transfer is not conclusive evidence of world class.",
+    "uncertainty": 3,
+    "evidenceSummary": {
+      "currentStarts": 6,
+      "currentMinutes": 549,
+      "priorMinutes": 2674,
+      "eligibleValuationEur": 100000000,
+      "evidenceBand": "price-and-participation"
+    }
+  },
+  {
+    "key": "liverpool:bradleybarcola",
+    "name": "Bradley Barcola",
+    "club": "Liverpool",
+    "position": "FWD",
+    "birth": "2002-09-02",
+    "overall": 84,
+    "reviewedAsOf": "2026-12-26",
+    "reason": "Excellent wide forward with upside; avoid club-driven elite assessment.",
+    "uncertainty": 3,
+    "evidenceSummary": {
+      "currentStarts": 11,
+      "currentMinutes": 897,
+      "priorMinutes": 1750,
+      "eligibleValuationEur": 100000000,
+      "evidenceBand": "price-and-participation"
+    }
+  },
+  {
+    "key": "manchestercity:rayancherki",
+    "name": "Rayan Cherki",
+    "club": "Manchester City",
+    "position": "MID",
+    "birth": "2003-08-17",
+    "overall": 84,
+    "reviewedAsOf": "2026-12-26",
+    "reason": "Excellent creative attacker, room for development without automatic world-class label.",
+    "uncertainty": 3,
+    "evidenceSummary": {
+      "currentStarts": 8,
+      "currentMinutes": 686,
+      "priorMinutes": 1786,
+      "eligibleValuationEur": 110000000,
+      "evidenceBand": "price-and-participation"
+    }
+  },
+  {
+    "key": "nottinghamforest:morgangibbswhite",
+    "name": "Morgan Gibbs-White",
+    "club": "Nottingham Forest",
+    "position": "MID",
+    "birth": "2000-01-27",
+    "overall": 84,
+    "reviewedAsOf": "2026-12-26",
+    "reason": "Excellent established top-flight creator; valuation alone does not warrant world class.",
+    "uncertainty": 3,
+    "evidenceSummary": {
+      "currentStarts": 15,
+      "currentMinutes": 1350,
+      "priorMinutes": 3113,
+      "eligibleValuationEur": 80000000,
+      "evidenceBand": "price-and-participation"
+    }
+  },
+  {
+    "key": "fcbarcelona:ferminlopez",
+    "name": "Fermín López",
+    "club": "FC Barcelona",
+    "position": "MID",
+    "birth": "2003-05-11",
+    "overall": 84,
+    "reviewedAsOf": "2026-12-26",
+    "reason": "Excellent attacking midfielder benchmark; previous 89 implied established world-class ability not evidenced here.",
+    "uncertainty": 3,
+    "evidenceSummary": {
+      "currentStarts": 13,
+      "currentMinutes": 1074,
+      "priorMinutes": 1798,
+      "eligibleValuationEur": 110000000,
+      "evidenceBand": "price-and-participation"
+    }
+  },
+  {
+    "key": "manchestercity:gianluigidonnarumma",
+    "name": "Gianluigi Donnarumma",
+    "club": "Manchester City",
+    "position": "GK",
+    "birth": "1999-02-25",
+    "overall": 89,
+    "reviewedAsOf": "2026-12-26",
+    "reason": "Established elite keeper benchmark; goalkeeper market price and saves are incomplete quality measures.",
+    "uncertainty": 3,
+    "evidenceSummary": {
+      "currentStarts": 16,
+      "currentMinutes": 1440,
+      "priorMinutes": 3060,
+      "eligibleValuationEur": 45000000,
+      "evidenceBand": "price-and-participation"
+    }
+  },
+  {
+    "key": "realmadrid:thibautcourtois",
+    "name": "Thibaut Courtois",
+    "club": "Real Madrid",
+    "position": "GK",
+    "birth": "1992-05-11",
+    "overall": 89,
+    "reviewedAsOf": "2026-12-26",
+    "reason": "Retain elite goalkeeper anchor; older keeper fee is a poor current-ability proxy.",
+    "uncertainty": 3,
+    "evidenceSummary": {
+      "currentStarts": 17,
+      "currentMinutes": 1530,
+      "priorMinutes": 2880,
+      "eligibleValuationEur": 15000000,
+      "evidenceBand": "price-and-participation"
+    }
+  },
+  {
+    "key": "liverpool:alisson",
+    "name": "Alisson",
+    "club": "Liverpool",
+    "position": "GK",
+    "birth": "1992-10-02",
+    "overall": 88,
+    "reviewedAsOf": "2026-12-26",
+    "reason": "Established world-class keeper benchmark despite age/resale discount.",
+    "uncertainty": 3,
+    "evidenceSummary": {
+      "currentStarts": 16,
+      "currentMinutes": 1440,
+      "priorMinutes": 2340,
+      "eligibleValuationEur": 15000000,
+      "evidenceBand": "price-and-participation"
+    }
+  },
+  {
+    "key": "arsenal:davidraya",
+    "name": "David Raya",
+    "club": "Arsenal",
+    "position": "GK",
+    "birth": "1995-09-15",
+    "overall": 86,
+    "reviewedAsOf": "2026-12-26",
+    "reason": "Established world-class keeper benchmark below the very highest tier.",
+    "uncertainty": 3,
+    "evidenceSummary": {
+      "currentStarts": 16,
+      "currentMinutes": 1419,
+      "priorMinutes": 3330,
+      "eligibleValuationEur": 30000000,
+      "evidenceBand": "price-and-participation"
+    }
+  },
+  {
+    "key": "borussiadortmund:gregorkobel",
+    "name": "Gregor Kobel",
+    "club": "Borussia Dortmund",
+    "position": "GK",
+    "birth": "1997-12-06",
+    "overall": 86,
+    "reviewedAsOf": "2026-12-26",
+    "reason": "Established world-class keeper benchmark; compare role rather than raw market fee.",
+    "uncertainty": 3,
+    "evidenceSummary": {
+      "currentStarts": 12,
+      "currentMinutes": null,
+      "priorMinutes": 3060,
+      "eligibleValuationEur": 40000000,
+      "evidenceBand": "price-and-participation"
+    }
+  },
+  {
+    "key": "acmilan:mikemaignan",
+    "name": "Mike Maignan",
+    "club": "AC Milan",
+    "position": "GK",
+    "birth": "1995-07-03",
+    "overall": 86,
+    "reviewedAsOf": "2026-12-26",
+    "reason": "Established world-class keeper benchmark; veteran fee correction.",
+    "uncertainty": 3,
+    "evidenceSummary": {
+      "currentStarts": 16,
+      "currentMinutes": null,
+      "priorMinutes": 3296,
+      "eligibleValuationEur": 20000000,
+      "evidenceBand": "price-and-participation"
+    }
+  },
+  {
+    "key": "atleticodemadrid:janoblak",
+    "name": "Jan Oblak",
+    "club": "Atlético de Madrid",
+    "position": "GK",
+    "birth": "1993-01-07",
+    "overall": 86,
+    "reviewedAsOf": "2026-12-26",
+    "reason": "Established world-class keeper benchmark; late-career fee does not equal performance.",
+    "uncertainty": 3,
+    "evidenceSummary": {
+      "currentStarts": 18,
+      "currentMinutes": 1620,
+      "priorMinutes": 2700,
+      "eligibleValuationEur": 15000000,
+      "evidenceBand": "price-and-participation"
+    }
+  },
+  {
+    "key": "everton:jordanpickford",
+    "name": "Jordan Pickford",
+    "club": "Everton",
+    "position": "GK",
+    "birth": "1994-03-07",
+    "overall": 84,
+    "reviewedAsOf": "2026-12-26",
+    "reason": "Excellent established top-flight goalkeeper benchmark, not a club-name adjustment.",
+    "uncertainty": 3,
+    "evidenceSummary": {
+      "currentStarts": 16,
+      "currentMinutes": 1440,
+      "priorMinutes": 3420,
+      "eligibleValuationEur": 13000000,
+      "evidenceBand": "price-and-participation"
+    }
+  },
+  {
+    "key": "chelsea:emilianomartinez",
+    "name": "Emiliano Martínez",
+    "club": "Chelsea",
+    "position": "GK",
+    "birth": "1992-09-02",
+    "overall": 85,
+    "reviewedAsOf": "2026-12-26",
+    "reason": "Excellent top-flight keeper benchmark; historical role/experience matter more than fee.",
+    "uncertainty": 3,
+    "evidenceSummary": {
+      "currentStarts": 12,
+      "currentMinutes": 1064,
+      "priorMinutes": 2835,
+      "eligibleValuationEur": 10000000,
+      "evidenceBand": "price-and-participation"
+    }
+  },
+  {
+    "key": "athleticbilbao:unaisimon",
+    "name": "Unai Simón",
+    "club": "Athletic Bilbao",
+    "position": "GK",
+    "birth": "1997-06-11",
+    "overall": 85,
+    "reviewedAsOf": "2026-12-26",
+    "reason": "Excellent established goalkeeper benchmark.",
+    "uncertainty": 3,
+    "evidenceSummary": {
+      "currentStarts": 17,
+      "currentMinutes": 1530,
+      "priorMinutes": 3330,
+      "eligibleValuationEur": 22000000,
+      "evidenceBand": "price-and-participation"
+    }
+  },
+  {
+    "key": "brentford:caoimhinkelleher",
+    "name": "Caoimhín Kelleher",
+    "club": "Brentford",
+    "position": "GK",
+    "birth": "1998-11-23",
+    "overall": 80,
+    "reviewedAsOf": "2026-12-26",
+    "reason": "Good top-flight starter; higher fee is insufficient for a world-class rating.",
+    "uncertainty": 3,
+    "evidenceSummary": {
+      "currentStarts": 16,
+      "currentMinutes": 1380,
+      "priorMinutes": 3330,
+      "eligibleValuationEur": 32000000,
+      "evidenceBand": "price-and-participation"
+    }
+  },
+  {
+    "key": "afcbournemouth:dordepetrovic",
+    "name": "Đorđe Petrović",
+    "club": "AFC Bournemouth",
+    "position": "GK",
+    "birth": "1999-10-08",
+    "overall": 80,
+    "reviewedAsOf": "2026-12-26",
+    "reason": "Good top-flight starter; no world-class inference from valuation.",
+    "uncertainty": 3,
+    "evidenceSummary": {
+      "currentStarts": 16,
+      "currentMinutes": 1440,
+      "priorMinutes": 3420,
+      "eligibleValuationEur": 28000000,
+      "evidenceBand": "price-and-participation"
+    }
+  },
+  {
+    "key": "brightonhovealbion:bartverbruggen",
+    "name": "Bart Verbruggen",
+    "club": "Brighton & Hove Albion",
+    "position": "GK",
+    "birth": "2002-08-18",
+    "overall": 82,
+    "reviewedAsOf": "2026-12-26",
+    "reason": "Good top-flight keeper with development upside.",
+    "uncertainty": 3,
+    "evidenceSummary": {
+      "currentStarts": 16,
+      "currentMinutes": 1440,
+      "priorMinutes": 3420,
+      "eligibleValuationEur": 40000000,
+      "evidenceBand": "price-and-participation"
+    }
+  },
+  {
+    "key": "crystalpalace:deanhenderson",
+    "name": "Dean Henderson",
+    "club": "Crystal Palace",
+    "position": "GK",
+    "birth": "1997-03-12",
+    "overall": 81,
+    "reviewedAsOf": "2026-12-26",
+    "reason": "Good top-flight keeper; avoid price-only inflation.",
+    "uncertainty": 3,
+    "evidenceSummary": {
+      "currentStarts": 11,
+      "currentMinutes": 990,
+      "priorMinutes": 3330,
+      "eligibleValuationEur": 28000000,
+      "evidenceBand": "price-and-participation"
+    }
+  },
+  {
+    "key": "fcbarcelona:joangarcia",
+    "name": "Joan García",
+    "club": "FC Barcelona",
+    "position": "GK",
+    "birth": "2001-05-04",
+    "overall": 84,
+    "reviewedAsOf": "2026-12-26",
+    "reason": "Excellent keeper with strong current participation, not automatically elite.",
+    "uncertainty": 3,
+    "evidenceSummary": {
+      "currentStarts": 17,
+      "currentMinutes": 1458,
+      "priorMinutes": 2700,
+      "eligibleValuationEur": 45000000,
+      "evidenceBand": "price-and-participation"
+    }
+  },
+  {
+    "key": "asroma:milesvilar",
+    "name": "Mile Svilar",
+    "club": "AS Roma",
+    "position": "GK",
+    "birth": "1999-08-27",
+    "overall": 84,
+    "reviewedAsOf": "2026-12-26",
+    "reason": "Excellent senior keeper benchmark; price and starts corroborate experience rather than quality alone.",
+    "uncertainty": 3,
+    "evidenceSummary": {
+      "currentStarts": 10,
+      "currentMinutes": null,
+      "priorMinutes": 3420,
+      "eligibleValuationEur": 35000000,
+      "evidenceBand": "price-and-participation"
+    }
+  },
+  {
+    "key": "fcbayernmunich:manuelneuer",
+    "name": "Manuel Neuer",
+    "club": "FC Bayern Munich",
+    "position": "GK",
+    "birth": "1986-03-27",
+    "overall": 82,
+    "reviewedAsOf": "2026-12-26",
+    "reason": "Good senior veteran keeper benchmark; limited availability and age warrant specific review.",
+    "uncertainty": 3,
+    "evidenceSummary": {
+      "currentStarts": 5,
+      "currentMinutes": null,
+      "priorMinutes": 1860,
+      "eligibleValuationEur": 4000000,
+      "evidenceBand": "price-and-participation"
+    }
+  },
+  {
+    "key": "liverpool:giorgimamardashvili",
+    "name": "Giorgi Mamardashvili",
+    "club": "Liverpool",
+    "position": "GK",
+    "birth": "2000-09-29",
+    "overall": 82,
+    "reviewedAsOf": "2026-12-26",
+    "reason": "Good senior keeper with established experience; zero starts at the opening club does not erase prior ability.",
+    "uncertainty": 3,
+    "evidenceSummary": {
+      "currentStarts": 0,
+      "currentMinutes": 0,
+      "priorMinutes": 868,
+      "eligibleValuationEur": 28000000,
+      "evidenceBand": "price-and-participation"
+    }
+  },
+  {
+    "key": "leedsunited:jamestrafford",
+    "name": "James Trafford",
+    "club": "Leeds United",
+    "position": "GK",
+    "birth": "2002-10-10",
+    "overall": 80,
+    "reviewedAsOf": "2026-12-26",
+    "reason": "Good top-flight starter benchmark; fee and potential not automatic world-class proof.",
+    "uncertainty": 3,
+    "evidenceSummary": {
+      "currentStarts": 16,
+      "currentMinutes": 1440,
+      "priorMinutes": 360,
+      "eligibleValuationEur": 35000000,
+      "evidenceBand": "price-and-participation"
+    }
+  },
+  {
+    "key": "astonvilla:zionsuzuki",
+    "name": "Zion Suzuki",
+    "club": "Aston Villa",
+    "position": "GK",
+    "birth": "2002-08-21",
+    "overall": 79,
+    "reviewedAsOf": "2026-12-26",
+    "reason": "Solid top-flight keeper with development upside, not elite from market value.",
+    "uncertainty": 3,
+    "evidenceSummary": {
+      "currentStarts": 15,
+      "currentMinutes": 1350,
+      "priorMinutes": 1800,
+      "eligibleValuationEur": 30000000,
+      "evidenceBand": "price-and-participation"
+    }
+  },
+  {
+    "key": "parissaintgermain:matveysafonov",
+    "name": "Matvey Safonov",
+    "club": "Paris Saint-Germain",
+    "position": "GK",
+    "birth": "1999-02-25",
+    "overall": 80,
+    "reviewedAsOf": "2026-12-26",
+    "reason": "Good keeper benchmark; current participation unresolved, maintain review.",
+    "uncertainty": 5,
+    "evidenceSummary": {
+      "currentStarts": null,
+      "currentMinutes": null,
+      "priorMinutes": 1350,
+      "eligibleValuationEur": 30000000,
+      "evidenceBand": "price-and-participation"
+    }
+  },
+  {
+    "key": "atalantabc:marcocarnesecchi",
+    "name": "Marco Carnesecchi",
+    "club": "Atalanta BC",
+    "position": "GK",
+    "birth": "2000-07-01",
+    "overall": 83,
+    "reviewedAsOf": "2026-12-26",
+    "reason": "Excellent senior keeper benchmark.",
+    "uncertainty": 3,
+    "evidenceSummary": {
+      "currentStarts": 11,
+      "currentMinutes": null,
+      "priorMinutes": 3330,
+      "eligibleValuationEur": 30000000,
+      "evidenceBand": "price-and-participation"
+    }
+  },
+  {
+    "key": "manchesterunited:diogodalot",
+    "name": "Diogo Dalot",
+    "club": "Manchester United",
+    "position": "DEF",
+    "birth": "1999-03-18",
+    "overall": 80,
+    "reviewedAsOf": "2026-12-26",
+    "reason": "Approved 79–81 range; good top-flight starter with substantial participation, remove old United floor.",
+    "uncertainty": 3,
+    "evidenceSummary": {
+      "currentStarts": 13,
+      "currentMinutes": 1173,
+      "priorMinutes": 2616,
+      "eligibleValuationEur": 30000000,
+      "evidenceBand": "price-and-participation"
+    }
+  },
+  {
+    "key": "manchesterunited:dermotmee",
+    "name": "Dermot Mee",
+    "club": "Manchester United",
+    "position": "GK",
+    "birth": "2002-11-20",
+    "overall": 65,
+    "reviewedAsOf": "2026-12-26",
+    "reason": "Provisional reserve goalkeeper assessment; verified age but no sufficient senior individual evidence. Wide uncertainty, must review.",
+    "uncertainty": 6,
+    "evidenceSummary": {
+      "currentStarts": null,
+      "currentMinutes": null,
+      "priorMinutes": null,
+      "eligibleValuationEur": null,
+      "evidenceBand": "insufficient-evidence"
+    }
+  },
+  {
+    "key": "manchesterunited:tomheaton",
+    "name": "Tom Heaton",
+    "club": "Manchester United",
+    "position": "GK",
+    "birth": "1986-04-15",
+    "overall": 69,
+    "reviewedAsOf": "2026-12-26",
+    "reason": "Provisional veteran reserve goalkeeper benchmark; low fee and zero recent minutes are not grounds for an extreme downgrade.",
+    "uncertainty": 5,
+    "evidenceSummary": {
+      "currentStarts": 0,
+      "currentMinutes": 0,
+      "priorMinutes": null,
+      "eligibleValuationEur": 100000,
+      "evidenceBand": "price-with-limited-participation"
+    }
+  },
+  {
+    "key": "afcbournemouth:adamsmith",
+    "name": "Adam Smith",
+    "club": "AFC Bournemouth",
+    "position": "DEF",
+    "birth": "1991-04-29",
+    "overall": 74,
+    "reviewedAsOf": "2026-12-26",
+    "reason": "Experienced top-flight defender with substantial current and prior minutes; low late-career resale value understates experience.",
+    "uncertainty": 3,
+    "evidenceSummary": {
+      "currentStarts": 16,
+      "currentMinutes": 1297,
+      "priorMinutes": 1080,
+      "eligibleValuationEur": 300000,
+      "evidenceBand": "price-and-participation"
+    }
+  },
+  {
+    "key": "manchesterunited:harrymaguire",
+    "name": "Harry Maguire",
+    "club": "Manchester United",
+    "position": "DEF",
+    "birth": "1993-03-05",
+    "overall": 80,
+    "reviewedAsOf": "2026-12-26",
+    "reason": "Established good top-flight defender; veteran role and evidence warrant individual assessment.",
+    "uncertainty": 3,
+    "evidenceSummary": {
+      "currentStarts": 14,
+      "currentMinutes": 1269,
+      "priorMinutes": 1655,
+      "eligibleValuationEur": 8000000,
+      "evidenceBand": "price-and-participation"
+    }
+  },
+  {
+    "key": "manchesterunited:lukeshaw",
+    "name": "Luke Shaw",
+    "club": "Manchester United",
+    "position": "DEF",
+    "birth": "1995-07-12",
+    "overall": 79,
+    "reviewedAsOf": "2026-12-26",
+    "reason": "Solid established top-flight defender; availability reviewed separately from ability.",
+    "uncertainty": 3,
+    "evidenceSummary": {
+      "currentStarts": 9,
+      "currentMinutes": 785,
+      "priorMinutes": 3233,
+      "eligibleValuationEur": 8000000,
+      "evidenceBand": "price-and-participation"
+    }
+  },
+  {
+    "key": "manchesterunited:manuelugarte",
+    "name": "Manuel Ugarte",
+    "club": "Manchester United",
+    "position": "MID",
+    "birth": "2001-04-11",
+    "overall": 78,
+    "reviewedAsOf": "2026-12-26",
+    "reason": "Solid top-flight midfield benchmark; prior evidence supports ability despite zero recent minutes.",
+    "uncertainty": 3,
+    "evidenceSummary": {
+      "currentStarts": 0,
+      "currentMinutes": 0,
+      "priorMinutes": 881,
+      "eligibleValuationEur": 20000000,
+      "evidenceBand": "price-and-participation"
+    }
+  },
+  {
+    "key": "manchesterunited:kobbiemainoo",
+    "name": "Kobbie Mainoo",
+    "club": "Manchester United",
+    "position": "MID",
+    "birth": "2005-04-19",
+    "overall": 82,
+    "reviewedAsOf": "2026-12-26",
+    "reason": "Good top-flight midfielder; separate expensive prospect status from current ability.",
+    "uncertainty": 3,
+    "evidenceSummary": {
+      "currentStarts": 10,
+      "currentMinutes": 937,
+      "priorMinutes": 1654,
+      "eligibleValuationEur": 75000000,
+      "evidenceBand": "price-and-participation"
+    }
+  },
+  {
+    "key": "westhamunited:jarrodbowen",
+    "name": "Jarrod Bowen",
+    "club": "West Ham United",
+    "position": "FWD",
+    "birth": "1996-12-20",
+    "overall": 83,
+    "reviewedAsOf": "2026-12-26",
+    "reason": "Excellent established top-flight-calibre attacker; relegation does not erase individual ability.",
+    "uncertainty": 3,
+    "evidenceSummary": {
+      "currentStarts": 18,
+      "currentMinutes": null,
+      "priorMinutes": 3409,
+      "eligibleValuationEur": 30000000,
+      "evidenceBand": "price-and-participation"
+    }
+  },
+  {
+    "key": "wolverhamptonwanderers:andre",
+    "name": "André",
+    "club": "Wolverhampton Wanderers",
+    "position": "MID",
+    "birth": "2001-07-16",
+    "overall": 79,
+    "reviewedAsOf": "2026-12-26",
+    "reason": "Solid top-flight-calibre midfielder with individual price and senior participation; no second-tier ceiling.",
+    "uncertainty": 3,
+    "evidenceSummary": {
+      "currentStarts": 22,
+      "currentMinutes": null,
+      "priorMinutes": 2766,
+      "eligibleValuationEur": 25000000,
+      "evidenceBand": "price-and-participation"
+    }
+  },
+  {
+    "key": "westhamunited:madshermansen",
+    "name": "Mads Hermansen",
+    "club": "West Ham United",
+    "position": "GK",
+    "birth": "2000-07-11",
+    "overall": 76,
+    "reviewedAsOf": "2026-12-26",
+    "reason": "Solid top-flight-calibre keeper; lower-tier participation and fee do not justify pushing him into elite band.",
+    "uncertainty": 3,
+    "evidenceSummary": {
+      "currentStarts": 20,
+      "currentMinutes": null,
+      "priorMinutes": 1620,
+      "eligibleValuationEur": 15000000,
+      "evidenceBand": "price-and-participation"
+    }
+  },
+  {
+    "key": "southampton:aaronramsdale",
+    "name": "Aaron Ramsdale",
+    "club": "Southampton",
+    "position": "GK",
+    "birth": "1998-05-14",
+    "overall": 78,
+    "reviewedAsOf": "2026-12-26",
+    "reason": "Solid established goalkeeper benchmark; unknown current participation requires review, no relegation penalty.",
+    "uncertainty": 3,
+    "evidenceSummary": {
+      "currentStarts": null,
+      "currentMinutes": null,
+      "priorMinutes": 1003,
+      "eligibleValuationEur": 12000000,
+      "evidenceBand": "price-with-limited-participation"
+    }
+  },
+  {
+    "key": "stokecity:viktorjohansson",
+    "name": "Viktor Johansson",
+    "club": "Stoke City",
+    "position": "GK",
+    "birth": "1998-09-14",
+    "overall": 76,
+    "reviewedAsOf": "2026-12-26",
+    "reason": "Solid top-flight-calibre keeper; current and historical evidence support assessment without raw saves-based boost.",
+    "uncertainty": 3,
+    "evidenceSummary": {
+      "currentStarts": 22,
+      "currentMinutes": null,
+      "priorMinutes": null,
+      "eligibleValuationEur": 12000000,
+      "evidenceBand": "price-with-limited-participation"
+    }
+  },
+  {
+    "key": "mallorca:martinvaljent",
+    "name": "Martin Valjent",
+    "club": "Mallorca",
+    "position": "DEF",
+    "birth": "1995-12-11",
+    "overall": 75,
+    "reviewedAsOf": "2026-12-26",
+    "reason": "Established defender with prior top-flight minutes and current 16 starts; synthetic price is excluded.",
+    "uncertainty": 3,
+    "evidenceSummary": {
+      "currentStarts": 16,
+      "currentMinutes": null,
+      "priorMinutes": 3309,
+      "eligibleValuationEur": 3000000,
+      "evidenceBand": "price-with-limited-participation"
+    }
+  },
+  {
+    "key": "birminghamcity:ryanallsop",
+    "name": "Ryan Allsop",
+    "club": "Birmingham City",
+    "position": "GK",
+    "birth": "1992-06-17",
+    "overall": 71,
+    "reviewedAsOf": "2026-12-26",
+    "reason": "Provisional established second-tier goalkeeper assessment with no dated price; positive participation only; wide uncertainty.",
+    "uncertainty": 6,
+    "evidenceSummary": {
+      "currentStarts": 4,
+      "currentMinutes": null,
+      "priorMinutes": null,
+      "eligibleValuationEur": null,
+      "evidenceBand": "participation-only"
+    }
+  },
+  {
+    "key": "mallorca:sergidarder",
+    "name": "Sergi Darder",
+    "club": "Mallorca",
+    "position": "MID",
+    "birth": "1993-12-22",
+    "overall": 76,
+    "reviewedAsOf": "2026-12-26",
+    "reason": "Solid top-flight-calibre midfield benchmark; prior experience retained after relegation.",
+    "uncertainty": 3,
+    "evidenceSummary": {
+      "currentStarts": 11,
+      "currentMinutes": null,
+      "priorMinutes": 2689,
+      "eligibleValuationEur": 3000000,
+      "evidenceBand": "price-with-limited-participation"
+    }
+  },
+  {
+    "key": "leganes:alvaromorata",
+    "name": "Álvaro Morata",
+    "club": "Leganés",
+    "position": "FWD",
+    "birth": "1992-10-23",
+    "overall": 77,
+    "reviewedAsOf": "2026-12-26",
+    "reason": "Solid top-flight-calibre veteran forward; avoid generic Segunda ceiling.",
+    "uncertainty": 3,
+    "evidenceSummary": {
+      "currentStarts": 11,
+      "currentMinutes": null,
+      "priorMinutes": 924,
+      "eligibleValuationEur": 6000000,
+      "evidenceBand": "price-with-limited-participation"
+    }
+  },
+  {
+    "key": "mallorca:antonioraillo",
+    "name": "Antonio Raíllo",
+    "club": "Mallorca",
+    "position": "DEF",
+    "birth": "1991-10-08",
+    "overall": 74,
+    "reviewedAsOf": "2026-12-26",
+    "reason": "Rotation/lower-end top-flight defensive benchmark with prior exposure and current participation.",
+    "uncertainty": 3,
+    "evidenceSummary": {
+      "currentStarts": 15,
+      "currentMinutes": null,
+      "priorMinutes": 2070,
+      "eligibleValuationEur": 1000000,
+      "evidenceBand": "price-with-limited-participation"
+    }
+  },
+  {
+    "key": "rcceltafortuna:stefanbajcetic",
+    "name": "Stefan Bajčetić",
+    "club": "RC Celta Fortuna",
+    "position": "MID",
+    "birth": "2004-10-22",
+    "overall": 72,
+    "reviewedAsOf": "2026-12-26",
+    "reason": "Developing senior midfielder; preserve potential separately and review reserve-team role/availability.",
+    "uncertainty": 3,
+    "evidenceSummary": {
+      "currentStarts": 2,
+      "currentMinutes": null,
+      "priorMinutes": null,
+      "eligibleValuationEur": 4000000,
+      "evidenceBand": "price-with-limited-participation"
+    }
+  },
+  {
+    "key": "como1907:nicopaz",
+    "name": "Nico Paz",
+    "club": "Como 1907",
+    "position": "MID",
+    "birth": "2004-09-08",
+    "overall": 83,
+    "reviewedAsOf": "2026-12-26",
+    "reason": "Excellent young senior creator; individual price and regular participation support review regardless of club size.",
+    "uncertainty": 3,
+    "evidenceSummary": {
+      "currentStarts": 14,
+      "currentMinutes": null,
+      "priorMinutes": 2886,
+      "eligibleValuationEur": 80000000,
+      "evidenceBand": "price-and-participation"
+    }
+  },
+  {
+    "key": "brentford:nathancollins",
+    "name": "Nathan Collins",
+    "club": "Brentford",
+    "position": "DEF",
+    "birth": "2001-04-30",
+    "overall": 80,
+    "reviewedAsOf": "2026-12-26",
+    "reason": "Good top-flight defensive benchmark; observed price, prior playing history and no small-club penalty.",
+    "uncertainty": 3,
+    "evidenceSummary": {
+      "currentStarts": 3,
+      "currentMinutes": 241,
+      "priorMinutes": 2972,
+      "eligibleValuationEur": 30000000,
+      "evidenceBand": "price-and-participation"
+    }
+  },
+  {
+    "key": "sscnapoli:kevindebruyne",
+    "name": "Kevin De Bruyne",
+    "club": "SSC Napoli",
+    "position": "MID",
+    "birth": "1991-06-28",
+    "overall": 84,
+    "reviewedAsOf": "2026-12-26",
+    "reason": "Excellent veteran creator benchmark; discounted resale price alone is not an appropriate current ability estimate.",
+    "uncertainty": 3,
+    "evidenceSummary": {
+      "currentStarts": 7,
+      "currentMinutes": null,
+      "priorMinutes": 1169,
+      "eligibleValuationEur": 8000000,
+      "evidenceBand": "price-and-participation"
+    }
+  }
+]
