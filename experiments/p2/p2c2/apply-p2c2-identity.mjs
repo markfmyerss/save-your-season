@@ -35,6 +35,12 @@ const rows=source.rows.map(r=>{
  const d=decisionsMap.get(r.key);if(!d)return r;
  assert.equal(d.oldBirth,r.birth);assert.equal(d.oldPosition,r.position);assert.equal(d.name,r.name);assert.ok(d.sources.length&&d.note&&d.reviewedAsOf===date);
  if(d.status==='hold'){outputLog.push({key:r.key,status:'hold',reason:d.note});return r;}
+ if(d.status==='excluded'){
+  assert.equal(d.decisionAuthority,'user');assert.equal(d.birth,null);assert.equal(d.position,null);
+  assert.ok(!anchors.some(a=>a.key===r.key),'Cannot silently exclude an editorial anchor');
+  outputLog.push({key:r.key,name:r.name,club:r.club,league:r.league,oldPosition:r.position,oldBirth:r.birth,status:'excluded',authority:d.decisionAuthority,reason:d.note});
+  return null; // Explicit exact-key exclusion, not a fabricated replacement rating.
+ }
  assert.equal(d.status,'reconciled');assert.ok(validDate(d.birth)&&d.birth<=date&&Object.values(positionMap).includes(d.position));
  const q=structuredClone(r);q.originalPosition=r.position;q.originalBirth=r.birth;q.birth=d.birth;q.position=d.position;
  // Archive evidence is NOT reconstructed or reattached after a DOB change.
@@ -46,13 +52,14 @@ const rows=source.rows.map(r=>{
   recovered=recoveredUsage(r,d);
   if(recovered){q.currentUsage=recovered;q.espnId=d.candidateEspnId;q.seasonRosterMatch='club-name-birth';q.seasonRosterIdentity={espnId:d.candidateEspnId,match:'club-name-birth',date};}
  }
- q.birthEvidence={source:d.sources[0],corroboration:d.sources.slice(1),date,match:'reviewed-club-profile'};
+ q.birthEvidence=d.decisionAuthority==='user'?{source:'user-directed resolution',corroboration:d.sources,date,match:'user-approved-dob'}:{source:d.sources[0],corroboration:d.sources.slice(1),date,match:'reviewed-club-profile'};
  q.evidence=assessOpeningEvidence(q,date);
  assert.equal(estimateOpeningV2(q,date).releaseHold,false);
- outputLog.push({key:r.key,status:'reconciled',oldBirth:r.birth,birth:q.birth,oldPosition:r.position,position:q.position,archiveExcluded:!!r.history&&!q.history,seasonUsageRecovered:!!recovered,starts:recovered?.starts??null});
+ outputLog.push({key:r.key,status:'reconciled',...(d.decisionAuthority?{authority:d.decisionAuthority}:{}),oldBirth:r.birth,birth:q.birth,oldPosition:r.position,position:q.position,archiveExcluded:!!r.history&&!q.history,seasonUsageRecovered:!!recovered,starts:recovered?.starts??null});
  return q;
-});
-const overlayAnchors=anchors.map(a=>{const d=decisionsMap.get(a.key);if(!d||d.status==='hold')return a;assert.equal(a.birth,d.oldBirth);assert.equal(a.position,d.oldPosition);return {...a,birth:d.birth,position:d.position};});
+}).filter(r=>r!==null);
+assert.equal(rows.length,source.rows.length-outputLog.filter(x=>x.status==='excluded').length);
+const overlayAnchors=anchors.map(a=>{const d=decisionsMap.get(a.key);if(!d||d.status==='hold')return a;assert.notEqual(d.status,'excluded');assert.equal(a.birth,d.oldBirth);assert.equal(a.position,d.oldPosition);return {...a,birth:d.birth,position:d.position};});
 assert.deepEqual(anchors.map(a=>[a.key,a.overall]),overlayAnchors.map(a=>[a.key,a.overall]));
 fs.writeFileSync(output,JSON.stringify({...source,meta:{...source.meta,version:'opening-evidence-p2c2',identityOverlay:{originalSHA256:hash(input),decisionsSHA256:hash(decisionsFile),auditSHA256:hash(auditFile),reviewedAsOf:date,decisions:outputLog}},rows},null,2)+'\n');
 fs.writeFileSync(anchorsOut,JSON.stringify(overlayAnchors,null,2)+'\n');console.log(JSON.stringify(outputLog,null,2));
