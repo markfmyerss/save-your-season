@@ -1,0 +1,641 @@
+[
+  {
+    "key": "afcbournemouth:benwinterburn",
+    "name": "Ben Winterburn",
+    "club": "AFC Bournemouth",
+    "status": "verified-debut",
+    "source": "https://barnetfc.com/first-team/ben-winterburn",
+    "evidence": "Bournemouth seven senior first-team appearances",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "afcbournemouth:maxaarons",
+    "name": "Max Aarons",
+    "club": "AFC Bournemouth",
+    "status": "verified-debut",
+    "source": "https://www.premierleague.com/en/news/3625511",
+    "evidence": "Norwich City Premier League appearances",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "arsenal:marlisalmon",
+    "name": "Marli Salmon",
+    "club": "Arsenal",
+    "status": "verified-debut",
+    "source": "https://www.arsenal.com/news/marli-salmon-commits-his-future-to-arsenal-ag2Dg2K3ftAU",
+    "evidence": "Champions League debut against Club Brugge, December 2025",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "astonvilla:fletcherboyd",
+    "name": "Fletcher Boyd",
+    "club": "Aston Villa",
+    "status": "verified-debut",
+    "source": "https://www.avfc.co.uk/news/2025/september/04/boyd-joins-villa-academy/",
+    "evidence": "Aberdeen senior debut and goal",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "astonvilla:jamaldeenjimohaloba",
+    "name": "Jamaldeen Jimoh-Aloba",
+    "club": "Aston Villa",
+    "status": "verified-debut",
+    "source": "https://www.premierleague.com/en/news/4573839/its-a-proud-moment-for-me-jimoh-aloba",
+    "evidence": "European first-team goal",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "astonvilla:jameswright",
+    "name": "James Wright",
+    "club": "Aston Villa",
+    "status": "verified-debut",
+    "source": "https://next.avfc.co.uk/teams/mens/jameswright",
+    "evidence": "33 appearances on senior loan with Real Unión",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "astonvilla:modoukebacisse",
+    "name": "Modou Kéba Cissé",
+    "club": "Aston Villa",
+    "status": "verified-debut",
+    "source": "https://www.avfc.co.uk/news/2025/july/19/villa-announce-cisse-signing/",
+    "evidence": "Austrian senior league appearances",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "astonvilla:rorywilson",
+    "name": "Rory Wilson",
+    "club": "Aston Villa",
+    "status": "verified-debut",
+    "source": "https://theanalyst.com/players/8422/rory-wilson",
+    "evidence": "Four Austrian Bundesliga matches for Sturm Graz",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "astonvilla:travispatterson",
+    "name": "Travis Patterson",
+    "club": "Aston Villa",
+    "status": "verified-debut",
+    "source": "https://www.avfc.co.uk/teams/u21/travispatterson",
+    "evidence": "Carabao Cup and League Two appearances",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "brightonhovealbion:tommcgill",
+    "name": "Tom McGill",
+    "club": "Brighton & Hove Albion",
+    "status": "verified-debut",
+    "source": "https://www.brightonandhovealbion.com/player-detail-statistics-goalkeeper/209288",
+    "evidence": "League Two appearances",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "brightonhovealbion:younesibrahim",
+    "name": "Younes Ibrahim",
+    "club": "Brighton & Hove Albion",
+    "status": "verified-debut",
+    "source": "https://www.brightonandhovealbion.com/media-article/younes-ibrahim-signs-new-contract-december-2026",
+    "evidence": "Conference League appearance",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "chelsea:gabrielslonina",
+    "name": "Gabriel Slonina",
+    "club": "Chelsea",
+    "status": "verified-debut",
+    "source": "https://www.mlssoccer.com/players/gabriel-slonina/",
+    "evidence": "MLS appearances for Chicago Fire",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "chelsea:reggiewatson",
+    "name": "Reggie Watson",
+    "club": "Chelsea",
+    "status": "verified-debut",
+    "source": "https://www.chelseafc.com/en/news/article/match-report-chelsea-6-3-leeds-united",
+    "evidence": "Started Carabao Cup vs Leeds on 2026-09-09",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "chelsea:teddysharmanlowe",
+    "name": "Teddy Sharman-Lowe",
+    "club": "Chelsea",
+    "status": "verified-debut",
+    "source": "https://www.chelseafc.com/en/teams/profile/teddy-sharman-lowe",
+    "evidence": "Senior loan and cup appearances",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "coventrycity:aidandausch",
+    "name": "Aidan Dausch",
+    "club": "Coventry City",
+    "status": "verified-debut",
+    "source": "https://www.scunthorpe-united.co.uk/news/2026/february/iron-sign-striker-aidan-dausch-on-loan-from-coventry-city",
+    "evidence": "Competitive senior debut for Coventry",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "coventrycity:benwilson",
+    "name": "Ben Wilson",
+    "club": "Coventry City",
+    "status": "verified-debut",
+    "source": "https://www.soccerbase.com/players/player.sd?player_id=63550",
+    "evidence": "Senior league appearances",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "coventrycity:lukebell",
+    "name": "Luke Bell",
+    "club": "Coventry City",
+    "status": "verified-debut",
+    "source": "https://www.ccfc.co.uk/news/2022/october/loan-watch-luke-bell-makes-debut-as-cian-tyler-extends-loan-stay/",
+    "evidence": "FA Trophy debut for Stratford",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "coventrycity:riccardoditrolio",
+    "name": "Riccardo Di Trolio",
+    "club": "Coventry City",
+    "status": "verified-debut",
+    "source": "https://www.stalbanscityfc.com/news/riccardo-di-trolio-makes-coventry-city-switch",
+    "evidence": "St Albans competitive senior debut",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "everton:braidengraham",
+    "name": "Braiden Graham",
+    "club": "Everton",
+    "status": "verified-debut",
+    "source": "https://www.soccerbase.com/players/player.sd?player_id=182053",
+    "evidence": "Linfield senior league appearances",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "fulham:chibuzonwoko",
+    "name": "Chibuzo Nwoko",
+    "club": "Fulham",
+    "status": "verified-debut",
+    "source": "https://www.premierleague.com/es/news/4704173/new-contract-for-nwoko",
+    "evidence": "Carabao Cup debut",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "hullcity:charliehughes",
+    "name": "Charlie Hughes",
+    "club": "Hull City",
+    "status": "verified-debut",
+    "source": "https://wiganathletic.com/news/2024/august/16/charlie-hughes-signs-for-hull-city-for-an-undisclosed-fee/",
+    "evidence": "Wigan first-team appearances",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "hullcity:oscarzambrano",
+    "name": "Óscar Zambrano",
+    "club": "Hull City",
+    "status": "verified-debut",
+    "source": "https://www.soccerbase.com/players/player.sd?player_id=146843",
+    "evidence": "Hull City and LDU Quito senior appearances",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "leedsunited:alexcairns",
+    "name": "Alex Cairns",
+    "club": "Leeds United",
+    "status": "verified-debut",
+    "source": "https://www.leedsunited.com/en/news/alex-cairns-signs-new-contract-with-the-whites",
+    "evidence": "300 senior career appearances",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "liverpool:harveydavies",
+    "name": "Harvey Davies",
+    "club": "Liverpool",
+    "status": "verified-debut",
+    "source": "https://www.liverpoolfc.com/teams/mens-team/harvey-davies",
+    "evidence": "Senior loan appearances with Crewe and Crawley",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "manchestercity:floydsamba",
+    "name": "Floyd Samba",
+    "club": "Manchester City",
+    "status": "verified-debut",
+    "source": "https://live.mancity.com/news/mens/manchester-city-v-norwich-carabao-cup-match-report-63925263",
+    "evidence": "Carabao Cup debut and goals against Norwich",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "manchestercity:joshwilsonesbrand",
+    "name": "Josh Wilson-Esbrand",
+    "club": "Manchester City",
+    "status": "verified-debut",
+    "source": "https://www.soccerbase.com/players/player.sd?player_id=133495",
+    "evidence": "Coventry senior appearances",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "manchesterunited:dermotmee",
+    "name": "Dermot Mee",
+    "club": "Manchester United",
+    "status": "verified-debut",
+    "source": "https://altrinchamfc.com/blogs/news/altrincham-vs-chesterfield-live-match-updates",
+    "evidence": "National League match against Chesterfield on 2022-08-29",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "manchesterunited:diegoleon",
+    "name": "Diego León",
+    "club": "Manchester United",
+    "status": "verified-debut",
+    "source": "https://www.manutd.com/en/teams/under-21s-team/diego-leon",
+    "evidence": "33 appearances with Cerro Porteño",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "newcastleunited:ewenjaouen",
+    "name": "Ewen Jaouen",
+    "club": "Newcastle United",
+    "status": "verified-debut",
+    "source": "https://www.newcastleunited.com/en/teams/mens-team/ewen-jaouen",
+    "evidence": "Ligue 2 appearances",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "sunderland:abdoullahba",
+    "name": "Abdoullah Ba",
+    "club": "Sunderland",
+    "status": "verified-debut",
+    "source": "https://www.safc.com/news/team-news/2022/august/ba-signs-for-sunderland",
+    "evidence": "Le Havre senior appearances",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "sunderland:ajibolaalese",
+    "name": "Ajibola Alese",
+    "club": "Sunderland",
+    "status": "verified-debut",
+    "source": "https://www.goal.com/en-us/player/a-alese/career/c57d7soazhth4mn2e1ops8ve1",
+    "evidence": "Sunderland league appearances",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "sunderland:alanbrowne",
+    "name": "Alan Browne",
+    "club": "Sunderland",
+    "status": "verified-debut",
+    "source": "https://www.soccerbase.com/players/player.sd?player_id=69490",
+    "evidence": "Preston senior league appearances",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "sunderland:juanriquelmeangulo",
+    "name": "Juan Riquelme Angulo",
+    "club": "Sunderland",
+    "status": "verified-debut",
+    "source": "https://www.safc.com/teams/men/juanangulo",
+    "evidence": "Ecuador senior competitive debut",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "sunderland:simonmoore",
+    "name": "Simon Moore",
+    "club": "Sunderland",
+    "status": "verified-debut",
+    "source": "https://www.safc.com/news/2024/june/21/arrival--simon-moore-joins-safc/",
+    "evidence": "Senior career appearances",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "sunderland:timurtutierov",
+    "name": "Timur Tutierov",
+    "club": "Sunderland",
+    "status": "verified-debut",
+    "source": "https://grecianarchive.exeter.ac.uk/items/show/22048",
+    "evidence": "Exeter senior loan debut and goal against Stevenage",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "sunderland:tomproctor",
+    "name": "Tom Proctor",
+    "club": "Sunderland",
+    "status": "verified-debut",
+    "source": "https://www.safc.com/news/2026/november/11/tom-proctor--/",
+    "evidence": "Carabao Cup debut",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "villarrealcf:rubengomez",
+    "name": "Rubén Gómez",
+    "club": "Villarreal CF",
+    "status": "verified-debut",
+    "source": "https://villarrealcf.es/en/ruben-gomez-the-latest-debutant/",
+    "evidence": "Villarreal B official professional debut in La Liga Hypermotion",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "racingsantander:inigosainzmaza",
+    "name": "Íñigo Sainz-Maza",
+    "club": "Racing Santander",
+    "status": "verified-debut",
+    "source": "https://fbref.com/en/squads/dee3bbc8/2026-2027/roster/Racing-Santander-Roster-Details",
+    "evidence": "2025/26 Segunda División appearances",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "1fsvmainz05:ottoruoppi",
+    "name": "Otto Ruoppi",
+    "club": "1.FSV Mainz 05",
+    "status": "verified-debut",
+    "source": "https://www.mainz05.de/en/news-en/mainz-05-sign-otto-ruoppi-02022026",
+    "evidence": "UEFA senior qualifying appearances",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "bayer04leverkusen:kenneteichhorn",
+    "name": "Kennet Eichhorn",
+    "club": "Bayer 04 Leverkusen",
+    "status": "verified-debut",
+    "source": "https://www.bundesliga.com/en/bundesliga/news/bayer-leverkusen-sign-kennet-eichhorn-teenager-hertha-berlin-37756/",
+    "evidence": "Hertha BSC 2. Bundesliga appearances",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "borussiadortmund:justinlerma",
+    "name": "Justin Lerma",
+    "club": "Borussia Dortmund",
+    "status": "verified-debut",
+    "source": "https://www.bundesliga.com/en/bundesliga/news/borussia-dortmund-sign-justin-lerma-ecuadorian-teenager-independiente-del-valle-27371/",
+    "evidence": "Independiente del Valle senior debut",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "scpaderborn07:nyamekyeawortwiegrant",
+    "name": "Nyamekye Awortwie-Grant",
+    "club": "SC Paderborn 07",
+    "status": "verified-debut",
+    "source": "https://datencenter.dfb.de/datencenter/personen/nyamekye-awortwie-grant/spieler",
+    "evidence": "DFB senior third-division appearances",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "acmonza:eddykouadio",
+    "name": "Eddy Kouadio",
+    "club": "AC Monza",
+    "status": "verified-debut",
+    "source": "https://www.acmonza.com/en/news/eddy-kouadio-joins-ac-monza/",
+    "evidence": "Serie A debut 2025-08-31",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "veneziafc:alegomes",
+    "name": "Ale Gomes",
+    "club": "Venezia FC",
+    "status": "verified-debut",
+    "source": "https://en.veneziafc.it/news/alejandro-gomes-furtado-joins-venezia-fc",
+    "evidence": "Real Zaragoza first-team appearances",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "estactroyes:alexandrephliponeau",
+    "name": "Alexandre Phliponeau",
+    "club": "ESTAC Troyes",
+    "status": "verified-debut",
+    "source": "https://theanalyst.com/players/19691/alexandre-phliponeau/career",
+    "evidence": "Prior Ligue 2 appearances",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "lemansfc:adilbourabaa",
+    "name": "Adil Bourabaa",
+    "club": "Le Mans FC",
+    "status": "verified-debut",
+    "source": "https://theanalyst.com/players/19781/adil-bourabaa/career",
+    "evidence": "Prior Ligue 2 appearances",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "blackburnrovers:scottwharton",
+    "name": "Scott Wharton",
+    "club": "Blackburn Rovers",
+    "status": "verified-debut",
+    "source": "https://www.rovers.co.uk/news/2023/march/29/scott-s-staying-/",
+    "evidence": "70 senior appearances for Blackburn",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "laspalmas:viti",
+    "name": "Viti",
+    "club": "Las Palmas",
+    "status": "verified-debut",
+    "source": "https://www.udlaspalmas.es/en/news/viti-rozada-is-now-a-new-player-for-ud-las-palmas",
+    "evidence": "Senior league appearances for Real Oviedo",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "realsociedadii:danielgalilea",
+    "name": "Daniel Galilea",
+    "club": "Real Sociedad II",
+    "status": "verified-debut",
+    "source": "https://www.bdfutbol.com/en/c/jugador.html?id=144981",
+    "evidence": "Real Sociedad C senior pyramid appearances",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "rcceltafortuna:aldrinekibet",
+    "name": "Aldrine Kibet",
+    "club": "RC Celta Fortuna",
+    "status": "verified-debut",
+    "source": "https://www.lavozdegalicia.es/noticia/gradario/2026/02/09/aldrine-kibet-quinto-juvenil-debutar-primera-federacion-celta-fortuna/00031770631425561751985.htm",
+    "evidence": "Primera Federación debut February 2026",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "rcceltafortuna:pablogavian",
+    "name": "Pablo Gavián",
+    "club": "RC Celta Fortuna",
+    "status": "verified-debut",
+    "source": "https://en.wikipedia.org/wiki/Pablo_Gavi%C3%A1n",
+    "evidence": "Primera Federación appearance for Celta Fortuna on 2024-05-25",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "svwerderbremen:markuskolke",
+    "name": "Markus Kolke",
+    "club": "SV Werder Bremen",
+    "status": "verified-debut",
+    "source": "https://datencenter.dfb.de/en/data-center/people/markus-kolke/player",
+    "evidence": "2. Bundesliga career",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "burnley:benamos",
+    "name": "Ben Amos",
+    "club": "Burnley",
+    "status": "verified-debut",
+    "source": "https://www.burnleyfootballclub.com/media-article/amos-checks-in-at-turf-moor",
+    "evidence": "360 EFL career appearances",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "burgos:brunoaleman",
+    "name": "Bruno Alemán",
+    "club": "Burgos",
+    "status": "verified-debut",
+    "source": "https://www.udalmeriasad.com/noticias/bruno-iribarne-se-marcha-traspasado-al-burgos",
+    "evidence": "Official Almería Copa del Rey matches; full name Bruno Iribarne Alemán",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "cdsabadell:joseortega",
+    "name": "Jose Ortega",
+    "club": "CD Sabadell",
+    "status": "verified-debut",
+    "source": "https://www.cesabadellfc.com/jose-ortega-nou-jugador-del-ce-sabadell/",
+    "evidence": "More than 300 Spanish senior pyramid appearances",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "cardiffcity:harrytyrer",
+    "name": "Harry Tyrer",
+    "club": "Cardiff City",
+    "status": "verified-debut",
+    "source": "https://www.premierleague.com/en/news/4549503/tyrer-joins-cardiff-on-permanent-deal",
+    "evidence": "Senior loans with Chesterfield and Blackpool",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "eibar:luislopez",
+    "name": "Luis López",
+    "club": "Eibar",
+    "status": "verified-debut",
+    "source": "https://en.wikipedia.org/wiki/Luis_L%C3%B3pez_%28footballer%2C_born_2001%29",
+    "evidence": "Real Madrid B senior pyramid league appearances",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "elchecf:alejandroiturbe",
+    "name": "Alejandro Iturbe",
+    "club": "Elche CF",
+    "status": "verified-debut",
+    "source": "https://as.com/futbol/primera/iturbe-de-1-rfef-a-primera-n/",
+    "evidence": "Atlético Madrid B Primera Federación appearances",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "malagacf:carloslopez",
+    "name": "Carlos López",
+    "club": "Málaga CF",
+    "status": "verified-debut",
+    "source": "https://www.lapreferente.com/J203946C11585/malaga-cf/carlos-lopez.html",
+    "evidence": "Senior Spanish pyramid appearances",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "racingsantander:simoneriksson",
+    "name": "Simon Eriksson",
+    "club": "Racing Santander",
+    "status": "verified-debut",
+    "source": "https://www.soccerbase.com/players/player.sd?player_id=203070",
+    "evidence": "Elfsborg senior league appearances",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "scpaderborn07:nahuelnoll",
+    "name": "Nahuel Noll",
+    "club": "SC Paderborn 07",
+    "status": "verified-debut",
+    "source": "https://www.scp07.de/Newsarchiv/SCP07-holt-Noll.html",
+    "evidence": "34 second-tier matches for Hannover plus DFB-Pokal",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "sv07elversberg:timboss",
+    "name": "Tim Boss",
+    "club": "SV 07 Elversberg",
+    "status": "verified-debut",
+    "source": "https://sv07elversberg.de/torhueter-tim-boss-wechselt-aus-magdeburg-nach-elversberg/",
+    "evidence": "Third-tier and other senior league career",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "frosinonecalcio:matteopisseri",
+    "name": "Matteo Pisseri",
+    "club": "Frosinone Calcio",
+    "status": "verified-debut",
+    "source": "https://www.frosinonecalcio.com/matteo-pisseri-si-presenta/",
+    "evidence": "Over 400 professional appearances",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "olympiquemarseille:theovermot",
+    "name": "Théo Vermot",
+    "club": "Olympique Marseille",
+    "status": "verified-debut",
+    "source": "https://theanalyst.com/players/8193/theo-vermot/career",
+    "evidence": "Marseille II National 2 senior appearances",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "rcstrasbourgalsace:miloszpiekutowski",
+    "name": "Milosz Piekutowski",
+    "club": "RC Strasbourg Alsace",
+    "status": "verified-debut",
+    "source": "https://en.wikipedia.org/wiki/Mi%C5%82osz_Piekutowski",
+    "evidence": "14 Stal Stalowa Wola senior loan appearances",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "stadebrestois29:mathieupatouillet",
+    "name": "Mathieu Patouillet",
+    "club": "Stade Brestois 29",
+    "status": "verified-debut",
+    "source": "https://onefootball.com.br/en/news/mathieu-patouillet-joins-brest-on-three-year-deal-after-al-hilal-exit-43341202",
+    "evidence": "55 National matches on loan at Sochaux",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "stokecity:frankfielding",
+    "name": "Frank Fielding",
+    "club": "Stoke City",
+    "status": "verified-debut",
+    "source": "https://www.soccerbase.com/players/player.sd?player_id=47005&season_id=138",
+    "evidence": "Bristol City senior league appearances",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "swanseacity:paulfarman",
+    "name": "Paul Farman",
+    "club": "Swansea City",
+    "status": "verified-debut",
+    "source": "https://www.soccerbase.com/players/player.sd?player_id=50252&season_id=139",
+    "evidence": "Over 500 senior league appearances",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "uslecce:marcobleve",
+    "name": "Marco Bleve",
+    "club": "US Lecce",
+    "status": "verified-debut",
+    "source": "https://www.calciolecce.it/2025/07/07/359951/",
+    "evidence": "Official Lecce cup and league debuts in 2013",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "westbromwichalbion:mattingram",
+    "name": "Matt Ingram",
+    "club": "West Bromwich Albion",
+    "status": "verified-debut",
+    "source": "https://www.soccerbase.com/players/player.sd?player_id=57127&season_id=145",
+    "evidence": "Wycombe and QPR league appearances",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "fcandorra:paulopez",
+    "name": "Pau López",
+    "club": "FC Andorra",
+    "status": "verified-debut",
+    "source": "https://www.fcandorra.com/en/news/pau-lopez-benvingut",
+    "evidence": "Official signing confirms senior career (same club/name/position; source DOB differs from frozen candidate, flagged separately)",
+    "verifiedAsOf": "2026-12-26"
+  }
+]
