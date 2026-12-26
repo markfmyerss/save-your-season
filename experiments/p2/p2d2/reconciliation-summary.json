@@ -1,0 +1,221 @@
+{
+  "asOf": "2026-12-26",
+  "rawSourceRows": 9182,
+  "priorAlternateUniqueKeys": 320,
+  "previousAlternateDispositions": {
+    "unmatched-covered-club-source-only": 254,
+    "reviewed-alias": 33,
+    "canonical-position-conflict": 4,
+    "same-person-registration-review": 9,
+    "canonical-exact-key": 12,
+    "hold-confirmed-pre-debut-alias": 1,
+    "hold-reviewed-alias": 1,
+    "confirmed-loan-parent-only": 4,
+    "confirmed-stale-registration": 2
+  },
+  "allSourceDispositions": {
+    "canonical-exact-key": 2812,
+    "confirmed-loan-parent-only": 4,
+    "canonical-position-conflict": 57,
+    "unmatched-covered-club-source-only": 257,
+    "confirmed-stale-registration": 2,
+    "hold-primary-key": 42,
+    "hold-confirmed-pre-debut-alias": 2,
+    "external-not-yet-integrated": 5942,
+    "canonical-dob-conflict": 18,
+    "reviewed-alias": 33,
+    "hold-reviewed-alias": 1,
+    "same-person-registration-review": 12
+  },
+  "duplicateRegistrationLeads": [
+    {
+      "source": "european-fallback",
+      "key": "celtadevigo:marcosgonzalez",
+      "primary": "rcceltafortuna:marcosgonzalez"
+    },
+    {
+      "source": "european-fallback",
+      "key": "celtadevigo:andresantanon",
+      "primary": "rcceltafortuna:andresantanon"
+    },
+    {
+      "source": "european-fallback",
+      "key": "celtadevigo:angelarcos",
+      "primary": "rcceltafortuna:angelarcos"
+    },
+    {
+      "source": "european-fallback",
+      "key": "realsociedad:aitorfraga",
+      "primary": "realsociedadii:aitorfraga"
+    },
+    {
+      "source": "european-fallback",
+      "key": "realsociedad:kazunarikita",
+      "primary": "realsociedadii:kazunarikita"
+    },
+    {
+      "source": "european-fallback",
+      "key": "realsociedad:inakiruperez",
+      "primary": "realsociedadii:inakiruperez"
+    },
+    {
+      "source": "european-fallback",
+      "key": "realsociedad:alexlebarbier",
+      "primary": "realsociedadii:alexlebarbier"
+    },
+    {
+      "source": "european-fallback",
+      "key": "realsociedad:ibaiaguirre",
+      "primary": "realsociedadii:ibaiaguirre"
+    },
+    {
+      "source": "european-fallback",
+      "key": "realsociedad:gorkacarrera",
+      "primary": "realsociedadii:gorkacarrera"
+    },
+    {
+      "source": "domestic-cup-fallback",
+      "key": "exetercity:jacktaylor",
+      "primary": "ipswichtown:jacktaylor"
+    },
+    {
+      "source": "domestic-cup-fallback",
+      "key": "stockportcounty:alfiejones",
+      "primary": "middlesbrough:alfiejones"
+    },
+    {
+      "source": "domestic-cup-fallback",
+      "key": "realavila:mamadousarr",
+      "primary": "realsociedad:mamadousarr"
+    }
+  ],
+  "coveredClubDatedConflicts": [
+    {
+      "source": "promotion-esp",
+      "key": "almeria:kassoumkone",
+      "alternateDOB": "1996-12-22",
+      "primaryDOB": "2007-01-07",
+      "alternateId": "espn-396775"
+    },
+    {
+      "source": "promotion-esp",
+      "key": "granada:ikergarcia",
+      "alternateDOB": "2003-06-13",
+      "primaryDOB": "2006-04-02",
+      "alternateId": "espn-392986"
+    },
+    {
+      "source": "european-fallback",
+      "key": "astonvilla:georgehemmings",
+      "alternateDOB": "2007-03-04",
+      "primaryDOB": "2007-04-03",
+      "alternateId": "espn-366248"
+    },
+    {
+      "source": "european-fallback",
+      "key": "celtadevigo:javirodriguez",
+      "alternateDOB": "2003-06-26",
+      "primaryDOB": "2003-06-27",
+      "alternateId": "espn-376147"
+    },
+    {
+      "source": "european-fallback",
+      "key": "sunderland:julesahoka",
+      "alternateDOB": "2005-12-17",
+      "primaryDOB": "2006-05-08",
+      "alternateId": "espn-410687"
+    },
+    {
+      "source": "domestic-cup-fallback",
+      "key": "stokecity:bengibson",
+      "alternateDOB": "2003-07-14",
+      "primaryDOB": "1993-01-15",
+      "alternateId": "espn-147131"
+    },
+    {
+      "source": "domestic-cup-fallback",
+      "key": "cardiffcity:matthewturner",
+      "alternateDOB": "2007-06-19",
+      "primaryDOB": "2002-03-27",
+      "alternateId": "espn-290843"
+    },
+    {
+      "source": "domestic-cup-fallback",
+      "key": "burnley:joshcullen",
+      "alternateDOB": "2008-03-30",
+      "primaryDOB": "1996-04-07",
+      "alternateId": "espn-207146"
+    },
+    {
+      "source": "domestic-cup-fallback",
+      "key": "norwichcity:papediallo",
+      "alternateDOB": "2002-12-26",
+      "primaryDOB": "2004-06-25",
+      "alternateId": "espn-362253"
+    },
+    {
+      "source": "domestic-cup-fallback",
+      "key": "birminghamcity:jhonsolis",
+      "alternateDOB": "1999-02-12",
+      "primaryDOB": "2004-10-03",
+      "alternateId": "espn-285048"
+    },
+    {
+      "source": "domestic-cup-fallback",
+      "key": "sheffieldunited:adamdavies",
+      "alternateDOB": "1996-10-13",
+      "primaryDOB": "1992-07-17",
+      "alternateId": "espn-45548"
+    },
+    {
+      "source": "domestic-cup-fallback",
+      "key": "laspalmas:eliasromero",
+      "alternateDOB": "2005-02-08",
+      "primaryDOB": "2004-05-11",
+      "alternateId": "espn-241461"
+    },
+    {
+      "source": "domestic-cup-fallback",
+      "key": "laspalmas:jorgecruz",
+      "alternateDOB": "2000-01-24",
+      "primaryDOB": "2009-10-24",
+      "alternateId": "espn-259984"
+    },
+    {
+      "source": "domestic-cup-fallback",
+      "key": "tenerife:victormoreno",
+      "alternateDOB": "1994-10-23",
+      "primaryDOB": "2005-03-20",
+      "alternateId": "espn-195785"
+    },
+    {
+      "source": "domestic-cup-fallback",
+      "key": "eibar:lucasnunez",
+      "alternateDOB": "2001-06-09",
+      "primaryDOB": "2006-03-18",
+      "alternateId": "espn-307986"
+    },
+    {
+      "source": "domestic-cup-fallback",
+      "key": "castellon:axelperez",
+      "alternateDOB": "2002-02-18",
+      "primaryDOB": "2007-01-15",
+      "alternateId": "espn-193909"
+    },
+    {
+      "source": "domestic-cup-fallback",
+      "key": "ceuta:alejandrocamacho",
+      "alternateDOB": "2008-07-24",
+      "primaryDOB": "1998-01-31",
+      "alternateId": "espn-279875"
+    },
+    {
+      "source": "domestic-cup-fallback",
+      "key": "cordoba:victorsanchez",
+      "alternateDOB": "2004-01-17",
+      "primaryDOB": "2002-05-21",
+      "alternateId": "espn-113187"
+    }
+  ],
+  "note": "Source-only dispositions and canonical projection, not a runtime gate. No fallback row is promoted by matching DOB/name alone. Primary-club projection uses complete primary approved roster."
+}
