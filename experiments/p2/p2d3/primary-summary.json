@@ -1,0 +1,63 @@
+{
+  "sourceRows": 4140,
+  "eligibleRows": 4071,
+  "pendingRows": 69,
+  "excludedEarlier": [
+    {
+      "key": "rcceltafortuna:hugolopez",
+      "name": "Hugo López",
+      "club": "RC Celta Fortuna",
+      "league": "segunda-division",
+      "oldPosition": "MID",
+      "oldBirth": "2009-04-03",
+      "status": "excluded",
+      "authority": "user",
+      "reason": "User directed exclusion from the opening senior-player pool because he has not made a senior appearance and regularly plays for the U19 team. Keep the original record in the frozen source/audit trail, never import the conflicting namesake, and omit this exact key from new careers only; existing saves remain untouched."
+    }
+  ],
+  "clubs": 142,
+  "manuallyVerified": 364,
+  "byLeague": {
+    "premier-league": {
+      "source": 594,
+      "eligible": 585,
+      "pending": 9
+    },
+    "la-liga": {
+      "source": 521,
+      "eligible": 521,
+      "pending": 0
+    },
+    "bundesliga": {
+      "source": 512,
+      "eligible": 506,
+      "pending": 6
+    },
+    "serie-a": {
+      "source": 587,
+      "eligible": 570,
+      "pending": 17
+    },
+    "ligue-1": {
+      "source": 482,
+      "eligible": 477,
+      "pending": 5
+    },
+    "championship": {
+      "source": 735,
+      "eligible": 708,
+      "pending": 27
+    },
+    "segunda-division": {
+      "source": 709,
+      "eligible": 704,
+      "pending": 5
+    }
+  },
+  "clubsUnder11": [],
+  "clubsUnder2GK": [],
+  "pending85Plus": [],
+  "productionReady": false,
+  "addedP2D2": 16,
+  "addedP2D3": 29
+}
