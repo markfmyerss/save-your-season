@@ -1,0 +1,349 @@
+{
+  "asOf": "2026-12-26",
+  "rawAlternates": 37,
+  "seniorEligibilityEstablished": 21,
+  "unverified": 14,
+  "knownPreDebutAlias": 1,
+  "registrationConflict": 1,
+  "existingOtherClub": "parisfc:diegocoppola",
+  "confirmed": [
+    {
+      "key": "arsenal:pierohincapie",
+      "source": "verified current senior league",
+      "date": "2026-12-21",
+      "competition": "GB1",
+      "minutes": 340,
+      "appearances": null,
+      "method": "unique PL catalogue club/name; current senior league minutes"
+    },
+    {
+      "key": "astonvilla:bradleyburrowes",
+      "source": "verified prior senior league",
+      "date": "2026-12-21",
+      "competition": "GB1",
+      "minutes": 16,
+      "appearances": null,
+      "method": "unique PL catalogue club/name; prior senior league minutes"
+    },
+    {
+      "key": "brightonhovealbion:nehemiahoriola",
+      "source": "verified prior senior league",
+      "date": "2026-12-21",
+      "competition": "GB1",
+      "minutes": 1,
+      "appearances": null,
+      "method": "unique PL catalogue club/name; prior senior league minutes"
+    },
+    {
+      "key": "chelsea:shumairamheuka",
+      "source": "verified prior senior league",
+      "date": "2026-12-21",
+      "competition": "GB1",
+      "minutes": 2,
+      "appearances": null,
+      "method": "unique PL catalogue club/name; prior senior league minutes"
+    },
+    {
+      "key": "crystalpalace:joeldrakesthomas",
+      "source": "verified prior senior league",
+      "date": "2026-12-21",
+      "competition": "GB1",
+      "minutes": 7,
+      "appearances": null,
+      "method": "unique PL catalogue club/name; prior senior league minutes"
+    },
+    {
+      "key": "fulham:jonahkusiasare",
+      "source": "verified prior senior league",
+      "date": "2026-12-21",
+      "competition": "GB1",
+      "minutes": 49,
+      "appearances": null,
+      "method": "unique PL catalogue club/name; prior senior league minutes"
+    },
+    {
+      "key": "fulham:macaulayzepa",
+      "source": "verified current senior league",
+      "date": "2026-12-21",
+      "competition": "GB1",
+      "minutes": 21,
+      "appearances": null,
+      "method": "unique PL catalogue club/name; current senior league minutes"
+    },
+    {
+      "key": "manchesterunited:benditomantato",
+      "source": "verified prior senior league",
+      "date": "2026-12-21",
+      "competition": "GB1",
+      "minutes": 15,
+      "appearances": null,
+      "method": "unique PL catalogue club/name; prior senior league minutes"
+    },
+    {
+      "key": "newcastleunited:miodragpivas",
+      "source": "full-career Transfermarkt archive",
+      "date": "2024-09-28",
+      "competition": "NL1",
+      "gameId": "4367853",
+      "providerId": "908890",
+      "minutes": 1,
+      "method": "matched verified senior fixture"
+    },
+    {
+      "key": "nottinghamforest:omarrichards",
+      "source": "full-career Transfermarkt archive",
+      "date": "2021-08-25",
+      "competition": "DFB",
+      "gameId": "3601588",
+      "providerId": "424881",
+      "minutes": 90,
+      "method": "matched verified senior fixture"
+    },
+    {
+      "key": "sunderland:juanangulo",
+      "source": "verified current senior league",
+      "date": "2026-12-21",
+      "competition": "GB1",
+      "minutes": 10,
+      "appearances": null,
+      "method": "unique PL catalogue club/name; current senior league minutes"
+    },
+    {
+      "key": "sunderland:tymurtutierov",
+      "source": "verified current senior league",
+      "date": "2026-12-21",
+      "competition": "GB1",
+      "minutes": 154,
+      "appearances": null,
+      "method": "unique PL catalogue club/name; current senior league minutes"
+    },
+    {
+      "key": "tottenhamhotspur:callumolusesi",
+      "source": "verified prior senior league",
+      "date": "2026-12-21",
+      "competition": "GB1",
+      "minutes": 14,
+      "appearances": null,
+      "method": "unique PL catalogue club/name; prior senior league minutes"
+    },
+    {
+      "key": "tottenhamhotspur:jamespatricklynchrowswell",
+      "source": "verified prior senior league",
+      "date": "2026-12-21",
+      "competition": "GB1",
+      "minutes": 1,
+      "appearances": null,
+      "method": "unique PL catalogue club/name; prior senior league minutes"
+    },
+    {
+      "key": "tottenhamhotspur:junaibyfield",
+      "source": "verified prior senior league",
+      "date": "2026-12-21",
+      "competition": "GB1",
+      "minutes": 1,
+      "appearances": null,
+      "method": "unique PL catalogue club/name; prior senior league minutes"
+    },
+    {
+      "key": "tottenhamhotspur:lucagunter",
+      "source": "https://www.tottenhamhotspur.com/news/1075941/gunter-loaned-to-boreham-wood",
+      "evidence": "14 National League senior appearances on Wealdstone loan in 2024/25; Tottenham reports Boreham Wood loan for 2026/27. Reconcile current loan registration."
+    },
+    {
+      "key": "liverpool:wellitylucky",
+      "source": "https://www.liverpoolfc.com/teams/academy/wellity-lucky",
+      "evidence": "Official club biography confirms competitive senior substitute debut against Crystal Palace in Carabao Cup October 2025."
+    },
+    {
+      "key": "newcastleunited:vakhtangsalia",
+      "source": "https://www.newcastleunited.com/en/teams/U21/vakhtang-salia-player-profile",
+      "evidence": "Club confirms professional Dinamo Tbilisi debut November 2023 and 24 Georgian top-flight appearances."
+    },
+    {
+      "key": "hullcity:cathalmccarthy",
+      "source": "https://kilmarnockfc.co.uk/news/cathal-mccarthy-joins-on-loan-from-hull-city/",
+      "evidence": "Kilmarnock confirms six Championship appearances for Hull and 20 appearances for UCD. Current Kilmarnock loan must be reconciled."
+    },
+    {
+      "key": "nottinghamforest:gradymcdonnell",
+      "source": "https://www.premierleague.com/en/news/4676218/forest-sign-grady-mcdonnell",
+      "evidence": "Official league news confirms Canadian Premier League debut May 2024."
+    },
+    {
+      "key": "newcastleunited:afnerca",
+      "source": "https://nufc-v3-web-prod.stadion.io/en/news/newcastle-united-sign-forward-afner-ca",
+      "evidence": "Club confirms senior Campeonato de Portugal appearance for Amora in 2024/25."
+    }
+  ],
+  "pending": [
+    {
+      "key": "astonvilla:tristonrowe",
+      "name": "Triston Rowe",
+      "club": "Aston Villa",
+      "league": "premier-league",
+      "position": "DEF",
+      "birth": "2006-10-02",
+      "currentStatus": "unknown",
+      "historicalStatus": "unknown",
+      "historicProviderId": null,
+      "status": "unverified-senior-appearance"
+    },
+    {
+      "key": "crystalpalace:luccabenetton",
+      "name": "Lucca Benetton",
+      "club": "Crystal Palace",
+      "league": "premier-league",
+      "position": "GK",
+      "birth": "2010-08-08",
+      "currentStatus": "unknown",
+      "historicalStatus": "unknown",
+      "historicProviderId": null,
+      "status": "unverified-senior-appearance"
+    },
+    {
+      "key": "everton:georgepickford",
+      "name": "George Pickford",
+      "club": "Everton",
+      "league": "premier-league",
+      "position": "GK",
+      "birth": "2007-02-06",
+      "currentStatus": "unknown",
+      "historicalStatus": "unknown",
+      "historicProviderId": null,
+      "status": "unverified-senior-appearance"
+    },
+    {
+      "key": "fulham:dinokaiser",
+      "name": "Dino Kaiser",
+      "club": "Fulham",
+      "league": "premier-league",
+      "position": "GK",
+      "birth": "2007-02-09",
+      "currentStatus": "unknown",
+      "historicalStatus": "unknown",
+      "historicProviderId": null,
+      "status": "unverified-senior-appearance"
+    },
+    {
+      "key": "leedsunited:alfiecresswell",
+      "name": "Alfie Cresswell",
+      "club": "Leeds United",
+      "league": "premier-league",
+      "position": "MID",
+      "birth": "2007-07-15",
+      "currentStatus": "unknown",
+      "historicalStatus": "unknown",
+      "historicProviderId": null,
+      "status": "unverified-senior-appearance"
+    },
+    {
+      "key": "leedsunited:jaydenlienou",
+      "name": "Jayden Lienou",
+      "club": "Leeds United",
+      "league": "premier-league",
+      "position": "DEF",
+      "birth": "2008-04-08",
+      "currentStatus": "unknown",
+      "historicalStatus": "unknown",
+      "historicProviderId": null,
+      "status": "unverified-senior-appearance"
+    },
+    {
+      "key": "liverpool:tallandiaye",
+      "name": "Talla Ndiaye",
+      "club": "Liverpool",
+      "league": "premier-league",
+      "position": "DEF",
+      "birth": "2008-01-06",
+      "currentStatus": "unknown",
+      "historicalStatus": "unknown",
+      "historicProviderId": null,
+      "status": "unverified-senior-appearance"
+    },
+    {
+      "key": "manchesterunited:reecemunro",
+      "name": "Reece Munro",
+      "club": "Manchester United",
+      "league": "premier-league",
+      "position": "DEF",
+      "birth": "2006-12-16",
+      "currentStatus": "unknown",
+      "historicalStatus": "unknown",
+      "historicProviderId": null,
+      "status": "unverified-senior-appearance"
+    },
+    {
+      "key": "newcastleunited:kyranthompson",
+      "name": "Kyran Thompson",
+      "club": "Newcastle United",
+      "league": "premier-league",
+      "position": "MID",
+      "birth": "2009-09-06",
+      "currentStatus": "unknown",
+      "historicalStatus": "unknown",
+      "historicProviderId": null,
+      "status": "unverified-senior-appearance"
+    },
+    {
+      "key": "newcastleunited:masonmiley",
+      "name": "Mason Miley",
+      "club": "Newcastle United",
+      "league": "premier-league",
+      "position": "MID",
+      "birth": "2008-09-29",
+      "currentStatus": "unknown",
+      "historicalStatus": "unknown",
+      "historicProviderId": null,
+      "status": "unverified-senior-appearance"
+    },
+    {
+      "key": "newcastleunited:michaelmills",
+      "name": "Michael Mills",
+      "club": "Newcastle United",
+      "league": "premier-league",
+      "position": "MID",
+      "birth": "2009-02-18",
+      "currentStatus": "unknown",
+      "historicalStatus": "unknown",
+      "historicProviderId": null,
+      "status": "unverified-senior-appearance"
+    },
+    {
+      "key": "sunderland:jackwhittaker",
+      "name": "Jack Whittaker",
+      "club": "Sunderland",
+      "league": "premier-league",
+      "position": "MID",
+      "birth": "2006-10-14",
+      "currentStatus": "unknown",
+      "historicalStatus": "unknown",
+      "historicProviderId": null,
+      "status": "unverified-senior-appearance"
+    },
+    {
+      "key": "sunderland:jensonjones",
+      "name": "Jenson Jones",
+      "club": "Sunderland",
+      "league": "premier-league",
+      "position": "DEF",
+      "birth": "2006-06-26",
+      "currentStatus": "unknown",
+      "historicalStatus": "unknown",
+      "historicProviderId": null,
+      "status": "unverified-senior-appearance"
+    },
+    {
+      "key": "fulham:dancasey",
+      "oldBirth": "1997-10-29",
+      "birth": "2007-08-30",
+      "position": "MID",
+      "status": "unverified-senior-appearance",
+      "discardProof": "Archive appearance belongs to an unrelated older player; correct Fulham academy attacking midfielder has zero PL appearances, which alone does not prove never debuted.",
+      "sources": [
+        "https://www.fulhamfc.com/teams/under-21s/dan-casey",
+        "https://www.premierleague.com/en/players/628799/dan-casey/career"
+      ]
+    }
+  ],
+  "note": "Proof establishes senior eligibility, not necessarily current club registration, exact DOB or opening rating. No new candidate added until those checks."
+}
