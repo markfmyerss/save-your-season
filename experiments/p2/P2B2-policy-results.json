@@ -1,0 +1,367 @@
+{
+  "summary": {
+    "premier-league": {
+      "players": 576,
+      "bands": {
+        "price-and-participation": 421,
+        "price-with-limited-participation": 113,
+        "stale-price-review": 2,
+        "participation-only": 2,
+        "insufficient-evidence": 38
+      },
+      "modeledWithoutPrice": 0,
+      "modeledWithoutEligibleEvidence": 0,
+      "historicalPriceSelected": 6,
+      "keeperReview": 68
+    },
+    "la-liga": {
+      "players": 515,
+      "bands": {
+        "price-and-participation": 413,
+        "price-with-limited-participation": 102,
+        "stale-price-review": 0,
+        "participation-only": 0,
+        "insufficient-evidence": 0
+      },
+      "modeledWithoutPrice": 0,
+      "modeledWithoutEligibleEvidence": 0,
+      "historicalPriceSelected": 1,
+      "keeperReview": 47
+    },
+    "bundesliga": {
+      "players": 505,
+      "bands": {
+        "price-and-participation": 337,
+        "price-with-limited-participation": 166,
+        "stale-price-review": 0,
+        "participation-only": 0,
+        "insufficient-evidence": 2
+      },
+      "modeledWithoutPrice": 0,
+      "modeledWithoutEligibleEvidence": 0,
+      "historicalPriceSelected": 0,
+      "keeperReview": 60
+    },
+    "serie-a": {
+      "players": 578,
+      "bands": {
+        "price-and-participation": 412,
+        "price-with-limited-participation": 166,
+        "stale-price-review": 0,
+        "participation-only": 0,
+        "insufficient-evidence": 0
+      },
+      "modeledWithoutPrice": 0,
+      "modeledWithoutEligibleEvidence": 0,
+      "historicalPriceSelected": 0,
+      "keeperReview": 68
+    },
+    "ligue-1": {
+      "players": 478,
+      "bands": {
+        "price-and-participation": 333,
+        "price-with-limited-participation": 133,
+        "stale-price-review": 0,
+        "participation-only": 1,
+        "insufficient-evidence": 11
+      },
+      "modeledWithoutPrice": 0,
+      "modeledWithoutEligibleEvidence": 0,
+      "historicalPriceSelected": 0,
+      "keeperReview": 51
+    },
+    "championship": {
+      "players": 734,
+      "bands": {
+        "price-and-participation": 48,
+        "price-with-limited-participation": 205,
+        "stale-price-review": 54,
+        "participation-only": 315,
+        "insufficient-evidence": 112
+      },
+      "modeledWithoutPrice": 419,
+      "modeledWithoutEligibleEvidence": 109,
+      "historicalPriceSelected": 307,
+      "keeperReview": 74
+    },
+    "segunda-division": {
+      "players": 710,
+      "bands": {
+        "price-and-participation": 21,
+        "price-with-limited-participation": 121,
+        "stale-price-review": 10,
+        "participation-only": 398,
+        "insufficient-evidence": 160
+      },
+      "modeledWithoutPrice": 537,
+      "modeledWithoutEligibleEvidence": 157,
+      "historicalPriceSelected": 152,
+      "keeperReview": 74
+    },
+    "total": {
+      "players": 4096,
+      "bands": {
+        "price-and-participation": 1985,
+        "price-with-limited-participation": 1006,
+        "stale-price-review": 66,
+        "participation-only": 716,
+        "insufficient-evidence": 323
+      },
+      "modeledWithoutPrice": 956,
+      "modeledWithoutEligibleEvidence": 266,
+      "historicalPriceSelected": 466,
+      "keeperReview": 442
+    }
+  },
+  "checks": 28672,
+  "sample": [
+    {
+      "name": "Bukayo Saka",
+      "club": "Arsenal",
+      "position": "FWD",
+      "version": "p2b2-confidence-v0.1",
+      "band": "price-and-participation",
+      "valuation": {
+        "eur": 110000000,
+        "date": "2026-12-21",
+        "source": "bundled-catalogue",
+        "kind": "dated-catalogue-price",
+        "confidence": 0.891,
+        "datePrecision": "capture-date-not-confirmed-individual-update",
+        "ageDays": 5
+      },
+      "current": {
+        "status": "positive",
+        "confidence": 0.777,
+        "date": "2026-12-21",
+        "minutes": 596,
+        "starts": 7,
+        "appearances": null,
+        "source": "pl-catalogue"
+      },
+      "historical": {
+        "status": "positive",
+        "confidence": 0.479,
+        "date": "2026-05-18",
+        "minutes": 2226,
+        "appearances": 31,
+        "competition": "GB1"
+      },
+      "participationConfidence": 0.777,
+      "review": []
+    },
+    {
+      "name": "Dermot Mee",
+      "club": "Manchester United",
+      "position": "GK",
+      "version": "p2b2-confidence-v0.1",
+      "band": "insufficient-evidence",
+      "valuation": null,
+      "current": {
+        "status": "unknown",
+        "confidence": 0
+      },
+      "historical": {
+        "status": "unknown",
+        "confidence": 0
+      },
+      "participationConfidence": 0,
+      "review": [
+        "no eligible individual valuation",
+        "limited corroborating participation",
+        "keeper-specific quality review"
+      ]
+    },
+    {
+      "name": "Diogo Dalot",
+      "club": "Manchester United",
+      "position": "DEF",
+      "version": "p2b2-confidence-v0.1",
+      "band": "price-and-participation",
+      "valuation": {
+        "eur": 30000000,
+        "date": "2026-12-21",
+        "source": "bundled-catalogue",
+        "kind": "dated-catalogue-price",
+        "confidence": 0.891,
+        "datePrecision": "capture-date-not-confirmed-individual-update",
+        "ageDays": 5
+      },
+      "current": {
+        "status": "positive",
+        "confidence": 0.939,
+        "date": "2026-12-21",
+        "minutes": 1173,
+        "starts": 13,
+        "appearances": null,
+        "source": "pl-catalogue"
+      },
+      "historical": {
+        "status": "positive",
+        "confidence": 0.478,
+        "date": "2026-05-17",
+        "minutes": 2616,
+        "appearances": 34,
+        "competition": "GB1"
+      },
+      "participationConfidence": 0.939,
+      "review": []
+    },
+    {
+      "name": "Federico Valverde",
+      "club": "Real Madrid",
+      "position": "MID",
+      "version": "p2b2-confidence-v0.1",
+      "band": "price-and-participation",
+      "valuation": {
+        "eur": 90000000,
+        "date": "2026-06-05",
+        "source": "bundled-catalogue",
+        "kind": "dated-catalogue-price",
+        "confidence": 0.679,
+        "datePrecision": "dated-valuation",
+        "ageDays": 204
+      },
+      "current": {
+        "status": "positive",
+        "confidence": 0.84,
+        "date": "2026-12-21",
+        "minutes": 1374,
+        "starts": 16,
+        "appearances": 17,
+        "source": "bundled-la-liga-match-details"
+      },
+      "historical": {
+        "status": "positive",
+        "confidence": 0.485,
+        "date": "2026-05-23",
+        "minutes": 2747,
+        "appearances": 33,
+        "competition": "ES1"
+      },
+      "participationConfidence": 0.84,
+      "review": []
+    },
+    {
+      "name": "Ryan Allsop",
+      "club": "Birmingham City",
+      "position": "GK",
+      "version": "p2b2-confidence-v0.1",
+      "band": "participation-only",
+      "valuation": null,
+      "current": {
+        "status": "positive",
+        "confidence": 0.425,
+        "date": "2026-12-26",
+        "minutes": null,
+        "starts": 4,
+        "appearances": 6,
+        "source": "espn-season-roster"
+      },
+      "historical": {
+        "status": "unknown",
+        "confidence": 0
+      },
+      "participationConfidence": 0.425,
+      "review": [
+        "no eligible individual valuation",
+        "keeper-specific quality review"
+      ]
+    },
+    {
+      "name": "Bradley Mayo",
+      "club": "Birmingham City",
+      "position": "GK",
+      "version": "p2b2-confidence-v0.1",
+      "band": "insufficient-evidence",
+      "valuation": null,
+      "current": {
+        "status": "reported-zero",
+        "confidence": 0,
+        "date": "2026-12-26"
+      },
+      "historical": {
+        "status": "unknown",
+        "confidence": 0
+      },
+      "participationConfidence": 0,
+      "review": [
+        "no eligible individual valuation",
+        "limited corroborating participation",
+        "reported zero is not low ability",
+        "keeper-specific quality review"
+      ]
+    },
+    {
+      "name": "Martin Valjent",
+      "club": "Mallorca",
+      "position": "DEF",
+      "version": "p2b2-confidence-v0.1",
+      "band": "price-with-limited-participation",
+      "valuation": {
+        "eur": 3000000,
+        "date": "2026-06-05",
+        "source": "dcaribou-archive",
+        "kind": "dated-historical-price",
+        "confidence": 0.548,
+        "datePrecision": "dated-valuation",
+        "ageDays": 204
+      },
+      "current": {
+        "status": "positive",
+        "confidence": 0.85,
+        "date": "2026-12-26",
+        "minutes": null,
+        "starts": 16,
+        "appearances": 16,
+        "source": "espn-season-roster"
+      },
+      "historical": {
+        "status": "positive",
+        "confidence": 0.46,
+        "date": "2026-05-23",
+        "minutes": 3309,
+        "appearances": 37,
+        "competition": "ES1"
+      },
+      "participationConfidence": 0.85,
+      "review": [
+        "dated value is weak or old"
+      ]
+    },
+    {
+      "name": "Stefan Bajčetić",
+      "club": "RC Celta Fortuna",
+      "position": "MID",
+      "version": "p2b2-confidence-v0.1",
+      "band": "price-with-limited-participation",
+      "valuation": {
+        "eur": 4000000,
+        "date": "2026-06-03",
+        "source": "dcaribou-archive",
+        "kind": "dated-historical-price",
+        "confidence": 0.546,
+        "datePrecision": "dated-valuation",
+        "ageDays": 206
+      },
+      "current": {
+        "status": "positive",
+        "confidence": 0.285,
+        "date": "2026-12-26",
+        "minutes": null,
+        "starts": 2,
+        "appearances": 8,
+        "source": "espn-season-roster"
+      },
+      "historical": {
+        "status": "unknown",
+        "confidence": 0
+      },
+      "participationConfidence": 0.285,
+      "review": [
+        "dated value is weak or old",
+        "limited corroborating participation"
+      ]
+    }
+  ]
+}
