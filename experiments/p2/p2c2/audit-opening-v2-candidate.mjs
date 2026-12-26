@@ -53,7 +53,10 @@ const rows=source.rows.map(row=>{
   priorMinutes:row.evidence.historical?.minutes??null,participationConfidence:row.evidence.participationConfidence,
   sourceEvidenceBand:row.evidence.band,identityMatch:row.seasonRosterMatch??row.historicalMatch??null};
 });
-assert.equal(rows.length,4096);assert.equal(used.size,anchors.length);
+const exclusions=(source.meta.identityOverlay?.decisions??[]).filter(d=>d.status==='excluded');
+const excludedKeys=new Set(exclusions.map(d=>d.key));assert.equal(excludedKeys.size,exclusions.length);
+for(const d of exclusions){assert.equal(d.authority,'user');assert.ok(!keySeen.has(d.key));assert.ok(by.has(key({league:d.league,club:d.club,name:d.name,position:d.oldPosition})));assert.ok(!anchorMap.has(d.key));}
+assert.equal(rows.length,by.size-excludedKeys.size);assert.equal(used.size,anchors.length);
 assert.ok(rows.every(r=>Number.isInteger(r.overall)&&r.overall>=50&&r.overall<=94));
 const mean=(a,k)=>a.length?Math.round(a.reduce((s,r)=>s+r[k],0)/a.length*100)/100:null;
 const count=(a,p)=>a.filter(p).length;
@@ -84,7 +87,7 @@ const a={total:summarize(rows),leagues:Object.fromEntries(leagueIds.map(l=>[l,su
  clubs,contextChecks,pricedChecks,identityHolds:rows.filter(r=>r.releaseHold).map(({key,club,name,position,birth,old,overall,identityMatch})=>({key,club,name,position,birth,old,overall,identityMatch})),
  top:rows.filter(r=>r.overall>=86).sort((a,b)=>b.overall-a.overall||a.name.localeCompare(b.name)).map(({name,club,position,old,overall,proxy,anchorReason,releaseHold})=>({name,club,position,old,overall,proxy,anchorReason,releaseHold})),
  unreviewedExtreme:rows.filter(r=>!r.anchorReason&&(r.overall>=86||Math.abs(r.delta)>=10)).map(({name,club,position,old,overall,confidence,releaseHold})=>({name,club,position,old,overall,confidence,releaseHold}))};
-const meta={version:candidateVersion,cutoff:date,inputs:{evidence:digest(evidenceFile),baseline:digest(baselineFile),anchors:digest(anchorFile)},scope:'offline 4096-row catalogue, not a production rating map'};
+const meta={version:candidateVersion,cutoff:date,inputs:{evidence:digest(evidenceFile),baseline:digest(baselineFile),anchors:digest(anchorFile)},scope:exclusions.length?`offline ${rows.length}-row active catalogue, not a production rating map`:'offline 4096-row catalogue, not a production rating map',...(exclusions.length?{excludedOpeningPlayers:exclusions}:{})};
 fs.writeFileSync(outputPrefix+'.json',JSON.stringify({meta,summary:a,rows},null,2)+'\n');
 fs.writeFileSync(outputPrefix+'-summary.json',JSON.stringify({meta,...a},null,2)+'\n');
 const cols=['key','league','club','name','position','birth','age','old','p2a','overall','delta','proxy','method','confidence','lower','upper','releaseHold','priceConflict','modeledValue','valuationEur','valuationDate','currentStarts','currentMinutes','currentAppearances','priorMinutes','participationConfidence','sourceEvidenceBand','identityMatch','review','anchorReason'];
