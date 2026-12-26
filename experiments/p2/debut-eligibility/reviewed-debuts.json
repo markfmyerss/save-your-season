@@ -1960,5 +1960,887 @@
     "source": "https://datencenter.dfb.de/en/data-center/people/404290/player",
     "evidence": "34 senior VfL Bochum games in 2025/26 per DFB",
     "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "laspalmas:adamarvelo",
+    "name": "Adam Arvelo",
+    "club": "Las Palmas",
+    "status": "verified-debut",
+    "source": "https://www.sporting.pt/pt/noticias/futebol/equipa-b/2025-02-22/desaire-ao-cair-do-pano",
+    "evidence": "Official match report confirms starter (45 min) in Sporting B senior Liga 3 match vs Belenenses 2025-02-22",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "sslazio:filipebordon",
+    "name": "Filipe Bordon",
+    "club": "SS Lazio",
+    "status": "verified-debut",
+    "source": "https://www.fotmob.com/it/leagues/86/stats/season/27577/players/mins_played/team/189475/sudtirol",
+    "evidence": "15 senior Serie B games (458 min) for Südtirol 2025/26",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "lemansfc:joaoalmeida",
+    "name": "João Almeida",
+    "club": "Le Mans FC",
+    "status": "verified-debut",
+    "source": "https://www.ogol.com.br/noticias/coritiba-confirma-renovacao-de-jovem-destaque-na-lateral/1056690",
+    "evidence": "23 Coritiba senior games in 2025, six Campeonato Paranaense in 2026; returned from Le Mans loan December per ge.globo.com",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "burgos:diegogonzalez",
+    "name": "Diego González",
+    "club": "Burgos",
+    "status": "verified-debut",
+    "source": "https://www.lapreferente.com/J410857C16542/burgos-cf-promesas/diego-gonzalez.html",
+    "evidence": "Four senior Tercera Federación matches (360 min) for Burgos Promesas",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "sslazio:daviderenzetti",
+    "name": "Davide Renzetti",
+    "club": "SS Lazio",
+    "status": "verified-debut",
+    "source": "https://scoutingweb.calciotel.it/calciatore/renzetti-davide/132392/2025",
+    "evidence": "23 Serie C games on senior Bra loan during 2025/26",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "atalantabc:thomaspompei",
+    "name": "Thomas Pompei",
+    "club": "Atalanta BC",
+    "status": "verified-debut",
+    "source": "https://www.atalanta.it/news/benvenuto-thomas-pompei",
+    "evidence": "Club confirms 15 senior Serie C matches for Cosenza including playoffs",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "lemansfc:enzovagner",
+    "name": "Enzo Vagner",
+    "club": "Le Mans FC",
+    "status": "verified-debut",
+    "source": "https://thefootdata.com/joueurs/1574174189830198",
+    "evidence": "Four competitive senior National 2 starts in 2026/27, including 78 minutes vs St Philbert 19 September",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "norwichcity:gabrielforsyth",
+    "name": "Gabriel Forsyth",
+    "club": "Norwich City",
+    "status": "verified-debut",
+    "source": "https://theanalyst.com/players/959/gabriel-forsyth/career",
+    "evidence": "Five senior Norwich matches (163 minutes)",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "girona:mohammedhamony",
+    "name": "Mohammed Hamony",
+    "club": "Girona",
+    "status": "verified-debut",
+    "source": "https://www.lapreferente.com/J553128/girona-fc-b/hamony.html",
+    "evidence": "20 senior Segunda Federación and 23 Tercera Federación games for Girona B",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "albacete:capi",
+    "name": "Capi",
+    "club": "Albacete",
+    "status": "verified-debut",
+    "source": "https://www.bdfutbol.com/es/j/j306232.html",
+    "evidence": "12 Segunda appearances (438 min) for Albacete 2025/26",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "cagliaricalcio:ivansulev",
+    "name": "Ivan Sulev",
+    "club": "Cagliari Calcio",
+    "status": "verified-debut",
+    "source": "https://cagliaricalcio.com/giocatore/ivan-sulev/",
+    "evidence": "Club confirms senior first-team debut for Lokomotiv Plovdiv in December 2021",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "leganes:nicolozano",
+    "name": "Nico Lozano",
+    "club": "Leganés",
+    "status": "verified-debut",
+    "source": "https://www.lapreferente.com/J401001C22262/cd-leganes-b/nico-lozano.html",
+    "evidence": "Two senior Tercera Federación games for Leganés B (180 min); same age, club and position",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "stokecity:freddieanderson",
+    "name": "Freddie Anderson",
+    "club": "Stoke City",
+    "status": "verified-debut",
+    "source": "https://www.youtube.com/watch?v=_S3X3h_Hc-4",
+    "evidence": "Official Stoke match highlights description confirms goal and senior Carabao Cup debut vs Carlisle August 2024",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "realsociedadii:unaxayo",
+    "name": "Unax Ayo",
+    "club": "Real Sociedad II",
+    "status": "verified-debut",
+    "source": "https://en.wikipedia.org/wiki/Unax_Ayo",
+    "evidence": "15 senior Real Sociedad B games, senior Tercera Federación debut for C against Eibar C Sept 2025",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "1fcunionberlin:julienfriedrich",
+    "name": "Julien Friedrich",
+    "club": "1.FC Union Berlin",
+    "status": "verified-debut",
+    "source": "https://datencenter.dfb.de/personen/julien-friedrich/spieler",
+    "evidence": "34 senior Regionalliga Nordost games through May 2026",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "southampton:joachimsanda",
+    "name": "Joachim Sanda",
+    "club": "Southampton",
+    "status": "verified-debut",
+    "source": "https://www.southamptonfc.com/en/news/article/kayi-sanda-becomes-a-saint",
+    "evidence": "Official club confirms 37 French senior league games for Valenciennes",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "cardiffcity:dakaraimafico",
+    "name": "Dakarai Mafico",
+    "club": "Cardiff City",
+    "status": "verified-debut",
+    "source": "https://ytfc.net/2026/01/dakarai-mafico-joins-yeovil-town-on-loan-from-cardiff-city/",
+    "evidence": "Senior Cardiff debut as starter against Rotherham League One 16 August 2025",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "swanseacity:thomaswoodward",
+    "name": "Thomas Woodward",
+    "club": "Swansea City",
+    "status": "verified-debut",
+    "source": "https://www.aol.com/articles/woodwards-debut-remember-watts-unlucky-131247000.html",
+    "evidence": "Swansea senior debut against Charlton final day 2025/26",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "deportivoacoruna:noecarrillo",
+    "name": "Noé Carrillo",
+    "club": "Deportivo A Coruña",
+    "status": "verified-debut",
+    "source": "https://as.com/futbol/segunda/el-depor-blinda-a-otra-de-sus-perlas-noe-carrillo-renueva-hasta-2029-f202605-n/",
+    "evidence": "22 Segunda Federación games for Fabril and Copa del Rey senior debut goal vs Mallorca",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "wolverhamptonwanderers:saheedolagunju",
+    "name": "Saheed Olagunju",
+    "club": "Wolverhampton Wanderers",
+    "status": "verified-debut",
+    "source": "https://www.wolves.co.uk/news/mens-first-team/20260826-olagunju-as-a-kid-you-work-hard-for-this/?isNative=true",
+    "evidence": "Club confirms senior Carabao Cup debut, goal and clean sheet vs Sheffield Wednesday 25 August 2026",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "eintrachtfrankfurt:amilsiljevic",
+    "name": "Amil Siljevic",
+    "club": "Eintracht Frankfurt",
+    "status": "verified-debut",
+    "source": "https://datencenter.dfb.de/datencenter/personen/amil-siljevic/spieler",
+    "evidence": "15 senior Eintracht Frankfurt II games 2026/27 per DFB",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "norwichcity:elliotmyles",
+    "name": "Elliot Myles",
+    "club": "Norwich City",
+    "status": "verified-debut",
+    "source": "https://theanalyst.com/players/966/elliot-myles/career",
+    "evidence": "Three competitive senior Norwich games (42 minutes)",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "lehavreac:guynoelzohouri",
+    "name": "Guy-Noël Zohouri",
+    "club": "Le Havre AC",
+    "status": "verified-debut",
+    "source": "https://hac.football/fr/players/4e4c7adlrs47ivsos121pjpqs",
+    "evidence": "Official club confirms two Ligue 1 appearances 2026/27, prior senior National 3",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "cardiffcity:jacthomas",
+    "name": "Jac Thomas",
+    "club": "Cardiff City",
+    "status": "verified-debut",
+    "source": "https://www.soccerbase.com/players/player.sd?player_id=217819",
+    "evidence": "Seven senior National League North games and one goal for Merthyr on loan",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "rcceltafortuna:angeldavila",
+    "name": "Ángel Davila",
+    "club": "RC Celta Fortuna",
+    "status": "verified-debut",
+    "source": "https://www.lavozdegalicia.es/amp/noticia/gradario/2026/09/01/doble-debut-canterano-celta-angel-davila/00031788252051637865269.htm",
+    "evidence": "Senior Fortuna and Segunda debut against Castellón 31 August 2026",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "svwerderbremen:darwinsoylu",
+    "name": "Darwin Soylu",
+    "club": "SV Werder Bremen",
+    "status": "verified-debut",
+    "source": "https://datencenter.dfb.de/datencenter/personen/darwin-soylu/spieler",
+    "evidence": "14 senior Werder Bremen II games per DFB",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "stadebrestois29:mathislaine",
+    "name": "Mathis Lainé",
+    "club": "Stade Brestois 29",
+    "status": "verified-debut",
+    "source": "https://www.ouest-france.fr/sport/football/stade-brestois/mercato-stade-brestois-le-jeune-professionnel-mathis-laine-va-etre-prete-en-ligue-3-jusqua-la-fin-de-la-saison-05ff3604-f64f-11f1-b219-3f5f3696a494",
+    "evidence": "Competitive senior Ligue 1 appearances against Le Mans and Nice, plus National 2",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "asmonaco:julesstawiecki",
+    "name": "Jules Stawiecki",
+    "club": "AS Monaco",
+    "status": "verified-debut",
+    "source": "https://www.asmonaco.com/en/joueurs/jules-stawiecki",
+    "evidence": "Club's profile confirms ten senior National 3 starts at Dijon reserve team aged 16",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "malagacf:aaronochoa",
+    "name": "Aarón Ochoa",
+    "club": "Málaga CF",
+    "status": "verified-debut",
+    "source": "https://www.malagacf.com/jugadores/aaron-ochoa",
+    "evidence": "Club confirms Copa del Rey senior debut on 6 December 2023 against Eldense",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "lincolncity:charlieparks",
+    "name": "Charlie Parks",
+    "club": "Lincoln City",
+    "status": "verified-debut",
+    "source": "https://www.gainsboroughtrinity.com/news/match-reports/1791-gainsborough-trinity-1-hebburn-town-4",
+    "evidence": "Official senior Northern Premier League match report describes Parks playing on loan against Hebburn Town November 2025",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "fcbarcelona:jessebisiwu",
+    "name": "Jesse Bisiwu",
+    "club": "FC Barcelona",
+    "status": "verified-debut",
+    "source": "https://www.fcbarcelona.es/es/futbol/barca-b/jugadores/4571670/bisiwu",
+    "evidence": "Club confirms 36 competitive Belgian second-tier Club NXT matches",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "levanteud:yanismusuayi",
+    "name": "Yanis Musuayi",
+    "club": "Levante UD",
+    "status": "verified-debut",
+    "source": "https://www.levanteud.com/en/news/levante-ud-adds-yanis-musuayi-to-their-forward-line",
+    "evidence": "Club confirms 2024 professional debut with Deinze and senior Club NXT record",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "albacete:diegorodriguezrivas",
+    "name": "Diego Rodríguez Rivas",
+    "club": "Albacete",
+    "status": "verified-debut",
+    "source": "https://www.lapreferente.com/J410936C12565/albacete-balompie/dieguito.html",
+    "evidence": "36 senior Tercera Federación games for Atlético Albacete (2778 min)",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "albacete:miguelscottbelemescribano",
+    "name": "Miguel Scott Belem Escribano",
+    "club": "Albacete",
+    "status": "verified-debut",
+    "source": "https://www.albacetebalompie.es/noticias/scott-un-joven-valor-que-seguira-creciendo-en-el-albacete-balompie",
+    "evidence": "Official club confirms full minutes of five league games for Atlético Albacete",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "almeria:ayoubakone",
+    "name": "Ayouba Koné",
+    "club": "Almería",
+    "status": "verified-debut",
+    "source": "https://www.diariodealmeria.es/deportes/ayouba-kone-refuerzo-invernal-almeria_0_2005642071.html",
+    "evidence": "Senior Tercera Federación regular for CE Mercadal before Almería B transfer",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "almeria:danielsanchez",
+    "name": "Daniel Sánchez",
+    "club": "Almería",
+    "status": "verified-debut",
+    "source": "https://www.lapreferente.com/J449130C27106/ud-almeria/dani-sanchez-t.html",
+    "evidence": "Six senior Tercera Federación and one Segunda Federación appearances for Almería B",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "burgos:cristiantorrelavid",
+    "name": "Cristian Torrelavid",
+    "club": "Burgos",
+    "status": "verified-debut",
+    "source": "https://www.lapreferente.com/J356454C26703/burgos-cf/cristian.html",
+    "evidence": "Five Segunda Federación senior appearances for Ibiza-Islas Pitiusas",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "burgos:davidhernaizgarcia",
+    "name": "David Hernáiz García",
+    "club": "Burgos",
+    "status": "verified-debut",
+    "source": "https://www.rfcylf.es/pnfg/NPcd/NFG_CmpPartido?CodActa=26134944&cod_primaria=1000120",
+    "evidence": "Official Tercera Federación match sheet records goal Oct 11 2026",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "burgos:pablosagredogarcia",
+    "name": "Pablo Sagredo García",
+    "club": "Burgos",
+    "status": "verified-debut",
+    "source": "https://www.lapreferente.com/J313747C22300/fc-santa-coloma/sagredo.html",
+    "evidence": "41 senior Tercera Federación games for Burgos Promesas",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "cadiz:cesardiazcamacho",
+    "name": "César Díaz Camacho",
+    "club": "Cádiz",
+    "status": "verified-debut",
+    "source": "https://www.lapreferente.com/J174481C22310/cadiz-cf/cesar.html",
+    "evidence": "Seven senior Tercera Federación appearances in prior campaign plus three 2026/27",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "castellon:oscaralbiolginer",
+    "name": "Óscar Albiol Giner",
+    "club": "Castellón",
+    "status": "verified-debut",
+    "source": "https://www.lapreferente.com/J561260C16916/cd-castellon-b/oscar.html",
+    "evidence": "15 senior Segunda Federación games (408 min) for Castellón B; source FWD versus roster MID",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "castellon:nicolasfontesteban",
+    "name": "Nicolás Font Esteban",
+    "club": "Castellón",
+    "status": "verified-debut",
+    "source": "https://www.lapreferente.com/J316267C22301/ourense-cf/nico-font.html",
+    "evidence": "26 senior Segunda Federación and 32 Tercera Federación games for Castellón B",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "castellon:josenadalsanchis",
+    "name": "José Nadal Sanchis",
+    "club": "Castellón",
+    "status": "verified-debut",
+    "source": "https://futbolconlupa.com/jugadores/jose-nadal-sanchis-35720",
+    "evidence": "Senior Segunda Federación starts incl. 90 min against Poblense Oct 11",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "castellon:manueljuanportela",
+    "name": "Manuel Juan Portela",
+    "club": "Castellón",
+    "status": "verified-debut",
+    "source": "https://www.lapreferente.com/J360796/cd-castellon-b/juan.html",
+    "evidence": "Senior Segunda Federación start for Castellón B (63 min)",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "cdsabadell:manelestevezrubio",
+    "name": "Manel Estévez Rubio",
+    "club": "CD Sabadell",
+    "status": "verified-debut",
+    "source": "https://www.lapreferente.com/J438223C4402/ce-sabadell-fc/estevez.html",
+    "evidence": "Six Lliga Elit senior games (540 min) for Sabadell B",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "cdsabadell:rogerfarreronsvila",
+    "name": "Roger Farrerons Vila",
+    "club": "CD Sabadell",
+    "status": "verified-debut",
+    "source": "https://www.lapreferente.com/J448951C26775/ce-sabadell-b/roger.html",
+    "evidence": "25 senior Tercera Federación games for Vilassar de Mar; two Sabadell B Lliga Elit",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "cdsabadell:samuelbaulomejias",
+    "name": "Samuel Bauló Mejías",
+    "club": "CD Sabadell",
+    "status": "verified-debut",
+    "source": "https://www.lapreferente.com/J580343C26954/ce-sabadell-b/samu-baulo.html",
+    "evidence": "Four senior Lliga Elit games (276 min) for Sabadell B",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "ceuta:ayoubeakabou",
+    "name": "Ayoube Akabou",
+    "club": "Ceuta",
+    "status": "verified-debut",
+    "source": "https://www.lapreferente.com/J728092C26704/ad-ceuta-fc-b/ayoube-akabou.html",
+    "evidence": "Two senior Tercera Federación games (180 min) for Ceuta B",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "ceuta:josemiguelgomezbapori",
+    "name": "José Miguel Gómez Bapori",
+    "club": "Ceuta",
+    "status": "verified-debut",
+    "source": "https://www.lapreferente.com/J513148C25718/sporting-atletico/josemi.html",
+    "evidence": "Seven senior Tercera Federación games for Ceuta B (316 min)",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "ceuta:magnoalexandermurilloarboleda",
+    "name": "Magno Alexander Murillo Arboleda",
+    "club": "Ceuta",
+    "status": "verified-debut",
+    "source": "https://www.lapreferente.com/J608590/magno.html",
+    "evidence": "Four senior Tercera Federación appearances for Ceuta B (291 min)",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "cordoba:alejandroarevalo",
+    "name": "Alejandro Arevalo",
+    "club": "Córdoba",
+    "status": "verified-debut",
+    "source": "https://www.lapreferente.com/J306114C14976/cordoba-cf/alex-arevalo.html",
+    "evidence": "22 senior Tercera Federación games (1896 min) and 11 more for Córdoba B",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "cordoba:borjagarciacriado",
+    "name": "Borja García Criado",
+    "club": "Córdoba",
+    "status": "verified-debut",
+    "source": "https://www.lapreferente.com/J194258C13169/cordoba-cf-b/borja.html",
+    "evidence": "14 senior Tercera Federación games, 1103 min",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "eibar:haritzortuzarmarino",
+    "name": "Haritz Ortuzar Mariño",
+    "club": "Eibar",
+    "status": "verified-debut",
+    "source": "https://www.lapreferente.com/J454429C26710/sd-eibar-c/haritz-ortuzar.html",
+    "evidence": "16 senior Segunda Federación and 21 Tercera Federación games",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "eibar:ikerzubiriaazpiroz",
+    "name": "Iker Zubiría Azpiroz",
+    "club": "Eibar",
+    "status": "verified-debut",
+    "source": "https://futbolconlupa.com/jugadores/iker-zubiria-azpiroz-28353",
+    "evidence": "Senior Segunda Federación start vs Compostela 27 September 2026 (85 min)",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "eldense:ikercarbonellgarcia",
+    "name": "Iker Carbonell García",
+    "club": "Eldense",
+    "status": "verified-debut",
+    "source": "https://www.lapreferente.com/J316080C13120/cd-eldense/iker.html",
+    "evidence": "22 senior Tercera Federación games (1374 min); source winger/roster DEF discrepancy",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "eldense:antoniodavidmarinfernandez",
+    "name": "Antonio David Marín Fernández",
+    "club": "Eldense",
+    "status": "verified-debut",
+    "source": "https://www.lapreferente.com/J410690C10030/cd-eldense/marin.html",
+    "evidence": "31 and 33 senior Tercera Federación appearances for Santa Marta Tormes",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "eldense:cristianamarillobleda",
+    "name": "Cristian Amarillo Bleda",
+    "club": "Eldense",
+    "status": "verified-debut",
+    "source": "https://www.lapreferente.com/J424950C11619/cd-eldense/cristian-amarillo.html",
+    "evidence": "Two senior Tercera Federación and 30 Lliga Comunitat games for Eldense B",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "girona:guillembadiagutierrez",
+    "name": "Guillem Badía Gutiérrez",
+    "club": "Girona",
+    "status": "verified-debut",
+    "source": "https://futbolconlupa.com/jugadores/guillem-badia-gutierrez-18095",
+    "evidence": "Senior Segunda Federación starts including goal and 90 min against Ebro Oct 17",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "laspalmas:eduardmohedanoserrano",
+    "name": "Eduard Mohedano Serrano",
+    "club": "Las Palmas",
+    "status": "verified-debut",
+    "source": "https://www.lapreferente.com/J282196C12897/unif-bellvitge/mohedano.html",
+    "evidence": "15 senior Tercera Federación games (1305 min) for Sabadell B",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "laspalmas:aidanpieterperezkraaijeveld",
+    "name": "Aidán Pieter Pérez Kraaijeveld",
+    "club": "Las Palmas",
+    "status": "verified-debut",
+    "source": "https://www.lapreferente.com/J522672C26713/ud-las-palmas-c/aidan.html",
+    "evidence": "Senior Tercera Federación 14 Las Palmas C games and 18 Panadería Pulido games",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "laspalmas:rachidsaiahbouchaiba",
+    "name": "Rachid Saiah Bouchaiba",
+    "club": "Las Palmas",
+    "status": "verified-debut",
+    "source": "https://futbolconlupa.com/jugadores/rachid-saiah-bouchaiba-16997",
+    "evidence": "Senior Tercera Federación full match vs Villa de Santa Brígida Oct 9, six Segunda Federación matches",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "laspalmas:aimardominguezrodriguez",
+    "name": "Aimar Domínguez Rodríguez",
+    "club": "Las Palmas",
+    "status": "verified-debut",
+    "source": "https://www.lapreferente.com/J672800C26703/ud-las-palmas/aimar.html",
+    "evidence": "Two senior Segunda Federación games (44 min)",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "laspalmas:jeredianjoselopezmendez",
+    "name": "Jeredian José López Méndez",
+    "club": "Las Palmas",
+    "status": "verified-debut",
+    "source": "https://www.lapreferente.com/J418026C22310/ud-las-palmas/jeredian.html",
+    "evidence": "Seven senior Tercera Federación games for Las Palmas C (299 min)",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "leganes:alexfita",
+    "name": "Álex Fita",
+    "club": "Leganés",
+    "status": "verified-debut",
+    "source": "https://www.lapreferente.com/J422609C19711/cd-leganes-b/alex-fita.html",
+    "evidence": "Eight senior Primera Federación and 30 Tercera Federación games",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "leganes:sulaimanmulumba",
+    "name": "Sulaiman Mulumba",
+    "club": "Leganés",
+    "status": "verified-debut",
+    "source": "https://www.lapreferente.com/J575997/mulumba.html",
+    "evidence": "Ten senior Tercera Federación games for Leganés B (216 min)",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "leganes:diegoperezmoreno",
+    "name": "Diego Pérez Moreno",
+    "club": "Leganés",
+    "status": "verified-debut",
+    "source": "https://www.lapreferente.com/J262178C22362/cd-leganes-b/diego-perez.html",
+    "evidence": "Two senior Tercera Federación games for Leganés B (180 min)",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "mallorca:tonidols",
+    "name": "Toni Dols",
+    "club": "Mallorca",
+    "status": "verified-debut",
+    "source": "https://es.besoccer.com/jugador/a-dols-1018005",
+    "evidence": "50 Tercera Federación appearances milestone, senior Segunda Federación Andratx debut",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "mallorca:iagomendesvicens",
+    "name": "Iago Mendes Vicens",
+    "club": "Mallorca",
+    "status": "verified-debut",
+    "source": "https://www.lapreferente.com/J545623C26712/rcd-mallorca/iago-mendes.html",
+    "evidence": "One 90-minute senior Tercera Federación appearance for Mallorca Atlétic",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "mallorca:abdourahamanedialloconde",
+    "name": "Abdourahamane Diallo Conde",
+    "club": "Mallorca",
+    "status": "verified-debut",
+    "source": "https://www.lapreferente.com/J519850/sant-cugat-fc/abdourahamane.html",
+    "evidence": "Senior Tercera Federación appearance (21 min); four subsequent senior games",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "mallorca:alejandroyergagonzalez",
+    "name": "Alejandro Yerga González",
+    "club": "Mallorca",
+    "status": "verified-debut",
+    "source": "https://www.lapreferente.com/J545624C26712/rcd-mallorca/alejandro.html",
+    "evidence": "Two senior Tercera Federación appearances (101 min) plus Segunda Federación appearance",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "rcceltafortuna:jorgeperezlafuente",
+    "name": "Jorge Pérez-Lafuente",
+    "club": "RC Celta Fortuna",
+    "status": "verified-debut",
+    "source": "https://www.lavozdegalicia.es/amp/noticia/gradario/2026/09/27/jorge-perez-lafuente-segundo-juvenil-debuta-segunda-celta-fortuna/00031790489109760902819.htm",
+    "evidence": "Senior Segunda debut vs Sabadell on 26 September 2026, substituted on at 81 min",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "rcceltafortuna:noahrodriguez",
+    "name": "Noah Rodríguez",
+    "club": "RC Celta Fortuna",
+    "status": "verified-debut",
+    "source": "https://en.wikipedia.org/wiki/Noah_Rodr%C3%ADguez",
+    "evidence": "Senior Primera Federación debut against Arenas Getxo Sept 21 2025",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "rcceltafortuna:vladsilva",
+    "name": "Vlad Silva",
+    "club": "RC Celta Fortuna",
+    "status": "verified-debut",
+    "source": "https://rccelta.es/fundacion/actualidad/el-celta-fortuna-incorpora-velocidad-y-desequilibrio-con-vlad-silva/",
+    "evidence": "Club confirms 26 senior Portuguese second-tier games for Paços de Ferreira",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "rcceltafortuna:iagobarreiros",
+    "name": "Iago Barreiros",
+    "club": "RC Celta Fortuna",
+    "status": "verified-debut",
+    "source": "https://rccelta.es/fundacion/actualidad/iago-barreiros-el-jugador-mas-joven-en-marcar-con-el-celta-fortuna/",
+    "evidence": "Club confirms youngest scorer for senior Celta Fortuna",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "rcceltafortuna:raulchirveches",
+    "name": "Raúl Chirveches",
+    "club": "RC Celta Fortuna",
+    "status": "verified-debut",
+    "source": "https://www.lavozdegalicia.es/amp/noticia/gradario/2026/11/16/raul-chirveches-quinto-juvenil-cantera-celta-debutar-segunda-fortuna/00031794858719471758880.htm",
+    "evidence": "Senior Segunda debut as starter in November 2026",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "rcceltafortuna:davidsueiro",
+    "name": "David Sueiro",
+    "club": "RC Celta Fortuna",
+    "status": "verified-debut",
+    "source": "https://www.g24.gal/-/david-sueiro-a-ultima-perla-da-canteira-do-celta-debuta-no-futbol-profesional",
+    "evidence": "Report confirms professional league debut aged 16 in 2026",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "realoviedo:samuelfranganillomoreno",
+    "name": "Samuel Franganillo Moreno",
+    "club": "Real Oviedo",
+    "status": "verified-debut",
+    "source": "https://www.lapreferente.com/J333925C19678/real-oviedo-vetusta/franganillo.html",
+    "evidence": "11 senior Tercera Federación games for Móstoles URJC (954 min)",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "realoviedo:xavivicentejimenez",
+    "name": "Xavi Vicente Jimenez",
+    "club": "Real Oviedo",
+    "status": "verified-debut",
+    "source": "https://www.futbolasturiano.es/jugador/xavi-vicente-jimenez/",
+    "evidence": "Two Segunda Federación starts for Vetusta in September 2026",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "realoviedo:oscardelaherasuarez",
+    "name": "Óscar De La Hera Suárez",
+    "club": "Real Oviedo",
+    "status": "verified-debut",
+    "source": "https://wanafutbol.com/jugador/oscar-de-la-hera-suarez",
+    "evidence": "Four senior promotion playoff appearances and one Segunda Federación game for Vetusta",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "realoviedo:enzocazorlasantirso",
+    "name": "Enzo Cazorla Santirso",
+    "club": "Real Oviedo",
+    "status": "verified-debut",
+    "source": "https://www.lapreferente.com/J552638C20540/real-oviedo/enzo-cazorla.html",
+    "evidence": "Four senior Segunda Federación games (236 min) for Vetusta",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "realsociedadii:perularranaga",
+    "name": "Peru Larrañaga",
+    "club": "Real Sociedad II",
+    "status": "verified-debut",
+    "source": "https://en.wikipedia.org/wiki/Peru_Larra%C3%B1aga",
+    "evidence": "Senior Tercera Federación debut January 24 2026 against Leioa; 29 minutes",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "realsociedadii:oihantelletxea",
+    "name": "Oihan Telletxea",
+    "club": "Real Sociedad II",
+    "status": "verified-debut",
+    "source": "https://www.lapreferente.com/J597150C26703/real-sociedad/oihan.html",
+    "evidence": "Three senior Tercera Federación starts (250 min)",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "realsociedadii:eloynebreda",
+    "name": "Eloy Nebreda",
+    "club": "Real Sociedad II",
+    "status": "verified-debut",
+    "source": "https://es.besoccer.com/jugador/logros/e-nebreda-3350894",
+    "evidence": "Senior Segunda Federación debut for Real Sociedad C April 19 2025",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "realsociedadii:xubanfernandez",
+    "name": "Xuban Fernández",
+    "club": "Real Sociedad II",
+    "status": "verified-debut",
+    "source": "https://www.lapreferente.com/J514438C4692/real-sociedad-b/xuban.html",
+    "evidence": "Four senior Tercera Federación games (202 min) for Sociedad C",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "realvalladolid:alejandrogaldeano",
+    "name": "Alejandro Galdeano",
+    "club": "Real Valladolid",
+    "status": "verified-debut",
+    "source": "https://en.wikipedia.org/wiki/Alejandro_Galdeano",
+    "evidence": "Senior Segunda Federación debut May 4 2025, 16 min vs Compostela",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "realvalladolid:tomasfernandezsabatini",
+    "name": "Tomás Fernández Sabatini",
+    "club": "Real Valladolid",
+    "status": "verified-debut",
+    "source": "https://www.lapreferente.com/J553882C22300/real-valladolid-b/tomy.html",
+    "evidence": "17 senior Segunda Federación games for Valladolid B (661 min)",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "realvalladolid:hugocalvovadillo",
+    "name": "Hugo Calvo Vadillo",
+    "club": "Real Valladolid",
+    "status": "verified-debut",
+    "source": "https://www.lapreferente.com/J411230C12029/real-valladolid-b/hugo-calvo.html",
+    "evidence": "Ten senior Segunda Federación games (666 min)",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "sportinggijon:alexdiego",
+    "name": "Alex Diego",
+    "club": "Sporting Gijón",
+    "status": "verified-debut",
+    "source": "https://en.wikipedia.org/wiki/Alex_Diego_%28footballer%2C_born_2008%29",
+    "evidence": "Senior Primera Asturfútbol debut as starter against EI San Martín May 5 2024",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "tenerife:joelperezramirez",
+    "name": "Joel Pérez Ramirez",
+    "club": "Tenerife",
+    "status": "verified-debut",
+    "source": "https://www.lapreferente.com/J401712C27291/cd-tenerife-b/joel-perez.html",
+    "evidence": "31 senior Segunda Federación games (2125 min) for Tenerife B",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "tenerife:oscarbazaga",
+    "name": "Óscar Bazaga",
+    "club": "Tenerife",
+    "status": "verified-debut",
+    "source": "https://cadenaser.com/canarias/2026/11/17/quien-es-oscar-bazaga-principal-novedad-en-la-convocatoria-del-cd-tenerife-radio-club-tenerife/",
+    "evidence": "Senior Segunda Federación start for Tenerife B against Badajoz; many senior minutes",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "cadiz:juangavilangil",
+    "name": "Juan Gavilán Gil",
+    "club": "Cádiz",
+    "status": "verified-debut",
+    "source": "https://www.lapreferente.com/J229848C26879/cadiz-cf/juan-gavilan.html",
+    "evidence": "Full 90 minutes and goal for Cádiz C senior División Honor Andaluza",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "eldense:julienyanda",
+    "name": "Julien Yanda",
+    "club": "Eldense",
+    "status": "verified-debut",
+    "source": "https://datencenter.dfb.de/en/data-center/people/430368/player",
+    "evidence": "40 senior Regionalliga Bayern games; also verified Eldense Copa del Rey appearances October and December 2026",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "girona:jordidanso",
+    "name": "Jordi Danso",
+    "club": "Girona",
+    "status": "verified-debut",
+    "source": "https://www.lapreferente.com/J361516C21990/girona-fc-b/danso.html",
+    "evidence": "Six senior Segunda Federación starts (540 min)",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "girona:maurofurtado",
+    "name": "Mauro Furtado",
+    "club": "Girona",
+    "status": "verified-debut",
+    "source": "https://www.lapreferente.com/J721551C17537/girona-fc-b/mauro.html",
+    "evidence": "One senior Segunda Federación start (45 min)",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "girona:alexcantarellrull",
+    "name": "Alex Cantarell Rull",
+    "club": "Girona",
+    "status": "verified-debut",
+    "source": "https://www.lapreferente.com/J544920C27256/girona-fc-b/cantarell.html",
+    "evidence": "One Girona B senior match (six minutes and goal)",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "laspalmas:jorgevalverde",
+    "name": "Jorge Valverde",
+    "club": "Las Palmas",
+    "status": "verified-debut",
+    "source": "https://www.lapreferente.com/J364565C17316/las-palmas-atletico/valverde.html",
+    "evidence": "Seven senior Segunda Federación starts (630 min)",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "realsociedadii:benatisasa",
+    "name": "Beñat Isasa",
+    "club": "Real Sociedad II",
+    "status": "verified-debut",
+    "source": "https://www.lapreferente.com/J574685/isasa.html",
+    "evidence": "27 minutes in senior Real Sociedad C Tercera Federación against Real Unión B",
+    "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "realsociedadii:hodeigaritaonaindia",
+    "name": "Hodei Garitaonaindia",
+    "club": "Real Sociedad II",
+    "status": "verified-debut",
+    "source": "https://www.lapreferente.com/J514437C4578/real-sociedad-c/hodei.html",
+    "evidence": "12 senior Tercera Federación appearances (670 min, seven goals)",
+    "verifiedAsOf": "2026-12-26"
   }
 ]
