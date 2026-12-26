@@ -3,8 +3,8 @@
   "asOf": "2026-12-26",
   "sourceRows": 4095,
   "evidenceSHA256": "b2511b8b6435eb2c6b74d9a021a24dd7f288fc85346c5038ccb53388ee8a84b0",
-  "admittedCount": 4019,
-  "pendingCount": 76,
+  "admittedCount": 4020,
+  "pendingCount": 75,
   "priorExcludedCount": 1,
   "admittedByClub": {
     "1fckoln": [
@@ -1436,6 +1436,7 @@
       "raymondoffor",
       "rhianbrewster",
       "richardodonnell",
+      "riocanoville",
       "ryanhedges",
       "ryannyambe",
       "sammieszmodics",
@@ -4343,7 +4344,6 @@
     "chelsea:olutayosubuloye",
     "cordoba:victorsanchez",
     "coventrycity:georgeshepherd",
-    "derbycounty:riocanoville",
     "everton:harveyfoster",
     "fulham:alexborto",
     "genoacfc:lukasklisys",
