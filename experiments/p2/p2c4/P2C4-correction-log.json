@@ -1,0 +1,325 @@
+[
+  {
+    "key": "almeria:kassoumkone",
+    "original": {
+      "name": "Kassoum Koné",
+      "birth": "1996-12-22",
+      "position": "MID",
+      "overall": 70,
+      "espnId": "396775",
+      "archiveTmId": null,
+      "valuationEur": null
+    },
+    "corrected": {
+      "name": "Kassoum Koné",
+      "fullName": "Kassoum Koné",
+      "birth": "2007-01-07",
+      "position": "MID",
+      "overall": 62,
+      "age": 19,
+      "confidence": "insufficient-evidence",
+      "uncertainty": 8,
+      "verifiedTransfermarktId": null
+    },
+    "evidence": {
+      "version": "p2b2-confidence-v0.1",
+      "band": "insufficient-evidence",
+      "valuation": null,
+      "current": {
+        "status": "reported-zero",
+        "confidence": 0,
+        "date": "2026-12-26"
+      },
+      "historical": {
+        "status": "unknown",
+        "confidence": 0
+      },
+      "participationConfidence": 0,
+      "review": [
+        "no eligible individual valuation",
+        "limited corroborating participation",
+        "reported zero is not low ability"
+      ]
+    },
+    "seniorProof": {
+      "source": "https://futbolconlupa.com/jugadores/kassoum-kone-81420",
+      "evidence": "Almería B senior Tercera Federación, started against Atlético Mancha Real on 2026-12-04 and completed 90 minutes; 10 appearances and 562 minutes in the 2026/27 senior fifth tier by cutoff."
+    },
+    "identitySources": [
+      "https://www.laliga.com/en-US/player/kassoum-kone",
+      "https://futbolconlupa.com/jugadores/kassoum-kone-81420"
+    ],
+    "notes": "Correct the DOB, retain MID. No eligible dated valuation. Fifth-tier reserve appearances establish debut eligibility, not second-tier starting exposure."
+  },
+  {
+    "key": "castellon:axelperez",
+    "original": {
+      "name": "Axel Pérez",
+      "birth": "2002-02-18",
+      "position": "MID",
+      "overall": 69,
+      "espnId": "193909",
+      "archiveTmId": null,
+      "valuationEur": null
+    },
+    "corrected": {
+      "name": "Axel Pérez",
+      "fullName": "Axel Pérez Menéndez",
+      "birth": "2007-01-15",
+      "position": "MID",
+      "overall": 62,
+      "age": 19,
+      "confidence": "insufficient-evidence",
+      "uncertainty": 8,
+      "verifiedTransfermarktId": null
+    },
+    "evidence": {
+      "version": "p2b2-confidence-v0.1",
+      "band": "insufficient-evidence",
+      "valuation": null,
+      "current": {
+        "status": "reported-zero",
+        "confidence": 0,
+        "date": "2026-12-26"
+      },
+      "historical": {
+        "status": "unknown",
+        "confidence": 0
+      },
+      "participationConfidence": 0,
+      "review": [
+        "no eligible individual valuation",
+        "limited corroborating participation",
+        "reported zero is not low ability"
+      ]
+    },
+    "seniorProof": {
+      "source": "https://fbref.com/en/players/a6648507/matchlogs/2026-2027/c569/summary/Axel-Perez-Match-Logs",
+      "evidence": "Started and completed both Castellón first-team Copa del Rey matches versus Cultural Leonesa (2026-12-02) and Albacete (2026-12-16)."
+    },
+    "identitySources": [
+      "https://www.laliga.com/en-GB/player/axel-perez",
+      "https://fbref.com/en/players/a6648507/matchlogs/2026-2027/c569/summary/Axel-Perez-Match-Logs"
+    ],
+    "notes": "Correct DOB, retain MID. Two cup starts prove senior competition but are not league appearances; no eligible dated valuation."
+  },
+  {
+    "key": "ceuta:alejandrocamacho",
+    "original": {
+      "name": "Alejandro Camacho",
+      "birth": "2008-07-24",
+      "position": "FWD",
+      "overall": 60,
+      "espnId": "279875",
+      "archiveTmId": null,
+      "valuationEur": null
+    },
+    "corrected": {
+      "name": "Alejandro Camacho",
+      "fullName": "Alejandro Camacho Ramírez",
+      "birth": "1998-01-31",
+      "position": "FWD",
+      "overall": 73,
+      "age": 28,
+      "confidence": "participation-only",
+      "uncertainty": 6,
+      "verifiedTransfermarktId": "614548"
+    },
+    "evidence": {
+      "version": "p2b2-confidence-v0.1",
+      "band": "participation-only",
+      "valuation": null,
+      "current": {
+        "status": "positive",
+        "confidence": 0.95,
+        "date": "2026-12-26",
+        "minutes": 995,
+        "starts": 11,
+        "appearances": 19,
+        "source": "https://www.laliga.com/es-ID/jugador/alejandro-camacho"
+      },
+      "historical": {
+        "status": "unknown",
+        "confidence": 0
+      },
+      "participationConfidence": 0.95,
+      "review": [
+        "no eligible individual valuation"
+      ]
+    },
+    "seniorProof": {
+      "source": "https://adceutafc.com/alex-camacho-refuerzo-de-lujo-para-la-ad-ceuta-fc/",
+      "evidence": "Ceuta official signing announcement confirms 34 Primera Federación appearances in 2025/26 for Juventud Torremolinos; official 2026/27 league profile independently confirms senior second-tier play."
+    },
+    "identitySources": [
+      "https://adceutafc.com/alex-camacho-refuerzo-de-lujo-para-la-ad-ceuta-fc/",
+      "https://www.laliga.com/es-ID/jugador/alejandro-camacho",
+      "https://www.transfermarkt.co.uk/alex-camacho/profil/spieler/614548"
+    ],
+    "notes": "Correct age to 28 from erroneous 18; retain FWD (right winger). No eligible dated market valuation."
+  },
+  {
+    "key": "cordoba:victorsanchez",
+    "original": {
+      "name": "Víctor Sánchez",
+      "birth": "2004-01-17",
+      "position": "DEF",
+      "overall": 67,
+      "espnId": "113187",
+      "archiveTmId": null,
+      "valuationEur": null
+    },
+    "corrected": {
+      "name": "Víctor Sánchez",
+      "fullName": "Víctor Sánchez Morales",
+      "birth": "2002-05-21",
+      "position": "FWD",
+      "overall": 70,
+      "age": 24,
+      "confidence": "participation-only",
+      "uncertainty": 8,
+      "verifiedTransfermarktId": "979787"
+    },
+    "evidence": {
+      "version": "p2b2-confidence-v0.1",
+      "band": "participation-only",
+      "valuation": null,
+      "current": {
+        "status": "positive",
+        "confidence": 0.427,
+        "date": "2026-12-26",
+        "minutes": 314,
+        "starts": 2,
+        "appearances": 12,
+        "source": "https://www.laliga.com/en-US/player/victor-sanchez-1"
+      },
+      "historical": {
+        "status": "unknown",
+        "confidence": 0
+      },
+      "participationConfidence": 0.427,
+      "review": [
+        "no eligible individual valuation"
+      ]
+    },
+    "seniorProof": {
+      "source": "https://fbref.com/en/players/858eee42/matchlogs/2026-2027/Victor-Sanchez-Match-Logs",
+      "evidence": "Córdoba striker started against Burgos on 2026-08-16 and Girona on 2026-08-21, scoring against Girona; club and league profiles establish the correct current player."
+    },
+    "identitySources": [
+      "https://www.cordobacf.com/noticias/el-cordoba-cf-firma-a-victor-sanchez-y-lo-cede-al-marbella-fc",
+      "https://marbellafc.es/cesion-victor-sanchez/",
+      "https://www.laliga.com/en-US/player/victor-sanchez-1",
+      "https://www.transfermarkt.es/victor-sanchez/profil/spieler/979787"
+    ],
+    "notes": "Official Córdoba signing, loan return and current LaLiga profile resolve earlier ambiguous defender entry. Correct to striker, age 24; do not carry over the wrong ID or valuation."
+  },
+  {
+    "key": "laspalmas:jorgecruz",
+    "original": {
+      "name": "Jorge Cruz",
+      "birth": "2000-01-24",
+      "position": "DEF",
+      "overall": 62,
+      "espnId": "259984",
+      "archiveTmId": "629301",
+      "valuationEur": 250000
+    },
+    "corrected": {
+      "name": "Jorge Cruz",
+      "fullName": "Jorge Cruz Suárez",
+      "birth": "2009-10-24",
+      "position": "FWD",
+      "overall": 58,
+      "age": 17,
+      "confidence": "insufficient-evidence",
+      "uncertainty": 8,
+      "verifiedTransfermarktId": null
+    },
+    "evidence": {
+      "version": "p2b2-confidence-v0.1",
+      "band": "insufficient-evidence",
+      "valuation": null,
+      "current": {
+        "status": "reported-zero",
+        "confidence": 0,
+        "date": "2026-12-26"
+      },
+      "historical": {
+        "status": "unknown",
+        "confidence": 0
+      },
+      "participationConfidence": 0,
+      "review": [
+        "no eligible individual valuation",
+        "limited corroborating participation",
+        "reported zero is not low ability"
+      ]
+    },
+    "seniorProof": {
+      "source": "https://www.lapreferente.com/J708334C13207/ud-las-palmas/jorge-cruz.html",
+      "evidence": "One actual appearance with Las Palmas C in senior Tercera Federación in 2025/26; official club and local reporting distinguish this from age-group play and senior squad call-ups. Source minutes disagree (9/14); appearance itself corroborated."
+    },
+    "identitySources": [
+      "https://www.udlaspalmas.es/noticias/jorge-cruz-renueva-su-vinculacion-con-la-ud-las-palmas-hasta-2031",
+      "https://www.udlaspalmas.net/2026/12/04/las-palmas-apuesta-por-jorge-cruz-y-lo-renueva-hasta-2031/amp/",
+      "https://www.lapreferente.com/J708334C13207/ud-las-palmas/jorge-cruz.html"
+    ],
+    "notes": "Correct to 17-year-old winger (FWD) per local club-coverage description; LaPreferente categorises as midfielder. Use the winger bucket consistently with the game's position convention. Reject unrelated 2000-born Jorge Cruz historical price."
+  },
+  {
+    "key": "tenerife:victormoreno",
+    "original": {
+      "name": "Victor Moreno",
+      "birth": "1994-10-23",
+      "position": "DEF",
+      "overall": 68,
+      "espnId": "195785",
+      "archiveTmId": "626675",
+      "valuationEur": 450000
+    },
+    "corrected": {
+      "name": "Víctor Moreno",
+      "fullName": "Víctor Moreno Alcalá",
+      "birth": "2005-03-20",
+      "position": "FWD",
+      "overall": 68,
+      "age": 21,
+      "confidence": "participation-only",
+      "uncertainty": 6,
+      "verifiedTransfermarktId": null
+    },
+    "evidence": {
+      "version": "p2b2-confidence-v0.1",
+      "band": "participation-only",
+      "valuation": null,
+      "current": {
+        "status": "positive",
+        "confidence": 0.822,
+        "date": "2026-12-26",
+        "minutes": 623,
+        "starts": 7,
+        "appearances": 10,
+        "source": "https://www.laliga.com/jugador/victor-moreno-1"
+      },
+      "historical": {
+        "status": "unknown",
+        "confidence": 0
+      },
+      "participationConfidence": 0.822,
+      "review": [
+        "no eligible individual valuation"
+      ]
+    },
+    "seniorProof": {
+      "source": "https://www.clubdeportivotenerife.es/noticias/victor-moreno-tannuestro",
+      "evidence": "Official Tenerife signing confirms 16 second-tier appearances on loan at Cultural Leonesa in 2025/26; current Tenerife official league profile reports 10 appearances."
+    },
+    "identitySources": [
+      "https://www.clubdeportivotenerife.es/noticias/victor-moreno-tannuestro",
+      "https://www.laliga.com/jugador/victor-moreno-1",
+      "https://www.clubdeportivotenerife.es/jugadores/victor-moreno-alcala"
+    ],
+    "notes": "Tenerife club confirms winger/forward role and DOB; league's generic MID label is less specific. Use FWD consistently with winger bucket. Reject unrelated Colombian defender archival valuation."
+  }
+]
