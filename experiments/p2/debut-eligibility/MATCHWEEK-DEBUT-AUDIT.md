@@ -75,6 +75,20 @@ or explicitly reviewed as valid roster exceptions. The candidate ratings
 and player records are unchanged. Pau López's source DOB discrepancy is
 not silently corrected by this eligibility pass.
 
+## Completed further investigation (same cutoff)
+
+A further 287 positive reviews now yield **4,020 eligible / 75 held**
+(out of 4,095), with 100% of initial pending identities individually
+reviewed. All 142 clubs now have at least eleven eligible players and
+two verified goalkeepers. Of the 75 holds, six need material identity
+corrections and 69 lack sufficient positive match proof. Those 69 are
+not necessarily all pre-debut. In particular Isaac Irwin has a recorded
+senior loan with no verified match appearance yet.
+
+See `further/FURTHER-INVESTIGATION.md` and the separate evidence logs.
+The ratings were not changed; the six identity corrections and any
+related rerating remain ahead of runtime integration. No live changes.
+
 ## Files and handoff
 
 - `senior-debut-eligibility.mjs`: pure, exact-key, affirmative-admission gate.
