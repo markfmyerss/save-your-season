@@ -1,0 +1,22 @@
+{
+  "asOf": "2026-12-26",
+  "identityCorrections": [
+    {
+      "key": "fulham:dancasey",
+      "oldBirth": "1997-10-29",
+      "birth": "2007-08-30",
+      "position": "MID",
+      "status": "unverified-senior-appearance",
+      "discardProof": "Archive appearance belongs to an unrelated older player; correct Fulham academy attacking midfielder has zero PL appearances, which alone does not prove never debuted.",
+      "sources": ["https://www.fulhamfc.com/teams/under-21s/dan-casey", "https://www.premierleague.com/en/players/628799/dan-casey/career"]
+    }
+  ],
+  "positiveReviews": [
+    {"key": "tottenhamhotspur:lucagunter", "source": "https://www.tottenhamhotspur.com/news/1075941/gunter-loaned-to-boreham-wood", "evidence": "14 National League senior appearances on Wealdstone loan in 2024/25; Tottenham reports Boreham Wood loan for 2026/27. Reconcile current loan registration."},
+    {"key": "liverpool:wellitylucky", "source": "https://www.liverpoolfc.com/teams/academy/wellity-lucky", "evidence": "Official club biography confirms competitive senior substitute debut against Crystal Palace in Carabao Cup October 2025."},
+    {"key": "newcastleunited:vakhtangsalia", "source": "https://www.newcastleunited.com/en/teams/U21/vakhtang-salia-player-profile", "evidence": "Club confirms professional Dinamo Tbilisi debut November 2023 and 24 Georgian top-flight appearances."},
+    {"key": "hullcity:cathalmccarthy", "source": "https://kilmarnockfc.co.uk/news/cathal-mccarthy-joins-on-loan-from-hull-city/", "evidence": "Kilmarnock confirms six Championship appearances for Hull and 20 appearances for UCD. Current Kilmarnock loan must be reconciled."},
+    {"key": "nottinghamforest:gradymcdonnell", "source": "https://www.premierleague.com/en/news/4676218/forest-sign-grady-mcdonnell", "evidence": "Official league news confirms Canadian Premier League debut May 2024."},
+    {"key": "newcastleunited:afnerca", "source": "https://nufc-v3-web-prod.stadion.io/en/news/newcastle-united-sign-forward-afner-ca", "evidence": "Club confirms senior Campeonato de Portugal appearance for Amora in 2024/25."}
+  ]
+}
