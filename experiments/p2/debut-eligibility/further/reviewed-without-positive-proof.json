@@ -76,5 +76,101 @@
     "source": "https://theanalyst.com/players/5625/elijah-scott/career",
     "finding": "Primavera and UEFA Youth League evidence only; zero Serie A minutes.",
     "eligible": false
+  },
+  {
+    "key": "1fcunionberlin:andrikmarkgraf",
+    "source": "https://fbref.com/en/players/9557b951/matchlogs/2025-2026/c20/summary/Andrik-Markgraf-Match-Logs",
+    "finding": "Unused Bundesliga bench; youth appearances only found. Club profile shows conflicting numbers; require specific match evidence.",
+    "eligible": false
+  },
+  {
+    "key": "sslazio:ricardobordon",
+    "source": "https://prodc.sslazio.it/it/player/ricardo-bordon",
+    "finding": "Official profile describes two youth seasons and senior squad integration; no actual senior match proof.",
+    "eligible": false
+  },
+  {
+    "key": "millwall:georgebeaumont",
+    "source": "https://www.soccerbase.com/players/player.sd?player_id=207890",
+    "finding": "Zero senior appearances; Opta confirms unused bench.",
+    "eligible": false
+  },
+  {
+    "key": "torinofc:laposiviero",
+    "source": "https://www.torinofc.it/index.php/news/23/04/2026/siviero-rinnovo-fino-al-2029_42335",
+    "finding": "Primavera and senior squad integration but no actual senior game found.",
+    "eligible": false
+  },
+  {
+    "key": "norwichcity:zacharybaumann",
+    "source": "https://www.soccerbase.com/players/player.sd?player_id=190085",
+    "finding": "No senior games found; Manchester United transfer announcement notes development toward senior career.",
+    "eligible": false
+  },
+  {
+    "key": "genoacfc:lukasklisys",
+    "source": "https://www.tv3.lt/naujiena/sportas/italijos-serie-a-lygoje-nauja-lietuviska-pavarde-italijos-serie-c-lygoje-lietuviu-klubu-lygiosios-n1511045",
+    "finding": "April 2026 first registered on senior match bench; no positive appearance found.",
+    "eligible": false
+  },
+  {
+    "key": "sslazio:brunogalassi",
+    "source": "https://www.sslazio.it/en/player/bruno-galassi",
+    "finding": "Official roster listing only; no qualifying match evidence.",
+    "eligible": false
+  },
+  {
+    "key": "1fcunionberlin:mekhigray",
+    "source": "https://www.fc-union-berlin.de/de/meldungen/mekhi-gray-bleibt-eisern-HbVmR7",
+    "finding": "Senior friendly debut and U19 games only; competitive senior match not verified.",
+    "eligible": false
+  },
+  {
+    "key": "bolognafc1909:ukkohapponen",
+    "source": "https://www.tuttosport.com/giocatore/calcio/ukko-happonen/647161",
+    "finding": "No Serie A or Kakkonen appearances recorded; Primavera and unused bench only found.",
+    "eligible": false
+  },
+  {
+    "key": "asroma:giorgiodemarzi",
+    "source": "https://www.asroma.com/it/notizie/76052/de-marzi-rinnova-il-contratto-con-il-club-fino-al-2029",
+    "finding": "Youth international and senior squad membership; no qualifying senior club appearance found.",
+    "eligible": false
+  },
+  {
+    "key": "albacete:alvaropastorcastilla",
+    "source": "https://www.lapreferente.com/E4274C11540/albacete-balompie-b/datos-club.html",
+    "finding": "One senior squad selection, no on-field appearance.",
+    "eligible": false
+  },
+  {
+    "key": "cdsabadell:franriveraclavero",
+    "source": "https://www.lapreferente.com/J433907C22532/ce-sabadell-fc/fran-rivera.html",
+    "finding": "Four senior first-team selections and one B-team selection, zero actual appearances in both.",
+    "eligible": false
+  },
+  {
+    "key": "mallorca:orioltejadalladonet",
+    "source": "https://www.lapreferente.com/J671649C20009/rcd-mallorca/oriol-tejada.html",
+    "finding": "Only age-group games verified.",
+    "eligible": false
+  },
+  {
+    "key": "rcceltafortuna:pablorodriguez",
+    "source": "https://www.lapreferente.com/J419731C10032/rc-celta-fortuna/pablo-rodriguez.html",
+    "finding": "One Fortuna senior squad selection with zero minutes; youth games only found.",
+    "eligible": false
+  },
+  {
+    "key": "sportinggijon:fernandovega",
+    "source": "https://www.lavozdeasturias.es/noticia/sporting1905/2026/08/12/sporting-ficha-portero-real-madrid-juvenil/00031786525884541112952.htm",
+    "finding": "Age-group transfer and youth-team history; no senior proof.",
+    "eligible": false
+  },
+  {
+    "key": "fulham:alexborto",
+    "source": "https://www.usl-academy.com/news_article/show/1117065",
+    "finding": "Cedar Stars Academy youth history, not Cedar Stars Rush senior team appearances; no qualifying senior game verified.",
+    "eligible": false
   }
 ]
