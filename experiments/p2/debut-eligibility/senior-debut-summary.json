@@ -1,7 +1,7 @@
 {
   "sourceRows": 4095,
-  "eligibleRows": 3978,
-  "pendingRows": 117,
+  "eligibleRows": 4019,
+  "pendingRows": 76,
   "excludedEarlier": [
     {
       "key": "rcceltafortuna:hugolopez",
@@ -16,7 +16,7 @@
     }
   ],
   "clubs": 142,
-  "manuallyVerified": 316,
+  "manuallyVerified": 357,
   "byLeague": {
     "premier-league": {
       "source": 576,
@@ -25,28 +25,28 @@
     },
     "ligue-1": {
       "source": 478,
-      "eligible": 467,
-      "pending": 11
+      "eligible": 473,
+      "pending": 5
     },
     "bundesliga": {
       "source": 505,
-      "eligible": 487,
-      "pending": 18
-    },
-    "championship": {
-      "source": 734,
-      "eligible": 685,
-      "pending": 49
+      "eligible": 499,
+      "pending": 6
     },
     "serie-a": {
       "source": 578,
-      "eligible": 559,
-      "pending": 19
+      "eligible": 561,
+      "pending": 17
     },
     "la-liga": {
       "source": 515,
       "eligible": 515,
       "pending": 0
+    },
+    "championship": {
+      "source": 734,
+      "eligible": 706,
+      "pending": 28
     },
     "segunda-division": {
       "source": 709,
