@@ -1,0 +1,94 @@
+{
+  "asOf": "2026-12-26",
+  "rows": [
+    {
+      "key": "shakhtardonetsk:lassinatraore",
+      "name": "Lassina Traoré",
+      "club": "Shakhtar Donetsk",
+      "oldPosition": "DEF",
+      "oldBirth": "2007-01-10",
+      "oldEspnId": "268019",
+      "position": "FWD",
+      "birth": "2001-01-12",
+      "espnId": null,
+      "status": "positive-senior-proof",
+      "sources": [
+        "https://shakhtar.com/en/news/2021/june/18_news/18_lassina-traore-is-shakhtar-player/",
+        "https://shakhtar.com/en/news/2026/may/19_news/19_traore/",
+        "https://www.uefa.com/uefachampionsleague/clubs/players/250128222--lassina-traore/"
+      ],
+      "finding": "Shakhtar's senior forward born 2001 has 115 official appearances by May 2026. UEFA identifies him separately; remove conflicted raw ESPN ID until independently resolved."
+    },
+    {
+      "key": "rbsalzburg:lassinatraore",
+      "name": "Lassina Traoré",
+      "club": "RB Salzburg",
+      "oldPosition": "DEF",
+      "oldBirth": "2007-01-10",
+      "oldEspnId": "268019",
+      "position": "DEF",
+      "birth": "2007-01-10",
+      "espnId": null,
+      "status": "positive-senior-proof",
+      "sources": [
+        "https://www.redbullsalzburg.at/en/recent/news/lassina-traore-transfer-neuzugang",
+        "https://www.redbullsalzburg.at/en/news/contract-extended-with-lassina-traore"
+      ],
+      "finding": "Different person, DOB 2007-01-10, left-back; official club confirms November 1 2026 senior debut. Remove conflicted raw ESPN ID until independently resolved."
+    },
+    {
+      "key": "exetercity:jacktaylor",
+      "name": "Jack Taylor",
+      "club": "Exeter City",
+      "oldPosition": "MID",
+      "oldBirth": "1998-06-23",
+      "oldEspnId": "139744",
+      "position": "DEF",
+      "birth": "2005-04-21",
+      "espnId": null,
+      "status": "positive-senior-proof",
+      "discardArchiveProof": true,
+      "parent": "Stevenage",
+      "sources": [
+        "https://grecianarchive.exeter.ac.uk/items/show/22994"
+      ],
+      "finding": "Separate Exeter defender on loan from Stevenage; archive confirms 35 prior senior National League matches and actual Exeter senior matches. Reject Ipswich midfielder proof."
+    },
+    {
+      "key": "stockportcounty:alfiejones",
+      "name": "Alfie Jones",
+      "club": "Stockport County",
+      "oldPosition": "MID",
+      "oldBirth": "1997-10-07",
+      "oldEspnId": "240589",
+      "position": "MID",
+      "birth": "2009-05-15",
+      "espnId": null,
+      "status": "unverified-senior-appearance",
+      "discardArchiveProof": true,
+      "sources": [
+        "https://www.premierleague.com/en/players/695416/alfie-jones/overview",
+        "https://www.stockportcounty.com/news/2026/october/29/fa-youth-cup-county-u18s-4-1-rotherham-united-u18s/"
+      ],
+      "finding": "Distinct Welsh academy midfielder. Premier League official profile DOB; Stockport confirms U18 Youth Cup play, not senior proof. Reject older Middlesbrough defender archive."
+    },
+    {
+      "key": "realavila:mamadousarr",
+      "name": "Mamadou Sarr",
+      "club": "Real Ávila",
+      "oldPosition": "FWD",
+      "oldBirth": "2005-08-29",
+      "oldEspnId": "355433",
+      "position": "FWD",
+      "birth": "2006-01-11",
+      "espnId": null,
+      "status": "positive-senior-proof",
+      "discardArchiveProof": true,
+      "sources": [
+        "https://www.transfermarkt.es/mamadou-sarr/profil/spieler/1382940",
+        "https://fbref.com/en/players/87e40485/matchlogs/2026-2027/Mamadou-Sarr-Match-Logs"
+      ],
+      "finding": "Distinct Real Ávila winger, 68 senior Copa del Rey minutes versus Real Madrid 2026-12-17. Reject Real Sociedad namesake archive."
+    }
+  ]
+}
