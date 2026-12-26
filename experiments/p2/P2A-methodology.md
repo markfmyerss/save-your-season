@@ -38,7 +38,22 @@ A rating should mean the same current ability at any club, irrespective of which
 4. With no trustworthy individual evidence, use a clearly provisional conservative prior based on broad competition tier/age only, not a fixed big-club floor. Display low confidence if surfaced and prioritize enrichment; this is not suitable for leveling every second-tier squad. Independently reviewed individual assessments can correct specific outliers, with record identity, reason, source/date and review. Retain existing 17 anchors during the *diagnostic* only, then review on the same scale as the rest.
 5. Keep current ability separate from potential. Young players may have high potential without an inflated present-day OVR. No automatic boost for simply being a starter. Reserve 86+ for supported individual evidence, not a hard production rating cap; the audit's 85 ceiling merely identifies players awaiting top-end calibration.
 
-Working scale (design calibration, not a claim about any external game): 90–94 exceptional world elite; 85–89 world class; 82–84 high-quality top-flight starter; 78–81 good top-flight starter; 74–77 average starter/strong rotation; 70–73 fringe top-flight/strong second-tier; 65–69 established second-tier; 60–64 inexperienced/developing senior; below 60 academy/inexperienced fringe. Treat 95+ as exceptional future outcomes, not a target starting distribution.
+### Agreed calibration scale (December 26, 2026)
+
+| OVR | Current ability |
+|---|---|
+| 92–94 | Generational talent |
+| 89–91 | Among the world's very best |
+| 86–88 | Established world-class player |
+| 83–85 | Excellent top-flight player |
+| 80–82 | Good top-flight starter |
+| 76–79 | Solid top-flight player |
+| 72–75 | Rotation or lower-end top-flight player |
+| 65–71 | Typical second-tier player |
+| 60–64 | Inexperienced or developing senior |
+| Below 60 | Academy or inexperienced fringe |
+
+These are original design calibration bands, not copied external ratings. 95+ remains exceptional rather than a target opening distribution. No universal 85 ceiling in production. The user specifically noted that Bukayo Saka (candidate 84) and Federico Valverde (candidate 85) are underrated; provisional review ranges are 88–89 for each. Other initial calibration checks: Vinícius Júnior 89–90, Bruno Fernandes 88–89, Julián Álvarez 85–87, Diogo Dalot 79–81. All ranges are review hypotheses, not approved individual final ratings or an instruction to bulk-boost their clubs. P2C must include a dedicated individual elite-player review grounded in long-window evidence.
 
 ## Offline candidate v0.1 — deliberately not ready for release
 
@@ -95,6 +110,7 @@ Uses committed roster snapshots and the current v1 pure formula/market and posit
 - [ ] Build and test canonical opening evidence resolution (source club, canonical player, position, date) independent of primary manager league and market/squad access order; preserve original-source identity across transfers/promotions, reject ambiguous identities, don't accidentally overwrite active loan/career state.
 - [ ] Define versioned `independent-v2` opening rating mode; no automatic migration of existing `independent-v1`, legacy or custom saves. New career only. Preserve custom override precedence and store fallback model version for custom imports. Pin a compact opening snapshot or immutable rating map at career creation (including data revision and date). Test storage budget/backup/version validation; no late browser network or dynamic valuation reshuffles.
 - [ ] Keep future evidence out of the opening snapshot for its declared date; ensure July/live start interpretation is explicit and consistent with the chosen roster snapshot. Retain prior version lazily initialized players in existing careers; do not overwrite developed attributes, generated players, ratings, archived reports or potentials.
+- [ ] Conduct a dedicated elite-player review, including Saka and Valverde, with the agreed rating hierarchy and no universal 85 cap.
 - [ ] Calibrate representative squads across each of seven leagues (starters, backups, reserves, injured, loan players, youngsters, veterans, keepers, high-price/low-minutes). Audit all rating bands, positional distributions, team and league differences; review evidence for top-tier and large movements individually. No release until missing-data priors and top-end calibration are acceptable.
 - [ ] P2D: deterministic tests comparing identical player OVRs in new careers of each league, including market/squad/profile/lineup before and after lazy loads/reloads, save imports and transfers. Test CPU XI selection, match goal means/xG/results, relative league strengths, recruitment and wage/fee decisions, potential/progression and three-season stability. Preserve archived reports and active saves; fix imbalance without restoring club boosts.
 
