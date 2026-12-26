@@ -172,5 +172,251 @@
     "source": "https://www.usl-academy.com/news_article/show/1117065",
     "finding": "Cedar Stars Academy youth history, not Cedar Stars Rush senior team appearances; no qualifying senior game verified.",
     "eligible": false
+  },
+  {
+    "key": "bayer04leverkusen:ndjicourabomba",
+    "source": "https://www.bayer04.de/en-us/news/bayer04/bayer-04-sign-young-forward-ndjicoura-bomba",
+    "finding": "CS Bamako transfer and Mali youth international games; prior senior domestic match not verified.",
+    "eligible": false
+  },
+  {
+    "key": "borussiadortmund:enzodossantos",
+    "source": "https://datencenter.dfb.de/datencenter/personen/enzo-de-pina-duarte-dos-santos/spieler",
+    "finding": "DFB youth games and previous Luxembourg youth career; no positive senior match found.",
+    "eligible": false
+  },
+  {
+    "key": "rbleipzig:bennokaltefleiter",
+    "source": "https://rblive.de/nachwuchs/eigengewaechs-im-profikader-rb-leipzigs-kaltefleiter-feierte-gegen-bayer-leverkusen-ein-debuet-4169989",
+    "finding": "First senior squad call-up only; no competitive appearance despite article's use of debut.",
+    "eligible": false
+  },
+  {
+    "key": "vfbstuttgart:ertugrulyigit",
+    "source": "https://datencenter.dfb.de/personen/ertugrulyigit/spieler",
+    "finding": "Only age-group competition matches recorded.",
+    "eligible": false
+  },
+  {
+    "key": "acmilan:valerivladimirov",
+    "source": "https://theanalyst.com/players/20010/valeri-vladimirov/career",
+    "finding": "Zero Serie A and Serie C minutes; Primavera appearances and first-team friendlies only verified.",
+    "eligible": false
+  },
+  {
+    "key": "acffiorentina:federicocroci",
+    "source": "https://acffiorentina.eu/index.php?topic=50524.0",
+    "finding": "Youth age-group progression; no senior match verified.",
+    "eligible": false
+  },
+  {
+    "key": "cagliaricalcio:demiakarakiri",
+    "source": "https://cagliaricalcio.com/giocatore/demi-akarakiri/",
+    "finding": "Official profile confirms age-group career and prospective professional development.",
+    "eligible": false
+  },
+  {
+    "key": "genoacfc:rendijsmihelsons",
+    "source": "https://lff.lv/speletaji/rendijs-mihelsons-44643/",
+    "finding": "Latvian youth international and Genoa youth games; no prior senior club appearance verified.",
+    "eligible": false
+  },
+  {
+    "key": "sscnapoli:claudiopugliese",
+    "source": "https://legacy.sscnapoli.it/dettaglio-giocatore/?id=5043",
+    "finding": "Youth matches only and no Serie A appearance found.",
+    "eligible": false
+  },
+  {
+    "key": "torinofc:andrealuongo",
+    "source": "https://fbref.com/en/players/58334437/matchlogs/2026-2027/c11/summary/Andrea-Luongo-Match-Logs",
+    "finding": "Senior matchday squad unused, no qualifying appearance verified.",
+    "eligible": false
+  },
+  {
+    "key": "uslecce:plamenpenev",
+    "source": "https://oo.uslecce.it/news/125960621574/prolungato-il-rapporto-contrattuale-con-plamen-penev-us-lecce",
+    "finding": "48 Primavera appearances and five senior squad call-ups, no actual senior appearance verified.",
+    "eligible": false
+  },
+  {
+    "key": "ogcnice:martinponsot",
+    "source": "https://www.ogcnice.com/en/article/130499/martin-ponsot-signs-first-professional-contract.html",
+    "finding": "Youth development and first professional contract, no senior match verified.",
+    "eligible": false
+  },
+  {
+    "key": "ogcnice:nassimlaarej",
+    "source": "https://www.ogcnice.com/en/article/130158/nassim-laarej-signs-first-professional-contract.html",
+    "finding": "Youth-team record and professional contract, no competitive senior appearance verified.",
+    "eligible": false
+  },
+  {
+    "key": "parissaintgermain:alessandrolongoni",
+    "source": "https://www.psg.fr/content/alessandro-longoni-sengage-avec-le-paris-saint-germain-jusquen-2031-psg-news-equipe-premiere-football-mercato-2026-2027",
+    "finding": "Youth development history and reserve Espoirs participation, no qualifying senior pyramid appearance verified.",
+    "eligible": false
+  },
+  {
+    "key": "rclens:ilanjourdren",
+    "source": "https://www.rclens.fr/fr/equipe-premiere/effectif/joueurs/ilan-jourdren",
+    "finding": "Official profile shows no senior matches; Youth League only verified.",
+    "eligible": false
+  },
+  {
+    "key": "rcstrasbourgalsace:hermannmalonga",
+    "source": "https://rcstrasbourgmercato.fr/joueur/hermann-malonga",
+    "finding": "Youth League minutes only; no Strasbourg senior matches.",
+    "eligible": false
+  },
+  {
+    "key": "blackburnrovers:michaeldecandia",
+    "source": "https://www.sofascore.com/football/player/michael-decandia/1899686",
+    "finding": "PL2/academy games only; no qualifying senior match found.",
+    "eligible": false
+  },
+  {
+    "key": "blackburnrovers:harrylister",
+    "source": "https://www.rovers.co.uk/news/2026/december/01/lister-pens-pro-contract-",
+    "finding": "New professional contract and youth match history; no qualifying senior match found.",
+    "eligible": false
+  },
+  {
+    "key": "boltonwanderers:tobiasritchie",
+    "source": "https://theanalyst.com/players/12154/tobias-ritchie/career",
+    "finding": "Premier League Cup and academy minutes only; senior match not verified.",
+    "eligible": false
+  },
+  {
+    "key": "bristolcity:marleythelwell",
+    "source": "https://www.sofascore.com/football/player/marley-thelwell/2490610",
+    "finding": "Youth-team matches only; no senior appearance on loan or at Bristol City verified.",
+    "eligible": false
+  },
+  {
+    "key": "bristolcity:tomosgibbs",
+    "source": "https://www.sofascore.com/football/player/tomos-gibbs/2421012",
+    "finding": "Youth career and contract, no senior match found.",
+    "eligible": false
+  },
+  {
+    "key": "bristolcity:danielezendu",
+    "source": "https://theanalyst.com/players/10110/daniel-ezendu/career",
+    "finding": "Academy Premier League Cup match only; no verified senior match.",
+    "eligible": false
+  },
+  {
+    "key": "burnley:georgebrierley",
+    "source": "https://www.burnleyfootballclub.com/player-profile/704232",
+    "finding": "Club reports youth matches and senior squad call-up without match minutes.",
+    "eligible": false
+  },
+  {
+    "key": "burnley:delfimbetuelaluwawu",
+    "source": "https://www.burnleyfootballclub.com/media-article/delfim-luwawu-joins-burnley",
+    "finding": "Angolan academy/youth international and Burnley U21 history only; no actual senior game documented.",
+    "eligible": false
+  },
+  {
+    "key": "cardiffcity:paulmoreno",
+    "source": "https://www.soccerbase.com/players/player.sd?player_id=218790",
+    "finding": "Youth Premier League Cup minutes; no senior competitive appearance found.",
+    "eligible": false
+  },
+  {
+    "key": "charltonathletic:finleywoodham",
+    "source": "https://fbref.com/en/players/1f695e06/matchlogs/2026-2027/c34/summary/Finley-Woodham-Match-Logs",
+    "finding": "Southend National League loan, both matchday listings unused; report says unused substitute.",
+    "eligible": false
+  },
+  {
+    "key": "charltonathletic:bradleytagoe",
+    "source": "https://www.worldfootball.net/person/pe1073606/bradley-tagoe/",
+    "finding": "U18 FA Youth Cup appearances, no positive senior match evidence.",
+    "eligible": false
+  },
+  {
+    "key": "derbycounty:riocanoville",
+    "source": "https://www.dcfc.co.uk/news/2026/02/academy-news-rio-canoville-makes-matlock-town-loan-move",
+    "finding": "Two senior loan spells reported but no specific actual match appearance found; keep as high-priority evidence gap, not confirmed pre-debut.",
+    "eligible": false
+  },
+  {
+    "key": "millwall:archiekirby",
+    "source": "https://www.transfermarkt.com/archie-kirby/profil/spieler/1212562",
+    "finding": "Unused EFL Cup bench versus Cambridge, youth games only verified.",
+    "eligible": false
+  },
+  {
+    "key": "millwall:sachanatsukitsugitavieira",
+    "source": "https://www.millwallfc.co.uk/news/2026/may/15/millwall-confirm-2025-26-retained-list/",
+    "finding": "Scholar professional contract and youth career; no senior appearance found.",
+    "eligible": false
+  },
+  {
+    "key": "norwichcity:vatanoguzozcan",
+    "source": "https://www.canaries.co.uk/player/vatan-oezcan",
+    "finding": "Youth profile and zero senior appearances recorded, no positive proof.",
+    "eligible": false
+  },
+  {
+    "key": "portsmouth:ashtonsizer",
+    "source": "https://www.portsmouth.co.uk/sport/football/portsmouth-fc/portsmouth-fc-fa-youth-cup-wimbledon-wales-zimbabwe-9385299",
+    "finding": "Youth internationals and club senior bench; county cup competed by U18 group, individual senior match not verified.",
+    "eligible": false
+  },
+  {
+    "key": "prestonnorthend:isaacirwin",
+    "source": "https://www.fotmob.com/players/2385223/isaac-irwin",
+    "finding": "Newcastle Town loan reported, exact competitive match participation not verified; high-priority evidence gap.",
+    "eligible": false
+  },
+  {
+    "key": "sheffieldunited:tommybetts",
+    "source": "https://www.thestar.co.uk/sport/football/sheffield-united/sheffield-united-make-contract-decision-over-highly-rated-england-youngster-as-chris-wilder-sets-challenge-8541663",
+    "finding": "Academy Premier League Cup evidence only; no senior game found.",
+    "eligible": false
+  },
+  {
+    "key": "sheffieldunited:harrymcglinchey",
+    "source": "https://www.chelseafc.com/en/news/article/harry-mcglinchey-completes-transfer-to-sheffield-united",
+    "finding": "Official Chelsea transfer report describes youth and youth international appearances only.",
+    "eligible": false
+  },
+  {
+    "key": "sheffieldunited:alfiehough",
+    "source": "https://www.datablades.co.uk/news/2026-12-13-wilder-alfie-hough-first-team-call-up",
+    "finding": "First senior squad in December 2026, unused; no positive senior minutes.",
+    "eligible": false
+  },
+  {
+    "key": "swanseacity:carterheywood",
+    "source": "https://fbref.com/en/players/9cc2218c/matchlogs/2026-2027/Carter-Heywood-Match-Logs",
+    "finding": "Championship match logs record unused bench; no actual senior appearance found.",
+    "eligible": false
+  },
+  {
+    "key": "westbromwichalbion:alfiejamesmaughan",
+    "source": "https://www.expressandstar.com/sport/football/west-bromwich-albion/four-top-youth-talents-commit-west-brom-futures-with-new-deals-9513644",
+    "finding": "December contract article says senior squad; Soccerbase shows zero official games.",
+    "eligible": false
+  },
+  {
+    "key": "westbromwichalbion:rioparmar",
+    "source": "https://fbref.com/en/players/3660909f/matchlogs/2026-2027/c852/summary/Rio-Parmar-Match-Logs",
+    "finding": "December professional contract and senior squad inclusion, PL2 games only verified.",
+    "eligible": false
+  },
+  {
+    "key": "wolverhamptonwanderers:lukerawlings",
+    "source": "https://www.wolves.co.uk/news/academy/2026-04-13-rawling-signs-contract-extension/",
+    "finding": "Club contract report describes U21 football; no senior appearance proof found.",
+    "eligible": false
+  },
+  {
+    "key": "wrexham:samuelchesworth",
+    "source": "https://wrexhamafcarchive.co.uk/player.php?id=4091",
+    "finding": "Youth team goal record and unused senior bench only; no qualifying appearance verified.",
+    "eligible": false
   }
 ]
