@@ -3211,5 +3211,14 @@
     "source": "https://www.aylesburyunitedarchive.com/appearances/alvechurch/202425",
     "evidence": "Three senior league starts for Alvechurch during 2024/25 loan",
     "verifiedAsOf": "2026-12-26"
+  },
+  {
+    "key": "derbycounty:riocanoville",
+    "name": "Rio Canoville",
+    "club": "Derby County",
+    "status": "verified-debut",
+    "source": "https://matlocktownfc.co.uk/matches/2025-26/1913/matlock-town-vs-newton-aycliffe/",
+    "evidence": "Official Matlock Town senior first team lineup: started against Newton Aycliffe in Northern Premier League East on 2026-03-03 (7–2).",
+    "verifiedAsOf": "2026-12-26"
   }
 ]
