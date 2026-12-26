@@ -1,0 +1,38 @@
+{
+  "asOf": "2026-12-26",
+  "sourceRows": 5888,
+  "priorPositive": 1857,
+  "addedPositive": 15,
+  "positiveEvidence": 1872,
+  "unverified": 4016,
+  "clubsBelow11Or2GKBefore": 150,
+  "clubsBelow11Or2GK": 148,
+  "boundary": {
+    "Real Zaragoza": {
+      "before": {
+        "raw": 30,
+        "positive": 7,
+        "keepers": 0
+      },
+      "after": {
+        "raw": 30,
+        "positive": 15,
+        "keepers": 3
+      }
+    },
+    "FC Cartagena": {
+      "before": {
+        "raw": 27,
+        "positive": 9,
+        "keepers": 0
+      },
+      "after": {
+        "raw": 27,
+        "positive": 16,
+        "keepers": 2
+      }
+    }
+  },
+  "productionReady": false,
+  "limitations": "Counts are senior proof only; prior positive rows not yet all checked for current registration, duplicates, or ratings. No direct runtime intake."
+}
