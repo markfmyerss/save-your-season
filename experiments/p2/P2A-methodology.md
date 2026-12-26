@@ -118,4 +118,6 @@ Uses committed roster snapshots and the current v1 pure formula/market and posit
 
 **P2B2 checkpoint completed:** [Current participation expansion and confidence policy](P2B2-evidence-review.md). Verified 102 additional team rosters, 3,590/4,096 current participation records, and 1,060/1,325 modeled-price records with current positive or historical individual evidence. 265 raw-evidence gaps and 956 modeled-price rows without eligible individual prices remain for review; no new ratings assigned.
 
-**Next checkpoint:** P2C — calibrate position-aware overalls and missing-evidence priors, review elite players and credible starters across seven leagues, then compare all-player distributions. No default rating switch before P2D simulation/save tests and publication approval.
+**P2C first candidate completed:** [Calibration review](P2C-calibration-review.md). All 4,096 candidates, 100 provisional individual assessments, 44 players rated 86+, 72.63 mean vs 73.05 current, smooth low-price/exposure reconciliation, invariant context checks and price sensitivity tests. Forty identity holds, keeper/large-drop and missing-price role reviews remain before release.
+
+**Next checkpoint:** P2C2 — reconcile identity holds (20 birth differences ≥1 year), review largest drops and representative no-price regulars/keeper cases, validate squad distributions. Only then move to P2D versioned immutable opening map and gameplay/save integration tests. No default rating switch or publication before validation and approval.
