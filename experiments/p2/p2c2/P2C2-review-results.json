@@ -3,17 +3,30 @@
     "version": "independent-v2-p2c2-v0.3",
     "cutoff": "2026-12-26",
     "inputs": {
-      "evidence": "5b485051b87c542aa221b49dda9a198319132c34eaf22f09a5c4b6677c8c0bf0",
+      "evidence": "b2511b8b6435eb2c6b74d9a021a24dd7f288fc85346c5038ccb53388ee8a84b0",
       "baseline": "11e574dfe62c51a66f62410e5c0313c62b841cf42b15810bf53358a52f226fd7",
       "anchors": "a6c9016dacb724b55fcadbb5cbdf7e479a84dd2a125ec6fc6773bef869cefeb0"
     },
-    "scope": "offline 4096-row catalogue, not a production rating map"
+    "scope": "offline 4095-row active catalogue, not a production rating map",
+    "excludedOpeningPlayers": [
+      {
+        "key": "rcceltafortuna:hugolopez",
+        "name": "Hugo López",
+        "club": "RC Celta Fortuna",
+        "league": "segunda-division",
+        "oldPosition": "MID",
+        "oldBirth": "2009-04-03",
+        "status": "excluded",
+        "authority": "user",
+        "reason": "User directed exclusion from the opening senior-player pool because he has not made a senior appearance and regularly plays for the U19 team. Keep the original record in the frozen source/audit trail, never import the conflicting namesake, and omit this exact key from new careers only; existing saves remain untouched."
+      }
+    ]
   },
   "total": {
-    "players": 4096,
+    "players": 4095,
     "meanOld": 73.05,
     "meanP2A": 69.49,
-    "meanCandidate": 72.68,
+    "meanCandidate": 72.69,
     "bands": {
       "92–94": {
         "old": 0,
@@ -41,11 +54,11 @@
       },
       "72–75": {
         "old": 1546,
-        "candidate": 1256
+        "candidate": 1257
       },
       "65–71": {
-        "old": 1652,
-        "candidate": 1216
+        "old": 1651,
+        "candidate": 1214
       },
       "60–64": {
         "old": 3,
@@ -59,15 +72,15 @@
     "worldClassOld": 72,
     "worldClassCandidate": 45,
     "down5": 423,
-    "up5": 213,
+    "up5": 214,
     "down10": 92,
     "up10": 0,
-    "unchanged": 521,
-    "identityHolds": 2,
+    "unchanged": 520,
+    "identityHolds": 0,
     "anchors": 113,
     "priceExposureConflicts": 314,
-    "noPricePrior": 1032,
-    "modeledNoPricePrior": 951,
+    "noPricePrior": 1030,
+    "modeledNoPricePrior": 950,
     "provisionalRegularsWithoutPrice": 362
   },
   "leagues": {
@@ -75,7 +88,7 @@
       "players": 576,
       "meanOld": 76.85,
       "meanP2A": 75.68,
-      "meanCandidate": 77.76,
+      "meanCandidate": 77.77,
       "bands": {
         "92–94": {
           "old": 0,
@@ -103,11 +116,11 @@
         },
         "72–75": {
           "old": 143,
-          "candidate": 52
+          "candidate": 53
         },
         "65–71": {
           "old": 107,
-          "candidate": 69
+          "candidate": 68
         },
         "60–64": {
           "old": 1,
@@ -121,14 +134,14 @@
       "worldClassOld": 40,
       "worldClassCandidate": 20,
       "down5": 48,
-      "up5": 127,
+      "up5": 128,
       "down10": 3,
       "up10": 0,
-      "unchanged": 58,
-      "identityHolds": 1,
+      "unchanged": 57,
+      "identityHolds": 0,
       "anchors": 51,
       "priceExposureConflicts": 7,
-      "noPricePrior": 40,
+      "noPricePrior": 39,
       "modeledNoPricePrior": 0,
       "provisionalRegularsWithoutPrice": 0
     },
@@ -438,10 +451,10 @@
       "provisionalRegularsWithoutPrice": 169
     },
     "segunda-division": {
-      "players": 710,
-      "meanOld": 69.74,
-      "meanP2A": 64.03,
-      "meanCandidate": 68.68,
+      "players": 709,
+      "meanOld": 69.75,
+      "meanP2A": 64.04,
+      "meanCandidate": 68.69,
       "bands": {
         "92–94": {
           "old": 0,
@@ -472,8 +485,8 @@
           "candidate": 200
         },
         "65–71": {
-          "old": 599,
-          "candidate": 387
+          "old": 598,
+          "candidate": 386
         },
         "60–64": {
           "old": 0,
@@ -491,11 +504,11 @@
       "down10": 8,
       "up10": 0,
       "unchanged": 83,
-      "identityHolds": 1,
+      "identityHolds": 0,
       "anchors": 6,
       "priceExposureConflicts": 52,
-      "noPricePrior": 558,
-      "modeledNoPricePrior": 538,
+      "noPricePrior": 557,
+      "modeledNoPricePrior": 537,
       "provisionalRegularsWithoutPrice": 193
     }
   },
@@ -623,9 +636,9 @@
       "provisionalRegularsWithoutPrice": 146
     },
     "MID": {
-      "players": 1193,
+      "players": 1192,
       "meanOld": 73.02,
-      "meanP2A": 69.79,
+      "meanP2A": 69.8,
       "meanCandidate": 72.79,
       "bands": {
         "92–94": {
@@ -657,8 +670,8 @@
           "candidate": 360
         },
         "65–71": {
-          "old": 505,
-          "candidate": 345
+          "old": 504,
+          "candidate": 344
         },
         "60–64": {
           "old": 2,
@@ -676,18 +689,18 @@
       "down10": 28,
       "up10": 0,
       "unchanged": 158,
-      "identityHolds": 1,
+      "identityHolds": 0,
       "anchors": 36,
       "priceExposureConflicts": 104,
-      "noPricePrior": 302,
-      "modeledNoPricePrior": 284,
+      "noPricePrior": 301,
+      "modeledNoPricePrior": 283,
       "provisionalRegularsWithoutPrice": 109
     },
     "FWD": {
       "players": 1095,
       "meanOld": 72.96,
       "meanP2A": 69.81,
-      "meanCandidate": 72.67,
+      "meanCandidate": 72.68,
       "bands": {
         "92–94": {
           "old": 0,
@@ -715,11 +728,11 @@
         },
         "72–75": {
           "old": 397,
-          "candidate": 332
+          "candidate": 333
         },
         "65–71": {
           "old": 463,
-          "candidate": 330
+          "candidate": 329
         },
         "60–64": {
           "old": 1,
@@ -733,14 +746,14 @@
       "worldClassOld": 25,
       "worldClassCandidate": 13,
       "down5": 103,
-      "up5": 67,
+      "up5": 68,
       "down10": 25,
       "up10": 0,
-      "unchanged": 151,
-      "identityHolds": 1,
+      "unchanged": 150,
+      "identityHolds": 0,
       "anchors": 23,
       "priceExposureConflicts": 83,
-      "noPricePrior": 261,
+      "noPricePrior": 260,
       "modeledNoPricePrior": 244,
       "provisionalRegularsWithoutPrice": 80
     }
@@ -750,11 +763,11 @@
       "club": "AFC Bournemouth",
       "league": "premier-league",
       "meanOld": 74.97,
-      "meanCandidate": 77.27,
+      "meanCandidate": 77.43,
       "xiOld": 81,
       "xiCandidate": 80.91,
       "xiCount": 11,
-      "identityHolds": 1,
+      "identityHolds": 0,
       "xiHolds": 0
     },
     {
@@ -2245,12 +2258,12 @@
     {
       "club": "RC Celta Fortuna",
       "league": "segunda-division",
-      "meanOld": 67.35,
-      "meanCandidate": 63.68,
+      "meanOld": 67.4,
+      "meanCandidate": 63.57,
       "xiOld": 68.55,
       "xiCandidate": 67.91,
       "xiCount": 11,
-      "identityHolds": 1,
+      "identityHolds": 0,
       "xiHolds": 0
     },
     {
@@ -2761,55 +2774,46 @@
       "releaseHold": false
     }
   ],
-  "contextChecks": 28672,
-  "pricedChecks": 20657,
+  "contextChecks": 28665,
+  "pricedChecks": 20664,
   "sensitivity": {
-    "players": 2951,
-    "within1": 2926,
-    "within2": 2951,
+    "players": 2952,
+    "within1": 2927,
+    "within2": 2952,
     "transitions": 185,
     "maxMovement": 2
   },
   "identity": {
     "originalHolds": 40,
-    "remainingHolds": 2,
+    "remainingHolds": 0,
     "correctedPositionCount": 7,
     "originalXIWithHold": 4,
     "newXIWithHold": 0,
-    "remaining": [
-      {
-        "key": "afcbournemouth:danieljebbison",
-        "club": "AFC Bournemouth",
-        "name": "Daniel Jebbison",
-        "position": "FWD",
-        "birth": "2003-07-11",
-        "old": 70,
-        "overall": 70,
-        "identityMatch": "conflicting-birth"
-      },
+    "remaining": [],
+    "excludedOpeningPlayers": [
       {
         "key": "rcceltafortuna:hugolopez",
-        "club": "RC Celta Fortuna",
         "name": "Hugo López",
-        "position": "MID",
-        "birth": "2009-04-03",
-        "old": 66,
-        "overall": 67,
-        "identityMatch": "conflicting-birth"
+        "club": "RC Celta Fortuna",
+        "league": "segunda-division",
+        "oldPosition": "MID",
+        "oldBirth": "2009-04-03",
+        "status": "excluded",
+        "authority": "user",
+        "reason": "User directed exclusion from the opening senior-player pool because he has not made a senior appearance and regularly plays for the U19 team. Keep the original record in the frozen source/audit trail, never import the conflicting namesake, and omit this exact key from new careers only; existing saves remain untouched."
       }
     ]
   },
-  "changed": 71,
+  "changed": 72,
   "priorAnchorsPreserved": 100,
   "newAnchors": 13,
   "review": {
-    "rows": 890,
+    "rows": 889,
     "byCategory": {
       "adult-keeper-prior": 36,
       "developing-player-low-confidence": 78,
       "existing-editorial-low-confidence": 1,
-      "identity-hold": 2,
-      "identity-reviewed": 36,
+      "identity-reviewed": 37,
       "individual-evidence-review": 13,
       "keeper-band-review": 350,
       "other-large-drop-low-confidence": 11,
@@ -2849,14 +2853,10 @@
       "position": "FWD",
       "old": 70,
       "p2c": 70,
-      "p2c2": 70,
-      "releaseHold": true,
+      "p2c2": 75,
+      "releaseHold": false,
       "reason": null,
-      "review": [
-        "identity or age conflict: hold for reconciliation; price and participation not used",
-        "no individual price: provisional only",
-        "age unknown"
-      ]
+      "review": []
     },
     {
       "name": "George Hemmings",
@@ -3863,22 +3863,6 @@
       "reason": null,
       "review": [
         "no individual price: provisional only"
-      ]
-    },
-    {
-      "name": "Hugo López",
-      "club": "RC Celta Fortuna",
-      "key": "rcceltafortuna:hugolopez",
-      "position": "MID",
-      "old": 66,
-      "p2c": 67,
-      "p2c2": 67,
-      "releaseHold": true,
-      "reason": null,
-      "review": [
-        "identity or age conflict: hold for reconciliation; price and participation not used",
-        "no individual price: provisional only",
-        "age unknown"
       ]
     },
     {
