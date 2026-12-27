@@ -110,3 +110,9 @@ or evicted, so export regular backups. This is an isolated trial
 ### Phase 6H-2 summer transition integration
 
 After the entire tracked football world has completed its season and playoffs, the next season opens automatically in July with the shared summer market still open until 1 September. League fixtures begin in August; domestic and European matches retain their scheduled competition dates. The summer advance control uses the same shared time and fixture engine as normal play and waits for storage commits, stopping at a managed match or a paused offer. If too few senior players remain after contracts expire, sign or promote players before kickoff. Promotion/relegation is resolved from actual tracked results, and a failed transition retains the last committed season for retry or recovery.
+
+## Phase 2 opening catalogue (December 2026)
+
+New careers use the audited `p2e6-opening-v1` catalogue by default: 4,070 primary players across 142 clubs, plus 11 separately reviewed external recruitment candidates. Named external match-opponent coverage (1,927 projected entries, plus two previously reviewed loan players) is separate from recruitment eligibility. Anonymous lineup fillers are match-only, not recruitable. Ratings and values are estimates; conservative coverage deliberately leaves unverified identities out of recruitment. Existing saves retain their original opening data and catalogue marker (including legacy saves with no marker); there is no migration. Primary cutoff: 26 December 2026; external review through 27 December 2026.
+
+Maintenance: see [tools/phase2/README.md](tools/phase2/README.md). The weekly debut compiler creates review drafts only; routine fixture/legacy-feed refreshes do not automatically change these pinned opening catalogues. Future catalogue revisions must preserve existing save versions.

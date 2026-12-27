@@ -50,6 +50,9 @@ function newChampionsSeason(start,competition="champions") {
     }
   }
   state.fixtures.sort((a,b)=>a[0].localeCompare(b[0]));
+  // A December live start can already contain every league-phase result.
+  // Seed the first knockout draw before the career calendar is balanced.
+  if(p2ExternalEnabled&&state.fixtures.length&&state.fixtures.every(row=>state.matches[row[4]]))championsProgress(state);
   return state;
 }
 // Reuse the fixture template, not last year's club identities. The allocation

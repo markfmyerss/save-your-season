@@ -23,6 +23,7 @@ function dynamicValuationDescription(player,club){
 }
 function valuationBirthDate(player,club){
   if(validContractDate(player.birthDate))return player.birthDate;
+  if(p2OpeningEnabled&&(player.p2OpeningKey||player.p2ReviewedPersonId))return null; // do not restore a missing audited DOB from an alternate
   const deal=player.currentClubId&&player.id?signedDealForCareerPlayer(player):null;
   const source=player.valuationSourceClub??deal?.player?.club??player.originalClub??club;
   const record={name:player.name,club:source};
@@ -68,7 +69,7 @@ function applySeasonValuations(){
     return statistics.get(key);
   }
   function addCandidate(player,club,domestic){
-    if(!player?.name)return;
+    if(!player?.name||p2ExternalEnabled&&player.p2Anonymous)return;
     const own=player.id&&byId.get(player.id);
     const key=canonical(player,club),record=own??player;
     if(player.id&&!own&&!cpuIdentityById.has(player.id))cpuIdentityById.set(player.id,key);

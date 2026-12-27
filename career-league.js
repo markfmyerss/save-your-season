@@ -58,7 +58,7 @@ const runtimeLeagueProviders = Object.freeze({
 const careerLeagueProvider=runtimeLeagueProviders[careerLeagueId];
 if(!careerLeagueProvider)throw Error("Missing managed league opening provider");
 const careerLeagueData=careerLeagueProvider.openingData();
-const careerRosters=careerLeagueProvider.rosters();
+const careerRosters=p2PrimaryLeagueRosters(careerLeagueProvider.rosters());
 const careerBudgetHistory=careerLeagueProvider.budgetHistory();
 
 // FC 27 opening budgets for the selected Segunda clubs, in EUR millions.

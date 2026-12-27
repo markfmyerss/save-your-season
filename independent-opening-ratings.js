@@ -36,6 +36,8 @@ function openingRatingForPlayer(player,club,ability,age){
  const originalClub=player.originalClub??player.valuationSourceClub??club;
  if(!customOpeningIndex){customOpeningIndex=new Map();for(const p of careerDevelopmentState.customRatings??[]){const key=statsIdentity(p.club,p.name)+"|"+p.birthDate+"|"+p.position;customOpeningIndex.set(key,customOpeningIndex.has(key)?null:p.overall);}}
  const birth=valuationBirthDate(player,club),custom=customOpeningIndex.get(developmentIdentity(player,club)+"|"+birth+"|"+player.position);
+ const audited=p2InitialOverall(player);
+ if(Number.isInteger(audited)){const rating=Number.isInteger(custom)?custom:audited;return {ability:developmentRound(careerSkillModel.interpolateCurve(rating,trialDevelopmentCurve(player.position),true)),source:Number.isInteger(custom)?"Local custom rating":player.p2ExternalKey?"P2E6 provisional external estimate":"P2D4 audited opening estimate"};}
  const editorial=editorialOpeningRatings.get(ratingInputFold(originalClub+":"+player.name));
  const old=developmentDisplay(ability,player.position),share=cpuPlayerProfile(player,originalClub)?.[0]??null;
  const league=marketClubLeague(originalClub),estimate=independentOpeningEstimate({club:originalClub,league,old,share,age,position:player.position});

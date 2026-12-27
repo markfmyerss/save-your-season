@@ -15,9 +15,9 @@ function startingLoanRegistry(){
   for(const raw of premierStartingLoans){
     const borrower=canonicalLoanClub(raw.borrower),parent=canonicalLoanClub(raw.parent);
     const roster=leagueRosters[borrower]??simulationRosterSnapshot.squads[borrower]??[];
-    const player=roster.find(p=>valuationKey(p.name)===valuationKey(raw.name))
+    const player=p2OpeningEnabled&&p2HasPrimaryClub(borrower)?p2MatchStartingLoan(borrower,raw.name,raw.transfermarktId):roster.find(p=>valuationKey(p.name)===valuationKey(raw.name))
       ??simulationRosterSnapshot.squads[borrower]?.find(p=>valuationKey(p.name)===valuationKey(raw.name));
-    if(player)loans.push({...raw,borrower,parent,player:{...player,id:"tm-"+raw.transfermarktId,transfermarktId:raw.transfermarktId}});
+    if(player)loans.push({...raw,borrower,parent,player:p2OpeningEnabled&&player.p2OpeningKey?player:{...player,id:"tm-"+raw.transfermarktId,transfermarktId:raw.transfermarktId}});
   }
   const spanish=europeanScouting.find(l=>l.key==="la-liga");
   const inputs=[...(spanish?.clubs??[]).map(c=>[c.name,c.players.map(([transfermarktId,name,position,birthDate,valueEur])=>({id:"tm-"+transfermarktId,transfermarktId,name,position,birthDate,valueEur,archiveKey:"la-liga"}))]),
@@ -29,7 +29,14 @@ function startingLoanRegistry(){
     if(!sourceParent)continue; // Never invent the owner of a loan.
     const borrower=canonicalLoanClub(club),parent=canonicalLoanClub(sourceParent);
     if(loans.some(l=>l.transfermarktId&&l.transfermarktId===player.transfermarktId))continue;
-    loans.push({name:player.name,transfermarktId:player.transfermarktId,borrower,parent,expiry:info.loanExpiry,estimatedExpiry:false,player});
+    const canonical=p2HasPrimaryClub(borrower)?p2MatchStartingLoan(borrower,player.name,player.transfermarktId):player;
+    if(!canonical)continue;
+    loans.push({name:canonical.name,transfermarktId:player.transfermarktId,borrower,parent,expiry:info.loanExpiry,estimatedExpiry:false,player:canonical});
+  }
+  if(p2OpeningEnabled){
+    // Latest reviewed ledger supersedes matching source commitments, including the recall.
+    for(let i=loans.length-1;i>=0;i--)if(p2ReviewedLoanMatch(loans[i].player??loans[i]))loans.splice(i,1);
+    loans.push(...p2LoanCommitments());
   }
   return startingLoanRegistryCache=loans;
 }
@@ -76,6 +83,8 @@ function realWorldLoanInfo(player,club=player?.club??managedClub){
   if(!player||realLoanReturnForPlayer(player,club))return null;
   const known=startingLoanRegistry().find(l=>sameLoanPlayer(player,l)&&moveClub(l.borrower)===moveClub(club));
   if(known)return known;
+  const reviewed=p2ReviewedLoanMatch(player);
+  if(reviewed)return reviewed.activeLoan&&worldCanonicalClub(club)===worldCanonicalClub(reviewed.currentClub)?{name:reviewed.name,borrower:reviewed.currentClub,parent:reviewed.owner,expiry:reviewed.end??"2027-06-30",estimatedExpiry:!reviewed.end}:null;
   const cap=laLigaCapology({...player,club});
   return cap?.loanExpiry?{name:player.name,borrower:club,parent:null,expiry:cap.loanExpiry,estimatedExpiry:false}:null;
 }
@@ -98,7 +107,7 @@ function syncRealLoanMarketRecords(){
       const index=marketPlayers.indexOf(p);if(index>=0)marketPlayers.splice(index,1);
       if(shortlist.has(marketKey(p))){shortlist.delete(marketKey(p));shortlist.add(marketKey(returned));}
     }
-    if(!marketPlayers.some(p=>p.realLoanReturned&&sameLoanPlayer(p,returned))){
+    if(p2TransferCandidate(returned)&&!marketPlayers.some(p=>p.realLoanReturned&&sameLoanPlayer(p,returned))){
       marketPlayers.push({...returned,league:realLoanReturnLeague(returned),marketId:returned.id??"loan-return-"+valuationKey(returned.name)});
     }
   }
@@ -135,7 +144,7 @@ function settleStartingLoans(){
     if(managedRecord&&managedClub!==borrower&&managedClub!==parent)continue;
     const borrowRoster=careerRosters[borrower]??marketExternalRoster(borrower,true);
     const original=borrowRoster?.find(p=>sameLoanPlayer(p,loan))??(managedClub===borrower?managedRecord:null)??loan.player;
-    if(!original)continue;
+    if(!original||p2OpeningEnabled&&!Number.isInteger(p2InitialOverall(original)))continue;
     // Keep the opening valuation and identity across the ownership change.
     const valueEur=careerValuationEur(original,borrower);
     const returned={...original,id:loan.transfermarktId?"tm-"+loan.transfermarktId:original.id??"loan-"+valuationKey(original.name),

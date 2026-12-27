@@ -12,6 +12,7 @@ function cpuContractSource(player,club){
 }
 function cpuOpeningContractExpiry(player,club){
   const source=cpuContractSource(player,club);
+  if(p2ExternalEnabled&&player.p2ExternalKey)return contractExpiryForOffers(sourcePlayerContractEnd(source));
   return contractExpiryForOffers(sourcePlayerContractEnd(source))
     ??lookupPlayerMarketData(source,valuationContractDates);
 }
@@ -58,7 +59,7 @@ function reviewCpuContracts(){
     if(club===managedClub||marketCpuRoster(club).length<11)continue;
     const roster=marketExternalRoster(club,true);
     if(!roster?.length)continue;
-    const eligible=roster.filter(p=>!generationRetired(p,club)&&!realWorldLoanInfo(p,club)&&
+    const eligible=roster.filter(p=>(!p2ExternalEnabled||!p.p2ExternalMatchOnly)&&!generationRetired(p,club)&&!realWorldLoanInfo(p,club)&&
       !activeCareerLoanForMarketPlayer({...p,club})&&!outgoingDeals.some(d=>d.kind==="loan"&&!d.returned&&!d.converted&&d.player.id===p.id));
     const ranked=roster.map(p=>({p,ovr:developmentDisplay(playerImpact(p,club),p.position)})).sort((a,b)=>b.ovr-a.ovr);
     const standard=ranked[Math.min(10,ranked.length-1)]?.ovr??75;
@@ -132,7 +133,7 @@ function cpuAvailableFreeAgents(){
     const origin=p.originalClub??p.valuationSourceClub??managedClub;
     released.push({...p,club:origin,originalClub:origin,careerPlayerId:p.id,fitnessIdentityKey:fitnessIdentity(p,managedClub),releasedFrom:managedClub});
   }
-  return released.filter(p=>currentMarketClub(p)===freeAgentClub.name&&!generationRetired(p,p.club));
+  return released.filter(p=>(!p2ExternalEnabled||p2TransferCandidate(p))&&currentMarketClub(p)===freeAgentClub.name&&!generationRetired(p,p.club));
 }
 function recruitCpuFreeAgents(contexts,date){
   const candidates=cpuAvailableFreeAgents().sort((a,b)=>marketRandom(a.name+date)-marketRandom(b.name+date)).slice(0,30);
@@ -158,3 +159,4 @@ function recruitCpuFreeAgents(contexts,date){
   }
   return completed;
 }
+

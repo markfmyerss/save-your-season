@@ -276,7 +276,7 @@ outgoingForm.addEventListener("submit", event => {
 async function completeOutgoingTransfer({player,kind,window,fee,club,wageShare=null,loanTerms=null,offerId=null}) {
   if(realisticTransfers()&&!offerId)return false;
   const premierClub = Object.hasOwn(leagueRosters, club) || Object.hasOwn(careerRosters, club);
-  const overseasClub = europeanClubs.has(club)||marketArchiveClubs.has(marketCanonicalClub(club))||Boolean(europeanClubData[club]);
+  const overseasClub = europeanClubs.has(club)||marketArchiveClubs.has(marketCanonicalClub(club))||Boolean(europeanClubData[club])||p2OutgoingClubs().includes(marketCanonicalClub(club));
   if ((!premierClub && !overseasClub && !careerWorldMembership.has(marketCanonicalClub(club))) || club === managedClub
     || !["sale","loan"].includes(kind) || window !== activeTransferWindow() || !canDepart(player,kind)) return false;
   const clubId = "outgoing:" + club;
@@ -284,6 +284,7 @@ async function completeOutgoingTransfer({player,kind,window,fee,club,wageShare=n
   const arrival = {id:player.id,name:player.name,position:player.position,
     impact:playerImpact(player, managedClub),marketImpact:marketBasedImpact(player,managedClub),valueEur:careerValuationEur(player,managedClub)??undefined,impactVersion:goalModelVersion,selectionProfile:cpuPlayerProfile(player, managedClub),
     primaryPosition:primaryPosition(player, managedClub),fitnessIdentityKey:fitnessIdentity(player,managedClub),
+    ...p2TransferProvenance(player),
     ...(player.fictional?{fictional:true,birthDate:player.birthDate,nationality:player.nationality,academyClub:player.academyClub,academyYear:player.academyYear,academyAbility:player.academyAbility,academyPotential:player.academyPotential,careerContract:player.careerContract,originalClub:player.originalClub}:{} )};
   if(kind==="sale"){
     const profile=squadProfilePlayer(encodeURIComponent(player.id));
@@ -352,17 +353,24 @@ function returnWindowLoans(window,year=seasonYear) {
   renderMarket();
 }
 
+// Include evidence-backed external European destinations when the P2 preview
+// is active; anonymous domestic cup cover is not an outgoing market destination.
+function p2OutgoingClubs(){
+  return p2ExternalEnabled?[...p2ExternalClubIndex].filter(([,rows])=>rows.some(row=>row.kind==="european")).map(([club])=>club):[];
+}
+
 function updateOutgoingDestinations() {
-  const clubs=[...new Set([...Object.keys(leagueRosters),...Object.keys(careerRosters),...europeanClubs.keys(),...historicalPromotionClubs].map(marketCanonicalClub))].filter(club=>club!==managedClub&&marketClubLeague(club)===outgoingLeague.value);
+  const clubs=[...new Set([...Object.keys(leagueRosters),...Object.keys(careerRosters),...europeanClubs.keys(),...historicalPromotionClubs,...p2OutgoingClubs()].map(marketCanonicalClub))].filter(club=>club!==managedClub&&marketClubLeague(club)===outgoingLeague.value);
   clubs.sort((a, b) => a.localeCompare(b, "en-GB"));
   outgoingDestination.replaceChildren(selectOption("", "Select a club"), ...clubs.map(club => selectOption(club)));
   outgoingDestination.value = "";
 }
 
 function initializeOutgoingDestinations() {
-  const leagues = [...new Set([...domesticLeagues, ...europeanClubs.values()].map(entry => entry.league ?? entry))];
+  const leagues = [...new Set([...domesticLeagues, ...europeanClubs.values(),...p2OutgoingClubs().map(marketClubLeague)].map(entry => entry.league ?? entry))];
   outgoingLeague.replaceChildren(...leagues.map(league => selectOption(league)));
   outgoingLeague.value = careerLeagueName;
 }
 
 outgoingLeague.addEventListener("change", updateOutgoingDestinations);
+

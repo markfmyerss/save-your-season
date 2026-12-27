@@ -128,7 +128,7 @@ function mountClubBranding() {
   document.querySelector("#united-crest").replaceChildren(clubCrest(club, "crest-large"));
   const fallback = document.createElement("span");
   fallback.className = "competition-tag";
-  fallback.textContent = careerLeagueDefinition.country+" 1";
+  fallback.textContent = careerLeagueDefinition.country+" "+careerLeagueDefinition.tier;
   document.querySelector("#league-crest").replaceChildren(crestImage(isSecondTierCareer?null:isPremierCareer?leagueCrestUrl:"https://a.espncdn.com/i/leaguelogos/soccer/500/"+({"la-liga":15,bundesliga:10,"serie-a":12,"ligue-1":9}[careerLeagueId])+".png",fallback,"crest-league"));
 }
 

@@ -175,6 +175,7 @@ function playerContractEnd(player) {
 function sourcePlayerContractEnd(player) {
   if (!player) return null;
   if (player.careerContract) return [player.careerContract.expiry, "career"];
+  if(p2ExternalEnabled&&player.p2ExternalKey){const e=p2ExternalRecord(player);return e?.contractExpiry?[e.contractExpiry,"p2-external"]:null;}
   const published = laLigaCapology(player);
   if (published?.expiry) return [published.expiry, "capology"];
   if (player.promoted) return player.promotedContract ?? null;
@@ -234,7 +235,7 @@ function renderContractFacts(player) {
   document.querySelector("#profile-contract-agreed").hidden = contract?.[1] !== "career";
   sourceLink.hidden = !contract || contract[1] === "career" || (!player?.transfermarktId && contract[1] !== "capology");
   if (sourceLink.hidden) return;
-  if (contract[1] === "capology") {
+  if(contract[1]==="p2-external"){sourceLink.href=p2ExternalRecord(player).contractSource;sourceLink.textContent="Reviewed club contract report";} else if (contract[1] === "capology") {
     if (player.promoted) {
       sourceLink.removeAttribute("href");
       sourceLink.textContent = "Capology · supplied screenshot";

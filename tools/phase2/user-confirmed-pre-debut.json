@@ -1,0 +1,34 @@
+{
+  "asOf": "2026-12-26",
+  "authority": "user",
+  "status": "user-confirmed-pre-debut",
+  "meaning": "User confirms no competitive senior club debut as of the review cutoff. Retain in source files, exclude from new-career playable pools and check for subsequent debut at each matchweek audit. This is not a permanent exclusion.",
+  "players": [
+    {
+      "key": "manchesterunited:danarmer",
+      "name": "Dan Armer"
+    },
+    {
+      "key": "manchesterunited:jaydankamason",
+      "name": "Jaydan Kamason"
+    },
+    {
+      "key": "manchesterunited:tynanthompson",
+      "name": "Tynan Thompson"
+    }
+  ],
+  "remainingPremierLeagueUnverified": [
+    "astonvilla:masoncotcher",
+    "chelsea:denner",
+    "chelsea:olutayosubuloye",
+    "coventrycity:georgeshepherd",
+    "everton:harveyfoster",
+    "fulham:alexborto"
+  ],
+  "eligibilityCounts": {
+    "eligible": 4020,
+    "held": 75,
+    "heldPremierLeague": 9
+  },
+  "note": "The user did not confirm the other six Premier League players. Their lack of positive evidence remains an unresolved evidence status."
+}

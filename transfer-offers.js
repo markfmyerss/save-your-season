@@ -257,11 +257,12 @@ function marketExternalRoster(club,create=false){
   if(saved)return transferMarketState.externalRosters[saved];
   const archived=marketArchiveClubs.get(club);
   const euro=Object.keys(europeanClubData).find(c=>marketCanonicalClub(c)===club);
-  const baseline=leagueRosters[club]??secondTierRosters[club]??boundaryRosters[club]??promotionRosters[club]??laLigaPromotionRosters[club]??(archived?.players.map(([transfermarktId,name,position,birthDate,valueEur])=>({id:"tm-"+transfermarktId,transfermarktId,name,position,birthDate,valueEur,archiveKey:archived.archiveKey})))??europeanClubData[euro]?.players;
+  const baseline=p2PrimaryRoster(club)??p2ExternalRoster(club)??leagueRosters[club]??secondTierRosters[club]??boundaryRosters[club]??promotionRosters[club]??laLigaPromotionRosters[club]??(archived?.players.map(([transfermarktId,name,position,birthDate,valueEur])=>({id:"tm-"+transfermarktId,transfermarktId,name,position,birthDate,valueEur,archiveKey:archived.archiveKey})))??europeanClubData[euro]?.players;
   if(!baseline)return null;
   // Older saves did not always remove purchases from an unmaterialized overseas roster.
   const sold=[...negotiatedSignings.values()].filter(d=>marketCanonicalClub(d.sellerClub??d.player.club)===club);
-  const roster=baseline.filter(p=>!sold.some(d=>sameLoanPlayer(p,d.player)));
+  const opening=p2HasPrimaryClub(club)||p2ExternalEnabled?baseline:p2FilterExternalRoster(club,baseline);
+  const roster=opening.filter(p=>!sold.some(d=>sameLoanPlayer(p,d.player)));
   if(create)transferMarketState.externalRosters[club]=roster.map(p=>({...p}));
   return transferMarketState.externalRosters[club]??roster;
 }
@@ -297,7 +298,7 @@ function syncCpuMarketRecords(){
   };
   marketPlayers.forEach(index);
   for(const move of transferMarketState.cpuMoves){
-    if(!move.player)continue;
+    if(!move.player||!p2TransferCandidate(move.player))continue;
     const player={...move.player,club:move.originalClub??move.from,league:marketClubLeague(move.originalClub??move.from)};
     const id=transfermarktIdentity(player);
     if((id&&!player.fictional&&ids.has(id))||(byName.get(transferComparisonKey(player,player.club))??[]).some(p=>sameLoanPlayer(p,player)))continue;
@@ -542,7 +543,7 @@ function runCpuTransfer(contexts,date,global=false,summerBatch=false){
   // for every buyer. Recompute the pool after each completed transfer.
   const sellerPool=domestic.filter(seller=>seller.roster.length-pendingCpuSalesForClub(seller.club)>20&&pendingCpuSalesForClub(seller.club)<2).map(seller=>({
     seller,candidates:formationSellerOptions(seller,global)
-      .filter(({player})=>!outgoingDeals.some(deal=>deal.player.id===player.id)&&!realWorldLoanInfo(player,seller.club)&&!protectedLoanOption(player,seller.club)&&!cpuPlayerMovedThisWindow({...player,club:seller.club}))
+      .filter(({player})=>p2TransferCandidate(player)&&!outgoingDeals.some(deal=>deal.player.id===player.id)&&!realWorldLoanInfo(player,seller.club)&&!protectedLoanOption(player,seller.club)&&!cpuPlayerMovedThisWindow({...player,club:seller.club}))
       .map(record=>({...record,key:marketPlayerKey(record.player,seller.club)})).filter(record=>!pendingKeys.has(record.key)),
   }));
   for(const ctx of buyers){

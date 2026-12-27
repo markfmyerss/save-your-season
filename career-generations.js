@@ -132,7 +132,10 @@ function advanceGenerationSummer(){
     ...Object.keys(transferMarketState.externalRosters),...Object.values(seasonOpening.cups??{}).flatMap(c=>c.clubs??[])].map(marketCanonicalClub));
   for(const club of clubs){
     if(club===managedClub)continue;
-    const marketRoster=marketCpuRoster(club),roster=marketRoster.length?marketRoster:cupRosterFor(club);
+    const marketRoster=marketCpuRoster(club);
+    // Match-only anonymous slots must never be persisted as academy players.
+    if(p2ExternalEnabled&&!p2HasPrimaryClub(club)&&!marketRoster.length)continue;
+    const roster=marketRoster.length?marketRoster:cupRosterFor(club);
     if(roster.length<11)continue;
     const quality=generationAcademyQuality(club,roster),leaving=roster.filter(p=>generationRetirementCheck(p,club,year,shares));
     recordForcedReplacementDepartures(club,leaving,"Retirement");
