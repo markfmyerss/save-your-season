@@ -248,6 +248,7 @@ personalTerms.addEventListener("submit", async event => {
     impactVersion:goalModelVersion,
     selectionProfile:cpuPlayerProfile(player, player.club), primaryPosition:primaryPosition(player), registration:{category:"pending",homegrown:null},
     ...(player.transfermarktId ? {transfermarktId:player.transfermarktId} : {}),
+    ...p2TransferProvenance(seller?.[sellerIndex]??player),
     ...(player.fictional?{fictional:true,birthDate:player.birthDate,nationality:player.nationality,academyClub:player.academyClub,academyYear:player.academyYear,academyAbility:player.academyAbility,academyPotential:player.academyPotential,originalClub:player.originalClub}:{}),
   };
   const rollbackBidRace=finishManagedBidRace(player,currentSeller);
@@ -304,4 +305,5 @@ function routeNegotiation() {
   const [page,id] = location.hash.slice(1).split("/");
   if (page === "negotiate") openNegotiation(id);
 }
+
 

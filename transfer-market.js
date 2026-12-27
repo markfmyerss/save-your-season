@@ -38,7 +38,8 @@ function matchesMarketPosition(player, filter) {
   return !filter || player.position === filter || primary === filter || specificPositions[primary]?.[1] === filter;
 }
 
-const marketPlayers = [...premierMarketPlayers, ...promotedMarketPlayers];
+const legacyOpeningMarket=[...premierMarketPlayers,...promotedMarketPlayers];
+const marketPlayers = p2OpeningEnabled?p2PrimaryMarketPlayers(c=>worldClubLeagueName(c)??careerLeagueCatalog.leagueFor(c)?.name??"Other clubs").filter(p=>!replacedByLoanReturn(p)):legacyOpeningMarket;
 const marketQuery = document.querySelector("#market-query");
 const marketClub = document.querySelector("#market-club");
 const marketLeague = document.querySelector("#market-league");
@@ -181,7 +182,7 @@ function reconcileMarketDevelopmentRatings(){
   const known=new Set(candidates.map(p=>p.marketId));
   for(const [club,archive] of marketArchiveClubs)for(const [transfermarktId,name,position,birthDate,valueEur] of archive.players){
     const marketId="tm-"+transfermarktId;
-    if(!/[ıİ]/.test(name)||known.has(marketId))continue;
+    if(!/[ıİ]/.test(name)||known.has(marketId)||p2HasPrimaryClub(club))continue;
     candidates.push({club,name,position,birthDate,valueEur,transfermarktId,marketId});known.add(marketId);
   }
   const cache=new Map();let changed=false;
@@ -238,6 +239,7 @@ function marketSortRows(rows,mode){
 function marketTransferAvailability(player) {
   const window = activeTransferWindow();
   const club = currentMarketClub(player);
+  if(!p2TransferCandidate(player))return {club,reason:"External opening registration has not completed the P2 senior-player audit."};
   if(club===retiredClub.name)return {club,reason:"This player has retired."};
   const careerLoan=activeCareerLoanForMarketPlayer(player);if(careerLoan)return {club,reason:"On loan from "+careerLoan.parentClub+" until "+contractDateText(careerLoan.expiry)+"."};
   if(protectedLoanOption(player,club))return {club,reason:"Purchase option available in Loan agreements."};
@@ -267,6 +269,7 @@ function registerDepartedMarketPlayers() {
   const departed = new Set([...outgoingDeals.map(deal => deal.player),
     ...snapshot.players.filter(player => player.currentClubId === freeAgentClub.id)]);
   for (const player of departed) {
+    if(!p2TransferCandidate(player))continue;
     const marketId = "career-outgoing-" + encodeURIComponent(player.id);
     if (marketPlayers.some(entry => entry.marketId === marketId || careerMarketPlayer(entry)?.id === player.id)) continue;
     marketPlayers.push({
@@ -461,7 +464,7 @@ function loadScoutingData() {
         club:club.name, league:worldClubLeagueName(club.name)??league, archiveKey:key, transfermarktId, name, position, birthDate, valueEur,
         marketId:"tm-" + transfermarktId,
       })))
-    ).filter(player => !expiredRealWorldLoan(player) && !replacedByLoanReturn(player));
+    ).filter(player => !p2OpeningEnabled && !expiredRealWorldLoan(player) && !replacedByLoanReturn(player));
     marketPlayers.push(...overseasMarketPlayers);
     syncRealLoanMarketRecords();
     syncCpuMarketRecords();
@@ -520,7 +523,7 @@ function renderMarket() {
       && (!marketLeague.value || currentMarketLeague(player,club)===marketLeague.value)
       && (!marketClub.value || club===marketClub.value)
       && matchesMarketPosition(player,marketPosition.value)
-      && terms.every(term=>normalize(player.name+" "+club).includes(term)))matches.push({player,club});
+      && terms.every(term=>normalize(player.name+" "+club+(p2OpeningEnabled?" "+(player.p2Aliases??[]).join(" "):"")).includes(term)))matches.push({player,club});
   }
   marketSortRows(matches,mode);
   marketPage=Math.min(marketPage,Math.max(0,Math.ceil(matches.length/marketPageSize)-1));

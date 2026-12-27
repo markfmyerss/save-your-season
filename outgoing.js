@@ -284,6 +284,7 @@ async function completeOutgoingTransfer({player,kind,window,fee,club,wageShare=n
   const arrival = {id:player.id,name:player.name,position:player.position,
     impact:playerImpact(player, managedClub),marketImpact:marketBasedImpact(player,managedClub),valueEur:careerValuationEur(player,managedClub)??undefined,impactVersion:goalModelVersion,selectionProfile:cpuPlayerProfile(player, managedClub),
     primaryPosition:primaryPosition(player, managedClub),fitnessIdentityKey:fitnessIdentity(player,managedClub),
+    ...p2TransferProvenance(player),
     ...(player.fictional?{fictional:true,birthDate:player.birthDate,nationality:player.nationality,academyClub:player.academyClub,academyYear:player.academyYear,academyAbility:player.academyAbility,academyPotential:player.academyPotential,careerContract:player.careerContract,originalClub:player.originalClub}:{} )};
   if(kind==="sale"){
     const profile=squadProfilePlayer(encodeURIComponent(player.id));
@@ -366,3 +367,4 @@ function initializeOutgoingDestinations() {
 }
 
 outgoingLeague.addEventListener("change", updateOutgoingDestinations);
+

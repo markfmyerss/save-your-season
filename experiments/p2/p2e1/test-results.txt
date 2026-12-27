@@ -1,0 +1,17 @@
+ALL PRIMARY / CPU / MARKET {"total":4070,"formations":142,"min":22,"gkMin":2,"ratingMismatches":[],"marketMismatch":[],"deniedLeaks":[],"managedDenied":[]}
+ANCHORS [["Bukayo Saka","Arsenal",89],["Federico Valverde","Real Madrid",89],["Elliot Anderson","Manchester City",87],["Luca Gunter","Tottenham Hotspur",66]]
+LOAN / ALTERNATE GATES {"reviewed":[["Bradley Burrowes","Wigan Athletic","Aston Villa",true],["Shumaira Mheuka","Celtic","Chelsea",true],["Cathal McCarthy","Kilmarnock","Hull City",true]],"excluded":0,"noAlternate":["Hugo López"],"externalGate":false,"rawExternalOffer":"External opening registration has not completed the P2 senior-player audit.","borrower":"Shumaira Mheuka"}
+MARKET AFTER LOAD {"all":4070,"canonical":4070,"duplicates":4070}
+MANAGED {"club":"Real Madrid","league":"la-liga","count":28,"expected":28,"valid":true,"rating":true,"lineup":20}
+MANAGED {"club":"FC Bayern Munich","league":"bundesliga","count":25,"expected":25,"valid":true,"rating":true,"lineup":20}
+MANAGED {"club":"Inter Milan","league":"serie-a","count":29,"expected":29,"valid":true,"rating":true,"lineup":20}
+MANAGED {"club":"Paris Saint-Germain","league":"ligue-1","count":24,"expected":24,"valid":true,"rating":true,"lineup":20}
+MANAGED {"club":"Wrexham","league":"championship","count":28,"expected":28,"valid":true,"rating":true,"lineup":20}
+MANAGED {"club":"Real Valladolid","league":"segunda-division","count":35,"expected":35,"valid":true,"rating":true,"lineup":20}
+LEGACY {"enabled":false,"players":30,"canonical":0,"raw":34,"identity":true,"externalIdentity":true}
+LEGACY BASELINE EXACT MATCH
+REVIEWED LOAN RETURNS {"first":true,"results":[{"name":"Bradley Burrowes","club":"Aston Villa","count":1,"market":1,"overall":65,"eligible":true,"returnDate":"2027-07-01"},{"name":"Shumaira Mheuka","club":"Chelsea","count":1,"market":1,"overall":62,"eligible":true,"returnDate":"2027-07-01"},{"name":"Cathal McCarthy","club":"Hull City","count":1,"market":1,"overall":69,"eligible":true,"returnDate":"2027-07-01"}],"again":false,"number":3}
+SAVE CAPTURE true string
+RESTORED P2 {"enabled":true,"marker":"p2e1-opening-v1","count":32}
+LEGACY SAVE RESTORE DOES NOT OPT IN
+P2E1 runtime VM checks passed

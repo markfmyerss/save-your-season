@@ -1,0 +1,12 @@
+{
+  "sourceRowsBefore": 4141,
+  "aliasRowsMerged": 2,
+  "sourceRows": 4139,
+  "eligibleRows": 4070,
+  "pendingRows": 69,
+  "separatePriorExclusion": 1,
+  "clubs": 142,
+  "leagueCount": 7,
+  "candidateSha256": "1b635cfa4ae6c41209c199a600037466221d39596ff401307139b64d3d396ced",
+  "productionReady": false
+}

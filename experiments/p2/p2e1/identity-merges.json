@@ -1,0 +1,22 @@
+[
+  {
+    "club": "Sunderland",
+    "removedKey": "sunderland:timurtutierov",
+    "retainedKey": "sunderland:tymurtutierov",
+    "name": "Timur Tutierov",
+    "birth": "2005-06-11",
+    "aliases": ["Tymur Tutierov", "Timur Tutierov"],
+    "sources": ["https://www.uefa.com/uefaeuropaleague/clubs/players/250192802--timur-tutierov/", "https://grecianarchive.exeter.ac.uk/items/show/22048"],
+    "finding": "Exact same displayed name and club; duplicate old row missing DOB. The confirmed June 11 identity has current senior minutes, and UEFA and Exeter history confirm the person. Retain 69 OVR; withdraw age-unknown duplicate 70."
+  },
+  {
+    "club": "Sunderland",
+    "removedKey": "sunderland:juanriquelmeangulo",
+    "retainedKey": "sunderland:juanangulo",
+    "name": "Juan Angulo",
+    "birth": "2008-01-12",
+    "aliases": ["Juan Riquelme", "Juan Riquelme Angulo", "Juan Riquelme Angulo Caicedo"],
+    "sources": ["https://www.safc.com/teams/men/juanangulo", "https://www.goal.com/en-us/player/j-angulo/COYvXiR75P1DaveShQUEf", "https://www.sofascore.com/football/player/juan-angulo/2057385"],
+    "finding": "Official club profile titled Juan Riquelme identifies Angulo and senior debut. Existing reviewed alias includes full name; retain 63 OVR and original Jan 12 DOB (Goal agrees; Sofascore lists Jan 11, retain prior reviewed date pending federation check). Withdraw age-unknown duplicate 70. Not a separate pre-debut hold."
+  }
+]

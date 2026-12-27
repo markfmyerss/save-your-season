@@ -36,6 +36,7 @@ reconcileRescheduledResults(restoredSeason, careerLeagueData.realResults, manage
 const seasonOpening = restoredSeason?.opening ?? {
   ...buildLiveStart(leagueToday, careerLeagueData.table, careerLeagueData.fixtures, careerLeagueData.realResults),
   playerValues: simulationPlayerValues,
+  ...(p2OpeningEnabled?{p2OpeningCatalogue:p2OpeningVersion}:{}),
 };
 if (!Object.hasOwn(seasonOpening, "cpuSelection")) {
   const selection = careerLeagueProvider.cpuSelection();
@@ -44,7 +45,7 @@ if (!Object.hasOwn(seasonOpening, "cpuSelection")) {
 }
 if (!Object.hasOwn(seasonOpening, "cpuRosters")) {
   const current = careerLeagueProvider.publishedCpuRosters();
-  seasonOpening.cpuRosters = current && !restoredSeason && current.asOf <= seasonOpening.startDate
+  seasonOpening.cpuRosters = !p2OpeningEnabled && current && !restoredSeason && current.asOf <= seasonOpening.startDate
     && current.matchCount <= seasonOpening.realResults.length ? current : null;
 }
 const seasonYear = seasonOpening.year ?? 2026;

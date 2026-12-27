@@ -23,6 +23,7 @@ function dynamicValuationDescription(player,club){
 }
 function valuationBirthDate(player,club){
   if(validContractDate(player.birthDate))return player.birthDate;
+  if(p2OpeningEnabled&&(player.p2OpeningKey||player.p2ReviewedPersonId))return null; // do not restore a missing audited DOB from an alternate
   const deal=player.currentClubId&&player.id?signedDealForCareerPlayer(player):null;
   const source=player.valuationSourceClub??deal?.player?.club??player.originalClub??club;
   const record={name:player.name,club:source};

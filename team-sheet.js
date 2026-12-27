@@ -307,6 +307,7 @@ const readPrimaryPosition = (player, club) => player.primaryPosition
 
 function primaryPosition(player, club = player.club) {
   const known = readPrimaryPosition(player, club);
+  if(p2OpeningEnabled&&(player.p2OpeningKey||player.p2ReviewedPersonId)&&known&&slotPosition[known]!==player.position&&known!==player.position)return null;
   if (known || !player.id) return known;
   const signing = negotiatedSignings.get(player.id.replace(/^market-signing-/, ""));
   if (signing) return readPrimaryPosition(signing.player, signing.player.club);
@@ -367,7 +368,7 @@ function pickCpuLineup(squad, roles, fit) {
 }
 
 function simulationSquad(club) {
-  const published = seasonOpening.cpuRosters?.squads[club];
+  const published = p2HasPrimaryClub(club)?null:seasonOpening.cpuRosters?.squads[club];
   if (!published||cpuClubChanged(club)||realLoanClubChanged(club)||generationChangedClub(club)) {const roster=marketCpuRoster(club);return roster.length?roster:cupRosterFor(club);}
 
   const sold = new Set([...negotiatedSignings.values()].filter(({player, buyback}) => !buyback && player.club === club)
@@ -428,13 +429,13 @@ function cpuMatchPlan(club, roster = simulationSquad(club), context={}) {
 }
 
 function recommendedTeamSheet() {
-  if (managedClub === originalManagedClub) return {formation:"4-2-3-1", order:[]};
+  if (managedClub === originalManagedClub&&!p2OpeningEnabled) return {formation:"4-2-3-1", order:[]};
   const {formation, lineup, bench} = cpuMatchPlan(managedClub, managedPlayers());
   return {formation, order:[...lineup.map(player => player?.id ?? null), ...bench.map(player => player.id)]};
 }
 
 function initializeManagedSquad() {
-  if (managedClub === originalManagedClub) return;
+  if (managedClub === originalManagedClub&&!p2OpeningEnabled) return;
   snapshot.clubs = [{id:managedClubId, name:managedClub}];
   snapshot.players = simulationSquad(managedClub).map(player => ({
     ...player, id:"career-" + valuationKey(player.name), currentClubId:managedClubId,

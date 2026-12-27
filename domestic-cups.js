@@ -35,6 +35,7 @@ for(const data of Object.values(domesticCupData))for(const club of Object.values
 }
 const cupName=id=>worldCanonicalClub(cupClubNamesById.get(String(id))??String(id));
 function cupRosterFor(club){
+  if(p2HasPrimaryClub(club))return marketCpuRoster(club);
   const data=domesticCupClubMap.get(club),tier=data?.tier??4;
   const impact=({1:.92,2:.84,3:.76,4:.70,5:.65})[tier]??.65;
   if(data&&!data.players?.length){
@@ -44,7 +45,7 @@ function cupRosterFor(club){
     const names=new Set(),positions=["GK","GK",...Array(7).fill("DEF"),...Array(6).fill("MID"),...Array(5).fill("FWD")];
     return positions.map((position,i)=>{const player=youthProspect("cup-only",club,2026,i,region,.25,position,names);names.add(player.name);return {id:"cup-only-"+club+"-"+i,name:player.name+" (sim)",position,primaryPosition:player.primaryPosition,birthDate:String(2026-22-i%11)+"-01-01",impact:impact-.035+i%9*.008,impactVersion:goalModelVersion,fictional:true};});
   }
-  return (data?.players??[]).map(([id,name,position,birthDate])=>({id:"espn-"+id,name,position,birthDate,impact:impact+(Number(id)%11-5)*.007,impactVersion:goalModelVersion}));
+  return p2FilterExternalRoster(club,(data?.players??[]).map(([id,name,position,birthDate])=>({id:"espn-"+id,name,position,birthDate,impact:impact+(Number(id)%11-5)*.007,impactVersion:goalModelVersion})));
 }
 const isCupCompetition=key=>Object.hasOwn(cupConfigs,key);
 const cupFixtures=opening=>Object.values(opening.cups??{}).flatMap(state=>state.fixtures);
