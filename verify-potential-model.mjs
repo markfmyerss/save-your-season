@@ -1,0 +1,38 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import vm from "node:vm";
+const ctx=vm.createContext({restoredSeason:null,seasonYear:2026,readOpeningRatingDraft:()=>[]});
+vm.runInContext(fs.readFileSync(new URL("./player-development.js",import.meta.url),"utf8")+
+  "\nthis.potentialAPI={model:careerSkillModel,reviewedRealPotential,trialPotentialAbility,developmentDisplay,outfieldDisplayCurve,goalkeeperDisplayCurve};",ctx);
+const {model,reviewedRealPotential,trialPotentialAbility,developmentDisplay,outfieldDisplayCurve,goalkeeperDisplayCurve}=ctx.potentialAPI;
+const f=model.careerPotentialOverall,revision=model.revisedCareerPotential;
+assert.equal(f(80,null,"FWD","missing DOB"),null);
+assert.equal(f(80,10,"FWD","invalid age"),null);
+assert.equal(f(90,30,"FWD","mature"),90);
+assert.equal(f(90,19,"FWD","yamal",{reviewedCeiling:94}),94);
+assert.equal(f(93,19,"FWD","existing elite"),93);
+assert.equal(reviewedRealPotential.get("lamineyamal|2007-07-13"),94);
+assert.equal(reviewedRealPotential.has("lamineyamal|2007-07-14"),false);
+for(const position of ["GK","DEF","MID","FWD"]){
+  const curve=position==="GK"?goalkeeperDisplayCurve:outfieldDisplayCurve;
+  for(let age=16;age<=35;age++)for(let overall=55;overall<=99;overall++){
+    const values=Array.from({length:20},(_,i)=>f(overall,age,position,"player-"+i));
+    assert(values.every(x=>x>=overall&&x<=Math.max(overall,92)));
+    assert(Math.max(...values)-Math.min(...values)<=1.00001);
+    if(overall<99)assert(f(overall+1,age,position,"player-0")>=f(overall,age,position,"player-0"));
+    const startingAbility=Math.round(model.interpolateCurve(overall,curve,true)*1000)/1000;
+    const peak=trialPotentialAbility(startingAbility,age,position,"player-0");
+    assert(peak>=startingAbility);
+    assert(developmentDisplay(peak,position)>=developmentDisplay(startingAbility,position));
+  }
+}
+const sample={before:84,after:85.3,potential:86,age:20,position:"DEF",share:.9,coverage:.8,stalled:0,observed:true};
+assert.equal(revision(sample),86.75);
+assert.equal(revision({...sample,share:.1,stalled:1}),86);
+assert.equal(revision({...sample,share:.1,stalled:2}),85.5);
+assert.equal(revision({...sample,observed:false,share:.1,stalled:2}),86);
+assert.equal(revision({...sample,coverage:.35}),86);
+assert.equal(revision({...sample,after:94,potential:94}),94);
+assert.equal(revision({...sample,age:30}),sample.after);
+assert.equal(revision({...sample,potential:null}),null);
+console.log("PASS: bounded age/ability estimates, tiny identity variation, reviewed elite ceiling, and guarded annual revisions.");

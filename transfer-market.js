@@ -210,8 +210,7 @@ function marketRatingFacts(player,club,rosterCache){
     const initial=initialDevelopmentAbility(marketBasedImpact(record,club),openingAge,record.position,careerDevelopmentState.legacyBaseline);
     ability=openingRatingForPlayer(record,club,initial,openingAge).ability;
   }
-  let potential=entry?.[1];
-  if(potential==null)potential=trialPotentialAbility(ability,entry?age:openingAge,record.position,key);
+  const potential=marketDevelopmentPotential(record,club,entry,ability,openingAge,age,key);
   const overall=developmentDisplay(ability,record.position);
   return {overall,potential:age!=null&&Number.isFinite(potential)
     ?(developmentAge(age,record.position)>=29?overall:developmentDisplay(Math.max(ability,potential),record.position)):null};

@@ -136,15 +136,40 @@ function interpolateCurve(value,curve,inverse=false){
   }
   return curve.at(-1)[y];
 }
-function careerPotentialOverall(overall,age,position,identity){
-  if(age==null||!Number.isFinite(age))return null;
-  const a=age-(position==="GK"?3:0),path=evoRandom(identity,"potential");
-  const room=a<=18?5+9*path:a<=20?3+8*path:a<=23?1.5+5.5*path:
-    a<=26?.5+2.5*path:a<=28?path:0;
-  const diminishing=evoBound((94-overall)/12,0,1);
-  // Preserve an existing elite player's ability and do not grant extra growth
-  // above the trial's 94 ceiling. Lower ratings have more development room.
-  return Math.max(overall,Math.min(94,overall+room*diminishing));
+// Real-player ceiling estimates: age and demonstrated current ability do most
+// of the work. Identity variation is at most half a point in either direction.
+function careerPotentialOverall(overall,age,position,identity,evidence={}){
+  if(age==null||!Number.isFinite(age)||age<13||age>70)return null;
+  const a=age-(position==="GK"?2:0);
+  if(a>=29)return overall;
+  const runway=interpolateCurve(a,[[13,10],[16,9.1],[18,7.6],[20,5.9],[22,4.3],[24,2.7],[26,1.35],[28,.35],[29,0]]);
+  const readiness=evoBound((overall-72)/14,0,1)*Math.min(1.2,runway*.16);
+  // Known senior exposure is a small corroborating signal, not a measure of
+  // talent by itself. No deduction for an unavailable minutes feed.
+  const exposure=Number.isFinite(evidence.seniorShare)&&a<=23&&overall>=76
+    ?.6*evoBound((evidence.seniorShare-.55)/.4,0,1):0;
+  const variation=(evoRandom(identity,"potential-v2")-.5)*Math.min(1,runway*.14);
+  const baseline=Math.min(92,overall+Math.max(0,runway+readiness+exposure+variation));
+  // The 93–94 band is reserved for separately reviewed exceptional real
+  // prospects or for a rare, evidenced career breakthrough.
+  const reviewed=Number.isFinite(evidence.reviewedCeiling)?evoBound(evidence.reviewedCeiling,52,94):null;
+  const ceiling=reviewed==null?baseline:a<=26?reviewed:Math.min(reviewed,overall+Math.max(1,runway));
+  return Math.max(overall,ceiling);
+}
+function revisedCareerPotential({before,after,potential,age,position,share,coverage,stalled,observed}){
+  if(!Number.isFinite(potential))return potential;
+  const a=age==null?null:age-(position==="GK"?3:0);
+  if(a==null)return Math.max(after,potential);
+  if(a>=29)return after;
+  if(!observed||!Number.isFinite(share)||coverage<.5||a>24)return Math.max(after,potential);
+  const gap=potential-after;
+  // A productive young regular approaching their ceiling can earn a small
+  // extra runway. No goals/assists criterion that would punish defenders.
+  const breakout=share>=.72&&gap<=2.5&&(after-before>=.8||
+    (a<=21&&gap<=.25&&after>=82));
+  const stalledDevelopment=share<.20&&stalled>=2;
+  const delta=breakout?.75:stalledDevelopment?-.5:0;
+  return Math.max(after,Math.min(Math.max(94,potential),potential+delta));
 }
 function fitSkillTarget(raw,role,overall){
   const keys=evoKeys(role),weights=evoWeight(role),target=evoScoreTarget(overall);
@@ -287,16 +312,56 @@ function skillSeasonStep({state,identity,age,position,share,coverage=1,year,acad
   return {state:next,overall,potential,change:overall-before};
 }
 
-return {roleGroup,skills,keeperSkills,interpolateCurve,careerPotentialOverall,initialSkillPath,skillSeasonStep,continuousSkillOverall};
+return {roleGroup,skills,keeperSkills,interpolateCurve,careerPotentialOverall,revisedCareerPotential,initialSkillPath,skillSeasonStep,continuousSkillOverall};
 })();
 function trialDevelopmentCurve(position){
   return position==="GK"?goalkeeperDisplayCurve:outfieldDisplayCurve;
 }
-function trialPotentialAbility(ability,age,position,identity){
+function trialPotentialAbility(ability,age,position,identity,evidence={}){
   const curve=trialDevelopmentCurve(position);
   const overall=careerSkillModel.interpolateCurve(ability,curve);
-  const peak=careerSkillModel.careerPotentialOverall(overall,age,position,identity);
+  const peak=careerSkillModel.careerPotentialOverall(overall,age,position,identity,evidence);
   return peak==null?null:Math.max(ability,developmentRound(careerSkillModel.interpolateCurve(peak,curve,true)));
+}
+// Independent scouting judgments, not externally sourced game ratings.
+// Match both stable normalized player name and date of birth (transfers do
+// not change a prospect's identity). Provisional ratings are under review.
+const reviewedRealPotential=new Map([
+  ["lamineyamal|2007-07-13",94],
+  ["judebellingham|2003-06-29",93],
+  ["florianwirtz|2003-05-03",92],
+  ["jamalmusiala|2003-02-26",92],
+  ["joaoneves|2004-09-27",92],
+  ["honestahanor|2008-02-23",86],
+  ["mikependers|2005-07-31",87],
+  ["estevao|2007-04-24",92],
+  ["paucubarsi|2007-01-22",91],
+  ["desiredoue|2005-06-03",91],
+  ["ardaguler|2005-02-25",90],
+  ["yandiomande|2006-11-14",89],
+  ["lukavuskovic|2007-02-24",89],
+]);
+function realPotentialEvidence(player,club){
+  if(!player||player.fictional||player.p2Anonymous)return {};
+  const birth=valuationBirthDate(player,club);
+  const reviewedCeiling=birth?reviewedRealPotential.get(valuationKey(player.name)+"|"+birth):undefined;
+  const source=player.originalClub??player.valuationSourceClub??club;
+  const league=marketClubLeague(source);
+  const seniorShare=seasonOpening.cpuSelection&&["Premier League","La Liga","Bundesliga","Serie A","Ligue 1"].includes(league)
+    ?cpuPlayerProfile(player,source)?.[0]:null;
+  return {reviewedCeiling,seniorShare};
+}
+function openingPotentialAbility(player,club,ability,age,identity){
+  if(player.fictional&&Number.isFinite(player.academyPotential))return Math.max(ability,player.academyPotential);
+  return trialPotentialAbility(ability,age,player.position,identity,realPotentialEvidence(player,club));
+}
+// Keep the benefit of a corrected opening estimate on earlier saves without
+// rewriting any player who already had a season of career development.
+const openingPotentialRevision=2;
+function marketDevelopmentPotential(player,club,entry,ability,openingAge,age,identity){
+  if(player.fictional||entry?.[2]!=null)return entry?.[1]??openingPotentialAbility(player,club,ability,age??openingAge,identity);
+  if(entry?.[5]===openingPotentialRevision&&entry[1]!=null)return entry[1];
+  return openingPotentialAbility(player,club,ability,openingAge??age,identity);
 }
 function trialSkillPath(player,club,entry,age){
   const key=developmentIdentity(player,club),curve=trialDevelopmentCurve(player.position);
@@ -310,7 +375,11 @@ function trialSkillPath(player,club,entry,age){
     // A transfer or a changed team sheet must never reset natural skills.
     const keys=stored.role==="GK"?careerSkillModel.keeperSkills:careerSkillModel.skills;
     if((stored.role==="GK")===(player.position==="GK")&&keys.every(k=>Number.isFinite(stored.attributes?.[k])&&stored.attributes[k]>=1&&stored.attributes[k]<=99)){
-      if(Math.abs(careerSkillModel.continuousSkillOverall(stored.attributes,stored.role)-current)<.06)return stored;
+      if(Math.abs(careerSkillModel.continuousSkillOverall(stored.attributes,stored.role)-current)<.06){
+        const updatedPotential=entry[1]==null?stored.potential:Math.max(current,careerSkillModel.interpolateCurve(entry[1],curve));
+        if(stored.potential!==updatedPotential){const updated={...stored,potential:updatedPotential};careerDevelopmentState.skillProfiles[key]=updated;return updated;}
+        return stored;
+      }
       role=stored.role;
     }
   }
@@ -318,16 +387,21 @@ function trialSkillPath(player,club,entry,age){
   return careerSkillModel.initialSkillPath({identity:key,role,position:player.position,age,overall:current,potential,
     priorAttributes:stored?.attributes});
 }
-function trialDevelopmentSeasonStep({player,club,entry,age,share,coverage,year}){
+function trialDevelopmentSeasonStep({player,club,entry,age,share,coverage,year,observed=false}){
   const identity=developmentIdentity(player,club),curve=trialDevelopmentCurve(player.position);
   const state=trialSkillPath(player,club,entry,age);
   const focus=typeof trainingFocusForReview==="function"?trainingFocusForReview(identity,player.position,year):null;
   const result=careerSkillModel.skillSeasonStep({state,identity,age,position:player.position,share,coverage,year,academy:player.fictional===true||identity.startsWith("academy-"),focus});
   if(focus&&typeof trainingRecordReview==="function")trainingRecordReview(identity,year,state,result.state,focus);
   const ability=developmentRound(careerSkillModel.interpolateCurve(result.overall,curve,true));
-  const potential=result.potential==null?null:Math.max(ability,developmentRound(careerSkillModel.interpolateCurve(result.potential,curve,true)));
-  careerDevelopmentState.skillProfiles[identity]=result.state;
-  return {ability,potential,change:developmentRound(ability-entry[0]),stalled:share!=null&&share<.20?(entry[4]??0)+1:0};
+  const stalled=player.fictional?(share!=null&&share<.20?(entry[4]??0)+1:0)
+    :observed&&coverage>=.5?(Number.isFinite(share)&&share<.20?(entry[4]??0)+1:0):(entry[4]??0);
+  const peak=player.fictional?result.potential:careerSkillModel.revisedCareerPotential({
+    before:careerSkillModel.interpolateCurve(entry[0],curve),after:result.overall,potential:result.potential,
+    age,position:player.position,share,coverage,stalled,observed});
+  const potential=peak==null?null:Math.max(ability,developmentRound(careerSkillModel.interpolateCurve(peak,curve,true)));
+  careerDevelopmentState.skillProfiles[identity]={...result.state,potential:peak};
+  return {ability,potential,change:developmentRound(ability-entry[0]),stalled};
 }
 function renderCareerSkills(report,player,club){
   if(!player?.name)return;
@@ -474,10 +548,21 @@ function developmentEntry(player,club,discoverAge=false){
     const initial=initialDevelopmentAbility(marketBasedImpact(player,club),age,player.position,careerDevelopmentState.legacyBaseline);
     const {ability,source}=openingRatingForPlayer(player,club,initial,age);
     careerDevelopmentState.openingSources[key]=source;
-    entry=careerDevelopmentState.players[key]=[ability,trialPotentialAbility(ability,age,player.position,key),null,0,0];
+    entry=careerDevelopmentState.players[key]=[ability,openingPotentialAbility(player,club,ability,age,key),null,0,0];
+    if(!player.fictional&&entry[1]!=null)entry[5]=openingPotentialRevision;
+  }else if(!player.fictional&&entry[2]==null&&entry[5]!==openingPotentialRevision){
+    const openingAge=calculatePlayerAge(valuationBirthDate(player,club),seasonOpening.startDate);
+    const age=openingAge??(discoverAge?calculatePlayerAge(valuationBirthDate(player,club),activeTransferWindow()==="summer"?marketToday():iso(simulationDate)):null);
+    if(age!=null){
+      entry[1]=openingPotentialAbility(player,club,entry[0],age,key);
+      if(entry[1]!=null)entry[5]=openingPotentialRevision;
+    }
   }else if(discoverAge&&entry[1]==null){
     const age=calculatePlayerAge(valuationBirthDate(player,club),activeTransferWindow()==="summer"?marketToday():iso(simulationDate));
-    if(age!=null)entry[1]=trialPotentialAbility(entry[0],age,player.position,key);
+    if(age!=null){
+      entry[1]=openingPotentialAbility(player,club,entry[0],age,key);
+      if(!player.fictional&&entry[1]!=null)entry[5]=openingPotentialRevision;
+    }
   }
   return entry;
 }
@@ -574,8 +659,8 @@ function reviewDevelopmentPlayer(player,club,{age,share,minutes,goals,assists,ga
   // simulated season available; overseas domestic calendars are not modeled.
   const fullSeason=typeof careerLeagueDefinition==="undefined"?38:2*(careerLeagueDefinition.clubCount-1);
   const coverage=domestic?developmentClamp(games/fullSeason,.35,1):.65;
-  const result=trialDevelopmentSeasonStep({player,club,entry,age,share:actualShare,coverage,year:seasonYear});
-  careerDevelopmentState.players[key]=[result.ability,result.potential,seasonYear,result.change,result.stalled];
+  const result=trialDevelopmentSeasonStep({player,club,entry,age,share:actualShare,coverage,year:seasonYear,observed:domestic&&games>=12});
+  careerDevelopmentState.players[key]=[result.ability,result.potential,seasonYear,result.change,result.stalled,...(!player.fictional?[openingPotentialRevision]:[])];
   return result.change;
 }
 function finishDevelopmentReview(){
@@ -621,7 +706,7 @@ function renderDevelopmentProfile(player,club){
   else if(potential==null||a==null)label.textContent="Unknown";
   else if(a>=29||potential-ability<.015)label.textContent="Near peak / limited growth";
   else{
-    const ceiling=developmentDisplay(potential,player.position),spread=a<=23?3:2;
-    label.textContent=Math.max(rating,ceiling-spread)+"–"+Math.min(99,ceiling+spread);
+    const ceiling=developmentDisplay(potential,player.position);
+    label.replaceChildren(document.createTextNode(String(ceiling)+" "),academyPotentialTag(ceiling));
   }
 }
