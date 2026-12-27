@@ -13,7 +13,7 @@ Potential reflects an estimated attainable future ceiling, not a random growth a
 
 ## Reviewed ratings — unpublished draft
 
-User identified Yamal, Haaland and Mbappé as the only generational real players at opening. Yamal remains 94; Haaland and Mbappé receive the previously proposed 93 each. Bellingham moves to 92 to respect that boundary. The thirty-six additional players in the user’s third through sixth review batches are confirmed at the values recorded below. Pedri was initially considered at 93 but the user chose 92, preserving the three-player generational band; Nuno Mendes was set at 91. The user confirmed the original provisional shortlist with six adjustments; all 51 individual ratings are now reviewed.
+User identified Yamal, Haaland and Mbappé as the only generational real players at opening. Yamal remains 94; Haaland and Mbappé receive the previously proposed 93 each. Bellingham moves to 92 to respect that boundary. The thirty-six additional players in the user’s third through sixth review batches are confirmed at the values recorded below. Pedri was initially considered at 93 but the user chose 92, preserving the three-player generational band; Nuno Mendes was set at 91. The user confirmed the original provisional shortlist with six adjustments; all 51 individual ratings were reviewed, followed by ten user-confirmed goalkeeper ratings (61 in total).
 
 | Player | Previous | Draft |
 |---|---:|---:|
@@ -68,9 +68,19 @@ User identified Yamal, Haaland and Mbappé as the only generational real players
 | Julián Álvarez | 88 | 89 |
 | Ryan Gravenberch | 85 | 89 |
 | Jérémy Doku | 86 | 88 |
+| Joan García | 88 | 89 |
+| Bart Verbruggen | 86 | 89 |
+| James Trafford | 85 | 88 |
+| Robin Roefs | 89 | 87 |
+| Lucas Chevalier | 88 | 87 |
+| Senne Lammens | 85 | 86 |
+| Zion Suzuki | 83 | 86 |
+| Giorgi Mamardashvili | 85 | 86 |
+| Guillaume Restes | 88 | 85 |
+| Jonas Urbig | 88 | 85 |
 
-Next review: goalkeeper estimates (Roefs, Joan García, Verbruggen, Chevalier, Mamardashvili, Lammens, Trafford, Restes, Suzuki, Urbig). Generic estimates are not finalized editorial judgments.
+Goalkeeper review complete. Remaining generic prospect estimates can be reviewed as needed (e.g. Nico O’Reilly, Mateus Fernandes, Fermín López, Pavlović, Jorrel Hato, Lewis-Skelly, Kroupi, Ibrahim Mbaye, Johan Manzambi and Alex Scott).
 
 ## Validation from opening runtime
 
-4,081 market records were checked. 2,200 POT values differed from the original model; zero opening OVRs changed. 104 unknown estimates remained unknown. None fell below OVR. The generational band changed from 0 to exactly 3 (Yamal, Haaland and Mbappé), verified across all 4,081 market records. All 51 reviewed ratings were separately verified in the full market. The full runtime smoke test verified matching Yamal market, profile and skill-path calculations, DOB mismatch rejection, old opening-entry migration, preservation of a reviewed save entry and save/reload stability. DOM and storage were stubbed in the runtime tests; live browser/IndexedDB deployment is not verified.
+4,081 market records were checked. 2,204 POT values differed from the original model; zero opening OVRs changed. 104 unknown estimates remained unknown. None fell below OVR. The generational band changed from 0 to exactly 3 (Yamal, Haaland and Mbappé), verified across all 4,081 market records. All 61 reviewed ratings were separately verified in the full market, with exact agreement between market, profile and skill ceiling for each. The full runtime smoke test verified matching Yamal market, profile and skill-path calculations, DOB mismatch rejection, old opening-entry migration, preservation of a reviewed save entry and save/reload stability. DOM and storage were stubbed in the runtime tests; live browser/IndexedDB deployment is not verified.
