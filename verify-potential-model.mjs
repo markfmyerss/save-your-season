@@ -17,6 +17,11 @@ assert.equal(f(92,28,"FWD","mbappe",{reviewedCeiling:93}),93);
 assert.equal(f(89,23,"MID","bellingham",{reviewedCeiling:92}),92);
 assert.deepEqual([...reviewedRealPotential.entries()].filter(([,pot])=>pot>=93).map(([key])=>key).sort(),["erlinghaaland|2000-07-21","kylianmbappe|1998-12-20","lamineyamal|2007-07-13"]);
 assert.equal(reviewedRealPotential.has("lamineyamal|2007-07-14"),false);
+for(const [key,pot] of [
+  ["nicopaz|2004-09-08",90],["maxdowman|2009-12-31",90],["endrick|2006-07-21",90],
+  ["kenanyldz|2005-05-04",89],["deanhuijsen|2005-04-14",89],["warrenzaireemery|2006-03-08",89],
+  ["lenyyoro|2005-11-13",88],["ethannwaneri|2007-03-21",88],
+])assert.equal(reviewedRealPotential.get(key),pot);
 for(const position of ["GK","DEF","MID","FWD"]){
   const curve=position==="GK"?goalkeeperDisplayCurve:outfieldDisplayCurve;
   for(let age=16;age<=35;age++)for(let overall=55;overall<=99;overall++){

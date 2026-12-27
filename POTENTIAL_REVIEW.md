@@ -13,7 +13,7 @@ Potential reflects an estimated attainable future ceiling, not a random growth a
 
 ## Draft reviewed ratings — not final
 
-User identified Yamal, Haaland and Mbappé as the only generational real players at opening. Yamal remains 94; Haaland and Mbappé receive the previously proposed 93 each. Bellingham moves to 92 to respect that boundary. Remaining individual values are provisional pending opinion.
+User identified Yamal, Haaland and Mbappé as the only generational real players at opening. Yamal remains 94; Haaland and Mbappé receive the previously proposed 93 each. Bellingham moves to 92 to respect that boundary. The eight additional prospects in the user’s third review batch are confirmed at the values recorded below. Other individual values are provisional pending opinion.
 
 | Player | Previous | Draft |
 |---|---:|---:|
@@ -32,9 +32,17 @@ User identified Yamal, Haaland and Mbappé as the only generational real players
 | Arda Güler | 86 | 90 |
 | Yan Diomande | 86 | 89 |
 | Luka Vušković | 89 | 89 |
+| Nico Paz | 89 | 90 |
+| Max Dowman | 83 | 90 |
+| Endrick | 86 | 90 |
+| Kenan Yıldız | 87 | 89 |
+| Dean Huijsen | 88 | 89 |
+| Warren Zaïre-Emery | 89 | 89 |
+| Leny Yoro | 84 | 88 |
+| Ethan Nwaneri | 85 | 88 |
 
-Next review: Pedri (92) and unreviewed prospects whose generic estimates may undervalue them (e.g. Kenan Yıldız 87, Dean Huijsen 86, Max Dowman 86, Endrick 85, Ethan Nwaneri 84, Leny Yoro 87, Nico Paz 88, Warren Zaïre-Emery 88). Do not treat these generic estimates as finalized editorial judgments.
+Next review: other young prospects whose generic estimates may undervalue or overrate them (e.g. Quenda 86, Jacquet 89, Ngumoha 88, Bouaddi 89, Mainoo 88, Karl 86, Mastantuono 85, Mayulu 84). Do not treat these generic estimates as finalized editorial judgments.
 
 ## Validation from opening runtime
 
-4,081 market records were checked. 2,201 POT values differed from the original model; zero opening OVRs changed. 104 unknown estimates remained unknown. None fell below OVR. The generational band changed from 0 to exactly 3 (Yamal, Haaland and Mbappé), verified across all 4,081 market records. The full runtime smoke test verified matching Yamal market, profile and skill-path calculations, DOB mismatch rejection, old opening-entry migration, preservation of a reviewed save entry and save/reload stability. DOM and storage were stubbed in the runtime tests; live browser/IndexedDB deployment is not verified.
+4,081 market records were checked. 2,201 POT values differed from the original model; zero opening OVRs changed. 104 unknown estimates remained unknown. None fell below OVR. The generational band changed from 0 to exactly 3 (Yamal, Haaland and Mbappé), verified across all 4,081 market records. The eight newly user-reviewed ratings were separately verified in the full market. The full runtime smoke test verified matching Yamal market, profile and skill-path calculations, DOB mismatch rejection, old opening-entry migration, preservation of a reviewed save entry and save/reload stability. DOM and storage were stubbed in the runtime tests; live browser/IndexedDB deployment is not verified.
