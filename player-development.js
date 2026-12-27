@@ -325,7 +325,7 @@ function trialPotentialAbility(ability,age,position,identity,evidence={}){
 }
 // Independent scouting judgments, not externally sourced game ratings.
 // Match both stable normalized player name and date of birth (transfers do
-// not change a prospect's identity). Provisional ratings are under review.
+// not change a prospect's identity). 61 opening-player judgments were calibrated with the user.
 const reviewedRealPotential=new Map([
   ["lamineyamal|2007-07-13",94],
   ["erlinghaaland|2000-07-21",93],

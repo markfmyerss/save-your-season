@@ -1,4 +1,4 @@
-# Potential V2 — draft scouting review (not published)
+# Potential V2 — calibrated opening-player potential
 
 ## Intent
 
@@ -11,11 +11,11 @@ Potential reflects an estimated attainable future ceiling, not a random growth a
 - Dynamic potential is bounded: a tracked young senior regular nearing their ceiling may earn +0.75; two observed low-minute years may reduce the estimate by 0.5. Incomplete or unsimulated seasons cannot trigger these changes.
 - Current overall and academy intake ceilings are unchanged. Existing real-player entries with no completed annual development review migrate when read, with a per-entry revision marker; prior reviewed careers keep their earned ceiling and attributes. Future reviews use the evidence-based adjustment. Profile, recruitment and market sorting use the same career ceiling.
 
-## Reviewed ratings — unpublished draft
+## Reviewed ratings
 
 User identified Yamal, Haaland and Mbappé as the only generational real players at opening. Yamal remains 94; Haaland and Mbappé receive the previously proposed 93 each. Bellingham moves to 92 to respect that boundary. The thirty-six additional players in the user’s third through sixth review batches are confirmed at the values recorded below. Pedri was initially considered at 93 but the user chose 92, preserving the three-player generational band; Nuno Mendes was set at 91. The user confirmed the original provisional shortlist with six adjustments; all 51 individual ratings were reviewed, followed by ten user-confirmed goalkeeper ratings (61 in total).
 
-| Player | Previous | Draft |
+| Player | Previous | Calibrated |
 |---|---:|---:|
 | Lamine Yamal | 91 | 94 |
 | Erling Haaland | 92 | 93 |

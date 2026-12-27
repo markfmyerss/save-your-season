@@ -52,6 +52,8 @@ Use **My Saves** to resume a career. Saves are stored in the browser where you c
 
 New careers use independent simulation estimates based on club context, available selection information and a bounded secondary valuation signal. A small set of independently authored scouting assessments addresses established standout players. The opening model is separate from the career attribute, progression, aging and potential systems.
 
+Potential V2 uses age, demonstrated ability and available senior selection evidence, with tightly bounded identity variation and 61 individually calibrated real-player ceilings. Yamal, Haaland and Mbappé are the three opening generational players. Tracked season development can adjust a ceiling modestly, while unobserved minutes do not count against players. Existing saves keep developed abilities and already-reviewed ceilings; untouched opening potential estimates are corrected on read. See [Potential calibration](POTENTIAL_REVIEW.md) for the methodology and reviewed ratings.
+
 Optional local custom ratings: choose a CSV or JSON file on the club selection screen. CSV fields are club,name,birthDate,position,overall; JSON is an array of objects with the same fields. OVR must be 1–99, date YYYY-MM-DD, and position GK/DEF/MID/FWD (common specific roles also accepted). Matched ratings take precedence, and unmatched players keep independent defaults. Import only data you have permission to use. No file is uploaded or distributed by the site. The selected ratings persist in that career's local save and backups; existing careers are unchanged.
 
 ## How the site stays up to date
