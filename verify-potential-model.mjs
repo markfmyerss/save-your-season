@@ -21,6 +21,9 @@ for(const [key,pot] of [
   ["nicopaz|2004-09-08",90],["maxdowman|2009-12-31",90],["endrick|2006-07-21",90],
   ["kenanyldz|2005-05-04",89],["deanhuijsen|2005-04-14",89],["warrenzaireemery|2006-03-08",89],
   ["lenyyoro|2005-11-13",88],["ethannwaneri|2007-03-21",88],
+  ["kobbiemainoo|2005-04-19",90],["jeremyjacquet|2005-07-13",90],
+  ["lennartkarl|2008-02-22",89],["riongumoha|2008-08-29",89],["ayyoubbouaddi|2007-10-02",89],
+  ["francomastantuono|2007-08-14",88],["geovanyquenda|2007-04-30",87],["sennymayulu|2006-05-17",86],
 ])assert.equal(reviewedRealPotential.get(key),pot);
 for(const position of ["GK","DEF","MID","FWD"]){
   const curve=position==="GK"?goalkeeperDisplayCurve:outfieldDisplayCurve;
