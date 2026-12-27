@@ -358,6 +358,16 @@ const reviewedRealPotential=new Map([
   ["francomastantuono|2007-08-14",88],
   ["geovanyquenda|2007-04-30",87],
   ["sennymayulu|2006-05-17",86],
+  ["pedri|2002-11-25",92],
+  ["nunomendes|2002-06-19",91],
+  ["elliotanderson|2002-11-06",91],
+  ["colepalmer|2002-05-06",90],
+  ["hugoekitike|2002-06-20",90],
+  ["joskogvardiol|2002-01-23",89],
+  ["morganrogers|2002-07-26",89],
+  ["rayancherki|2003-08-17",89],
+  ["adamwharton|2004-02-06",88],
+  ["bradleybarcola|2002-09-02",88],
 ]);
 function realPotentialEvidence(player,club){
   if(!player||player.fictional||player.p2Anonymous)return {};
