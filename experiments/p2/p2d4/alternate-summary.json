@@ -1,0 +1,21 @@
+{
+  "asOf": "2026-12-26",
+  "remainingUnresolved": 223,
+  "loanLedgerResolved": 4,
+  "recallCanonicalAddition": 1,
+  "permanentExternalRegistration": 1,
+  "byStatus": {
+    "reviewed-canonical-addition": 30,
+    "unmatched-covered-club-source-only": 222,
+    "reviewed-alias": 33,
+    "confirmed-stale-registration": 3,
+    "canonical-position-conflict": 4,
+    "same-person-registration-review": 9,
+    "canonical-exact-key": 12,
+    "corrected-identity-unverified-senior": 1,
+    "hold-confirmed-pre-debut-alias": 1,
+    "registered-loan-ledger-only": 4,
+    "hold-reviewed-alias": 1
+  },
+  "productionReady": false
+}
