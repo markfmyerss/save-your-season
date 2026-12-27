@@ -1,0 +1,392 @@
+{
+  "asOf": "2026-12-26",
+  "sourceRows": 5888,
+  "priorPositive": 1872,
+  "addedPositive": 57,
+  "addedGK": 50,
+  "positiveEvidence": 1929,
+  "unverified": 3959,
+  "clubs": 194,
+  "clubsBelow11Or2GKBefore": 148,
+  "clubsBelow11Or2GK": 117,
+  "europeanClubLabels": 70,
+  "europeanBelowBefore": 31,
+  "europeanBelowAfter": 0,
+  "europeanDeficientAfter": {},
+  "repairedClubs": {
+    "LASK Linz": {
+      "before": {
+        "raw": 30,
+        "positive": 16,
+        "keepers": 0
+      },
+      "after": {
+        "raw": 30,
+        "positive": 18,
+        "keepers": 2
+      }
+    },
+    "Slovan Bratislava": {
+      "before": {
+        "raw": 38,
+        "positive": 14,
+        "keepers": 1
+      },
+      "after": {
+        "raw": 38,
+        "positive": 15,
+        "keepers": 2
+      }
+    },
+    "Bodo/Glimt": {
+      "before": {
+        "raw": 36,
+        "positive": 18,
+        "keepers": 0
+      },
+      "after": {
+        "raw": 36,
+        "positive": 20,
+        "keepers": 2
+      }
+    },
+    "Sabah FK": {
+      "before": {
+        "raw": 32,
+        "positive": 21,
+        "keepers": 1
+      },
+      "after": {
+        "raw": 32,
+        "positive": 22,
+        "keepers": 2
+      }
+    },
+    "Ararat-Armenia": {
+      "before": {
+        "raw": 34,
+        "positive": 16,
+        "keepers": 0
+      },
+      "after": {
+        "raw": 34,
+        "positive": 18,
+        "keepers": 2
+      }
+    },
+    "Sparta Prague": {
+      "before": {
+        "raw": 34,
+        "positive": 23,
+        "keepers": 1
+      },
+      "after": {
+        "raw": 34,
+        "positive": 24,
+        "keepers": 2
+      }
+    },
+    "Jagiellonia Bialystok": {
+      "before": {
+        "raw": 37,
+        "positive": 23,
+        "keepers": 1
+      },
+      "after": {
+        "raw": 37,
+        "positive": 25,
+        "keepers": 3
+      }
+    },
+    "Hapoel Be'er": {
+      "before": {
+        "raw": 35,
+        "positive": 13,
+        "keepers": 1
+      },
+      "after": {
+        "raw": 35,
+        "positive": 14,
+        "keepers": 2
+      }
+    },
+    "SK Sturm Graz": {
+      "before": {
+        "raw": 35,
+        "positive": 18,
+        "keepers": 0
+      },
+      "after": {
+        "raw": 35,
+        "positive": 21,
+        "keepers": 3
+      }
+    },
+    "Levski Sofia": {
+      "before": {
+        "raw": 29,
+        "positive": 15,
+        "keepers": 1
+      },
+      "after": {
+        "raw": 29,
+        "positive": 16,
+        "keepers": 2
+      }
+    },
+    "Ferencvaros": {
+      "before": {
+        "raw": 35,
+        "positive": 18,
+        "keepers": 1
+      },
+      "after": {
+        "raw": 35,
+        "positive": 19,
+        "keepers": 2
+      }
+    },
+    "Lillestrom": {
+      "before": {
+        "raw": 30,
+        "positive": 11,
+        "keepers": 1
+      },
+      "after": {
+        "raw": 30,
+        "positive": 12,
+        "keepers": 2
+      }
+    },
+    "FC Lugano": {
+      "before": {
+        "raw": 32,
+        "positive": 18,
+        "keepers": 0
+      },
+      "after": {
+        "raw": 32,
+        "positive": 20,
+        "keepers": 2
+      }
+    },
+    "CSKA Sofia": {
+      "before": {
+        "raw": 28,
+        "positive": 13,
+        "keepers": 0
+      },
+      "after": {
+        "raw": 28,
+        "positive": 15,
+        "keepers": 2
+      }
+    },
+    "Egnatia": {
+      "before": {
+        "raw": 28,
+        "positive": 12,
+        "keepers": 1
+      },
+      "after": {
+        "raw": 28,
+        "positive": 14,
+        "keepers": 3
+      }
+    },
+    "KAA Gent": {
+      "before": {
+        "raw": 35,
+        "positive": 21,
+        "keepers": 1
+      },
+      "after": {
+        "raw": 35,
+        "positive": 22,
+        "keepers": 2
+      }
+    },
+    "AGF": {
+      "before": {
+        "raw": 33,
+        "positive": 23,
+        "keepers": 1
+      },
+      "after": {
+        "raw": 33,
+        "positive": 24,
+        "keepers": 2
+      }
+    },
+    "Hajduk Split": {
+      "before": {
+        "raw": 33,
+        "positive": 19,
+        "keepers": 1
+      },
+      "after": {
+        "raw": 33,
+        "positive": 20,
+        "keepers": 2
+      }
+    },
+    "Inter D'Escaldes": {
+      "before": {
+        "raw": 30,
+        "positive": 7,
+        "keepers": 0
+      },
+      "after": {
+        "raw": 30,
+        "positive": 11,
+        "keepers": 2
+      }
+    },
+    "Mjällby AIF": {
+      "before": {
+        "raw": 34,
+        "positive": 11,
+        "keepers": 0
+      },
+      "after": {
+        "raw": 34,
+        "positive": 13,
+        "keepers": 2
+      }
+    },
+    "KuPS Kuopio": {
+      "before": {
+        "raw": 33,
+        "positive": 7,
+        "keepers": 0
+      },
+      "after": {
+        "raw": 33,
+        "positive": 12,
+        "keepers": 2
+      }
+    },
+    "Borac Banja Luka": {
+      "before": {
+        "raw": 30,
+        "positive": 9,
+        "keepers": 1
+      },
+      "after": {
+        "raw": 30,
+        "positive": 11,
+        "keepers": 3
+      }
+    },
+    "Kairat Almaty": {
+      "before": {
+        "raw": 27,
+        "positive": 10,
+        "keepers": 1
+      },
+      "after": {
+        "raw": 27,
+        "positive": 11,
+        "keepers": 2
+      }
+    },
+    "F.C. København": {
+      "before": {
+        "raw": 30,
+        "positive": 19,
+        "keepers": 1
+      },
+      "after": {
+        "raw": 30,
+        "positive": 20,
+        "keepers": 2
+      }
+    },
+    "Kauno Zalgiris": {
+      "before": {
+        "raw": 30,
+        "positive": 12,
+        "keepers": 1
+      },
+      "after": {
+        "raw": 30,
+        "positive": 13,
+        "keepers": 2
+      }
+    },
+    "FC Thun": {
+      "before": {
+        "raw": 32,
+        "positive": 10,
+        "keepers": 0
+      },
+      "after": {
+        "raw": 32,
+        "positive": 12,
+        "keepers": 2
+      }
+    },
+    "Sint-Truidense": {
+      "before": {
+        "raw": 27,
+        "positive": 18,
+        "keepers": 1
+      },
+      "after": {
+        "raw": 27,
+        "positive": 19,
+        "keepers": 2
+      }
+    },
+    "Jablonec": {
+      "before": {
+        "raw": 33,
+        "positive": 12,
+        "keepers": 0
+      },
+      "after": {
+        "raw": 33,
+        "positive": 14,
+        "keepers": 2
+      }
+    },
+    "Iberia 1999": {
+      "before": {
+        "raw": 36,
+        "positive": 8,
+        "keepers": 0
+      },
+      "after": {
+        "raw": 36,
+        "positive": 11,
+        "keepers": 2
+      }
+    },
+    "SK Brann": {
+      "before": {
+        "raw": 31,
+        "positive": 12,
+        "keepers": 0
+      },
+      "after": {
+        "raw": 31,
+        "positive": 14,
+        "keepers": 2
+      }
+    },
+    "Lincoln Red Imps": {
+      "before": {
+        "raw": 25,
+        "positive": 9,
+        "keepers": 0
+      },
+      "after": {
+        "raw": 25,
+        "positive": 12,
+        "keepers": 3
+      }
+    }
+  },
+  "productionReady": false,
+  "limitations": "Threshold measures senior eligibility proofs, not first-team availability, identity completion, current full registration, balance, or OVR readiness; reserves and loans need separate routing. No direct runtime intake."
+}
