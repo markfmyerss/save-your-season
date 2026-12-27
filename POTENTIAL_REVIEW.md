@@ -13,7 +13,7 @@ Potential reflects an estimated attainable future ceiling, not a random growth a
 
 ## Draft reviewed ratings — not final
 
-User identified Yamal, Haaland and Mbappé as the only generational real players at opening. Yamal remains 94; Haaland and Mbappé receive the previously proposed 93 each. Bellingham moves to 92 to respect that boundary. The twenty-six additional players in the user’s third through fifth review batches are confirmed at the values recorded below. Pedri was initially considered at 93 but the user chose 92, preserving the three-player generational band; Nuno Mendes was set at 91. Other individual values are provisional pending opinion.
+User identified Yamal, Haaland and Mbappé as the only generational real players at opening. Yamal remains 94; Haaland and Mbappé receive the previously proposed 93 each. Bellingham moves to 92 to respect that boundary. The thirty-six additional players in the user’s third through sixth review batches are confirmed at the values recorded below. Pedri was initially considered at 93 but the user chose 92, preserving the three-player generational band; Nuno Mendes was set at 91. Other individual values are provisional pending opinion.
 
 | Player | Previous | Draft |
 |---|---:|---:|
@@ -58,9 +58,19 @@ User identified Yamal, Haaland and Mbappé as the only generational real players
 | Rayan Cherki | 86 | 89 |
 | Adam Wharton | 86 | 88 |
 | Bradley Barcola | 85 | 88 |
+| Michael Olise | 89 | 92 |
+| William Saliba | 89 | 92 |
+| Khvicha Kvaratskhelia | 89 | 91 |
+| Vinicius Junior | 91 | 91 |
+| Bukayo Saka | 89 | 90 |
+| Moisés Caicedo | 88 | 90 |
+| Gianluigi Donnarumma | 89 | 89 |
+| Julián Álvarez | 88 | 89 |
+| Ryan Gravenberch | 85 | 89 |
+| Jérémy Doku | 86 | 88 |
 
-Next review: peak/near-peak elite players and remaining prominent prospects, including Saka, Saliba, Olise, Kvaratskhelia, Caicedo, Álvarez, Donnarumma, Gravenberch, Doku and João Neves; original provisional young-player assessments for Ahanor and Penders still require confirmation. Do not treat these generic estimates as finalized editorial judgments.
+Next review: confirm the original provisional assessments of Bellingham, Wirtz, Musiala, João Neves, Estêvão, Cubarsí, Doué, Güler, Diomande, Vušković, Ahanor and Penders. Do not treat these generic estimates as finalized editorial judgments.
 
 ## Validation from opening runtime
 
-4,081 market records were checked. 2,201 POT values differed from the original model; zero opening OVRs changed. 104 unknown estimates remained unknown. None fell below OVR. The generational band changed from 0 to exactly 3 (Yamal, Haaland and Mbappé), verified across all 4,081 market records. The twenty-six newly user-reviewed ratings were separately verified in the full market. The full runtime smoke test verified matching Yamal market, profile and skill-path calculations, DOB mismatch rejection, old opening-entry migration, preservation of a reviewed save entry and save/reload stability. DOM and storage were stubbed in the runtime tests; live browser/IndexedDB deployment is not verified.
+4,081 market records were checked. 2,199 POT values differed from the original model; zero opening OVRs changed. 104 unknown estimates remained unknown. None fell below OVR. The generational band changed from 0 to exactly 3 (Yamal, Haaland and Mbappé), verified across all 4,081 market records. The thirty-six newly user-reviewed ratings were separately verified in the full market. The full runtime smoke test verified matching Yamal market, profile and skill-path calculations, DOB mismatch rejection, old opening-entry migration, preservation of a reviewed save entry and save/reload stability. DOM and storage were stubbed in the runtime tests; live browser/IndexedDB deployment is not verified.
