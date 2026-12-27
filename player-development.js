@@ -328,7 +328,9 @@ function trialPotentialAbility(ability,age,position,identity,evidence={}){
 // not change a prospect's identity). Provisional ratings are under review.
 const reviewedRealPotential=new Map([
   ["lamineyamal|2007-07-13",94],
-  ["judebellingham|2003-06-29",93],
+  ["erlinghaaland|2000-07-21",93],
+  ["kylianmbappe|1998-12-20",93],
+  ["judebellingham|2003-06-29",92],
   ["florianwirtz|2003-05-03",92],
   ["jamalmusiala|2003-02-26",92],
   ["joaoneves|2004-09-27",92],

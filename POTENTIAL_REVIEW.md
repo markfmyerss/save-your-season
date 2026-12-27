@@ -13,12 +13,14 @@ Potential reflects an estimated attainable future ceiling, not a random growth a
 
 ## Draft reviewed ratings — not final
 
-User has explicitly recommended Yamal at 94. Everything else is a provisional proposal pending opinion; the first two batches were flagged for user review.
+User identified Yamal, Haaland and Mbappé as the only generational real players at opening. Yamal remains 94; Haaland and Mbappé receive the previously proposed 93 each. Bellingham moves to 92 to respect that boundary. Remaining individual values are provisional pending opinion.
 
 | Player | Previous | Draft |
 |---|---:|---:|
 | Lamine Yamal | 91 | 94 |
-| Jude Bellingham | 90 | 93 |
+| Erling Haaland | 92 | 93 |
+| Kylian Mbappé | 92 | 93 |
+| Jude Bellingham | 90 | 92 |
 | Florian Wirtz | 88 | 92 |
 | Jamal Musiala | 89 | 92 |
 | João Neves | 90 | 92 |
@@ -31,8 +33,8 @@ User has explicitly recommended Yamal at 94. Everything else is a provisional pr
 | Yan Diomande | 86 | 89 |
 | Luka Vušković | 89 | 89 |
 
-Also ask about possible 93 ceilings for Haaland and Mbappé (both currently 92 in generic draft), Pedri (92), and unreviewed prospects whose generic estimates may undervalue them (e.g. Kenan Yıldız 87, Dean Huijsen 86, Max Dowman 86, Endrick 85, Ethan Nwaneri 84, Leny Yoro 87, Nico Paz 88, Warren Zaïre-Emery 88). Do not treat these generic estimates as finalized editorial judgments.
+Next review: Pedri (92) and unreviewed prospects whose generic estimates may undervalue them (e.g. Kenan Yıldız 87, Dean Huijsen 86, Max Dowman 86, Endrick 85, Ethan Nwaneri 84, Leny Yoro 87, Nico Paz 88, Warren Zaïre-Emery 88). Do not treat these generic estimates as finalized editorial judgments.
 
 ## Validation from opening runtime
 
-4,081 market records were checked. 2,199 POT values differed from the original model; zero opening OVRs changed. 104 unknown estimates remained unknown. None fell below OVR. The generational band changed from 0 to 2 (Yamal and provisional Bellingham). The full runtime smoke test verified matching Yamal market, profile and skill-path calculations, DOB mismatch rejection, old opening-entry migration, preservation of a reviewed save entry and save/reload stability. DOM and storage were stubbed in the runtime tests; live browser/IndexedDB deployment is not verified.
+4,081 market records were checked. 2,201 POT values differed from the original model; zero opening OVRs changed. 104 unknown estimates remained unknown. None fell below OVR. The generational band changed from 0 to exactly 3 (Yamal, Haaland and Mbappé), verified across all 4,081 market records. The full runtime smoke test verified matching Yamal market, profile and skill-path calculations, DOB mismatch rejection, old opening-entry migration, preservation of a reviewed save entry and save/reload stability. DOM and storage were stubbed in the runtime tests; live browser/IndexedDB deployment is not verified.
