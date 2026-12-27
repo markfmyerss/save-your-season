@@ -24,6 +24,15 @@ function showSeasonSaveError(message) {
 const restoredSeason = lastStoredSeason===null?null:(careerInitialRecord?.decodedSave??parseSeasonSave(lastStoredSeason));
 const managedClub = restoredSeason ? (restoredSeason.managedClub ?? originalManagedClub)
   : canStartCareer ? requestedClub : null;
+// URL setup choices are read only for a new, explicitly configured career.
+function readInitialCareerSettings(params){
+ const choice=(key,allowed,fallback)=>allowed.includes(params.get(key))?params.get(key):fallback;
+ const amount=key=>params.has(key)&&params.get(key).trim()!==""?Number(params.get(key)):NaN;
+ const january=amount("january"),summer=amount("summer");
+ const custom=params.get("budget")==="custom"&&[january,summer].every(n=>Number.isFinite(n)&&n>=0&&Number.isSafeInteger(Math.round(n*1e6)));
+ return {budget:custom?{january,summer}:null,fitness:choice("fitness",["balanced","realistic","off"],"balanced"),availability:choice("availability",["balanced","realistic","off"],"balanced"),management:choice("management",["advisory","active","off"],"advisory"),transfers:choice("transfers",["realistic","manual"],"realistic"),offerPause:params.get("offerPause")!=="0",scope:choice("scope",["next","continuous"],"next"),speed:choice("speed",["live","fast"],"live")};
+}
+const initialCareerSettings=!restoredSeason&&canStartCareer&&careerParams.get("setup")==="1"?readInitialCareerSettings(careerParams):null;
 const managedClubId = managedClub === originalManagedClub ? "manchester-united" : "managed:" + managedClub;
 
 function storeSeason(rollover = {}, transitionWriter = false) {
@@ -77,7 +86,7 @@ async function performSeasonSave(rollover){
       development: developmentSaveState(rollover.opening?.year),
       availability: availabilitySaveState(rollover.opening?.year),
       tactics:careerTactics,
-      simulationScope,
+      simulationScope,matchSpeed:matchSpeed.value,
       generations:generationState,
       clubManagement:clubManagementSaveState(newsSaved),
     }));

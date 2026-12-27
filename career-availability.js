@@ -41,7 +41,7 @@ function availabilityCardPlayer(pool,booked,rules,straight=false,random=Math.ran
   return pool[pool.length-1];
 }
 const careerAvailabilityState={
-  mode:Object.hasOwn(availabilityRules,restoredSeason?.availability?.mode)?restoredSeason.availability.mode:"balanced",
+  mode:Object.hasOwn(availabilityRules,restoredSeason?.availability?.mode)?restoredSeason.availability.mode:initialCareerSettings?.availability??"balanced",
   players:restoredSeason?.availability?.players??{},
 };
 function availabilityEnabled(){return Boolean(availabilityRules[careerAvailabilityState.mode]);}

@@ -88,7 +88,9 @@ function currentClubBudgets() {
 function realisticPlan(budgets = currentClubBudgets()) {
   return {...budgets.get(managedClub), mode:"realistic"};
 }
-let budgetPlan = {...clubBudgets.get(managedClub), mode:"realistic"};
+let budgetPlan = initialCareerSettings?.budget
+  ? {january:fromCareerMoney(initialCareerSettings.budget.january),summer:fromCareerMoney(initialCareerSettings.budget.summer),mode:"custom"}
+  : {...clubBudgets.get(managedClub), mode:"realistic"};
 
 function renderBudgetSettings() {
   const custom = budgetMode.value === "custom";
@@ -100,6 +102,7 @@ function renderBudgetSettings() {
   document.querySelector("#save-budget").disabled = locked;
   document.querySelector("#active-budget-plan").textContent =
     (budgetPlan.mode === "realistic" ? "Realistic" : "Custom") + " starting budgets";
+  document.querySelector("#settings-budget-current").textContent=(budgetPlan.mode==="custom"?"Custom":"Realistic")+" · January "+budgetLabel(budgetPlan.january)+(seasonYear<finalSeasonYear?" · Summer "+budgetLabel(budgetPlan.summer):"");
   document.querySelector("#united-january-budget").textContent = budgetLabel(budgetPlan.january);
   document.querySelector("#united-summer-budget").textContent = budgetLabel(budgetPlan.summer);
   if (locked) budgetMessage.textContent = careerComplete() ? "Budget settings are closed for this career."

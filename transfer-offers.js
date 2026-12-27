@@ -185,7 +185,7 @@ function formationSellerOptions(seller,global,excludeGroup=null){
 
 // A career-local market. All amounts are GBP millions; display uses the career currency.
 const transferMarketState=restoredSeason?.transfers.market ?? {
-  mode:restoredSeason?"manual":"realistic",pause:true,status:{},offers:[],cpuMoves:[],externalRosters:{},lastRun:{},summerDays:{},windowBudgets:{},
+  mode:restoredSeason?"manual":initialCareerSettings?.transfers??"realistic",pause:initialCareerSettings?.offerPause??true,status:{},offers:[],cpuMoves:[],externalRosters:{},lastRun:{},summerDays:{},windowBudgets:{},
 };
 Object.assign(transferMarketState,{status:transferMarketState.status??{},offers:transferMarketState.offers??[],
   cpuMoves:transferMarketState.cpuMoves??[],externalRosters:transferMarketState.externalRosters??{},
@@ -708,12 +708,15 @@ async function counterMarketOffer(offer,fee){
   marketOfferMessage(offer.status==="withdrawn"?offer.club+" withdrew from negotiations.":offer.club+" is now offering "+budgetLabel(offer.fee)+".");return true;
 }
 function offerButton(label,fn,primary=false){const b=document.createElement("button");b.type="button";b.textContent=label;if(primary)b.className="primary";b.addEventListener("click",fn);return b;}
-function renderOfferInbox(focusId){
-  expireMarketOffers();renderMarketOfferNotice();renderLoanDashboard();
+function renderTransferSettings(){
   const mode=document.querySelector("#transfer-realism");mode.value=transferMarketState.mode;
   document.querySelector("#offer-pause").checked=transferMarketState.pause;
   document.querySelector("#offer-pause").closest("label").hidden=!realisticTransfers();
   document.querySelector("#trial-offer-settings-title").textContent="Transfer settings · "+(realisticTransfers()?"Realistic offers":"Manual transfers");
+}
+function renderOfferInbox(focusId){
+  expireMarketOffers();renderMarketOfferNotice();renderLoanDashboard();
+  renderTransferSettings();
   tcRenderNavigation(focusId);
   document.querySelector("#offer-window").textContent=activeTransferWindow()?marketToday()+" · "+activeTransferWindow()+" window":"Offers arrive during open transfer windows.";
   const marketAdvance=document.querySelector("#offer-advance");

@@ -9,10 +9,10 @@ const ratingInput=document.querySelector("#custom-ratings-file"),ratingClear=doc
 let ratingReading=false;
 document.querySelector("#custom-ratings-choose").addEventListener("click",()=>ratingInput.click());
 ratingInput.addEventListener("change",async()=>{
- const file=ratingInput.files?.[0];if(!file)return;ratingReading=true;ratingFeedback.textContent="Checking ratings…";
+ const file=ratingInput.files?.[0];if(!file)return;ratingReading=true;document.querySelector("#setup-start").disabled=true;ratingFeedback.textContent="Checking ratings…";
  try{if(file.size>2_000_000)throw Error("Ratings file is too large");selectedCustomRatings=parseCustomRatingText(await file.text());ratingFeedback.textContent=selectedCustomRatings.length+" ratings ready. Unmatched players use default ratings.";ratingClear.hidden=false;}
  catch(error){selectedCustomRatings=[];ratingClear.hidden=true;ratingFeedback.textContent="File not loaded. "+error.message;ratingInput.value="";}
- finally{ratingReading=false;}
+ finally{ratingReading=false;document.querySelector("#setup-start").disabled=enteringCareer;}
 });
 ratingClear.addEventListener("click",()=>{selectedCustomRatings=[];ratingInput.value="";ratingClear.hidden=true;ratingFeedback.textContent="Default independent ratings selected.";});
 
@@ -23,16 +23,59 @@ function resetClubSelection() {
   careerFeedback.textContent = "";
 }
 
-function startCareer(club, card) {
+const setupPage=document.querySelector("#career-setup"),setupForm=document.querySelector("#career-setup-form"),chooserPage=document.querySelector("#club-chooser"),setupFeedback=document.querySelector("#setup-feedback");
+let setupClub=null,setupCard=null;
+function syncSetupFields(){
+ const custom=setupForm.elements.budget.value==="custom";
+ document.querySelector("#setup-custom-budgets").hidden=!custom;
+ for(const name of ["january","summer"])setupForm.elements[name].disabled=!custom;
+ setupForm.elements.offerPause.disabled=setupForm.elements.transfers.value!=="realistic";
+}
+setupForm.addEventListener("change",syncSetupFields);
+function openCareerSetup(club,card){
+ if(enteringCareer)return;
+ setupClub=club;setupCard=card;
+ setupForm.reset();
+ // Imported ratings are held in memory independently of the career settings.
+ const league=careerLeagueCatalog.leagueFor(club);
+ for(const label of setupForm.querySelectorAll("[data-setup-currency]"))label.textContent=league.currencySymbol;
+ document.querySelector("#setup-crest").replaceChildren(clubCrest(club));
+ document.querySelector("#setup-league").textContent=league.name+" · 2026/27";
+ document.querySelector("#setup-club").textContent=club;
+ syncSetupFields();setupFeedback.textContent="";
+ chooserPage.hidden=true;setupPage.hidden=false;
+ window.scrollTo(0,0);document.querySelector("#career-setup-title").focus({preventScroll:true});
+}
+document.querySelector("#setup-back").addEventListener("click",()=>{
+ if(enteringCareer||ratingReading)return;
+ setupPage.hidden=true;chooserPage.hidden=false;setupCard?.focus();
+});
+setupForm.addEventListener("submit",event=>{
+ event.preventDefault();if(!setupClub||enteringCareer||ratingReading)return;
+ const fields=setupForm.elements;
+ const params=new URLSearchParams({setup:"1",budget:fields.budget.value,fitness:fields.fitness.value,availability:fields.availability.value,management:fields.management.value,transfers:fields.transfers.value,offerPause:fields.offerPause.checked?"1":"0",scope:fields.scope.value,speed:fields.speed.value});
+ if(fields.budget.value==="custom"){
+  for(const key of ["january","summer"]){
+   const amount=fields[key].valueAsNumber;
+   if(!Number.isFinite(amount)||amount<0||!Number.isSafeInteger(Math.round(amount*1e6))){setupFeedback.textContent="Enter a valid non-negative budget for both windows.";return;}
+   params.set(key,String(amount));
+  }
+ }
+ startCareer(setupClub,setupCard,params);
+});
+function startCareer(club, card, settings) {
   if (enteringCareer || ratingReading) return;
   const id=crypto.randomUUID();
   try{if(selectedCustomRatings.length)sessionStorage.setItem(customRatingKey(id),JSON.stringify(selectedCustomRatings));}
-  catch{careerFeedback.textContent="Could not prepare the local ratings file. Please free some browser storage or use default ratings.";return;}
+  catch{setupFeedback.textContent="Could not prepare the local ratings file. Please free some browser storage or use default ratings.";return;}
   enteringCareer = true;
   card.setAttribute("data-selected", "");
   clubGrid.setAttribute("aria-busy", "true");
-  careerFeedback.textContent = "Opening " + club + "…";
-  location.assign(careerUrl(id, club));
+  setupFeedback.textContent = "Opening " + club + "…";
+  document.querySelector("#setup-start").disabled=true;
+  const url=new URL(careerUrl(id,club),location.href);
+  for(const [key,value] of settings)url.searchParams.set(key,value);
+  location.assign(url.href);
 }
 
 let careerLibraryWarning="";
@@ -227,6 +270,7 @@ window.addEventListener("hashchange", () => {
 });
 window.addEventListener("pageshow", () => {
   resetClubSelection();
+  document.querySelector("#setup-start").disabled=false;
   if (location.hash === "#my-saves") openSaves();
 });
 
@@ -247,7 +291,7 @@ function renderClubChoices(league) {
     arrow.textContent = "→";
     arrow.setAttribute("aria-hidden", "true");
     card.append(clubCrest(club), name, arrow);
-    card.addEventListener("click", () => startCareer(club, card));
+    card.addEventListener("click", () => openCareerSetup(club, card));
     return card;
   }));
 }

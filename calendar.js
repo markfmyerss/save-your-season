@@ -504,10 +504,13 @@ const title = document.querySelector("#month");
 const previousMonth = document.querySelector("#previous");
 const firstSeasonMonth = new Date(seasonYear + (seasonYear>2026?"-07-01T00:00:00Z":"-08-01T00:00:00Z"));
 const matchSpeed = document.querySelector("#match-speed");
+matchSpeed.value=restoredSeason?.matchSpeed==="fast"||initialCareerSettings?.speed==="fast"?"fast":"live";
+const settingsSpeed=document.querySelector("#settings-speed");
 const matchSpeedMenu = document.querySelector("#match-speed-menu");
 const matchSpeedSummary = matchSpeedMenu.querySelector("summary");
 const matchSpeedOptions = matchSpeedMenu.querySelectorAll("[data-value]");
 function refreshMatchSpeedMenu() {
+  settingsSpeed.value=matchSpeed.value;
   for (const option of matchSpeedOptions) {
     const selected = option.dataset.value === matchSpeed.value;
     option.setAttribute("aria-pressed", String(selected));
@@ -518,13 +521,16 @@ function closeMatchSpeedMenu() {
   matchSpeedMenu.open = false;
   matchSpeedSummary.focus();
 }
-for (const option of matchSpeedOptions) {
-  option.addEventListener("click", () => {
-    matchSpeed.value = option.dataset.value;
-    refreshMatchSpeedMenu();
-    closeMatchSpeedMenu();
-  });
+async function changeMatchSpeed(value){
+  if(!["live","fast"].includes(value))return;
+  const before=matchSpeed.value;matchSpeed.value=value;refreshMatchSpeedMenu();
+  // Live pace remains adjustable during matches; the next match autosave records it.
+  if(!running&&lastStoredSeason!==null&&!await storeSeason()){matchSpeed.value=before;refreshMatchSpeedMenu();}
 }
+for (const option of matchSpeedOptions) {
+  option.addEventListener("click", () => {changeMatchSpeed(option.dataset.value);closeMatchSpeedMenu();});
+}
+settingsSpeed.addEventListener("change",()=>changeMatchSpeed(settingsSpeed.value));
 matchSpeed.addEventListener("change", refreshMatchSpeedMenu);
 matchSpeedMenu.addEventListener("keydown", event => {
   if (event.key !== "Escape" || !matchSpeedMenu.open) return;
@@ -558,10 +564,12 @@ for(const row of cupFixtures(seasonOpening).filter(isManagedFixture)){
 let nextManagedFixture;
 let month;
 let running = false;
-let simulationScope=restoredSeason?.simulationScope==="continuous"?"continuous":"next";
+let simulationScope=(restoredSeason?.simulationScope??initialCareerSettings?.scope)==="continuous"?"continuous":"next";
+const settingsScope=document.querySelector("#settings-scope");
 let simulationRunPurpose=null;
 const simulationScopeMenu=document.querySelector("#simulation-scope-menu");
 function renderSimulationControls(){
+  settingsScope.value=simulationScope;settingsScope.disabled=running||atEnd;
   const ready=!atEnd&&!active&&Boolean(nextManagedFixture);
   const label=running?"Pause":active?"Resume match":ready?"Start match":simulationScope==="continuous"?"Play simulation":"Sim to next match";
   advance.textContent=label;advance.disabled=atEnd;
@@ -584,12 +592,16 @@ function renderSimulationControls(){
   }
   renderSummerAdvanceButton();
 }
-for(const option of simulationScopeMenu.querySelectorAll("[data-scope]"))option.addEventListener("click",async()=>{
-  if(running)return;
-  const before=simulationScope;simulationScope=option.dataset.scope;
+async function changeSimulationScope(value){
+  if(running||!["next","continuous"].includes(value))return;
+  const before=simulationScope;simulationScope=value;
   if(lastStoredSeason!==null&&!await storeSeason())simulationScope=before;
-  renderSimulationControls();simulationScopeMenu.open=false;simulationScopeMenu.querySelector("summary").focus();
+  renderSimulationControls();
+}
+for(const option of simulationScopeMenu.querySelectorAll("[data-scope]"))option.addEventListener("click",async()=>{
+  await changeSimulationScope(option.dataset.scope);simulationScopeMenu.open=false;simulationScopeMenu.querySelector("summary").focus();
 });
+settingsScope.addEventListener("change",()=>changeSimulationScope(settingsScope.value));
 simulationScopeMenu.addEventListener("keydown",event=>{
   if(event.key==="Escape"&&simulationScopeMenu.open){event.preventDefault();simulationScopeMenu.open=false;simulationScopeMenu.querySelector("summary").focus();}
 });
@@ -1249,7 +1261,7 @@ async function route() {
   tcClearFeedbackIfChanged();
   const hash = location.hash;
   const [candidate, id, playerId, from] = hash.slice(1).split("/");
-  const pages = ["calendar", "table", "champions", "cups", "report", "review", "club-hub", "team-sheet", "squad", "outgoing", "transfers", "offers", "deals", "budgets", "shortlist", "player", "negotiate"];
+  const pages = ["calendar", "table", "champions", "cups", "report", "review", "club-hub", "team-sheet", "squad", "outgoing", "transfers", "offers", "deals", "budgets", "settings", "shortlist", "player", "negotiate"];
   const selected = europeanKeys.includes(candidate) ? "champions" : candidate === "squad-moves" ? "squad"
     : candidate === "squad-player" ? "player"
     : pages.includes(candidate) ? candidate : "calendar";
@@ -1271,6 +1283,10 @@ async function route() {
   window.scrollTo(0, 0);
   const scoutingStatus = document.querySelector("#scouting-load-status");
   scoutingStatus.hidden = true;
+  if(selected==="settings"){
+    renderFitnessSettings();renderBudgetSettings();cmUpdateMode();renderTransferSettings();refreshMatchSpeedMenu();renderSimulationControls();
+    return;
+  }
   if (selected === "club-hub") {
     renderClubManagement();
     if(clubManagementState.mode!=="off"&&(marketValueState==="idle"||marketValueState==="loading")){

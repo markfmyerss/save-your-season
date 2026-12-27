@@ -10,7 +10,7 @@ const fitnessClamp=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));
 const fitnessRound=n=>Math.round(n*10)/10;
 const fitnessModeFromSave=mode=>Object.hasOwn(fitnessRules,mode)?mode:"balanced";
 const careerFitnessState={
-  mode:fitnessModeFromSave(restoredSeason?.fitness?.mode),
+  mode:fitnessModeFromSave(restoredSeason?.fitness?.mode??initialCareerSettings?.fitness),
   players:restoredSeason?.fitness?.players??{},
 };
 

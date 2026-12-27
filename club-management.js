@@ -6,7 +6,7 @@ const clubManagementModes={
  active:{label:"Active",detail:"More prominent board objectives and progress. No extra simulation pauses or penalties."}
 };
 const clubManagementState={
- version:1,news:newsRestore(restoredSeason?.clubManagement?.news),training:trainingRestore(restoredSeason?.clubManagement?.training),leadership:leadershipRestore(restoredSeason?.clubManagement?.leadership),board:boardRestore(restoredSeason?.clubManagement?.board),mode:Object.hasOwn(clubManagementModes,restoredSeason?.clubManagement?.mode)?restoredSeason.clubManagement.mode:"advisory"
+ version:1,news:newsRestore(restoredSeason?.clubManagement?.news),training:trainingRestore(restoredSeason?.clubManagement?.training),leadership:leadershipRestore(restoredSeason?.clubManagement?.leadership),board:boardRestore(restoredSeason?.clubManagement?.board),mode:Object.hasOwn(clubManagementModes,restoredSeason?.clubManagement?.mode)?restoredSeason.clubManagement.mode:initialCareerSettings?.management??"advisory"
 };
 function clubManagementSaveState(news=newsSaveState()){return {...clubManagementState,news,leadership:leadershipSaveState(),training:trainingSaveState()};}
 function cmNode(tag,cls,content){const n=document.createElement(tag);if(cls)n.className=cls;if(content!=null)n.textContent=content;return n;}
@@ -14,7 +14,7 @@ function cmText(id,value){document.getElementById(id).textContent=value;}
 function cmUpdateMode(){
  const mode=clubManagementModes[clubManagementState.mode];
  for(const b of document.querySelectorAll("[data-cm-mode]"))b.setAttribute("aria-pressed",String(b.dataset.cmMode===clubManagementState.mode));
- cmText("cm-mode-label",mode.label);cmText("cm-mode-detail",mode.detail);cmText("cm-calendar-mode",mode.label);
+ cmText("cm-mode-label",mode.label);cmText("cm-mode-detail",mode.detail);
 }
 async function cmSetMode(mode){
  if(!Object.hasOwn(clubManagementModes,mode)||mode===clubManagementState.mode)return;
@@ -55,7 +55,3 @@ function renderClubManagement(){
 }
 for(const button of document.querySelectorAll("[data-cm-mode]"))button.addEventListener("click",()=>cmSetMode(button.dataset.cmMode));
 cmUpdateMode();
-
-const cmSettings=document.getElementById("cm-settings"),cmModeButton=document.getElementById("cm-mode-label");
-cmModeButton.addEventListener("click",()=>{cmSettings.open=!cmSettings.open;if(cmSettings.open)cmSettings.scrollIntoView({block:"nearest",behavior:"auto"});});
-cmSettings.addEventListener("toggle",()=>cmModeButton.setAttribute("aria-expanded",String(cmSettings.open)));

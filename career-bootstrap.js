@@ -25,6 +25,7 @@ const careerBootPromise=(async()=>{
     initializeSeason();
     removeSignedShortlistTargets();
     if(careerWriteInFlight)await careerWriteInFlight;
+    if(initialCareerSettings&&lastStoredSeason===null&&!careerSaveFailed)await storeSeason();
     careerInitialRecord=null;main.removeAttribute("inert");loading.hidden=true;
     return true;
   }catch(error){
