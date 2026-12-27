@@ -477,6 +477,7 @@ function loadScoutingData() {
       if(!careerSaveFailed)await storeSeason();
     }
     populateLeagueMenu([["", "All leagues"], ...[...new Set([...domesticLeagues, freeAgentClub.name, ...europeanScouting.map(entry => entry.league), ...(p2ExternalEnabled?["Other clubs"]:[]), ...returnedMarketPlayers.map(player => player.league), ...marketPlayers.filter(p=>p.cpuOrigin).map(p=>p.league), ...transferMarketState.cpuMoves.map(m=>marketClubLeague(m.to))])]
+      .filter(league => league !== "Primera Federación (untracked)")
       .map(league => [league, league])]);
     populatePositionMenu([["", "All positions"], ...Object.entries(positions),
       ...Object.entries(specificPositions).map(([code, [label]]) => [code, label])]);
