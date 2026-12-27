@@ -18,6 +18,8 @@ assert.equal(f(89,23,"MID","bellingham",{reviewedCeiling:92}),92);
 assert.deepEqual([...reviewedRealPotential.entries()].filter(([,pot])=>pot>=93).map(([key])=>key).sort(),["erlinghaaland|2000-07-21","kylianmbappe|1998-12-20","lamineyamal|2007-07-13"]);
 assert.equal(reviewedRealPotential.has("lamineyamal|2007-07-14"),false);
 for(const [key,pot] of [
+  ["jamalmusiala|2003-02-26",91],["estevao|2007-04-24",91],["paucubarsi|2007-01-22",92],
+  ["desiredoue|2005-06-03",92],["yandiomande|2006-11-14",90],["lukavuskovic|2007-02-24",90],
   ["nicopaz|2004-09-08",90],["maxdowman|2009-12-31",90],["endrick|2006-07-21",90],
   ["kenanyldz|2005-05-04",89],["deanhuijsen|2005-04-14",89],["warrenzaireemery|2006-03-08",89],
   ["lenyyoro|2005-11-13",88],["ethannwaneri|2007-03-21",88],
