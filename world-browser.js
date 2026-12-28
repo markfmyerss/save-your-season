@@ -29,7 +29,7 @@ function worldBrowseRecord(id,year,includeFixtures=true){
   return {id,year,table:worldRank(rec.ledger,rec.deciders),fixtures:worldLedgerFixtures(rec.ledger).map(f=>({...f,real:real.has(f.index)})),detailed:false,archiveAvailable:true,deciders:rec.deciders??[]};
 }
 function worldBrowseLink(label,href){const a=document.createElement("a");a.className="button";a.textContent=label;a.href=href;return a;}
-function worldClubLink(club,origin){if(club!==managedClub&&!marketCpuRoster(club).length)return labeledClub(club);const a=document.createElement("a");a.className="club-squad-link";a.href=club===managedClub?"#squad":otherSquadRoute(club)+"/"+encodeURIComponent(origin);a.title="View current "+club+" squad";a.append(labeledClub(club));return a;}
+function worldClubLink(club,origin,forStandings=false){const label=forStandings?standingsClubLabel(club):labeledClub(club);if(club!==managedClub&&!marketCpuRoster(club).length)return label;const a=document.createElement("a");a.className="club-squad-link";a.href=club===managedClub?"#squad":otherSquadRoute(club)+"/"+encodeURIComponent(origin);a.title="View current "+club+" squad";a.append(label);return a;}
 function worldMovementFor(year){
   if(year===seasonYear)return atEnd?completedMovementPlan().changes:null;
   const next=year===seasonYear-1?seasonOpening:archiveForYear(year+1);
@@ -79,7 +79,7 @@ function renderBackgroundLeague(requestedId=null,requestedYear=null){
  const zones=document.querySelector("#world-zones");zones.textContent=movement?"Season movement is shown where it was recorded.":worldSecondTier(id)?"Green: automatic promotion places · Gold: playoff places (eligible clubs only). Lower boundary not tracked.":worldPromotionPairs[id]?"Red: relegation places to the playable second tier.":"Relegation below this league is not tracked.";
  document.querySelector("#background-standings").replaceChildren(...table.map((r,i)=>{
    const tr=document.createElement("tr");if(r.club===managedClub)tr.dataset.managed="true";
-   tr.dataset.zone=worldBrowseZone(id,table,i,movement);setCells(tr,[i+1]);const cell=tr.insertCell();cell.append(worldClubLink(r.club,origin));setCells(tr,[r.played,r.wins,r.draws,r.losses,r.gf,r.ga,r.gf-r.ga,r.points]);return tr;
+   tr.dataset.zone=worldBrowseZone(id,table,i,movement);setCells(tr,[i+1]);const cell=tr.insertCell();cell.append(worldClubLink(r.club,origin,true));setStandingStats(tr,r);return tr;
  }));
  const moves=(movement??[]).filter(m=>m.from===id||m.to===id);
  document.querySelector("#world-movement").hidden=!moves.length;

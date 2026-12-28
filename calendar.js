@@ -148,6 +148,51 @@ function setCells(row, values) {
   for (const value of values) row.insertCell().textContent = value;
 }
 
+// Standings use familiar short names only in compact layouts. Full names remain
+// available to assistive technology, in desktop tables and on squad links.
+const standingsShortClubNames=Object.freeze({
+  "AFC Bournemouth":"Bournemouth","Brighton & Hove Albion":"Brighton",
+  "Manchester City":"Man City","Manchester United":"Man Utd","Newcastle United":"Newcastle",
+  "Nottingham Forest":"Nott'm Forest","Tottenham Hotspur":"Tottenham","Wolverhampton Wanderers":"Wolves",
+  "Coventry City":"Coventry","Hull City":"Hull","Ipswich Town":"Ipswich","Leeds United":"Leeds",
+  "West Ham United":"West Ham","Leicester City":"Leicester","Birmingham City":"Birmingham",
+  "Blackburn Rovers":"Blackburn","Bolton Wanderers":"Bolton","Charlton Athletic":"Charlton",
+  "Preston North End":"Preston","Queens Park Rangers":"QPR","Sheffield United":"Sheff Utd",
+  "Sheffield Wednesday":"Sheff Wed","West Bromwich Albion":"West Brom","Huddersfield Town":"Huddersfield",
+  "Plymouth Argyle":"Plymouth",
+  "Athletic Bilbao":"Athletic Club","Atlético de Madrid":"Atlético","Deportivo A Coruña":"Deportivo",
+  "Deportivo Alavés":"Alavés","RCD Espanyol Barcelona":"Espanyol","Real Betis Balompié":"Real Betis",
+  "Rayo Vallecano":"Rayo",
+  "ACF Fiorentina":"Fiorentina","Bologna FC 1909":"Bologna","Cagliari Calcio":"Cagliari",
+  "Frosinone Calcio":"Frosinone","Parma Calcio 1913":"Parma","Udinese Calcio":"Udinese",
+  "1.FC Union Berlin":"Union Berlin","1.FSV Mainz 05":"Mainz","Bayer 04 Leverkusen":"Leverkusen",
+  "Bayer Leverkusen":"Leverkusen","Borussia Dortmund":"Dortmund","Borussia Mönchengladbach":"Gladbach",
+  "Eintracht Frankfurt":"Frankfurt","FC Bayern Munich":"Bayern","SC Paderborn 07":"Paderborn",
+  "SV 07 Elversberg":"Elversberg","SV Werder Bremen":"Werder Bremen","TSG 1899 Hoffenheim":"Hoffenheim",
+  "Olympique Lyon":"Lyon","Olympique Marseille":"Marseille","Paris Saint-Germain":"PSG",
+  "RC Strasbourg Alsace":"Strasbourg","Stade Brestois 29":"Brest","Stade Rennais FC":"Rennes"
+});
+function standingsClubLabel(club) {
+  const group=document.createElement("span"),full=document.createElement("span"),short=document.createElement("span");
+  group.className="club-label standings-club-label";group.title=club;
+  full.className="standings-club-full";full.textContent=club;
+  short.className="standings-club-short";short.textContent=standingsShortClubNames[club]??club;
+  short.setAttribute("aria-hidden","true");
+  group.append(clubCrest(club),full,short);
+  return group;
+}
+function setStandingStats(row,club) {
+  setCells(row,[club.played,club.wins,club.draws,club.losses]);
+  for(const goals of [club.gf,club.ga]){
+    const cell=row.insertCell();cell.className="standings-goals-separate";cell.textContent=goals;
+  }
+  const combined=row.insertCell();
+  combined.className="standings-goals-combined";
+  combined.textContent=club.gf+"–"+club.ga;
+  combined.setAttribute("aria-label",club.gf+" goals for, "+club.ga+" goals against");
+  setCells(row,[club.gf-club.ga,club.points]);
+}
+
 function compareStanding(a, b) {
   return b.points - a.points || (b.gf - b.ga) - (a.gf - a.ga) || b.gf - a.gf || a.club.localeCompare(b.club);
 }
@@ -205,9 +250,9 @@ function renderStandings(sorted = rankedStandings(),historyYear=null) {
     if (club.club === managedClub) {row.className = "united";row.dataset.managed="true";}
     row.dataset.zone=lower?(movement?(movement.some(m=>m.club===club.club&&m.from===tableLeagueId&&m.reason==="automatic")?"champions":movement.some(m=>m.club===club.club&&m.from===tableLeagueId&&m.reason==="playoff")?"europa":"neutral"):eligiblePromotion.get(club.club)<2?"champions":eligiblePromotion.get(club.club)<(tableLeagueId==="championship"?8:6)?"europa":worldPromotionPairs[tableLeagueId]&&index>=sorted.length-3?"relegation":"neutral"):qualifiers?(qualifiers[club.club]??(worldPromotionPairs[tableLeagueId]&&index>=sorted.length-3?"relegation":"neutral")):index<championsPlaces?"champions":index===championsPlaces?"europa":worldPromotionPairs[tableLeagueId]&&index>=sorted.length-3?"relegation":"neutral";
     setCells(row, [index + 1]);
-    const clubCell=row.insertCell(),label=labeledClub(club.club);
+    const clubCell=row.insertCell(),label=standingsClubLabel(club.club);
     if(club.club!==managedClub){const link=document.createElement("a");link.className="club-squad-link";link.href=otherSquadRoute(club.club);link.title="View current "+club.club+" squad";link.append(label);clubCell.append(link);}else clubCell.append(label);
-    setCells(row, [club.played,club.wins,club.draws,club.losses,club.gf,club.ga,club.gf - club.ga,club.points]);
+    setStandingStats(row,club);
     return row;
   }));
   return sorted.findIndex(club => club.club === managedClub) + 1;

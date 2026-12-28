@@ -787,3 +787,39 @@ body {margin:0;background:transparent}
 .world-browser{min-width:0}.world-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}.world-filters select{width:100%;min-width:0}.world-league-links,.world-link-row,.world-heading{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem}.world-heading{justify-content:space-between}.world-league-links .button{font-size:.85rem;padding:.45rem .65rem}.world-league-links [aria-current="page"]{border-color:var(--accent);background:#354762}.world-coverage{font-size:.76rem;color:var(--muted);border:1px solid var(--line);padding:.28rem .55rem;border-radius:4px}.world-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem}.world-summary>div{border:1px solid var(--line);padding:.75rem;background:#172944;border-radius:.5rem;min-width:0}.world-summary small,.world-summary strong{display:block}.world-summary small{color:var(--muted);font-size:.76rem}.world-summary strong{overflow-wrap:anywhere;font-size:clamp(.95rem,2vw,1.25rem)}#background-standings tr[data-managed="true"]{background:#573045;font-weight:700}#background-standings tr[data-zone="auto"] td:first-child{border-left:3px solid #91cfaa}#background-standings tr[data-zone="playoff"] td:first-child{border-left:3px solid #e7bf72}#background-standings tr[data-zone="down"] td:first-child{border-left:3px solid #ef8e88}.world-fixtures,.world-club-history{padding:0;list-style:none;margin:0}.world-fixtures li{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:.35rem .65rem;align-items:center;border-bottom:1px solid var(--line);padding:.6rem 0}.world-fixtures li small{grid-column:1 / -1;color:var(--muted)}.world-fixtures li>a:last-child{justify-self:end;text-align:right}.world-fixtures li .club-label{white-space:normal;overflow-wrap:anywhere}.world-fixtures li>strong,.world-fixtures li>a:nth-child(3){font-weight:700;font-variant-numeric:tabular-nums}.world-club-history li{display:flex;align-items:center;flex-wrap:wrap;gap:.4rem;padding:.35rem 0}.world-club-history .button{font-size:.82rem}@media(max-width:540px){.world-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.world-summary>div:first-child{grid-column:1/-1}.world-fixtures li .club-label{gap:.25rem;font-size:.82rem}.world-fixtures li .club-tile{display:none}.world-fixtures li .club-crest{width:1.2rem;height:1.2rem}.world-league-links .button{flex:1 1 auto}.world-filters{gap:.45rem}}
 
 .world-fixtures li.source{display:block}
+
+/* Full-width standings: adapt to the actual table width, not the device type. */
+#view-table,#league-table-content,#background-league,#background-league-data{min-width:0;grid-template-columns:minmax(0,1fr)}
+.standings-table-block{min-width:0;max-width:100%;container:standings / inline-size}
+.standings-scroll{min-width:0;max-width:100%;overflow:auto}
+.standings-table .standings-goals-combined,.standings-table .standings-club-short{display:none}
+@media(max-width:600px){
+  .touchline-ui #view-table.panel{padding-inline:clamp(.45rem,1.7vw,.75rem)}
+}
+@container standings (max-width:680px){
+  .standings-scroll{overflow:visible}
+  .standings-table{width:100%;min-width:0;table-layout:fixed;border-collapse:collapse;font-size:clamp(.68rem,3.65cqw,.95rem);line-height:1.25}
+  .touchline .standings-table :is(th,td){padding:.52rem .08rem;text-align:center;vertical-align:middle;font-variant-numeric:tabular-nums;letter-spacing:normal}
+  .touchline .standings-table thead th{padding-block:.65rem;font-size:inherit;white-space:nowrap}
+  .standings-table :is(th,td):not(:nth-child(2)){white-space:nowrap}
+  .standings-table :is(th,td):nth-child(2){text-align:left}
+  .touchline .standings-table :is(th,td):nth-child(2){text-align:left;padding-inline:.14rem}
+  .standings-table th:nth-child(1){width:7%}
+  .standings-table th:nth-child(2){width:30.3%}
+  .standings-table th:nth-child(n+3):nth-child(-n+6){width:7.2%}
+  .standings-table th:nth-child(9){width:14.5%}
+  .standings-table th:nth-child(10){width:9%}
+  .standings-table th:nth-child(11){width:10.4%}
+  .standings-table .standings-goals-separate{display:none}
+  .standings-table .standings-goals-combined{display:table-cell;font-size:.92em}
+  .standings-table thead .standings-goals-combined{font-size:.87em;letter-spacing:-.025em}
+  .standings-table .standings-club-label{display:flex;align-items:center;width:100%;min-width:0;gap:clamp(.17rem,.95cqw,.35rem)}
+  .standings-table .standings-club-label>.crest-box,.standings-table .standings-club-label>.club-tile{width:clamp(1rem,5.9cqw,1.65rem);min-width:0;height:clamp(1rem,5.9cqw,1.65rem);padding:.1rem;border-radius:.28rem;flex:none}
+  .standings-table .standings-club-label .club-tile{min-width:0;font-size:clamp(.34rem,1.55cqw,.58rem);padding:0;letter-spacing:0}
+  .standings-table .standings-club-label>.crest-box .club-tile{width:100%;height:100%}
+  .standings-table .standings-club-full{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .standings-table .standings-club-short{display:block;min-width:0;overflow-wrap:anywhere;white-space:normal}
+  .standings-table .club-squad-link{display:block;min-width:0}
+  .standings-table tbody td:last-child{font-weight:800}
+  .touchline #background-standings tr[data-managed="true"]{background:color-mix(in srgb,var(--accent) 12%,var(--panel))}
+}
