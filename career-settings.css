@@ -4,6 +4,8 @@
 .career-settings-heading{display:grid;gap:.6rem;margin-bottom:1rem}
 .career-settings-heading>button{justify-self:start}
 .career-settings-heading h1,.career-settings-heading h2{font-family:var(--font-display);line-height:1.08;margin:0}
+/* The setup heading receives programmatic focus for screen readers, not interaction. */
+#career-setup-title:focus{outline:none}
 .career-settings-heading p{margin:0;color:var(--muted)}
 .career-setup-identity{display:flex;align-items:center;gap:1rem;margin-top:.6rem}
 #setup-crest .crest-box{display:grid;place-items:center;width:clamp(3rem,8vw,5rem);height:clamp(3rem,8vw,5rem)}
