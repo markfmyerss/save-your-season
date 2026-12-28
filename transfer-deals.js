@@ -77,12 +77,17 @@ function personalDealLists(rows){
   }
   return [sale,loans,purchases].map(list=>list.map(item));
 }
-let previousSummaryWindow=null;
+let previousSummaryWindow=null,previousSummarySignings=0;
 function renderManagedDealSummaries(){
   const key=displayedDealWindow(),all=transferDealRows().filter(r=>r.own);
-  previousSummaryWindow=key;
-  document.querySelector("#completed-current-window").textContent="Completed deals · "+dealWindowLabel(key);
   const current=all.filter(r=>r.windowKey===key),totals=windowDealTotals(current);
+  const summary=document.querySelector("#completed-current-window"),details=summary.closest("details");
+  const signings=current.filter(r=>r.side==="incoming"||r.side==="incoming-loan").length;
+  if(previousSummaryWindow!==key)details.open=signings>0;
+  else if(signings>previousSummarySignings)details.open=true;
+  previousSummaryWindow=key;
+  previousSummarySignings=signings;
+  summary.textContent="Completed deals · "+dealWindowLabel(key);
   document.querySelector("#deal-total-sales").textContent=feeLabel(totals.sales);
   document.querySelector("#deal-total-purchases").textContent=feeLabel(totals.purchases);
   document.querySelector("#deal-net-spend").textContent=feeLabel(totals.net);
