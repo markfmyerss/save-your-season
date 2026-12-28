@@ -184,6 +184,9 @@ function renderStandings(sorted = rankedStandings(),historyYear=null) {
   const tableLeagueId=historyYear?managedArchiveLeague(historyYear):careerLeagueId;
   const lower=worldSecondTier(tableLeagueId);
   const profile=europeanAccessProfile[tableLeagueId]??[0];
+  const eps=lower?null:europeanPerformanceForYear(historyYear??seasonYear);
+  const projectedEPS=eps?.awards.includes(tableLeagueId)??false;
+  const championsPlaces=profile[0]+Number(projectedEPS);
   let qualifiers=null;
   if(historyYear){
     const next=historyYear===seasonYear-1?seasonOpening:archiveForYear(historyYear+1);
@@ -191,7 +194,7 @@ function renderStandings(sorted = rankedStandings(),historyYear=null) {
   }else if(atEnd){
     const q=currentEuropeanQualification(sorted);if(q.coverage[careerLeagueId]?.standings)qualifiers=Object.fromEntries(europeanKeys.flatMap(k=>q.fields[k].map(r=>[r.club,k])));
   }
-  document.querySelector(".legend-champions").textContent=lower?"Automatic promotion places":"Champions League";
+  document.querySelector(".legend-champions").textContent=lower?"Automatic promotion places":!qualifiers&&projectedEPS?(eps.status==="provisional"?"Champions League (incl. projected EPS)":"Champions League (incl. EPS)"):"Champions League";
   document.querySelector(".legend-europa").textContent=lower?"Promotion playoff places":"Europa League";
   document.querySelector(".legend-conference").hidden=lower;
   document.querySelector(".legend-relegation").hidden=!worldPromotionPairs[tableLeagueId];
@@ -200,7 +203,7 @@ function renderStandings(sorted = rankedStandings(),historyYear=null) {
   document.querySelector("#standings").replaceChildren(...sorted.map((club, index) => {
     const row = document.createElement("tr");
     if (club.club === managedClub) {row.className = "united";row.dataset.managed="true";}
-    row.dataset.zone=lower?(movement?(movement.some(m=>m.club===club.club&&m.from===tableLeagueId&&m.reason==="automatic")?"champions":movement.some(m=>m.club===club.club&&m.from===tableLeagueId&&m.reason==="playoff")?"europa":"neutral"):eligiblePromotion.get(club.club)<2?"champions":eligiblePromotion.get(club.club)<(tableLeagueId==="championship"?8:6)?"europa":worldPromotionPairs[tableLeagueId]&&index>=sorted.length-3?"relegation":"neutral"):qualifiers?(qualifiers[club.club]??(worldPromotionPairs[tableLeagueId]&&index>=sorted.length-3?"relegation":"neutral")):index<profile[0]?"champions":index===profile[0]?"europa":worldPromotionPairs[tableLeagueId]&&index>=sorted.length-3?"relegation":"neutral";
+    row.dataset.zone=lower?(movement?(movement.some(m=>m.club===club.club&&m.from===tableLeagueId&&m.reason==="automatic")?"champions":movement.some(m=>m.club===club.club&&m.from===tableLeagueId&&m.reason==="playoff")?"europa":"neutral"):eligiblePromotion.get(club.club)<2?"champions":eligiblePromotion.get(club.club)<(tableLeagueId==="championship"?8:6)?"europa":worldPromotionPairs[tableLeagueId]&&index>=sorted.length-3?"relegation":"neutral"):qualifiers?(qualifiers[club.club]??(worldPromotionPairs[tableLeagueId]&&index>=sorted.length-3?"relegation":"neutral")):index<championsPlaces?"champions":index===championsPlaces?"europa":worldPromotionPairs[tableLeagueId]&&index>=sorted.length-3?"relegation":"neutral";
     setCells(row, [index + 1]);
     const clubCell=row.insertCell(),label=labeledClub(club.club);
     if(club.club!==managedClub){const link=document.createElement("a");link.className="club-squad-link";link.href=otherSquadRoute(club.club);link.title="View current "+club.club+" squad";link.append(label);clubCell.append(link);}else clubCell.append(label);
