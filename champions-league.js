@@ -68,6 +68,7 @@ function nextEuropeanSeasons(ranked) {
     const dateMap=new Map(sourceDates.map((date,i)=>[date,projectedSeasonDate(config.nextDates[i],nextYear-2027,nextYear)]));
     result[key]={year:nextYear,competition:key,clubs,matches:{},ties:{},winner:null,
       qualification:entrants,qualificationCoverage:qualification.coverage,
+      ...(key==="champions"?{performanceSpots:qualification.performance}:{}),
       fixtures:previous.fixtures.map(([date,home,away,,id])=>championsRow(dateMap.get(date),replacements.get(home),replacements.get(away),"next-"+id,"league",null,0,key))};
   }
   return result;
@@ -177,6 +178,7 @@ function renderChampions(previous=false,competition="champions") {
   if(!state){status.textContent="This competition is available in new careers or from the next season rollover.";return;}
   status.textContent=(state.winner?"Champions: "+state.winner:state.clubs.includes(managedClub)?managedClub+" qualified":managedClub+" did not qualify")
     +" · "+Object.keys(state.matches).length+" results · "+(state.year===2026?"Real starting results; remaining matches simulated.":"Simulated European season.")+(state.qualification?.find(r=>r.club===managedClub)?" · "+state.qualification.find(r=>r.club===managedClub).reason:"")+(state.qualificationCoverage&&Object.values(state.qualificationCoverage).some(c=>!c.standings||!c.cup||c.leagueCup===false)?" · Some previous-season cup/league records unavailable":"");
+  renderEuropeanPerformance(previous||seasonYear);
   document.querySelector("#champions-table").replaceChildren(...championsTable(state).map((club,i)=>{
     const tr=document.createElement("tr");if(club.club===managedClub)tr.className="united";
     setCells(tr,[i+1]);tr.insertCell().append(labeledClub(club.club));setCells(tr,[club.p,club.w,club.d,club.l,club.gf,club.ga,club.gf-club.ga,club.pts,(Object.keys(state.matches).length>=state.fixtures.filter(r=>r[5]==="league").length?"":"Provisional · ")+(i<8?"Round of 16":i<24?"Play-off":"Eliminated")]);return tr;
