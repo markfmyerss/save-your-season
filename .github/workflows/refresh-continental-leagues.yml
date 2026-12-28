@@ -1,7 +1,7 @@
 name: Refresh live Bundesliga, Serie A and Ligue 1 starts
 on:
   schedule:
-    - cron: '17 5,11,17,23 * * *'
+    - cron: '17 * * * *'
   workflow_dispatch:
 
 permissions:
@@ -21,6 +21,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - run: node verify-live-sync.mjs
       - name: Refresh fixtures and final scores
         run: node refresh-continental-leagues.mjs
       - name: Publish and rebuild when league data changes

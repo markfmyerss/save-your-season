@@ -6,7 +6,7 @@ const fixtureScheduleKey = row => JSON.stringify(row[3] == null ? ["league",row[
 // UEFA dates take priority, then domestic cups, then domestic leagues. Every
 // club in a tracked fixture gets at least three calendar days between games
 // where we can still move them. Already played/started matchdays are immovable.
-function scheduleCareerFixtures({league, european, cups, realResults, current, origins = {}, isCompleted = () => false, newDraw = false}) {
+function scheduleCareerFixtures({league, european, cups, realResults, current, origins = {}, isCompleted = () => false, newDraw = false, protectedLeagueKeys = null}) {
   const today = fixtureDayNumber(current);
   const occupied = new Map();
   const tieDates = new Map();
@@ -24,11 +24,11 @@ function scheduleCareerFixtures({league, european, cups, realResults, current, o
       occupied.get(club).add(day);
     }
   };
-  const isFree = (row, day) => [row[1],row[2]].every(raw => {
+  const isFree = (row, day, rest = 2) => [row[1],row[2]].every(raw => {
     const club=typeof worldCanonicalClub==="function"?worldCanonicalClub(raw):raw;
     const dates = occupied.get(club);
     if (!dates) return true;
-    for (let offset=-2;offset<=2;offset++) if (dates.has(day+offset)) return false;
+    for (let offset=-rest;offset<=rest;offset++) if (dates.has(day+offset)) return false;
     return true;
   });
   for (const row of realResults) book(row,fixtureDayNumber(row[0]),false);
@@ -50,13 +50,32 @@ function scheduleCareerFixtures({league, european, cups, realResults, current, o
   }
   movable.sort((a,b) => a.priority-b.priority || origins[a.key].localeCompare(origins[b.key]) || a.key.localeCompare(b.key));
   let changed = false;
-  for (const {row,key} of movable) {
-    const firstLeg = row[7]===2 ? tieDates.get(tieKey(row)) : undefined;
-    let day = Math.max(today+1, fixtureDayNumber(origins[key]), firstLeg === undefined ? -Infinity : firstLeg + 3);
-    while (!isFree(row,day)) day++;
+  const put = (row,day) => {
     const date = fixtureDateFromDay(day);
     if (date !== row[0]) { row[0]=date; changed=true; }
     book(row,day);
+  };
+  const place = ({row,key}) => {
+    const firstLeg = row[7]===2 ? tieDates.get(tieKey(row)) : undefined;
+    let day = Math.max(today+1, fixtureDayNumber(origins[key]), firstLeg === undefined ? -Infinity : firstLeg + 3);
+    while (!isFree(row,day)) day++;
+    put(row,day);
+  };
+  if (!protectedLeagueKeys) {
+    for (const entry of movable) place(entry);
+  } else {
+    // In the live season, confirmed domestic dates take precedence over an
+    // artificial rest buffer. Only a genuine same-day competition clash can
+    // displace a confirmed league date. Reserve ALL remaining official dates
+    // before inserting overdue or conflicted league games.
+    for (const entry of movable.filter(e=>e.priority<2)) place(entry);
+    const deferred = [];
+    for (const entry of movable.filter(e=>e.priority===2)) {
+      const {row,key} = entry, day=fixtureDayNumber(origins[key]);
+      if (protectedLeagueKeys.has(key) && day>today && isFree(row,day,0)) put(row,day);
+      else deferred.push(entry);
+    }
+    for (const entry of deferred) place(entry);
   }
   return changed;
 }

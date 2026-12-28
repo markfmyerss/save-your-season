@@ -112,7 +112,10 @@ function worldInitialSeason(primary,opening,clock,today,restored){
       if(current.some(r=>r.ledger.leagueId===id))continue;
       const source=runtimeLeagueProviders[id].openingData(),start=buildLiveStart(clock.date,source.table,source.fixtures,source.realResults);
       const ledger=newWorldLeagueLedger(id,year,source.table.map(r=>r[0]),[...start.realResults,...start.fixtures],start.realResults);
-      current.push(worldRecord(ledger,ledger.scores.flatMap((score,i)=>score!==null?[i]:[])));
+      const record=worldRecord(ledger,ledger.scores.flatMap((score,i)=>score!==null?[i]:[]));
+      if(opening.liveScheduleVersion===1)for(const [,home,away,original] of start.rescheduledFixtures)
+        record.origins[worldLedgerFixtureIndex(ledger,home,away)]=worldLedgerDay(original);
+      current.push(record);
     }
   }
   return {version:5,primaryLeagueId:primary,year,current,history};
@@ -160,7 +163,7 @@ function worldRank(ledger,deciders=[]){
 function worldSettledRows(record){
   return record?worldLedgerFixtures(record.ledger).filter(f=>f.score!==null).map(f=>[f.date,f.home,f.away,...f.score]):[];
 }
-function worldSchedule(record,priorityFixtures,today){
+function worldSchedule(record,priorityFixtures,today,publishedStart=null){
   if(!record)return false;
   const l=record.ledger,occupied=new Map(),now=worldLedgerDay(today);
   const book=(club,day)=>{club=worldCanonicalClub(club);if(!occupied.has(club))occupied.set(club,new Set());occupied.get(club).add(day);};
@@ -173,7 +176,18 @@ function worldSchedule(record,priorityFixtures,today){
   }
   const due=l.days.map((day,i)=>i).filter(i=>l.scores[i]===null).sort((a,b)=>record.origins[a]-record.origins[b]||a-b);
   const next=l.days.slice(),end=worldLedgerDay((l.year+1)+"-06-30");
+  const deferred=[];
+  // Same policy as the managed league: reserve source dates first and only
+  // move those with an actual same-day clash. Old unresolved dates don't get
+  // priority over known upcoming schedules.
+  const cutoff=publishedStart===null?null:worldLedgerDay(publishedStart);
   for(const i of due){
+    const pair=worldLedgerPair(i,l.clubs.length).map(n=>l.clubs[n]),day=record.origins[i];
+    if(cutoff!==null&&day>=cutoff&&day>=now&&!pair.some(c=>occupied.get(c)?.has(day))){
+      next[i]=day;pair.forEach(c=>book(c,day));
+    }else deferred.push(i);
+  }
+  for(const i of deferred){
     const pair=worldLedgerPair(i,l.clubs.length).map(n=>l.clubs[n]);
     let day=Math.max(now,record.origins[i]);
     while(pair.some(c=>[-2,-1,0,1,2].some(d=>occupied.get(c)?.has(day+d))))day++;
@@ -204,7 +218,7 @@ function worldAdvanceRecord(record,through,strength=worldClubStrength){
   return fixtures.length;
 }
 const worldAllSettled=records=>records.flatMap(worldSettledRows);
-const worldScheduleAll=(records,priority,today)=>records.map(r=>worldSchedule(r,priority,today)).some(Boolean);
+const worldScheduleAll=(records,priority,today,publishedStart=null)=>records.map(r=>worldSchedule(r,priority,today,publishedStart)).some(Boolean);
 const worldAdvanceAll=(records,date)=>records.reduce((n,r)=>n+worldAdvanceRecord(r,date),0);
 const worldPending=records=>records.some(r=>r.ledger.scores.some(s=>s===null));
 function worldNextSeason(world,opening,movement){

@@ -19,10 +19,22 @@ function startingTableThrough(clubs, results) {
   return [...table.values()];
 }
 
+// A fresh career shares a clock across every domestic league. If a recent
+// match is still unconfirmed, start on that matchday rather than pretending
+// it was postponed. Older unresolved rows are handled by the isolated fallback.
+function coherentLiveStart(today, sources) {
+  const pastWeek = new Date(today + "T00:00:00Z");
+  pastWeek.setUTCDate(pastWeek.getUTCDate() - 7);
+  const floor = pastWeek.toISOString().slice(0, 10);
+  return sources.flatMap(source => source.fixtures)
+    .map(row => row[0]).filter(date => date >= floor && date < today)
+    .sort()[0] ?? today;
+}
+
 function buildLiveStart(startDate, table, publishedFixtures, publishedResults) {
   const realResults = publishedResults.filter(([date]) => date <= startDate);
   const futureResults = publishedResults.filter(([date]) => date > startDate);
-  const fixtures = publishedFixtures.filter(([date]) => date >= startDate)
+  const fixtures = publishedFixtures.filter(([date]) => date >= startDate).map(row => row.slice())
     .concat(futureResults.map(([date, home, away]) => [date, home, away]));
   const overdue = publishedFixtures.filter(([date]) => date < startDate);
   const booked = new Map();
@@ -33,6 +45,7 @@ function buildLiveStart(startDate, table, publishedFixtures, publishedResults) {
     clubs.add(away);
   }
   fixtures.forEach(book);
+  realResults.forEach(book);
 
   const rescheduledFixtures = [];
   const earliest = nextLeagueDate(startDate);

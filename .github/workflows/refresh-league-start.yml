@@ -20,6 +20,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - run: node verify-live-sync.mjs
       - run: node refresh-league-start.mjs
       - name: Refresh verified player goals and assists
         continue-on-error: true
