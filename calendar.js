@@ -33,8 +33,10 @@ const leagueToday = new Intl.DateTimeFormat("en-CA", {
   timeZone:careerLeagueDefinition.timeZone, year:"numeric", month:"2-digit", day:"2-digit",
 }).format(new Date());
 reconcileRescheduledResults(restoredSeason, careerLeagueData.realResults, managedClub);
+const freshStart = restoredSeason ? null : coherentLiveStart(leagueToday, Object.values(runtimeLeagueProviders).map(provider=>provider.openingData()));
 const seasonOpening = restoredSeason?.opening ?? {
-  ...buildLiveStart(leagueToday, careerLeagueData.table, careerLeagueData.fixtures, careerLeagueData.realResults),
+  ...buildLiveStart(freshStart, careerLeagueData.table, careerLeagueData.fixtures, careerLeagueData.realResults),
+  behind:freshStart<leagueToday, liveScheduleVersion:1,
   playerValues: simulationPlayerValues,
   ...(p2OpeningEnabled?{p2OpeningCatalogue:p2OpeningVersion}:{}),
 };
@@ -78,9 +80,12 @@ const managedFixture = ([date, home, away, competition, id, stage]) => ({date, o
 // club's same-day cup matches. Preserve saved dates for the active matchday.
 function rebalanceCareerCalendar(current,newDraw=false) {
   const origins = seasonOpening.fixtureScheduleOrigins ??= {};
+  const protect = seasonYear===2026 && seasonOpening.liveScheduleVersion===1;
+  const unresolved = new Set((seasonOpening.rescheduledFixtures??[]).map(row=>fixtureScheduleKey(row.slice(0,3))));
+  const protectedLeagueKeys = protect ? new Set(seasonFixtures.map(fixtureScheduleKey).filter(key=>!unresolved.has(key))) : null;
   const changed = scheduleCareerFixtures({
     league:seasonFixtures, european:europeanFixtures(seasonOpening),
-    cups:cupFixtures(seasonOpening), realResults:[...seasonRealResults,...worldAllSettled(careerWorld.current)], current, origins, newDraw,
+    cups:cupFixtures(seasonOpening), realResults:[...seasonRealResults,...worldAllSettled(careerWorld.current)], current, origins, newDraw, protectedLeagueKeys,
     isCompleted:row=>Boolean(row[3] && (seasonOpening[row[3]] ?? allCupState(seasonOpening,row[3]))?.matches[row[4]]),
   });
   seasonFixtures.sort((a,b)=>a[0].localeCompare(b[0]));
@@ -92,7 +97,7 @@ function rebalanceCareerCalendar(current,newDraw=false) {
     const moved=seasonFixtures.find(f=>f[1]===row[1]&&f[2]===row[2]);
     if(moved)row[0]=moved[0];
   }
-  const backgroundChanged=worldScheduleAll(careerWorld.current,[...europeanFixtures(seasonOpening),...cupFixtures(seasonOpening)],current);
+  const backgroundChanged=worldScheduleAll(careerWorld.current,[...europeanFixtures(seasonOpening),...cupFixtures(seasonOpening)],current,protect?seasonOpening.startDate:null);
   return changed||backgroundChanged;
 }
 const scheduleMigrated = !restoredSeason?.clock.atEnd &&
@@ -1436,7 +1441,7 @@ async function finishSummerWindow() {
   // Preserve the old season's allocated club and user budgets until deadline day.
   const summerCache=transferMarketState.windowBudgets[marketWindowKey()]??={};
   for(const [club,clubPlan] of currentClubBudgets())summerCache[club]??=clubPlan.summer;
-  const opening = {...seasonOpening,...european,cups,leagueId:nextLeagueId,transition:{year:seasonYear,from:careerLeagueId,to:nextLeagueId,changes:movement.changes,coverage:movement.coverage},ratingTableLeagueId:careerLeagueId,destinationPriorTable:destinationPrior,leagueDeciders:[],lowerDecidersPlanned:[],decidersPlanned:false,cpuRosters:null,cpuSelection:null,inheritedSummerWindow:true,inheritedSummerClosed:false, lineupReferences,goalMeanAnchor:nextLeagueId===careerLeagueId?seasonOpening.goalMeanAnchor:null, fixtureScheduleOrigins:{}, year:seasonYear+1, startDate, fixtures, table, ratingTable, followOnBudgets,promoted,relegated,newMembers,firstPromoted:seasonOpening.firstPromoted??(seasonYear===2026?promoted:seasonOpening.promoted), firstRelegated:seasonOpening.firstRelegated??(seasonYear===2026?relegated:seasonOpening.relegated), summerWindowOpened:false, realResults:[], behind:false, rescheduledFixtures:[]};
+  const opening = {...seasonOpening,...european,cups,leagueId:nextLeagueId,transition:{year:seasonYear,from:careerLeagueId,to:nextLeagueId,changes:movement.changes,coverage:movement.coverage},ratingTableLeagueId:careerLeagueId,destinationPriorTable:destinationPrior,leagueDeciders:[],lowerDecidersPlanned:[],decidersPlanned:false,cpuRosters:null,cpuSelection:null,inheritedSummerWindow:true,inheritedSummerClosed:false, lineupReferences,goalMeanAnchor:nextLeagueId===careerLeagueId?seasonOpening.goalMeanAnchor:null, fixtureScheduleOrigins:{}, liveScheduleVersion:0, year:seasonYear+1, startDate, fixtures, table, ratingTable, followOnBudgets,promoted,relegated,newMembers,firstPromoted:seasonOpening.firstPromoted??(seasonYear===2026?promoted:seasonOpening.promoted), firstRelegated:seasonOpening.firstRelegated??(seasonYear===2026?relegated:seasonOpening.relegated), summerWindowOpened:false, realResults:[], behind:false, rescheduledFixtures:[]};
   // In a late legacy summer save, move any fixtures that would already have
   // passed to the earliest valid dates. They must all still be played.
   const continental=europeanFixtures(opening),domestic=cupFixtures(opening);
@@ -1532,7 +1537,7 @@ function initializeSeason() {
   document.querySelector("#start-snapshot").textContent = seasonYear > 2026
     ? "Generated "+careerSeasonLabel(seasonYear)+" fixtures" + (seasonOpening.newMembers?.length ? " · New division members "+seasonOpening.newMembers.join(", ") : "")
     : seasonOpening.behind
-    ? "Latest available start · " + finals + ". An earlier fixture still has no confirmed result."
+    ? "Latest available start · " + finals + ". A recent match in the tracked leagues still has no confirmed result; this career starts on the earliest affected matchday."
     : "Live start · " + finals + (latestResultDate
       ? " through " + format({day:"numeric", month:"short"}).format(new Date(latestResultDate))
       : "") + (rescheduled ? " · " + rescheduled + (rescheduled === 1 ? " unresolved fixture moved" : " unresolved fixtures moved") + " in this save" : "");
