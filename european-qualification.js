@@ -1,10 +1,9 @@
-// Fixed 2026/27 access profile, dynamic sporting entrants. The game does not
-// model UEFA coefficient changes or qualifying rounds outside the five leagues.
+// Base modeled access profile; two seasonal EPS places are allocated separately.
 const europeanAccessProfile={
-  "premier-league":[5,2,1],"la-liga":[5,2,1],bundesliga:[4,2,1],
+  "premier-league":[4,2,1],"la-liga":[4,2,1],bundesliga:[4,2,1],
   "serie-a":[4,2,1],"ligue-1":[3,3,1]
 };
-function allocateEuropeanPlaces({rankings,cupWinners,titleholders,template,association,carry=template}){
+function allocateEuropeanPlaces({rankings,cupWinners,titleholders,template,association,carry=template,performanceSpots=[]}){
   const keys=["champions","europa","conference"],assigned=new Set(),result=Object.fromEntries(keys.map(k=>[k,[]])),coverage={};
   const canonical=c=>c&&worldCanonicalClub(c);
   function put(key,club,reason,league=null){
@@ -42,6 +41,30 @@ function allocateEuropeanPlaces({rankings,cupWinners,titleholders,template,assoc
   promote("champions",titleholders.champions,"Champions League holder");
   promote("champions",titleholders.europa,"Europa League holder");
   promote("europa",titleholders.conference,"Conference League holder");
+  // EPS goes to the next domestic finisher after automatic titleholders.
+  // Unlike a titleholder's promotion, an EPS berth adds one place to the
+  // association: any vacated domestic lower-tier place passes down.
+  for(const id of new Set(performanceSpots)){
+    if(!coverage[id])continue;
+    const ranked=rankings[id];
+    const candidates=ranked??keys.flatMap(k=>carry[k].filter(c=>association[canonical(c)]===id));
+    const findPrior=club=>keys.find(k=>result[k].some(r=>r.club===canonical(club)));
+    function fill(key,club,reason){
+      const prior=findPrior(club);
+      if(prior&&keys.indexOf(prior)<=keys.indexOf(key))return false;
+      if(prior){result[prior]=result[prior].filter(r=>r.club!==canonical(club));assigned.delete(canonical(club));}
+      if(!put(key,club,reason,id))throw Error("Unable to allocate performance spot: "+id);
+      if(prior){
+        const next=candidates.find(c=>!findPrior(c)||keys.indexOf(findPrior(c))>keys.indexOf(prior));
+        if(next)fill(prior,next,ranked?"EPS pass-down · league position "+(ranked.indexOf(next)+1):"Modeled EPS carryover");
+        else coverage[id]["vacant"+prior]=(coverage[id]["vacant"+prior]??0)+1;
+      }
+      return true;
+    }
+    const candidate=candidates.find(c=>findPrior(c)!=="champions");
+    if(candidate)fill("champions",candidate,ranked?"European Performance Spot · league position "+(ranked.indexOf(candidate)+1):"Modeled EPS carryover");
+    else coverage[id].vacantEPS=1;
+  }
   // Protect each fixed foreign field unless an automatic entitlement forces
   // a vacancy or displacement. Only then use an explicitly modeled fallback.
   for(const key of keys)for(const club of template[key])if(!association[canonical(club)])put(key,club,"Fixed untracked association");
@@ -58,12 +81,18 @@ function allocateEuropeanPlaces({rankings,cupWinners,titleholders,template,assoc
   }
   return {fields:result,coverage,association};
 }
-function currentEuropeanQualification(ranked){
-  const rankings=isSecondTierCareer?{}:{[careerLeagueId]:ranked.map(r=>r.club)},association={},cupWinners={};
-  for(const [club,id] of careerWorldMembership)association[club]=worldTopFlight(id);
+function currentEuropeanAssociations(){
+  const association={};
+  for(const [club,id] of careerWorldMembership)association[worldCanonicalClub(club)]=worldTopFlight(id);
   for(const id of worldTopLeagues){
-    for(const row of runtimeLeagueProviders[id].openingData().table)association[row[0]]=id;
-    for(const key of worldCupLeagueKeys[id])for(const club of domesticCupData[key].pool.map(cupName))association[club]=id;
+    for(const row of runtimeLeagueProviders[id].openingData().table)association[worldCanonicalClub(row[0])]=id;
+    for(const key of worldCupLeagueKeys[id])for(const club of domesticCupData[key].pool.map(cupName))association[worldCanonicalClub(club)]=id;
+  }
+  return association;
+}
+function currentEuropeanQualification(ranked){
+  const rankings=isSecondTierCareer?{}:{[careerLeagueId]:ranked.map(r=>r.club)},association=currentEuropeanAssociations(),cupWinners={};
+  for(const id of worldTopLeagues){
     const state=seasonOpening.cups?.[worldCupLeagueKeys[id][0]];cupWinners[id]=state?.winner??null;
   }
   cupWinners.carabao=seasonOpening.cups?.carabao?.winner??null;
@@ -85,7 +114,8 @@ function currentEuropeanQualification(ranked){
   }
   const template=Object.fromEntries(europeanKeys.map(k=>[k,Object.keys(europeanCompetitions[k].data.clubs).map(worldCanonicalClub)]));
   const carry=Object.fromEntries(europeanKeys.map(k=>[k,seasonOpening[k]?.clubs??template[k]]));
-  return allocateEuropeanPlaces({rankings,cupWinners,titleholders:Object.fromEntries(europeanKeys.map(k=>[k,seasonOpening[k]?.winner])),template,association,carry});
+  const performance=finalEuropeanPerformance();
+  return {...allocateEuropeanPlaces({rankings,cupWinners,titleholders:Object.fromEntries(europeanKeys.map(k=>[k,seasonOpening[k]?.winner])),template,association,carry,performanceSpots:performance.awards}),performance};
 }
 
 // Preserve association slots in the source league-phase draw wherever
@@ -106,15 +136,38 @@ function assignEuropeanTemplateSlots(previous,entrants,association){
   let bad=cost();
   while(bad){
     let best=bad,swap=null;
-    // Search pair swaps over 36 slots. Deterministic, no primary RNG.
+    // Prefer the original assignment and any strictly improving pair swap.
     for(let i=0;i<slots.length;i++)for(let j=i+1;j<slots.length;j++){
       const a=slots[i],b=slots[j],x=mapped.get(a),y=mapped.get(b);
       if(group(x)===group(y))continue;
       mapped.set(a,y);mapped.set(b,x);const score=cost();mapped.set(a,x);mapped.set(b,y);
       if(score<best){best=score;swap=[a,b];}
     }
-    if(!swap)throw Error("European fixture template could not resolve tracked association conflict");
+    if(!swap)break;
     const [a,b]=swap,x=mapped.get(a);mapped.set(a,mapped.get(b));mapped.set(b,x);bad=best;
+  }
+  // Dynamic EPS can change multiple association quotas, trapping pairwise
+  // descent in a local minimum. Deterministic repair can cross plateaus.
+  // Only rearrange the same 36 entrants; never relax country separation.
+  if(bad){
+    const baseline=new Map(mapped);
+    let rng=0x9e3779b9;
+    function random(){rng^=rng<<13;rng^=rng>>>17;rng^=rng<<5;return (rng>>>0)/4294967296;}
+    for(let attempt=0;attempt<24&&bad;attempt++){
+      for(const c of slots)mapped.set(c,baseline.get(c));
+      bad=cost();
+      for(let step=0;step<1800&&bad;step++){
+        const conflicts=edges.filter(([a,b])=>group(mapped.get(a))&&group(mapped.get(a))===group(mapped.get(b)));
+        const edge=conflicts[Math.floor(random()*conflicts.length)],a=edge[Math.floor(random()*2)],b=slots[Math.floor(random()*slots.length)];
+        const x=mapped.get(a),y=mapped.get(b);
+        if(group(x)===group(y))continue;
+        mapped.set(a,y);mapped.set(b,x);
+        const score=cost(),temperature=.25+1.5*(1-step/1800);
+        if(score<=bad||random()<Math.exp((bad-score)/temperature))bad=score;
+        else {mapped.set(a,x);mapped.set(b,y);}
+      }
+    }
+    if(bad)throw Error("European fixture template could not resolve tracked association conflict");
   }
   return mapped;
 }
