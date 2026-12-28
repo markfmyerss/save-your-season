@@ -2,8 +2,174 @@
 // A persisted version is authoritative over query parameters, including at rollover.
 const p2PriorVersion=restoredSeason?.opening?.p2OpeningCatalogue;
 const p2RequestedOpening=careerParams.get("opening");
-const p2ExternalEnabled=restoredSeason?p2PriorVersion===p2ExternalData.version:canStartCareer&&p2RequestedOpening!=="p2e1"&&p2RequestedOpening!=="legacy";
-const p2OpeningVersion=p2ExternalEnabled?p2ExternalData.version:p2OpeningData.version;
+// Reviewed forward current-ability calibration, approved 2026-12-28.
+// Stable catalogue keys with expected source rating guard; never match by name alone.
+const p2ForwardReviewVersion="p2e6-opening-v2-forwards";
+const p2ForwardReview=new Map([
+ ["parissaintgermain:desiredoue",[83,86]], // Désiré Doué
+ ["fcbayernmunich:luisdiaz",[84,86]], // Luis Díaz
+ ["liverpool:bradleybarcola",[84,85]], // Bradley Barcola
+ ["galatasaray:rafaelleao",[83,85]], // Rafael Leão
+ ["manchestercity:jeremydoku",[84,85]], // Jérémy Doku
+ ["intermilan:marcusthuram",[82,85]], // Marcus Thuram
+ ["liverpool:hugoekitike",[84,85]], // Hugo Ekitike
+ ["acmilan:christianpulisic",[81,84]], // Christian Pulisic
+ ["juventusfc:kenanyildiz",[81,84]], // Kenan Yıldız
+ ["manchesterunited:matheuscunha",[84,83]], // Matheus Cunha
+ ["arsenal:kaihavertz",[83,82]], // Kai Havertz
+ ["manchesterunited:benjaminsesko",[82,80]], // Benjamin Šeško
+ ["astonvilla:nicolasjackson",[82,84]], // Nicolas Jackson
+ ["arsenal:nonimadueke",[82,80]], // Noni Madueke
+ ["brentford:kevinschade",[82,79]], // Kevin Schade
+ ["manchesterunited:amad",[82,79]], // Amad
+ ["sunderland:brianbrobbey",[82,79]], // Brian Brobbey
+ ["asmonaco:folarinbalogun",[82,79]], // Folarin Balogun
+ ["manchestercity:antoinesemenyo",[84,85]], // Antoine Semenyo
+ ["fcbarcelona:anthonygordon",[84,83]], // Anthony Gordon
+ ["liverpool:codygakpo",[84,83]], // Cody Gakpo
+ ["realmadrid:yandiomande",[83,84]], // Yan Diomande
+ ["chelsea:joaopedro",[83,84]], // João Pedro
+ ["arsenal:viktorgyokeres",[83,84]], // Viktor Gyökeres
+ ["westhamunited:jarrodbowen",[83,84]], // Jarrod Bowen
+ ["chelsea:pedroneto",[83,82]], // Pedro Neto
+ ["manchestercity:ilimanndiaye",[83,81]], // Iliman Ndiaye
+ ["asroma:donyellmalen",[83,81]], // Donyell Malen
+ ["tottenhamhotspur:omarmarmoush",[82,83]], // Omar Marmoush
+ ["parissaintgermain:ferrantorres",[82,83]], // Ferran Torres
+ ["atleticodemadrid:alexbaena",[82,83]], // Álex Baena
+ ["manchesterunited:marcusrashford",[82,81]], // Marcus Rashford
+ ["sscnapoli:rasmushojlund",[82,81]], // Rasmus Højlund
+ ["juventusfc:nickwoltemade",[82,81]], // Nick Woltemade
+ ["acmilan:goncaloramos",[82,81]], // Gonçalo Ramos
+ ["newcastleunited:harveybarnes",[82,81]], // Harvey Barnes
+ ["crystalpalace:ismailasarr",[82,80]], // Ismaïla Sarr
+ ["staderennaisfc:estebanlepaul",[82,80]], // Estéban Lepaul
+ ["realmadrid:rodrygo",[81,85]], // Rodrygo
+ ["borussiadortmund:serhouguirassy",[81,85]], // Serhou Guirassy
+ ["atleticodemadrid:ademolalookman",[81,84]], // Ademola Lookman
+ ["chelsea:estevao",[81,79]], // Estêvão
+ ["parissaintgermain:maghnesakliouche",[81,83]], // Maghnes Akliouche
+ ["crystalpalace:jeanphilippemateta",[81,83]], // Jean-Philippe Mateta
+ ["tottenhamhotspur:savio",[81,82]], // Sávio
+ ["sportingcp:luissuarez",[81,82]], // Luis Suárez
+ ["newcastleunited:yoanewissa",[81,82]], // Yoane Wissa
+ ["villarrealcf:georgesmikautadze",[81,80]], // Georges Mikautadze
+ ["vfbstuttgart:jamieleweling",[81,80]], // Jamie Leweling
+ ["afcbournemouth:evanilson",[81,80]], // Evanilson
+ ["crystalpalace:jorgenstrandlarsen",[81,80]], // Jørgen Strand Larsen
+ ["nottinghamforest:danndoye",[81,80]], // Dan Ndoye
+ ["newcastleunited:matiasfernandezpardo",[81,79]], // Matias Fernandez-Pardo
+ ["liverpool:victormunoz",[81,79]], // Víctor Muñoz
+ ["newcastleunited:anthonyelanga",[81,79]], // Anthony Elanga
+ ["nottinghamforest:liamdelap",[81,79]], // Liam Delap
+ ["everton:thiernobarry",[81,80]], // Thierno Barry
+ ["athleticbilbao:nicowilliams",[80,85]], // Nico Williams
+ ["realsociedad:mikeloyarzabal",[80,84]], // Mikel Oyarzabal
+ ["atleticodemadrid:jonathandavid",[80,83]], // Jonathan David
+ ["fcbarcelona:karimadeyemi",[80,83]], // Karim Adeyemi
+ ["realmadrid:brahimdiaz",[80,83]], // Brahim Díaz
+ ["vfbstuttgart:denizundav",[80,83]], // Deniz Undav
+ ["tottenhamhotspur:dominicsolanke",[80,82]], // Dominic Solanke
+ ["besiktas:dusanvlahovic",[80,82]], // Dusan Vlahovic
+ ["como1907:moisekean",[80,82]], // Moise Kean
+ ["fcbayernmunich:sergegnabry",[80,82]], // Serge Gnabry
+ ["besiktas:leandrotrossard",[80,82]], // Leandro Trossard
+ ["rbleipzig:antonionusa",[80,82]], // Antonio Nusa
+ ["rbleipzig:christophernkunku",[80,81]], // Christopher Nkunku
+ ["juventusfc:randalkolomuani",[80,81]], // Randal Kolo Muani
+ ["afcbournemouth:justinkluivert",[80,81]], // Justin Kluivert
+ ["eintrachtfrankfurt:jonathanburkardt",[80,81]], // Jonathan Burkardt
+ ["everton:jackgrealish",[80,79]], // Jack Grealish
+ ["leedsunited:harrywilson",[80,81]], // Harry Wilson
+ ["fulham:alexiwobi",[80,79]], // Alex Iwobi
+ ["olympiquemarseille:igorpaixao",[80,81]], // Igor Paixão
+ ["afcbournemouth:rayan",[80,82]], // Rayan
+ ["nottinghamforest:callumhudsonodoi",[80,79]], // Callum Hudson-Odoi
+ ["newcastleunited:bazoumanatoure",[80,79]], // Bazoumana Touré
+ ["1fckoln:saidelmala",[80,79]], // Said El Mala
+ ["borussiadortmund:maximilianbeier",[80,79]], // Maximilian Beier
+ ["tsg1899hoffenheim:fisnikasllani",[80,79]], // Fisnik Asllani
+ ["atalantabc:nikolakrstovic",[80,79]], // Nikola Krstović
+ ["everton:brennanjohnson",[80,79]], // Brennan Johnson
+ ["leedsunited:noahokafor",[80,79]], // Noah Okafor
+ ["leedsunited:dominiccalvertlewin",[80,82]], // Dominic Calvert-Lewin
+ ["scfreiburg:yuitosuzuki",[80,79]], // Yuito Suzuki
+ ["fulham:gonzalogarcia",[80,78]], // Gonzalo García
+ ["atalantabc:jonathanrowe",[80,78]], // Jonathan Rowe
+ ["brentford:keanelewispotter",[80,78]], // Keane Lewis-Potter
+ ["newcastleunited:williamosula",[80,77]], // William Osula
+ ["benfica:vangelispavlidis",[79,83]], // Vangelis Pavlidis
+ ["bayer04leverkusen:patrikschick",[79,83]], // Patrik Schick
+ ["atleticodemadrid:alexandersorloth",[79,83]], // Alexander Sørloth
+ ["acffiorentina:pedrogoncalves",[79,83]], // Pedro Gonçalves
+ ["bayer04leverkusen:moussadiaby",[79,82]], // Moussa Diaby
+ ["olympiquelyon:loisopenda",[79,82]], // Loïs Openda
+ ["galatasaray:leroysane",[79,82]], // Leroy Sané
+ ["atalantabc:gianlucascamacca",[79,81]], // Gianluca Scamacca
+ ["fcbarcelona:gabrieljesus",[79,81]], // Gabriel Jesus
+ ["sscnapoli:davidneres",[79,81]], // David Neres
+ ["juventusfc:franciscoconceicao",[79,81]], // Francisco Conceição
+ ["asroma:matiassoule",[79,81]], // Matías Soulé
+ ["juventusfc:nicogonzalez",[79,81]], // Nico González
+ ["losclille:ayaseueda",[79,81]], // Ayase Ueda
+ ["ogcnice:mohamedamoura",[79,81]], // Mohamed Amoura
+ ["galatasaray:barisalperyilmaz",[79,81]], // Baris Alper Yilmaz
+ ["sunderland:malickfofana",[79,80]], // Malick Fofana
+ ["psveindhoven:ricardopepi",[79,80]], // Ricardo Pepi
+ ["tottenhamhotspur:richarlison",[79,80]], // Richarlison
+ ["vfbstuttgart:ermedindemirovic",[79,80]], // Ermedin Demirovic
+ ["realbetisbalompie:troyparrott",[79,80]], // Troy Parrott
+ ["asroma:santiagocastro",[79,80]], // Santiago Castro
+ ["manchesterunited:joshuazirkzee",[79,78]], // Joshua Zirkzee
+ ["chelsea:jamiegittens",[79,78]], // Jamie Gittens
+ ["acmilan:omarihutchinson",[79,78]], // Omari Hutchinson
+ ["liverpool:riongumoha",[79,76]], // Rio Ngumoha
+ ["astonvilla:ibrahimmbaye",[79,78]], // Ibrahim Mbaye
+ ["realsociedad:takefusakubo",[78,80]], // Takefusa Kubo
+ ["bolognafc1909:riccardoorsolini",[78,82]], // Riccardo Orsolini
+ ["asroma:paulodybala",[77,82]], // Paulo Dybala
+ ["athleticbilbao:inakiwilliams",[78,81]], // Iñaki Williams
+ ["fenerbahce:romelulukaku",[77,81]], // Romelu Lukaku
+ ["braga:ricardohorta",[78,81]], // Ricardo Horta
+ ["tsg1899hoffenheim:andrejkramaric",[76,80]], // Andrej Kramaric
+ ["nottinghamforest:chriswood",[78,80]], // Chris Wood
+ ["bolognafc1909:artemdovbyk",[78,80]], // Artem Dovbyk
+ ["realbetisbalompie:cuchohernandez",[78,80]], // Cucho Hernández
+ ["juventusfc:edonzhegrova",[76,80]], // Edon Zhegrova
+ ["fcporto:santiagogimenez",[78,79]], // Santiago Gimenez
+ ["rbleipzig:johanbakayoko",[78,79]], // Johan Bakayoko
+ ["olympiacos:leonbailey",[78,79]], // Leon Bailey
+ ["chelsea:dannywelbeck",[78,79]], // Danny Welbeck
+ ["ajaxamsterdam:viktortsygankov",[78,79]], // Viktor Tsygankov
+ ["benfica:dodilukebakio",[78,79]], // Dodi Lukébakio
+ ["ipswichtown:daizenmaeda",[78,79]], // Daizen Maeda
+ ["asmonaco:takumiminamino",[78,79]], // Takumi Minamino
+ ["liverpool:federicochiesa",[77,78]], // Federico Chiesa
+ ["benfica:jhonduran",[77,78]], // Jhon Durán
+ ["acffiorentina:francomastantuono",[78,77]], // Franco Mastantuono
+ ["astonvilla:alejandrogarnacho",[78,77]], // Alejandro Garnacho
+ ["tottenhamhotspur:mykhailomudryk",[78,76]], // Mykhailo Mudryk
+ ["brightonhovealbion:evanferguson",[77,76]], // Evan Ferguson
+ ["arsenal:maxdowman",[77,73]], // Max Dowman
+ ["manchesterunited:shealacey",[74,71]], // Shea Lacey
+ ["fcbarcelona:lamineyamal",[90,91]], // Lamine Yamal
+ ["fcbayernmunich:harrykane",[90,91]], // Harry Kane
+ ["fcbayernmunich:michaelolise",[88,90]], // Michael Olise
+ ["arsenal:bukayosaka",[89,88]], // Bukayo Saka
+ ["parissaintgermain:khvichakvaratskhelia",[88,87]], // Khvicha Kvaratskhelia
+ ["fcbarcelona:raphinha",[88,90]], // Raphinha
+ ["liverpool:alexanderisak",[87,86]], // Alexander Isak
+ ["trabzonspor:mohamedsalah",[86,85]], // Mohamed Salah
+]);
+const p2ExternalEnabled=restoredSeason?[p2ExternalData.version,p2ForwardReviewVersion].includes(p2PriorVersion):canStartCareer&&p2RequestedOpening!=="p2e1"&&p2RequestedOpening!=="legacy";
+const p2ForwardReviewEnabled=p2ExternalEnabled&&(restoredSeason?p2PriorVersion===p2ForwardReviewVersion:true);
+const p2OpeningVersion=p2ExternalEnabled?(p2ForwardReviewEnabled?p2ForwardReviewVersion:p2ExternalData.version):p2OpeningData.version;
+function p2ReviewedOverall(key,position,overall){
+ if(!p2ForwardReviewEnabled||!p2ForwardReview.has(key))return overall;
+ const [expected,revised]=p2ForwardReview.get(key);
+ if(position!=="FWD"||overall!==expected)throw Error("Forward review does not match frozen identity/rating: "+key);
+ return revised;
+}
 const p2OpeningEnabled=restoredSeason?p2PriorVersion===p2OpeningVersion:canStartCareer&&(p2ExternalEnabled||p2RequestedOpening==="p2e1");
 if(restoredSeason?.opening?.p2OpeningCatalogue&&!p2OpeningEnabled)throw Error("This save needs its original opening catalogue version");
 const p2Fold=s=>String(s??"").normalize("NFKD").replace(/\p{M}/gu,"").replace(/ı/g,"i").toLowerCase().replace(/[^a-z0-9]/g,"");
@@ -13,7 +179,7 @@ function p2IndexName(name,entry){
 }
 function p2RegisterEntry(club,row,denied=false){
  const [key,name,position,birthDate,tm,aliases,overall,valueEur,priceSource,confidence,reserveAffiliation]=row;
- const e={club,key,name,position,birthDate,tm:tm==null?null:String(tm),aliases,overall,valueEur,priceSource,confidence,reserveAffiliation,denied};
+ const e={club,key,name,position,birthDate,tm:tm==null?null:String(tm),aliases,overall:denied?overall:p2ReviewedOverall(key,position,overall),valueEur,priceSource,confidence:p2ForwardReviewEnabled&&!denied&&p2ForwardReview.has(key)?"editorial-review":confidence,reserveAffiliation,denied};
  if(p2KeyIndex.has(key))throw Error("Duplicate P2 opening identity");
  p2KeyIndex.set(key,e);if(e.tm){const values=p2TmIndex.get(e.tm)??[];values.push(e);p2TmIndex.set(e.tm,values);}
  for(const n of [name,...aliases])p2IndexName(n,e);
@@ -133,7 +299,11 @@ function p2TransferCandidate(p){
 
 // Separate evidence indexes, never merged into the authoritative primary index.
 const p2ExternalClubIndex=new Map(),p2ExternalKeyIndex=new Map();
-for(const [raw,rows] of Object.entries(p2ExternalData.clubs)){
+for(const [raw,baseRows] of Object.entries(p2ExternalData.clubs)){
+ const rows=p2ForwardReviewEnabled?baseRows.map(e=>{
+  const overall=p2ReviewedOverall(e.key,e.position,e.overall);
+  return overall===e.overall?e:{...e,overall,confidence:"editorial-review"};
+ }):baseRows;
  const club=worldCanonicalClub(raw);
  if(p2ClubIndex.has(club)||p2ExternalClubIndex.has(club))throw Error("External club identity collision: "+club);
  p2ExternalClubIndex.set(club,rows);
