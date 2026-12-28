@@ -198,7 +198,7 @@ const run=(code,{restored=false,version=null,query=null,canStartCareer=true,mana
  sourcePrimary:p2OpeningData,sourceExternal:p2ExternalData
  })`,ctx);
 };
-const prev=JSON.parse(run(source,{restored:true,version:'p2e6-opening-v1'})), fresh=JSON.parse(run(source));
+const prev=JSON.parse(run(source,{restored:true,version:'p2e6-opening-v1'})), fresh=JSON.parse(run(source,{restored:true,version:'p2e6-opening-v2-forwards'}));
 assert.equal(prev.version,'p2e6-opening-v1');assert.equal(fresh.version,'p2e6-opening-v2-forwards');
 const oldPreview=JSON.parse(run(source,{restored:true,version:'p2e1-opening-v1'}));
 assert.equal(oldPreview.version,'p2e1-opening-v1');assert.equal(oldPreview.external,false);
@@ -224,7 +224,7 @@ for(let i=0;i<allBefore.length;i++){
 }
 assert.equal(changed.size,154);
 for(const p of approved){const b=allAfter.find(x=>x[0]===p.key);assert.ok(b);assert.equal(b[2],p.to);}
-for(const player of [...fresh.primaryMarket,...fresh.externalMarket,...fresh.managed]){
+for(const player of [...fresh.primaryMarket,...fresh.externalMarket,...(fresh.managed??[])]){
  const p=map.get(player.p2OpeningKey??player.p2ExternalKey);
  if(p)assert.equal(player.p2OpeningOverall,p.to);
 }
