@@ -1,6 +1,8 @@
 # Save Your Season
 
-[Play Save Your Season](https://markfmyerss.github.io/save-your-season/)
+[Play Save Your Season](https://saveyourseason.com/)
+
+Moved from GitHub Pages? [Recover existing browser careers](https://markfmyerss.github.io/save-your-season-recovery.html). Download each backup there and import it through My Saves on the new domain.
 
 Save Your Season is a free browser-based football career simulator. Pick any of the 142 clubs across the Premier League, La Liga, Bundesliga, Serie A, Ligue 1, Championship or Segunda División and take over midseason in 2026/27. Your career opens from the latest published results and standings, then you play out the rest of the season and continue for up to 14 seasons, through 2039/40.
 
