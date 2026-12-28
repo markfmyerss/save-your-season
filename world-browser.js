@@ -58,7 +58,9 @@ function renderBackgroundLeague(requestedId=null,requestedYear=null){
  choice.replaceChildren(...worldActiveLeagues.map(l=>selectOption(l,worldLeagueDefinition(l).name)));choice.value=id;
  select.replaceChildren(...years.map(y=>selectOption(String(y),careerSeasonLabel(y))));select.value=String(year);
  document.querySelector("#world-league-links").replaceChildren(...worldActiveLeagues.map(l=>{const a=worldBrowseLink(worldLeagueDefinition(l).name,worldPath(l,year));if(l===id)a.setAttribute("aria-current","page");return a;}));
- document.querySelector("#background-league-title").textContent=worldLeagueDefinition(id).name+" · "+careerSeasonLabel(year);
+ const tableHeading=worldLeagueDefinition(id).name+" · "+careerSeasonLabel(year);
+ document.querySelector("#background-league-title").textContent=tableHeading;
+ document.querySelector("#background-table-heading").textContent=tableHeading;
  const record=worldBrowseRecord(id,year);
  worldBrowseState={...worldBrowseState,league:id,year,record,...(changed?{page:0,club:"",status:"played"}:{})};
  document.querySelector("#background-league-data").hidden=!record;

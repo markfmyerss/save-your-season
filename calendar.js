@@ -1221,7 +1221,9 @@ function showHistorySeason(view, previousAvailable, selectedYear) {
 }
 function renderLeagueView(leaders, historyYear, background=false, worldId=null, worldYear=null) {
   const suffix=historyYear?"/"+historyYear:"";
-  document.querySelector("#table-title").textContent=background?"World":worldLeagueDefinition(historyYear?managedArchiveLeague(historyYear):careerLeagueId).name;
+  const tableHeading=worldLeagueDefinition(historyYear?managedArchiveLeague(historyYear):careerLeagueId).name+" · "+careerSeasonLabel(historyYear??seasonYear);
+  document.querySelector("#table-title").textContent=background?"World":tableHeading;
+  document.querySelector("#league-table-heading").textContent=tableHeading;
   const tableTab=document.querySelector("#league-table-tab"),leadersTab=document.querySelector("#league-leaders-tab"),otherTab=document.querySelector("#league-background-tab");
   tableTab.href="#table"+suffix;leadersTab.href="#table/leaders"+suffix;
   otherTab.textContent="World";
@@ -1518,7 +1520,8 @@ function initializeSeason() {
   initializeMatchManagement();
   mountClubBranding();
   for (const label of document.querySelectorAll("[data-currency]")) label.textContent = careerCurrencySymbol;
-  document.querySelector("#table-title").textContent = careerLeagueName;
+  document.querySelector("#table-title").textContent = careerLeagueName + " · " + careerSeasonLabel(seasonYear);
+  document.querySelector("#league-table-heading").textContent = document.querySelector("#table-title").textContent;
   if (!isPremierCareer) {
     document.querySelector("#calendar-data-source").textContent = "Fixtures and results from open-matchday.";
     document.querySelector("#calendar-data-source").href = "https://github.com/oladeeayo/open-matchday";
