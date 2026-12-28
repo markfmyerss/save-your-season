@@ -1,4 +1,6 @@
 import { appendFile, readFile, rename, writeFile } from "node:fs/promises";
+import { runInNewContext } from "node:vm";
+import { scoreboardFinals, resultKey, validScore } from "./fixture-refresh.mjs";
 
 const source = "https://raw.githubusercontent.com/oladeeayo/pl-catalogue/main/data/2026-27/fixtures.csv";
 const destination = new URL("./league-data.js", import.meta.url);
@@ -30,6 +32,19 @@ const verifiedFinals = new Map([
   ["158", ["2026-12-19", "Manchester City", "Hull City", 2, 1]],
   ["159", ["2026-12-20", "Nottingham Forest", "Everton", 2, 1]],
   ["160", ["2026-12-20", "Sunderland", "Crystal Palace", 2, 2]],
+  // Matchweek 17 – official Premier League match reports and results.
+  // https://www.premierleague.com/en/match/2645362/overview
+  // https://www.premierleague.com/en/news/4805003/key-talking-points-from-sunday-27-december-matches-in-premier-league/
+  ["161", ["2026-12-26", "Aston Villa", "Leeds United", 2, 0]],
+  ["162", ["2026-12-27", "Coventry City", "Chelsea", 1, 3]],
+  ["163", ["2026-12-27", "Crystal Palace", "Arsenal", 1, 1]],
+  ["164", ["2026-12-26", "Everton", "Sunderland", 0, 2]],
+  ["165", ["2026-12-26", "Fulham", "Brighton & Hove Albion", 0, 4]],
+  ["166", ["2026-12-26", "Hull City", "Liverpool", 1, 1]],
+  ["167", ["2026-12-26", "Ipswich Town", "Brentford", 0, 0]],
+  ["168", ["2026-12-27", "Manchester United", "Nottingham Forest", 2, 0]],
+  ["169", ["2026-12-26", "Newcastle United", "Manchester City", 1, 2]],
+  ["170", ["2026-12-26", "Tottenham Hotspur", "AFC Bournemouth", 1, 0]],
 ]);
 const londonDate = new Intl.DateTimeFormat("en-CA", {
   timeZone: "Europe/London", year: "numeric", month: "2-digit", day: "2-digit",
@@ -64,29 +79,17 @@ if (matches.length !== 380 || clubs.length !== 20 ||
 const previousResults = JSON.parse(previous.match(/^const realLeagueResults = (.*);$/m)?.[1] ?? "[]");
 const pairKey = (home, away) => JSON.stringify([home, away]);
 const published = new Map(previousResults.map(row => [pairKey(row[1], row[2]), row]));
-const nameKey = name => name.toLowerCase().replace(/[^a-z0-9]/g, "")
-  .replace("brightonandhovealbion", "brightonhovealbion");
 const scorePair = match => [match.home_score, match.away_score].map(score => score?.trim() ? Number(score) : NaN);
-const validScores = scores => scores.every(score => Number.isSafeInteger(score) && score >= 0);
-const candidates = matches.filter(match => match.finished === "0" && validScores(scorePair(match))
+const validScores = scores => scores.every(validScore);
+const candidates = matches.filter(match => match.finished === "0"
   && Number.isFinite(Date.parse(match.kickoff_time)) && !verifiedFinals.has(match.fixture_id)
-  && !published.has(pairKey(clubName(match.home_team), clubName(match.away_team))));
-const boards = new Map();
+  && !published.has(pairKey(clubName(match.home_team), clubName(match.away_team))))
+  .map(match => [londonDate.format(new Date(match.kickoff_time)),clubName(match.home_team),clubName(match.away_team),...scorePair(match)]);
+const crests=runInNewContext(await readFile(new URL("./club-branding.js",import.meta.url),"utf8")+"\nclubCrestUrls");
+const teamIds=Object.fromEntries(Object.entries(crests).map(([club,url])=>[club,/\/(\d+)\.png$/.exec(url)?.[1]]));
+const backup = localFile ? new Map() : await scoreboardFinals("premier-league",candidates,teamIds);
 let independentlyVerified = 0;
 const overdue = [];
-if (!localFile) {
-  for (const date of new Set(candidates.map(match => londonDate.format(new Date(match.kickoff_time))))) {
-    const day = date.replaceAll("-", "");
-    try {
-      const response = await fetch("https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates=" + day,
-        {signal:AbortSignal.timeout(15_000)});
-      if (!response.ok) throw new Error("HTTP " + response.status);
-      boards.set(date, (await response.json()).events ?? []);
-    } catch (error) {
-      console.warn("::warning::Independent final-score check unavailable for " + date + " (" + error.message + ")");
-    }
-  }
-}
 
 const table = new Map(clubs.map(club => [club, [club, 0, 0, 0, 0, 0, 0, 0]]));
 const fixtures = [];
@@ -117,26 +120,15 @@ for (const match of matches) {
   }
   let verified = match.finished === "0" ? verifiedFinals.get(match.fixture_id) ?? published.get(pair) : null;
   const scoresFromFeed = scorePair(match);
-  if (match.finished === "0" && !verified && validScores(scoresFromFeed)) {
-    const event = boards.get(date)?.find(candidate => {
-      if (!candidate.status?.type?.completed || candidate.status.type.state !== "post"
-        || !Number.isFinite(Date.parse(candidate.date)) || londonDate.format(new Date(candidate.date)) !== date) return false;
-      const teams = candidate.competitions?.[0]?.competitors ?? [];
-      return [[home, "home", scoresFromFeed[0]], [away, "away", scoresFromFeed[1]]].every(([club, venue, score]) =>
-        teams.some(team => team.homeAway === venue && team.team?.displayName
-          && nameKey(team.team.displayName) === nameKey(club) && team.score != null
-          && String(team.score).trim() && Number(team.score) === score));
-    });
-    if (event) {
-      verified = [date, home, away, ...scoresFromFeed];
-      independentlyVerified++;
-    }
+  if (match.finished === "0" && !verified) {
+    verified=backup.get(resultKey([date,home,away]));
+    if(verified)independentlyVerified++;
   }
   if (verified && (verified[0] !== date || verified[1] !== home || verified[2] !== away)) {
     throw new Error("Verified result does not match the fixture: " + match.fixture_id);
   }
   if (match.finished === "0" && !verified) {
-    if (validScores(scoresFromFeed) && Date.now() - +kickoff > 4 * 60 * 60 * 1000) {
+    if (Date.now() - +kickoff > 4 * 60 * 60 * 1000) {
       overdue.push(date + " " + home + " v " + away);
     }
     fixtures.push([date, home, away]);
@@ -180,10 +172,10 @@ const summary = [
   "### Premier League result freshness",
   "- Latest published final: " + (completed.at(-1)?.[0] ?? "none"),
   "- Finals independently verified this run: " + independentlyVerified,
-  "- Scored fixtures still unconfirmed more than four hours after kickoff: " + overdue.length,
+  "- Fixtures still unconfirmed more than four hours after kickoff: " + overdue.length,
   ...overdue.map(fixture => "  - " + fixture),
 ].join("\n");
-if (overdue.length) console.warn("::warning::Premier League snapshot is missing " + overdue.length + " scored fixtures pending final verification.");
+if (overdue.length) console.warn("::warning::Premier League snapshot is missing " + overdue.length + " fixtures pending final verification.");
 if (process.env.GITHUB_STEP_SUMMARY) {
   await appendFile(process.env.GITHUB_STEP_SUMMARY, summary + "\n");
 }
