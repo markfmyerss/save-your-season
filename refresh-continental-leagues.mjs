@@ -1,3 +1,4 @@
+import {completePendingFixtures} from "./fixture-refresh.mjs";
 import {readFile,writeFile} from "node:fs/promises";
 import {join} from "node:path";
 import {runInNewContext} from "node:vm";
@@ -65,11 +66,13 @@ for(const [id,dir] of Object.entries(dirs)){
     return [date,home,away];
   }
   const [res,fix]=await Promise.all([feed("results"),feed("fixtures")]);
-  const realResults=csvRows(res,["date","home","away","ft_home","ft_away"]).map(row=>{
+  let realResults=csvRows(res,["date","home","away","ft_home","ft_away"]).map(row=>{
     if(![row.ft_home,row.ft_away].every(s=>/^\d+$/.test(s)&&Number(s)<=255))throw Error("Invalid score in "+id);
     return [...match(row),Number(row.ft_home),Number(row.ft_away)];
   }).sort(sort);
-  const fixtures=csvRows(fix,["date","home","away"]).map(match).sort(sort);
+  let fixtures=csvRows(fix,["date","home","away"]).map(match).sort(sort);
+  const teamIds=Object.fromEntries(scouting.find(l=>l.key===id).clubs.map(c=>[c.name,c.crestId]));
+  ({fixtures,realResults}=await completePendingFixtures(id,fixtures,realResults,prior[id].realResults,teamIds,{offline:!!cache}));
   const all=[...realResults,...fixtures],pairs=new Set(all.map(pair)),occupancy=all.flatMap(([date,h,a])=>[date+":"+h,date+":"+a]);
   if(all.length!==count*(count-1)||pairs.size!==all.length||new Set(occupancy).size!==occupancy.length)throw Error("Incomplete or conflicting schedule: "+id);
   const finals=new Set(realResults.map(pair));
