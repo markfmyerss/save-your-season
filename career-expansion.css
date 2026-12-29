@@ -1,4 +1,4 @@
-/* Compatible with the existing navy career theme. */
+/* Use the existing Touchline theme tokens and responsive controls. */
 .p34-actions,.p34-controls{display:flex;flex-wrap:wrap;align-items:end;gap:.5rem}
 .p34-actions>*{max-width:100%}
 .p34-controls>label{flex:1 1 10rem;min-width:0;display:grid;gap:.25rem;font-size:.9rem}
@@ -6,7 +6,7 @@
 .p34-controls input[type=checkbox]{width:auto}
 .p34-card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.6rem}
 .p34-grid-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}
-.p34-stat,.p34-depth-card{background:#172944;border:1px solid var(--line);border-radius:.55rem;min-width:0;padding:.7rem;display:grid;gap:.35rem}
+.p34-stat,.p34-depth-card{background:var(--trial-raised,var(--panel));border:1px solid var(--line);border-radius:.55rem;min-width:0;padding:.7rem;display:grid;gap:.35rem}
 .p34-stat strong{font-size:1.01rem;overflow-wrap:anywhere}
 .p34-stat small{overflow-wrap:anywhere}
 .p34-depth-card p{margin:0;overflow-wrap:anywhere}
@@ -14,8 +14,8 @@
 .p34-depth-line{display:grid;grid-template-columns:3rem minmax(0,1fr) auto;padding:.3rem 0;border-bottom:1px solid var(--line)}
 .p34-depth-line a{overflow-wrap:anywhere}
 .p34-depth-card select{margin:0;min-width:0;width:100%}
-.p34-better{color:#9ee4b2;font-weight:700}
-.p34-warning{color:#ffd587;font-weight:600;font-size:.85rem}
+.p34-better{color:var(--trial-success,#9ee4b2);font-weight:700}
+.p34-warning{color:var(--trial-warning,#ffd587);font-weight:600;font-size:.85rem}
 .p34-compare-table{table-layout:fixed;width:100%}
 .p34-compare-table th,.p34-compare-table td{padding:.5rem .35rem;white-space:normal;overflow-wrap:anywhere;text-align:left}
 .p34-compare-table th:first-child{width:28%}
@@ -31,3 +31,11 @@
 .p34-panel-title h2,.p34-panel-title h3{margin:0}
 @media(max-width:560px){.p34-grid-two{grid-template-columns:1fr}.p34-actions>*{flex:1 1 auto;text-align:center}.p34-compare-table th,.p34-compare-table td{font-size:.77rem;padding:.4rem .25rem}.p34-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.p34-stat,.p34-depth-card{padding:.55rem}.p34-depth-card{grid-column:1/-1}}
 
+
+#view-compare .p34-controls>label:has(input[type=checkbox]){flex:0 0 auto;align-self:center}
+#view-compare .p34-controls>label>span{display:inline-flex;align-items:center;gap:.4rem;white-space:nowrap}
+#view-compare #p3-compare-shortlist{display:inline-block;flex:none;margin:0}
+#view-planner .p34-controls>label{max-width:20rem}
+#p3-planner-rows{grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr))}
+#simulation-target-date:focus-visible{outline-color:var(--trial-focus,var(--accent))}
+@media(max-width:560px){#view-planner .p34-controls>label{max-width:none}}
