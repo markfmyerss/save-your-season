@@ -1,0 +1,84 @@
+name: Phase 3 isolated browser QA
+on:
+  push:
+    branches: [phase-3-browser-qa]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium
+      - name: Verify Phase 3 in Chromium at desktop and phone sizes
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >server.log 2>&1 &
+          node <<'JS'
+          const { chromium } = require('playwright');
+          const assert = require('node:assert/strict');
+          (async () => {
+            const browser = await chromium.launch({headless:true});
+            for (const [i,viewport] of [{width:1440,height:900},{width:390,height:844}].entries()) {
+              const context = await browser.newContext({viewport,deviceScaleFactor:1});
+              const page = await context.newPage();
+              const errors=[];
+              page.on('pageerror',e=>errors.push(e.message));
+              const base='http://127.0.0.1:8765/career.html?save=12345678-1234-1234-1234-123456789ab'+i+'&club=Arsenal&setup=1&budget=realistic&fitness=balanced&availability=balanced&management=advisory&transfers=manual&offerPause=0&scope=next&speed=fast';
+              await page.goto(base+'#calendar');
+              await page.locator('main:not([hidden]):not([inert])').waitFor({timeout:90000});
+              assert.equal(await page.locator('#view-records,#view-news').count(),0);
+              async function route(hash,selector){await page.evaluate(h=>location.hash=h,hash);await page.locator(selector).waitFor({state:'visible',timeout:60000});}
+              async function fits(selector){
+                const sizes=await page.locator(selector).evaluate(el=>({scroll:el.scrollWidth,client:el.clientWidth}));
+                assert(sizes.scroll<=sizes.client+2,selector+' overflow '+JSON.stringify(sizes));
+              }
+              await page.locator('#simulation-scope-menu summary').click();
+              await page.locator('[data-sim-target="date"]').click();
+              await page.locator('#simulation-target-date').waitFor({state:'visible'});
+              await page.screenshot({path:'qa-calendar-'+i+'.png',fullPage:true});
+              await route('#team-sheet','#view-team-sheet');
+              await page.locator('.p34-preset-panel summary').click();
+              await page.locator('#p3-preset-name').fill('QA preset');
+              await page.locator('#p3-preset-save').click();
+              await page.waitForFunction(()=>document.querySelector('#p3-preset-status').textContent.includes('Saved QA preset'),{},{timeout:30000});
+              await page.reload();
+              await page.locator('main:not([hidden]):not([inert])').waitFor({timeout:90000});
+              await page.locator('.p34-preset-panel summary').click();
+              assert(await page.locator('#p3-preset-choice option').allTextContents().then(a=>a.some(v=>v.includes('QA preset'))));
+              await page.locator('#p3-preset-choice').selectOption('QA preset');
+              await page.locator('#p3-preset-apply').click();
+              await page.waitForFunction(()=>document.querySelector('#p3-preset-status').textContent.includes('applied'),{},{timeout:30000});
+              await fits('#view-team-sheet');
+              await page.screenshot({path:'qa-presets-'+i+'.png',fullPage:true});
+              await route('#compare','#view-compare');
+              await page.locator('#p3-compare-query').fill('Haaland');
+              await page.locator('#p3-compare-results button').filter({hasText:'Haaland'}).first().click({timeout:60000});
+              await page.locator('#p3-compare-query').fill('Saka');
+              await page.locator('#p3-compare-results button').filter({hasText:'Saka'}).first().click({timeout:60000});
+              assert.equal(await page.locator('#p3-compare-rows tr').count(),9);
+              await fits('#view-compare');
+              await page.screenshot({path:'qa-compare-'+i+'.png',fullPage:true});
+              await route('#planner','#view-planner');
+              await page.locator('.p34-depth-card').first().waitFor();
+              assert.equal(await page.locator('.p34-depth-card').count(),11);
+              await page.locator('#p3-planner-formation').selectOption('4-4-2');
+              assert.equal(await page.locator('.p34-depth-card').count(),11);
+              await fits('#view-planner');
+              await page.screenshot({path:'qa-planner-'+i+'.png',fullPage:true});
+              assert.deepEqual(errors,[]);
+              console.log('PASS browser viewport '+viewport.width+'x'+viewport.height+' (IndexedDB preset reload, compare, planner, target controls and overflow)');
+              await context.close();
+            }
+            await browser.close();
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase-3-browser-screenshots
+          path: qa-*.png
