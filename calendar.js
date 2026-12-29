@@ -621,16 +621,80 @@ let simulationScope=(restoredSeason?.simulationScope??initialCareerSettings?.sco
 const settingsScope=document.querySelector("#settings-scope");
 let simulationRunPurpose=null;
 const simulationScopeMenu=document.querySelector("#simulation-scope-menu");
+// Destinations are per-run UI state, not saved career settings.
+let simulationTarget=null;
+const simTargetDate=document.querySelector("#simulation-target-date");
+const simTargetDateField=document.querySelector("#simulation-target-date-field");
+const simTargetStatus=document.querySelector("#simulation-target-status");
+const simulationTargetLabels={date:"To a date",window:"Next window",deadline:"Deadline day",end:"End of season"};
+// Resolve only destinations reachable before the next season rollover.
+// A boundary goal lets the existing season-transition transaction open July.
+function resolveSimulationTarget(kind,{today,chosenDate,seasonEnd,winterOpen,winterClose,summerClose,hasNextSeason}){
+  const future=date=>typeof date==="string"&&date>today&&date<=seasonEnd;
+  if(kind==="date")return future(chosenDate)?{kind,date:chosenDate}:null;
+  if(kind==="window"){
+    if(future(winterOpen))return {kind,date:winterOpen};
+    return hasNextSeason?{kind,boundary:true}:null;
+  }
+  if(kind==="deadline"){
+    const date=[summerClose,winterClose].filter(future).sort()[0];
+    return date?{kind,date}:null;
+  }
+  if(kind==="end")return {kind,boundary:true};
+  return null;
+}
+function simulationTargetReached(target,today,inMatch){
+  return Boolean(target?.date&&!inMatch&&today>=target.date);
+}
+function simulationTargetContext(){
+  return {today:iso(simulationDate),chosenDate:simTargetDate.value,seasonEnd:lastFixtureDate(),
+    winterOpen:januaryOpening,winterClose:januaryClosing,
+    summerClose:activeTransferWindow()==="summer"?summerMarketEnd(marketWindowYear()):null,
+    hasNextSeason:seasonYear<finalSeasonYear};
+}
+function simulationTargetMessage(message){
+  simTargetStatus.textContent=message;simTargetStatus.hidden=!message;
+}
+function chooseSimulationTarget(kind){
+  if(running||atEnd)return;
+  if(kind==="date"){
+    const next=new Date(simulationDate);next.setUTCDate(next.getUTCDate()+1);
+    simTargetDate.min=iso(next);simTargetDate.max=lastFixtureDate();
+    if(!simTargetDate.value||simTargetDate.value<simTargetDate.min||simTargetDate.value>simTargetDate.max)simTargetDate.value=simTargetDate.min;
+  }
+  simulationTarget=kind==="date"?{kind,date:simTargetDate.value}:resolveSimulationTarget(kind,simulationTargetContext());
+  simulationTargetMessage(simulationTarget?.boundary?(kind==="window"?"Stops at the next summer window, after the season finishes.":"Stops when the season finishes, then opens the summer window if eligible."):simulationTarget?.date&&kind!=="date"?"Stops on "+format({day:"numeric",month:"long",year:"numeric"}).format(new Date(simulationTarget.date))+".":"");
+  renderSimulationControls();
+}
+function finishSimulationTarget(){
+  if(!simulationTargetReached(simulationTarget,iso(simulationDate),active))return false;
+  const date=simulationTarget.date;
+  simulationTarget=null;
+  simulationTargetMessage("Destination reached · "+format({day:"numeric",month:"long",year:"numeric"}).format(new Date(date)));
+  pendingMatchSave=true;
+  if(nextManagedFixture&&!active)selectFixture(nextManagedFixture);
+  pause();
+  return true;
+}
 function renderSimulationControls(){
   settingsScope.value=simulationScope;settingsScope.disabled=running||atEnd;
   const ready=!atEnd&&!active&&Boolean(nextManagedFixture);
-  const label=running?"Pause":active?"Resume match":ready?"Start match":simulationScope==="continuous"?"Play simulation":"Sim to next match";
+  const targeted=Boolean(simulationTarget);
+  const label=running?"Pause":targeted?"Sim to destination":active?"Resume match":ready?"Start match":simulationScope==="continuous"?"Play simulation":"Sim to next match";
   advance.textContent=label;advance.disabled=atEnd;
   const scope=document.querySelector("#simulation-scope");
   scope.hidden=atEnd||Boolean(active&&running);
-  document.querySelector("#simulation-scope-current").textContent=simulationScope==="continuous"?"Continuous":"Until next match";
+  document.querySelector("#simulation-scope-current").textContent=targeted?simulationTargetLabels[simulationTarget.kind]:simulationScope==="continuous"?"Continuous":"Until next match";
+  simTargetDateField.hidden=atEnd||simulationTarget?.kind!=="date";
+  simTargetDate.disabled=running;
+  const targetContext=!running&&!atEnd?simulationTargetContext():null;
+  const dateTargetInvalid=simulationTarget?.kind==="date"&&targetContext&&!resolveSimulationTarget("date",targetContext);
+  for(const option of simulationScopeMenu.querySelectorAll("[data-sim-target]")){
+    option.setAttribute("aria-pressed",String(option.dataset.simTarget===simulationTarget?.kind));
+    option.disabled=running||atEnd||((option.dataset.simTarget==="deadline"||option.dataset.simTarget==="window")&&!resolveSimulationTarget(option.dataset.simTarget,targetContext));
+  }
   for(const option of simulationScopeMenu.querySelectorAll("[data-scope]")){
-    option.setAttribute("aria-pressed",String(option.dataset.scope===simulationScope));
+    option.setAttribute("aria-pressed",String(!targeted&&option.dataset.scope===simulationScope));
     option.disabled=running;
   }
   if(running||atEnd||active)simulationScopeMenu.open=false;
@@ -638,7 +702,7 @@ function renderSimulationControls(){
   const shortSquad=ready&&!managedSquadReady();
   const squadWarning=document.querySelector("#season-squad-warning");
   squadWarning.hidden=!shortSquad;
-  advance.disabled=atEnd||shortSquad||preparingSeasonRollover||careerSaveFailed||blockedSeasonSave;
+  advance.disabled=atEnd||shortSquad||dateTargetInvalid||preparingSeasonRollover||careerSaveFailed||blockedSeasonSave;
   notice.hidden=!ready||running||shortSquad;
   if(ready&&!running&&!shortSquad){
     renderMatchBriefing(notice,nextManagedFixture);
@@ -647,12 +711,23 @@ function renderSimulationControls(){
 }
 async function changeSimulationScope(value){
   if(running||!["next","continuous"].includes(value))return;
+  simulationTarget=null;simulationTargetMessage("");
   const before=simulationScope;simulationScope=value;
   if(lastStoredSeason!==null&&!await storeSeason())simulationScope=before;
   renderSimulationControls();
 }
 for(const option of simulationScopeMenu.querySelectorAll("[data-scope]"))option.addEventListener("click",async()=>{
   await changeSimulationScope(option.dataset.scope);simulationScopeMenu.open=false;simulationScopeMenu.querySelector("summary").focus();
+});
+for(const option of simulationScopeMenu.querySelectorAll("[data-sim-target]"))option.addEventListener("click",()=>{
+  chooseSimulationTarget(option.dataset.simTarget);simulationScopeMenu.open=false;
+  if(simulationTarget?.kind==="date")simTargetDate.focus();else simulationScopeMenu.querySelector("summary").focus();
+});
+simTargetDate.addEventListener("change",()=>{
+  if(running||simulationTarget?.kind!=="date")return;
+  simulationTarget={kind:"date",date:simTargetDate.value};
+  simulationTargetMessage(resolveSimulationTarget("date",simulationTargetContext())?"":"Select a future date within this season.");
+  renderSimulationControls();
 });
 settingsScope.addEventListener("change",()=>changeSimulationScope(settingsScope.value));
 simulationScopeMenu.addEventListener("keydown",event=>{
@@ -993,6 +1068,7 @@ function stopAtManagedKickoff(){
 function tick() {
   if(careerWriteInFlight||careerSaveFailed||blockedSeasonSave)return false;
   if (atEnd) return false;
+  if(simulationRunPurpose==="target"&&finishSimulationTarget())return false;
   if(simulationRunPurpose==="calendar"&&nextManagedFixture&&!active){stopAtManagedKickoff();return false;}
   const previousMatch = active;
   const previousGoals = active?.events.length;
@@ -1003,6 +1079,7 @@ function tick() {
   if (!active || previousMatch !== active || active.events.length !== previousGoals
       || active.sides.reduce((n,side)=>n+side.subs.length,0)!==previousSubs
       || active.minute % 5 === 0 || matchAtBreak(active)) flushMatchSave();
+  if(purpose==="target"&&finishSimulationTarget())return false;
   if(purpose==="calendar"&&nextManagedFixture&&!active){
     stopAtManagedKickoff();return false;
   }
@@ -1105,6 +1182,7 @@ function advanceSeason() {
   if (iso(simulationDate) >= lastFixtureDate()) {
     trainingUpdate();
     atEnd = true;
+    simulationTarget=null;
     if(!careerComplete()){budget=budgetPlan.summer;seasonOpening.summerWindowOpened=true;}
     returnJanuaryLoans();
     returnWindowLoans("summer",seasonYear-1);
@@ -1126,7 +1204,7 @@ function advanceSeason() {
   queueMatchday(date);
   const arrivals=runTransferMarket();
   showDate();
-  if ((date === januaryOpening && simulationRunPurpose!=="continuous") || (arrivals&&transferMarketState.pause)) {
+  if ((date === januaryOpening && simulationRunPurpose!=="continuous" && simulationRunPurpose!=="target") || (arrivals&&transferMarketState.pause)) {
     if(arrivals)document.querySelector("#match-announcement").textContent="New transfer offers have arrived.";
     pause();
     return false;
@@ -1153,7 +1231,12 @@ const lineupDraftWarning=document.querySelector("#lineup-draft-warning");
 function startSimulation(){
   if(atEnd||careerWriteInFlight||careerSaveFailed||blockedSeasonSave)return;
   lineupDraftWarning.hidden=true;
-  simulationRunPurpose=simulationScope==="continuous"?"continuous":active||nextManagedFixture?"match":"calendar";
+  if(simulationTarget?.kind==="date"){
+    const destination=resolveSimulationTarget("date",simulationTargetContext());
+    if(!destination){simulationTargetMessage("Select a future date within this season.");renderSimulationControls();return;}
+    simulationTarget=destination;
+  }
+  simulationRunPurpose=simulationTarget?"target":simulationScope==="continuous"?"continuous":active||nextManagedFixture?"match":"calendar";
   running=true;
   renderFitnessSettings();
   renderSimulationControls();
