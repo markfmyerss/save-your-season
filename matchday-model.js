@@ -283,9 +283,8 @@ function matchPlayerRatings(match,side){
   }).sort((a,b)=>b[1]-a[1]||b[2]-a[2]);
 }
 function matchAnalysis(match){
-  const data={clubs:match.sides.map(s=>s.club),stats:matchStatLines(match)};
+  const data={clubs:match.sides.map(s=>s.club),stats:matchStatLines(match),ratings:match.sides.map(side=>matchPlayerRatings(match,side))};
   if(match.sides.some(s=>s.club===managedClub)){
-    data.ratings=match.sides.map(side=>matchPlayerRatings(match,side));
     data.plans=match.sides.map(s=>(s.startingFormation??s.formation)+" · "+tacticsSummary(s.openingTactics));
     data.read=tacticalRead(data.clubs,match.sides.map(s=>s.openingTactics));
     data.changes=match.changes;
