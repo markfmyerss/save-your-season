@@ -21,6 +21,14 @@ console.log('PASS real target-date run, invalid-date guard, exact stop and persi
 r('chooseSimulationTarget("window")');const winter=r('simulationTarget.date');assert(winter);r('startSimulation()');await flush();if(r('running')){r('pause()');await flush();assert.equal(r('simulationTarget.date'),winter);r('startSimulation()');}await untilStop();
 assert.equal(r('iso(simulationDate)'),winter);assert(!r('active'));assert.equal(r('activeTransferWindow()'),'january');
 console.log('PASS real next-window run, pause/resume, winter opening',winter);
+// Simulate the entire winter window with the real engine. To avoid repeatedly
+// serializing large archives in this VM, batch interim writes and flush once
+// at the final destination; the short date/window runs above test normal writes.
+r('globalThis.originalFlush=flushMatchSave;flushMatchSave=()=>Promise.resolve(false);chooseSimulationTarget("deadline")');
+const deadline=r('simulationTarget.date');assert(deadline);r('startSimulation()');await untilStop();
+assert.equal(r('iso(simulationDate)'),deadline);assert(!r('active'));assert(!r('simulationTarget'));
+r('flushMatchSave=originalFlush');assert(await r('flushMatchSave()'));assert.equal(r('parseSeasonSave(savedRaw).clock.date'),deadline);
+console.log('PASS real deadline-day stop and saved clock',deadline);
 await r('loadScoutingData()');
 const roster=plain(r('managedPlayers()'));
 const original=JSON.stringify(r('savedTeamSheet'));
