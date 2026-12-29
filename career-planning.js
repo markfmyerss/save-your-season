@@ -181,6 +181,15 @@ function renderSquadPlanner(){
   const roster=managedPlayers(),rows=p3PlannerRows(p3PlannerFormation,roster),shortlisted=p3SearchEntries("",true,500).map(p=>p3CompareEntry(p.key)).filter(Boolean);
   const urgent=rows.slice().sort((a,b)=>b.priority-a.priority).filter(r=>r.priority>0).slice(0,4);
   p3El("p3-planner-priorities").replaceChildren(...(urgent.length?urgent.map(r=>p3Node("li",r.role+" · "+r.reasons.join(" · "))):[p3Node("li","No immediate priority flagged for this formation.")]));
+  const targets=rows.map(r=>({r,entry:shortlisted.find(e=>e.key===p3PlannerTargets[p3PlannerFormation+":"+r.i]&&playerRoleFit(e.record,e.club,r.role)<=1)}));
+  const projected=targets.map(({r,entry})=>entry?marketRatingFacts(entry.player,entry.club,new Map()).overall:r.rating).filter(Number.isFinite);
+  const existing=rows.map(r=>r.rating).filter(Number.isFinite);
+  const chosen=targets.filter(x=>x.entry);
+  const values=chosen.map(({entry})=>playerMarketValueEur(entry.player)).filter(v=>Number.isFinite(v)&&v>0);
+  const mean=xs=>xs.length===11?(xs.reduce((a,b)=>a+b,0)/11).toFixed(1):"—";
+  const preview=p3El("p3-planner-preview");
+  preview.replaceChildren(p3Node("strong","Prospective XI · "+chosen.length+" shortlisted target"+(chosen.length===1?"":"s")),
+    p3Node("p","Average overall: "+mean(existing)+" → "+mean(projected)+(chosen.length?" · Estimated target market value: "+(values.length?feeLabel(values.reduce((a,b)=>a+b,0)*poundsPerEuro):"unavailable")+(values.length!==chosen.length?" (partial)":""):""),"source"));
   const body=p3El("p3-planner-rows");body.replaceChildren(...rows.map(r=>{
     const card=p3Node("article",null,"p34-depth-card"),head=p3Node("div",null,"p34-depth-head");
     head.append(p3Node("strong",r.role),p3Node("span",r.priority>=5?"High priority":r.priority>=2?"Review":"Covered",r.priority>=5?"p34-warning":"source"));card.append(head);
