@@ -145,12 +145,12 @@ function renderSeasonAwards(){
   const year=Number(p3El("p4-award-season").value)||seasonYear,stats=p4ReportStats(p4Reports(year),p4Metadata(year)),awards=p4AwardSelection(stats,year);
   const award=(title,p)=>p4Mini(title,p?.name??"Not enough rated matches",p?p.club+" · "+p.rating.toFixed(2)+" rating · "+p.ratingCount+" rated apps":null);
   p3El("p4-awards").replaceChildren(award("Club player of the season",awards.club),award("Club young player (U23)",awards.young),award("League player of the season",awards.league));
-  p3El("p4-team-award").replaceChildren(...awards.xi.map(g=>{
+  p3El("p4-team-award").replaceChildren(...(!awards.leagueCoverage?[p3Node("p","Team of the season is unavailable until all league clubs have enough recorded match ratings.","source")]:awards.xi.map(g=>{
     const node=p3Node("section",null,"p34-award-line");node.append(p3Node("strong",{GK:"Goalkeeper",DEF:"Defence",MID:"Midfield",FWD:"Attack"}[g.group]));
     for(const p of g.players)node.append(p4Mini(p.club,p.name,p.rating.toFixed(2)+" · "+p.ratingCount+" rated apps"));
     for(let i=g.players.length;i<g.count;i++)node.append(p3Node("span","Not enough evidence","source"));
     return node;
-  }));
+  })));
   p3El("p4-award-coverage").textContent=(year===seasonYear&&!atEnd?"Provisional · ":"")+awards.eligible+" eligible players with recorded match ratings. Awards require ≥3 rated matches and ≥40% of the club's simulated league match count; U23 is age on 1 July, only known birth dates. Starting real matches and score-only background leagues are excluded."+(awards.leagueCoverage?"":" League-wide awards require ratings in at least 60% of simulated matches for every club, and are unavailable for this partially recorded season.");
 }
 p3El("p4-award-season").addEventListener("change",renderSeasonAwards);
