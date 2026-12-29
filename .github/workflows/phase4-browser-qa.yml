@@ -1,0 +1,107 @@
+name: Phase 4 isolated browser QA
+on:
+  push:
+    branches: [phase-4-browser-qa]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run full-season engine and form synthetic archived save
+        run: |
+          node verify-phase4-acceptance.cjs
+          P4_QA_OUTPUT=/tmp/p4-qa-save.json node verify-phase34-season.cjs
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium
+      - name: Verify fresh and archived records, awards and news in Chromium
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >server.log 2>&1 &
+          node <<'JS'
+          const {chromium}=require('playwright');
+          const assert=require('node:assert/strict');
+          const fs=require('node:fs');
+          const raw=fs.readFileSync('/tmp/p4-qa-save.json','utf8');
+          (async()=>{
+            const browser=await chromium.launch({headless:true});
+            for(const [i,viewport] of [{width:1440,height:900},{width:390,height:844}].entries()){
+              const context=await browser.newContext({viewport,deviceScaleFactor:1});
+              const page=await context.newPage(),errors=[];
+              page.on('pageerror',e=>errors.push(e.message));
+              const url='http://127.0.0.1:8765/career.html';
+              const id='12345678-1234-1234-1234-123456789ac'+i;
+              await page.goto(url+'?save='+id+'&club=Arsenal&setup=1&budget=realistic&fitness=balanced&availability=balanced&management=advisory&transfers=manual&offerPause=0&scope=next&speed=fast#calendar');
+              await page.locator('main:not([hidden]):not([inert])').waitFor({timeout:90000});
+              async function route(hash,selector){await page.evaluate(h=>location.hash=h,hash);await page.locator(selector).waitFor({state:'visible',timeout:60000});}
+              async function fits(selector){const s=await page.locator(selector).evaluate(e=>({scroll:e.scrollWidth,client:e.clientWidth}));assert(s.scroll<=s.client+2,selector+' overflow '+JSON.stringify(s));}
+              await route('#review','#view-review');
+              await page.locator('a[href="#records"]').first().click();
+              await page.locator('#p4-record-summary .p34-stat').first().waitFor();
+              assert.equal(await page.locator('#p4-record-summary .p34-stat').count(),4);
+              assert.equal(await page.locator('#p4-season-chart .p34-chart-row').count(),1);
+              assert((await page.locator('#p4-awards').innerText()).includes('Not enough rated matches'));
+              assert((await page.locator('#p4-team-award').innerText()).includes('unavailable'));
+              await fits('#view-records');
+              await page.screenshot({path:'p4-fresh-records-'+i+'.png',fullPage:true});
+              await route('#news','#view-news');
+              await page.locator('#p4-news-list .p34-news-card').first().waitFor();
+              assert.equal(await page.locator('#p4-news-list .p34-news-card').count(),24);
+              const first=await page.locator('#p4-news-list .p34-news-card').first().innerText();
+              await page.locator('#p4-news-next').click();
+              assert.notEqual(await page.locator('#p4-news-list .p34-news-card').first().innerText(),first);
+              await page.locator('#p4-news-prev').click();
+              assert.equal(await page.locator('#p4-news-list .p34-news-card').first().innerText(),first);
+              await page.locator('#p4-news-kind').selectOption('Standings');
+              assert((await page.locator('#p4-news-list .p34-news-card').allTextContents()).every(t=>t.includes('Standings')));
+              await fits('#view-news');
+              await page.screenshot({path:'p4-fresh-news-'+i+'.png',fullPage:true});
+              await page.locator('#p4-news-list .p34-news-card').first().click();
+              await page.locator('#view-table').waitFor({state:'visible'});
+              // Seed a wholly synthetic, engine-generated completed season into real IndexedDB, never a user save.
+              const archiveId='12345678-1234-1234-1234-123456789ad'+i;
+              await page.evaluate(async({raw,id})=>{const save=parseSeasonSave(raw);await commitCareerRecord(id,null,raw,[],careerMetadata(save));},{raw,id:archiveId});
+              await page.goto(url+'?save='+archiveId+'#records');
+              await page.locator('main:not([hidden]):not([inert])').waitFor({timeout:90000});
+              await page.locator('#p4-record-summary .p34-stat').first().waitFor();
+              assert.equal(await page.locator('#p4-season-chart .p34-chart-row').count(),2);
+              await page.locator('#p4-award-season').selectOption('2026');
+              assert.equal(await page.locator('#p4-team-award .p34-stat').count(),11);
+              assert(!(await page.locator('#p4-awards').innerText()).includes('League player of the season\nNot enough rated matches'));
+              assert((await page.locator('#p4-record-goals').innerText()).match(/\d/));
+              await fits('#view-records');
+              await page.screenshot({path:'p4-archived-records-'+i+'.png',fullPage:true});
+              await route('#news','#view-news');
+              await page.locator('#p4-news-season').selectOption('2026');
+              await page.locator('#p4-news-kind').selectOption('Honours');
+              assert(await page.locator('#p4-news-list .p34-news-card').count()>0);
+              assert((await page.locator('#p4-news-list .p34-news-card').allTextContents()).every(t=>t.includes('Honours')));
+              await fits('#view-news');
+              await page.screenshot({path:'p4-archived-news-'+i+'.png',fullPage:true});
+              await page.reload();
+              await page.locator('main:not([hidden]):not([inert])').waitFor({timeout:90000});
+              await route('#records','#view-records');
+              await page.locator('#p4-award-season').selectOption('2026');
+              assert.equal(await page.locator('#p4-team-award .p34-stat').count(),11);
+              await route('#planner','#view-planner');
+              await page.locator('.p34-depth-card').first().waitFor();
+              assert.equal(await page.locator('.p34-depth-card').count(),11);
+              await route('#team-sheet','#view-team-sheet');
+              await page.locator('.p34-preset-panel summary').click();
+              assert((await page.locator('#p3-preset-choice option').allTextContents()).some(t=>t.includes('First XI')));
+              assert.deepEqual(errors,[]);
+              console.log('PASS P4 browser '+viewport.width+'x'+viewport.height+' fresh + archived awards, records, news, persistence, overflow and P3 regression');
+              await context.close();
+            }
+            await browser.close();
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase-4-browser-screenshots
+          path: p4-*.png
