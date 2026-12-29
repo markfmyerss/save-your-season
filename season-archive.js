@@ -25,7 +25,7 @@ function archiveCompletedSeason() {
     if(player.academyPromotedAt&&player.academyPromotedAt>(seasonYear+1)+"-06-30")return false;
     const signing = negotiatedSignings.get(player.id.replace(/^market-signing-/, ""));
     return signing?.year !== seasonYear || signing?.window !== "summer";
-  }).map(({id, name}) => ({id, name}));
+  }).map(p => ({id:p.id,name:p.name,position:p.position??null,birthDate:valuationBirthDate(p,managedClub)}));
   return {year:seasonYear,leagueId:careerLeagueId,transition:seasonOpening.transition,cups:seasonOpening.cups,leagueDeciders:seasonOpening.leagueDeciders, table:rankedStandings().map(({club,played,wins,draws,losses,gf,ga,points})=>[club,played,wins,draws,losses,gf,ga,points]), ...(previousSeasonArchive?{prior:{...previousSeasonArchive,table:previousSeasonArchive.table??seasonOpening.ratingTable}}:{}), ...Object.fromEntries(europeanKeys.map(key=>[key,seasonOpening[key]])), realResults:seasonRealResults, players, matches, squad};
 }
 
@@ -53,9 +53,9 @@ function archivedMatchEvents(match,archive=previousSeasonArchive) {
   }));
 }
 
-function archivedMatchReport(id,year=seasonYear-1) {
+function archivedMatchReport(id,year=seasonYear-1,knownMatch=null) {
   const archive=archiveForYear(year);
-  const match = archivedReportsFor(year).get(id);
+  const match = knownMatch??archivedReportsFor(year).get(id);
   if (!match) return archivedRealReportsFor(year).get(id);
   const [, date, label, , sheets] = match;
   const lineups = sheets.map(([club, lineup]) => [club, lineup.map(index=>archivedPlayer(index,archive))]);
