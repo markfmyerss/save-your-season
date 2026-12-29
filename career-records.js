@@ -123,8 +123,13 @@ function renderCareerRecords(){
   p3El("p4-season-chart").replaceChildren(...seasons.map(s=>{
     const row=p3Node("div",null,"p34-chart-row"),heading=p3Node("div",null,"p34-chart-label");
     heading.append(p3Node("strong",careerSeasonLabel(s.year)),p3Node("small",worldLeagueDefinition(s.id)?.name??"League","source"));
-    const value=s.record?.played?s.record.points/s.record.played:null,track=p3Node("div",null,"p34-chart-track"),bar=p3Node("div",null,"p34-chart-bar");bar.style.width=(value==null?0:value/3*100)+"%";track.append(bar);
-    row.append(heading,track,p3Node("span",(s.rank?"#"+s.rank+" · ":"")+(value==null?"—":value.toFixed(2)+" PPG")+(s.complete?"":" · live"),"p34-chart-value"));return row;
+    const value=s.record?.played?s.record.points/s.record.played:null,tracks=p3Node("div",null,"p34-chart-tracks");
+    const track=(ratio,kind,label)=>{const t=p3Node("div",null,"p34-chart-track"),bar=p3Node("div",null,"p34-chart-bar "+kind);bar.style.width=Math.max(0,Math.min(1,ratio))*100+"%";t.setAttribute("aria-label",label);t.append(bar);return t;};
+    const rankKnown=s.rank>0&&s.record?.played>0;
+    tracks.append(track(rankKnown?(s.table.length-s.rank+1)/s.table.length:0,"p34-chart-rank",rankKnown?"Rank "+s.rank+" of "+s.table.length:"No rank yet"),
+      track(value==null?0:value/3,"","Points per match "+(value?.toFixed(2)??"unavailable")));
+    const labels=p3Node("div",null,"p34-chart-value");labels.append(p3Node("strong",rankKnown?"#"+s.rank+" / "+s.table.length:"—"),p3Node("small",(value==null?"—":value.toFixed(2)+" PPG")+(s.complete?"":" · live"),"source"));
+    row.append(heading,tracks,labels);return row;
   }));
   const year=p3El("p4-award-season"),selected=Number(year.value);year.replaceChildren(...seasons.slice().reverse().map(s=>p3Option(s.year,careerSeasonLabel(s.year)+(s.complete?"":" · provisional"))));year.value=String(p4Years().includes(selected)?selected:seasonYear);
   renderSeasonAwards();
@@ -146,7 +151,7 @@ p3El("p4-award-season").addEventListener("change",renderSeasonAwards);
 // rumors, invented manager interviews, or subjective surprise claims.
 function p4NewsFrame(year){
   const today=p3Today(),current=year===seasonYear,stories=[];
-  const add=(date,kind,title,detail,href,real=false)=>{if(date&&date<=today)stories.push({date,kind,title,detail,href,real});};
+  const add=(date,kind,title,detail,href,real=false,dateLabel=null)=>{if(date&&date<=today)stories.push({date,kind,title,detail,href,real,dateLabel});};
   for(const id of worldActiveLeagues){
     const rec=worldBrowseRecord(id,year);if(!rec?.table?.length)continue;
     const league=worldLeagueDefinition(id).name,href=worldPath(id,year),played=rec.fixtures.filter(f=>f.score);
@@ -180,11 +185,13 @@ function p4NewsFrame(year){
   }
   const moves=worldMovementFor(year)??[];
   if(moves.length){
-    const date=current?today:worldBrowseRecord(managedArchiveLeague(year),year)?.fixtures?.filter(f=>f.score).at(-1)?.date;
-    for(const m of moves)add(date,"Movement",m.club+(m.reason==="relegation"?" relegated":m.reason==="automatic"||m.reason==="playoff"?" promoted":" changes division"),(worldLeagueDefinition(m.from)?.name??m.from)+" → "+(worldLeagueDefinition(m.to)?.name??m.to),m.to&&worldActiveLeagues.includes(m.to)?worldPath(m.to,current?year:year+1):worldPath(m.from,year));
+    const date=current?today:(year+1)+"-06-30";
+    for(const m of moves)add(date,"Movement",m.club+(m.reason==="relegation"?" relegated":m.reason==="automatic"||m.reason==="playoff"?" promoted":" changes division"),(worldLeagueDefinition(m.from)?.name??m.from)+" → "+(worldLeagueDefinition(m.to)?.name??m.to),m.to&&worldActiveLeagues.includes(m.to)?worldPath(m.to,current?year:year+1):worldPath(m.from,year),false,"Season end · "+careerSeasonLabel(year));
   }
   if(current){
     for(const e of clubManagementState.news.history??[])if(e.date>=year+"-07-01")add(e.date,"Club",e.title,e.detail,e.href);
+  }
+  {
     let total=0,wins=0;
     for(const y of p4Years()){
       for(const r of p4Reports(y)){
@@ -208,7 +215,7 @@ function renderFootballNews(reset=false){
   p3El("p4-news-count").textContent=stories.length+" stories · Page "+(p4NewsPage+1)+" of "+pages;
   p3El("p4-news-prev").disabled=p4NewsPage===0;p3El("p4-news-next").disabled=p4NewsPage>=pages-1;
   p3El("p4-news-list").replaceChildren(...(stories.length?stories.slice(p4NewsPage*24,(p4NewsPage+1)*24).map(s=>{
-    const a=p3Node("a",null,"p34-news-card");a.href=s.href;a.append(p3Node("small",s.date+" · "+s.kind+(s.real?" · Real opening result":""),"source"),p3Node("strong",s.title),p3Node("span",s.detail,"source"));return a;
+    const a=p3Node("a",null,"p34-news-card");a.href=s.href;a.append(p3Node("small",(s.dateLabel??s.date)+" · "+s.kind+(s.real?" · Real opening result":""),"source"),p3Node("strong",s.title),p3Node("span",s.detail,"source"));return a;
   }):[p3Node("p","No recorded events match this filter yet.","source")]));
 }
 p3El("p4-news-season").addEventListener("change",()=>renderFootballNews(true));
