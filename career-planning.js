@@ -91,14 +91,22 @@ function p3CompareMetrics(entry){
   return [club,marketPositionLabel({...record,club}),secondaryPosition(record,club)??"—",p3Dash(age),p3Dash(facts.overall),p3Dash(facts.potential),marketValueText(player),Number.isFinite(wage)?weeklyWageText(wage):"—",expiry?contractDateText(expiry):"—"];
 }
 function p3SearchEntries(query,shortlisted=false,limit=20){
-  const q=valuationKey(query),results=[],seen=new Set();
+  const q=valuationKey(String(query??"")),results=[],seen=new Set();
+  const terms=String(query??"").trim().split(/\s+/).map(valuationKey).filter(Boolean);
+  const matches=(name,club)=>terms.every(term=>valuationKey(name+" "+club).includes(term));
   const add=(key,name,club)=>{if(seen.has(key))return;seen.add(key);results.push({key,name,club});};
-  if(!shortlisted)for(const p of managedPlayers())if(!q||valuationKey(p.name+" "+managedClub).includes(q))add("own:"+p.id,p.name,managedClub);
+  if(!shortlisted)for(const p of managedPlayers())if(matches(p.name,managedClub))add("own:"+p.id,p.name,managedClub);
   if(!q&&!shortlisted)return results.slice(0,12);
+  // Name-only terms can be rejected cheaply; club terms must use live ownership,
+  // not the original scouting club, after CPU moves, sales or loan returns.
+  const clubs=terms.length?[...new Set([...marketPlayers.map(p=>p.club),...snapshot.clubs.map(c=>c.name),
+    ...transferMarketState.cpuMoves.map(m=>m.to),...(seasonOpening.loanReturns??[]).map(r=>r.club)].filter(Boolean))]
+    .map(club=>valuationKey(marketCanonicalClub(club))):[];
+  const nameTerms=terms.filter(term=>!clubs.some(club=>club.includes(term)));
   for(const p of marketPlayers){
     if(shortlisted&&!shortlist.has(marketKey(p)))continue;
-    if(q&&!valuationKey(p.name+" "+p.club).includes(q))continue;
-    const club=currentMarketClub(p);if(club===managedClub||club===retiredClub.name||!p2TransferCandidate(p))continue;
+    if(nameTerms.some(term=>!valuationKey(p.name).includes(term)))continue;
+    const club=currentMarketClub(p);if(club===managedClub||club===retiredClub.name||!matches(p.name,club)||!p2TransferCandidate(p))continue;
     add("market:"+p.marketId,p.name,club);if(results.length>=limit)break;
   }
   return results.slice(0,limit);
