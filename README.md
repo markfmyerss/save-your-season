@@ -120,3 +120,13 @@ After the entire tracked football world has completed its season and playoffs, t
 New careers use the audited `p2e6-opening-v1` catalogue by default: 4,070 primary players across 142 clubs, plus 11 separately reviewed external recruitment candidates. Named external match-opponent coverage (1,927 projected entries, plus two previously reviewed loan players) is separate from recruitment eligibility. Anonymous lineup fillers are match-only, not recruitable. Ratings and values are estimates; conservative coverage deliberately leaves unverified identities out of recruitment. Existing saves retain their original opening data and catalogue marker (including legacy saves with no marker); there is no migration. Primary cutoff: 26 December 2026; external review through 27 December 2026.
 
 Maintenance: see [tools/phase2/README.md](tools/phase2/README.md). The weekly debut compiler creates review drafts only; routine fixture/legacy-feed refreshes do not automatically change these pinned opening catalogues. Future catalogue revisions must preserve existing save versions.
+
+## Phase 3 release candidate
+
+- **Simulation targets:** one-off calendar destinations retain the durable shared clock and configured transfer-offer pauses. A selected date is reached before kickoff. Deadline day is available for the next reachable deadline in the current season; next-summer runs stop at rollover.
+- **Saved setups:** save up to eight named lineups and applied tactical instructions per career. Applying a setup is a single career commit; unavailable roster IDs are reconciled using the existing lineup rules. Setups persist in career exports and after season rollover; old saves start with none.
+- **Compare players:** search the squad, recruitment catalogue or shortlist; compare current career OVR, estimated potential, role, age, value, wages and contract. Comparisons are session-only.
+- **Squad planner:** explore formations, starter and unassigned reserve depth, positional fit, contract horizon, age and academy cover. Preview shortlisted players without signing or spending; the plan is advisory and does not affect the active XI.
+
+### Verification
+Run `node verify-simulation-targets.mjs` and `node verify-phase3-acceptance.cjs` for runtime checks using stubbed DOM and storage. Browser validation is separate.
