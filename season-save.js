@@ -82,6 +82,7 @@ async function performSeasonSave(rollover){
         outgoing: outgoingDeals, signings: [...negotiatedSignings], market:rollover.market??transferMarketState, valuations:careerValuationState,
       },
       teamSheet: savedTeamSheet,
+      tacticalPresets:normalizeTacticalPresets(tacticalPresets),
       fitness: rollover.opening ? compactFitnessState(fixtureDayNumber(rollover.opening.startDate)) : careerFitnessState,
       development: developmentSaveState(rollover.opening?.year),
       availability: availabilitySaveState(rollover.opening?.year),
