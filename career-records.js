@@ -123,7 +123,7 @@ function renderCareerRecords(){
     p4Mini("Record signing",purchase?purchase.name:"—",purchase?feeLabel(purchase.fee):null),
     p4Mini("Record sale",sale?sale.name:"—",sale?feeLabel(sale.fee):null));
   for(const field of ["goals","assists","apps"])p3El("p4-record-"+field).replaceChildren(...p4RankList(totals,field));
-  p3El("p4-trophies-count").textContent=trophies.length+" trophies";
+  p3El("p4-trophies-count").textContent=trophies.length+(trophies.length===1?" trophy":" trophies");
   p3El("p4-trophies").replaceChildren(...(trophies.length?trophies.slice().reverse().map(t=>p4Mini(t.title,careerSeasonLabel(t.year))):[p3Node("p","No trophies recorded yet.","source")]));
   // Explicit ranks plus comparable points-per-match bars handle leagues with
   // different lengths and preserve the live-versus-final distinction.
@@ -173,7 +173,7 @@ function p4NewsFrame(year){
     if(complete&&(!current||atEnd)){
       const date=played.at(-1)?.date??null;
       const unresolved=id==="serie-a"&&leader.points===runner?.points&&!(rec.deciders?.length&&rec.deciders.every(d=>d.order));
-      if(!unresolved)add(date,"Honours",leader.club+" finish top of "+league,leader.points+" points · "+(runner?leader.points-runner.points+" points clear":"final standings"),href);
+      if(!unresolved)add(date,"Honours",leader.club+" finish top of "+league,leader.points+" points · "+(runner?(leader.points-runner.points)+((leader.points-runner.points)===1?" point clear":" points clear"):"final standings"),href);
     }else if(current&&leader.played>0)add(today,"Standings",leader.club+" lead "+league,leader.points+" points from "+leader.played+" matches"+(runner?" · "+runner.club+" on "+runner.points+" pts":""),href);
   }
   for(const d of transferDealRows().filter(d=>d.dateKnown&&d.date>=year+"-07-01"&&d.date<=(year+1)+"-06-30"&&(d.own||d.fee>=20000000))){
@@ -219,7 +219,7 @@ function renderFootballNews(reset=false){
   const chosen=Number(year.value),type=p3El("p4-news-kind").value,stamp=chosen+"|"+p3Today()+"|"+reports.size+"|"+transferDealRows().length;
   if(reset||p4NewsCache?.stamp!==stamp){p4NewsCache={stamp,stories:p4NewsFrame(chosen)};p4NewsPage=0;}
   const stories=p4NewsCache.stories.filter(s=>type==="all"||s.kind===type),pages=Math.max(1,Math.ceil(stories.length/24));p4NewsPage=Math.min(p4NewsPage,pages-1);
-  p3El("p4-news-count").textContent=stories.length+" stories · Page "+(p4NewsPage+1)+" of "+pages;
+  p3El("p4-news-count").textContent=stories.length+(stories.length===1?" story":" stories")+" · Page "+(p4NewsPage+1)+" of "+pages;
   p3El("p4-news-prev").disabled=p4NewsPage===0;p3El("p4-news-next").disabled=p4NewsPage>=pages-1;
   p3El("p4-news-list").replaceChildren(...(stories.length?stories.slice(p4NewsPage*24,(p4NewsPage+1)*24).map(s=>{
     const a=p3Node("a",null,"p34-news-card");a.href=s.href;a.append(p3Node("small",(s.dateLabel??s.date)+" · "+s.kind+(s.real?" · Real opening result":""),"source"),p3Node("strong",s.title),p3Node("span",s.detail,"source"));return a;
