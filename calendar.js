@@ -1399,7 +1399,7 @@ async function route() {
   tcClearFeedbackIfChanged();
   const hash = location.hash;
   const [candidate, id, playerId, from] = hash.slice(1).split("/");
-  const pages = ["calendar", "table", "champions", "cups", "report", "review", "club-hub", "team-sheet", "squad", "outgoing", "transfers", "offers", "deals", "budgets", "settings", "shortlist", "player", "negotiate", "compare", "planner"];
+  const pages = ["calendar", "table", "champions", "cups", "report", "review", "club-hub", "team-sheet", "squad", "outgoing", "transfers", "offers", "deals", "budgets", "settings", "shortlist", "player", "negotiate", "compare", "planner", "records", "news"];
   const selected = europeanKeys.includes(candidate) ? "champions" : candidate === "squad-moves" ? "squad"
     : candidate === "squad-player" ? "player"
     : pages.includes(candidate) ? candidate : "calendar";
@@ -1407,7 +1407,7 @@ async function route() {
     document.querySelector("#view-" + page).hidden = page !== selected;
   }
   for (const link of document.querySelectorAll(".nav a")) {
-    const current = selected === "planner" || candidate === "squad-player" ? "squad" : selected === "compare" ? "transfers" : (selected === "negotiate" || selected === "player" || selected === "shortlist" || selected === "budgets" || selected === "offers" || selected === "deals") ? "transfers" : selected === "report" ? (from==="review"?"review":"table") : selected === "outgoing" ? "squad" : selected;
+    const current = selected === "records" ? "review" : selected === "planner" || candidate === "squad-player" ? "squad" : selected === "compare" ? "transfers" : (selected === "negotiate" || selected === "player" || selected === "shortlist" || selected === "budgets" || selected === "offers" || selected === "deals") ? "transfers" : selected === "report" ? (from==="review"?"review":"table") : selected === "outgoing" ? "squad" : selected;
     if (link.hash === (selected==="table"&&id==="background"?"#table/background":"#" + current)) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
   }
@@ -1433,6 +1433,8 @@ async function route() {
     return;
   }
   if (selected === "review") renderCareerReview();
+  if (selected === "records") {renderCareerRecords();return;}
+  if (selected === "news") {renderFootballNews(true);return;}
   if (selected === "compare") {if(!scoutingReady)try{await loadScoutingData();}catch{} if(location.hash===hash)renderPlayerComparison();return;}
   if (selected === "planner") {if(!scoutingReady)try{await loadScoutingData();}catch{} if(location.hash===hash)renderSquadPlanner();return;}
   if (selected === "team-sheet") {render();renderTacticalPresets();}
