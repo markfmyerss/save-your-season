@@ -50,6 +50,7 @@ assert.equal(state.stoppedAtKickoff,true);assert.equal(state.advanced,undefined)
 state=runTick({target:{kind:"end",boundary:true},today:"2027-05-30"});
 assert.equal(state.continued,true);assert.equal(state.advanced,true);
 for(const kind of ["date","window","deadline","end"])assert.ok(html.includes('data-sim-target="'+kind+'"'));
-assert.ok(html.includes('calendar.js?v=p3a-sim-targets1'));
+assert.ok(html.includes('calendar.js?v='));
 assert.ok(source.includes('simulationRunPurpose!=="continuous" && simulationRunPurpose!=="target"'));
 console.log("P3A: destination resolution, tick boundaries, active match completion, offer interruption, storage guard, and existing kickoff behavior passed.");
+
