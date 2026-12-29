@@ -121,7 +121,7 @@ New careers use the audited `p2e6-opening-v1` catalogue by default: 4,070 primar
 
 Maintenance: see [tools/phase2/README.md](tools/phase2/README.md). The weekly debut compiler creates review drafts only; routine fixture/legacy-feed refreshes do not automatically change these pinned opening catalogues. Future catalogue revisions must preserve existing save versions.
 
-## Phase 3 release candidate
+## Phase 3 release
 
 - **Simulation targets:** one-off calendar destinations retain the durable shared clock and configured transfer-offer pauses. A selected date is reached before kickoff. Deadline day is available for the next reachable deadline in the current season; next-summer runs stop at rollover.
 - **Saved setups:** save up to eight named lineups and applied tactical instructions per career. Applying a setup is a single career commit; unavailable roster IDs are reconciled using the existing lineup rules. Setups persist in career exports and after season rollover; old saves start with none.
@@ -130,3 +130,10 @@ Maintenance: see [tools/phase2/README.md](tools/phase2/README.md). The weekly de
 
 ### Verification
 Run `node verify-simulation-targets.mjs` and `node verify-phase3-acceptance.cjs` for runtime checks using stubbed DOM and storage. Browser validation is separate.
+
+## Phase 4 release candidate
+
+- **Records and awards:** club records, observed unbeaten streaks, trophy cabinet and season rank/points-per-game chart use available saved league scores and competition winners. Individual tallies use recorded simulated league matches. Club and league awards use actual stored match grades; the managed division now stores CPU ratings prospectively. Legacy seasons with insufficient league-wide coverage explicitly withhold league-wide awards. Young awards require a known birth date. Other divisions remain score-only.
+- **Football news:** per-season, filterable stories from recorded notable scorelines, league standings, completed transfers, cup winners, movement and club inbox/milestones. No generated rumors or retroactively fabricated statistics.
+
+Run `node verify-phase34.cjs`, `node verify-phase34-season.cjs` and `node verify-phase4-acceptance.cjs` for Phase 4.
