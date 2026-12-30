@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import vm from "node:vm";
-const ctx=vm.createContext({restoredSeason:null});
+const ctx=vm.createContext({restoredSeason:null,initialCareerSettings:null});
 vm.runInContext(fs.readFileSync(new URL("./career-fitness.js",import.meta.url),"utf8")+
   "\nthis.api={fitnessModeFromSave,recoverFitnessEntry,fitnessFromEntry,applyFitnessWorkload,fitnessPerformanceFactor,fitnessSelectionPenalty};",ctx);
 const {fitnessModeFromSave,recoverFitnessEntry,fitnessFromEntry,applyFitnessWorkload,fitnessPerformanceFactor,fitnessSelectionPenalty}=ctx.api;

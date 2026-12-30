@@ -13,6 +13,8 @@ vm.runInContext(`
  const realisticTransfers=()=>true,activeTransferWindow=()=>"january",marketWindowKey=()=>"2026:january",marketToday=()=>"2027-01-05",freeAgentClub={name:"Free agents"};
  const fitnessIdentity=p=>p.fitnessIdentityKey??p.id,marketAbilityRecord=(p,club)=>marketCpuRoster(club)[marketRosterPlayerIndex(marketCpuRoster(club),p)]??p;
  const marketArchiveClubs=new Map();
+ // No audited opening catalogue here: exercise the archived roster fallback used by legacy saves.
+ const p2ExternalEnabled=false,p2PrimaryRoster=()=>null,p2ExternalRoster=()=>null,p2HasPrimaryClub=()=>false,p2FilterExternalRoster=(club,roster)=>roster;
  let noCover=false, omitRole=false, noted=0;
  function recruitmentContext(club){return {club,roster:marketCpuRoster(club),needs:new Map()};}
  function cpuMatchPlan(club,roster){return {roles:["LB"],lineup:[roster.find(p=>p.transfermarktId==="811778")??null],formation:"test"};}
