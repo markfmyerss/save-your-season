@@ -86,6 +86,8 @@ if(now>="2027-01-01"&&now<="2027-02-08"){
   }
  }));
 }
+// Machine-readable review lines allow the notification watcher to inspect Actions logs without downloading ZIP files.
+for(const item of review)console.log("LIVE_SQUAD_REVIEW "+JSON.stringify(item));
 // Existing events must be retained byte-for-byte, including when an upstream feed drops a row.
 await writeFile("live-squad-review.json",JSON.stringify({date:now,primaryClubCount:primaryClubs.size,checkedRosters,datedCandidates:candidates.length,review},null,2)+"\n");
 if(JSON.stringify(events)!==JSON.stringify(ledger.events))await writeFile("live-squad-data.js","// Append-only confirmed transfer ledger. A save embeds only its effective prefix.\nconst liveSquadData="+JSON.stringify({schema:1,events})+";\n");
