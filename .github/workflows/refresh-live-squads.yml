@@ -1,0 +1,44 @@
+name: Refresh live opening squads
+on:
+  schedule:
+    - cron: '11 */6 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: premier-league-snapshot-refresh
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node refresh-live-squads.mjs
+      - run: node verify-live-squads.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: live-squad-review
+          path: live-squad-review.json
+          if-no-files-found: ignore
+      - name: Publish only confirmed ledger changes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- live-squad-data.js; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add live-squad-data.js
+          git commit -m 'Refresh confirmed opening squad transfers'
+          git pull --rebase
+          git push
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+      - name: Verify published ledger
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node verify-live-data.mjs live-squad-data.js

@@ -187,3 +187,41 @@ that was moved and is still waiting to play.
 New careers use the audited `p2e6-opening-v1` catalogue by default: 4,070 primary players across 142 clubs, plus 11 separately reviewed external recruitment candidates. Named external match-opponent coverage (1,927 projected entries, plus two previously reviewed loan players) is separate from recruitment eligibility. Anonymous lineup fillers are match-only, not recruitable. Ratings and values are estimates; conservative coverage deliberately leaves unverified identities out of recruitment. Existing saves retain their original opening data and catalogue marker (including legacy saves with no marker); there is no migration. Primary cutoff: 26 December 2026; external review through 27 December 2026.
 
 Maintenance: see [tools/phase2/README.md](tools/phase2/README.md). The weekly debut compiler creates review drafts only; routine fixture/legacy-feed refreshes do not automatically change these pinned opening catalogues. Future catalogue revisions must preserve existing save versions.
+
+## January 2027 live squad changes
+
+New default (positional-reviewed) careers project the immutable Phase 2 catalogue
+through the **coherent opening fixture date**, not the wall-clock date. The
+confirmed event prefix is embedded in the save and survives rollover/export;
+older and already-started careers never import later announced transfers.
+The audited opening keys, ability and valuation stay intact. Confirmed fees
+adjust the modeled realistic January budget (unknown fees are not guessed;
+custom budgets remain custom). Transfer income/spending before the start does
+not appear as a simulated deal. Known contract end dates and active loan
+parent/end dates are supported; an unspecified loan end uses the existing
+estimated June 30 convention.
+
+`refresh-live-squads.mjs` checks the global dated Transfermarkt archive and the
+Premier League typed transfer feed every six hours, and compares current ESPN
+registrations in all seven playable divisions during January/deadline week.
+Automatic admissions require a unique known identity, a dated move, an
+unambiguous typed transfer record, and destination registration corroboration
+by name and birth date (and origin departure when modeled). The global archive
+currently lacks a reliable loan/permanent field, so moves without the PL type
+feed, ambiguous IDs, unknown players, contract renewals and releases lacking
+complete evidence are held in the Actions review artifact rather than guessed.
+
+For a reviewed move, append to `live-squad-reviewed.json` an object:
+`{"id":"unique-review-id","key":"existing-stable-catalogue-key","from":"Old club","to":"New club","kind":"permanent","effective":"2027-01-15","source":"https://official-confirmation.example","feeEur":null,"expiry":null}`.
+Use exact canonical names; kinds: permanent, free, loan, recall, release,
+contract. A loan requires `parent` (the originating owner); a recall requires
+verified parent evidence. A release goes to `Free agents`; a contract change
+keeps the same from/to and supplies expiry. Unknown incoming players need
+reviewed senior evidence (`reviewSource`) and `newPlayer` in the primary row
+format (key `live:<stable-id>`, name, position, DOB, Transfermarkt ID, aliases,
+approved OVR, EUR valuation, value source, rating confidence, reserve
+affiliation). The compiler refuses duplicate/denied identities and
+incomplete primary squads. Never commit speculative deals or rewrite published
+events. The workflow uploads held candidates as an artifact and only publishes
+validated confirmed ledger changes. Use `node verify-live-squads.cjs` before
+publishing. Preseason/older explicit catalogue variants remain unchanged.

@@ -32,7 +32,7 @@ function clubBudget(history, position = history.priorPosition, summerBalance = h
   };
 }
 
-const clubBudgets = new Map(Object.entries(careerBudgetHistory).map(([club, history]) => [club, clubBudget(history)]));
+const clubBudgets = new Map(Object.entries(careerBudgetHistory).map(([club, history]) => [club, (()=>{const b=clubBudget(history);return {...b,january:Math.max(0,b.january+liveSquadBudgetDelta(club))};})()]));
 
 function calculateFollowOnBudgets(finalTable, includeLegacySales = false, promoted = [], relegated = [], sourceYear=seasonYear) {
   if(seasonOpening?.destinationPriorTable)return calculateMembershipBudgets(seasonTable.map(r=>r[0]),careerLeagueId,seasonOpening.destinationPriorTable,sourceYear);

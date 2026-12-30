@@ -7,7 +7,7 @@ class StubNode{
  constructor(){this.children=[];this.options=[];this.elements={namedItem:k=>new StubNode()};this.dataset={};this.style={setProperty(k,v){this[k]=v},removeProperty(k){delete this[k]},getPropertyValue(k){return this[k]??String()}};this.classList={add(){},remove(){},toggle(){},contains(){return false}};this.value='';this.hidden=false;this.textContent='';this.attributes={};}
  get firstChild(){return this.children[0]??new StubNode()}get lastElementChild(){return this.children.at(-1)??new StubNode()}get parentElement(){return this.parentNode??this;}get selectedOptions(){return [{value:this.value,textContent:this.value}]}
  querySelector(){return new StubNode()}querySelectorAll(){return []}closest(){return this}matches(){return false}addEventListener(k,f){(this.listeners??={})[k]??=[];this.listeners[k].push(f)}removeEventListener(){}append(...n){this.children.push(...n)}prepend(...n){this.children.unshift(...n)}replaceChildren(...n){this.children=n}appendChild(n){this.append(n);return n}insertBefore(n){this.append(n)}insertCell(){const n=new StubNode();this.append(n);return n}insertRow(){return this.insertCell()}setAttribute(k,v){this.attributes[k]=v}removeAttribute(k){delete this.attributes[k]}getAttribute(k){return this.attributes[k]??null}hasAttribute(k){return k in this.attributes}focus(){}remove(){}after(){}before(){}replaceWith(){}click(){}scrollIntoView(){}getBoundingClientRect(){return {width:100,height:100,top:0,left:0,right:100,bottom:100}}}
-function makeContext(club,optin=true,restored=null,sourceDir=dir){
+function makeContext(club,optin=true,restored=null,sourceDir=dir,now=null){
  const html=fs.readFileSync(path.join(sourceDir,'career.html'),'utf8');
  const scripts=JSON.parse(html.match(/const careerRuntimeScripts=(\[[^\n]*?\]);/)[1]);
  const staticScripts=[...html.matchAll(/<script src="([^"]+)"[^>]*><\/script>/g)].map(x=>x[1]).filter(s=>!s.startsWith('career-bootstrap'));
@@ -16,7 +16,8 @@ function makeContext(club,optin=true,restored=null,sourceDir=dir){
  const nodes=new Map(),node=selector=>{if(!nodes.has(selector))nodes.set(selector,new StubNode());return nodes.get(selector);};
  const storage={getItem(){return null},setItem(){},removeItem(){}};
  const id='12345678-1234-1234-1234-123456789abc';
- const c=vm.createContext({console,URLSearchParams,URL,structuredClone,TextEncoder,TextDecoder,Intl,Date,Math,performance,crypto:require('crypto').webcrypto,
+ const TestDate=now?class extends Date{constructor(...args){super(...(args.length?args:[now]));}static now(){return new Date(now).valueOf();}}:Date;
+ const c=vm.createContext({console,URLSearchParams,URL,structuredClone,TextEncoder,TextDecoder,Intl,Date:TestDate,Math,performance,crypto:require('crypto').webcrypto,
  location:{search:'?save='+id+(restored?'':'&club='+encodeURIComponent(club))+(!restored?'&setup=1&budget=realistic&fitness=balanced&availability=balanced&management=advisory&transfers=manual&offerPause=0&scope=next&speed=fast':''),hash:'#calendar',href:'http://localhost/career.html'},
  document:{querySelector:node,querySelectorAll:()=>[],getElementById:node,createElement:()=>new StubNode(),createTextNode:t=>t,createDocumentFragment:()=>new StubNode(),addEventListener(){},head:new StubNode(),body:new StubNode(),documentElement:new StubNode()},
  localStorage:storage,sessionStorage:storage,history:{replaceState(){}},setTimeout:()=>0,clearTimeout(){},setInterval:()=>0,clearInterval(){},requestAnimationFrame:()=>0,cancelAnimationFrame(){},addEventListener(){},removeEventListener(){},matchMedia:()=>({matches:false,addEventListener(){}}),navigator:{},MutationObserver:class{observe(){}disconnect(){}},ResizeObserver:class{observe(){}disconnect(){}},careerInitialRecord:restored?{raw:JSON.stringify(restored),decodedSave:restored,revision:'test',shortlist:[]}:null});
@@ -35,4 +36,4 @@ function make(club="Arsenal",restored=null,seed=12345){
  run('commitCareerRecord=async(id,revision,raw,list,meta)=>{globalThis.savedRaw=raw;globalThis.savedMeta=meta;globalThis.savedShortlist=list;globalThis.commitCount=(globalThis.commitCount??0)+1;return {revision:"vm-"+globalThis.commitCount,raw}}');
  return {c,run};
 }
-module.exports={make};
+module.exports={make,makeContext};

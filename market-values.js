@@ -175,6 +175,9 @@ function playerContractEnd(player) {
 function sourcePlayerContractEnd(player) {
   if (!player) return null;
   if (player.careerContract) return [player.careerContract.expiry, "career"];
+  const live=typeof liveSquadEdit==="function"?liveSquadEdit(player):null;
+  if(live?.expiry)return [live.expiry,"confirmed winter update"];
+  if(live?.registrationChanged&&!live.loan)return null;
   if(p2ExternalEnabled&&player.p2ExternalKey){const e=p2ExternalRecord(player);return e?.contractExpiry?[e.contractExpiry,"p2-external"]:null;}
   const published = laLigaCapology(player);
   if (published?.expiry) return [published.expiry, "capology"];

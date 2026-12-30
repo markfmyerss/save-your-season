@@ -325,7 +325,8 @@ function clubRecruitBudget(club){
   if(Number.isFinite(domestic))return cache[club]=domestic;
   const total=marketCpuRoster(club).reduce((n,p)=>n+marketValueMillions(p,club),0);
   const tier=worldSecondTier(careerWorldMembership.get(club)??careerLeagueCatalog.leagueFor(club)?.id);
-  return cache[club]=tier?Math.max(window==="summer"?1:.5,total*(window==="summer"?.08:.025)):Math.max(window==="summer"?5:2,Math.min(window==="summer"?150:60,total*(window==="summer"?.18:.075)));
+  const estimate=tier?Math.max(window==="summer"?1:.5,total*(window==="summer"?.08:.025)):Math.max(window==="summer"?5:2,Math.min(window==="summer"?150:60,total*(window==="summer"?.18:.075)));
+  return cache[club]=Math.max(0,estimate+(window==="january"&&seasonYear===2026?liveSquadBudgetDelta(club):0));
 }
 function remainingRecruitBudget(club){
   const key=marketWindowKey(),base=clubRecruitBudget(club);

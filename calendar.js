@@ -38,7 +38,7 @@ const seasonOpening = restoredSeason?.opening ?? {
   ...buildLiveStart(freshStart, careerLeagueData.table, careerLeagueData.fixtures, careerLeagueData.realResults),
   behind:freshStart<leagueToday, liveScheduleVersion:1,
   playerValues: simulationPlayerValues,
-  ...(p2OpeningEnabled?{p2OpeningCatalogue:p2OpeningVersion}:{}),
+  ...(p2OpeningEnabled?{p2OpeningCatalogue:p2OpeningVersion,liveSquadEvents}:{}),
 };
 if (!Object.hasOwn(seasonOpening, "cpuSelection")) {
   const selection = careerLeagueProvider.cpuSelection();
@@ -1679,6 +1679,7 @@ function initializeSeason() {
     : "Live start · " + finals + (latestResultDate
       ? " through " + format({day:"numeric", month:"short"}).format(new Date(latestResultDate))
       : "") + (rescheduled ? " · " + rescheduled + (rescheduled === 1 ? " unresolved fixture moved" : " unresolved fixtures moved") + " in this save" : "");
+  if(seasonYear===2026&&liveSquadEvents.length)document.querySelector("#start-snapshot").textContent+=" · "+liveSquadEvents.length+" confirmed January squad updates";
   const rank = managedClub + " #" + startingRank + ", " + standings.get(managedClub).points + " pts";
   document.querySelector("#league-ticker").textContent =
     ([...reports.values()].at(-1)?.label ?? "Starting table") + " · " + rank;

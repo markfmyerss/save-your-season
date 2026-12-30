@@ -306,7 +306,7 @@ const readPrimaryPosition = (player, club) => player.primaryPosition
   ?? domesticPrimaryPositions.get(valuationClub(club) + ":" + valuationKey(player.name));
 
 function primaryPosition(player, club = player.club) {
-  const known = readPrimaryPosition(player, club);
+  const known = readPrimaryPosition(player, club) ?? (typeof liveSquadEdit==="function"&&liveSquadEdit(player)?.registrationChanged?readPrimaryPosition(player,player.originalClub):undefined);
   if(p2OpeningEnabled&&(player.p2OpeningKey||player.p2ReviewedPersonId||player.p2ExternalKey)&&known&&slotPosition[known]!==player.position&&known!==player.position)return null;
   if (known || !player.id) return known;
   const signing = negotiatedSignings.get(player.id.replace(/^market-signing-/, ""));

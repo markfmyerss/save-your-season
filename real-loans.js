@@ -12,10 +12,10 @@ function canonicalLoanClub(name){
 function startingLoanRegistry(){
   if(startingLoanRegistryCache)return startingLoanRegistryCache;
   const loans=[];
-  for(const raw of premierStartingLoans){
+  for(const raw of p2OpeningEnabled?liveSquadBaseLoans:premierStartingLoans){
     const borrower=canonicalLoanClub(raw.borrower),parent=canonicalLoanClub(raw.parent);
     const roster=leagueRosters[borrower]??simulationRosterSnapshot.squads[borrower]??[];
-    const player=p2OpeningEnabled&&p2HasPrimaryClub(borrower)?p2MatchStartingLoan(borrower,raw.name,raw.transfermarktId):roster.find(p=>valuationKey(p.name)===valuationKey(raw.name))
+    const player=p2OpeningEnabled?p2MatchStartingLoan(borrower,raw.name,raw.transfermarktId):roster.find(p=>valuationKey(p.name)===valuationKey(raw.name))
       ??simulationRosterSnapshot.squads[borrower]?.find(p=>valuationKey(p.name)===valuationKey(raw.name));
     if(player)loans.push({...raw,borrower,parent,player:p2OpeningEnabled&&player.p2OpeningKey?player:{...player,id:"tm-"+raw.transfermarktId,transfermarktId:raw.transfermarktId}});
   }
@@ -35,8 +35,12 @@ function startingLoanRegistry(){
   }
   if(p2OpeningEnabled){
     // Latest reviewed ledger supersedes matching source commitments, including the recall.
-    for(let i=loans.length-1;i>=0;i--)if(p2ReviewedLoanMatch(loans[i].player??loans[i]))loans.splice(i,1);
+    for(let i=loans.length-1;i>=0;i--)if(liveSquadEdit(loans[i].player)?.registrationChanged||p2ReviewedLoanMatch(loans[i].player??loans[i]))loans.splice(i,1);
     loans.push(...p2LoanCommitments());
+    for(const [key,edit] of liveSquadProjection?.edits??[]){
+      const entry=p2KeyIndex.get(key);
+      if(entry&&edit.loan)loans.push({...edit.loan,name:entry.name,transfermarktId:entry.tm,player:p2OpeningPlayer(entry)});
+    }
   }
   return startingLoanRegistryCache=loans;
 }
@@ -83,6 +87,7 @@ function realWorldLoanInfo(player,club=player?.club??managedClub){
   if(!player||realLoanReturnForPlayer(player,club))return null;
   const known=startingLoanRegistry().find(l=>sameLoanPlayer(player,l)&&moveClub(l.borrower)===moveClub(club));
   if(known)return known;
+  if(liveSquadEdit(player)?.registrationChanged)return null;
   const reviewed=p2ReviewedLoanMatch(player);
   if(reviewed)return reviewed.activeLoan&&worldCanonicalClub(club)===worldCanonicalClub(reviewed.currentClub)?{name:reviewed.name,borrower:reviewed.currentClub,parent:reviewed.owner,expiry:reviewed.end??"2027-06-30",estimatedExpiry:!reviewed.end}:null;
   const cap=laLigaCapology({...player,club});
