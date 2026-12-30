@@ -1,0 +1,4 @@
+# Offline expansion ledgers are source/audit artifacts, never Pages assets.
+# For custom artifact deploys the equivalent exclusion must be checked too.
+exclude:
+  - data/league-expansion

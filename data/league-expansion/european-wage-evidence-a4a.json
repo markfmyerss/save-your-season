@@ -1,0 +1,1292 @@
+{
+  "schema": 1,
+  "phase": "A4A",
+  "active": false,
+  "sourceAsOf": "2026-12-30",
+  "sourceKind": "Salary Sport public third-party reports; unverified estimates, not official wages or proof of a contract",
+  "sources": {
+    "contracts2026.html": {
+      "url": "https://salarysport.com/football/contracts-expiring-2026/",
+      "sha256": "70334fd994a3e861bc6949387bb98f4cf61de6109b7b9942fd26c8f54c51e906"
+    },
+    "contracts2027.html": {
+      "url": "https://salarysport.com/football/contracts-expiring-2027/",
+      "sha256": "2aab5c4f84f85eb1664607d67c7908fa583b72f7f61fd7c065a5865945249ef2"
+    },
+    "contracts2028.html": {
+      "url": "https://salarysport.com/football/contracts-expiring-2028/",
+      "sha256": "ed3ba7badf772991c5aaad17966fb212271f835ef3cfb60363ea4803967744e5"
+    },
+    "contracts2029.html": {
+      "url": "https://salarysport.com/football/contracts-expiring-2029/",
+      "sha256": "e81d5fd1b49dbb5ece741f125c59c262a7f02632f59905fab522420daf799165"
+    },
+    "contracts2030.html": {
+      "url": "https://salarysport.com/football/contracts-expiring-2030/",
+      "sha256": "e38120e39ee443f253af584b1a85fea0c7e6f40d2e1c3a2c4aecef3af5d016b3"
+    },
+    "contracts2031.html": {
+      "url": "https://salarysport.com/football/contracts-expiring-2031/",
+      "sha256": "4a1fad60d5eaedeaef347d25a2c94bc4d8b9db03202d1caeeae32ebbe04e8635"
+    }
+  },
+  "inputHashes": {
+    "identity-reconciliation-a2d.json": "8025446b5fa3a6425992718f4934b5796612535d104b519c8cea1e8612135bfb",
+    "ratings-values-a3.json": "2f53a100c969ac1be03309fd4243081493896845118f4b551f5f8b2ae7ada84f"
+  },
+  "eligibleExactA2DMatches": 125,
+  "matchedPlayers": 125,
+  "conflictingOrMissingReportKeys": [],
+  "exactMatches": {
+    "ajaxamsterdam:daleyblind": {
+      "sourceName": "Daley Blind",
+      "sourceClub": "AFC Ajax",
+      "reportedAge": 36,
+      "sourcePosition": "Centre-back",
+      "expiryMonthReported": "2027-06",
+      "weeklyGbpReported": 28000,
+      "annualGbpReported": 1456000,
+      "url": "https://salarysport.com/football/contracts-expiring-2027/"
+    },
+    "ajaxamsterdam:davyklaassen": {
+      "sourceName": "Davy Klaassen",
+      "sourceClub": "AFC Ajax",
+      "reportedAge": 33,
+      "sourcePosition": "Attacking midfielder",
+      "expiryMonthReported": "2027-06",
+      "weeklyGbpReported": 19000,
+      "annualGbpReported": 988000,
+      "url": "https://salarysport.com/football/contracts-expiring-2027/"
+    },
+    "ajaxamsterdam:diesjanse": {
+      "sourceName": "Dies Janse",
+      "sourceClub": "AFC Ajax",
+      "reportedAge": 20,
+      "sourcePosition": "Centre-back",
+      "expiryMonthReported": "2030-06",
+      "weeklyGbpReported": 19000,
+      "annualGbpReported": 988000,
+      "url": "https://salarysport.com/football/contracts-expiring-2030/"
+    },
+    "ajaxamsterdam:jorthymokio": {
+      "sourceName": "Jorthy Mokio",
+      "sourceClub": "AFC Ajax",
+      "reportedAge": 18,
+      "sourcePosition": "Centre-back, defensive midfielder",
+      "expiryMonthReported": "2031-06",
+      "weeklyGbpReported": 22000,
+      "annualGbpReported": 1144000,
+      "url": "https://salarysport.com/football/contracts-expiring-2031/"
+    },
+    "ajaxamsterdam:julianbrandt": {
+      "sourceName": "Julian Brandt",
+      "sourceClub": "AFC Ajax",
+      "reportedAge": 30,
+      "sourcePosition": "Attacking midfielder",
+      "expiryMonthReported": "2029-06",
+      "weeklyGbpReported": 43000,
+      "annualGbpReported": 2236000,
+      "url": "https://salarysport.com/football/contracts-expiring-2029/"
+    },
+    "ajaxamsterdam:lucasrosa": {
+      "sourceName": "Lucas Rosa",
+      "sourceClub": "AFC Ajax",
+      "reportedAge": 26,
+      "sourcePosition": "Full-back, right midfielder",
+      "expiryMonthReported": "2029-06",
+      "weeklyGbpReported": 8500,
+      "annualGbpReported": 442000,
+      "url": "https://salarysport.com/football/contracts-expiring-2029/"
+    },
+    "ajaxamsterdam:marcandreterstegen": {
+      "sourceName": "Marc-André ter Stegen",
+      "sourceClub": "AFC Ajax",
+      "reportedAge": 34,
+      "sourcePosition": "Goalkeeper",
+      "expiryMonthReported": "2028-06",
+      "weeklyGbpReported": 231000,
+      "annualGbpReported": 12012000,
+      "url": "https://salarysport.com/football/contracts-expiring-2028/"
+    },
+    "ajaxamsterdam:marcosleonardo": {
+      "sourceName": "Marcos Leonardo",
+      "sourceClub": "AFC Ajax",
+      "reportedAge": 23,
+      "sourcePosition": "Attacking midfielder, striker",
+      "expiryMonthReported": "2031-06",
+      "weeklyGbpReported": 24000,
+      "annualGbpReported": 1248000,
+      "url": "https://salarysport.com/football/contracts-expiring-2031/"
+    },
+    "ajaxamsterdam:oliveredvardsen": {
+      "sourceName": "Oliver Edvardsen",
+      "sourceClub": "AFC Ajax",
+      "reportedAge": 27,
+      "sourcePosition": "Winger",
+      "expiryMonthReported": "2028-06",
+      "weeklyGbpReported": 9400,
+      "annualGbpReported": 488800,
+      "url": "https://salarysport.com/football/contracts-expiring-2028/"
+    },
+    "ajaxamsterdam:oscargloukh": {
+      "sourceName": "Oscar Gloukh",
+      "sourceClub": "AFC Ajax",
+      "reportedAge": 22,
+      "sourcePosition": "Attacking midfielder, striker",
+      "expiryMonthReported": "2030-06",
+      "weeklyGbpReported": 33000,
+      "annualGbpReported": 1716000,
+      "url": "https://salarysport.com/football/contracts-expiring-2030/"
+    },
+    "ajaxamsterdam:rayanebounida": {
+      "sourceName": "Rayane Bounida",
+      "sourceClub": "AFC Ajax",
+      "reportedAge": 20,
+      "sourcePosition": "Attacking midfielder",
+      "expiryMonthReported": "2028-06",
+      "weeklyGbpReported": 11000,
+      "annualGbpReported": 572000,
+      "url": "https://salarysport.com/football/contracts-expiring-2028/"
+    },
+    "ajaxamsterdam:simonadingra": {
+      "sourceName": "Simon Adingra",
+      "sourceClub": "AFC Ajax",
+      "reportedAge": 24,
+      "sourcePosition": "Winger",
+      "expiryMonthReported": "2030-06",
+      "weeklyGbpReported": 53000,
+      "annualGbpReported": 2756000,
+      "url": "https://salarysport.com/football/contracts-expiring-2030/"
+    },
+    "ajaxamsterdam:youribaas": {
+      "sourceName": "Youri Baas",
+      "sourceClub": "AFC Ajax",
+      "reportedAge": 23,
+      "sourcePosition": "Centre-back",
+      "expiryMonthReported": "2028-06",
+      "weeklyGbpReported": 7000,
+      "annualGbpReported": 364000,
+      "url": "https://salarysport.com/football/contracts-expiring-2028/"
+    },
+    "azalkmaar:jordyclasie": {
+      "sourceName": "Jordy Clasie",
+      "sourceClub": "AZ Alkmaar",
+      "reportedAge": 35,
+      "sourcePosition": "Centre-back, defensive midfielder",
+      "expiryMonthReported": "2028-06",
+      "weeklyGbpReported": 9500,
+      "annualGbpReported": 494000,
+      "url": "https://salarysport.com/football/contracts-expiring-2028/"
+    },
+    "azalkmaar:keessmit": {
+      "sourceName": "Kees Smit",
+      "sourceClub": "AZ Alkmaar",
+      "reportedAge": 20,
+      "sourcePosition": "Defensive midfielder, attacking midfielder",
+      "expiryMonthReported": "2030-06",
+      "weeklyGbpReported": 5200,
+      "annualGbpReported": 270400,
+      "url": "https://salarysport.com/football/contracts-expiring-2030/"
+    },
+    "azalkmaar:wesleyhoedt": {
+      "sourceName": "Wesley Hoedt",
+      "sourceClub": "AZ Alkmaar",
+      "reportedAge": 32,
+      "sourcePosition": "Centre-back",
+      "expiryMonthReported": "2027-06",
+      "weeklyGbpReported": 8000,
+      "annualGbpReported": 416000,
+      "url": "https://salarysport.com/football/contracts-expiring-2027/"
+    },
+    "azalkmaar:woutergoes": {
+      "sourceName": "Wouter Goes",
+      "sourceClub": "AZ Alkmaar",
+      "reportedAge": 22,
+      "sourcePosition": "Centre-back",
+      "expiryMonthReported": "2030-06",
+      "weeklyGbpReported": 4600,
+      "annualGbpReported": 239200,
+      "url": "https://salarysport.com/football/contracts-expiring-2030/"
+    },
+    "benfica:andreasschjelderup": {
+      "sourceName": "Andreas Schjelderup",
+      "sourceClub": "Sport Lisboa e Benfica",
+      "reportedAge": 22,
+      "sourcePosition": "Winger",
+      "expiryMonthReported": "2028-06",
+      "weeklyGbpReported": 37000,
+      "annualGbpReported": 1924000,
+      "url": "https://salarysport.com/football/contracts-expiring-2028/"
+    },
+    "benfica:claudioecheverri": {
+      "sourceName": "Claudio Echeverri",
+      "sourceClub": "Sport Lisboa e Benfica",
+      "reportedAge": 20,
+      "sourcePosition": "Attacking midfielder",
+      "expiryMonthReported": "2028-06",
+      "weeklyGbpReported": 42000,
+      "annualGbpReported": 2184000,
+      "url": "https://salarysport.com/football/contracts-expiring-2028/"
+    },
+    "benfica:clementlenglet": {
+      "sourceName": "Clément Lenglet",
+      "sourceClub": "Sport Lisboa e Benfica",
+      "reportedAge": 31,
+      "sourcePosition": "Centre-back",
+      "expiryMonthReported": "2028-06",
+      "weeklyGbpReported": 26000,
+      "annualGbpReported": 1352000,
+      "url": "https://salarysport.com/football/contracts-expiring-2028/"
+    },
+    "benfica:enzobarrenechea": {
+      "sourceName": "Enzo Barrenechea",
+      "sourceClub": "Sport Lisboa e Benfica",
+      "reportedAge": 25,
+      "sourcePosition": "Defensive midfielder",
+      "expiryMonthReported": "2030-06",
+      "weeklyGbpReported": 35000,
+      "annualGbpReported": 1820000,
+      "url": "https://salarysport.com/football/contracts-expiring-2030/"
+    },
+    "benfica:gianlucaprestianni": {
+      "sourceName": "Gianluca Prestianni",
+      "sourceClub": "Sport Lisboa e Benfica",
+      "reportedAge": 20,
+      "sourcePosition": "Attacking midfielder",
+      "expiryMonthReported": "2029-06",
+      "weeklyGbpReported": 38000,
+      "annualGbpReported": 1976000,
+      "url": "https://salarysport.com/football/contracts-expiring-2029/"
+    },
+    "benfica:jakubkaminski": {
+      "sourceName": "Jakub Kamiński",
+      "sourceClub": "Sport Lisboa e Benfica",
+      "reportedAge": 24,
+      "sourcePosition": "Attacking midfielder",
+      "expiryMonthReported": "2031-06",
+      "weeklyGbpReported": 41000,
+      "annualGbpReported": 2132000,
+      "url": "https://salarysport.com/football/contracts-expiring-2031/"
+    },
+    "benfica:joaopalhinha": {
+      "sourceName": "João Palhinha",
+      "sourceClub": "Sport Lisboa e Benfica",
+      "reportedAge": 31,
+      "sourcePosition": "Defensive midfielder",
+      "expiryMonthReported": "2030-06",
+      "weeklyGbpReported": 199000,
+      "annualGbpReported": 10348000,
+      "url": "https://salarysport.com/football/contracts-expiring-2030/"
+    },
+    "benfica:leandrobarreiro": {
+      "sourceName": "Leandro Barreiro",
+      "sourceClub": "Sport Lisboa e Benfica",
+      "reportedAge": 26,
+      "sourcePosition": "Defensive midfielder",
+      "expiryMonthReported": "2029-06",
+      "weeklyGbpReported": 41000,
+      "annualGbpReported": 2132000,
+      "url": "https://salarysport.com/football/contracts-expiring-2029/"
+    },
+    "benfica:manusilva": {
+      "sourceName": "Manu Silva",
+      "sourceClub": "Sport Lisboa e Benfica",
+      "reportedAge": 25,
+      "sourcePosition": "Centre-back, defensive midfielder",
+      "expiryMonthReported": "2030-06",
+      "weeklyGbpReported": 23000,
+      "annualGbpReported": 1196000,
+      "url": "https://salarysport.com/football/contracts-expiring-2030/"
+    },
+    "benfica:rafasilva": {
+      "sourceName": "Rafa",
+      "sourceClub": "Sport Lisboa e Benfica",
+      "reportedAge": 33,
+      "sourcePosition": "Attacking midfielder, striker",
+      "expiryMonthReported": "2028-06",
+      "weeklyGbpReported": 42000,
+      "annualGbpReported": 2184000,
+      "url": "https://salarysport.com/football/contracts-expiring-2028/"
+    },
+    "benfica:samueldahl": {
+      "sourceName": "Samuel Dahl",
+      "sourceClub": "Sport Lisboa e Benfica",
+      "reportedAge": 23,
+      "sourcePosition": "Left-back, left midfielder",
+      "expiryMonthReported": "2029-06",
+      "weeklyGbpReported": 33000,
+      "annualGbpReported": 1716000,
+      "url": "https://salarysport.com/football/contracts-expiring-2029/"
+    },
+    "benfica:samuelsoares": {
+      "sourceName": "Samuel Soares",
+      "sourceClub": "Sport Lisboa e Benfica",
+      "reportedAge": 24,
+      "sourcePosition": "Goalkeeper",
+      "expiryMonthReported": "2028-06",
+      "weeklyGbpReported": 19000,
+      "annualGbpReported": 988000,
+      "url": "https://salarysport.com/football/contracts-expiring-2028/"
+    },
+    "benfica:tomasaraujo": {
+      "sourceName": "Tomás Araújo",
+      "sourceClub": "Sport Lisboa e Benfica",
+      "reportedAge": 24,
+      "sourcePosition": "Centre-back",
+      "expiryMonthReported": "2031-06",
+      "weeklyGbpReported": 30000,
+      "annualGbpReported": 1560000,
+      "url": "https://salarysport.com/football/contracts-expiring-2031/"
+    },
+    "braga:brightarreymbi": {
+      "sourceName": "Bright Arrey-Mbi",
+      "sourceClub": "SC Braga",
+      "reportedAge": 23,
+      "sourcePosition": "Centre-back",
+      "expiryMonthReported": "2029-06",
+      "weeklyGbpReported": 18000,
+      "annualGbpReported": 936000,
+      "url": "https://salarysport.com/football/contracts-expiring-2029/"
+    },
+    "braga:denishuseinbasic": {
+      "sourceName": "Denis Huseinbašić",
+      "sourceClub": "SC Braga",
+      "reportedAge": 25,
+      "sourcePosition": "Defensive midfielder, attacking midfielder",
+      "expiryMonthReported": "2031-06",
+      "weeklyGbpReported": 19000,
+      "annualGbpReported": 988000,
+      "url": "https://salarysport.com/football/contracts-expiring-2031/"
+    },
+    "braga:frannavarro": {
+      "sourceName": "Fran Navarro",
+      "sourceClub": "SC Braga",
+      "reportedAge": 28,
+      "sourcePosition": "Striker",
+      "expiryMonthReported": "2029-06",
+      "weeklyGbpReported": 15000,
+      "annualGbpReported": 780000,
+      "url": "https://salarysport.com/football/contracts-expiring-2029/"
+    },
+    "braga:gabrielsilva": {
+      "sourceName": "Gabriel Silva",
+      "sourceClub": "SC Braga",
+      "reportedAge": 24,
+      "sourcePosition": "Left winger, striker",
+      "expiryMonthReported": "2031-06",
+      "weeklyGbpReported": 9200,
+      "annualGbpReported": 478400,
+      "url": "https://salarysport.com/football/contracts-expiring-2031/"
+    },
+    "braga:gabrimartinez": {
+      "sourceName": "Gabri Martínez",
+      "sourceClub": "SC Braga",
+      "reportedAge": 23,
+      "sourcePosition": "Winger",
+      "expiryMonthReported": "2029-06",
+      "weeklyGbpReported": 12000,
+      "annualGbpReported": 624000,
+      "url": "https://salarysport.com/football/contracts-expiring-2029/"
+    },
+    "braga:gustaflagerbielke": {
+      "sourceName": "Gustaf Lagerbielke",
+      "sourceClub": "SC Braga",
+      "reportedAge": 26,
+      "sourcePosition": "Centre-back",
+      "expiryMonthReported": "2030-06",
+      "weeklyGbpReported": 15000,
+      "annualGbpReported": 780000,
+      "url": "https://salarysport.com/football/contracts-expiring-2030/"
+    },
+    "braga:jonaswind": {
+      "sourceName": "Jonas Wind",
+      "sourceClub": "SC Braga",
+      "reportedAge": 27,
+      "sourcePosition": "Attacking midfielder, striker",
+      "expiryMonthReported": "2029-06",
+      "weeklyGbpReported": 25000,
+      "annualGbpReported": 1300000,
+      "url": "https://salarysport.com/football/contracts-expiring-2029/"
+    },
+    "braga:victorgomez": {
+      "sourceName": "Víctor Gómez",
+      "sourceClub": "SC Braga",
+      "reportedAge": 26,
+      "sourcePosition": "Right-back, right midfielder",
+      "expiryMonthReported": "2030-06",
+      "weeklyGbpReported": 14000,
+      "annualGbpReported": 728000,
+      "url": "https://salarysport.com/football/contracts-expiring-2030/"
+    },
+    "exp:espn:332573": {
+      "sourceName": "Mika Mármol",
+      "sourceClub": "Feyenoord Rotterdam",
+      "reportedAge": 25,
+      "sourcePosition": "Centre-back",
+      "expiryMonthReported": "2030-06",
+      "weeklyGbpReported": 12000,
+      "annualGbpReported": 624000,
+      "url": "https://salarysport.com/football/contracts-expiring-2030/"
+    },
+    "exp:tm:101118": {
+      "sourceName": "Joel Robles",
+      "sourceClub": "Estoril Praia Futebol",
+      "reportedAge": 36,
+      "sourcePosition": "Goalkeeper",
+      "expiryMonthReported": "2027-06",
+      "weeklyGbpReported": 2500,
+      "annualGbpReported": 130000,
+      "url": "https://salarysport.com/football/contracts-expiring-2027/"
+    },
+    "exp:tm:112052": {
+      "sourceName": "Bruno Martins Indi",
+      "sourceClub": "Sparta Rotterdam",
+      "reportedAge": 34,
+      "sourcePosition": "Centre-back",
+      "expiryMonthReported": "2027-06",
+      "weeklyGbpReported": 3900,
+      "annualGbpReported": 202800,
+      "url": "https://salarysport.com/football/contracts-expiring-2027/"
+    },
+    "exp:tm:1154876": {
+      "sourceName": "Kasey Bos",
+      "sourceClub": "Excelsior Rotterdam",
+      "reportedAge": 22,
+      "sourcePosition": "Left-back",
+      "expiryMonthReported": "2029-06",
+      "weeklyGbpReported": 9900,
+      "annualGbpReported": 514800,
+      "url": "https://salarysport.com/football/contracts-expiring-2029/"
+    },
+    "exp:tm:1228661": {
+      "sourceName": "Gabriel Mec",
+      "sourceClub": "Futebol Clube do Porto",
+      "reportedAge": 18,
+      "sourcePosition": "Attacking midfielder",
+      "expiryMonthReported": "2031-06",
+      "weeklyGbpReported": 30000,
+      "annualGbpReported": 1560000,
+      "url": "https://salarysport.com/football/contracts-expiring-2031/"
+    },
+    "exp:tm:134999": {
+      "sourceName": "Jens Toornstra",
+      "sourceClub": "Sparta Rotterdam",
+      "reportedAge": 37,
+      "sourcePosition": "Attacking midfielder",
+      "expiryMonthReported": "2027-06",
+      "weeklyGbpReported": 3900,
+      "annualGbpReported": 202800,
+      "url": "https://salarysport.com/football/contracts-expiring-2027/"
+    },
+    "exp:tm:167329": {
+      "sourceName": "Alassane Pléa",
+      "sourceClub": "PSV Eindhoven",
+      "reportedAge": 33,
+      "sourcePosition": "Attacking midfielder, striker",
+      "expiryMonthReported": "2028-06",
+      "weeklyGbpReported": 36000,
+      "annualGbpReported": 1872000,
+      "url": "https://salarysport.com/football/contracts-expiring-2028/"
+    },
+    "exp:tm:182581": {
+      "sourceName": "Tonny Vilhena",
+      "sourceClub": "Willem II",
+      "reportedAge": 31,
+      "sourcePosition": "Defensive midfielder, attacking midfielder",
+      "expiryMonthReported": "2027-06",
+      "weeklyGbpReported": 2100,
+      "annualGbpReported": 109200,
+      "url": "https://salarysport.com/football/contracts-expiring-2027/"
+    },
+    "exp:tm:198006": {
+      "sourceName": "Rafa Soares",
+      "sourceClub": "Club Football Estrela da Amadora",
+      "reportedAge": 31,
+      "sourcePosition": "Left-back",
+      "expiryMonthReported": "2028-06",
+      "weeklyGbpReported": 2700,
+      "annualGbpReported": 140400,
+      "url": "https://salarysport.com/football/contracts-expiring-2028/"
+    },
+    "exp:tm:215099": {
+      "sourceName": "Daley Sinkgraven",
+      "sourceClub": "Fortuna Sittard",
+      "reportedAge": 31,
+      "sourcePosition": "Left-back, attacking midfielder",
+      "expiryMonthReported": "2027-06",
+      "weeklyGbpReported": 3600,
+      "annualGbpReported": 187200,
+      "url": "https://salarysport.com/football/contracts-expiring-2027/"
+    },
+    "exp:tm:227039": {
+      "sourceName": "Younes Namli",
+      "sourceClub": "PEC Zwolle",
+      "reportedAge": 32,
+      "sourcePosition": "Attacking midfielder",
+      "expiryMonthReported": "2028-06",
+      "weeklyGbpReported": 3000,
+      "annualGbpReported": 156000,
+      "url": "https://salarysport.com/football/contracts-expiring-2028/"
+    },
+    "exp:tm:248658": {
+      "sourceName": "Vasilis Barkas",
+      "sourceClub": "FC Utrecht",
+      "reportedAge": 32,
+      "sourcePosition": "Goalkeeper",
+      "expiryMonthReported": "2028-06",
+      "weeklyGbpReported": 4000,
+      "annualGbpReported": 208000,
+      "url": "https://salarysport.com/football/contracts-expiring-2028/"
+    },
+    "exp:tm:258519": {
+      "sourceName": "Hidde ter Avest",
+      "sourceClub": "Willem II",
+      "reportedAge": 29,
+      "sourcePosition": "Centre-back",
+      "expiryMonthReported": "2027-06",
+      "weeklyGbpReported": 2200,
+      "annualGbpReported": 114400,
+      "url": "https://salarysport.com/football/contracts-expiring-2027/"
+    },
+    "exp:tm:263727": {
+      "sourceName": "Joan Jordán",
+      "sourceClub": "Club Football Estrela da Amadora",
+      "reportedAge": 32,
+      "sourcePosition": "Defensive midfielder",
+      "expiryMonthReported": "2028-06",
+      "weeklyGbpReported": 60000,
+      "annualGbpReported": 3120000,
+      "url": "https://salarysport.com/football/contracts-expiring-2028/"
+    },
+    "exp:tm:275303": {
+      "sourceName": "Hans Hateboer",
+      "sourceClub": "FC Groningen",
+      "reportedAge": 32,
+      "sourcePosition": "Right-back, right midfielder",
+      "expiryMonthReported": "2027-06",
+      "weeklyGbpReported": 4400,
+      "annualGbpReported": 228800,
+      "url": "https://salarysport.com/football/contracts-expiring-2027/"
+    },
+    "exp:tm:276853": {
+      "sourceName": "Andries Noppert",
+      "sourceClub": "sc Heerenveen",
+      "reportedAge": 32,
+      "sourcePosition": "Goalkeeper",
+      "expiryMonthReported": "2027-06",
+      "weeklyGbpReported": 3500,
+      "annualGbpReported": 182000,
+      "url": "https://salarysport.com/football/contracts-expiring-2027/"
+    },
+    "exp:tm:341272": {
+      "sourceName": "Alejandro Pozo",
+      "sourceClub": "ADO Den Haag",
+      "reportedAge": 27,
+      "sourcePosition": "Right-back, right winger",
+      "expiryMonthReported": "2028-06",
+      "weeklyGbpReported": 2600,
+      "annualGbpReported": 135200,
+      "url": "https://salarysport.com/football/contracts-expiring-2028/"
+    },
+    "exp:tm:347900": {
+      "sourceName": "Jerdy Schouten",
+      "sourceClub": "PSV Eindhoven",
+      "reportedAge": 29,
+      "sourcePosition": "Centre-back, defensive midfielder",
+      "expiryMonthReported": "2028-06",
+      "weeklyGbpReported": 17000,
+      "annualGbpReported": 884000,
+      "url": "https://salarysport.com/football/contracts-expiring-2028/"
+    },
+    "exp:tm:361065": {
+      "sourceName": "Mitchel Bakker",
+      "sourceClub": "N.E.C. Nijmegen",
+      "reportedAge": 26,
+      "sourcePosition": "Centre-back",
+      "expiryMonthReported": "2027-06",
+      "weeklyGbpReported": 3600,
+      "annualGbpReported": 187200,
+      "url": "https://salarysport.com/football/contracts-expiring-2027/"
+    },
+    "exp:tm:361070": {
+      "sourceName": "Ole Romeny",
+      "sourceClub": "Fortuna Sittard",
+      "reportedAge": 26,
+      "sourcePosition": "Attacking midfielder, striker",
+      "expiryMonthReported": "2028-06",
+      "weeklyGbpReported": 8800,
+      "annualGbpReported": 457600,
+      "url": "https://salarysport.com/football/contracts-expiring-2028/"
+    },
+    "exp:tm:369319": {
+      "sourceName": "Dylan Vente",
+      "sourceClub": "sc Heerenveen",
+      "reportedAge": 27,
+      "sourcePosition": "Striker",
+      "expiryMonthReported": "2029-06",
+      "weeklyGbpReported": 4600,
+      "annualGbpReported": 239200,
+      "url": "https://salarysport.com/football/contracts-expiring-2029/"
+    },
+    "exp:tm:400548": {
+      "sourceName": "Victor Jensen",
+      "sourceClub": "FC Utrecht",
+      "reportedAge": 26,
+      "sourcePosition": "Attacking midfielder",
+      "expiryMonthReported": "2027-06",
+      "weeklyGbpReported": 2000,
+      "annualGbpReported": 104000,
+      "url": "https://salarysport.com/football/contracts-expiring-2027/"
+    },
+    "exp:tm:411287": {
+      "sourceName": "Justin Hoogma",
+      "sourceClub": "Willem II",
+      "reportedAge": 28,
+      "sourcePosition": "Centre-back",
+      "expiryMonthReported": "2027-06",
+      "weeklyGbpReported": 1800,
+      "annualGbpReported": 93600,
+      "url": "https://salarysport.com/football/contracts-expiring-2027/"
+    },
+    "exp:tm:413118": {
+      "sourceName": "Sikou Niakaté",
+      "sourceClub": "SC Braga",
+      "reportedAge": 27,
+      "sourcePosition": "Centre-back",
+      "expiryMonthReported": "2030-06",
+      "weeklyGbpReported": 14000,
+      "annualGbpReported": 728000,
+      "url": "https://salarysport.com/football/contracts-expiring-2030/"
+    },
+    "exp:tm:428786": {
+      "sourceName": "Alan",
+      "sourceClub": "Vitória de Guimarães",
+      "reportedAge": 26,
+      "sourcePosition": "Attacking midfielder",
+      "expiryMonthReported": "2028-06",
+      "weeklyGbpReported": 5200,
+      "annualGbpReported": 270400,
+      "url": "https://salarysport.com/football/contracts-expiring-2028/"
+    },
+    "exp:tm:441216": {
+      "sourceName": "Thijs Oosting",
+      "sourceClub": "PEC Zwolle",
+      "reportedAge": 26,
+      "sourcePosition": "Attacking midfielder, striker",
+      "expiryMonthReported": "2029-06",
+      "weeklyGbpReported": 1600,
+      "annualGbpReported": 83200,
+      "url": "https://salarysport.com/football/contracts-expiring-2029/"
+    },
+    "exp:tm:487924": {
+      "sourceName": "Jan Žamburek",
+      "sourceClub": "ADO Den Haag",
+      "reportedAge": 25,
+      "sourcePosition": "Attacking midfielder",
+      "expiryMonthReported": "2029-06",
+      "weeklyGbpReported": 2200,
+      "annualGbpReported": 114400,
+      "url": "https://salarysport.com/football/contracts-expiring-2029/"
+    },
+    "exp:tm:548937": {
+      "sourceName": "Evan Rottier",
+      "sourceClub": "ADO Den Haag",
+      "reportedAge": 24,
+      "sourcePosition": "Attacking midfielder, striker",
+      "expiryMonthReported": "2027-06",
+      "weeklyGbpReported": 2300,
+      "annualGbpReported": 119600,
+      "url": "https://salarysport.com/football/contracts-expiring-2027/"
+    },
+    "exp:tm:551182": {
+      "sourceName": "Fran Vieites",
+      "sourceClub": "Marítimo",
+      "reportedAge": 27,
+      "sourcePosition": "Goalkeeper",
+      "expiryMonthReported": "2028-06",
+      "weeklyGbpReported": 3800,
+      "annualGbpReported": 197600,
+      "url": "https://salarysport.com/football/contracts-expiring-2028/"
+    },
+    "exp:tm:555074": {
+      "sourceName": "Oliwier Zych",
+      "sourceClub": "Vitória de Guimarães",
+      "reportedAge": 22,
+      "sourcePosition": "Goalkeeper",
+      "expiryMonthReported": "2027-06",
+      "weeklyGbpReported": 6800,
+      "annualGbpReported": 353600,
+      "url": "https://salarysport.com/football/contracts-expiring-2027/"
+    },
+    "exp:tm:557410": {
+      "sourceName": "Noah Ohio",
+      "sourceClub": "FC Utrecht",
+      "reportedAge": 23,
+      "sourcePosition": "Striker",
+      "expiryMonthReported": "2027-06",
+      "weeklyGbpReported": 4600,
+      "annualGbpReported": 239200,
+      "url": "https://salarysport.com/football/contracts-expiring-2027/"
+    },
+    "exp:tm:617267": {
+      "sourceName": "Henrique Araújo",
+      "sourceClub": "Casa Pia Atlético Clube",
+      "reportedAge": 24,
+      "sourcePosition": "Striker",
+      "expiryMonthReported": "2029-06",
+      "weeklyGbpReported": 5700,
+      "annualGbpReported": 296400,
+      "url": "https://salarysport.com/football/contracts-expiring-2029/"
+    },
+    "exp:tm:631704": {
+      "sourceName": "Alassana Jatta",
+      "sourceClub": "Casa Pia Atlético Clube",
+      "reportedAge": 27,
+      "sourcePosition": "Striker",
+      "expiryMonthReported": "2030-06",
+      "weeklyGbpReported": 4500,
+      "annualGbpReported": 234000,
+      "url": "https://salarysport.com/football/contracts-expiring-2030/"
+    },
+    "exp:tm:659521": {
+      "sourceName": "Edouard Michut",
+      "sourceClub": "Fortuna Sittard",
+      "reportedAge": 23,
+      "sourcePosition": "Defensive midfielder",
+      "expiryMonthReported": "2027-06",
+      "weeklyGbpReported": 3700,
+      "annualGbpReported": 192400,
+      "url": "https://salarysport.com/football/contracts-expiring-2027/"
+    },
+    "exp:tm:667965": {
+      "sourceName": "Oussama Targhalline",
+      "sourceClub": "Feyenoord Rotterdam",
+      "reportedAge": 24,
+      "sourcePosition": "Defensive midfielder",
+      "expiryMonthReported": "2028-06",
+      "weeklyGbpReported": 10000,
+      "annualGbpReported": 520000,
+      "url": "https://salarysport.com/football/contracts-expiring-2028/"
+    },
+    "exp:tm:695454": {
+      "sourceName": "Chiquinho",
+      "sourceClub": "Futebol Clube de Alverca",
+      "reportedAge": 26,
+      "sourcePosition": "Winger",
+      "expiryMonthReported": "2028-06",
+      "weeklyGbpReported": 6800,
+      "annualGbpReported": 353600,
+      "url": "https://salarysport.com/football/contracts-expiring-2028/"
+    },
+    "exp:tm:711517": {
+      "sourceName": "Kevin Paredes",
+      "sourceClub": "FC Utrecht",
+      "reportedAge": 23,
+      "sourcePosition": "Left-back, winger",
+      "expiryMonthReported": "2027-06",
+      "weeklyGbpReported": 3700,
+      "annualGbpReported": 192400,
+      "url": "https://salarysport.com/football/contracts-expiring-2027/"
+    },
+    "exp:tm:718577": {
+      "sourceName": "Álvaro",
+      "sourceClub": "Moreirense",
+      "reportedAge": 24,
+      "sourcePosition": "Left-back",
+      "expiryMonthReported": "2028-06",
+      "weeklyGbpReported": 1700,
+      "annualGbpReported": 88400,
+      "url": "https://salarysport.com/football/contracts-expiring-2028/"
+    },
+    "exp:tm:719209": {
+      "sourceName": "Thijmen Blokzijl",
+      "sourceClub": "FC Groningen",
+      "reportedAge": 21,
+      "sourcePosition": "Centre-back, defensive midfielder",
+      "expiryMonthReported": "2028-06",
+      "weeklyGbpReported": 3700,
+      "annualGbpReported": 192400,
+      "url": "https://salarysport.com/football/contracts-expiring-2028/"
+    },
+    "exp:tm:743597": {
+      "sourceName": "Matheus França",
+      "sourceClub": "Futebol Clube de Alverca",
+      "reportedAge": 22,
+      "sourcePosition": "Attacking midfielder",
+      "expiryMonthReported": "2028-06",
+      "weeklyGbpReported": 24000,
+      "annualGbpReported": 1248000,
+      "url": "https://salarysport.com/football/contracts-expiring-2028/"
+    },
+    "exp:tm:79045": {
+      "sourceName": "Jeroen Zoet",
+      "sourceClub": "AZ Alkmaar",
+      "reportedAge": 35,
+      "sourcePosition": "Goalkeeper",
+      "expiryMonthReported": "2027-06",
+      "weeklyGbpReported": 5200,
+      "annualGbpReported": 270400,
+      "url": "https://salarysport.com/football/contracts-expiring-2027/"
+    },
+    "exp:tm:825835": {
+      "sourceName": "Pedro Santos",
+      "sourceClub": "Famalicão",
+      "reportedAge": 23,
+      "sourcePosition": "Attacking midfielder",
+      "expiryMonthReported": "2028-06",
+      "weeklyGbpReported": 1700,
+      "annualGbpReported": 88400,
+      "url": "https://salarysport.com/football/contracts-expiring-2028/"
+    },
+    "exp:tm:897481": {
+      "sourceName": "Eric da Silva Moreira",
+      "sourceClub": "Excelsior Rotterdam",
+      "reportedAge": 20,
+      "sourcePosition": "Right-back, right winger",
+      "expiryMonthReported": "2028-06",
+      "weeklyGbpReported": 18000,
+      "annualGbpReported": 936000,
+      "url": "https://salarysport.com/football/contracts-expiring-2028/"
+    },
+    "exp:tm:921533": {
+      "sourceName": "Dominik Prpić",
+      "sourceClub": "Futebol Clube do Porto",
+      "reportedAge": 22,
+      "sourcePosition": "Centre-back",
+      "expiryMonthReported": "2030-06",
+      "weeklyGbpReported": 22000,
+      "annualGbpReported": 1144000,
+      "url": "https://salarysport.com/football/contracts-expiring-2030/"
+    },
+    "exp:tm:92947": {
+      "sourceName": "Sergi Gómez",
+      "sourceClub": "Futebol Clube de Alverca",
+      "reportedAge": 34,
+      "sourcePosition": "Centre-back",
+      "expiryMonthReported": "2027-06",
+      "weeklyGbpReported": 2000,
+      "annualGbpReported": 104000,
+      "url": "https://salarysport.com/football/contracts-expiring-2027/"
+    },
+    "exp:tm:971663": {
+      "sourceName": "Jeremy",
+      "sourceClub": "Club Football Estrela da Amadora",
+      "reportedAge": 21,
+      "sourcePosition": "Attacking midfielder, striker",
+      "expiryMonthReported": "2031-06",
+      "weeklyGbpReported": 25000,
+      "annualGbpReported": 1300000,
+      "url": "https://salarysport.com/football/contracts-expiring-2031/"
+    },
+    "fcporto:alanvarela": {
+      "sourceName": "Alan Varela",
+      "sourceClub": "Futebol Clube do Porto",
+      "reportedAge": 25,
+      "sourcePosition": "Defensive midfielder",
+      "expiryMonthReported": "2030-06",
+      "weeklyGbpReported": 36000,
+      "annualGbpReported": 1872000,
+      "url": "https://salarysport.com/football/contracts-expiring-2030/"
+    },
+    "fcporto:borjasainz": {
+      "sourceName": "Borja Sainz",
+      "sourceClub": "Futebol Clube do Porto",
+      "reportedAge": 25,
+      "sourcePosition": "Left winger",
+      "expiryMonthReported": "2030-06",
+      "weeklyGbpReported": 36000,
+      "annualGbpReported": 1872000,
+      "url": "https://salarysport.com/football/contracts-expiring-2030/"
+    },
+    "fcporto:jakubkiwior": {
+      "sourceName": "Jakub Kiwior",
+      "sourceClub": "Futebol Clube do Porto",
+      "reportedAge": 26,
+      "sourcePosition": "Centre-back, defensive midfielder",
+      "expiryMonthReported": "2030-06",
+      "weeklyGbpReported": 48000,
+      "annualGbpReported": 2496000,
+      "url": "https://salarysport.com/football/contracts-expiring-2030/"
+    },
+    "fcporto:janbednarek": {
+      "sourceName": "Jan Bednarek",
+      "sourceClub": "Futebol Clube do Porto",
+      "reportedAge": 30,
+      "sourcePosition": "Centre-back",
+      "expiryMonthReported": "2029-09",
+      "weeklyGbpReported": 41000,
+      "annualGbpReported": 2132000,
+      "url": "https://salarysport.com/football/contracts-expiring-2029/"
+    },
+    "fcporto:martimfernandes": {
+      "sourceName": "Martim Fernandes",
+      "sourceClub": "Futebol Clube do Porto",
+      "reportedAge": 20,
+      "sourcePosition": "Full-back",
+      "expiryMonthReported": "2030-06",
+      "weeklyGbpReported": 16000,
+      "annualGbpReported": 832000,
+      "url": "https://salarysport.com/football/contracts-expiring-2030/"
+    },
+    "fcporto:nehuenperez": {
+      "sourceName": "Nehuén Pérez",
+      "sourceClub": "Futebol Clube do Porto",
+      "reportedAge": 26,
+      "sourcePosition": "Centre-back",
+      "expiryMonthReported": "2029-06",
+      "weeklyGbpReported": 29000,
+      "annualGbpReported": 1508000,
+      "url": "https://salarysport.com/football/contracts-expiring-2029/"
+    },
+    "fcporto:oskarpietuszewski": {
+      "sourceName": "Oskar Pietuszewski",
+      "sourceClub": "Futebol Clube do Porto",
+      "reportedAge": 18,
+      "sourcePosition": "Winger",
+      "expiryMonthReported": "2031-06",
+      "weeklyGbpReported": 30000,
+      "annualGbpReported": 1560000,
+      "url": "https://salarysport.com/football/contracts-expiring-2031/"
+    },
+    "fcporto:pablorosario": {
+      "sourceName": "Pablo Rosario",
+      "sourceClub": "Futebol Clube do Porto",
+      "reportedAge": 29,
+      "sourcePosition": "Centre-back, defensive midfielder",
+      "expiryMonthReported": "2029-06",
+      "weeklyGbpReported": 30000,
+      "annualGbpReported": 1560000,
+      "url": "https://salarysport.com/football/contracts-expiring-2029/"
+    },
+    "fcporto:santiagogimenez": {
+      "sourceName": "Santiago Giménez",
+      "sourceClub": "Futebol Clube do Porto",
+      "reportedAge": 25,
+      "sourcePosition": "Striker",
+      "expiryMonthReported": "2029-06",
+      "weeklyGbpReported": 74000,
+      "annualGbpReported": 3848000,
+      "url": "https://salarysport.com/football/contracts-expiring-2029/"
+    },
+    "fcporto:sekofofana": {
+      "sourceName": "Séko Fofana",
+      "sourceClub": "Futebol Clube do Porto",
+      "reportedAge": 31,
+      "sourcePosition": "Defensive midfielder",
+      "expiryMonthReported": "2029-06",
+      "weeklyGbpReported": 138000,
+      "annualGbpReported": 7176000,
+      "url": "https://salarysport.com/football/contracts-expiring-2029/"
+    },
+    "fcporto:souza": {
+      "sourceName": "Souza",
+      "sourceClub": "Futebol Clube do Porto",
+      "reportedAge": 20,
+      "sourcePosition": "Left-back",
+      "expiryMonthReported": "2031-06",
+      "weeklyGbpReported": 33000,
+      "annualGbpReported": 1716000,
+      "url": "https://salarysport.com/football/contracts-expiring-2031/"
+    },
+    "fcporto:victorfroholdt": {
+      "sourceName": "Victor Froholdt",
+      "sourceClub": "Futebol Clube do Porto",
+      "reportedAge": 20,
+      "sourcePosition": "Defensive midfielder, attacking midfielder",
+      "expiryMonthReported": "2030-06",
+      "weeklyGbpReported": 35000,
+      "annualGbpReported": 1820000,
+      "url": "https://salarysport.com/football/contracts-expiring-2030/"
+    },
+    "fcporto:williamgomes": {
+      "sourceName": "William Gomes",
+      "sourceClub": "Futebol Clube do Porto",
+      "reportedAge": 20,
+      "sourcePosition": "Winger",
+      "expiryMonthReported": "2031-06",
+      "weeklyGbpReported": 34000,
+      "annualGbpReported": 1768000,
+      "url": "https://salarysport.com/football/contracts-expiring-2031/"
+    },
+    "fcporto:zaidusanusi": {
+      "sourceName": "Zaidu Sanusi",
+      "sourceClub": "Futebol Clube do Porto",
+      "reportedAge": 29,
+      "sourcePosition": "Left-back, left midfielder",
+      "expiryMonthReported": "2027-06",
+      "weeklyGbpReported": 15000,
+      "annualGbpReported": 780000,
+      "url": "https://salarysport.com/football/contracts-expiring-2027/"
+    },
+    "fctwente:markopjaca": {
+      "sourceName": "Marko Pjaca",
+      "sourceClub": "FC Twente",
+      "reportedAge": 31,
+      "sourcePosition": "Attacking midfielder, striker",
+      "expiryMonthReported": "2027-06",
+      "weeklyGbpReported": 5100,
+      "annualGbpReported": 265200,
+      "url": "https://salarysport.com/football/contracts-expiring-2027/"
+    },
+    "feyenoordrotterdam:floriankastenmeier": {
+      "sourceName": "Florian Kastenmeier",
+      "sourceClub": "Feyenoord Rotterdam",
+      "reportedAge": 29,
+      "sourcePosition": "Goalkeeper",
+      "expiryMonthReported": "2027-06",
+      "weeklyGbpReported": 7100,
+      "annualGbpReported": 369200,
+      "url": "https://salarysport.com/football/contracts-expiring-2027/"
+    },
+    "feyenoordrotterdam:goncaloborges": {
+      "sourceName": "Gonçalo Borges",
+      "sourceClub": "Feyenoord Rotterdam",
+      "reportedAge": 25,
+      "sourcePosition": "Winger",
+      "expiryMonthReported": "2029-06",
+      "weeklyGbpReported": 18000,
+      "annualGbpReported": 936000,
+      "url": "https://salarysport.com/football/contracts-expiring-2029/"
+    },
+    "feyenoordrotterdam:jakubmoder": {
+      "sourceName": "Jakub Moder",
+      "sourceClub": "Feyenoord Rotterdam",
+      "reportedAge": 27,
+      "sourcePosition": "Defensive midfielder, attacking midfielder",
+      "expiryMonthReported": "2028-06",
+      "weeklyGbpReported": 17000,
+      "annualGbpReported": 884000,
+      "url": "https://salarysport.com/football/contracts-expiring-2028/"
+    },
+    "feyenoordrotterdam:javilopez": {
+      "sourceName": "Javi López",
+      "sourceClub": "Feyenoord Rotterdam",
+      "reportedAge": 24,
+      "sourcePosition": "Left-back",
+      "expiryMonthReported": "2030-06",
+      "weeklyGbpReported": 10000,
+      "annualGbpReported": 520000,
+      "url": "https://salarysport.com/football/contracts-expiring-2030/"
+    },
+    "feyenoordrotterdam:tjarkernst": {
+      "sourceName": "Tjark Ernst",
+      "sourceClub": "Feyenoord Rotterdam",
+      "reportedAge": 23,
+      "sourcePosition": "Goalkeeper",
+      "expiryMonthReported": "2030-06",
+      "weeklyGbpReported": 8000,
+      "annualGbpReported": 416000,
+      "url": "https://salarysport.com/football/contracts-expiring-2030/"
+    },
+    "necnijmegen:ahmetcankaplan": {
+      "sourceName": "Ahmetcan Kaplan",
+      "sourceClub": "N.E.C. Nijmegen",
+      "reportedAge": 23,
+      "sourcePosition": "Centre-back",
+      "expiryMonthReported": "2030-06",
+      "weeklyGbpReported": 9100,
+      "annualGbpReported": 473200,
+      "url": "https://salarysport.com/football/contracts-expiring-2030/"
+    },
+    "necnijmegen:almugerakabar": {
+      "sourceName": "Almugera Kabar",
+      "sourceClub": "N.E.C. Nijmegen",
+      "reportedAge": 20,
+      "sourcePosition": "Left-back",
+      "expiryMonthReported": "2028-06",
+      "weeklyGbpReported": 16000,
+      "annualGbpReported": 832000,
+      "url": "https://salarysport.com/football/contracts-expiring-2028/"
+    },
+    "necnijmegen:bramnuytinck": {
+      "sourceName": "Bram Nuytinck",
+      "sourceClub": "N.E.C. Nijmegen",
+      "reportedAge": 36,
+      "sourcePosition": "Centre-back",
+      "expiryMonthReported": "2027-06",
+      "weeklyGbpReported": 3500,
+      "annualGbpReported": 182000,
+      "url": "https://salarysport.com/football/contracts-expiring-2027/"
+    },
+    "necnijmegen:dennisgeiger": {
+      "sourceName": "Dennis Geiger",
+      "sourceClub": "N.E.C. Nijmegen",
+      "reportedAge": 28,
+      "sourcePosition": "Defensive midfielder",
+      "expiryMonthReported": "2028-06",
+      "weeklyGbpReported": 6400,
+      "annualGbpReported": 332800,
+      "url": "https://salarysport.com/football/contracts-expiring-2028/"
+    },
+    "necnijmegen:kajsierhuis": {
+      "sourceName": "Kaj Sierhuis",
+      "sourceClub": "N.E.C. Nijmegen",
+      "reportedAge": 28,
+      "sourcePosition": "Striker",
+      "expiryMonthReported": "2029-06",
+      "weeklyGbpReported": 4300,
+      "annualGbpReported": 223600,
+      "url": "https://salarysport.com/football/contracts-expiring-2029/"
+    },
+    "necnijmegen:philippesandler": {
+      "sourceName": "Philippe Sandler",
+      "sourceClub": "N.E.C. Nijmegen",
+      "reportedAge": 29,
+      "sourcePosition": "Centre-back, defensive midfielder",
+      "expiryMonthReported": "2029-06",
+      "weeklyGbpReported": 3400,
+      "annualGbpReported": 176800,
+      "url": "https://salarysport.com/football/contracts-expiring-2029/"
+    },
+    "psveindhoven:esmirbajraktarevic": {
+      "sourceName": "Esmir Bajraktarevic",
+      "sourceClub": "PSV Eindhoven",
+      "reportedAge": 21,
+      "sourcePosition": "Attacking midfielder",
+      "expiryMonthReported": "2029-06",
+      "weeklyGbpReported": 15000,
+      "annualGbpReported": 780000,
+      "url": "https://salarysport.com/football/contracts-expiring-2029/"
+    },
+    "psveindhoven:ivanperisic": {
+      "sourceName": "Ivan Perišic",
+      "sourceClub": "PSV Eindhoven",
+      "reportedAge": 37,
+      "sourcePosition": "Winger",
+      "expiryMonthReported": "2027-06",
+      "weeklyGbpReported": 29000,
+      "annualGbpReported": 1508000,
+      "url": "https://salarysport.com/football/contracts-expiring-2027/"
+    },
+    "psveindhoven:kiliannsildillia": {
+      "sourceName": "Kiliann Sildillia",
+      "sourceClub": "PSV Eindhoven",
+      "reportedAge": 24,
+      "sourcePosition": "Centre-back",
+      "expiryMonthReported": "2030-06",
+      "weeklyGbpReported": 17000,
+      "annualGbpReported": 884000,
+      "url": "https://salarysport.com/football/contracts-expiring-2030/"
+    },
+    "psveindhoven:matejkovar": {
+      "sourceName": "Matěj Kovář",
+      "sourceClub": "PSV Eindhoven",
+      "reportedAge": 26,
+      "sourcePosition": "Goalkeeper",
+      "expiryMonthReported": "2030-06",
+      "weeklyGbpReported": 12000,
+      "annualGbpReported": 624000,
+      "url": "https://salarysport.com/football/contracts-expiring-2030/"
+    },
+    "psveindhoven:ricardopepi": {
+      "sourceName": "Ricardo Pepi",
+      "sourceClub": "PSV Eindhoven",
+      "reportedAge": 23,
+      "sourcePosition": "Striker",
+      "expiryMonthReported": "2030-06",
+      "weeklyGbpReported": 17000,
+      "annualGbpReported": 884000,
+      "url": "https://salarysport.com/football/contracts-expiring-2030/"
+    },
+    "psveindhoven:ryanflamingo": {
+      "sourceName": "Ryan Flamingo",
+      "sourceClub": "PSV Eindhoven",
+      "reportedAge": 23,
+      "sourcePosition": "Centre-back, defensive midfielder",
+      "expiryMonthReported": "2029-06",
+      "weeklyGbpReported": 11000,
+      "annualGbpReported": 572000,
+      "url": "https://salarysport.com/football/contracts-expiring-2029/"
+    },
+    "psveindhoven:svenmijnans": {
+      "sourceName": "Sven Mijnans",
+      "sourceClub": "PSV Eindhoven",
+      "reportedAge": 26,
+      "sourcePosition": "Attacking midfielder",
+      "expiryMonthReported": "2031-06",
+      "weeklyGbpReported": 10000,
+      "annualGbpReported": 520000,
+      "url": "https://salarysport.com/football/contracts-expiring-2031/"
+    },
+    "sportingcp:eduardoquaresma": {
+      "sourceName": "Eduardo Quaresma",
+      "sourceClub": "Sporting Clube de Portugal",
+      "reportedAge": 24,
+      "sourcePosition": "Centre-back",
+      "expiryMonthReported": "2031-06",
+      "weeklyGbpReported": 27000,
+      "annualGbpReported": 1404000,
+      "url": "https://salarysport.com/football/contracts-expiring-2031/"
+    },
+    "sportingcp:fotisioannidis": {
+      "sourceName": "Fotis Ioannidis",
+      "sourceClub": "Sporting Clube de Portugal",
+      "reportedAge": 26,
+      "sourcePosition": "Striker",
+      "expiryMonthReported": "2030-06",
+      "weeklyGbpReported": 41000,
+      "annualGbpReported": 2132000,
+      "url": "https://salarysport.com/football/contracts-expiring-2030/"
+    },
+    "sportingcp:ibrahimaba": {
+      "sourceName": "Ibrahima Ba",
+      "sourceClub": "Sporting Clube de Portugal",
+      "reportedAge": 21,
+      "sourcePosition": "Centre-back",
+      "expiryMonthReported": "2031-06",
+      "weeklyGbpReported": 29000,
+      "annualGbpReported": 1508000,
+      "url": "https://salarysport.com/football/contracts-expiring-2031/"
+    },
+    "sportingcp:joaosimoes": {
+      "sourceName": "João Simões",
+      "sourceClub": "Sporting Clube de Portugal",
+      "reportedAge": 19,
+      "sourcePosition": "Defensive midfielder, attacking midfielder",
+      "expiryMonthReported": "2030-06",
+      "weeklyGbpReported": 11000,
+      "annualGbpReported": 572000,
+      "url": "https://salarysport.com/football/contracts-expiring-2030/"
+    },
+    "sportingcp:kaique": {
+      "sourceName": "Kaique",
+      "sourceClub": "Sporting Clube de Portugal",
+      "reportedAge": 23,
+      "sourcePosition": "Goalkeeper",
+      "expiryMonthReported": "2031-06",
+      "weeklyGbpReported": 17000,
+      "annualGbpReported": 884000,
+      "url": "https://salarysport.com/football/contracts-expiring-2031/"
+    },
+    "sportingcp:luisguilherme": {
+      "sourceName": "Luis Guilherme",
+      "sourceClub": "Sporting Clube de Portugal",
+      "reportedAge": 20,
+      "sourcePosition": "Attacking midfielder",
+      "expiryMonthReported": "2030-06",
+      "weeklyGbpReported": 29000,
+      "annualGbpReported": 1508000,
+      "url": "https://salarysport.com/football/contracts-expiring-2030/"
+    },
+    "sportingcp:ruisilva": {
+      "sourceName": "Rui Silva",
+      "sourceClub": "Sporting Clube de Portugal",
+      "reportedAge": 32,
+      "sourcePosition": "Goalkeeper",
+      "expiryMonthReported": "2028-06",
+      "weeklyGbpReported": 23000,
+      "annualGbpReported": 1196000,
+      "url": "https://salarysport.com/football/contracts-expiring-2028/"
+    },
+    "sportingcp:silasandersen": {
+      "sourceName": "Silas Andersen",
+      "sourceClub": "Sporting Clube de Portugal",
+      "reportedAge": 22,
+      "sourcePosition": "Defensive midfielder, central midfielder",
+      "expiryMonthReported": "2031-06",
+      "weeklyGbpReported": 23000,
+      "annualGbpReported": 1196000,
+      "url": "https://salarysport.com/football/contracts-expiring-2031/"
+    }
+  }
+}
