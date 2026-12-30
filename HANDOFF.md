@@ -1,6 +1,6 @@
 # Save Your Season — league expansion handoff
 
-**Status: A1–A3 complete and tested as an inactive draft. A4–A6 have not started. Do not merge into main or activate any new league/cohort without the owner's explicit approval.** No known broken checks in this checkpoint; the expansion is intentionally incomplete as a feature.
+**Status: A1–A3 complete and tested as an inactive draft. A4A is next; this checkpoint records the owner-reported A3 review and release requirements before A4A implementation. Do not merge into main or activate any new league/cohort without the owner's explicit approval.** No known broken checks in this checkpoint; the expansion is intentionally incomplete as a feature.
 
 Base: public main `053a519be60e89b77a1d9a4bcc71a01b00ee7e67` (December 30, 2026). Includes Claude's `d8ca62f` test repairs and the two subsequent documentation commits. The first shared branch commit consolidates the previous local A1–A3 checkpoints onto that actual Git history. Only this branch is being handed off; the public site is unchanged.
 
@@ -32,6 +32,14 @@ Base: public main `053a519be60e89b77a1d9a4bcc71a01b00ee7e67` (December 30, 2026)
 ## Half-done / known issues
 
 There is no partial coding task currently in progress. A3 is a reviewed **draft**, not release approval:
+
+### Owner-reported A3 release issues (2026-12-30)
+
+- **High-potential valuation calibration:** Cavan Sullivan's €6.25m draft is too low for 77 OVR / 89 POT. Audit similarly underpriced high-potential players across all three leagues against the existing transfer economy and comparable OVR/POT/age peers; retain observed dated prices separately from gameplay estimates. Propose and verify a correction before release, not an automatic price increase for every youth player.
+- **Published asset boundary:** Keep the entire `data/league-expansion/` staging directory out of the published GitHub Pages site. The repository may retain audited drafts on the expansion branch; eventual release should emit only approved runtime assets outside that directory. Add a deploy/exclusion check and confirm direct requests to staged paths return no draft files before approving publication. A public GitHub branch is still public; exclusion from Pages is not confidentiality.
+- Claude reviewed `cff247d`: according to the owner, all 30 checks passed, and browser testing found no change to current careers or saves. This is reported independent review, not a fresh browser rerun by Codex.
+
+### Other release gates
 - 1,078 identity groups remain withheld from rating; 287 limited-evidence ratings, 474 additional price holds, 20 loan-restricted rating drafts. 13 clubs lack two eligible GKs; 24 clubs fail at least one broad position-coverage floor. Do not fabricate cover or automatically admit held rows.
 - The eight new positional reviews, 35 proposed ratings and seven proposed potential ceilings still need release review; never overwrite the existing approved ratings/ceilings.
 - Echeverri's verified Benfica loan points to Manchester City ownership; preserve sale block, correct rights based on evidence and do not invent an exact loan expiry. Many other contract/ownership and loan statuses remain unresolved; single-source expiry month is not an exact day.
@@ -55,10 +63,16 @@ Then A4B: separately design/validate MLS currency, rights, contract/loan and ros
 
 ## Checks on this checkpoint (2026-12-30)
 
-All passed on this exact staged runtime/data tree based on latest main:
+All passed on the A1–A3 runtime/data tree based on main (unchanged by this handoff-only checkpoint). Claude’s additional 30-check/browser review is recorded above as reported by the owner:
 
 - `node tools/league-expansion/verify-portugal-a2a.cjs`, `verify-eredivisie-a2b.cjs`, `verify-mls-a2c.cjs`, `verify-a2d.cjs`, `verify-a3.cjs` (same tools directory).
 - A3 original-standings rebuild via `build-a3.cjs` into a temporary file: byte-identical; `verify-a3.cjs` with original source hashes also passed.
 - `node verify-league-expansion-a1.cjs --baseline <published d8ca62f checkout>`: all seven original career starts, v7 roundtrip, registry and disabled gate parity. Main's newer commits are docs-only.
 - `node verify-potential-model.mjs`, `node verify-player-development.mjs`, `node tools/phase2/verify-forward-review.cjs`, `node tools/phase2/verify-positional-review.cjs`, `node verify-transfer-replacement.mjs`, `node verify-career-fitness.mjs`, `node verify-live-squads.cjs`.
 - `git diff --cached --check`: passed. Staged credential/private-info audit: no matches for private keys, common API/provider tokens, JWTs, literal credential assignments, authorization strings, credential URLs, private paths/Library IDs or private-contact fields. Source URL domains/JSON field names reviewed; player identity data is from publicly listed sporting sources. No raw archives/checkpoint bundles included. Pattern checks are not a mathematical guarantee of absence of secrets.
+
+## Latest checkpoint — owner release issues
+
+- Changed: `HANDOFF.md` only; no implementation or catalogue changes.
+- Checks: `git diff --cached --check`, staged confidentiality scan; previous A1–A3 verification still applicable.
+- Exact next step: implement A4A as described above, with the high-potential price audit and publication exclusion as explicit release gates.
