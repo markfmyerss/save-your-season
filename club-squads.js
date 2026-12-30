@@ -4,7 +4,7 @@ let inspectedClub=null;
 function otherSquadClubs(){
   return [...new Set([...standings.keys(),...Object.keys(careerRosters),...Object.keys(leagueRosters),
     ...Object.keys(secondTierRosters),...Object.keys(boundaryRosters),...careerWorldMembership.keys(),...historicalPromotionClubs,...Object.keys(europeanClubData),...europeanClubs.keys(),
-    ...Object.keys(transferMarketState.externalRosters)].map(marketCanonicalClub))]
+    ...careerMarketLeagueCatalog.clubs(),...Object.keys(transferMarketState.externalRosters)].map(marketCanonicalClub))]
     .filter(club=>club!==managedClub&&marketCpuRoster(club).length)
     .sort((a,b)=>a.localeCompare(b,"en-GB"));
 }

@@ -353,10 +353,11 @@ function returnWindowLoans(window,year=seasonYear) {
   renderMarket();
 }
 
-// Include evidence-backed external European destinations when the P2 preview
-// is active; anonymous domestic cup cover is not an outgoing market destination.
+// Include the pinned, audited additional market clubs as well as existing
+// evidence-backed external European destinations. Anonymous domestic cup cover
+// is not an outgoing market destination.
 function p2OutgoingClubs(){
-  return p2ExternalEnabled?[...p2ExternalClubIndex].filter(([,rows])=>rows.some(row=>row.kind==="european")).map(([club])=>club):[];
+  return p2ExternalEnabled?[...new Set([...careerMarketLeagueCatalog.clubs(),...[...p2ExternalClubIndex].filter(([,rows])=>rows.some(row=>row.kind==="european")).map(([club])=>club)])]:[];
 }
 
 function updateOutgoingDestinations() {

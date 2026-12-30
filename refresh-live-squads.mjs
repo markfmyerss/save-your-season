@@ -4,7 +4,7 @@ import {gunzipSync} from "node:zlib";
 const read=f=>readFile(new URL(f,import.meta.url),"utf8");
 const vm=Object.create(null);vm.europeanScouting=[];vm.normalize=s=>String(s??"").normalize("NFD").replace(/\p{M}/gu,"").toLowerCase();
 const base=await Promise.all(["p2-opening-data.js","p2-external-data.js","live-squad-model.js","live-squad-data.js","league-world.js","market-values.js","transfer-history.js","club-branding.js","second-tier-data.js","scouting/la-liga.js","scouting/bundesliga.js","scouting/serie-a.js","scouting/ligue-1.js"].map(read));
-const api=runInNewContext(base.join("\n")+"\n({p2OpeningData,p2ExternalData,liveSquadModel,liveSquadData,worldCanonicalClub,marketCsvRows,moveClub,valuationKey,clubCrestUrls,secondTierLeagueData,secondTierClubBranding,europeanScouting})",vm);
+const api=runInNewContext(base.join("\n")+"\n({p2OpeningData,p2ExternalData,liveSquadModel,liveSquadData,worldCanonicalClub,leagueDefinition,worldActiveLeagues,marketCsvRows,moveClub,valuationKey,clubCrestUrls,secondTierLeagueData,secondTierClubBranding,europeanScouting})",vm);
 const {p2OpeningData:primary,p2ExternalData:external,liveSquadData:ledger,liveSquadModel:model,worldCanonicalClub:canon,moveClub,marketCsvRows,valuationKey}=api;
 const archiveURL="https://pub-e682421888d945d684bcae8890b0ec20.r2.dev/data/transfers.csv.gz";
 const typedURL="https://raw.githubusercontent.com/oladeeayo/pl-catalogue/main/data/2026-27/transfers.csv";
@@ -24,9 +24,9 @@ const knownClubs=new Map();
 for(const c of [...primaryClubs,...Object.keys(external.clubs).map(canon),"Free agents"]){const k=moveClub(c);if(knownClubs.has(k)&&knownClubs.get(k)!==c)knownClubs.set(k,null);else knownClubs.set(k,c);}
 const resolve=c=>knownClubs.get(moveClub(c))??null;
 const espn=new Map();
-for(const [club,url] of Object.entries(api.clubCrestUrls))espn.set(canon(club),["eng.1",/\/(\d+)\.png$/.exec(url)?.[1]]);
-for(const [id,data] of Object.entries(api.secondTierLeagueData))for(const [club] of data.table)espn.set(canon(club),[id==="championship"?"eng.2":"esp.2",api.secondTierClubBranding[club]?.[3]]);
-for(const l of api.europeanScouting)for(const c of l.clubs)espn.set(canon(c.name),[({"la-liga":"esp.1","serie-a":"ita.1","bundesliga":"ger.1","ligue-1":"fra.1"})[l.key],c.crestId]);
+for(const [club,url] of Object.entries(api.clubCrestUrls))espn.set(canon(club),[api.leagueDefinition("premier-league").espnCode,/\/(\d+)\.png$/.exec(url)?.[1]]);
+for(const [id,data] of Object.entries(api.secondTierLeagueData))for(const [club] of data.table)espn.set(canon(club),[api.leagueDefinition(id).espnCode,api.secondTierClubBranding[club]?.[3]]);
+for(const l of api.europeanScouting)for(const c of l.clubs)espn.set(canon(c.name),[api.leagueDefinition(l.key)?.espnCode,c.crestId]);
 const rosterCache=new Map();
 async function roster(club){
  if(!rosterCache.has(club))rosterCache.set(club,(async()=>{const [league,id]=espn.get(club)??[];if(!league||!id)return null;const url="https://site.api.espn.com/apis/site/v2/sports/soccer/"+league+"/teams/"+id+"/roster?season=2026";try{const d=JSON.parse(await get("roster-"+id+".json",url));if(String(d.team?.id)!==String(id)||!Array.isArray(d.athletes)||d.athletes.length<11)return null;return {url,players:d.athletes};}catch(e){console.warn("Roster unavailable",club,e.message);return null;}})());
@@ -91,4 +91,4 @@ for(const item of review)console.log("LIVE_SQUAD_REVIEW "+JSON.stringify(item));
 // Existing events must be retained byte-for-byte, including when an upstream feed drops a row.
 await writeFile("live-squad-review.json",JSON.stringify({date:now,primaryClubCount:primaryClubs.size,checkedRosters,datedCandidates:candidates.length,review},null,2)+"\n");
 if(JSON.stringify(events)!==JSON.stringify(ledger.events))await writeFile("live-squad-data.js","// Append-only confirmed transfer ledger. A save embeds only its effective prefix.\nconst liveSquadData="+JSON.stringify({schema:1,events})+";\n");
-console.log( "Covered "+primaryClubs.size+" clubs across seven leagues ("+checkedRosters+" roster responses); "+candidates.length+" dated candidates, "+review.length+" held, "+events.length+" confirmed cumulative.");
+console.log( "Covered "+primaryClubs.size+" clubs across "+api.worldActiveLeagues.length+" leagues ("+checkedRosters+" roster responses); "+candidates.length+" dated candidates, "+review.length+" held, "+events.length+" confirmed cumulative.");

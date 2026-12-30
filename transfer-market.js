@@ -1,4 +1,11 @@
-if(p2ExternalEnabled)document.querySelector("#market-opening-note").textContent="Recruitment uses reviewed senior-player records. Coverage outside the seven playable leagues is limited; match-only players cannot be signed.";
+// Scoped by the selected catalogue, not the global league registry. In A1
+// every published profile has empty additional membership; no new players or
+// league filters become available merely because a league is registered.
+const careerMarketLeagueCatalog=createMarketOpeningCatalog(p2OpeningEnabled?p2OpeningProfile.additionalMarketClubs:{},careerLeagueCatalog);
+for(const club of careerMarketLeagueCatalog.clubs())if(!p2ExternalClubIndex.has(club))throw Error("Missing audited market roster: "+club);
+const additionalMarketLeagueNames=careerMarketLeagueCatalog.leagueIds().map(id=>leagueDefinition(id).name);
+const additionalMarketClubLeague=club=>careerMarketLeagueCatalog.leagueFor(club)?.name;
+if(p2ExternalEnabled)document.querySelector("#market-opening-note").textContent="Recruitment uses reviewed senior-player records. Coverage outside the "+worldPlayableLeagues.length+" playable leagues is limited; match-only players cannot be signed.";
 else document.querySelector("#market-appearance-week").textContent = typeof marketAppearanceWeek === "number" ? marketAppearanceWeek : 12;
 const inactiveYouthKeys = new Set(inactiveMarketU21s.map(entry => JSON.stringify(entry)));
 const premierLeagueName = "Premier League";
@@ -40,7 +47,7 @@ function matchesMarketPosition(player, filter) {
 }
 
 const legacyOpeningMarket=[...premierMarketPlayers,...promotedMarketPlayers];
-const marketPlayers = p2OpeningEnabled?[...p2PrimaryMarketPlayers(c=>worldClubLeagueName(c)??careerLeagueCatalog.leagueFor(c)?.name??"Other clubs"),...p2ExternalMarketPlayers()].filter(p=>!replacedByLoanReturn(p)):legacyOpeningMarket;
+const marketPlayers = p2OpeningEnabled?[...p2PrimaryMarketPlayers(c=>worldClubLeagueName(c)??careerLeagueCatalog.leagueFor(c)?.name??additionalMarketClubLeague(c)??"Other clubs"),...p2ExternalMarketPlayers(additionalMarketClubLeague)].filter(p=>!replacedByLoanReturn(p)):legacyOpeningMarket;
 const marketQuery = document.querySelector("#market-query");
 const marketClub = document.querySelector("#market-club");
 const marketLeague = document.querySelector("#market-league");
@@ -475,7 +482,7 @@ function loadScoutingData() {
       if(careerWriteInFlight)await careerWriteInFlight;
       if(!careerSaveFailed)await storeSeason();
     }
-    populateLeagueMenu([["", "All leagues"], ...[...new Set([...domesticLeagues, freeAgentClub.name, ...europeanScouting.map(entry => entry.league), ...(p2ExternalEnabled?["Other clubs"]:[]), ...returnedMarketPlayers.map(player => player.league), ...marketPlayers.filter(p=>p.cpuOrigin).map(p=>p.league), ...transferMarketState.cpuMoves.map(m=>marketClubLeague(m.to))])]
+    populateLeagueMenu([["", "All leagues"], ...[...new Set([...domesticLeagues, ...additionalMarketLeagueNames, freeAgentClub.name, ...europeanScouting.map(entry => entry.league), ...(p2ExternalEnabled?["Other clubs"]:[]), ...returnedMarketPlayers.map(player => player.league), ...marketPlayers.filter(p=>p.cpuOrigin).map(p=>p.league), ...transferMarketState.cpuMoves.map(m=>marketClubLeague(m.to))])]
       .filter(league => league !== "Primera Federación (untracked)")
       .map(league => [league, league])]);
     populatePositionMenu([["", "All positions"], ...Object.entries(positions),
@@ -493,6 +500,7 @@ function renderMarketClubFilter() {
   const allClubs = [
     ...[...new Set([...Object.keys(leagueRosters), ...Object.keys(careerRosters), ...Object.keys(secondTierRosters), ...Object.keys(boundaryRosters), ...historicalPromotionClubs])].map(club => [club, marketClubLeague(club)]),
     ...[...europeanClubs].filter(([club]) => !Object.hasOwn(careerRosters, club)).map(([club, record]) => [club, worldClubLeagueName(club)??record.league]),
+    ...careerMarketLeagueCatalog.clubs().map(club=>[club,marketClubLeague(club)]),
     ...transferMarketState.cpuMoves.map(move=>[marketCanonicalClub(move.to),marketClubLeague(move.to)]),
     ...marketPlayers.filter(player => player.league === "Other clubs"||player.cpuOrigin).map(player => {const club=currentMarketClub(player);return [club,marketClubLeague(club)];}),
     [freeAgentClub.name, freeAgentClub.name],

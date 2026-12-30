@@ -248,7 +248,7 @@ function marketClubLeague(club){
   if(current)return current.name;
   if(worldBoundaryCandidates.includes(club)||worldReserveClub(club)&&careerWorld.year>2026)return "Primera Federación (untracked)";
   if(Object.hasOwn(leagueRosters,club))return premierLeagueName;
-  return careerLeagueCatalog.leagueFor(club)?.name??marketArchiveClubs.get(club)?.league??"Other clubs";
+  return careerLeagueCatalog.leagueFor(club)?.name??additionalMarketClubLeague(club)??marketArchiveClubs.get(club)?.league??"Other clubs";
 }
 function marketExternalRoster(club,create=false){
   club=marketCanonicalClub(club);

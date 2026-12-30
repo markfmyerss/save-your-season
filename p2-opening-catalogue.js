@@ -555,10 +555,31 @@ const p2PositionReview=new Map([
  ["caosasuna:sergioherrera",["GK",76,78]], // Sergio Herrera
  ["westhamunited:madshermansen",["GK",76,78]], // Mads Hermansen
 ]);
-const p2ExternalEnabled=restoredSeason?[p2ExternalData.version,p2ForwardReviewVersion,p2PositionReviewVersion].includes(p2PriorVersion):canStartCareer&&p2RequestedOpening!=="p2e1"&&p2RequestedOpening!=="legacy";
-const p2PositionReviewEnabled=p2ExternalEnabled&&(restoredSeason?p2PriorVersion===p2PositionReviewVersion:true);
-const p2ForwardReviewEnabled=p2ExternalEnabled&&(restoredSeason?[p2ForwardReviewVersion,p2PositionReviewVersion].includes(p2PriorVersion):true);
-const p2OpeningVersion=p2ExternalEnabled?(p2PositionReviewEnabled?p2PositionReviewVersion:p2ForwardReviewEnabled?p2ForwardReviewVersion:p2ExternalData.version):p2OpeningData.version;
+// Each published version pins its own data sources, rating reviews, live-event
+// eligibility and additional market membership. Extend with a new profile;
+// never overwrite a prior version or silently opt a restored career into it.
+function makeP2CatalogueProfile({version,external=false,forwards=false,positional=false,liveSquads=false,
+ primaryData=p2OpeningData,externalData=p2ExternalData,additionalMarketClubs={}}){
+ if(!external&&Object.keys(additionalMarketClubs).length)throw Error("Market expansion needs an external catalogue");
+ const scope=Object.freeze(Object.fromEntries(Object.entries(additionalMarketClubs).map(([id,clubs])=>[id,Object.freeze(clubs.slice())])));
+ return Object.freeze({version,external,forwards,positional,liveSquads,primaryData,externalData,additionalMarketClubs:scope});
+}
+const p2CatalogueProfiles=Object.freeze(Object.fromEntries([
+ makeP2CatalogueProfile({version:p2OpeningData.version}),
+ makeP2CatalogueProfile({version:p2ExternalData.version,external:true}),
+ makeP2CatalogueProfile({version:p2ForwardReviewVersion,external:true,forwards:true}),
+ makeP2CatalogueProfile({version:p2PositionReviewVersion,external:true,forwards:true,positional:true,liveSquads:true}),
+].map(profile=>[profile.version,profile])));
+const p2DefaultOpeningVersion=p2PositionReviewVersion; // Unchanged until an audited release.
+const p2KnownPrior=typeof p2PriorVersion==="string"&&Object.hasOwn(p2CatalogueProfiles,p2PriorVersion);
+const p2OpeningVersion=restoredSeason?(p2KnownPrior?p2PriorVersion:p2OpeningData.version):
+ canStartCareer&&p2RequestedOpening!=="p2e1"&&p2RequestedOpening!=="legacy"?p2DefaultOpeningVersion:p2OpeningData.version;
+const p2OpeningProfile=p2CatalogueProfiles[p2OpeningVersion];
+const p2OpeningEnabled=restoredSeason?p2KnownPrior:canStartCareer&&p2RequestedOpening!=="legacy";
+if(restoredSeason?.opening?.p2OpeningCatalogue&&!p2OpeningEnabled)throw Error("This save needs its original opening catalogue version");
+const p2ExternalEnabled=p2OpeningEnabled&&p2OpeningProfile.external;
+const p2PositionReviewEnabled=p2OpeningEnabled&&p2OpeningProfile.positional;
+const p2ForwardReviewEnabled=p2OpeningEnabled&&p2OpeningProfile.forwards;
 function p2HasEditorialReview(key){
  return (p2ForwardReviewEnabled&&p2ForwardReview.has(key))||(p2PositionReviewEnabled&&p2PositionReview.has(key));
 }
@@ -573,16 +594,14 @@ function p2ReviewedOverall(key,position,overall){
  if(position!=="FWD"||overall!==expected)throw Error("Forward review does not match frozen identity/rating: "+key);
  return revised;
 }
-const p2OpeningEnabled=restoredSeason?p2PriorVersion===p2OpeningVersion:canStartCareer&&(p2ExternalEnabled||p2RequestedOpening==="p2e1");
-if(restoredSeason?.opening?.p2OpeningCatalogue&&!p2OpeningEnabled)throw Error("This save needs its original opening catalogue version");
-// Use the same coherent date as calendar.js (all seven fixture feeds).
+// Use the same coherent date as calendar.js (all active world fixture feeds).
 // Old saves without the embedded prefix intentionally stay on their original catalogue.
 const liveSquadStartDate=typeof liveSquadData==="undefined"?null:restoredSeason?null:coherentLiveStart(
  new Intl.DateTimeFormat("en-CA",{timeZone:careerLeagueCatalog.leagueFor(managedClub)?.timeZone??"Europe/London",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date()),
  [{fixtures:leagueFixtures},laLigaData,...Object.values(continentalLeagueData),...Object.values(secondTierLeagueData)]);
-const liveSquadEvents=p2PositionReviewEnabled&&typeof liveSquadData!=="undefined"?(restoredSeason?
+const liveSquadEvents=p2OpeningEnabled&&p2OpeningProfile.liveSquads&&typeof liveSquadData!=="undefined"?(restoredSeason?
  (restoredSeason.opening.liveSquadEvents??[]):liveSquadData.events.filter(e=>e.effective<=liveSquadStartDate)):[];
-const liveSquadProjection=liveSquadEvents.length?liveSquadModel.project(p2OpeningData,p2ExternalData,liveSquadEvents,worldCanonicalClub):null;
+const liveSquadProjection=liveSquadEvents.length?liveSquadModel.project(p2OpeningProfile.primaryData,p2OpeningProfile.externalData,liveSquadEvents,worldCanonicalClub):null;
 const liveSquadMovedOutside=new Map();
 function liveSquadEdit(player){return liveSquadProjection?.edits.get(player?.p2OpeningKey??player?.p2ExternalKey)??null;}
 function liveSquadBudgetDelta(club){return (liveSquadProjection?.fees.get(worldCanonicalClub(club))??0)*poundsPerEuro/1e6;}
@@ -599,12 +618,12 @@ function p2RegisterEntry(club,row,denied=false){
  for(const n of [name,...aliases])p2IndexName(n,e);
  return e;
 }
-for(const [club,rows] of (liveSquadProjection?[...liveSquadProjection.clubs].map(([club,players])=>[club,players.map(p=>p.row)]):Object.entries(p2OpeningData.clubs))){
+for(const [club,rows] of (liveSquadProjection?[...liveSquadProjection.clubs].map(([club,players])=>[club,players.map(p=>p.row)]):Object.entries(p2OpeningProfile.primaryData.clubs))){
  const entries=rows.map(r=>p2RegisterEntry(club,r));if(entries.length<11||entries.filter(e=>e.position==="GK").length<2)throw Error("Incomplete P2 club "+club);
  p2ClubIndex.set(worldCanonicalClub(club),entries);
 }
 if(liveSquadProjection)for(const [club,players] of liveSquadProjection.outside)liveSquadMovedOutside.set(club,players.map(p=>p2RegisterEntry(club,p.row)));
-for(const [club,...row] of p2OpeningData.denied)p2RegisterEntry(club,row,true);
+for(const [club,...row] of p2OpeningProfile.primaryData.denied)p2RegisterEntry(club,row,true);
 function p2HasPrimaryClub(club){return p2OpeningEnabled&&p2ClubIndex.has(worldCanonicalClub(club));}
 function p2OpeningPlayer(e){
  return {id:e.tm?"tm-"+e.tm:"p2-"+e.key,name:e.name,position:e.position,birthDate:e.birthDate??null,
@@ -634,7 +653,7 @@ function p2EntryMatches(p,e,allowUnknownBirth=false){
  if(p.birthDate&&e.birthDate)return p.birthDate===e.birthDate;
  return allowUnknownBirth;
 }
-const p2LoanRows=p2OpeningData.reviewedLoans.map(r=>({...r,tm:r.tmId==null?null:String(r.tmId),birthDate:r.birth}));
+const p2LoanRows=p2OpeningProfile.primaryData.reviewedLoans.map(r=>({...r,tm:r.tmId==null?null:String(r.tmId),birthDate:r.birth}));
 function p2ReviewedLoanMatch(p){if(liveSquadEdit(p)?.registrationChanged)return null;return p2OpeningEnabled?p2LoanRows.find(r=>p2EntryMatches(p,r,true)):null;}
 function p2ReviewedLoanPlayer(r){
  return {id:r.tm?"tm-"+r.tm:"p2-"+r.personId,name:r.name,position:r.position,birthDate:r.birth,
@@ -714,7 +733,7 @@ function p2TransferCandidate(p){
 
 // Separate evidence indexes, never merged into the authoritative primary index.
 const p2ExternalClubIndex=new Map(),p2ExternalKeyIndex=new Map();
-for(const [raw,baseRows] of Object.entries(p2ExternalData.clubs)){
+for(const [raw,baseRows] of Object.entries(p2OpeningProfile.externalData.clubs)){
  const retained=baseRows.filter(e=>!liveSquadProjection?.externalKeys.has(e.key));
  const rows=p2ForwardReviewEnabled?retained.map(e=>{
   const overall=p2ReviewedOverall(e.key,e.position,e.overall);
@@ -741,9 +760,9 @@ function p2ExternalPlayer(e){
   p2ExternalKey:e.key,p2ExternalMatchOnly:!e.recruit,p2Aliases:e.aliases,p2RatingConfidence:e.confidence,
   verifiedSenior:true,originalClub:club};
 }
-function p2ExternalMarketPlayers(){
+function p2ExternalMarketPlayers(leagueFor=()=>null){
  if(!p2ExternalEnabled)return [];
- return [...p2ExternalClubIndex].flatMap(([club,rows])=>rows.filter(e=>e.recruit).map(e=>({...p2ExternalPlayer(e),club,league:"Other clubs",marketId:"p2ext-"+e.key})));
+ return [...p2ExternalClubIndex].flatMap(([club,rows])=>rows.filter(e=>e.recruit).map(e=>({...p2ExternalPlayer(e),club,league:leagueFor(club)??"Other clubs",marketId:"p2ext-"+e.key})));
 }
 function p2ExternalRoster(club){
  if(!p2ExternalEnabled)return null;

@@ -1,0 +1,260 @@
+{
+  "schema": 1,
+  "asOf": "2026-12-30",
+  "positionReviews": {
+    "benfica:rafasilva": {
+      "position": "FWD",
+      "role": "FWD",
+      "source": "https://www.slbenfica.pt/pt-pt/agora/noticias/2026/01/22/futebol-benfica-rafa-contratacao-ate-2028",
+      "evidence": "Club explicitly identifies Rafa as a forward; retain broad FWD despite other feed's midfield classification."
+    },
+    "benfica:georgiysudakov": {
+      "position": "MID",
+      "role": "MID",
+      "source": "https://www.slbenfica.pt/pt-pt/futebol/plantel-principal/sudakov",
+      "evidence": "Current Benfica first-team profile identifies midfielder; agrees with the frozen reviewed MID key."
+    },
+    "benfica:claudioecheverri": {
+      "position": "MID",
+      "role": "AM",
+      "source": "https://media.slbenfica.pt/pt-pt/agora/noticias/2026/09/02/futebol-benfica-echeverri-reforco-contratacao",
+      "evidence": "Club announcement identifies attacking midfielder, on loan from Manchester City for 2026/27 with purchase option.",
+      "loan": {
+        "owner": "Manchester City",
+        "borrower": "Benfica",
+        "term": "2026/27 with purchase option",
+        "endExact": null,
+        "ordinaryTransferBlocked": true
+      }
+    },
+    "exp:tm:1009732": {
+      "position": "MID",
+      "role": "AM",
+      "source": "https://www.mlssoccer.com/news/philadelphia-union-s-cavan-sullivan-named-2026-mls-young-player-of-the-year",
+      "evidence": "League award identifies midfielder; age 17 and 23 regular-season goal contributions in 29 appearances."
+    },
+    "exp:tm:146155": {
+      "position": "MID",
+      "role": "AM",
+      "source": "https://www.mlssoccer.com/news/major-league-soccer-announces-2026-mls-best-xi",
+      "evidence": "MLS Best XI identifies midfielder; 17 goals and eight assists in regular season, repeated MVP-level output."
+    },
+    "exp:tm:444920": {
+      "position": "MID",
+      "role": "MID",
+      "source": "https://www.houstondynamofc.com/players/guilherme/",
+      "evidence": "Houston's official current profile identifies midfielder; player identity and age corroborated. Attacking roles may vary."
+    },
+    "exp:tm:58358": {
+      "position": "MID",
+      "role": "MID",
+      "source": "https://www.whitecapsfc.com/players/thomas-muller/",
+      "evidence": "Vancouver's official first-team profile lists midfielder. Forward classification also used historically; club's current broad group governs."
+    },
+    "exp:tm:342389": {
+      "position": "FWD",
+      "role": "WF",
+      "source": "https://www.mlssoccer.com/news/san-diego-fc-sign-anders-dreyer-to-contract-extension",
+      "evidence": "League transfer report explicitly identifies winger; use existing game's wide-forward convention instead of listing as generic MID."
+    }
+  },
+  "ratingReviews": {
+    "exp:tm:28003": {
+      "overall": 88,
+      "reason": "Three successive MLS MVPs, 26 regular-season goals and 17 assists; exceptional ability but age 39 and weaker league do not warrant matching current global 92s.",
+      "source": "https://www.mlssoccer.com/news/inter-miami-cf-forward-lionel-messi-voted-2026-landon-donovan-mls-mvp"
+    },
+    "exp:tm:125781": {
+      "overall": 84,
+      "reason": "Established elite-level track record and exceptional immediate MLS production: 22 goal contributions in 18 regular-season appearances.",
+      "source": "https://www.mlssoccer.com/news/major-league-soccer-announces-2026-mls-best-xi"
+    },
+    "exp:espn:149945": {
+      "overall": 83,
+      "reason": "Longstanding top-flight attacker, 22 official MLS regular-season goal contributions in 31 appearances; aging curve and MLS context below current 85+ leading forwards.",
+      "source": "https://www.lafc.com/players/son-heung-min/stats/"
+    },
+    "exp:tm:255901": {
+      "overall": 82,
+      "reason": "Established senior international midfielder, high contribution/regular starter rather than a low-value proxy.",
+      "source": "cohort-espn-and-historical-senior-record"
+    },
+    "exp:tm:58358": {
+      "overall": 80,
+      "reason": "Established elite-level track record; age-adjusted, sustained contribution in current club.",
+      "source": "https://www.whitecapsfc.com/players/thomas-muller/stats/"
+    },
+    "exp:tm:1009732": {
+      "overall": 77,
+      "potential": 89,
+      "reason": "Exceptional 17-year-old: youngest MLS Young Player of the Year, 23 contributions in 29 regular-season appearances. Proposed ceiling compared with user's 89–90 exceptional youth band; not a published talent rating.",
+      "source": "https://www.mlssoccer.com/news/philadelphia-union-s-cavan-sullivan-named-2026-mls-young-player-of-the-year"
+    },
+    "exp:tm:146155": {
+      "overall": 80,
+      "reason": "Repeated Best XI, 25 regular-season contributions and prior league MVP; elite within MLS, not global elite.",
+      "source": "https://www.mlssoccer.com/news/major-league-soccer-announces-2026-mls-best-xi"
+    },
+    "exp:tm:342389": {
+      "overall": 80,
+      "reason": "Sustained high MLS productivity and previous Newcomer/Best XI honors.",
+      "source": "https://www.mlssoccer.com/news/san-diego-fc-sign-anders-dreyer-to-contract-extension"
+    },
+    "exp:tm:444920": {
+      "overall": 78,
+      "reason": "2026 award finalist and strong senior attacking output; MLS and previous Brazilian top-flight experience.",
+      "source": "https://www.mlssoccer.com/news/major-league-soccer-announces-finalists-for-2026-year-end-awards"
+    },
+    "exp:tm:323874": {
+      "overall": 80,
+      "reason": "Third straight Best XI, 31 regular-season goal contributions; strong attacking midfield anchor.",
+      "source": "https://www.mlssoccer.com/news/major-league-soccer-announces-2026-mls-best-xi"
+    },
+    "exp:tm:127987": {
+      "overall": 78,
+      "reason": "Veteran Best XI midfielder, 26 contributions and league-leading key passes.",
+      "source": "https://www.mlssoccer.com/news/major-league-soccer-announces-2026-mls-best-xi"
+    },
+    "exp:tm:387110": {
+      "overall": 78,
+      "reason": "Best XI striker; excellent MLS senior performance, benchmark against strong Championship and lower top-flight forwards.",
+      "source": "https://www.mlssoccer.com/news/major-league-soccer-announces-2026-mls-best-xi"
+    },
+    "exp:tm:236045": {
+      "overall": 79,
+      "reason": "Consistent high-scoring MLS attacker; current 20 goals in snapshot, below established global stars.",
+      "source": "cohort-espn-and-historical-senior-record"
+    },
+    "exp:tm:747967": {
+      "overall": 76,
+      "reason": "2026 MLS goalkeeper of the year; exceptional season but limited top-level history.",
+      "source": "https://www.mlssoccer.com/news/major-league-soccer-announces-2026-mls-best-xi"
+    },
+    "exp:tm:658529": {
+      "overall": 77,
+      "reason": "2026 Defender of the Year, major role in record Nashville defense; measured cross-league rating.",
+      "source": "https://www.mlssoccer.com/news/nashville-sc-maxwell-woledzi-named-2026-mls-defender-of-the-year"
+    },
+    "exp:espn:167061": {
+      "overall": 75,
+      "reason": "Best XI and runner-up Defender of the Year; strong current club performance.",
+      "source": "https://www.mlssoccer.com/news/major-league-soccer-announces-2026-mls-best-xi"
+    },
+    "exp:tm:145838": {
+      "overall": 75,
+      "reason": "Best XI and repeated high assist output from right-back; senior veteran.",
+      "source": "https://www.mlssoccer.com/news/major-league-soccer-announces-2026-mls-best-xi"
+    },
+    "exp:espn:202501": {
+      "overall": 76,
+      "reason": "Best XI midfielder, led regular-season tackles won; direct defensive evidence compensates for attacking-output limitations.",
+      "source": "https://www.mlssoccer.com/news/major-league-soccer-announces-2026-mls-best-xi"
+    },
+    "fcporto:victorfroholdt": {
+      "overall": 81,
+      "potential": 88,
+      "reason": "20-year-old regular starter at leading Portuguese club, five goals and two assists in snapshot, high documented dated valuation; ceiling below user's exceptional 90 group.",
+      "source": "https://www.ligaportugal.pt/competicao/915/liga-portugal-betclic/20262027/estatisticas/jogadores/golos"
+    },
+    "exp:tm:991268": {
+      "overall": 80,
+      "potential": 87,
+      "reason": "22-year-old established high-value striker, verified senior record; current usage is more limited than best starters.",
+      "source": "cohort-espn-and-historical-senior-record"
+    },
+    "feyenoordrotterdam:givairoread": {
+      "overall": 80,
+      "potential": 87,
+      "reason": "Regular 20-year-old full-back, league Talent of the Month twice; current offensive and defensive contribution evidence.",
+      "source": "https://eredivisie.nl/nieuws/drie-uit-drie-feyenoord-wint-voor-het-eerst-alle-drie-de-maandprijzen/"
+    },
+    "azalkmaar:keessmit": {
+      "overall": 76,
+      "potential": 86,
+      "reason": "20-year-old proven senior prospect with €25m dated proxy; limited current usage warrants measured current rating and ceiling.",
+      "source": "cohort-espn-and-historical-senior-record"
+    },
+    "feyenoordrotterdam:anishadjmoussa": {
+      "overall": 80,
+      "reason": "Two league Player of the Month awards in 2026; productive wide attacker.",
+      "source": "https://eredivisie.nl/nieuws/drie-uit-drie-feyenoord-wint-voor-het-eerst-alle-drie-de-maandprijzen/"
+    },
+    "ajaxamsterdam:julianbrandt": {
+      "overall": 82,
+      "reason": "Experienced top-flight midfielder, regular and productive in current league (nine goals, three assists in snapshot).",
+      "source": "cohort-espn-and-historical-senior-record"
+    },
+    "ajaxamsterdam:marcandreterstegen": {
+      "overall": 83,
+      "reason": "Established top-level goalkeeper, current loan and 12 senior appearances; age and recent context moderate rating.",
+      "source": "https://eredivisie.nl/nieuws/brandt-en-ter-stegen-brengen-92-duitse-interlands-naar-de-vriendenloterij-eredivisie/"
+    },
+    "fctwente:ruudnijstad": {
+      "overall": 75,
+      "potential": 86,
+      "reason": "18-year-old two-time Talent of the Month, supported by league midseason performance summary.",
+      "source": "https://eredivisie.nl/nieuws/team-of-the-season-so-far-deze-spelers-blinken-uit-volgens-de-cijfers/"
+    },
+    "ajaxamsterdam:aaronbouwman": {
+      "overall": 75,
+      "potential": 86,
+      "reason": "19-year-old standout in official midseason youth performance summary, ceiling not presumed generational.",
+      "source": "https://eredivisie.nl/nieuws/team-of-the-season-so-far-deze-spelers-blinken-uit-volgens-de-cijfers/"
+    },
+    "exp:tm:38253": {
+      "overall": 84,
+      "reason": "Decorated elite striker, 10 goals and four assists in ESPN 21-appearance snapshot; age 38 and reduced exposure lower OVR from global peak.",
+      "source": "https://www.chicagofirefc.com/players/robert-lewandowski/"
+    },
+    "exp:tm:16306": {
+      "overall": 80,
+      "reason": "Established international defensive midfielder; 18 starts and 90% pass completion in official 2026 MLS regular-season table. Age 34 limits current rating.",
+      "source": "https://www.intermiamicf.com/players/casemiro/stats/"
+    },
+    "exp:tm:237662": {
+      "overall": 77,
+      "reason": "12 starts after midseason arrival, four goals and one assist, extensive top-flight senior experience; avoid full-season usage penalty.",
+      "source": "https://www.mlssoccer.com/players/breel-embolo/"
+    },
+    "exp:tm:272642": {
+      "overall": 77,
+      "reason": "Previous Premier League winger, 2026 midseason arrival, four goals and eight assists in 19 ESPN appearances; current productivity and experience.",
+      "source": "https://www.mlssoccer.com/news/transfer-deadline-who-was-your-club-s-biggest-summer-signing"
+    },
+    "exp:tm:331511": {
+      "overall": 76,
+      "reason": "Exceptional 2024 MLS production but no 2026 exposure after repeat ACL surgery; conservative ability estimate, fitness/recovery review remains separate.",
+      "source": "https://www.lagalaxy.com/news/riqui-puig-undergoes-successful-knee-surgery"
+    },
+    "exp:tm:35207": {
+      "overall": 76,
+      "reason": "Veteran with prior top-flight experience and eight goals, 13 assists in current ESPN season snapshot; age 37.",
+      "source": "cohort-espn-and-historical-senior-record"
+    },
+    "exp:tm:393325": {
+      "overall": 77,
+      "reason": "Established senior striker with ten goals and four assists in 27 snapshot appearances and strong dated value; not global elite.",
+      "source": "cohort-espn-and-historical-senior-record"
+    },
+    "exp:tm:309110": {
+      "overall": 77,
+      "reason": "Established top-flight midfielder, six goals and four assists in 17 snapshot appearances; partial-season usage is not a complete-season measure.",
+      "source": "cohort-espn-and-historical-senior-record"
+    },
+    "exp:tm:425306": {
+      "overall": 76,
+      "reason": "Regular veteran goalkeeper with documented current loan extension and independent senior history.",
+      "source": "cohort-espn-and-historical-senior-record"
+    },
+    "psveindhoven:guustil": {
+      "overall": 80,
+      "reason": "Current regular attacking midfielder with proven senior goal production, including European competition; matchup to Brandt (81) and others, not 82 on output alone.",
+      "source": "https://www.psv.nl/en/teams/player/guus-til?season=2026-2027"
+    },
+    "exp:espn:332573": {
+      "overall": 78,
+      "reason": "Regular first-team defender with no current dated valuation; avoid an 81 estimate arising largely from club and selection context.",
+      "source": "cohort-espn-and-historical-senior-record"
+    }
+  }
+}
