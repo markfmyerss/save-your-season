@@ -1,5 +1,5 @@
 // 2026/27 registered Premier League U21s awaiting a league appearance.
-const marketAppearanceWeek = 16;
+const marketAppearanceWeek = 17;
 const inactiveMarketU21s = [
   [
     "AFC Bournemouth",
@@ -40,10 +40,6 @@ const inactiveMarketU21s = [
   [
     "Brentford",
     "Benjamin Fredrick"
-  ],
-  [
-    "Brentford",
-    "Gustavo Nunes"
   ],
   [
     "Brentford",
