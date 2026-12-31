@@ -46,3 +46,22 @@ Evaluate over full actual seasons, several additional seeds and summer windows (
 | MLS moves | 0 | 0 |
 
 34 provisional CPU choices changed (including choices that were later contested or withdrawn; not 34 guaranteed completed deals). Ewerton joined Sevilla in the Arsenal scenario and Kaique still joined Sevilla in Barcelona. No Netherlands/MLS outward movement. The rule shows that same-need price comparison can make an otherwise realistic expansion sale happen, but the effect is modest and other choices change; **do not ship this as the expansion solution yet**. A better targeted next experiment is a bounded, role-first scouting pass: take only genuinely unmet formation roles at under-served buyers, query a small rotating shortlist across all size-eligible seller cohorts ranked by role quality/floor, then apply the existing random interest, consent, wage, fee, and replacement/cover gates unchanged. Keep actual bid counts and normal rounds fixed (replace part of the shortlist, not add forced transfers). Compare to this baseline and counterfactual in full simulated seasons; keep it expansion-profile-only if ever approved. No artificial transfer or league quotas, no changed protected-loan/MLS conditions. Owner review requested before any runtime changes.
+
+## Implemented: transfer pathways (2026-12-31, owner asked for it)
+
+Owner: computer clubs should buy from the new leagues, not for its own sake; MLS buys from lower
+European leagues, and the best young players of all three leagues move on to the top five.
+Gameplay rules in `market-expansion-policy.js` (`pathways`), used by `recruitExpansionPathways` in
+`transfer-offers.js`. They are estimates, not real budgets or quotas; squad, fee, wage, consent and
+seller-cover checks still apply. Active only when a release sets `transferPathways: true` (needs the
+labeled-estimate standard). The rehearsal sets it; **the real release manifest must set it too**.
+
+- Step up: players 25 or under with high potential may be pursued by top-five clubs that have room
+  in that position. Ceilings: 30 a summer, 8 in January.
+- MLS may now buy (cash trades inside MLS included). Under 30, only from outside the top five.
+  Spending allowance: 13% of squad value in summer, 7% in January (£1m–£30m). Wage limits follow the
+  squad. MLS can also bid for the user's players. MLS loans stay blocked.
+
+Offline result, two managed clubs, one season each: January 8 moves from the new leagues to the top
+five and about 15 MLS imports; summer 15–22 and about 60–65. Real-world volume to the top five is
+probably higher; raise `interest` or the ceilings if the owner wants more.

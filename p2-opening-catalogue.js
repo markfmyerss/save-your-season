@@ -863,8 +863,10 @@ function expansionLifecycleAllowed(club){
  return !c||c.leagueId!=="mls"&&c.cpuRecruit===true;
 }
 function expansionClubCanReceive(club){
- const c=expansionClubPolicy(club);return !c||c.leagueId!=="mls"&&c.cpuRecruit===true;
+ const c=expansionClubPolicy(club);return !c||c.leagueId!=="mls"&&c.cpuRecruit===true||expansionMlsBuyer(club);
 }
+function expansionPathwaysActive(){return activeMarketExpansion?.transferPathways===true;}
+function expansionMlsBuyer(club){return expansionPathwaysActive()&&expansionClubPolicy(club)?.leagueId==="mls";}
 function expansionLocalUsd(player,pounds){
  if(!activeMarketExpansion||!player)return null;
  const club=player.marketId?currentMarketClub(player):player.club??managedClub;

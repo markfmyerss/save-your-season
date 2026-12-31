@@ -35,8 +35,10 @@ assert.equal(open.length,rows.length-blocked.length);
 assert(['Liga Portugal','Eredivisie','MLS'].every(l=>byLeague[l]>0));
 // Every player admitted without a contract date shows it as unknown.
 assert.equal(run('marketPlayers.filter(p=>p.expansionProfileVersion&&sourcePlayerContractEnd(p)).length'),0);
-const mls=json(`(()=>{const p=marketPlayers.find(p=>p.league==='MLS'),s=currentMarketClub(p);return {sale:expansionRouteAllowed(p,s,managedClub,'sale'),loan:expansionRouteAllowed(p,s,managedClub,'loan'),buyMls:expansionRouteAllowed(managedPlayers()[0],managedClub,s,'sale'),wallet:remainingRecruitBudget(s),wage:expansionWageScreen(s).wageCap}})()`);
-assert.deepEqual(mls,{sale:true,loan:false,buyMls:false,wallet:0,wage:0});
+const mls=json(`(()=>{const p=marketPlayers.find(p=>p.league==='MLS'),s=currentMarketClub(p);return {sale:expansionRouteAllowed(p,s,managedClub,'sale'),loan:expansionRouteAllowed(p,s,managedClub,'loan'),buyMls:expansionRouteAllowed(managedPlayers()[0],managedClub,s,'sale'),wallet:remainingRecruitBudget(s),wage:recruitmentContext(s).wageCap}})()`);
+// Transfer pathways: MLS clubs may buy, from a squad-based game allowance.
+assert.equal(mls.sale,true);assert.equal(mls.loan,false);assert.equal(mls.buyMls,true);
+assert(mls.wallet>0&&mls.wallet<=30&&mls.wage>0,'MLS game allowance');
 assert.equal(run('worldActiveLeagues.length'),7);
 run(`simulationDate.setTime(${before})`);
 if(process.argv.includes('--season')){
@@ -51,7 +53,7 @@ showDate=()=>{month=new Date(Date.UTC(simulationDate.getUTCFullYear(),simulation
  const s=json(`(()=>{const exp=new Set(careerMarketLeagueCatalog.clubs()),mlsClubs=new Set(careerMarketLeagueCatalog.clubsFor('mls'));const m=transferMarketState.cpuMoves;
   return {date:iso(simulationDate),moves:m.length,fromNew:m.filter(x=>exp.has(marketCanonicalClub(x.from))).length,toNew:m.filter(x=>exp.has(marketCanonicalClub(x.to))).length,toMls:m.filter(x=>mlsClubs.has(marketCanonicalClub(x.to))).length,fromMls:m.filter(x=>mlsClubs.has(marketCanonicalClub(x.from))).length,
   examples:m.filter(x=>exp.has(marketCanonicalClub(x.from))||exp.has(marketCanonicalClub(x.to))).slice(0,8).map(x=>x.name+': '+x.from+' > '+x.to+' £'+x.fee+'m')}})()`);
- console.log('Rest of season:',s);assert.equal(s.toMls,0);
+ console.log('Rest of season:',s);assert(s.toMls>0,'MLS imports happen over a season');
  run('advanceGenerationSummer()');
  const g=json(`(()=>{const mlsClubs=careerMarketLeagueCatalog.clubsFor('mls'),sizes=careerMarketLeagueCatalog.clubs().map(c=>marketCpuRoster(c).length);
   const messi=marketPlayers.find(p=>p.name==='Lionel Messi');
@@ -60,5 +62,5 @@ showDate=()=>{month=new Date(Date.UTC(simulationDate.getUTCFullYear(),simulation
  console.log('First summer:',g);
  assert(g.minSquad>=11);assert.equal(g.messiRetired,true);assert(g.mlsYouth>0);assert.equal(g.youthRoute.allowed,true);
 }
-console.log('PASS A5 admission: strict default unchanged; '+open.length+' of 1,599 candidates signable under labeled-estimate, '+blocked.length+' blocked by loan/ownership; MLS sells but cannot buy or loan; candidate still inactive.');
+console.log('PASS A5 admission: strict default unchanged; '+open.length+' of 1,599 candidates signable under labeled-estimate, '+blocked.length+' blocked by loan/ownership; MLS sells and buys but cannot loan; candidate still inactive.');
 })().catch(e=>{console.error(e);process.exitCode=1;});

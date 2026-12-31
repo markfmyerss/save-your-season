@@ -10,7 +10,7 @@ const base=vm.runInNewContext(read('p2-external-data.js')+'\np2ExternalData');
 function rehearsal(standard,sourceDraft=draft){
  assert.equal(sourceDraft.releaseApproved,false);assert.equal(sourceDraft.selectable,false);
  const m=structuredClone(sourceDraft);
- Object.assign(m,{schema:'sys-expansion-release-v1',version:'p2-market-expansion-test-only',releaseApproved:true,selectable:true,approvedMlsDeals:[]});
+ Object.assign(m,{schema:'sys-expansion-release-v1',version:'p2-market-expansion-test-only',releaseApproved:true,selectable:true,approvedMlsDeals:[],transferPathways:standard==='labeled-estimate'});
  if(standard)m.admissionStandard=standard;
  for(const f of Object.values(m.clubFinance)){
   f.releaseApproved=true;

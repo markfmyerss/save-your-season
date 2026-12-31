@@ -14,6 +14,44 @@ const money=n=>Number.isFinite(n)&&n>=0;
 // loans, known different owners and unapproved rows stay blocked.
 const admissionStandards=Object.freeze(['verified-only','labeled-estimate']);
 const usesEstimates=profile=>profile?.admissionStandard==='labeled-estimate';
+// Game rules for how computer clubs move players between these leagues. They
+// are gameplay estimates, not real budgets, allocation money or quotas: every
+// deal still passes the ordinary squad, fee, wage, consent and cover checks.
+// Active only when a release sets transferPathways.
+const pathways=Object.freeze({
+  topLeagues:Object.freeze(['Premier League','La Liga','Bundesliga','Serie A','Ligue 1']),
+  stepUp:Object.freeze({
+    interest:{summer:.55,january:.35},   // chance a qualifying player is pursued
+    perWindow:{summer:30,january:8},     // plausibility ceiling across all three leagues
+    perRun:{summer:6,january:3},         // spreads business over the window
+    perBuyer:2,perSeller:{summer:4,january:2},scouted:60
+  }),
+  mlsImport:Object.freeze({
+    interest:{summer:.60,january:.55},perBuyer:{summer:2,january:1},perRun:4,maxAge:29,veteranAge:30,maxVeteranAge:34
+  }),
+  // Share of squad value an MLS club may spend in a window. About a fifth a
+  // year, close to the league's reported 2026 incoming total.
+  mlsAllowance:Object.freeze({summer:.13,january:.07,floor:1,ceiling:30})
+});
+const stepUpCandidate=({age,ovr,potential})=>Number.isFinite(age)&&(age<=23&&potential>=76||age<=25&&ovr>=73);
+// A top-five club also signs players who are not yet an obvious upgrade: near
+// its first-team level, or young with a ceiling above it. It will not stack a
+// position that already has enough players at least as good.
+function stepUpFits({age,ovr,potential,standard,asGoodInPosition,position}){
+  const room={GK:2,DEF:5,MID:4,FWD:4}[position];
+  if(!room||!(asGoodInPosition<room))return null;
+  if(ovr>=standard-4)return 'Competitive squad depth';
+  return age<=23&&potential>=standard+1&&ovr>=standard-14?'High-potential prospect':null;
+}
+// MLS mostly buys from below the top five leagues; from them it takes veterans.
+function mlsTargetAllowed({sellerLeague,age}){
+  if(!Number.isFinite(age)||age>pathways.mlsImport.maxVeteranAge)return false;
+  return !pathways.topLeagues.includes(sellerLeague)||age>=pathways.mlsImport.veteranAge;
+}
+function mlsAllowance(squadValueMillions,window){
+  const a=pathways.mlsAllowance,share=a[window];
+  return share&&money(squadValueMillions)?Math.min(a.ceiling,Math.max(a.floor,squadValueMillions*share)):0;
+}
 function isoDate(s) {
   return typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s) &&
     !Number.isNaN(Date.parse(s)) && new Date(s).toISOString().slice(0,10) === s;
@@ -98,6 +136,8 @@ function prepareRelease(baseExternal,manifest){
     manifest.version===candidateVersion)fail('inactive or unapproved release');
  const admissionStandard=manifest.admissionStandard??'verified-only';
  if(!admissionStandards.includes(admissionStandard))fail('unknown admission standard');
+ const transferPathways=manifest.transferPathways===true;
+ if(transferPathways&&admissionStandard!=='labeled-estimate')fail('transfer pathways need the labeled-estimate standard');
  const fx=manifest.currency;
  if(!fx||fx.internal!=='GBP'||!isoDate(fx.asOf)||!money(fx.gbpPerUsd)||!money(fx.gbpPerEur)||fx.gbpPerUsd===0||fx.gbpPerEur===0||!money(fx.usdPerEur)||fx.usdPerEur===0||Math.abs(fx.gbpPerUsd*fx.usdPerEur-fx.gbpPerEur)>1e-8)fail('invalid currency reference');
  const cohorts=manifest.additionalMarketClubs||{},patch=manifest.externalPatch?.clubs||{},
@@ -150,7 +190,7 @@ function prepareRelease(baseExternal,manifest){
   const old=oldRows.get(row.key);
   if(old&&(old.birth!==row.birth||(old.tm!=null&&String(old.tm)!==String(row.tm))||old.club!==row.club))fail('prior identity collision '+row.key);
  }
- return {version:manifest.version,admissionStandard,fx:Object.freeze({...fx}),clubs,records,
+ return {version:manifest.version,admissionStandard,transferPathways,fx:Object.freeze({...fx}),clubs,records,
   additionalMarketClubs:cohorts,externalData:{...baseExternal,version:manifest.version,clubs:merged},
   approvedMlsDeals:Array.isArray(manifest.approvedMlsDeals)?manifest.approvedMlsDeals:[]};
 }
@@ -190,8 +230,8 @@ function route(profile,{player,seller,buyer,kind='sale',date,careerOwned=false,b
  if(!from&&!to)return {allowed:true,reason:null};
  const hold=reason=>({allowed:false,reason});
  if(!isoDate(date)||!['sale','free','loan'].includes(kind)||seller===buyer)return hold('Expansion transfer date or mechanism not verified.');
- if(to?.leagueId==='mls')return hold('MLS incoming registration, roster and allocation rules are not yet enabled.');
- if(to&&to.cpuRecruit!==true)return hold('Receiving club recruitment finances are not approved.');
+ if(to?.leagueId==='mls'&&!profile.transferPathways)return hold('MLS incoming registration, roster and allocation rules are not yet enabled.');
+ if(to&&to.leagueId!=='mls'&&to.cpuRecruit!==true)return hold('Receiving club recruitment finances are not approved.');
  if(from){
   const original=rowPolicy(profile,player);
   const row=original&&effectiveRow?.key===original.key&&original.recruit&&saleReady(original,profile.admissionStandard)?effectiveRow:original;
@@ -219,17 +259,19 @@ function route(profile,{player,seller,buyer,kind='sale',date,careerOwned=false,b
 function budget(profile,club,window){
  const c=clubPolicy(profile,club);
  if(!c)return undefined;
+ // Undefined: the caller sizes an MLS game allowance from the squad.
+ if(c.leagueId==='mls'&&profile.transferPathways)return undefined;
  if(c.leagueId==='mls'||c.cpuRecruit!==true)return 0;
  const b=c.approvedBudgetGbpMillions?.[window];return money(b)?b:0;
 }
 function wageScreen(profile,club){
- const c=clubPolicy(profile,club);if(!c)return null;
+ const c=clubPolicy(profile,club);if(!c||c.leagueId==='mls'&&profile.transferPathways)return null;
  return c.leagueId==='mls'||c.cpuRecruit!==true?{wageCap:0,wageRoom:0}:{wageCap:c.wageCapGbp,wageRoom:c.wageRoomGbp};
 }
 function usdDisplay(pounds,profile){
  if(!money(pounds)||!profile?.fx||!money(profile.fx.gbpPerUsd)||profile.fx.gbpPerUsd===0)return null;
  return pounds/profile.fx.gbpPerUsd;
 }
-return Object.freeze({candidateVersion,baseVersion,admissionStandards,usesEstimates,prepareRelease,clubPolicy,rowPolicy,route,budget,wageScreen,usdDisplay,saleReady,loanClock,isoDate,mlsWindowStatus,assessDeal});
+return Object.freeze({candidateVersion,baseVersion,admissionStandards,usesEstimates,prepareRelease,clubPolicy,rowPolicy,route,budget,wageScreen,usdDisplay,saleReady,loanClock,pathways,stepUpCandidate,stepUpFits,mlsTargetAllowed,mlsAllowance,isoDate,mlsWindowStatus,assessDeal});
 })();
 if(typeof module!=='undefined'&&module.exports)module.exports=marketExpansionPolicy;

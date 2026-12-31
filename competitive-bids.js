@@ -52,13 +52,17 @@ function chooseCompetitiveBid(bids){
  return viable.filter(b=>b.fee>=best*.93).sort((a,b)=>(.75*b.fee/best+.25*b.preference)-(.75*a.fee/best+.25*a.preference)||b.fee-a.fee||a.club.localeCompare(b.club))[0];
 }
 function cpuBidRecruitment(fit){return {type:fit.strategy,ovr:fit.ovr,standard:Math.round(fit.standard),targetRole:fit.targetRole,targetQuality:fit.targetQuality,targetFloor:fit.targetFloor,...(fit.replacementId?{replacementId:fit.replacementId,replacementStage:fit.replacementStage}:{} )};}
-function cpuBidCandidate(player,record,seller,buyer,date,global){
+function cpuBidCandidate(player,record,seller,buyer,date,global,scouted=false){
  if(!p2TransferCandidate(player))return null;
  if(buyer.club===seller.club||global&&(standings.has(seller.club)&&standings.has(buyer.club))||buyer.budget<1||buyer.roster.length+(buyer.pendingBidCount??pendingCpuBidsForClub(buyer.club))>=31||(buyer.pendingBidCount??pendingCpuBidsForClub(buyer.club))>=2)return null;
  const rivalry=transferRivalry(seller.club,buyer.club),key=marketPlayerKey(player,seller.club);
- if(marketRandom(date+key+buyer.club)>(record.established?.11:.21)*rivalryOfferMultiplier(rivalry))return null;
- const establishedPremium=cpuEstablishedPremium(record,seller,buyer,rivalry);if(establishedPremium===null)return null;
- const fit=formationRecruitmentFit(player,seller.club,buyer,record);if(!fit||fit.score<.48)return null;
+ // A pathway target has already passed its own interest check.
+ if(!scouted&&marketRandom(date+key+buyer.club)>(record.established?.11:.21)*rivalryOfferMultiplier(rivalry))return null;
+ let establishedPremium=cpuEstablishedPremium(record,seller,buyer,rivalry);
+ // Moving to a top-five league is itself a step up for an established player.
+ if(establishedPremium===null&&scouted==="step"&&rivalry!=="major"&&buyer.standard>=seller.standard-2)establishedPremium=.25;
+ if(establishedPremium===null)return null;
+ const fit=formationRecruitmentFit(player,seller.club,buyer,record)??(scouted==="step"?stepUpRecruitmentFit(player,seller.club,buyer):null);if(!fit||fit.score<.48)return null;
  const premium=sellerTerms({marketValue:fit.value*1e6,age:fit.age,playingShare:cpuPlayerProfile(player,seller.club)?.[0]??null,rivalry}).premium;
  const fee=roundTransferFee(fit.value*(.9+fit.need*.25+establishedPremium)*(1+premium));if(fee>buyer.budget||!replacementBudgetAllows(buyer,fit,fee))return null;
   const decision=assessCareerTransferPreference(player,seller,buyer,fit);if(!decision.willing)return null;
