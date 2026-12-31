@@ -19,6 +19,9 @@ jobs:
         with:
           node-version: '22'
       - run: node refresh-live-squads.mjs
+        env:
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+      - run: node verify-transfer-source.mjs
       - run: node verify-live-squads.cjs
       - uses: actions/upload-artifact@v4
         if: always()

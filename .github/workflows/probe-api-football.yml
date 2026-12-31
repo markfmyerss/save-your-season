@@ -1,23 +1,25 @@
-# Temporary A5 source test. Expansion branch only; read-only; no schedule.
-name: Probe API-Football (expansion test)
+# Temporary A5 dry run of the January sync. Expansion branch only; read-only:
+# it cannot commit, and the ledger it writes is discarded with the runner.
+name: January sync dry run (expansion test)
 on:
   push:
     branches: [codex/league-expansion]
     paths:
-      - tools/league-expansion/probe-api-football.mjs
-      - tools/league-expansion/probe-api-football.json
-      - .github/workflows/probe-api-football.yml
+      - tools/league-expansion/january-dry-run.txt
 permissions:
   contents: read
 jobs:
-  probe:
+  dry-run:
     runs-on: ubuntu-latest
-    timeout-minutes: 6
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node tools/league-expansion/probe-api-football.mjs
+      - run: node verify-transfer-source.mjs
+      - run: node refresh-live-squads.mjs
         env:
           API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+          LIVE_SQUAD_DATE: '2027-01-01'
+      - run: git diff --stat && grep -c '"id"' live-squad-data.js || true
