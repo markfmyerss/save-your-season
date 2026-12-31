@@ -1,0 +1,504 @@
+{
+ "schema": 1,
+ "reviewedOn": "2026-12-31",
+ "scope": "One official club announcement per player, read for retention status and any loan statement. sourceDate is the published or stated as-of date, null when the page gives none. Not registration certification, sale rights or recruitment approval.",
+ "clubs": [
+  {
+   "club": "Real Salt Lake",
+   "source": "https://www.rsl.com/news/real-salt-lake-announces-2027-roster-decisions",
+   "sourceDate": "2026-12-04",
+   "players": [
+    {
+     "name": "Dominik Marczuk",
+     "status": "named-under-contract-2027"
+    },
+    {
+     "name": "Omar Marquez",
+     "status": "named-under-contract-2027"
+    },
+    {
+     "name": "Luca Moisa",
+     "status": "named-under-contract-2027"
+    },
+    {
+     "name": "Juan Manuel Sanabria",
+     "status": "named-under-contract-2027"
+    },
+    {
+     "name": "Dušan Žagar",
+     "status": "named-under-contract-2027"
+    },
+    {
+     "name": "Antonio Riquelme",
+     "status": "named-under-contract-2027"
+    },
+    {
+     "name": "Gio Villa",
+     "status": "named-under-contract-2027",
+     "note": "Page names Juan Gio Villa in its homegrown group."
+    },
+    {
+     "name": "Chance Cowell",
+     "status": "named-under-contract-2027"
+    },
+    {
+     "name": "Owen Anderson",
+     "status": "named-under-contract-2027"
+    }
+   ]
+  },
+  {
+   "club": "Inter Miami CF",
+   "source": "https://www.intermiamicf.com/news/inter-miami-cf-announces-2026-roster-decisions",
+   "sourceDate": null,
+   "players": [
+    {
+     "name": "Daniel Sumalla",
+     "status": "option-exercised"
+    },
+    {
+     "name": "Facundo Mura",
+     "status": "named-under-contract-2027"
+    },
+    {
+     "name": "Gonzalo Luján",
+     "status": "named-under-contract-2027"
+    },
+    {
+     "name": "Dániel Pintér",
+     "status": "named-under-contract-2027"
+    },
+    {
+     "name": "Santiago Morales",
+     "status": "named-under-contract-2027"
+    },
+    {
+     "name": "Tyler Hall",
+     "status": "named-under-contract-2027"
+    }
+   ]
+  },
+  {
+   "club": "St. Louis CITY SC",
+   "source": "https://www.stlcitysc.com/news/st-louis-city-sc-announces-roster-decisions-ahead-of-2027-mls-sprint-season",
+   "sourceDate": null,
+   "players": [
+    {
+     "name": "Carlo Holse",
+     "status": "named-under-contract-2027"
+    },
+    {
+     "name": "Palmer Ault",
+     "status": "named-under-contract-2027"
+    },
+    {
+     "name": "Mykhi Joyner",
+     "status": "named-under-contract-2027"
+    },
+    {
+     "name": "Tyson Pearce",
+     "status": "named-under-contract-2027"
+    },
+    {
+     "name": "Caden Glover",
+     "status": "named-under-contract-2027"
+    },
+    {
+     "name": "Tahir Reid-Brown",
+     "status": "named-under-contract-2027"
+    }
+   ]
+  },
+  {
+   "club": "FC Cincinnati",
+   "source": "https://www.fccincinnati.com/news/fc-cincinnati-announce-roster-decisions-ahead-of-the-2027-mls-sprint-season",
+   "sourceDate": null,
+   "players": [
+    {
+     "name": "Kyle Smith",
+     "status": "option-exercised"
+    },
+    {
+     "name": "Bryan Ramirez",
+     "status": "named-under-contract-2027"
+    },
+    {
+     "name": "Ademar Chavez",
+     "status": "named-under-contract-2027"
+    },
+    {
+     "name": "Stefan Chirila",
+     "status": "named-under-contract-2027"
+    },
+    {
+     "name": "Gerardo Valenzuela",
+     "status": "option-exercised"
+    }
+   ]
+  },
+  {
+   "club": "New York City FC",
+   "source": "https://www.newyorkcityfc.com/news/new-york-city-fc-announces-roster-moves-for-2027",
+   "sourceDate": null,
+   "players": [
+    {
+     "name": "Aiden O'Neill",
+     "status": "named-under-contract-2027"
+    },
+    {
+     "name": "Max Murray",
+     "status": "option-exercised"
+    },
+    {
+     "name": "Peter Molinari",
+     "status": "named-under-contract-2027"
+    },
+    {
+     "name": "Hannes Wolf",
+     "status": "named-under-contract-2027"
+    },
+    {
+     "name": "Jacob Arroyave",
+     "status": "named-under-contract-2027"
+    }
+   ]
+  },
+  {
+   "club": "Orlando City SC",
+   "source": "https://www.orlandocitysc.com/news/orlando-city-sc-announces-end-of-season-roster-statuses",
+   "sourceDate": "2026-11-24",
+   "players": [
+    {
+     "name": "Nolan Miller",
+     "status": "option-exercised",
+     "note": "Published term: through June 2027, club options 2027-28 and 2028-29."
+    },
+    {
+     "name": "Marco Pasalic",
+     "status": "named-under-contract-2027",
+     "note": "Published term: through 2027, club option 2028."
+    },
+    {
+     "name": "Tyrese Spicer",
+     "status": "named-under-contract-2027",
+     "note": "Published term: through 2027-28, club option 2028-29."
+    },
+    {
+     "name": "Clovis Archange",
+     "status": "named-under-contract-2027",
+     "note": "Published term: through 2027, club options 2028 and 2029."
+    },
+    {
+     "name": "Gustavo Caraballo",
+     "status": "named-under-contract-2027",
+     "note": "Published term: through 2027, club option 2028."
+    }
+   ]
+  },
+  {
+   "club": "Red Bull New York",
+   "source": "https://www.newyorkredbulls.com/news/red-bull-new-york-announces-2026-end-of-year-roster-decisions",
+   "sourceDate": "2026-11-25",
+   "players": [
+    {
+     "name": "Tanner Rosborough",
+     "status": "current-roster-list-only"
+    },
+    {
+     "name": "Sekou Kone",
+     "status": "current-roster-list-only"
+    },
+    {
+     "name": "Mijahir Jiménez",
+     "status": "current-roster-list-only"
+    },
+    {
+     "name": "Dennis Nelich",
+     "status": "current-roster-list-only"
+    },
+    {
+     "name": "Cameron Harper",
+     "status": "current-roster-list-only"
+    }
+   ]
+  },
+  {
+   "club": "Seattle Sounders FC",
+   "source": "https://www.soundersfc.com/news/sounders-fc-announces-roster-decisions-to-conclude-2026-season",
+   "sourceDate": null,
+   "players": [
+    {
+     "name": "Kalani Kossa-Rienzi",
+     "status": "named-under-contract-2027"
+    },
+    {
+     "name": "Sebastian Gomez",
+     "status": "named-under-contract-2027"
+    },
+    {
+     "name": "Paul Rothrock",
+     "status": "named-under-contract-2027"
+    },
+    {
+     "name": "Paul Arriola",
+     "status": "named-under-contract-2027"
+    },
+    {
+     "name": "Pedro de la Vega",
+     "status": "named-under-contract-2027"
+    }
+   ]
+  },
+  {
+   "club": "Atlanta United FC",
+   "source": "https://www.atlutd.com/news/atlanta-united-announces-year-end-roster-moves-november-2026",
+   "sourceDate": "2026-11-25",
+   "players": [
+    {
+     "name": "Santiago Pita",
+     "status": "option-exercised",
+     "note": "Option through calendar 2027."
+    },
+    {
+     "name": "Luke Brennan",
+     "status": "current-roster-list-only"
+    },
+    {
+     "name": "Miguel Almirón",
+     "status": "current-roster-list-only"
+    },
+    {
+     "name": "Dominik Chong Qui",
+     "status": "current-roster-list-only"
+    }
+   ]
+  },
+  {
+   "club": "Chicago Fire FC",
+   "source": "https://www.chicagofirefc.com/news/chicago-fire-fc-announces-2026-roster-decisions",
+   "sourceDate": "2026-12-01",
+   "players": [
+    {
+     "name": "Robert Turdean",
+     "status": "named-under-contract-2027",
+     "note": "Guaranteed for 2027 but marked Off Roster."
+    },
+    {
+     "name": "Maren Haile-Selassie",
+     "status": "named-under-contract-2027"
+    },
+    {
+     "name": "Mauricio Pineda",
+     "status": "named-under-contract-2027"
+    },
+    {
+     "name": "Dean Boltz",
+     "status": "named-under-contract-2027"
+    }
+   ]
+  },
+  {
+   "club": "FC Dallas",
+   "source": "https://www.fcdallas.com/news/fc-dallas-announces-year-end-roster-decisions-ahead-of-2027-mls-sprint-season",
+   "sourceDate": "2026-12-08",
+   "players": [
+    {
+     "name": "Herman Johansson",
+     "status": "named-under-contract-2027"
+    },
+    {
+     "name": "Bernard Kamungo",
+     "status": "named-under-contract-2027"
+    },
+    {
+     "name": "Slade Starnes",
+     "status": "named-under-contract-2027"
+    },
+    {
+     "name": "Diego García",
+     "status": "named-under-contract-2027"
+    }
+   ]
+  },
+  {
+   "club": "New England Revolution",
+   "source": "https://www.revolutionsoccer.net/news/revolution-announce-year-end-roster-decisions-dec-21-2026",
+   "sourceDate": "2026-12-21",
+   "players": [
+    {
+     "name": "Ethan Kohler",
+     "status": "named-under-contract-2027"
+    },
+    {
+     "name": "Jack Harrison",
+     "status": "named-under-contract-2027"
+    },
+    {
+     "name": "Matt Polster",
+     "status": "named-under-contract-2027"
+    },
+    {
+     "name": "Alhassan Yusuf",
+     "status": "named-under-contract-2027"
+    }
+   ]
+  },
+  {
+   "club": "San Jose Earthquakes",
+   "source": "https://www.sjearthquakes.com/news/news-earthquakes-announce-roster-moves-ahead-of-2027-mls-sprint-season",
+   "sourceDate": null,
+   "players": [
+    {
+     "name": "Jamar Ricketts",
+     "status": "named-under-contract-2027"
+    },
+    {
+     "name": "Kaedren Spivey",
+     "status": "named-under-contract-2027"
+    },
+    {
+     "name": "Rohan Rajagopal",
+     "status": "named-under-contract-2027"
+    },
+    {
+     "name": "Edwyn Mendoza",
+     "status": "named-under-contract-2027"
+    }
+   ]
+  },
+  {
+   "club": "Sporting Kansas City",
+   "source": "https://www.sportingkc.com/news/sporting-kc-announces-roster-decisions-ahead-of-2027",
+   "sourceDate": "2026-11-25",
+   "players": [
+    {
+     "name": "Wyatt Meyer",
+     "status": "option-exercised",
+     "note": "Option through the 2027 Sprint Season."
+    },
+    {
+     "name": "Jacob Bartlett",
+     "status": "named-under-contract-2027"
+    },
+    {
+     "name": "Zorhan Bassong",
+     "status": "named-under-contract-2027"
+    },
+    {
+     "name": "Moisés Mosquera",
+     "status": "named-under-contract-2027"
+    }
+   ]
+  },
+  {
+   "club": "CF Montréal",
+   "source": "https://en.cfmontreal.com/news/cf-montreal-exercises-options-for-five-players-for-the-2027-sprint-season",
+   "sourceDate": null,
+   "players": [
+    {
+     "name": "Noah Streit",
+     "status": "named-under-contract-2027"
+    },
+    {
+     "name": "Olger Escobar",
+     "status": "option-exercised"
+    },
+    {
+     "name": "Dante Sealy",
+     "status": "option-exercised"
+    }
+   ]
+  },
+  {
+   "club": "Columbus Crew",
+   "source": "https://www.columbuscrew.com/news/columbus-crew-announce-end-of-2026-roster-decisions",
+   "sourceDate": "2026-12-11",
+   "players": [
+    {
+     "name": "Tristan Brown",
+     "status": "named-under-contract-2027"
+    },
+    {
+     "name": "Chase Adams",
+     "status": "named-under-contract-2027"
+    },
+    {
+     "name": "Santiago Rodriguez",
+     "status": "named-under-contract-2027"
+    }
+   ]
+  },
+  {
+   "club": "LAFC",
+   "source": "https://www.lafc.com/news/lafc-announces-roster-moves-ahead-of-2027-mls-sprint-season",
+   "sourceDate": null,
+   "players": [
+    {
+     "name": "Igor Jesus",
+     "status": "named-on-2027-roster"
+    },
+    {
+     "name": "Jude Terry",
+     "status": "named-on-2027-roster"
+    },
+    {
+     "name": "Christian Diaz",
+     "status": "named-on-2027-roster"
+    }
+   ]
+  },
+  {
+   "club": "Portland Timbers",
+   "source": "https://www.timbers.com/news/timbers-announce-end-of-season-roster-status",
+   "sourceDate": "2026-12-01",
+   "players": [
+    {
+     "name": "Jimer Fory",
+     "status": "named-under-contract-2027"
+    },
+    {
+     "name": "Sawyer Jura",
+     "status": "named-under-contract-2027"
+    },
+    {
+     "name": "José Caicedo",
+     "status": "named-under-contract-2027"
+    }
+   ]
+  },
+  {
+   "club": "Vancouver Whitecaps",
+   "source": "https://www.whitecapsfc.com/news/vwfc-roster-update-2027",
+   "sourceDate": null,
+   "players": [
+    {
+     "name": "Rui Modesto",
+     "status": "named-under-contract-2027"
+    },
+    {
+     "name": "Johnny Selemani",
+     "status": "named-under-contract-2027"
+    },
+    {
+     "name": "Belal Halbouni",
+     "status": "named-under-contract-2027"
+    }
+   ]
+  },
+  {
+   "club": "Charlotte FC",
+   "source": "https://www.charlottefootballclub.com/news/charlotte-fc-announces-end-of-2026-season-roster-decisions",
+   "sourceDate": "2026-12-15",
+   "players": [
+    {
+     "name": "Andrew Johnson",
+     "status": "option-exercised"
+    },
+    {
+     "name": "Nimfasha Berchimas",
+     "status": "option-exercised"
+    }
+   ]
+  }
+ ]
+}
