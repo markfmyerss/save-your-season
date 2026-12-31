@@ -22,18 +22,32 @@ Base: public main `053a519be60e89b77a1d9a4bcc71a01b00ee7e67` (December 30, 2026)
 - Commit and push after every finished piece and before long/risky work; do not wait for an approaching usage limit. Before each push inspect the staged file list and diff (including generated data) for passwords, API keys, credentials, private information or unintended artifacts. This repository is public. Never include raw archives, personal paths, private account details or credentials.
 - Update **HANDOFF.md** with every push: finished, partially done, exact next step, changed files, checks run/results, known issues. Clearly label **UNFINISHED/BROKEN** at the top if pushing incomplete or broken work. Verify the remote branch head after pushing. Preserve the existing public-main maintenance/approval boundaries in AGENTS.md.
 
-## START HERE — current next step (2026-12-30, Claude to Codex)
+## START HERE — current next step (2026-12-30, Codex)
 
-Clean stop: nothing is half-finished or broken. This section replaces every older "next step" below.
+Clean stop: A5.7a complete; no half-finished coding or broken checks. This section supersedes older next steps.
 
-1. **Next: January transfers for the three new cohorts, on this branch only.** Not started. The expansion profile still has `liveSquads:false`. Cover moves within the new leagues and between them and the current seven, with the same proof rules as `refresh-live-squads.mjs` and `transfer-source.mjs`. Pin events to the profile version so existing careers never receive them.
-   - The live sync may already use 88 of 100 free API-Football requests a day (reset 00:00 UTC), so the plan discussed is to query new-league clubs only when their ESPN roster changes. The owner has not chosen a design.
-   - Confirm San Diego FC's provider ID (25484) before use.
-2. **Then the rest of A5:** MLS 2027 registration, budget and roster rules; unverified rights and contracts; CPU clubs buy nobody from the new leagues; first browser test of an expansion career, including the slow season-end step; final release version of the data.
-3. **Waiting on the owner:** nine price proposals, eight held ratings, and the review items Marc Domenech and Hugo López.
-4. **Live site:** the first real January runs on main start at the 00:11 UTC run on 1 January 2027. Check that they pass and look at what is held. Extra manual runs can use up to 22 requests each.
+1. **Next: A5.7b — shared API allowance and typed transfer verification (High reasoning).** Owner approved the A5.7a–e plan. Use the existing `transfer-source.mjs` proof rules and the read-only 208-club monitor described below. Preserve main's 142-club priority and reuse API responses for cross-scope routes. Plan at most two *additional* changed-club requests per scheduled run (88 existing + 8 expansion = 96/day, 4 reserve); enforce the shared daily budget across manual runs and retries, stop on refusal, and never run a second uncoordinated scheduled job against the secret. First build and test offline on this branch. Existing main workflow must not be modified/published. No requests for the 25 currently held discrepancies without resolving their evidence.
+2. **A5.7c:** version-specific append-only event ledger and prefix projection into future expansion profile only, preserving primary/expansion metadata and loan/ownership holds. Deduplicate any shared primary-ledger event; don't overwrite older profiles. **A5.7d:** held-transfer queue and notification compatibility; **A5.7e:** scenario tests, old-save regressions and dry run. The inactive profile remains `liveSquads:false` pending release.
+3. **Then rest of A5:** MLS 2027 registration, budget and roster rules; unverified rights and contracts; CPU clubs buy nobody from new leagues; first browser test of an expansion career, including slow season-end; final release version.
+4. **Waiting on owner:** nine price proposals, eight held ratings, Marc Domenech and Hugo López. Live main's first January runs start 00:11 UTC on 1 January 2027; monitor without triggering unnecessary API requests.
 
-A6 has not started. No merge to main, activation or publication without the owner's explicit approval.
+A6 not started. No merge, activation or publication without explicit owner approval.
+
+## A5.7a — January roster monitoring infrastructure (Codex, 2026-12-30)
+
+**Done, inactive:** extracted existing primary ESPN registry and server-side source loader into `live-squad-rosters.mjs`; the existing `refresh-live-squads.mjs` retains its 142-club selection, processing, cache, API budget, and output behavior. Added explicit ESPN-only `tools/league-expansion/monitor-january-rosters.mjs`, using immutable draft A5 candidate/ratings/A2 identity evidence and the primary confirmed ledger as-of the requested date. It covers 208 distinct ESPN and API-Football club IDs, 5,535 baseline rated identities (4,070 primary + 1,465 expansion). It checks exact name/DOB and observed provider identity, compares both registrations, flags ambiguity, unavailable rosters, missing players, and known former-club/offseason records; prior same-season snapshot can flag previously unseen/unrated arrivals. Primary-only moves remain in the existing sync. It writes no ledger, never approves a move, never uses the API key, and does not emit watcher review lines. Run manually and redirect stdout to an excluded or temporary path:
+
+```sh
+node tools/league-expansion/monitor-january-rosters.mjs 2027-01-01 > /tmp/expansion-roster-report.json
+# Optional offline cache directory (roster-ID.json), prior report, MLS season:
+node tools/league-expansion/monitor-january-rosters.mjs 2027-01-02 - /tmp/expansion-roster-report.json 2026
+```
+
+- **Club IDs:** all 66 provider crest responses obtained and visually matched to the intended clubs via `https://media.api-sports.io/football/teams/{id}.png`, including San Diego FC 25484 (ESPN 22529). Updated note in `api-football-clubs.json`; no logos or raw provider responses committed. Verified all 208 mapping IDs are unique and the two reserve-team mappings are preserved.
+- **Real ESPN dry run:** 208/208 responses, 25 held, 0 eligible for typed-source lookup, 0 API-Football requests; live rosters read on 30 Dec with simulated review date 1 Jan, not a real future snapshot. 19 identity conflicts (mostly missing provider DOB), 3 known MLS former-club/offseason listings (Jones, Corcoran, Harris), 2 dual listings (Bamba, Kaba), 1 unknown destination (Saidi). Do not interpret these as confirmed January transfers. No roster report or raw snapshot committed.
+- **Limitations:** MLS query defaults to 2026 as in the audited baseline; explicit 2027 option available, but validate current-season coverage and transition rules before choosing it. New unmatched listings need a prior successful same-season snapshot; first scan cannot establish their change date. The primary ledger is read from the checkout, so fetch/pull latest branch and reconcile approved primary updates before release; a future expansion-specific ledger is not yet implemented. ESPN alone cannot establish transfer type, date, rights, ownership, fee or signed contract.
+- **Files:** `live-squad-rosters.mjs`, `refresh-live-squads.mjs`, `api-football-clubs.json`, `tools/league-expansion/monitor-january-rosters.mjs`, `tools/league-expansion/verify-a5-january-rosters.mjs`, `HANDOFF.md`.
+- **Checks passed:** `node tools/league-expansion/verify-a5-january-rosters.mjs` (all directions, partial/duplicate/identity/unknown/old-only cases, stale MLS registration, deterministic reports), `node verify-transfer-source.mjs`, `node verify-live-squads.cjs`, `node verify-live-sync.mjs`, `node tools/league-expansion/verify-expansion-publication.cjs` (static only), and live roster scan above. No browser/runtime changes; actual Pages artifact/URL checks still A6. Staged diff and credential/private-info inspection passed before push. No main changes, no new scheduled job, no published expansion.
 
 ## A5 part 6 — January sync with a second source (Claude, 2026-12-30)
 

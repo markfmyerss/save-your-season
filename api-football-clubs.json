@@ -2,7 +2,7 @@
  "schema": 1,
  "source": "https://v3.football.api-sports.io/teams (2024 league lists and name searches)",
  "checkedOn": "2026-12-30",
- "note": "Provider club IDs by game club name. San Diego FC was found by name only and needs confirming before use.",
+ "note": "Provider club IDs by game club name. A5.7a confirmed all 66 expansion IDs via visual inspection of the provider crest endpoint https://media.api-sports.io/football/teams/{id}.png (including San Diego FC 25484); no authenticated requests used.",
  "clubs": {
   "1.FC Köln": [
    192,
