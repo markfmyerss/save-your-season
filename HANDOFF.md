@@ -11,7 +11,8 @@ player details list both pairs; the squad and signing provenance retain the role
 review through the catalogue identity. Rating 77, potential 89, €25m and all other
 release data are unchanged. Tests cover new and prior profiles, position fit,
 search, signing provenance, save/reload and full release browser acceptance.
-Await branch CI and explicit owner approval before publication.
+**CI passed:** run 53036061853 at d6f2d9db252c54a170116b5576150bdbd5afbd6f. Browser profile verifies both role pairs; all release, built artifact, currency and previous-save checks passed.
+Await explicit owner approval before publication.
 
 ## Career display currency — 2026-12-31 (published and verified)
 
