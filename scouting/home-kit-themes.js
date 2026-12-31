@@ -5,6 +5,10 @@
 // https://www.footylogos.com/football-kits/ligue-1-2026-27
 // https://www.footballkitarchive.com/championship-kits-2026-27-l61/
 // https://www.footballkitarchive.com/la-liga-2-kits-2026-27-l151/
+// Expansion references: https://commons.wikimedia.org/wiki/2026%E2%80%9327_Liga_Portugal_kits
+// https://www.footballkitarchive.com/eredivisie-kits-2026-27-l102/
+// https://www.footyheadlines.com/2025/10/mls-2026-kit.html
+// Expansion motifs are stylized club-colour interpretations, not exact current shirt reproductions.
 // Second-tier patterns also draw on club and manufacturer home-kit launch descriptions.
 const overseasHomeKitThemes = (() => {
   const kit = (base, trim, motif, opacity = 0.52) => ({base, trim, motif, opacity});
@@ -151,5 +155,77 @@ const overseasHomeKitThemes = (() => {
     "Real Valladolid": kit("#674095", "#f7f5f2", stripe("#f7f5f2", 15, 30) + ", " + stripe("#b6a0cf", 1, 15, 132), 0.54),
     "Sporting Gijón": kit("#bd2537", "#f5f3ef", stripe("#f5f3ef", 15, 31) + ", " + checks("#d7616c", 12), 0.53),
     "Tenerife": kit("#20538e", "#f2f6f8", "radial-gradient(ellipse at 70% 5%, #f4f7f7 0%, transparent 53%), radial-gradient(ellipse at 95% 80%, #ebf6fa 0%, transparent 48%), " + stripe("#80b3d7", 3, 17, 84), 0.68),
+
+    // Liga Portugal — original home-colour abstractions, not shirt replicas.
+    "Académico de Viseu": kit("#222326", "#f4f3ef", stripe("#626366", 2, 13, 135) + ", " + edge("#f4f3ef"), 0.42),
+    "Alverca": kit("#23468b", "#c21c32", band("#c21c32", 90) + ", " + edge("#f6f3ef"), 0.62),
+    "Arouca": kit("#f3d634", "#24489c", edge("#24489c") + ", " + stripe("#ddba2e", 2, 14, 45), 0.48),
+    "Benfica": kit("#b9192e", "#f7f4ef", stripe("#d04446", 2, 13, 135) + ", " + edge("#f7f4ef"), 0.43),
+    "Braga": kit("#c52433", "#f6f3ef", "linear-gradient(90deg, transparent 0 69%, #f6f3ef 69% 85%, transparent 85%)", 0.51),
+    "CD Nacional": kit("#222427", "#f6f5f1", stripe("#f6f5f1", 10, 23), 0.45),
+    "Casa Pia": kit("#222124", "#c6253b", edge("#c6253b", "#f6f3ef"), 0.56),
+    "Estoril": kit("#f6dc3c", "#234990", band("#234990", 90) + ", " + stripe("#debb30", 1, 13, 135), 0.46),
+    "Estrela Amadora": kit("#f3f4ed", "#267a4b", stripe("#c62536", 8, 26) + ", " + stripe("#267a4b", 15, 26), 0.46),
+    "FC Famalicão": kit("#f3f5f5", "#1d3a61", edge("#1d3a61", "#6284aa"), 0.46),
+    "FC Porto": kit("#1752a4", "#f6f7f3", stripe("#f6f7f3", 12, 25), 0.46),
+    "Gil Vicente": kit("#bd2435", "#f5f2ef", stripe("#de5861", 2, 16, 45) + ", " + edge("#f5f2ef", "#264775"), 0.46),
+    "Marítimo": kit("#17643d", "#bb2838", stripe("#bb2838", 13, 26), 0.62),
+    "Moreirense": kit("#176c3e", "#f5f6ef", checks("#f5f6ef", 28), 0.46),
+    "Rio Ave": kit("#176e48", "#f5f7f0", stripe("#f5f7f0", 9, 22), 0.43),
+    "Santa Clara": kit("#bc2333", "#f4f1e9", stripe("#822536", 4, 15, 135) + ", " + edge("#f4f1e9"), 0.49),
+    "Sporting CP": kit("#147244", "#f6f7f1", stripe("#f6f7f1", 11, 24, 0), 0.48),
+    "Vitória Guimarães": kit("#f5f4ef", "#26272b", edge("#26272b") + ", " + stripe("#deded9", 1, 13, 135), 0.45),
+
+    // Eredivisie
+    "ADO Den Haag": kit("#f0d83e", "#24794b", stripe("#24794b", 11, 25), 0.48),
+    "AZ Alkmaar": kit("#bb2234", "#f7f5f0", edge("#f7f5f0") + ", " + stripe("#d74950", 1, 11, 135), 0.42),
+    "Ajax Amsterdam": kit("#f6f4ef", "#bd2133", band("#bd2133", 90), 0.58),
+    "Excelsior": kit("#242529", "#bd253e", stripe("#bd253e", 8, 23) + ", " + edge("#b9293b"), 0.54),
+    "FC Groningen": kit("#f4f6ef", "#24764b", stripe("#24764b", 11, 27), 0.49),
+    "FC Twente": kit("#b91d30", "#f7f6f2", stripe("#d34c55", 2, 12, 45) + ", " + edge("#f5f4ed"), 0.43),
+    "FC Utrecht": kit("#c22537", "#f6f4ef", band("#f6f4ef", 133), 0.51),
+    "Feyenoord Rotterdam": kit("#f4f3ef", "#c12432", "linear-gradient(90deg, transparent 0 48%, #c12432 48%)", 0.60),
+    "Fortuna Sittard": kit("#f1d63a", "#20734b", edge("#20734b") + ", " + stripe("#c9b93b", 1, 10, 135), 0.46),
+    "Go Ahead Eagles": kit("#b92534", "#f2cb38", stripe("#f2cb38", 12, 26), 0.48),
+    "Heerenveen": kit("#2456a4", "#f4f6f5", stripe("#f4f6f5", 10, 24) + ", " + edge("#bd2535"), 0.45),
+    "NEC Nijmegen": kit("#b92637", "#26774b", band("#26774b", 0) + ", " + stripe("#23262a", 3, 29, 0), 0.62),
+    "PEC Zwolle": kit("#1e56a4", "#f4f6f4", stripe("#f4f6f4", 9, 22, 0), 0.45),
+    "PSV Eindhoven": kit("#b92235", "#f5f4ef", stripe("#f5f4ef", 10, 22), 0.45),
+    "SC Cambuur": kit("#f1d83f", "#254d91", edge("#254d91") + ", " + stripe("#ddc13b", 2, 13, 45), 0.52),
+    "Sparta Rotterdam": kit("#f4f4ef", "#be2637", stripe("#be2637", 11, 25), 0.48),
+    "Telstar": kit("#f4f5f4", "#1b3260", stripe("#d5dce2", 2, 13) + ", " + edge("#1b3260"), 0.43),
+    "Willem II": kit("#f4f4ef", "#1c3d76", stripe("#b92335", 9, 30) + ", " + stripe("#1c3d76", 19, 30), 0.48),
+
+    // MLS — 2026 home-kit and club colours, simplified to the existing CSS card language.
+    "Atlanta United FC": kit("#222126", "#b49355", stripe("#9d2235", 13, 27), 0.68),
+    "Austin FC": kit("#202724", "#48b76a", stripe("#24a355", 12, 24), 0.70),
+    "CF Montréal": kit("#20242b", "#4481c6", stripe("#2457a3", 11, 26), 0.68),
+    "Charlotte FC": kit("#83c5e5", "#f4f5f2", edge("#f4f5f2") + ", " + stripe("#a6d7ef", 2, 12, 135), 0.46),
+    "Chicago Fire FC": kit("#bc2638", "#20375e", band("#20375e", 0) + ", " + edge("#f5f3ef"), 0.51),
+    "Colorado Rapids": kit("#252326", "#a6445e", edge("#a6445e", "#e3d5c6") + ", " + stripe("#674653", 1, 14, 135), 0.52),
+    "Columbus Crew": kit("#f5d83b", "#25262a", stripe("#ddba29", 2, 14, 45) + ", " + edge("#25262a"), 0.48),
+    "D.C. United": kit("#222327", "#bc2636", edge("#bc2636") + ", " + stripe("#4b4447", 2, 12, 135), 0.55),
+    "FC Cincinnati": kit("#23478e", "#ec7936", edge("#ec7936") + ", " + stripe("#3c69af", 2, 14, 35), 0.54),
+    "FC Dallas": kit("#bc273b", "#263f73", stripe("#263f73", 12, 28, 0) + ", " + stripe("#f4f4ee", 1, 14, 0), 0.51),
+    "Houston Dynamo FC": kit("#ef813c", "#272426", edge("#272426") + ", " + stripe("#f7b375", 2, 14, 135), 0.45),
+    "Inter Miami CF": kit("#f1b3c7", "#29272c", edge("#29272c") + ", " + stripe("#e99ab6", 3, 14, 90), 0.49),
+    "LA Galaxy": kit("#f5f5ee", "#223b70", band("#223b70", 132) + ", " + edge("#d4b45c"), 0.48),
+    "LAFC": kit("#222224", "#bfa16b", edge("#bfa16b") + ", " + stripe("#615440", 1, 11), 0.55),
+    "Minnesota United FC": kit("#202d43", "#74b5c5", band("#151b23", 133) + ", " + stripe("#42637d", 2, 14, 45), 0.50),
+    "Nashville SC": kit("#eee43d", "#24264a", edge("#24264a") + ", " + stripe("#dccf36", 2, 14), 0.48),
+    "New England Revolution": kit("#202f50", "#c1283e", stripe("#364b74", 2, 14, 45) + ", " + edge("#c1283e", "#f6f4ef"), 0.52),
+    "New York City FC": kit("#9ccdec", "#233b63", edge("#233b63", "#f4f5f2") + ", " + stripe("#72acd5", 2, 12, 135), 0.47),
+    "Orlando City SC": kit("#542982", "#f4f2ef", stripe("#744ca0", 2, 14, 135) + ", " + edge("#f4f2ef"), 0.48),
+    "Philadelphia Union": kit("#172f44", "#d4bb77", stripe("#617287", 1, 9, 135) + ", " + edge("#d4bb77"), 0.49),
+    "Portland Timbers": kit("#244c36", "#d6b65e", stripe("#487550", 2, 11, 45) + ", " + edge("#d6b65e"), 0.54),
+    "Real Salt Lake": kit("#a3263b", "#e6b83e", stripe("#802535", 10, 24, 0) + ", " + edge("#253d72", "#e6b83e"), 0.53),
+    "Red Bull New York": kit("#262326", "#bf273b", stripe("#bf273b", 4, 20, 130) + ", " + edge("#bf273b", "#f4f2ef"), 0.63),
+    "San Diego FC": kit("#242a38", "#bdc4c6", stripe("#525c6c", 2, 14, 135) + ", " + edge("#b5c2c7", "#3977b1"), 0.53),
+    "San Jose Earthquakes": kit("#214f96", "#25262b", stripe("#5e89c2", 2, 13, 135) + ", " + edge("#25262b", "#b92335"), 0.52),
+    "Seattle Sounders FC": kit("#65ad45", "#254e94", edge("#254e94", "#9ccde5") + ", " + stripe("#97c36b", 2, 14), 0.49),
+    "Sporting Kansas City": kit("#aecce8", "#253b5d", stripe("#253b5d", 5, 25, 0) + ", " + edge("#253b5d"), 0.47),
+    "St. Louis CITY SC": kit("#bd2355", "#243051", edge("#243051") + ", " + stripe("#d94b75", 2, 13, 135), 0.50),
+    "Toronto FC": kit("#b32539", "#acb0b5", stripe("#762c3a", 2, 12, 45) + ", " + edge("#c2c4c7"), 0.48),
+    "Vancouver Whitecaps": kit("#f4f6f5", "#233c63", band("#233c63") + ", " + edge("#82b6de"), 0.52),
   };
 })();

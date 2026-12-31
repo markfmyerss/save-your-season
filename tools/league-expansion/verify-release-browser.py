@@ -72,6 +72,28 @@ with sync_playwright() as pw:
  print('market options',p.locator('#market-league').locator('option').all_text_contents(),flush=True)
  for league in ['Liga Portugal','Eredivisie','MLS']:
   assert league in p.locator('#market-league').locator('option').all_text_contents()
+ # Exercise the actual card renderer for every expansion club in Chromium.
+ # The fixture blocks external images, so also verify the fallback tile and URL.
+ checks=p.evaluate("""()=>{
+   const host=document.createElement('div');host.className='market-results';
+   document.body.append(host);
+   const failures=[];
+   for(const club of Object.values(expansionRelease.additionalMarketClubs).flat()){
+     const player=marketPlayers.find(p=>currentMarketClub(p)===club);
+     if(!player){failures.push(club+' missing player');continue;}
+     const card=marketCard(player);host.replaceChildren(card);
+     const kit=homeKitThemes[club],style=getComputedStyle(card),pattern=getComputedStyle(card,'::before');
+     const deal=transferDealClub(club,'home');
+     if(!kit||style.getPropertyValue('--card-club-bg').trim()!==kit.base||
+       pattern.backgroundImage==='none'||!card.querySelector('.club-tile')?.textContent||
+       card.querySelector('img')?.getAttribute('src')!==clubCrestUrls[club]||
+       deal.style.getPropertyValue('--result-kit-pattern')!==kit.motif)
+       failures.push(club+' missing branding');
+   }
+   host.remove();return failures;
+ }""")
+ assert not checks,checks
+ print('PASS all 66 club card patterns and crest fallbacks in Chromium',flush=True)
  p.set_viewport_size({'width':390,'height':844})
  for hash in ['calendar','table','table/background','transfers']:
   p.evaluate('(h)=>location.hash=h',hash)

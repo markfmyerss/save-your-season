@@ -20,7 +20,10 @@ jobs:
       - name: Verify the actual release and prior catalogue isolation
         run: |
           git fetch origin main
-          git worktree add --detach "$RUNNER_TEMP/main-baseline" origin/main
+          # Pin the last pre-expansion main for legacy-save checks; live main now has the expansion.
+          git worktree add --detach "$RUNNER_TEMP/main-baseline" 716a60c476ed83b6ee8df5d26beaaad21d5f7319
+          git worktree add --detach "$RUNNER_TEMP/published-expansion" 0ac8b8bd1680d3e4c79a5113fb26a20afda69260
+          node tools/league-expansion/verify-expansion-branding.cjs "$RUNNER_TEMP/published-expansion"
           node tools/league-expansion/verify-release.cjs "$RUNNER_TEMP/main-baseline"
       - name: Build Pages without deploying
         uses: actions/jekyll-build-pages@v1
