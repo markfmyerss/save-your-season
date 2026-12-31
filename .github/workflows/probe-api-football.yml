@@ -5,6 +5,7 @@ on:
     branches: [codex/league-expansion]
     paths:
       - tools/league-expansion/probe-api-football.mjs
+      - tools/league-expansion/probe-api-football.json
       - .github/workflows/probe-api-football.yml
 permissions:
   contents: read
