@@ -94,6 +94,23 @@ with sync_playwright() as pw:
  }""")
  assert not checks,checks
  print('PASS all 66 club card patterns and crest fallbacks in Chromium',flush=True)
+ # Compact search cards omit the estimate suffix; the clicked player profile
+ # retains it. Check both ordinary GBP and MLS USD modelled valuations.
+ for player_name in ['Cihan Kahraman','Aaron Long']:
+  p.locator('#market-query').fill(player_name)
+  card=p.locator('#market-results .target-card').filter(has_text=player_name)
+  card.wait_for()
+  value=card.locator('.market-card-value').inner_text()
+  assert '(estimate)' not in value, value
+  card.locator('.market-player-link').click()
+  detail=p.locator('#profile-market-value')
+  detail.wait_for()
+  assert detail.inner_text()==value+' (estimate)', (player_name,value,detail.inner_text())
+  p.locator('#player-back').click()
+  p.wait_for_function("location.hash==='#transfers'")
+ p.locator('#market-query').fill('')
+ print('PASS GBP and USD estimates absent from search cards, retained on player profiles',flush=True)
+
  p.set_viewport_size({'width':390,'height':844})
  for hash in ['calendar','table','table/background','transfers']:
   p.evaluate('(h)=>location.hash=h',hash)

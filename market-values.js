@@ -277,15 +277,16 @@ function renderContractFacts(player) {
   }
 }
 
-function marketValueText(player) {
+function marketValueText(player, showEstimate = true) {
   if (!dynamicValuationEur(player,player.club) && !numericMarketValue(player.valueEur) && !player.promoted && !player.transfermarktId && (marketValueState === "idle" || marketValueState === "loading")) return "Loading market value…";
   const eur = playerMarketValueEur(player);
   if (!eur) return "Market value unavailable";
+  const estimateLabel = showEstimate && player.modeledValue ? " (estimate)" : "";
   const dollars=typeof expansionLocalUsd==="function"?expansionLocalUsd(player,eur*poundsPerEuro):null;
-  if(dollars!==null)return new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",notation:"compact",maximumFractionDigits:0}).format(dollars)+(player.modeledValue?" (estimate)":"");
+  if(dollars!==null)return new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",notation:"compact",maximumFractionDigits:0}).format(dollars)+estimateLabel;
   return new Intl.NumberFormat("en-GB", {
     style:"currency", currency:careerCurrency, notation:"compact", maximumFractionDigits:0,
-  }).format(careerMoney(eur * poundsPerEuro))+(player.modeledValue?" (estimate)":"");
+  }).format(careerMoney(eur * poundsPerEuro))+estimateLabel;
 }
 
 let marketValueRequest;
@@ -308,7 +309,7 @@ async function fetchMarketValues() {
   }
   for (const element of document.querySelectorAll("[data-market-value]")) {
     const player = marketPlayerById(element.dataset.marketValue);
-    if (player) element.textContent = marketValueText(player);
+    if (player) element.textContent = marketValueText(player, element.dataset.marketValueCompact !== "true");
     if (element.id === "profile-market-value") {renderContractFacts(player);renderProfileAge(player);}
   }
 }
