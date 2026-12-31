@@ -496,3 +496,18 @@ Merged into `codex/league-expansion` on 2026-12-31 along with main's data refres
   phone and the built Pages artifact are untested.
 - NEXT: prepare the release switch (left off,
   must set transferPathways:true) and check early January real transfers.
+
+## Release switch prepared, OFF (2026-12-31)
+
+- DONE: `tools/league-expansion/prepare-release.cjs <outDir>` writes the four switched files
+  (expansion-release.js, league-world.js, p2-opening-catalogue.js, career.html). Writing into the repo
+  needs `--apply`, only after explicit owner go-ahead. Version `p2-market-expansion-v1`,
+  labeled-estimate, transferPathways true, liveSquads true with an EMPTY expansion ledger (original
+  leagues keep their live events; expansion transfers are not monitored until approved).
+- Checked in a temporary copy (headless Chromium): new Everton career uses the release version,
+  mid-match save reloads identically, an origin/main save opens unchanged, no errors or 404s.
+  The three new leagues stay recruitment-only (not selectable to manage), by design.
+- NOT done: check real early-January transfers (window opens 2027-01-01); owner approval of the
+  European club budgets/wage caps (currently the unapproved references); owner go-ahead. After
+  --apply, rerun the verifiers: some assume the leagues are off and may need updating.
+
