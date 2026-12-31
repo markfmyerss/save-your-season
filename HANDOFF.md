@@ -13,8 +13,9 @@
 
 1. Read the first January sync run (due 00:11 UTC, 1 January 2027). If it failed or a new career does not open, fix that first and do nothing below.
 2. **Approved by the owner (testing only, no publishing):** test automatic confirmation for Liga Portugal and Eredivisie on this branch. MLS stays with the owner's review.
-   - `january-transfer-ledger.mjs` and `monitor-january-rosters.mjs` still read the old inactive candidate (1,465 players) and its ratings file. Point them at the released data (`expansion-release.js`, 1,614 players, version `p2-market-expansion-v3-boundary`, plus `boundary-squads.js`). Their four verifiers pass today against the old draft only.
-   - Then rehearse with real ESPN rosters in a temporary cache (ESPN answers from the cloud shell). Compare with what the live sync confirms and holds.
+   - **DONE:** the tool reads the released data through `january-release-data.mjs` (1,614 players, `p2-market-expansion-v3-boundary`, boundary squads) and refuses to run if the live version changes. The ledger verifier compares it with what a real new career loads. All four January tool verifiers pass.
+   - **DONE:** real ESPN dry run dated 31 December: 208 of 208 squads in 6 seconds, 66 review items, no API-Football requests. 48 are MLS. Of 16 Portuguese or Dutch items, 15 are identity conflicts to resolve by hand and one is missing from his club's list. Mohamed Bamba (Lorient) and Mohamed Kaba (Lecce) already appear at Gil Vicente but are still listed at their old clubs.
+   - **NEXT:** repeat the dry run after the first January run, compare with what the live sync confirms and holds, and review the 15 identity conflicts.
    - The API-Football key works only in the scheduled main workflow, with two of 24 requests per run set aside for these clubs, so dates and types cannot be tested live from the branch. Report that limit; do not work around it.
    - No main change, live ledger entry, schedule or notification without new approval.
 

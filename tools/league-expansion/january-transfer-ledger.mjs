@@ -1,12 +1,10 @@
 // Inactive, append-only evidence ledger. A separate owner-approved release must
 // pin a new profile; neither this module nor its JSON is a browser asset.
 import {read,loadLiveSquadInputs} from "../../live-squad-rosters.mjs";
+import {releasedExpansion} from "./january-release-data.mjs";
 export async function draftProjectionInputs(){
- const api=await loadLiveSquadInputs(),candidate=JSON.parse(await read("data/market-candidates/expansion-a5-candidate.json"));
- if(candidate.releaseApproved||candidate.liveSquads||candidate.selectable)throw Error("Expected inactive draft");
- return {model:api.liveSquadModel,profile:candidate.version,primary:api.p2OpeningData,
-  external:{...api.p2ExternalData,clubs:{...api.p2ExternalData.clubs,...candidate.externalPatch.clubs}},
-  cohorts:candidate.additionalMarketClubs,canonical:api.worldCanonicalClub};
+ const api=await loadLiveSquadInputs(),released=await releasedExpansion(api);
+ return {model:api.liveSquadModel,profile:released.version,primary:api.p2OpeningData,external:released.external,cohorts:released.cohorts,canonical:api.worldCanonicalClub};
 }
 export function emptyLedger(profile){return {schema:1,profile,active:false,events:[]};}
 export async function initialDraftLedger(profile){

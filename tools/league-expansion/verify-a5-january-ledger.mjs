@@ -11,7 +11,12 @@ const result=stage([evidence()]);
 assert.equal(result.staged.length,1);assert.equal(ledger.events.length,0);
 assert.equal(result.projection.outside.get(to)[0].row[0],row.key);
 assert.equal(result.projection.fees.get(from),1200000);assert.equal(result.projection.fees.get(to),-1200000);
-assert.deepEqual(JSON.parse(JSON.stringify(result.projection.outside.get(to)[0].entry)),row);
+assert.deepEqual(JSON.parse(JSON.stringify(result.projection.outside.get(to)[0].entry)),JSON.parse(JSON.stringify(row)));
+{// The tool must see the players and clubs a new career really loads.
+ const {createRequire}=await import("node:module"),{makeContext}=createRequire(import.meta.url)("../../verify-career-runtime.cjs");
+ const live=JSON.parse(makeContext("Arsenal",true,null,undefined,"2026-12-31T18:00:00Z").run(`JSON.stringify({version:p2OpeningVersion,cohorts:p2OpeningProfile.additionalMarketClubs,rows:Object.values(p2OpeningProfile.externalData.clubs).flat().map(r=>[r.key,r.club,r.name,r.birth,r.position,r.overall,r.recruit])})`));
+ assert.equal(profile,live.version);assert.deepEqual(JSON.parse(JSON.stringify(cohorts)),live.cohorts);
+ assert.deepEqual(JSON.parse(JSON.stringify(Object.values(external.clubs).flat().map(r=>[r.key,r.club,r.name,r.birth,r.position,r.overall,r.recruit]))),live.rows);}
 const before=JSON.stringify(result.ledger);
 assert.equal(stage([evidence()],result.ledger).duplicate.length,1);
 assert.equal(stage([evidence({feeEur:2})],result.ledger).held.length,1);

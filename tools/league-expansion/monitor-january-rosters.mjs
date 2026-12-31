@@ -1,5 +1,6 @@
 // A5.7a: explicit, read-only expansion registration monitor. No transfer API,
 // ledger writes, publishing, or browser imports. Reports are evidence, not moves.
+import {releasedExpansion} from "./january-release-data.mjs";
 import {readFile} from "node:fs/promises";
 import {pathToFileURL} from "node:url";
 import {join} from "node:path";
@@ -25,12 +26,12 @@ export function defaultMlsRosterSeason(now){
 export async function monitorInputs(now,mlsSeason=defaultMlsRosterSeason(now),rehearsal=null){
  const api=await loadLiveSquadInputs(),canon=api.worldCanonicalClub;
  if(!api.liveSquadModel.date(now)||!["2026","2027"].includes(mlsSeason))throw Error("Invalid date or MLS season");
- const [candidate,ratings,provider,reviewed,...cohorts]=await Promise.all([
-  "data/market-candidates/expansion-a5-candidate.json","data/league-expansion/ratings-values-a5-terms.json",
+ const [ratings,provider,reviewed,...cohorts]=await Promise.all([
+  "data/league-expansion/ratings-values-a5-mls.json",
   "api-football-clubs.json","live-squad-reviewed.json",
   ...["liga-portugal-a2a","eredivisie-a2b","mls-a2c"].map(x=>"data/league-expansion/"+x+".json")
  ].map(json));
- if(candidate.releaseApproved||candidate.selectable||candidate.liveSquads)throw Error("Expected inactive A5 candidate");
+ const released=await releasedExpansion(api);
  const {espn,sameClubSides}=primaryRosterRegistry(api),clubs=new Map(),providerIds=new Set(),espnIds=new Set();
  const add=(raw,code,id,expansion,season)=>{
   const club=canon(raw),providerId=provider.clubs[raw]?.[0];
@@ -41,7 +42,7 @@ export async function monitorInputs(now,mlsSeason=defaultMlsRosterSeason(now),re
  for(const raw of Object.keys(api.p2OpeningData.clubs))add(raw,...(espn.get(canon(raw))??[]),false,"2026");
  if(clubs.size!==142)throw Error("Unexpected primary club count");
  for(const [league,code] of Object.entries(codes)){
-  const list=candidate.additionalMarketClubs[league];
+  const list=released.cohorts[league];
   if(list?.length!==counts[league])throw Error("Unexpected cohort size: "+league);
   for(const raw of list){
    const c=ratings.clubContext[raw];
@@ -72,7 +73,7 @@ export async function monitorInputs(now,mlsSeason=defaultMlsRosterSeason(now),re
  }
  const sourceRows=new Map(cohorts.flatMap(c=>c.players.map(p=>[p.candidateId,p])));
  const rated=new Map(ratings.players.map(p=>[p.personKey,p]));
- for(const [raw,rows] of Object.entries(candidate.externalPatch.clubs))for(const p of rows){
+ for(const [raw,rows] of Object.entries(released.clubs))for(const p of rows){
   const r=rated.get(p.key);
   if(!r||r.club!==raw)throw Error("Candidate/rating identity mismatch: "+p.key);
   const source=sourceRows.get(r.candidateId)?.espn;
@@ -89,7 +90,7 @@ export async function monitorInputs(now,mlsSeason=defaultMlsRosterSeason(now),re
   people.set(p.key,{key:p.key,club:canon(raw),name:p.name,birth:p.birth,aliases:[...(p.aliases??[]),source?.name,source?.fullName,source?.shortName].filter(Boolean),
    espnId:source?.espnId?String(source.espnId):null,tm:p.tm,overall:p.overall,loanRestricted:p.expansion.loanRestricted,rightsClub:p.expansion.rightsClub?canon(p.expansion.rightsClub):null,formerListing:r.evidence?.usage?.formerClub?canon(r.evidence.usage.club):null});
  }
- return {clubs,people,version:candidate.version,fold:api.valuationKey,sameClubSides,resolveClub};
+ return {clubs,people,version:released.version,fold:api.valuationKey,sameClubSides,resolveClub};
 }
 
 // External roster envelopes must identify the requested MLS competition,
