@@ -11,8 +11,12 @@ branding script cache keys. The runtime branding verifier passed all 66 using th
 actual card/deal functions, with unchanged prior clubs, market catalogue and domestic
 cup identities. Branch CI checks Chromium rendering against the built artifact;
 the pre-expansion save baseline is pinned now that main has the expansion.
-Next: verify branch CI and obtain the owner’s explicit approval before publishing
-this separate branding change to main.
+**CI passed:** run 53026605203 at f46d222833162bea152f527ceccaeb5f332e9ae9.
+The actual Pages build, seven-league legacy save comparisons, all 66 browser card
+patterns and fallback crest checks, desktop/mobile smoke and save reload passed.
+External crest requests are blocked in CI; their source IDs and fallback tiles are
+verified, not remote image availability. Next: obtain the owner’s explicit approval
+before publishing this separate branding change to main.
 
 ## CODEX RELEASE CANDIDATE — 2026-12-31 (supersedes older inactive status)
 
