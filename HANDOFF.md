@@ -1,5 +1,19 @@
 # Save Your Season — league expansion handoff
 
+## Expansion player-card branding — 2026-12-31 (unpublished)
+
+Owner requested matching club player-card branding for all 66 new recruitment clubs.
+Added original home-colour CSS motifs and verified A2 crest IDs/fallback abbreviations
+for 18 Portuguese, 18 Dutch and 30 MLS clubs; the existing renderer also covers
+shortlists and transfer deals. Designs are stylized interpretations, not exact shirt
+replicas; no roster, finance, transfer or playable-league changes. Bumped both HTML
+branding script cache keys. The runtime branding verifier passed all 66 using the
+actual card/deal functions, with unchanged prior clubs, market catalogue and domestic
+cup identities. Branch CI checks Chromium rendering against the built artifact;
+the pre-expansion save baseline is pinned now that main has the expansion.
+Next: verify branch CI and obtain the owner’s explicit approval before publishing
+this separate branding change to main.
+
 ## CODEX RELEASE CANDIDATE — 2026-12-31 (supersedes older inactive status)
 
 **PUBLISHED AND LIVE VERIFIED. Owner explicitly approved publication to main (2026-12-31).**
