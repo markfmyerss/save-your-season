@@ -1,6 +1,6 @@
 # Save Your Season — league expansion handoff
 
-**Status: A1–A4C complete as an inactive, tested draft. A5 is in progress (signing standard done; rating corrections and loan clock drafted and AWAITING OWNER APPROVAL; first live registration audit clean). A6 not started. Do not merge into main or activate any new league/cohort without the owner's explicit approval.** No known broken checks in this checkpoint; the expansion is intentionally incomplete as a feature.
+**Status: A1–A4C complete as an inactive, tested draft. A5 is in progress (signing standard done; 77 rating corrections approved and applied to a new inactive draft; loan clock design AWAITING OWNER APPROVAL; first live registration audit clean). A6 not started. Do not merge into main or activate any new league/cohort without the owner's explicit approval.** No known broken checks in this checkpoint; the expansion is intentionally incomplete as a feature.
 
 Base: public main `053a519be60e89b77a1d9a4bcc71a01b00ee7e67` (December 30, 2026). Includes Claude's `d8ca62f` test repairs and the two subsequent documentation commits. The first shared branch commit consolidates the previous local A1–A3 checkpoints onto that actual Git history. Only this branch is being handed off; the public site is unchanged.
 
@@ -22,7 +22,20 @@ Base: public main `053a519be60e89b77a1d9a4bcc71a01b00ee7e67` (December 30, 2026)
 - Commit and push after every finished piece and before long/risky work; do not wait for an approaching usage limit. Before each push inspect the staged file list and diff (including generated data) for passwords, API keys, credentials, private information or unintended artifacts. This repository is public. Never include raw archives, personal paths, private account details or credentials.
 - Update **HANDOFF.md** with every push: finished, partially done, exact next step, changed files, checks run/results, known issues. Clearly label **UNFINISHED/BROKEN** at the top if pushing incomplete or broken work. Verify the remote branch head after pushing. Preserve the existing public-main maintenance/approval boundaries in AGENTS.md.
 
-## A5 part 2 — drafts awaiting owner approval (Claude, 2026-12-30)
+## A5 part 3 — approved rating corrections applied to a new draft (Claude, 2026-12-30)
+
+**Owner decision (chat, 2026-12-30):** apply the confident corrections and leave the uncertain ones. 77 applied; 8 kept at their A3 rating (Doumbia, Nicolás Fernández, Ernst, Hamache, Baouf, Plug, Mendonça, Costarelli; reasons in `a5-owner-decision.json`). This approves draft ratings only, not release, the loan clock, the nine price proposals or publication.
+
+**Use these files from now on (all inactive, excluded from Pages):** `data/league-expansion/ratings-values-a5.json`, `data/league-expansion/finance-a5.json`, `data/market-candidates/expansion-a5-candidate.json`. The A3/A4A/A4C files are unchanged history.
+
+- `apply-a5-ratings.cjs` first reproduces all 1,465 A3 valuations and the A3 summary exactly, then changes only the 77 rows. Shared maths moved to `a5-model.cjs`. `build-a4a.cjs` and `build-a4c.cjs` accept optional `EXPANSION_*` environment inputs; defaults still replay the old files byte-identically.
+- Estimated value of the 77 fell from EUR 245.9m to 128.7m in total. A lower rating alone never raises a price (8 rows keep their A3 price). Budget references moved for 20 European clubs. The nine pending price proposals are unchanged.
+- Known residual: Viseu is still sixth in Liga Portugal by top-11 mean (74.91), above Vitória Guimarães (74.45). Cambuur is ninth (74.27) because three of its players were held.
+- **Checks:** new `verify-a5-draft`, plus `verify-a5-ratings`, `verify-a5-admission --season` (now uses the A5 candidate; 1,445 signable, squads 20–31 after summer), `verify-a4c-data`, `verify-a4c-runtime`, `verify-a4b`, `verify-a4a`, `verify-a3`, `verify-expansion-publication`, `verify-live-squads` all passed. No browser test; no runtime file changed. CPU buying from the new leagues is still 0 of 228 moves.
+
+**Exact next step:** (1) owner approval of `A5-LOAN-CLOCK.md`, then implement it; (2) choose a working January transfer source, then version-pinned event routing for the new cohorts; (3) the eight held ratings and nine price proposals remain open for the owner.
+
+## A5 part 2 — drafts prepared for owner review (rating part superseded by part 3) (Claude, 2026-12-30)
 
 **Nothing in this part is applied.** A3 ratings, the A4C candidate, runtime files and main are unchanged.
 

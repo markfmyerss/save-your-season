@@ -5,7 +5,8 @@ const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypt
 const ROOT=path.resolve(__dirname,'../..'),DIR=path.join(ROOT,'data/league-expansion');
 const read=f=>fs.readFileSync(f,'utf8'),json=f=>JSON.parse(read(f)),sha=f=>crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex');
 const file=f=>path.join(DIR,f),root=f=>path.join(ROOT,f);
-const A3='ratings-values-a3.json',A2='identity-reconciliation-a2d.json',MLS='mlspa-wage-evidence-a4a.json',EU='european-wage-evidence-a4a.json';
+// Defaults replay A4A; A5 passes a later ratings draft without editing A3.
+const A3=process.env.EXPANSION_RATINGS??'ratings-values-a3.json',A2='identity-reconciliation-a2d.json',MLS='mlspa-wage-evidence-a4a.json',EU='european-wage-evidence-a4a.json';
 const a3=json(file(A3)),a2=json(file(A2)),mls=json(file(MLS)),eu=json(file(EU));
 const {historicalRuntime}=require('./historical-runtime.cjs');
 const historicalHashes=json(file('finance-a4a.json')).runtimeEvidence;

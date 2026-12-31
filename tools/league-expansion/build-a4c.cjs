@@ -7,7 +7,7 @@ const hashes={};
 function read(file,root=DIR){
  const raw=fs.readFileSync(path.join(root,file)); hashes[file]=crypto.createHash('sha256').update(raw).digest('hex'); return raw.toString('utf8');
 }
-const a3=JSON.parse(read('ratings-values-a3.json')),a4a=JSON.parse(read('finance-a4a.json')),
+const a3=JSON.parse(read(process.env.EXPANSION_RATINGS??'ratings-values-a3.json')),a4a=JSON.parse(read(process.env.EXPANSION_FINANCE??'finance-a4a.json')),
  a4b=JSON.parse(read('mls-policy-a4b.json')),a2d=JSON.parse(read('identity-reconciliation-a2d.json'));
 const ctx=vm.createContext({});
 for(const f of ['p2-opening-data.js','p2-external-data.js'])vm.runInContext(read(f,ROOT),ctx);
@@ -71,7 +71,7 @@ for(const [club,cf] of Object.entries(a4a.clubs)){
   currentCashUsd:null,currentGamUsd:null,currentSalaryBudgetRoomUsd:null,releaseApproved:false,cpuRecruit:false};
 }
 for(const l of Object.values(cohorts))l.sort();
-const result={schema:'sys-expansion-candidate-v1',version:'p2-market-expansion-a4c-candidate',baseVersion:'p2e6-opening-v3-positional',
+const result={schema:'sys-expansion-candidate-v1',version:process.env.EXPANSION_CANDIDATE??'p2-market-expansion-a4c-candidate',baseVersion:'p2e6-opening-v3-positional',
  releaseApproved:false,selectable:false,liveSquads:false,asOf:a3.asOf,inputs:hashes,
  unverifiedDefaults:{currentSalaryVerified:false,currentRightsVerified:false,currentContractVerified:false,currentWagePayer:null,currentCapChargeUsd:null},
  currency:{asOf:a4a.currency.asOf,internal:'GBP',gbpPerEur,gbpPerUsd,usdPerEur:a4a.currency.usdPerEur},

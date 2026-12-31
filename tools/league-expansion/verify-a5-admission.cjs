@@ -1,11 +1,11 @@
 'use strict';
 // Rehearse the owner-chosen "labeled-estimate" admission standard with the real
-// inactive A4C candidate rows. Approvals exist only in this temporary VM copy.
+// inactive A5 candidate rows. Approvals exist only in this temporary VM copy.
 // Usage: node verify-a5-admission.cjs [--season]
 const fs=require('node:fs'),path=require('node:path'),os=require('node:os'),vm=require('node:vm'),assert=require('node:assert/strict');
 const root=path.resolve(__dirname,'../..'),read=f=>fs.readFileSync(path.join(root,f),'utf8');
 const {makeContext}=require(path.join(root,'verify-career-runtime.cjs')),policy=require(path.join(root,'market-expansion-policy.js'));
-const draft=JSON.parse(read('data/market-candidates/expansion-a4c-candidate.json'));
+const draft=JSON.parse(read('data/market-candidates/expansion-a5-candidate.json'));
 assert.equal(draft.releaseApproved,false);assert.equal(draft.selectable,false);
 const base=vm.runInNewContext(read('p2-external-data.js')+'\np2ExternalData');
 function rehearsal(standard){
