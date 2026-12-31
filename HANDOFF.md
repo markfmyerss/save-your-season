@@ -51,8 +51,16 @@ Base: public main `053a519be60e89b77a1d9a4bcc71a01b00ee7e67` (December 30, 2026)
      table, World, transfers; a Eredivisie signing and the 2027/28 opener work. The Compare button is
      still cut off on the profile there because this branch lacks main's fix (2f6e027).
    - Not tested: Safari/Firefox, real phone, long multi-season career, built Pages artifact.
-   - NEXT: owner decides whether computer clubs must buy from the new leagues before launch; merge
-     main into this branch (brings the Compare fix) before any release.
+   - DONE (owner asked): computer-club transfer pathways. Rules and results in
+     tools/league-expansion/A5-CPU-RECRUITMENT.md (last section). Changed: market-expansion-policy.js,
+     p2-opening-catalogue.js, competitive-bids.js, transfer-offers.js, a5-rehearsal.cjs,
+     verify-a5-admission.cjs, new verify-a5-pathways.cjs. Checks: all A3/A4/A5, A1, live-squads,
+     career-runtime and phase3/34 verifiers passed (verify-a5-admission needed the new expectation);
+     after a later speed trim, pathways, admission --season, january-career and mls-transition passed.
+     Browser full season (before the trim): no errors; season-end pause 5.5s (was 4.6s), summer
+     advance about 3s (was 2s). Not re-timed after the trim; old-save and phone runs not repeated.
+     Release manifest must set `transferPathways: true`.
+   - NEXT: owner tries the volumes; merge main into this branch (Compare fix) before any release.
    - Changed: `a5-mls-recheck-decision.json` (new), `apply-a5-mls-additions.cjs`,
      `verify-a5-mls-additions.cjs`, `verify-a5-admission.cjs`, `build-a5-candidate.sh`, MLS
      ratings/finance/candidate files.
