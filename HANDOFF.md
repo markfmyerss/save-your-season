@@ -14,7 +14,11 @@ one display denomination; existing estimate labelling rules remain. Runtime setu
 checks passed for all three choices, including amount round trips, custom budgets,
 profile values, save/reload, conflicting URL parameters and invalid saved code.
 Branch CI includes actual browser launch and cross-league value/wage verification.
-Await CI and explicit approval before publishing to main.
+**CI passed:** run 53032347844 at 6d73832dc1b8f3c84ae35e6f76ed2acac51ae1aa.
+All release, Pages artifact, legacy isolation and Chromium acceptance checks passed,
+including USD/EUR launch, cross-club market/profile values and wage displays,
+custom budget conversion, reload and existing-save compatibility.
+Await explicit approval before publishing to main.
 
 ## Transfer search estimate labels — 2026-12-31 (published and live verified)
 
