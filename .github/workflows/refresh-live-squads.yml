@@ -26,6 +26,7 @@ jobs:
           API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
       - run: node verify-live-squads.cjs
       - run: node verify-live-release-replay.mjs
+      - run: node tools/league-expansion/verify-january-routes.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:

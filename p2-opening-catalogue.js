@@ -829,8 +829,10 @@ function expansionPlayerRecord(player){
  // The original approved evidence remains in records. A confirmed registration
  // is not evidence of a new contract term, wage or independently verified title.
  const current={...row,club:worldCanonicalClub(edit.event.to),contractExpiry:edit.expiry??null,contractSource:edit.expiry?edit.event.source:null,
-  expansion:{...row.expansion,rightsClub:null,currentRightsVerified:false,currentContractVerified:Boolean(edit.expiry)}};
- current.recruit=row.recruit&&marketExpansionPolicy.saleReady(current,activeMarketExpansion.admissionStandard);
+  registrationChanged:true,
+  expansion:{...row.expansion,rightsClub:edit.loan?.parent??null,loanRestricted:false,activeLoan:Boolean(edit.loan),loan:null,currentRightsVerified:false,currentContractVerified:Boolean(edit.expiry)}};
+ // A recall ends the opening loan that withheld him; a new loan withholds him.
+ current.recruit=(row.recruit||row.expansion.loanRestricted===true)&&marketExpansionPolicy.saleReady(current,activeMarketExpansion.admissionStandard);
  return current;
 }
 function expansionRouteStatus(player,seller,buyer,kind="sale"){
@@ -857,14 +859,16 @@ function expansionWageScreen(club){return marketExpansionPolicy.wageScreen(activ
 // published or verified-only profile. Owners are exact reviewed names.
 let expansionLoanCommitmentCache;
 function expansionLoanCommitments(){
- return expansionLoanCommitmentCache??=!expansionUsesEstimates()?[]:[...activeMarketExpansion.records.values()].filter(r=>r.expansion.loanRestricted).map(row=>{
+ return expansionLoanCommitmentCache??=!expansionUsesEstimates()?[]:[...activeMarketExpansion.records.values()].filter(r=>r.expansion.loanRestricted&&!liveSquadProjection?.edits.get(r.key)?.registrationChanged).map(row=>{
   const clock=marketExpansionPolicy.loanClock(row),tracked=p2HasPrimaryClub(clock.owner)||Boolean(expansionClubPolicy(clock.owner));
   if(tracked!==clock.ownerTracked)throw Error("Loan owner is not a reviewed club: "+clock.owner);
   return {key:row.key,name:row.name,row,borrower:worldCanonicalClub(row.club),parent:worldCanonicalClub(clock.owner),tracked,expiry:clock.end,estimatedExpiry:clock.estimated};
  });
 }
 function expansionLoanReturn(player){
- const key=player?.p2ExternalKey;if(!key||!activeMarketExpansion)return null;
+ const key=player?.p2ExternalKey;if(!activeMarketExpansion)return null;
+ // A confirmed January loan returns through the shared opening-loan registry.
+ if(!key)return player?.expansionKey&&liveSquadEdit(player)?.loan?realLoanReturnForPlayer(player,null):null;
  return (seasonOpening.loanReturns??[]).find(r=>r.expansionLoanKey===key)??null;
 }
 // Back at a modelled owner, so the opening loan no longer blocks him.

@@ -31,7 +31,9 @@ assert.throws(()=>projectDraft({context,ledger:priorOutbound,primaryEvents:[{...
 const matching=stage([outbound],ledger,[shared]);assert.equal(matching.duplicate.length,1);assert.equal(matching.projection.fees.get(main),1200000);
 assert.equal(stage([outbound],ledger,[{...shared,feeEur:5}]).held.length,1);
 assert.equal(stage([evidence({key:original[0],from:main,to,kind:"free",feeEur:0})],ledger,[shared]).held.length,1);
-assert.throws(()=>projectDraft({context,ledger,primaryEvents:[{...shared,to:mls}],now}),/separate review/);
+// Confirmed primary moves to MLS load; a loan with no return clock does not.
+assert.doesNotThrow(()=>model.expansionPrefix({...context,primaryEvents:[{...shared,to:mls}],events:[],through:now}));
+assert.throws(()=>model.expansionPrefix({...context,primaryEvents:[{...shared,to:mls,kind:"loan",parent:shared.from,feeEur:null,expiry:"2027-12-31"}],events:[],through:now}),/separate review/);
 assert.equal(model.expansionPrefix({...context,primaryEvents:[],events:result.ledger.events,through:"2027-01-04"}).length,0);
 assert.throws(()=>model.expansionPrefix({...context,profile:"wrong",primaryEvents:[],events:result.ledger.events,through:now}),/Ineligible/);
 console.log("PASS inactive expansion ledger: actual profile identities, all three European routes, immutable replay, shared fee once, conflicts and unsupported routes held, coherent prefix");

@@ -75,11 +75,25 @@ const liveSquadModel=(()=>{
     x?.rightsClub&&canonical(x.rightsClub)!==person.club||
     person.row&&primary.reviewedLoans.some(l=>l.activeLoan&&(l.tmId!=null&&person.row[4]!=null&&String(l.tmId)===String(person.row[4])||l.name===person.row[1]&&l.birth===person.row[3]));
   };
+  // Confirmed primary-ledger moves with a recruitment club. An opening loanee
+  // can only go back to his recorded owner first; later moves then follow the
+  // ordinary projection. Loans past the summer return day have no clock yet.
+  const freed=new Set();
+  const primaryRouteHeld=e=>{
+   if(!["permanent","free","loan","recall","release"].includes(e.kind))return true;
+   if(e.kind==="loan"&&e.expiry&&e.expiry>"2027-08-14")return true;
+   const person=stable.get(e.key);
+   if(e.newPlayer&&!person||freed.has(e.key)||!restricted(person))return !e.newPlayer&&!person;
+   const x=person?.entry?.expansion,loan=person?.row&&primary.reviewedLoans.find(l=>l.activeLoan&&(l.tmId!=null&&person.row[4]!=null&&String(l.tmId)===String(person.row[4])||l.name===person.row[1]&&l.birth===person.row[3]));
+   const owner=x?.loanRestricted?x.loan?.clock?.owner??x.rightsClub:loan?.owner;
+   if(e.kind!=="recall"||!owner||canonical(owner)!==canonical(e.to))return true;
+   freed.add(e.key);return false;
+  };
   const byRoute=new Map(),ids=new Set(),combined=[];
   for(const e of primaryEvents){
    if(e.expansionProfile!==undefined)throw Error("Expansion event in primary prefix");
    if(e.effective>through)continue;
-   if((scope.has(e.from)||scope.has(e.to))&&(!european(e)||restricted(stable.get(e.key))||!["permanent","free"].includes(e.kind)||e.newPlayer))throw Error("Primary/expansion route needs separate review "+e.id);
+   if((scope.has(e.from)||scope.has(e.to))&&primaryRouteHeld(e))throw Error("Primary/expansion route needs separate review "+e.id);
    if(ids.has(e.id))throw Error("Duplicate primary event ID "+e.id);
    ids.add(e.id);combined.push(e);byRoute.set(routeKey(e),e);
   }

@@ -18,16 +18,20 @@ try{
  const move=(key,a,b,kind,more={})=>({id:"test:"+key+":"+b,key,from:a,to:b,kind,effective:"2027-01-05",source:"https://example.test/x",feeEur:kind==="permanent"?1e7:null,...(kind==="loan"?{parent:a}:{}),...more});
  const {expansionRelease}=createRequire(import.meta.url)("node:vm").runInNewContext(readFileSync(join(root,"expansion-release.js"),"utf8")+"\n({expansionRelease})");
  const mlsClub="LAFC",mls=expansionRelease.externalPatch.clubs[mlsClub].find(e=>!e.expansion.loanRestricted);assert(mls);
+ const held=Object.values(expansionRelease.externalPatch.clubs).flat().find(e=>e.expansion.loanRestricted&&e.expansion.loan.clock.owner==="Wolverhampton Wanderers");assert(held);
  const porto=from("FC Porto"),cases=[
   ["none",[],true],
   ["playable permanent",[move(mid[0],"Arsenal","Chelsea","permanent")],true],
   ["playable loan",[move(mid[0],"Arsenal","Chelsea","loan")],true],
   ["to Ajax, permanent",[move(mid[0],"Arsenal","Ajax Amsterdam","permanent")],true],
-  ["to Ajax, loan",[move(mid[0],"Arsenal","Ajax Amsterdam","loan")],false],
-  ["to MLS",[move(mid[0],"Arsenal","LAFC","permanent")],false],
-  ["loan from Porto",[move(porto.key,"FC Porto","Chelsea","loan")],false],
-  ["recall from Porto",[move(porto.key,"FC Porto","Chelsea","recall",{confirmedParent:"Chelsea"})],false],
-  ["from MLS",[move(mls.key,mlsClub,"Chelsea","permanent")],false]];
+  ["to Ajax, loan",[move(mid[0],"Arsenal","Ajax Amsterdam","loan")],true],
+  ["to MLS",[move(mid[0],"Arsenal","LAFC","permanent")],true],
+  ["loan from Porto",[move(porto.key,"FC Porto","Chelsea","loan")],true],
+  ["recall of an opening loan to his owner",[move(held.key,held.club,held.expansion.loan.clock.owner,"recall",{confirmedParent:held.expansion.loan.clock.owner})],true],
+  ["recall of an opening loan to another club",[move(held.key,held.club,"Chelsea","recall",{confirmedParent:"Chelsea"})],false],
+  ["contract change at Porto",[move(porto.key,"FC Porto","FC Porto","contract",{expiry:"2030-06-30"})],false],
+  ["loan with no return clock",[move(mid[0],"Arsenal","LAFC","loan",{expiry:"2027-12-31"})],false],
+  ["from MLS",[move(mls.key,mlsClub,"Chelsea","permanent")],true]];
  for(const [name,events,ok] of cases){assert.equal(accepts(events),ok,name+" guard");assert.equal(opens(events),ok,name+" career");}
  console.log("PASS release replay: the sync guard matches real new-career loading for "+cases.length+" transfer types; unsupported ones are held.");
 }finally{rmSync(dir,{recursive:true,force:true});}

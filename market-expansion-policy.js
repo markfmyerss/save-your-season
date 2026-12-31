@@ -237,7 +237,7 @@ function route(profile,{player,seller,buyer,kind='sale',date,careerOwned=false,b
  if(to&&to.leagueId!=='mls'&&to.cpuRecruit!==true)return hold('Receiving club recruitment finances are not approved.');
  if(from){
   const original=rowPolicy(profile,player);
-  const row=original&&effectiveRow?.key===original.key&&original.recruit&&saleReady(original,profile.admissionStandard)?effectiveRow:original;
+  const row=original&&effectiveRow?.key===original.key&&(effectiveRow.registrationChanged===true||original.recruit&&saleReady(original,profile.admissionStandard))?effectiveRow:original;
   // A career-owned player with a signed simulated contract is distinct from
   // an opening registration. Under verified-only, MLS stays held even then.
   const estimates=usesEstimates(profile);

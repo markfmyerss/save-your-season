@@ -26,6 +26,7 @@ jobs:
           node tools/league-expansion/verify-expansion-branding.cjs "$RUNNER_TEMP/published-expansion"
           node tools/league-expansion/verify-release.cjs "$RUNNER_TEMP/main-baseline"
           node tools/verify-career-settings.cjs
+          node tools/league-expansion/verify-january-routes.cjs
       - name: Build Pages without deploying
         uses: actions/jekyll-build-pages@v1
         with:
