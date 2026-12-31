@@ -3,7 +3,7 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
 const {root,read,policy,base,rehearsal,inactiveCheckout}=require('./a5-rehearsal.cjs');
 const {makeContext}=require('../../verify-career-runtime.cjs');
-const priorVersion='p2-market-expansion-v1',version='p2-market-expansion-v2-positions',now='2026-12-30T18:00:00Z';
+const priorVersion='p2-market-expansion-v1',version='p2-market-expansion-v3-boundary',now='2026-12-30T18:00:00Z';
 const [manifest,ledger]=vm.runInNewContext(read('expansion-release.js')+'\n[expansionRelease,expansionReleaseLedger]');
 const plain=x=>JSON.parse(JSON.stringify(x));
 const expected=Object.assign(rehearsal('labeled-estimate'),{version:priorVersion,liveSquads:true});
@@ -19,7 +19,7 @@ for(const [club,[january,summer]] of Object.entries(require('./a5-release-budget
  assert.deepEqual(plain(manifest.clubFinance[club].approvedBudgetGbpMillions),{january,summer});
 }
 assert(read('index.html').includes('league-world.js?v=expansion-v1'));
-assert(read('career.html').includes('"expansion-release.js?v=1", "p2-opening-catalogue.js?v=january-routes1"'));
+assert(read('career.html').includes('"expansion-release.js?v=1", "boundary-squads.js?v=1", "p2-opening-catalogue.js?v=boundary1"'));
 const prior=process.argv[2]?path.resolve(process.argv[2]):inactiveCheckout();
 const init='initializeManagedSquad();initializeBudgets();queueMatchday(iso(simulationDate));commitCareerRecord=async(id,revision,raw)=>{globalThis.savedRaw=raw;return {revision:"test",raw}}';
 const restore='restoreSeasonTransfers(restoredSeason);normalizeWorldRosterOwnership();reconcileSavedLineupForRosterChange();initializeBudgets()';

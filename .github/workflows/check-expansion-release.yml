@@ -28,6 +28,8 @@ jobs:
           node tools/verify-career-settings.cjs
           node tools/league-expansion/verify-january-routes.cjs
           node verify-cpu-move-index.cjs
+          node tools/league-expansion/build-boundary-squads.cjs --check
+          node tools/league-expansion/verify-boundary-squads.cjs
       - name: Build Pages without deploying
         uses: actions/jekyll-build-pages@v1
         with:

@@ -22,6 +22,8 @@ const liveSquadModel=(()=>{
    let p=all.get(key);
    if(!p&&ev.newPlayer){
     const r=ev.newPlayer;
+    // The reviewed live record replaces the same person's third-tier row.
+    if(Array.isArray(r))for(const [k,x] of all)if(x.entry?.kind==="boundary"&&x.club===canonical(from)&&(x.row[4]!=null&&String(x.row[4])===String(r[4])||x.row[1]===r[1]&&x.row[3]===r[3])){all.delete(k);externalKeys.add(k);}
     if(!Array.isArray(r)||r.length!==11||r[0]!==key||typeof key!=="string"||!key.startsWith("live:")||typeof r[1]!=="string"||!r[1]||!["GK","DEF","MID","FWD"].includes(r[2])||!date(r[3])||r[3]>=effective||!/^\d+$/.test(String(r[4]))||!Array.isArray(r[5])||!Number.isInteger(r[6])||r[6]<40||r[6]>99||!Number.isFinite(r[7])||r[7]<=0||typeof ev.reviewSource!=="string"||!/^https:\/\//.test(ev.reviewSource)||primary.denied.some(d=>d[1]===key||d[5]!=null&&String(d[5])===String(r[4])||d[2]===r[1]&&d[4]===r[3])||[...all.values()].some(x=>String(x.row[4])===String(r[4])||x.row[1]===r[1]&&x.row[3]===r[3]))throw Error("New player requires unique reviewed identity, senior proof, rating and value "+id);
     if(clubs.has(canonical(from)))throw Error("New player cannot invent a departing primary registration "+id);
     p={row:clone(r),club:canonical(from),originalClub:canonical(from),external:true};all.set(key,p);

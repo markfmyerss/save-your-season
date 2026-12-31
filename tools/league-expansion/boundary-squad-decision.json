@@ -1,0 +1,29 @@
+{
+ "schema": 1,
+ "decidedOn": "2026-12-31",
+ "decision": "Owner approved the ratings, values, position fixes and removals in chat for the expansion branch. Publication needs separate approval.",
+ "players": 54,
+ "leaveOut": 3,
+ "providerIds": {
+  "Sem Westerveld": "595935",
+  "Sergio Escudero": "93935",
+  "Rubén Iranzo": "668212",
+  "Ander Herrera": "99343",
+  "Peter Ademo": "940764",
+  "Marco Sangalli": "197131",
+  "Edu Espiau": "565523",
+  "Óscar Ureña": "921734",
+  "Pau Sans": "1061123",
+  "Lucho García": "469737",
+  "Nacho Martínez": "127554",
+  "Adrián Corral": "708388",
+  "Marc Jurado": "1060658",
+  "Luca Löhr": "973690",
+  "Pablo de Blasis": "75446",
+  "Pablo Clavería": "348553",
+  "Benito Ramírez": "282672",
+  "Jean Jules": "607377",
+  "Toni Villa": "337066",
+  "Marcelo dos Santos": "697818"
+ }
+}

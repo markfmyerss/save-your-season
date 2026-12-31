@@ -36,10 +36,10 @@ function inactiveCheckout(){
  const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'sys-a5-'));
  process.on('exit',()=>fs.rmSync(tmp,{recursive:true,force:true}));
  for(const e of fs.readdirSync(root,{withFileTypes:true}))
-  if(!['.git','p2-opening-catalogue.js','league-world.js','career.html','expansion-release.js'].includes(e.name))fs.symlinkSync(path.join(root,e.name),path.join(tmp,e.name));
+  if(!['.git','p2-opening-catalogue.js','league-world.js','career.html','expansion-release.js','boundary-squads.js'].includes(e.name))fs.symlinkSync(path.join(root,e.name),path.join(tmp,e.name));
  fs.writeFileSync(path.join(tmp,'league-world.js'),inactiveWorld());
  fs.writeFileSync(path.join(tmp,'p2-opening-catalogue.js'),inactiveCatalogue());
- fs.writeFileSync(path.join(tmp,'career.html'),read('career.html').replace(/"expansion-release.js[^"]*", /,''));
+ fs.writeFileSync(path.join(tmp,'career.html'),read('career.html').replace(/"expansion-release.js[^"]*", /,'').replace(/"boundary-squads.js[^"]*", /,''));
  return tmp;
 }
 function checkout(manifest,ledger=null){
