@@ -39,7 +39,8 @@ for(const p of a3.players){
  assert(f&&id&&clubs[p.club]);assert.equal(f.club,p.club);assert.equal(f.overall,p.overall);assert.equal(f.potential,p.potential);
  assert(!primaryKeys.has(p.personKey));assert(!oldByKey.has(p.personKey)||p.existingKey===p.personKey);
  if(p.existingKey){assert(old&&p.existingKey===p.personKey);assert.equal(old.club,p.club);if(p.evidence.old?.reviewSource)assert.equal(p.overall,p.evidence.old.overall);}
- if(p.leagueId==='mls')assert(m);
+ const mlsRoster=m??p.mlsRoster;
+ if(p.leagueId==='mls')assert(mlsRoster);
  const approvedPrice=approvedPrices.get(p.personKey);
  if(approvedPrice){
   assert.equal(approvedPrice.name,p.name);assert.equal(approvedPrice.overall,p.overall);assert.equal(approvedPrice.potential,p.potential);
@@ -72,11 +73,13 @@ for(const p of a3.players){
     ...(showContractMonths&&!f.loanRestricted&&displayMonthKinds.has(f.contract.status)&&/^\d{4}-(0[1-9]|1[0-2])$/.test(f.contract.expiryMonth??'')?{contractMonthDisplay:{month:f.contract.expiryMonth,kind:f.contract.status}}:{}),
     releaseApproved:false,
     holdProfile:holdProfile([...f.marketHoldReasons.filter(r=>!approvedPrice||r!=='A4A-prospect-price-review'),'A4C-candidate-not-approved']),
-    ...(m?{observedRosterCategory:m.observedRosterCategory,observedDesignations:m.observedDesignations}:{}),
+    ...(mlsRoster?{observedRosterCategory:mlsRoster.observedRosterCategory,observedDesignations:mlsRoster.observedDesignations}:{}),
+    // Official club page only (A5 additions); the market gate reads it.
+    ...(p.clubAnnouncement?{clubAnnouncement:p.clubAnnouncement}:{}),
   }};
  clubs[p.club].push(row);
 }
-assert.equal(ratedKeys.size,1465);assert.equal(usedPrices.size,approvedPrices.size);
+assert.equal(ratedKeys.size,a3.players.length);assert.equal(usedPrices.size,approvedPrices.size);
 const withheldLegacyExternalKeys=[];
 for(const [club,rows] of Object.entries(external.clubs))if(Object.hasOwn(clubs,club))
  for(const r of rows)if(!ratedKeys.has(r.key)){assert.equal(r.recruit,false);withheldLegacyExternalKeys.push(r.key);}
@@ -102,7 +105,7 @@ const result={schema:'sys-expansion-candidate-v1',version:process.env.EXPANSION_
  unverifiedDefaults:{currentSalaryVerified:false,currentRightsVerified:false,currentContractVerified:false,currentWagePayer:null,currentCapChargeUsd:null},
  currency:{asOf:a4a.currency.asOf,internal:'GBP',gbpPerEur,gbpPerUsd,usdPerEur:a4a.currency.usdPerEur},
  additionalMarketClubs:cohorts,externalPatch:{clubs,withheldLegacyExternalKeys:withheldLegacyExternalKeys.sort()},
- clubFinance,holdProfiles,summary:{clubs:66,players:1465,reusedExternalKeys:a3.players.filter(p=>p.existingKey).length,
+ clubFinance,holdProfiles,summary:{clubs:66,players:a3.players.length,reusedExternalKeys:a3.players.filter(p=>p.existingKey).length,
   withheldLegacyExternalKeys:withheldLegacyExternalKeys.length,pendingPriceProposals:Object.values(clubs).flat().filter(r=>r.expansion.priceProposalPending).length,
   recruitable:0,activeBudgets:0}};
 const output=process.argv[2]??path.join(ROOT,'data/market-candidates/expansion-a4c-candidate.json');

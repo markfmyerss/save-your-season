@@ -32,6 +32,23 @@ Base: public main `053a519be60e89b77a1d9a4bcc71a01b00ee7e67` (December 30, 2026)
 
 **Next steps, in order:**
 
+0i. **126 MLS players added to the inactive draft (2026-12-31, owner approved: "Yes").**
+   - DONE: `apply-a5-mls-additions.cjs` -> `ratings-values-a5-mls.json` -> `finance-a5-mls.json` ->
+     `data/market-candidates/expansion-a5-mls-candidate.json` (1,591 rows, inactive). This is now the
+     current draft and what `a5-rehearsal.cjs` loads. `expansion-a5-candidate.json` (1,465) is kept
+     unchanged as the input of the earlier evidence reviews. `build-a5-candidate.sh` builds both.
+   - Changed: build-a4a/build-a4c (row counts follow the input; carry clubAnnouncement),
+     a5-rehearsal, verify-a5-admission, verify-a5-price-approval (pinned to the 1,465 file),
+     new verify-a5-mls-additions.
+   - Checks: all A5/A4/A3/publication and root verify-*.cjs passed. Headless Chromium on a temporary
+     copy: Arsenal full season, summer, reload; no page errors or 404s. MLS squads 17-28 in January,
+     20-28 in summer; releasable MLS 289/643 and 370/695. CPU: 224 moves, 3 into the new leagues,
+     0 from them (unchanged known limit). Season-end freeze 4.6s.
+   - Not tested: old-career and export/import browser checks on this draft (passed on the 1,465 draft),
+     Safari/Firefox, phone. LAFC and D.C. United have only one keeper in January.
+   - Next: re-check the 38 rights/registration holds under the club announcement rule and show any
+     rating proposals before applying. Still awaiting: Lapkes/Walters approval, Compare-button fix.
+
 0h. **Club announcements and the 126 MLS additions (2026-12-31).**
    - Owner rule, verbatim: "Yes club announcements will always be sufficient for verification. 2027
      registrations won't all be done yet because the season still doesn't begin for almost two months.
@@ -41,7 +58,7 @@ Base: public main `053a519be60e89b77a1d9a4bcc71a01b00ee7e67` (December 30, 2026)
      `expansion.clubAnnouncement {source: https, checkedOn: ISO date}` in place of
      `registrationVerified`. It does not settle loans, ownership, approval or contract dates.
      New test: `tools/league-expansion/verify-a5-club-announcement.cjs`. No row has the field yet.
-   - NOT APPLIED, awaiting owner approval: `tools/league-expansion/A5-MLS-ADDITIONS-PROPOSAL.md`
+   - APPLIED later the same day, see 0i: `tools/league-expansion/A5-MLS-ADDITIONS-PROPOSAL.md`
      (23 GK + 103 outfield). Dry run in a temporary copy: 1,465 -> 1,591 rows, no existing row
      changed, no club budget changed (29 MLS clubs change squad count and total value only). First
      January releasable MLS 89/517 -> 289/643; clubs with 18 or fewer players 21 -> 4; clubs with
@@ -57,7 +74,7 @@ Base: public main `053a519be60e89b77a1d9a4bcc71a01b00ee7e67` (December 30, 2026)
    - **Exact next step:** (1) read the 16 pending players' club announcements (listed under `pending`: Nashville 2, Colorado 2, D.C. 1, LA Galaxy 2, Minnesota 2, San Diego 2, Houston 2, Philadelphia 1, Toronto 2), add them to `tools/league-expansion/a5-mls-outfield-rights-evidence.json`, rebuild, update the verifier's counts; (2) **owner decision:** whether official club retention evidence is enough to admit approved additions to the inactive draft, since no official Sprint registration list was found; (3) if yes, propose the exact roster additions for approval, then rebuild the inactive draft and rerun the browser season. Lapkes 63/71/€0.25m and Walters 67/73/€0.5m still await owner approval; Mackay and Scally remain held.
    - Files: `tools/league-expansion/{a5-mls-outfield-rights-evidence.json,build-a5-mls-outfield-rights.cjs,verify-a5-mls-outfield-rights.cjs}`, the data file, HANDOFF. Checks: new verifier, goalkeeper-rights verifier, three approval verifiers, A5 draft replay and static publication passed.
 
-0f. **Browser test of an expansion career done (Claude, 2026-12-31):** [A5-BROWSER-ACCEPTANCE.md](tools/league-expansion/A5-BROWSER-ACCEPTANCE.md). Real Chromium, temporary copy, nothing activated. New career, signings from all three leagues, full season, rollover, old careers from main, backup and phone width passed with no page error; season-end freeze 4.5s (3.3s without the expansion). Main finding: only 89 of 517 listed MLS players are releasable in the first January because squads are thin, and LAFC has no goalkeeper. Step 3 below is no longer blocked. Remaining browser work: long career, two tabs/storage failure, other browsers, built Pages artifact. Only this document and HANDOFF changed; no runtime, rating, price, ownership, loan or roster change. Next step: see 0h.
+0f. **Browser test of an expansion career done (Claude, 2026-12-31):** [A5-BROWSER-ACCEPTANCE.md](tools/league-expansion/A5-BROWSER-ACCEPTANCE.md). Real Chromium, temporary copy, nothing activated. New career, signings from all three leagues, full season, rollover, old careers from main, backup and phone width passed with no page error; season-end freeze 4.5s (3.3s without the expansion). Main finding: only 89 of 517 listed MLS players are releasable in the first January because squads are thin, and LAFC has no goalkeeper. Step 3 below is no longer blocked. Remaining browser work: long career, two tabs/storage failure, other browsers, built Pages artifact. Only this document and HANDOFF changed; no runtime, rating, price, ownership, loan or roster change. Next step: see 0i.
 
 0e. **Safe stopping checkpoint — goalkeeper contract/rights research (2026-12-31):** [A5-MLS-GOALKEEPER-RIGHTS.md](tools/league-expansion/A5-MLS-GOALKEEPER-RIGHTS.md). All 23 approved goalkeeper additions reviewed against individual public club/league contract and retention sources; 23 public first-team contracts/retentions corroborated, 18 had historical A2C classified roster slots, five unclassified (Dale, Rizvanovich, Szewczyk, Holbrook, Conlon). Rizvanovich explicitly off-roster Homegrown; Conlon exact June 30 2028 published term saved as source evidence only. Logan Erb recalled from Corpus Christi June 5. **No actual Sprint registration verified, no transfer/sale rights asserted, no candidate rows admitted.** Extra cases: Lapkes recalled by Sarasota May 8 and Columbus retained; Walters explicitly returned and option exercised, canonical Irish loan record requires versioned update. Their separate proposals 63/71/€0.25m and 67/73/€0.5m remain unapproved; request owner approval. Mackay Will/William exact DOB, club and GK alias reconciliation proposed (two IDs, no merge yet); Nashville acquired homegrown priority, Huntsville hybrid deal transitions to Nashville ahead of 2027; effective day still unknown. Scally MLS contract starts Jan 1, 2027, not yet effective on review date; new identity and approval needed. **Exact next step:** independently review remaining 103 approved outfield rows via dated first-team contract/retention and loan conflict sources; recheck all 126 against actual Sprint-season registration/roster slot eligibility when available, reconcile Mackay and Scally and two loan returns, continue other 52 evidence holds. No release or new registration inferred. New files: a5-mls-goalkeeper-rights-evidence.json, build/verify-a5-mls-goalkeeper-rights.cjs, A5-MLS-GOALKEEPER-RIGHTS.md, data/league-expansion/mls-depth-goalkeeper-rights-a5.json. Checks: exact 23 keeper review/byte replay, both approval verifiers, A5 draft replay and static publication checks passed; actual browser/Pages artifact not run. User requested safe stop due to usage; worktree pushed and clean after this checkpoint.
 

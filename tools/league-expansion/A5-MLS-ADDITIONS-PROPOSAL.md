@@ -1,4 +1,4 @@
-# Proposed MLS additions to the inactive draft (NOT APPLIED)
+# Proposed MLS additions to the inactive draft (approved and applied 2026-12-31, still inactive)
 
 126 players, all with ratings and values you already approved, each named by his club. No existing player, price, rating, loan or budget changes in the dry run. Wages are new game estimates.
 

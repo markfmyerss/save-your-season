@@ -4,7 +4,7 @@
 const fs=require('node:fs'),path=require('node:path'),os=require('node:os'),vm=require('node:vm'),assert=require('node:assert/strict');
 const root=path.resolve(__dirname,'../..'),read=f=>fs.readFileSync(path.join(root,f),'utf8');
 const policy=require(path.join(root,'market-expansion-policy.js'));
-const draft=JSON.parse(read('data/market-candidates/expansion-a5-candidate.json'));
+const draft=JSON.parse(read('data/market-candidates/expansion-a5-mls-candidate.json'));
 assert.equal(draft.releaseApproved,false);assert.equal(draft.selectable,false);
 const base=vm.runInNewContext(read('p2-external-data.js')+'\np2ExternalData');
 function rehearsal(standard,sourceDraft=draft){

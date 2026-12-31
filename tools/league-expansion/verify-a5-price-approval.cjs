@@ -1,7 +1,9 @@
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),os=require('node:os'),path=require('node:path');
 const {execFileSync}=require('node:child_process');
-const {root,draft,rehearsal,checkout}=require('./a5-rehearsal.cjs');
+const {root,rehearsal,checkout}=require('./a5-rehearsal.cjs');
+// This checks the 1,465-row price step, before the MLS additions.
+const draft=require('../../data/market-candidates/expansion-a5-candidate.json');
 const {makeContext}=require('../../verify-career-runtime.cjs');
 const decision=require('./a5-price-decision.json');
 const finance=require('../../data/league-expansion/finance-a5-terms.json');
@@ -40,7 +42,7 @@ try{
   else{const b=f.transfer.proposedCpuBudget;assert.deepEqual(c.unapprovedBudgetReference,{januaryGbpMillions:b.januaryGbpMillions,summerGbpMillions:b.summerGbpMillions});budgetChanges.push([club,old.unapprovedBudgetReference,c.unapprovedBudgetReference]);}
  }
  console.log('Budget-reference changes:',JSON.stringify(budgetChanges));
- const x=makeContext('Arsenal',true,null,checkout(rehearsal('labeled-estimate')),'2026-12-30T18:00:00Z');
+ const x=makeContext('Arsenal',true,null,checkout(rehearsal('labeled-estimate',draft)),'2026-12-30T18:00:00Z');
  x.run('initializeManagedSquad();initializeBudgets();');
  const actual=JSON.parse(x.run(`JSON.stringify(marketPlayers.filter(p=>activeMarketExpansion.records.get(p.p2ExternalKey)?.expansion.priceReview).map(p=>({key:p.p2ExternalKey,value:playerMarketValueEur(p),wage:playerWeeklyWage(p).pounds})))`));
  assert.equal(actual.length,9);

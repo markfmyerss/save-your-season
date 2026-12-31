@@ -134,7 +134,7 @@ for(const p of a3.players){
   marketHoldReasons:[...new Set(reasons)]
  });
 }
-const byKey=new Map(rows.map(r=>[r.personKey,r]));assert.equal(byKey.size,1465);
+const byKey=new Map(rows.map(r=>[r.personKey,r]));assert.equal(byKey.size,a3.players.length);
 const clubs={};
 for(const [club,c] of Object.entries(a3.clubContext)){
  const players=rows.filter(p=>p.club===club),notKnownBorrowed=players.filter(p=>!p.loanRestricted);
