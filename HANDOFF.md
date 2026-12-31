@@ -2,7 +2,7 @@
 
 ## CODEX RELEASE CANDIDATE — 2026-12-31 (supersedes older inactive status)
 
-**UNFINISHED launch acceptance. DO NOT publish to main without explicit owner approval.**
+**RELEASE CANDIDATE ACCEPTANCE PASSED. Awaiting explicit owner approval to publish to main.**
 The release switch is applied on the expansion branch only; no public feature activation.
 Fetched the branch at 91846bc and main at 716a60c; main is already an ancestor.
 The release is version `p2-market-expansion-v1`, 66 recruitment-only clubs, 1,614
@@ -20,22 +20,20 @@ evidence rather than being declared league-registered. Offline draft files remai
   deadline, presets, compare/planner tests passed with a fixed pre-window date. The root
   match, transfer, save and phase3/34-season suites and expansion data verifiers passed.
   The long pathways run also passed (one season of CPU moves).
-- **Pending:** rerun/inspect branch-only browser acceptance. The first CI run
-  (53023937303) passed all seven release/old-save comparisons, actual Jekyll build and
-  built artifact exclusion. Browser harness failed on baseline because the pre-expansion
-  main has no careerMarketLeagueCatalog variable; this is corrected by detecting the
-  absent registry and separately asserting old market leagues remain absent. Second CI
-  run 53024145279 passed those same VM / artifact checks and opened a real old Bournemouth
-  save byte-identically, then read the new Arsenal record before its async IndexedDB write
-  had finished. Browser harness now explicitly polls the awaited IndexedDB read. Local Chromium executable and Jekyll were
-  missing, so local browser/build acceptance was not performed. Do not describe CI
-  as passed until verified. See `tools/league-expansion/verify-release-browser.py`.
-- Exact next step: verify this remote branch checkpoint, inspect CI result, fix any failure
-  on the expansion branch, then report readiness/limitations and explicitly ask the owner
-  to approve merging/publishing to main. Only after approval fetch main again,
-  preserve any newer live-data changes, merge/push normally, verify Pages and staged-path
-  denial on saveyourseason.com. No transfer monitoring until separately approved.
-  Safari/Firefox, real phone, long multi-season career remain follow-up.
+- **CI passed:** workflow run 53024403444 on tested commit
+  `1a0ff61e8d5bebf38058226645e9a125271d31d3`. The actual Jekyll Pages artifact
+  passed both staging-directory exclusions. Chromium: old Bournemouth career
+  from main loaded byte-identically, new Arsenal career uses the release profile,
+  all three market filters visible, fresh save reload byte-identical, 390px
+  calendar/table/world/transfers no horizontal overflow, no page errors or local
+  HTTP failures. Earlier runs 53023937303 and 53024145279 failed due to test harness
+  assumptions/timing, not changes to gameplay; corrected and rerun successfully.
+  Local browser and Jekyll were unavailable; actual checks ran on GitHub Actions.
+- **Next:** explicitly ask the owner to approve publishing to main. Only after
+  approval fetch main again, preserve newer live-data changes, merge/push normally,
+  verify Pages and staged-path denial on saveyourseason.com. No expansion transfer
+  monitoring until separately approved. Safari/Firefox, real phone, long multi-season
+  career and live post-deployment checks remain follow-up.
 
 
 **UNFINISHED A5 MLS squad-depth evidence intake (inactive):** owner approved all 126 proposed additions (31 initial + 49 position-reviewed + 46 follow-up); exact approvals recorded in three inactive supplements (656 combined raw rated MLS rows, 126 registration-held additions). All 147 remaining leads triaged, no rating/value proposals awaiting owner approval, 52 specific holds still require adjudication. Public first-team contract/retention corroborated for all 23 approved keepers; actual Sprint registration remains unverified, other 103 approved players not yet rights-reviewed. Candidate integration and broader roster verification pending. No candidate or gameplay change.
@@ -66,22 +64,21 @@ Base: public main `053a519be60e89b77a1d9a4bcc71a01b00ee7e67` (December 30, 2026)
 
 ## CODEX: LAUNCH FROM HERE (2026-12-31, supersedes START HERE below)
 
-State: everything is on `codex/league-expansion`; includes origin/main as of this commit. The leagues
-are still OFF and nothing from this branch is on main beyond the earlier Compare-button fix.
-The owner is handing the launch to Codex. He was asked whether to publish and did not answer Claude
-with a yes: get his explicit approval before merging into or pushing main.
+State: the release switch is ON only on `codex/league-expansion`, not main.
+The release candidate passed actual VM, Pages build and Chromium checks in
+[CI run 53024403444](https://github.com/markfmyerss/save-your-season/actions/runs/53024403444)
+at `1a0ff61e8d5bebf38058226645e9a125271d31d3`. See the top checkpoint for results.
+**The owner has NOT approved publishing.** Stop here until explicit approval.
 
-1. Fetch; bring in any newer origin/main.
-2. `node tools/league-expansion/prepare-release.cjs . --apply` (writes expansion-release.js,
-   league-world.js, p2-opening-catalogue.js, career.html). Also consider the `league-world.js?v=` in
-   index.html.
-3. Rerun verifiers. Some assume the leagues are off and may need updating, not weakening.
-4. Browser test, publish only with approval, then check saveyourseason.com.
+Once approved: check dirty/unpushed status, fetch latest expansion branch/main,
+bring in newer main changes without overwriting them, reverify impacted paths,
+merge and push main normally (never force), check Pages and live excluded paths.
+The expansion is recruitment-only, 66 clubs, 1,531 recruitable and 83 withheld.
+Approved release budgets and transfer pathways are enabled. Club announcements
+suffice for verification; expansion live transfers ship empty and monitoring needs
+separate approval. Early January transfers are not a launch blocker. Safari, real
+phone and multi-season career follow-up are not complete.
 
-Decided: release budgets (`a5-release-budget-decision.json`), transfer pathways on, club announcements
-suffice for verification, new leagues are recruitment-only. Early-January transfer check is not a
-launch blocker. After launch: expansion transfer monitoring (needs approval; ledger ships empty),
-Safari, real phone, multi-season career. Details and test results are in the sections at the end.
 
 ## START HERE — current next step (2026-12-31, Codex follow-up)
 
