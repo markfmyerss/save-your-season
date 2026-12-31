@@ -2,8 +2,14 @@
 
 ## CODEX RELEASE CANDIDATE — 2026-12-31 (supersedes older inactive status)
 
-**RELEASE CANDIDATE ACCEPTANCE PASSED. Owner explicitly approved publication to main (2026-12-31).**
-The approved release is being published via a normal merge commit. Production deployment and live checks are pending at this checkpoint.
+**PUBLISHED AND LIVE VERIFIED. Owner explicitly approved publication to main (2026-12-31).**
+Main merged as `0ac8b8bd1680d3e4c79a5113fb26a20afda69260`; the production
+[Pages build/deployment run 53025520936](https://github.com/markfmyerss/save-your-season/actions/runs/53025520936) passed.
+All five release assets served from saveyourseason.com match the approved bytes
+(expansion-release.js, league-world.js, p2-opening-catalogue.js, index.html, career.html).
+Direct example URLs in both excluded staging directories returned HTTP 404. A fresh
+Manchester United career launched on the public site; Transfers displayed 5,609 players
+and Liga Portugal, Eredivisie and MLS league filters.
 Fetched the branch at 91846bc and main at 716a60c; main is already an ancestor.
 The release is version `p2-market-expansion-v1`, 66 recruitment-only clubs, 1,614
 rated records, 1,531 recruitable, 83 loan/rights held, pathways enabled, owner-approved
@@ -29,10 +35,9 @@ evidence rather than being declared league-registered. Offline draft files remai
   HTTP failures. Earlier runs 53023937303 and 53024145279 failed due to test harness
   assumptions/timing, not changes to gameplay; corrected and rerun successfully.
   Local browser and Jekyll were unavailable; actual checks ran on GitHub Actions.
-- **Next:** verify the approved merge deploys successfully and check live assets
-  and staged-path denial on saveyourseason.com. No expansion transfer
-  monitoring until separately approved. Safari/Firefox, real phone, long multi-season
-  career and live post-deployment checks remain follow-up.
+- **Next:** no expansion transfer monitoring until separately approved. Safari/Firefox,
+  real phone and long multi-season career remain follow-up. Existing seven-league
+  January sync is unchanged; the expansion ledger ships empty.
 
 
 **UNFINISHED A5 MLS squad-depth evidence intake (inactive):** owner approved all 126 proposed additions (31 initial + 49 position-reviewed + 46 follow-up); exact approvals recorded in three inactive supplements (656 combined raw rated MLS rows, 126 registration-held additions). All 147 remaining leads triaged, no rating/value proposals awaiting owner approval, 52 specific holds still require adjudication. Public first-team contract/retention corroborated for all 23 approved keepers; actual Sprint registration remains unverified, other 103 approved players not yet rights-reviewed. Candidate integration and broader roster verification pending. No candidate or gameplay change.
@@ -67,8 +72,9 @@ State: the owner explicitly approved the tested release for publication to main 
 The release candidate passed actual VM, Pages build and Chromium checks in
 [CI run 53024403444](https://github.com/markfmyerss/save-your-season/actions/runs/53024403444)
 at `1a0ff61e8d5bebf38058226645e9a125271d31d3`. See the top checkpoint for results.
-**Publication approved.** Main was fetched at 716a60c and is an ancestor of the tested expansion head.
-The approved merge is followed by Pages and live excluded-path verification; do not activate expansion monitoring without separate approval.
+**Published and verified live.** Main merge `0ac8b8b`; Pages run 53025520936 passed,
+with live asset, excluded path and fresh-career checks. Do not activate expansion
+monitoring without separate approval.
 The expansion is recruitment-only, 66 clubs, 1,531 recruitable and 83 withheld.
 Approved release budgets and transfer pathways are enabled. Club announcements
 suffice for verification; expansion live transfers ship empty and monitoring needs
