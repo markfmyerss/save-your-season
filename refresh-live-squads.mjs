@@ -1,7 +1,8 @@
 import {readFile,writeFile} from "node:fs/promises";
 import {read,loadLiveSquadInputs,primaryRosterRegistry} from "./live-squad-rosters.mjs";
 import {gunzipSync} from "node:zlib";
-import {classifyMove,movesFrom,sameName} from "./transfer-source.mjs";
+import {classifyMove,sameName} from "./transfer-source.mjs";
+import {primaryTransferQuery,sharedSourceRunMode,apiFootballTransport,createTransferRequestSession,createCachedTransferSession} from "./transfer-request-budget.mjs";
 const api=await loadLiveSquadInputs();
 const {p2OpeningData:primary,p2ExternalData:external,liveSquadData:ledger,liveSquadModel:model,worldCanonicalClub:canon,moveClub,marketCsvRows,valuationKey}=api;
 const archiveURL="https://pub-e682421888d945d684bcae8890b0ec20.r2.dev/data/transfers.csv.gz";
@@ -87,29 +88,18 @@ if(now>="2027-01-01"&&now<="2027-02-08"){
 // Second source: API-Football supplies the date and type for a move that both
 // ESPN rosters already show. Optional: without the key nothing changes. It
 // never confirms a deal alone, and its weekly refresh can lag the rosters.
-const sourceKey=process.env.API_FOOTBALL_KEY,windowOpens="2027-01-01";
-if(now>=windowOpens&&now<="2027-02-08"&&(sourceKey||cache)){
+const sourceKey=process.env.API_FOOTBALL_KEY,windowOpens="2027-01-01",sourceMode=sharedSourceRunMode();
+if(now>=windowOpens&&now<="2027-02-08"&&(cache||sourceKey&&sourceMode)){
  const ids=JSON.parse(await read("api-football-clubs.json")).clubs,idOf=new Map(Object.entries(ids).map(([c,[id]])=>[canon(c),id])),clubOf=new Map([...idOf].map(([c,id])=>[id,c]));
- // Free plan: 100 requests a day over four runs. Clubs with a roster change
- // come first; the rest sweep through every club about every four days.
- const flagged=[...new Set(rosterMoves.map(m=>m.to))].filter(c=>idOf.has(c)).sort(),slot=Math.floor(Date.parse(process.env.LIVE_SQUAD_DATE?now+"T12:00:00Z":new Date())/216e5);
- const turn=(list,n,step)=>list.length<=n?list:Array.from({length:n},(_,i)=>list[(step*n+i)%list.length]);
- const sweep=[...primaryClubs].filter(c=>idOf.has(c)).sort(),query=[...new Set([...turn(flagged,14,slot),...turn(sweep,8,slot)])],fetched=new Map();
- for(const club of query){
-  const file="api-"+idOf.get(club)+".json";
-  try{
-   let d;
-   if(cache)d=JSON.parse(await readFile(cache+"/"+file));
-   else{
-    if(sourceRequests++)await new Promise(r=>setTimeout(r,6500));
-    const res=await fetch("https://v3.football.api-sports.io/transfers?team="+idOf.get(club),{headers:{"x-apisports-key":sourceKey},signal:AbortSignal.timeout(45000)});
-    d=await res.json();
-    if(!res.ok||d.errors&&Object.keys(d.errors).length){console.warn("Transfer source refused a request; stopping. HTTP "+res.status);break;}
-   }
-   if(!Array.isArray(d.response))throw Error("unexpected response");
-   fetched.set(club,movesFrom(d.response,"2026-12-30"));
-  }catch(e){if(!cache)console.warn("Transfer source unavailable for",club,e.name);}
- }
+ const slot=Math.floor(Date.parse(process.env.LIVE_SQUAD_DATE?now+"T12:00:00Z":new Date())/216e5);
+ const query=primaryTransferQuery({rosterMoves,primaryClubs,idOf,slot});
+ const session=cache?createCachedTransferSession(async id=>JSON.parse(await readFile(cache+"/api-"+id+".json"))):
+  createTransferRequestSession({mode:sourceMode,transport:apiFootballTransport({key:sourceKey})});
+ const replies=await session.runPrimary(query.map(c=>idOf.get(c))),fetched=new Map([...replies].map(([id,moves])=>[clubOf.get(id),moves]));
+ const usage=session.summary();sourceRequests=usage.requests;
+ if(usage.stopped)console.warn(usage.stopped);
+ // Expansion evidence has no production caller until the separately reviewed
+ // profile-specific projection is built. A5.7b tests reuse this same broker.
  const people=club=>(state.clubs.get(club)??[]).map(p=>p.row);
  // Roster changes first, then moves the source lists before ESPN flags them.
  const wanted=rosterMoves.map(m=>({...m,flagged:true}));
