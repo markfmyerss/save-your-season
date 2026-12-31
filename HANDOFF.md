@@ -36,8 +36,12 @@ Base: public main `053a519be60e89b77a1d9a4bcc71a01b00ee7e67` (December 30, 2026)
    - DONE: Laryea, Julian Fernandez, Aviles, Nicolas Rodriguez, Korzeniowski, Fotsing, with the
      ratings/values/wages in `A5-MLS-RIGHTS-38-RECHECK.md`. MLS draft now 1,599 rows.
    - PARTIAL: 17 of the 38 are back with their club but unrated; 15 stay held (same file).
-   - NEXT: check the earlier 128 MLS additions for players borrowed by the listed club (club lists
-     do not always say so), then show any proposed change to the owner.
+   - DONE: borrowed-player check of all 134 MLS additions: none found. The A2D transaction rows
+     (2026, through 11-25) show no incoming loan for any of them; those rows did type the Ramos and
+     Mimbang loans as `loan`. 81 have no incoming row; spot-checked 10 of those (Arroyave, D. Garcia,
+     Lujan, Yusuf, Igor Jesus, Pereyra, Jura, Kapor, Pasalic, Fory): all signed outright or homegrown.
+     The other 71 were not checked individually.
+   - NEXT: new browser season on the 1,599-row draft (temporary copy, nothing activated).
    - Changed: `a5-mls-recheck-decision.json` (new), `apply-a5-mls-additions.cjs`,
      `verify-a5-mls-additions.cjs`, `verify-a5-admission.cjs`, `build-a5-candidate.sh`, MLS
      ratings/finance/candidate files.
