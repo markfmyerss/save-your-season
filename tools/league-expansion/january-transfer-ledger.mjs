@@ -14,10 +14,30 @@ export async function initialDraftLedger(profile){
  if(ledger?.schema!==1||ledger.profile!==profile||ledger.active!==false||!Array.isArray(ledger.events)||ledger.events.length)throw Error("Expected empty inactive seed");
  return ledger;
 }
-export function projectDraft({context,ledger,primaryEvents,now}){
+function checkDraft({context,ledger,primaryEvents,now}){
  if(ledger?.schema!==1||ledger.profile!==context.profile||ledger.active!==false||!Array.isArray(ledger.events)||
-  ledger.events.some(e=>e.effective>now))throw Error("Invalid inactive ledger or review date");
+  !Array.isArray(primaryEvents)||!context.model.date(now)||ledger.events.some(e=>!e||typeof e!=="object"||e.effective>now))throw Error("Invalid inactive ledger or review date");
+}
+export function projectDraft(args){
+ const {context,ledger,primaryEvents,now}=args;checkDraft(args);
  return context.model.projectExpansion({...context,primaryEvents,events:ledger.events,through:now});
+}
+// The preflight never removes a conflicting event to obtain a projection.
+// Exact IDs come from the existing projector's diagnostics. If no single
+// event is implicated, return a profile-level blocker instead of guessing.
+export function inspectDraftProjection(args){
+ checkDraft(args);
+ try{return {projection:projectDraft(args),ledgerHolds:[]};}
+ catch(error){
+  const {ledger,primaryEvents,now}=args;
+  const events=[...primaryEvents,...ledger.events].filter(e=>e.effective<=now);
+  const reason=String(error.message??"Expansion projection failed");
+  const identified=events.filter(e=>typeof e.id==="string"&&reason.endsWith(" "+e.id));
+  const keys=new Set(identified.map(e=>e.key));
+  const evidence=identified.length===1?identified[0]:null;
+  const relatedEvents=evidence?events.filter(e=>e.key===evidence.key):keys.size===1?events.filter(e=>keys.has(e.key)):identified;
+  return {projection:null,ledgerHolds:[{blocking:true,reason,evidence,relatedEvents}]};
+ }
 }
 export function appendEvidence({context,ledger,primaryEvents,report,now}){
  if(report.profile!==context.profile||report.active!==false||report.date!==now||!Array.isArray(report.eligibleEvidence))throw Error("Wrong evidence profile/date");

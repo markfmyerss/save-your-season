@@ -1,5 +1,7 @@
 # Save Your Season — league expansion handoff
 
+**UNFINISHED A5.7d:** queue/snapshot/conflict preflight core is tested; actual cached shared-runner integration and notification-preview artifact acceptance remain. No live activation, no known broken tests.
+
 **Status: A1–A4C complete as an inactive, tested draft. A5 is in progress (signing standard done; 77 rating corrections approved and applied to a new inactive draft; loan return clock approved and implemented, inactive; first live registration audit clean; A5.7c inactive January ledger/shared runner and version-pinned career projection tested). A6 not started. Do not merge into main or activate any new league/cohort without the owner's explicit approval.** No known broken checks in this checkpoint; the expansion is intentionally incomplete as a feature.
 
 Base: public main `053a519be60e89b77a1d9a4bcc71a01b00ee7e67` (December 30, 2026). Includes Claude's `d8ca62f` test repairs and the two subsequent documentation commits. The first shared branch commit consolidates the previous local A1–A3 checkpoints onto that actual Git history. Only this branch is being handed off. No expansion work is on the public site; separately, main has the January sync changes `9c6bbd5` and `e55e5df` (see A5 part 6).
@@ -24,7 +26,7 @@ Base: public main `053a519be60e89b77a1d9a4bcc71a01b00ee7e67` (December 30, 2026)
 
 ## START HERE — current next step (2026-12-30, Codex)
 
-Clean stop: A5.7c complete and tested with offline synthetic inputs. No half-finished coding or known broken checks. This section supersedes older next steps.
+Intermediate safe checkpoint: A5.7d core is complete. Next wire the offline shared runner to read previous queue, preflight the immutable combined ledger before expansion roster/typed lookup, write queue and non-deliverable preview, retain validated snapshots on partial outage, and preserve both ledgers/previous roster report on blocker. Test repeated actual runner calls including blocker and outage; primary watcher/log/artifact unchanged. This section supersedes older next steps.
 
 1. **Next: A5.7d — held-transfer queue and notification compatibility (High reasoning).** Integrate the expansion evidence report (held/unknown plus ledgerHolds) with a persistent, deterministic, deduplicated review queue. Keep primary watcher behavior unchanged; make expansion alerts distinguish their inactive profile, type/date/registration/rights/loan/identity uncertainty and independently reviewable source links. Never auto-admit a held player, confirm an unresolved move, publish draft evidence, or notify from invented/cache runs. If a later confirmed primary event conflicts with an immutable expansion ledger, capture that conflict for review without rewriting either ledger or proceeding with a contradictory projection. Preserve previous valid roster snapshots on partial outages. Keep all output/test artifacts excluded from Pages; do not create another authenticated job or turn on expansion sync.
 2. **A5.7e:** full transfer scenarios, old-save regressions and dry run. No independent scheduled job or real authenticated branch calls. Inactive profile remains `liveSquads:false` pending release.
@@ -32,6 +34,12 @@ Clean stop: A5.7c complete and tested with offline synthetic inputs. No half-fin
 4. **Waiting on owner:** nine price proposals, eight held ratings, Marc Domenech and Hugo López. Live main's first January runs start 00:11 UTC on 1 January 2027; monitor without triggering unnecessary API requests.
 
 A6 not started. No merge, activation or publication without explicit owner approval.
+
+## A5.7d intermediate — queue, source facts and snapshot core (Codex, 2026-12-30)
+
+- Done: `january-review-queue.mjs`: persistent, profile-scoped, deterministic case IDs (known stable player+origin, unknown ESPN listing+club), material revisions and non-deliverable previews, normalized uncertainty/verification prompts and source links, no duplicate/repeated or outage-only alerts. Unseen cases stay held; a uniquely compatible current validated permanent/free event may mark a known case ledger-recorded-inactive, not approved. Contradictions and unknowns remain held. Later immutable ledger conflict preflight captures exact implicated event and related evidence and returns no projection; no ledger modifications. Monitor retains valid per-club comparison snapshots with actual observation date/season, separate from fresh coverage; never replaces unavailable roster with stale evidence. Typed hold reports include small explicitly unconfirmed source facts, not raw responses.
+- Files: `tools/league-expansion/{january-review-queue.mjs,verify-a5-january-review-queue.mjs,january-transfer-ledger.mjs,monitor-january-rosters.mjs,january-transfer-evidence.mjs}`, `HANDOFF.md`. Checks: new queue verifier, existing January roster and transfer evidence (including cached runner old behavior) verifiers passed; diff/confidentiality scan before push. No actual event, queue state, notification or captured roster committed.
+- Half-done: connect runner cache-only state, conflict preflight and preview output; test integrated repeated scans, outage recovery and conflict freeze; document future watcher contract. Existing January Transfer Review automation inspected read-only: it reads completed main `refresh-live-squads.yml` job logs under `LIVE_SQUAD_REVIEW`, falls back to `live-squad-review` artifact, dedups via stable IDs/history. Do not edit the automation, emit expansion watcher lines or install any live job before approval.
 
 ## A5.7c completed — inactive January ledger and version-specific opening (Codex, 2026-12-30)
 

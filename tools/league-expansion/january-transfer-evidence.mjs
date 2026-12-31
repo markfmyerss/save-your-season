@@ -133,9 +133,15 @@ export async function verifyExpansionEvidence({input,rosters,session,typedRows,n
  for(const row of report.review){
   if(!row.changedClubs.length){review.push(row);continue;}
   const p=input.people.get(row.key);
-  if(!row.to){review.push(departureReview(row,p,input,replies));continue;}
+  // Expose only small, explicitly unconfirmed source facts for independent
+  // review, never an entire provider response or a credential-bearing URL.
+  const receipt=routeReply(row,input,replies);
+  const sourceLinks=[...new Set([row.source,input.clubs.get(row.from)?.url,row.to?input.clubs.get(row.to)?.url:null,receipt.sources.length?apiSource:null].filter(Boolean))];
+  const reportedMoves=receipt.moves.map(m=>({key:row.key,from:row.from,to:[...input.clubs.values()].find(c=>c.providerId===m.to)?.club??m.toName??null,
+   sourceDate:validDate(m.date)?m.date:null,kind:m.kind,sourcePlayerId:sourceId(m.playerId)?m.playerId:null,source:apiSource}));
+  if(!row.to){review.push({...departureReview(row,p,input,replies),sourceLinks,reportedMoves});continue;}
   const result=classifyEvidence(row,p,input,rosters,replies,typedRows,now);
-  if(result.hold)review.push({...row,reason:result.hold,...(result.evidence?{typedEvidence:result.evidence}:{})});
+  if(result.hold)review.push({...row,reason:result.hold,sourceLinks:result.hold.includes("Typed Premier League")||result.hold.includes("reported fee")?[...sourceLinks,typedSource]:sourceLinks,reportedMoves,...(result.evidence?{typedEvidence:result.evidence}:{})});
   else eligibleEvidence.push(result.evidence);
  }
  const usage=session.summary();

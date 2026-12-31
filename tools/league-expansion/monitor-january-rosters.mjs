@@ -98,7 +98,7 @@ export function detectRegistrationChanges({clubs,people,version,fold},rosters,{p
  }
  const locations=new Map(),rawLocations=new Map(),ambiguous=new Set(),snapshot={},unknown=[];
  const priorExpansionIds=new Set();
- for(const c of clubs.values())if(c.expansion&&previous?.rosterSeasons?.[c.club]===c.season)
+ for(const c of clubs.values())if(c.expansion&&(previous?.snapshotSeasons?.[c.club]??previous?.rosterSeasons?.[c.club])===c.season)
   for(const id of previous.snapshot?.[c.club]??[])priorExpansionIds.add(id);
  for(const [club,athletes] of rosters){
   snapshot[club]=athletes.map(a=>String(a.id)).sort();
@@ -112,8 +112,8 @@ export function detectRegistrationChanges({clubs,people,version,fold},rosters,{p
    // or multiple identities is held, never silently resolved by a fuzzy name.
    if(matches.size!==1||[...linked].some(k=>!matches.has(k))||[...matches].some(k=>people.get(k).espnId&&people.get(k).espnId!==id)){
     for(const key of [...matches,...linked])ambiguous.add(key);
-    if((clubs.get(club).expansion||priorExpansionIds.has(id))&&previous?.rosterSeasons?.[club]===clubs.get(club).season&&previous.snapshot?.[club]&&!previous.snapshot[club].includes(id))
-     unknown.push({club,espnId:id,name:a.fullName??a.displayName??null,birthDate:birth??null,reason:"New listing without a unique known identity"});
+    if((clubs.get(club).expansion||priorExpansionIds.has(id))&&(previous?.snapshotSeasons?.[club]??previous?.rosterSeasons?.[club])===clubs.get(club).season&&previous.snapshot?.[club]&&!previous.snapshot[club].includes(id))
+     unknown.push({club,espnId:id,name:a.fullName??a.displayName??null,birthDate:birth??null,source:clubs.get(club).url,reason:"New listing without a unique known identity"});
     continue;
    }
    const key=[...matches][0];
@@ -144,6 +144,22 @@ export function detectRegistrationChanges({clubs,people,version,fold},rosters,{p
  return {schema:1,profile:version,active:false,date:now,clubCount:clubs.size,checkedRosters:rosters.size,failedClubs:[...clubs.keys()].filter(c=>!rosters.has(c)),review:review.sort((a,b)=>a.id.localeCompare(b.id)),unknown:unknown.sort((a,b)=>a.club.localeCompare(b.club)||a.espnId.localeCompare(b.espnId)),rosterSeasons:Object.fromEntries([...clubs.values()].map(c=>[c.club,c.season])),snapshot:Object.fromEntries(Object.entries(snapshot).sort(([a],[b])=>a.localeCompare(b)))};
 }
 
+// Carry last *valid* snapshots for comparison only, not as current rosters.
+// Tag per-club observation date and season. A failed 2027 fetch may retain a
+// 2026 snapshot, but it cannot authorize a 2027 change or source request.
+export function retainRosterSnapshots(report,previous=null){
+ if(previous&&(previous.profile!==report.profile||previous.active!==false||previous.date>report.date))throw Error("Previous snapshot is not from this profile/date");
+ const snapshot={},snapshotDates={},snapshotSeasons={};
+ for(const club of Object.keys(report.rosterSeasons).sort()){
+  const fresh=Object.hasOwn(report.snapshot,club),ids=fresh?report.snapshot[club]:previous?.snapshot?.[club];
+  const date=fresh?report.date:previous?.snapshotDates?.[club]??previous?.date;
+  const season=fresh?report.rosterSeasons[club]:previous?.snapshotSeasons?.[club]??previous?.rosterSeasons?.[club];
+  if(!Array.isArray(ids)||ids.length<11||new Set(ids).size!==ids.length||!ids.every(id=>typeof id==="string"&&/^\d+$/.test(id))||
+   typeof date!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(date)||date>report.date||!["2026","2027"].includes(season))continue;
+  snapshot[club]=ids.slice().sort();snapshotDates[club]=date;snapshotSeasons[club]=season;
+ }
+ return {...report,snapshot,snapshotDates,snapshotSeasons,freshSnapshotClubs:Object.keys(report.snapshot).sort()};
+}
 export async function collectMonitor({now,cache,previous,mlsSeason,rehearsal,loadRoster}){
  const input=await monitorInputs(now,mlsSeason,rehearsal),rosters=new Map(),clubs=[...input.clubs.values()];
  if(previous&&(previous.profile!==input.version||previous.active!==false||previous.date>now))throw Error("Previous snapshot is not from this profile/date");
@@ -154,7 +170,7 @@ export async function collectMonitor({now,cache,previous,mlsSeason,rehearsal,loa
    rosters.set(c.club,parseRoster(data,c));
   }catch(e){console.error("Roster unavailable:",c.club,e.message);}
  }));
- return {input,rosters,report:detectRegistrationChanges(input,rosters,{previous,now})};
+ return {input,rosters,report:retainRosterSnapshots(detectRegistrationChanges(input,rosters,{previous,now}),previous)};
 }
 export async function runMonitor(args){return (await collectMonitor(args)).report;}
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
