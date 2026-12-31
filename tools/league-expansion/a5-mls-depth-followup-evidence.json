@@ -1,0 +1,633 @@
+{
+  "schema": 1,
+  "reviewedOn": "2026-12-31",
+  "scope": "Individually located competitive match evidence. Snapshot totals may differ from regular-season official totals. No reserve minutes treated as MLS. Sparse evidence and loan/identity/position conflicts remain held.",
+  "performance": [
+    [
+      "Dominik Chong Qui",
+      "MLS NEXT Pro",
+      "Atlanta United 2",
+      "2026",
+      23,
+      1922,
+      "https://theanalyst.com/players/13001/dominik-chong-qui/career",
+      64
+    ],
+    [
+      "Dean Boltz",
+      "MLS NEXT Pro",
+      "Chicago Fire II",
+      "2026",
+      26,
+      1505,
+      "https://theanalyst.com/players/13044/dean-boltz/stats",
+      64
+    ],
+    [
+      "Donavan Phillip",
+      "MLS",
+      "Colorado Rapids",
+      "2026",
+      15,
+      664,
+      "https://theanalyst.com/players/13159/donavan-phillip/stats",
+      67
+    ],
+    [
+      "Tristan Brown",
+      "MLS NEXT Pro",
+      "Columbus Crew 2",
+      "2026",
+      20,
+      1313,
+      "https://theanalyst.com/players/13118/tristan-brown/stats",
+      null
+    ],
+    [
+      "Slade Starnes",
+      "MLS NEXT Pro",
+      "North Texas SC",
+      "2026",
+      24,
+      2106,
+      "https://theanalyst.com/players/12741/slade-starnes/career",
+      64
+    ],
+    [
+      "Diego García",
+      "MLS NEXT Pro",
+      "North Texas SC",
+      "2026",
+      18,
+      1240,
+      "https://www.fotmob.com/leagues/10282/stats/season/1000000329/players/mins_played/team/1004921/north-texas-sc",
+      65
+    ],
+    [
+      "Gilberto Rivera",
+      "MLS NEXT Pro",
+      "Houston Dynamo 2",
+      "2026",
+      11,
+      null,
+      "https://www.mlssoccer.com/players/gilberto-rivera/",
+      64
+    ],
+    [
+      "Matthew Arana",
+      "MLS NEXT Pro",
+      "Houston Dynamo 2",
+      "2025",
+      5,
+      null,
+      "https://www.mlssoccer.com/players/matthew-arana/",
+      59
+    ],
+    [
+      "Robert Turdean",
+      "MLS NEXT Pro",
+      "Chicago Fire II",
+      "2026",
+      24,
+      1684,
+      "https://theanalyst.com/players/13042/robert-turdean/career",
+      null
+    ],
+    [
+      "Santiago Rodríguez",
+      "MLS",
+      "Columbus Crew",
+      "2026",
+      10,
+      null,
+      "https://theanalyst.com/players/11195/santiago-rodriguez",
+      76
+    ],
+    [
+      "Facundo Mura",
+      "MLS",
+      "Inter Miami CF",
+      "2026",
+      26,
+      1354,
+      "https://www.intermiamicf.com/players/facundo-mura/stats/",
+      72
+    ],
+    [
+      "Santiago Morales",
+      "MLS",
+      "Inter Miami CF",
+      "2026",
+      3,
+      101,
+      "https://theanalyst.com/players/11412/santiago-morales",
+      64
+    ],
+    [
+      "Riley Dalgado",
+      "MLS NEXT Pro",
+      "Ventura County",
+      "2025",
+      22,
+      null,
+      "https://theanalyst.com/players/12843/riley-dalgado",
+      64
+    ],
+    [
+      "Christian Diaz",
+      "MLS NEXT Pro",
+      "LAFC II",
+      "2026",
+      16,
+      1109,
+      "https://theanalyst.com/players/19870/christian-diaz/career",
+      64
+    ],
+    [
+      "Gonzalo Luján",
+      "MLS",
+      "Inter Miami CF",
+      "2026",
+      22,
+      1559,
+      "https://theanalyst.com/players/11401/gonzalo-lujan",
+      73
+    ],
+    [
+      "Alhassan Yusuf",
+      "MLS",
+      "New England Revolution",
+      "2026",
+      26,
+      null,
+      "https://www.revolutionsoccer.net/players/alhassan-yusuf/",
+      74
+    ],
+    [
+      "José Caicedo",
+      "MLS",
+      "Portland Timbers",
+      "2026",
+      23,
+      1325,
+      "https://es.mlssoccer.com/jugadores/jose-caicedo/estadisticas/",
+      73
+    ],
+    [
+      "Sawyer Jura",
+      "MLS NEXT Pro",
+      "Portland Timbers 2",
+      "2023-2025",
+      49,
+      null,
+      "https://www.timbers.com/players/sawyer-jura/",
+      64
+    ],
+    [
+      "Clovis Archange",
+      "MLS NEXT Pro",
+      "Orlando City B",
+      "2026",
+      4,
+      null,
+      "https://fe-en.orl-prd.deltatre.digital/news/orlando-city-sc-signs-homegrown-defender-clovis-archange-to-first-team-contract",
+      60
+    ],
+    [
+      "Jacob Arroyave",
+      "MLS NEXT Pro",
+      "NYCFC II",
+      "2026",
+      14,
+      486,
+      "https://theanalyst.com/players/12545/jacob-arroyave/stats",
+      62
+    ],
+    [
+      "Gustavo Caraballo",
+      "MLS NEXT Pro",
+      "Orlando City B",
+      "2026",
+      19,
+      1432,
+      "https://theanalyst.com/players/13230/gustavo-caraballo/career",
+      65
+    ],
+    [
+      "Antonio Riquelme",
+      "MLS NEXT Pro",
+      "Real Monarchs",
+      "2026",
+      20,
+      null,
+      "https://fe-en.rsl-prd.deltatre.digital/monarchs/news/real-monarchs-announce-2026-end-of-year-club-award-winners",
+      64
+    ],
+    [
+      "Diego Rocío",
+      "MLS NEXT Pro",
+      "Real Monarchs",
+      "2025",
+      2,
+      null,
+      "https://www.rsl.com/monarchs/news/real-salt-lake-fw-diego-rocio-recalled-from-liga-mx-powerhouse-club-america",
+      null
+    ],
+    [
+      "Chance Cowell",
+      "MLS NEXT Pro",
+      "Real Monarchs",
+      "2026",
+      14,
+      419,
+      "https://theanalyst.com/players/12626/chance-cowell/career",
+      62
+    ],
+    [
+      "Omar Marquez",
+      "MLS NEXT Pro",
+      "Real Monarchs",
+      "career",
+      37,
+      null,
+      "https://www.rsl.com/players/omar-marquez/",
+      null
+    ],
+    [
+      "Sekou Kone",
+      "MLS",
+      "Red Bull New York",
+      "2026",
+      8,
+      369,
+      "https://www.newyorkredbulls.com/players/sekou-kone/",
+      67
+    ],
+    [
+      "Mijahir Jiménez",
+      "MLS",
+      "Red Bull New York",
+      "2026",
+      8,
+      316,
+      "https://www.mlssoccer.com/players/mijahir-jimenez/",
+      67
+    ],
+    [
+      "Cameron Harper",
+      "MLS",
+      "Red Bull New York",
+      "2026",
+      13,
+      429,
+      "https://www.newyorkredbulls.com/players/cameron-harper/stats/",
+      69
+    ],
+    [
+      "Moisés Mosquera",
+      "MLS",
+      "Sporting Kansas City",
+      "2026",
+      8,
+      null,
+      "https://www.sportingkc.com/players/moises-mosquera/",
+      69
+    ],
+    [
+      "Pedro de la Vega",
+      "MLS",
+      "Seattle Sounders FC",
+      "2025",
+      26,
+      1177,
+      "https://theanalyst.com/players/11301/pedro-de-la-vega/career",
+      73
+    ],
+    [
+      "Stefan Kapor",
+      "MLS NEXT Pro",
+      "Toronto FC II",
+      "2026",
+      16,
+      1355,
+      "https://www.fotmob.com/en-GB/leagues/10282/stats/season/1000000329/players/mins_played/team/614319/toronto-fc-ii",
+      62
+    ],
+    [
+      "Tahir Reid-Brown",
+      "MLS NEXT Pro",
+      "St. Louis City 2",
+      "2026",
+      12,
+      992,
+      "https://www.fotmob.com/en-GB/leagues/10282/stats/season/1000000329/players/mins_played/team/1346404/st-louis-city-2teamsplayersplayers",
+      63
+    ],
+    [
+      "Tyson Pearce",
+      "MLS NEXT Pro",
+      "St. Louis City 2",
+      "2026",
+      13,
+      850,
+      "https://www.fotmob.com/en-GB/leagues/10282/stats/season/1000000329/players/mins_played/team/1346404/st-louis-city-2teamsplayersplayers",
+      63
+    ],
+    [
+      "Nelson Palacio",
+      "MLS regular and postseason",
+      "Real Salt Lake",
+      "2023-2026",
+      48,
+      null,
+      "https://www.rsl.com/news/real-salt-lake-trades-colombian-mf-nelson-palacio-to-toronto-fc-in-club-s-first-ever-cash-for-player-deal",
+      70
+    ],
+    [
+      "Edwyn Mendoza",
+      "MLS NEXT Pro",
+      "The Town FC",
+      "career through 2026",
+      64,
+      null,
+      "https://www.sjearthquakes.com/news/news-earthquakes-cruz-medina-edwyn-mendoza-kaedren-spivey-called-to-youth-international-duty",
+      65
+    ],
+    [
+      "Zidane Yañez",
+      "MLS NEXT Pro",
+      "Huntsville City",
+      "2026",
+      13,
+      798,
+      "https://theanalyst.com/players/12555/zidane-yanez/career",
+      null
+    ],
+    [
+      "Kaka Scabin",
+      "MLS NEXT Pro",
+      "North Texas SC",
+      "2024",
+      1,
+      33,
+      "https://theanalyst.com/players/12747/kaka-scabin/career",
+      null
+    ],
+    [
+      "Emrick Fotsing",
+      "Canadian Premier League and cups",
+      "Vancouver FC",
+      "career through 2026",
+      39,
+      null,
+      "https://www.mlssoccer.com/players/emrick-fotsing/",
+      null
+    ],
+    [
+      "Tyler Hall",
+      "MLS NEXT Pro",
+      "Inter Miami CF II",
+      "2023",
+      20,
+      1715,
+      "https://scoutingstats.ai/player/tyler-hall-37625889/",
+      64
+    ],
+    [
+      "Famara Camara",
+      "Norwegian 1. Division",
+      "Ranheim",
+      "2025",
+      25,
+      null,
+      "https://theanalyst.com/players/19806/famara-camara",
+      68
+    ],
+    [
+      "Dušan Žagar",
+      "Serbian SuperLiga",
+      "IMT Belgrade",
+      "2026-27",
+      10,
+      null,
+      "https://srbijasport.net/player/34402-dusan-zagar",
+      67
+    ],
+    [
+      "Gio Villa",
+      "MLS NEXT Pro",
+      "Real Monarchs",
+      "2026",
+      18,
+      1266,
+      "https://www.statscrew.com/minorsoccer/stats/p-villagio001",
+      63
+    ],
+    [
+      "Dennis Nelich",
+      "MLS NEXT Pro",
+      "Red Bull New York II",
+      "2026",
+      23,
+      1599,
+      "https://www.newyorkredbulls.com/players/dennis-nelich/",
+      66
+    ],
+    [
+      "Rohan Rajagopal",
+      "MLS NEXT Pro",
+      "The Town FC",
+      "2026",
+      26,
+      1927,
+      "https://theanalyst.com/players/13012/rohan-rajagopal/career",
+      64
+    ],
+    [
+      "Caden Glover",
+      "MLS NEXT Pro",
+      "St. Louis CITY2",
+      "2025",
+      27,
+      1266,
+      "https://theanalyst.com/players/12966/caden-glover/career",
+      64
+    ],
+    [
+      "Johnny Selemani",
+      "MLS NEXT Pro",
+      "Whitecaps FC 2",
+      "2025",
+      24,
+      null,
+      "https://www.whitecapsfc.com/players/johnny-selemani-x9884/",
+      64
+    ],
+    [
+      "Chase Adams",
+      "MLS NEXT Pro",
+      "Columbus Crew 2",
+      "2026",
+      20,
+      1457,
+      "https://www.columbuscrew.com/crew2/players/chase-mesner-adams/stats/",
+      67
+    ],
+    [
+      "Dániel Pintér",
+      "MLS",
+      "Inter Miami CF",
+      "2026",
+      14,
+      476,
+      "https://www.intermiamicf.com/players/daniel-pinter/stats/",
+      65
+    ],
+    [
+      "Jude Terry",
+      "MLS NEXT Pro",
+      "LAFC II",
+      "2026",
+      7,
+      554,
+      "https://theanalyst.com/players/11567/jude-terry/stats",
+      65
+    ],
+    [
+      "Sal Olivas",
+      "MLS NEXT Pro",
+      "Philadelphia Union II",
+      "2026",
+      16,
+      702,
+      "https://theanalyst.com/players/13067/sal-olivas",
+      63
+    ],
+    [
+      "Owen Anderson",
+      "MLS NEXT Pro",
+      "Real Monarchs",
+      "career through 2026",
+      77,
+      null,
+      "https://theanalyst.com/players/12634/owen-anderson",
+      65
+    ],
+    [
+      "Kaedren Spivey",
+      "MLS NEXT Pro",
+      "The Town FC",
+      "2026",
+      28,
+      2112,
+      "https://theanalyst.com/players/13019/kaedren-spivey/career",
+      65
+    ],
+    [
+      "Richard Chukwu",
+      "MLS NEXT Pro",
+      "Toronto FC II",
+      "2024-2026",
+      31,
+      null,
+      "https://www.torontofc.ca/news/toronto-fc-sign-academy-product-richard-chukwu-to-mls-contract",
+      64
+    ],
+    [
+      "Belal Halbouni",
+      "MLS",
+      "Vancouver Whitecaps",
+      "2025",
+      13,
+      732,
+      "https://fbref.com/en/squads/ab41cb90/2025/roster/Vancouver-Whitecaps-FC-Roster-Details",
+      68
+    ]
+  ],
+  "additionalHolds": [
+    [
+      "Kaka Scabin",
+      "sparse-historical-performance",
+      "One 33-minute 2024 NEXT Pro appearance; none established in 2026.",
+      "https://theanalyst.com/players/12747/kaka-scabin/stats"
+    ],
+    [
+      "Kamil Castillo",
+      "competitive-evidence-not-established",
+      "Official first-team contract and friendly appearances; not competitive match evidence.",
+      "https://www.dcunited.com/news/post-match-facts-dcvscp"
+    ],
+    [
+      "Grant Leveille",
+      "competitive-evidence-not-established",
+      "First-team deal but only friendly appearance established.",
+      "https://www.dcunited.com/news/post-match-facts-dcvscp"
+    ],
+    [
+      "Zidane Yañez",
+      "rights-review",
+      "NYCFC loan to Huntsville for 2026; Nashville ownership not resolved by this performance source.",
+      "https://www.newyorkcityfc.com/news/new-york-city-fc-loans-forward-zidane-yanez-to-huntsville-city-fc"
+    ],
+    [
+      "David Mimbang",
+      "rights-review",
+      "Official loan from FC Nordsjælland through 2027 Sprint; not an unrestricted permanent registration.",
+      "https://www.sandiegofc.com/news/san-diego-fc-acquires-midfielder-david-mimbang-on-loan-from-fc-nordsj%C3%A6lland"
+    ],
+    [
+      "Rubén Ramos Jr.",
+      "rights-review",
+      "LA Galaxy loan through 2027 Sprint, separate ownership and clock required.",
+      "https://www.lagalaxy.com/news/la-galaxy-loan-forward-ruben-ramos-jr-to-sporting-kansas-city-through-2027-mls-sprint-season"
+    ],
+    [
+      "Diego Rocío",
+      "rights-review",
+      "Recall from Club América confirmed, reconcile prior loan and sparse evidence.",
+      "https://www.rsl.com/monarchs/news/real-salt-lake-fw-diego-rocio-recalled-from-liga-mx-powerhouse-club-america"
+    ],
+    [
+      "Emrick Fotsing",
+      "rights-review",
+      "Permanent transfer followed by loan-back through 2026 CPL; verify loan return/current registration.",
+      "https://www.mlssoccer.com/players/emrick-fotsing/"
+    ],
+    [
+      "Nelson Palacio",
+      "availability-review",
+      "September season-ending surgery; return date unknown. Rating evidence distinct from current availability.",
+      "https://www.torontofc.ca/news/injury-update-on-midfielder-nelson-palacio"
+    ]
+  ],
+  "positionFindings": [
+    [
+      "Miguel Almirón",
+      "FWD",
+      "Multiple 2026 recent MLS starts at LW/RW; official labels MID, user's broad position still needs review.",
+      "https://www.fotmob.com/players/442277/miguel-almiron",
+      78
+    ],
+    [
+      "Aiden O'Neill",
+      "MID",
+      "FotMob primary defensive midfielder; official source labels DEF.",
+      "https://www.fotmob.com/players/785377/aiden-oneill",
+      73
+    ],
+    [
+      "Matt Polster",
+      "MID",
+      "Recent 2026 MLS starts at CM/DM despite source primary right-back; review role not automatic.",
+      "https://www.fotmob.com/en/players/621511/matt-polster",
+      71
+    ],
+    [
+      "Marco Pasalic",
+      "FWD",
+      "Attacking role includes right wing, attacking midfielder and striker; position review stays pending.",
+      "https://www.fotmob.com/players/1199714/marco-pasalic",
+      75
+    ]
+  ]
+}

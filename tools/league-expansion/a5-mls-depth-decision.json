@@ -1,0 +1,287 @@
+{
+  "schema": 1,
+  "decidedOn": "2026-12-31",
+  "decision": "Owner approved all 31 proposed players, ratings and valuations. Approval is for inactive expansion; registration/rights and release gates remain.",
+  "proposalSha256": "4d8a428a049786978262e87ccc464d7a1225ca7002975d542429a039c4a0f68b",
+  "approved": [
+    {
+      "personKey": "exp:tm:1115454",
+      "candidateId": "mls-opta:613951",
+      "name": "Isaac Walker",
+      "club": "Charlotte FC",
+      "overall": 62,
+      "potential": 65,
+      "valueEur": 225000
+    },
+    {
+      "personKey": "exp:tm:688739",
+      "candidateId": "mls-opta:315200547",
+      "name": "Luke Pruter",
+      "club": "Columbus Crew",
+      "overall": 64,
+      "potential": 67,
+      "valueEur": 40000
+    },
+    {
+      "personKey": "exp:tm:1018733",
+      "candidateId": "mls-opta:483018",
+      "name": "Logan Erb",
+      "club": "Houston Dynamo FC",
+      "overall": 63,
+      "potential": 69,
+      "valueEur": 250000
+    },
+    {
+      "personKey": "exp:tm:989980",
+      "candidateId": "mls-opta:495730",
+      "name": "Xavier Valdez",
+      "club": "Nashville SC",
+      "overall": 63,
+      "potential": 68,
+      "valueEur": 100000
+    },
+    {
+      "personKey": "exp:tm:1360939",
+      "candidateId": "mls-opta:315200210",
+      "name": "Donovan Parisian",
+      "club": "New England Revolution",
+      "overall": 65,
+      "potential": 70,
+      "valueEur": 325000
+    },
+    {
+      "personKey": "exp:tm:497142",
+      "candidateId": "mls-opta:250963",
+      "name": "George Marks",
+      "club": "Philadelphia Union",
+      "overall": 65,
+      "potential": 67,
+      "valueEur": 125000
+    },
+    {
+      "personKey": "exp:tm:1368116",
+      "candidateId": "mls-opta:315194077",
+      "name": "Max Kerkvliet",
+      "club": "Real Salt Lake",
+      "overall": 64,
+      "potential": 71,
+      "valueEur": 250000
+    },
+    {
+      "personKey": "exp:tm:1002283",
+      "candidateId": "mls-opta:495812",
+      "name": "Max Anchor",
+      "club": "Seattle Sounders FC",
+      "overall": 64,
+      "potential": 70,
+      "valueEur": 175000
+    },
+    {
+      "personKey": "exp:tm:1001937",
+      "candidateId": "mls-opta:564721",
+      "name": "Adisa De Rosario",
+      "club": "Toronto FC",
+      "overall": 63,
+      "potential": 69,
+      "valueEur": 250000
+    },
+    {
+      "personKey": "exp:tm:384129",
+      "candidateId": "mls-opta:213875",
+      "name": "Adrián Zendejas",
+      "club": "Vancouver Whitecaps",
+      "overall": 65,
+      "potential": 65,
+      "valueEur": 125000
+    },
+    {
+      "personKey": "exp:tm:354667",
+      "candidateId": "mls-opta:214552",
+      "name": "Nicholas Hagen",
+      "club": "Columbus Crew",
+      "overall": 67,
+      "potential": 67,
+      "valueEur": 200000
+    },
+    {
+      "personKey": "exp:tm:99617",
+      "candidateId": "mls-opta:60238",
+      "name": "Stefan Frei",
+      "club": "Seattle Sounders FC",
+      "overall": 70,
+      "potential": 70,
+      "valueEur": 125000
+    },
+    {
+      "personKey": "exp:tm:617576",
+      "candidateId": "mls-opta:436988",
+      "name": "Hunter Sulte",
+      "club": "Portland Timbers",
+      "overall": 66,
+      "potential": 71,
+      "valueEur": 175000
+    },
+    {
+      "personKey": "exp:tm:644782",
+      "candidateId": "mls-opta:234311",
+      "name": "Luis Barraza",
+      "club": "Inter Miami CF",
+      "overall": 69,
+      "potential": 69,
+      "valueEur": 400000
+    },
+    {
+      "personKey": "exp:espn:330021",
+      "candidateId": "mls-opta:315200626",
+      "name": "Tristan Himes",
+      "club": "Orlando City SC",
+      "overall": 64,
+      "potential": 69,
+      "valueEur": 250000
+    },
+    {
+      "personKey": "exp:mls-opta:315200585",
+      "candidateId": "mls-opta:315200585",
+      "name": "Cabral Carter",
+      "club": "LAFC",
+      "overall": 65,
+      "potential": 71,
+      "valueEur": 325000
+    },
+    {
+      "personKey": "exp:espn:192111",
+      "candidateId": "mls-opta:315206985",
+      "name": "Connor Dale",
+      "club": "FC Cincinnati",
+      "overall": 58,
+      "potential": 67,
+      "valueEur": 150000
+    },
+    {
+      "personKey": "exp:tm:1246468",
+      "candidateId": "mls-opta:315197330",
+      "name": "Kayne Rizvanovich",
+      "club": "Minnesota United FC",
+      "overall": 59,
+      "potential": 68,
+      "valueEur": 125000
+    },
+    {
+      "personKey": "exp:tm:1193840",
+      "candidateId": "mls-opta:315194489",
+      "name": "Tobias Szewczyk",
+      "club": "Red Bull New York",
+      "overall": 60,
+      "potential": 69,
+      "valueEur": 250000
+    },
+    {
+      "personKey": "exp:espn:409646",
+      "candidateId": "mls-opta:315204787",
+      "name": "Pierce Holbrook",
+      "club": "Philadelphia Union",
+      "overall": 64,
+      "potential": 69,
+      "valueEur": 250000
+    },
+    {
+      "personKey": "exp:tm:367436",
+      "candidateId": "mls-opta:211539",
+      "name": "Greg Ranjitsingh",
+      "club": "New York City FC",
+      "overall": 65,
+      "potential": 65,
+      "valueEur": 80000
+    },
+    {
+      "personKey": "exp:tm:1073381",
+      "candidateId": "mls-opta:315198652",
+      "name": "Jack Kortkamp",
+      "club": "Sporting Kansas City",
+      "overall": 61,
+      "potential": 70,
+      "valueEur": 250000
+    },
+    {
+      "personKey": "exp:tm:1271391",
+      "candidateId": "mls-opta:315200494",
+      "name": "Santiago Pita",
+      "club": "Atlanta United FC",
+      "overall": 62,
+      "potential": 69,
+      "valueEur": 375000
+    },
+    {
+      "personKey": "exp:tm:1305202",
+      "candidateId": "mls-opta:315200214",
+      "name": "Andrew Johnson",
+      "club": "Charlotte FC",
+      "overall": 64,
+      "potential": 68,
+      "valueEur": 325000
+    },
+    {
+      "personKey": "exp:tm:1000273",
+      "candidateId": "mls-opta:559455",
+      "name": "Nimfasha Berchimas",
+      "club": "Charlotte FC",
+      "overall": 67,
+      "potential": 75,
+      "valueEur": 1300000
+    },
+    {
+      "personKey": "exp:espn:401415",
+      "candidateId": "mls-opta:315204115",
+      "name": "Daniel Sumalla",
+      "club": "Inter Miami CF",
+      "overall": 62,
+      "potential": 69,
+      "valueEur": 300000
+    },
+    {
+      "personKey": "exp:tm:746834",
+      "candidateId": "mls-opta:495767",
+      "name": "Thomas Williams",
+      "club": "Nashville SC",
+      "overall": 64,
+      "potential": 69,
+      "valueEur": 200000
+    },
+    {
+      "personKey": "exp:mls-opta:534584",
+      "candidateId": "mls-opta:534584",
+      "name": "Nolan Miller",
+      "club": "Orlando City SC",
+      "overall": 65,
+      "potential": 69,
+      "valueEur": 350000
+    },
+    {
+      "personKey": "exp:mls-opta:315200419",
+      "candidateId": "mls-opta:315200419",
+      "name": "Wyatt Meyer",
+      "club": "Sporting Kansas City",
+      "overall": 69,
+      "potential": 71,
+      "valueEur": 1100000
+    },
+    {
+      "personKey": "exp:tm:429271",
+      "candidateId": "mls-opta:227733",
+      "name": "Kyle Smith",
+      "club": "FC Cincinnati",
+      "overall": 69,
+      "potential": 69,
+      "valueEur": 350000
+    },
+    {
+      "personKey": "exp:espn:289124",
+      "candidateId": "mls-opta:315206952",
+      "name": "Sebastian Conlon",
+      "club": "LA Galaxy",
+      "overall": 65,
+      "potential": 70,
+      "valueEur": 300000
+    }
+  ]
+}
