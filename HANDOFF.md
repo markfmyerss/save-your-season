@@ -1,6 +1,6 @@
 # Save Your Season — league expansion handoff
 
-**Status: A1–A4B complete and tested as an inactive draft. A4C is next; A4C–A6 are not started. Do not merge into main or activate any new league/cohort without the owner's explicit approval.** No known broken checks in this checkpoint; the expansion is intentionally incomplete as a feature.
+**UNFINISHED (planned A4C intermediate checkpoint): A1–A4B complete and tested; A4C data compiler/rehearsal complete, runtime integration not yet begun. A5–A6 not started. Do not merge into main or activate any new league/cohort without the owner's explicit approval.** No known broken checks in this checkpoint; the expansion is intentionally incomplete as a feature.
 
 Base: public main `053a519be60e89b77a1d9a4bcc71a01b00ee7e67` (December 30, 2026). Includes Claude's `d8ca62f` test repairs and the two subsequent documentation commits. The first shared branch commit consolidates the previous local A1–A3 checkpoints onto that actual Git history. Only this branch is being handed off; the public site is unchanged.
 
@@ -34,7 +34,7 @@ Base: public main `053a519be60e89b77a1d9a4bcc71a01b00ee7e67` (December 30, 2026)
 
 ## Half-done / known issues
 
-There is no partial coding task currently in progress. A3 is a reviewed **draft**, not release approval:
+A4C is in progress (data compiler complete; runtime integration next). A3 is a reviewed **draft**, not release approval:
 
 ### Owner-reported A3 release issues (2026-12-30)
 
@@ -95,3 +95,11 @@ All passed on the A1–A3 runtime/data tree based on main (unchanged by this han
 - **Checks passed:** raw public GAM extraction byte-identical; `node tools/league-expansion/verify-a4b.cjs` (including byte-identical offline rebuild, historical rules, 30 clubs/530 identities, 820 observations, synthetic directional trade/loan/free/rights/window/currency/finance gates); `verify-a4a.cjs`, `verify-a3.cjs`, `verify-a2d.cjs`, `verify-mls-a2c.cjs`, `verify-expansion-publication.cjs` in same tools directory; `node verify-transfer-replacement.mjs`, `verify-recruitment-strategy.mjs`, `verify-potential-model.mjs`, `verify-player-development.mjs`, `verify-live-squads.cjs`; `node verify-league-expansion-a1.cjs --baseline ../a1-baseline` (seven original careers, existing v7 roundtrip and published-baseline parity). Static publication exclusion passes; actual built Pages artifact check not run.
 - **Pre-push audit:** staged file list, whitespace and credential/private-information pattern scan, including all generated JSON, code, and documentation; only public sporting evidence and offline policy files intended. No raw HTML/PDF or credentials committed.
 - **Exact next step:** A4C above. No merge into main, no activation, no publication.
+
+## A4C intermediate checkpoint — data compiler (2026-12-30)
+
+- **Finished:** added `tools/league-expansion/build-a4c.cjs`, `verify-a4c-data.cjs` and excluded `data/market-candidates/expansion-a4c-candidate.json`. Candidate external-row patch covers 66 clubs / 1,465 rated players, preserves 236 existing external keys, separately lists eight withheld prior match-only keys, checks merged identities and retains 20 loan restrictions. Includes only runtime-shaped reference fields, no raw reports; the nine unapproved price proposals are NOT applied. European budget references recalculated from original A3 valuations, excluding known loans; no usable wallet, wage room or MLS cap/budget. All new players held. `_config.yml` and publication verifier now exclude the rehearsal assets as well as the audit directory. No browser runtime file changed or loads the draft.
+- **UNFINISHED:** A4C candidate-profile runtime integration; no new opening marker is accepted by the game yet. Complete the profile isolation, data/schema validation, version-scoped guards and currency, seller/receiver, loan/contract/recruitment/replacement/development integration, then run the full regression suite. Do not activate the candidate, rebase old careers or apply price proposals.
+- **Checks passed:** `node tools/league-expansion/verify-a4c-data.cjs` (66/1,465, 236 reused, 8 withheld, 20 loans, 9 non-applied proposals, unique merged keys/Transfermarkt IDs, deterministic byte-identical replay); `node tools/league-expansion/verify-expansion-publication.cjs` (static only). Prior A4B checks remain applicable because runtime is unchanged. Actual Pages artifact and live URL tests still due at A6.
+- **Pre-push:** staged diff whitespace and credential/private-information pattern scan; only public football data and code, no private artifacts, paths or secrets.
+- **Exact next step:** A4C runtime wiring and synthetic acceptance per the "Exact next step" section above. Keep original historical compiler inputs verifiable from their pinned Git objects when runtime files change.

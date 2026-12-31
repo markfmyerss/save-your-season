@@ -2,3 +2,4 @@
 # For custom artifact deploys the equivalent exclusion must be checked too.
 exclude:
   - data/league-expansion
+  - data/market-candidates
