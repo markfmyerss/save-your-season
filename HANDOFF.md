@@ -1,5 +1,21 @@
 # Save Your Season — league expansion handoff
 
+## Career display currency — 2026-12-31 (unpublished)
+
+Owner requested a per-career USD/GBP/EUR display choice at launch. Added the
+selector within transfer budget setup, defaulting to the chosen club’s league
+currency; custom budgets use the selected denomination. The selected currency
+is saved as optional v7 displayCurrency and shown in Career Settings; it is fixed
+for that career. Old saves lacking the field retain legacy league/MLS presentation,
+including old backup compatibility. The fixed 30 November ECB GBP/EUR and GBP/USD
+references match existing expansion finance, and all monetary ledgers remain GBP.
+Market values, wages, fees, offers, deals, budgets and custom transfer inputs use
+one display denomination; existing estimate labelling rules remain. Runtime setup
+checks passed for all three choices, including amount round trips, custom budgets,
+profile values, save/reload, conflicting URL parameters and invalid saved code.
+Branch CI includes actual browser launch and cross-league value/wage verification.
+Await CI and explicit approval before publishing to main.
+
 ## Transfer search estimate labels — 2026-12-31 (published and live verified)
 
 Owner requested uncluttered transfer search results while retaining estimate disclosure

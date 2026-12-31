@@ -30,7 +30,7 @@ function readInitialCareerSettings(params){
  const amount=key=>params.has(key)&&params.get(key).trim()!==""?Number(params.get(key)):NaN;
  const january=amount("january"),summer=amount("summer");
  const custom=params.get("budget")==="custom"&&[january,summer].every(n=>Number.isFinite(n)&&n>=0&&Number.isSafeInteger(Math.round(n*1e6)));
- return {budget:custom?{january,summer}:null,fitness:choice("fitness",["balanced","realistic","off"],"balanced"),availability:choice("availability",["balanced","realistic","off"],"balanced"),management:choice("management",["advisory","active","off"],"advisory"),transfers:choice("transfers",["realistic","manual"],"realistic"),offerPause:params.get("offerPause")!=="0",scope:choice("scope",["next","continuous"],"next"),speed:choice("speed",["live","fast"],"live")};
+ return {budget:custom?{january,summer}:null,currency:choice("currency",Object.keys(careerCurrencySymbols),null),fitness:choice("fitness",["balanced","realistic","off"],"balanced"),availability:choice("availability",["balanced","realistic","off"],"balanced"),management:choice("management",["advisory","active","off"],"advisory"),transfers:choice("transfers",["realistic","manual"],"realistic"),offerPause:params.get("offerPause")!=="0",scope:choice("scope",["next","continuous"],"next"),speed:choice("speed",["live","fast"],"live")};
 }
 const initialCareerSettings=!restoredSeason&&canStartCareer&&careerParams.get("setup")==="1"?readInitialCareerSettings(careerParams):null;
 const managedClubId = managedClub === originalManagedClub ? "manchester-united" : "managed:" + managedClub;
@@ -67,6 +67,7 @@ async function performSeasonSave(rollover){
     save = JSON.stringify(packCareerSaveSections({
       version: seasonSaveVersion,
       managedClub,
+      ...(careerDisplayCurrency?{displayCurrency:careerDisplayCurrency}:{}),
       world:worldSaveState(rollover.world??careerWorld),
       savedAt:Date.now(),
       archive:packCareerArchiveYears(rollover.archive ?? previousSeasonArchive),

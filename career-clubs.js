@@ -27,6 +27,9 @@ const premierCareerClubs = startingTable.map(([club]) => club);
 const careerLeagueCatalog = createWorldOpeningCatalog({...Object.fromEntries(Object.entries(secondTierLeagueData).map(([id,d])=>[id,d.table.map(r=>r[0])])),"premier-league":premierCareerClubs,"la-liga":[...laLigaClubNames],...Object.fromEntries(europeanScouting.filter(l=>worldContinentalLeague(l.key)).map(l=>[l.key,l.clubs.map(c=>c.name)]))});
 const careerClubs = careerLeagueCatalog.playableClubs();
 
+// Optional presentation preference; old saves intentionally omit this field.
+const careerCurrencySymbols = Object.freeze({GBP:"£",USD:"$",EUR:"€"});
+function validCareerCurrency(value){return typeof value==="string"&&Object.hasOwn(careerCurrencySymbols,value);}
 const seasonSaveVersion = 7;
 
 function seasonDate(value) {
@@ -107,6 +110,7 @@ function validatePhase6dOpening(opening,clock,leagueId){
 function parseSeasonSave(raw) {
   const save = unpackCareerSaveSections(JSON.parse(raw));
   const {opening, clock, league, transfers, teamSheet} = save;
+  if(save.displayCurrency!==undefined&&!validCareerCurrency(save.displayCurrency))throw Error("Invalid display currency");
   const originalLeague=careerLeagueCatalog.leagueFor(save.managedClub ?? originalManagedClub);
   const leagueDefinition=save.version>=5?worldLeagueDefinition(save.world?.primaryLeagueId):originalLeague;
   if(!worldLeagueIsPlayable(leagueDefinition?.id)||!originalLeague||leagueDefinition.country!==originalLeague.country||save.version<6&&leagueDefinition.id!==originalLeague.id)throw Error("Invalid managed league identity");

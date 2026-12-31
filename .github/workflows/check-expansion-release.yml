@@ -25,6 +25,7 @@ jobs:
           git worktree add --detach "$RUNNER_TEMP/published-expansion" 0ac8b8bd1680d3e4c79a5113fb26a20afda69260
           node tools/league-expansion/verify-expansion-branding.cjs "$RUNNER_TEMP/published-expansion"
           node tools/league-expansion/verify-release.cjs "$RUNNER_TEMP/main-baseline"
+          node tools/verify-career-settings.cjs
       - name: Build Pages without deploying
         uses: actions/jekyll-build-pages@v1
         with:

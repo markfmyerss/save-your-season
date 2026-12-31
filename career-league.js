@@ -70,8 +70,12 @@ const laLigaPromotionBudgetHistory = Object.fromEntries(Object.entries({Almería
       * poundsPerEuro / 1e6,
   }]));
 
-const careerCurrency = careerLeagueDefinition.currency;
-const careerCurrencySymbol = careerLeagueDefinition.currencySymbol;
-const careerMoney = pounds => careerCurrency === "EUR" ? pounds / poundsPerEuro : pounds;
-const fromCareerMoney = amount => careerCurrency === "EUR" ? amount * poundsPerEuro : amount;
+// The optional saved selection is authoritative for every money display/input.
+// Legacy saves retain league-local display (including the MLS profile exception).
+const careerDisplayCurrency = restoredSeason?.displayCurrency ?? initialCareerSettings?.currency ?? null;
+const careerCurrency = careerDisplayCurrency ?? careerLeagueDefinition.currency;
+const careerCurrencySymbol = careerCurrencySymbols[careerCurrency];
+const careerGbpPerDisplayUnit = careerCurrency === "EUR" ? poundsPerEuro : careerCurrency === "USD" ? poundsPerUsd : 1;
+const careerMoney = pounds => pounds / careerGbpPerDisplayUnit;
+const fromCareerMoney = amount => amount * careerGbpPerDisplayUnit;
 const careerPounds = amount => Number.isSafeInteger(amount) ? Math.round(fromCareerMoney(amount)) : NaN;

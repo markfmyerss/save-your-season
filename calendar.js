@@ -1653,6 +1653,7 @@ function initializeSeason() {
   initializeMatchManagement();
   mountClubBranding();
   for (const label of document.querySelectorAll("[data-currency]")) label.textContent = careerCurrencySymbol;
+  document.querySelector("#settings-display-currency").textContent = careerDisplayCurrency ? careerCurrency+" ("+careerCurrencySymbol+")" : "League default";
   document.querySelector("#table-title").textContent = careerLeagueName + " · " + careerSeasonLabel(seasonYear);
   document.querySelector("#league-table-heading").textContent = document.querySelector("#table-title").textContent;
   if (!isPremierCareer) {

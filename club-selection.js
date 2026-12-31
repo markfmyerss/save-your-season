@@ -27,6 +27,8 @@ const setupPage=document.querySelector("#career-setup"),setupForm=document.query
 let setupClub=null,setupCard=null;
 function syncSetupFields(){
  const custom=setupForm.elements.budget.value==="custom";
+ const symbol=careerCurrencySymbols[setupForm.elements.currency.value];
+ for(const label of setupForm.querySelectorAll("[data-setup-currency]"))label.textContent=symbol;
  document.querySelector("#setup-custom-budgets").hidden=!custom;
  for(const name of ["january","summer"])setupForm.elements[name].disabled=!custom;
  setupForm.elements.offerPause.disabled=setupForm.elements.transfers.value!=="realistic";
@@ -38,7 +40,7 @@ function openCareerSetup(club,card){
  setupForm.reset();
  // Imported ratings are held in memory independently of the career settings.
  const league=careerLeagueCatalog.leagueFor(club);
- for(const label of setupForm.querySelectorAll("[data-setup-currency]"))label.textContent=league.currencySymbol;
+ setupForm.elements.currency.value=league.currency;
  document.querySelector("#setup-crest").replaceChildren(clubCrest(club));
  document.querySelector("#setup-league").textContent=league.name+" · 2026/27";
  document.querySelector("#setup-club").textContent=club;
@@ -53,7 +55,7 @@ document.querySelector("#setup-back").addEventListener("click",()=>{
 setupForm.addEventListener("submit",event=>{
  event.preventDefault();if(!setupClub||enteringCareer||ratingReading)return;
  const fields=setupForm.elements;
- const params=new URLSearchParams({setup:"1",budget:fields.budget.value,fitness:fields.fitness.value,availability:fields.availability.value,management:fields.management.value,transfers:fields.transfers.value,offerPause:fields.offerPause.checked?"1":"0",scope:fields.scope.value,speed:fields.speed.value});
+ const params=new URLSearchParams({setup:"1",currency:fields.currency.value,budget:fields.budget.value,fitness:fields.fitness.value,availability:fields.availability.value,management:fields.management.value,transfers:fields.transfers.value,offerPause:fields.offerPause.checked?"1":"0",scope:fields.scope.value,speed:fields.speed.value});
  if(fields.budget.value==="custom"){
   for(const key of ["january","summer"]){
    const amount=fields[key].valueAsNumber;

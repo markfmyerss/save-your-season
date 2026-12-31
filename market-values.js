@@ -1,6 +1,9 @@
 const marketValueSource = "https://raw.githubusercontent.com/oladeeayo/pl-catalogue/main/data/2026-27/players.csv";
 // ECB reference rate for 30 November 2026, in GBP per EUR.
 const poundsPerEuro = 0.83490;
+// The same 30 November 2026 ECB cross-rate already used by the MLS expansion.
+const poundsPerUsd = 0.7663851661465026;
+function legacyClubCurrency(){return typeof careerDisplayCurrency==="undefined"||!careerDisplayCurrency;}
 const marketValues = new Map();
 const marketPlayerIds = new Map();
 const marketContractDates = new Map();
@@ -135,7 +138,7 @@ function estimateWeeklyWageGbp(player) {
 }
 
 function weeklyWageText(pounds) {
-  return new Intl.NumberFormat("en-GB", {style:"currency", currency:careerCurrency, maximumFractionDigits:0})
+  return new Intl.NumberFormat("en-GB", {style:"currency", currency:careerCurrency, currencyDisplay:"narrowSymbol", maximumFractionDigits:0})
     .format(careerMoney(pounds));
 }
 
@@ -231,7 +234,7 @@ function renderContractFacts(player) {
   const waiting = player && !player.promoted && !player.transfermarktId && (marketValueState === "idle" || marketValueState === "loading");
   const contract = playerContractEnd(player);
   const wage = player && playerWeeklyWage(player, waiting);
-  const profileUsd=wage&&typeof expansionLocalUsd==="function"?expansionLocalUsd(player,wage.pounds):null;
+  const profileUsd=wage&&legacyClubCurrency()&&typeof expansionLocalUsd==="function"?expansionLocalUsd(player,wage.pounds):null;
   document.querySelector("#profile-weekly-wage").textContent = !wage ? "Unavailable" : wage.pounds === null ? "Loading…"
     : profileUsd!==null
       ? new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",maximumFractionDigits:0}).format(profileUsd)+" / week"
@@ -282,10 +285,10 @@ function marketValueText(player, showEstimate = true) {
   const eur = playerMarketValueEur(player);
   if (!eur) return "Market value unavailable";
   const estimateLabel = showEstimate && player.modeledValue ? " (estimate)" : "";
-  const dollars=typeof expansionLocalUsd==="function"?expansionLocalUsd(player,eur*poundsPerEuro):null;
+  const dollars=legacyClubCurrency()&&typeof expansionLocalUsd==="function"?expansionLocalUsd(player,eur*poundsPerEuro):null;
   if(dollars!==null)return new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",notation:"compact",maximumFractionDigits:0}).format(dollars)+estimateLabel;
   return new Intl.NumberFormat("en-GB", {
-    style:"currency", currency:careerCurrency, notation:"compact", maximumFractionDigits:0,
+    style:"currency", currency:careerCurrency, currencyDisplay:"narrowSymbol", notation:"compact", maximumFractionDigits:0,
   }).format(careerMoney(eur * poundsPerEuro))+estimateLabel;
 }
 

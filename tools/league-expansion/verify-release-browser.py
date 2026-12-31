@@ -31,9 +31,17 @@ with sync_playwright() as pw:
    # Navigation can cancel an intercepted request before abort/continue.
    pass
  p.route('**/*',route_request)
- def start(folder,club):
+ def start(folder,club,currency=None,custom_budget=None):
   p.goto(base+folder+'/index.html')
   p.locator('.club-choice').filter(has_text=club).click()
+  if currency:
+   p.locator('[name=currency]').select_option(currency)
+   if custom_budget is not None:
+    p.locator('[name=budget]').select_option('custom')
+    symbol={'GBP':'£','USD':'$','EUR':'€'}[currency]
+    assert p.locator('[data-setup-currency]').all_text_contents()==[symbol,symbol]
+    p.locator('[name=january]').fill(str(custom_budget))
+    p.locator('[name=summer]').fill(str(custom_budget*2))
   p.locator('[name=speed]').select_option('fast')
   p.locator('[name=scope]').select_option('continuous')
   p.locator('[name=offerPause]').uncheck()
@@ -62,7 +70,7 @@ with sync_playwright() as pw:
  assert old['raw']==oldloaded['raw'], 'existing save changed on load'
  assert old['version']==oldloaded['version'] and oldloaded['market']==0 and not old['expanded'] and not oldloaded['expanded']
  print('main save loaded byte-identically',flush=True)
- newurl=start('save-your-season','Arsenal')
+ newurl=start('save-your-season','Arsenal','GBP')
  fresh=snapshot()
  print('expanded new career:',{k:v for k,v in fresh.items() if k!='raw'},flush=True)
  assert fresh['version']=='p2-market-expansion-v1' and fresh['market']==66 and fresh['world']==7 and fresh['expanded']
@@ -95,13 +103,13 @@ with sync_playwright() as pw:
  assert not checks,checks
  print('PASS all 66 club card patterns and crest fallbacks in Chromium',flush=True)
  # Compact search cards omit the estimate suffix; the clicked player profile
- # retains it. Check both ordinary GBP and MLS USD modelled valuations.
+ # retains it. Both Portuguese and MLS modelled values use the chosen GBP.
  for player_name in ['Cihan Kahraman','Aaron Long']:
   p.locator('#market-query').fill(player_name)
   card=p.locator('#market-results .target-card').filter(has_text=player_name)
   card.wait_for()
   value=card.locator('.market-card-value').inner_text()
-  assert '(estimate)' not in value, value
+  assert value.startswith('£') and '(estimate)' not in value, value
   card.locator('.market-player-link').click()
   detail=p.locator('#profile-market-value')
   detail.wait_for()
@@ -109,7 +117,7 @@ with sync_playwright() as pw:
   p.locator('#player-back').click()
   p.wait_for_function("location.hash==='#transfers'")
  p.locator('#market-query').fill('')
- print('PASS GBP and USD estimates absent from search cards, retained on player profiles',flush=True)
+ print('PASS GBP estimates absent from search cards, retained on player profiles',flush=True)
 
  p.set_viewport_size({'width':390,'height':844})
  for hash in ['calendar','table','table/background','transfers']:
@@ -123,6 +131,39 @@ with sync_playwright() as pw:
  reopened=snapshot()
  assert reopened['raw']==fresh['raw'] and reopened['version']==fresh['version']
  print('release save reload byte-identical',flush=True)
+ # Start careers on the two other currency choices, including custom budget
+ # input conversion, mixed-club market displays, profile and reload.
+ p.set_viewport_size({'width':1280,'height':900})
+ for currency,symbol,rate in [('USD','$',0.7663851661465026),('EUR','€',0.83490)]:
+  start('save-your-season','Arsenal',currency,50)
+  state=p.evaluate("""async()=>{const r=await getCareerRecord(careerId);
+    const saved=parseSeasonSave(r.raw);
+    return {currency:careerCurrency,saved:saved.displayCurrency,plan:saved.transfers.plan,
+    fee:feeLabel(1e6),wage:weeklyWageText(10000)} }""")
+  assert state['currency']==state['saved']==currency,state
+  assert abs(state['plan']['january']-50*rate)<1e-8,state
+  assert abs(state['plan']['summer']-100*rate)<1e-8,state
+  assert state['fee'].startswith(symbol) and state['wage'].startswith(symbol),state
+  p.evaluate("location.hash='#transfers'")
+  p.locator('#market-query').wait_for()
+  for player_name in ['Cihan Kahraman','Aaron Long']:
+   p.locator('#market-query').fill(player_name)
+   card=p.locator('#market-results .target-card').filter(has_text=player_name)
+   value=card.locator('.market-card-value').inner_text()
+   assert value.startswith(symbol) and '(estimate)' not in value,value
+   card.locator('.market-player-link').click()
+   detail=p.locator('#profile-market-value')
+   detail.wait_for()
+   assert detail.inner_text()==value+' (estimate)',detail.inner_text()
+   assert p.locator('#profile-weekly-wage').inner_text().startswith(symbol)
+   p.locator('#player-back').click()
+   p.wait_for_function("location.hash==='#transfers'")
+  p.reload()
+  p.wait_for_function("typeof careerCurrency!=='undefined' && typeof marketPlayers!=='undefined'")
+  wait_saved()
+  assert p.evaluate("careerCurrency")==currency
+  print('PASS '+currency+' setup, mixed-club market, profile wage, custom budget and reload',flush=True)
+
  assert not errs,errs
  assert not missing,missing
  print('PASS browser smoke: no page errors or local HTTP failures',flush=True)
