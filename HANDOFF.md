@@ -1,5 +1,16 @@
 # Save Your Season — league expansion handoff
 
+## Transfer search estimate labels — 2026-12-31 (unpublished)
+
+Owner requested uncluttered transfer search results while retaining estimate disclosure
+in player details. Compact player cards (search and shortlist) show the unchanged
+formatted monetary amount without the estimate suffix; full profiles and other
+views retain the existing disclosure. The asynchronous valuation refresh respects
+the same compact flag. Both career script cache keys bumped; no valuations or
+gameplay altered. Targeted runtime tests cover GBP/USD, non-modelled amounts and
+async refresh; branch browser acceptance covers the actual search-to-profile flow.
+Await branch CI and explicit approval to publish to main.
+
 ## Expansion player-card branding — 2026-12-31 (published and live verified)
 
 Owner requested matching club player-card branding for all 66 new recruitment clubs.

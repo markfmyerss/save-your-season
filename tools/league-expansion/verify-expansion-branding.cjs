@@ -28,3 +28,33 @@ for(const file of ['liga-portugal-a2a','eredivisie-a2b','mls-a2c']){
  }
 }
 console.log('PASS all 66 expansion clubs: card and deal motifs, crest IDs, palette fallbacks; existing clubs, player catalogue and domestic cup identities unchanged');
+
+// The same value formatter powers compact cards, full profiles and late
+// asynchronous refreshes. Keep disclosure on details without reintroducing
+// the suffix in compact cards when upstream valuations arrive.
+(async()=>{
+ const results=current.run(`(()=>{
+   function valueNode(node){return node.className==='market-card-value'?node:node.children.map(valueNode).find(Boolean);}
+   return ['Cihan Kahraman','Aaron Long'].map(name=>{
+     const player=marketPlayers.find(p=>p.name===name);
+     const card=valueNode(marketCard(player)),profile=document.createElement('span');
+     profile.dataset.marketValue=player.marketId;
+     return {card,profile,full:marketValueText(player),compact:marketValueText(player,false)};
+   });
+ })()`);
+ for(const {card,full,compact} of results){
+   assert.equal(full,compact+' (estimate)');
+   assert.equal(card.textContent,compact);
+ }
+ const {c,run}=current;
+ c.document.querySelectorAll=selector=>selector==='[data-market-value]'?results.flatMap(r=>[r.card,r.profile]):[];
+ c.AbortSignal=AbortSignal;
+ c.fetch=async()=>({ok:true,text:async()=>'market_value_eur,team,tm_id\n'});
+ await run('fetchMarketValues()');
+ for(const {card,profile,full,compact} of results){
+   assert.equal(card.textContent,compact);
+   assert.equal(profile.textContent,full);
+ }
+ assert(run("(()=>{const p=marketPlayers.find(p=>!p.modeledValue&&playerMarketValueEur(p));return marketValueText(p)===marketValueText(p,false)})()"));
+ console.log('PASS estimate visibility for compact and detailed GBP/USD values, including asynchronous refresh');
+})().catch(e=>{console.error(e);process.exitCode=1});
