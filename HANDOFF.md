@@ -486,6 +486,13 @@ Merged into `codex/league-expansion` on 2026-12-31 along with main's data refres
 - DONE: owner approved; 15 added to the inactive draft (now 1,614 rows, 149 MLS additions, 1,531
   signable under labeled-estimate, 83 loan/ownership blocked). Yañez and Rocío stay unrated.
 - Changed: a5-mls-recheck-decision.json, apply script, admission and additions verifiers, A5 draft data.
-- Checks: additions, admission --season, pathways, january-career, loans passed. Browser not rerun.
-- NEXT: rerun old-save, export/import and phone tests; then prepare the release switch (left off,
+- Checks: additions, admission --season, pathways, january-career, loans, mls-transition, a4c-runtime,
+  career-runtime, live-squads, phase34, phase34-season passed.
+- Browser on this draft (069cf4c, headless Chromium, temporary copy): careers made on origin/main open
+  byte-identical on branch and draft; expansion save reload/export/import identical and refused by
+  branch/main (expected while inactive); full season plus summer to August, no errors or 404s
+  (season end 5.2s, summer advances about 2.2s, sim 331s); 390px phone pages have no overflow and a
+  signing works. One January one-keeper squad (Moreirense), none by summer. Safari, Firefox, a real
+  phone and the built Pages artifact are untested.
+- NEXT: prepare the release switch (left off,
   must set transferPathways:true) and check early January real transfers.
