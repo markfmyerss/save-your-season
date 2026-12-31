@@ -25,6 +25,7 @@ jobs:
         env:
           API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
       - run: node verify-live-squads.cjs
+      - run: node verify-live-release-replay.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
