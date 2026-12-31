@@ -480,3 +480,9 @@ All passed on the A1–A3 runtime/data tree based on main (unchanged by this han
 - Next: owner check on a real iPhone; 320px "Start career" tap problem seen in a test is unconfirmed.
 
 Merged into `codex/league-expansion` on 2026-12-31 along with main's data refreshes; for the shared sync files the branch versions were kept.
+
+## Unrated MLS players (2026-12-31)
+
+- PROPOSED, not applied: ratings for 15, leave Yañez and Rocío unrated (end of
+  `tools/league-expansion/A5-MLS-RIGHTS-38-RECHECK.md`). NEXT: owner decision, then add to the inactive
+  draft, rebuild, run the A5 verifiers; then old-save, export/import and phone tests.

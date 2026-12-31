@@ -55,3 +55,30 @@ Club roster announcements named in data/league-expansion/mls-offseason-decisions
 - https://www.orlandocitysc.com/news/orlando-city-sc-loans-forward-nicolas-rodriguez-to-atletico-nacional-s-a
 - https://www.nashvillesc.com/news/nashville-soccer-club-acquires-forward-zidane-yanez-from-new-york-city-fc
 - https://www.stlcitysc.com/roster/
+
+## Proposal for 15 of the 17 unrated (2026-12-31, NOT applied, awaiting owner)
+
+Editorial overalls from senior or reserve playing evidence found by web search (counts are approximate
+and from secondary match databases unless a club release). Potential from a5-model, value from the depth
+valuation formula. MLS draft floor is 58.
+
+| Player | Club | Pos | Age | OVR/POT | Value EUR | Evidence |
+|---|---|---|---|---|---|---|
+| Kenyel Michel | Minnesota United FC | FWD | 22 | 65/69 | 700,000 | Alajuelense top flight, Jul-Dec 2026 loan and earlier seasons; MNUFC2 8 apps 2026 |
+| Sam Williams | Chicago Fire FC | MID | 21 | 63/68 | 300,000 | Colorado Springs (USL Championship) 2026 loan, up to 26 apps; 7 MLS apps 2025 |
+| Serge Ngoma | Red Bull New York | FWD | 21 | 63/68 | 275,000 | Birmingham Legion 24 apps, 2 goals 2026; 20 MLS apps 2025 |
+| Adam Pearlman | Toronto FC | DEF | 21 | 63/68 | 300,000 | Cavalry (CPL) 27 apps 2026; HFX 26 apps 2025 |
+| Dylan Borso | Chicago Fire FC | DEF | 20 | 62/68 | 225,000 | Greenock Morton 11 apps, 4 goals; 6 Fire first-team apps |
+| Richie Aman | D.C. United | MID | 22 | 62/66 | 300,000 | Loudoun (USL Championship) 13+ apps 2026 |
+| Bryce Jamison | Colorado Rapids | MID | 20 | 61/67 | 400,000 | Rapids 2 18 apps 2026; Colorado Springs loan; earlier USL Championship |
+| Hakim Karamoko | D.C. United | FWD | 21 | 60/65 | 60,000 | Forward Madison (USL League One) 18 apps, 6 goals |
+| Cielo Tschantret | Sporting Kansas City | MID | 20 | 60/66 | 70,000 | 1 MLS start; Lexington 8 apps 2026; SKC II 58 apps |
+| Liam MacKenzie | Vancouver Whitecaps | MID | 19 | 60/67 | 200,000 | Whitecaps 2 8 apps, 5 goals; HFX 7 apps |
+| Christopher Cupps | Chicago Fire FC | DEF | 18 | 60/68 | 100,000 | Greenock Morton about 8 apps 2026/27; MLS debut 2025 |
+| Isaiah Jones | Nashville SC | MID | 20 | 60/66 | 175,000 | Chattanooga 21 apps 2026; 2 MLS apps 2024 |
+| Damario Mcintosh | New England Revolution | DEF | 19 | 59/66 | 150,000 | Revolution II 24 apps 2025; 2 US Open Cup apps |
+| Sydney Wathuta | Colorado Rapids | FWD | 22 | 59/64 | 150,000 | Orange County brief appearances; Rapids 2 4 goals 2026 |
+| Aiden Jarvis | Red Bull New York | MID | 20 | 58/64 | 150,000 | Red Bulls II 60+ apps; Huntsville loan 2026 |
+
+Leave unrated: Zidane Yañez (only a handful of reserve-league apps) and Diego Rocío (2 reserve apps
+on file; no senior minutes found during the Club América loan).
