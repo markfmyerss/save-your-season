@@ -1,0 +1,10 @@
+#!/bin/sh
+# Rebuild the inactive A5 drafts in order. Nothing here activates a league.
+set -e
+cd "$(dirname "$0")/../.."
+T=tools/league-expansion
+node $T/draft-a5-ratings.cjs >/dev/null
+node $T/apply-a5-ratings.cjs
+export EXPANSION_RATINGS=ratings-values-a5.json
+node $T/build-a4a.cjs data/league-expansion/finance-a5.json >/dev/null
+EXPANSION_FINANCE=finance-a5.json EXPANSION_LOANS=a5-loan-terms.json EXPANSION_CANDIDATE=p2-market-expansion-a5-candidate node $T/build-a4c.cjs data/market-candidates/expansion-a5-candidate.json

@@ -30,7 +30,7 @@ try{
  const go=(script,file,env={})=>{const out=path.join(tmp,path.basename(file));execFileSync(process.execPath,[path.join(__dirname,script),out],{cwd:ROOT,stdio:'ignore',env:{...process.env,...env}});assert(fs.readFileSync(out).equals(fs.readFileSync(file)),'replay '+path.basename(file));};
  go('apply-a5-ratings.cjs',d('ratings-values-a5.json'));
  go('build-a4a.cjs',d('finance-a5.json'),{EXPANSION_RATINGS:'ratings-values-a5.json'});
- go('build-a4c.cjs',path.join(MARKET,'expansion-a5-candidate.json'),{EXPANSION_RATINGS:'ratings-values-a5.json',EXPANSION_FINANCE:'finance-a5.json',EXPANSION_CANDIDATE:'p2-market-expansion-a5-candidate'});
+ go('build-a4c.cjs',path.join(MARKET,'expansion-a5-candidate.json'),{EXPANSION_RATINGS:'ratings-values-a5.json',EXPANSION_FINANCE:'finance-a5.json',EXPANSION_CANDIDATE:'p2-market-expansion-a5-candidate',EXPANSION_LOANS:'a5-loan-terms.json'});
 }finally{fs.rmSync(tmp,{recursive:true,force:true});}
 for(const f of ['index.html','career.html','p2-opening-catalogue.js'])assert(!/expansion-a5-candidate|ratings-values-a5/.test(fs.readFileSync(path.join(ROOT,f),'utf8')),f);
 console.log('PASS A5 draft: 77 corrections applied, 8 held, 1,388 rows identical to A3; nine price proposals unchanged; byte-identical replay; inactive.');

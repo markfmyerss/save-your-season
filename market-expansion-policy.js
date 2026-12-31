@@ -124,6 +124,7 @@ function prepareRelease(baseExternal,manifest){
        !money(row.valueEur)||row.valueEur===0||x.leagueId!==id||x.releaseApproved!==true||
        x.registrationVerified!==true||x.priceProposalPending!==false||typeof x.loanRestricted!=='boolean'||
        !money(x.weeklyGbpReference)||typeof row.recruit!=='boolean')fail('unapproved or invalid registration '+row.key);
+    if(admissionStandard==='labeled-estimate'&&x.loanRestricted&&!loanClock(row))fail('loan without a reviewed return clock '+row.key);
     if(row.recruit&&!saleReady(row,admissionStandard))fail('unverified sale rights '+row.key);
     if(row.contractExpiry!=null&&(!isoDate(row.contractExpiry)||x.currentContractVerified!==true||typeof row.contractSource!=='string'||!row.contractSource.startsWith('https://')))fail('unverified exact contract expiry '+row.key);
     records.set(row.key,row);
@@ -147,6 +148,13 @@ function prepareRelease(baseExternal,manifest){
  return {version:manifest.version,admissionStandard,fx:Object.freeze({...fx}),clubs,records,
   additionalMarketClubs:cohorts,externalData:{...baseExternal,version:manifest.version,clubs:merged},
   approvedMlsDeals:Array.isArray(manifest.approvedMlsDeals)?manifest.approvedMlsDeals:[]};
+}
+// Reviewed opening-loan return. An estimated day stays labelled as estimated;
+// ownerTracked=false means the owner has no modelled squad and gets no roster.
+function loanClock(row){
+ const c=row?.expansion?.loanRestricted===true?row.expansion.loan?.clock:null;
+ return c&&isoDate(c.end)&&c.end>'2027-01-31'&&typeof c.estimated==='boolean'&&typeof c.ownerTracked==='boolean'&&
+  typeof c.owner==='string'&&c.owner&&c.owner!==row.club?c:null;
 }
 function saleReady(row,standard='verified-only'){
  const x=row?.expansion;
@@ -208,6 +216,6 @@ function usdDisplay(pounds,profile){
  if(!money(pounds)||!profile?.fx||!money(profile.fx.gbpPerUsd)||profile.fx.gbpPerUsd===0)return null;
  return pounds/profile.fx.gbpPerUsd;
 }
-return Object.freeze({candidateVersion,baseVersion,admissionStandards,usesEstimates,prepareRelease,clubPolicy,rowPolicy,route,budget,wageScreen,usdDisplay,saleReady,isoDate,mlsWindowStatus,assessDeal});
+return Object.freeze({candidateVersion,baseVersion,admissionStandards,usesEstimates,prepareRelease,clubPolicy,rowPolicy,route,budget,wageScreen,usdDisplay,saleReady,loanClock,isoDate,mlsWindowStatus,assessDeal});
 })();
 if(typeof module!=='undefined'&&module.exports)module.exports=marketExpansionPolicy;

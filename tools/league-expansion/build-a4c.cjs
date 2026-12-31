@@ -16,6 +16,8 @@ const oldByKey=new Map(Object.values(external.clubs).flat().map(r=>[r.key,r]));
 const primaryKeys=new Set([...Object.values(primary.clubs).flat().map(r=>r[0]),...primary.denied.map(r=>r[1])]);
 const ratedKeys=new Set(a3.players.map(p=>p.personKey)),fByKey=new Map(a4a.players.map(p=>[p.personKey,p])),
  idByKey=new Map(a2d.people.map(p=>[p.personKey,p])),mlsByKey=new Map(a4b.players.map(p=>[p.personKey,p]));
+// A5 only: owner-reviewed loan return clock. Absent for the historical A4C build.
+const loanTerms=process.env.EXPANSION_LOANS?new Map(JSON.parse(read(process.env.EXPANSION_LOANS,__dirname)).rows.map(r=>[r.personKey,r])):null;
 const holdProfiles=[],holdIndexes=new Map();
 function holdProfile(reasons){const k=JSON.stringify([...new Set(reasons)].sort());if(!holdIndexes.has(k)){holdIndexes.set(k,holdProfiles.length);holdProfiles.push(JSON.parse(k));}return holdIndexes.get(k);}
 const clubs={},clubFinance={},cohorts={'liga-portugal':[],eredivisie:[],mls:[]};
@@ -30,6 +32,11 @@ for(const p of a3.players){
  if(p.existingKey){assert(old&&p.existingKey===p.personKey);assert.equal(old.club,p.club);if(p.evidence.old?.reviewSource)assert.equal(p.overall,p.evidence.old.overall);}
  if(p.leagueId==='mls')assert(m);
  const loan=p.loan?{owner:p.loan.owner,borrower:p.loan.borrower,endExact:p.loan.endExact??null,term:p.loan.term??null}:null;
+ if(loan&&loanTerms){
+  const t=loanTerms.get(p.personKey);assert(t&&t.borrower===p.club&&t.publishedOwner===p.loan.owner);
+  if(loan.endExact)assert.equal(t.end,loan.endExact);
+  loan.clock={end:t.end,estimated:t.estimated,owner:t.owner,ownerTracked:t.ownerTracked};
+ }
  // P2 external row shape, with additional pinned expansion policy fields.
  // Old raw review OVRs remain in original external data; this rehearsal
  // contains staged reviewed/calibrated OVRs, never reapplies old overlays.

@@ -1,6 +1,6 @@
 # A5 — loan return clock for the 20 new-cohort opening loans
 
-**Status: DESIGN ONLY. Nothing here is implemented or active. Needs owner approval.**
+**Status: approved by the owner on 2026-12-30 and implemented for the inactive expansion profile only.** One simplification from the outline below: the saved return record itself marks a loan as settled, so no second list is needed.
 
 ## Problem
 

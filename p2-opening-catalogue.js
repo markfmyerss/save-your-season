@@ -737,13 +737,13 @@ function p2TransferCandidate(p){
   if(!row)return false; // no forged draft/foreign-version provenance
   // Once actually signed in the career, current ownership is resolved at
   // the transaction boundary rather than from the old opening registration.
-  if(!row.recruit&&!p.careerContract)return false;
+  if(!row.recruit&&!p.careerContract&&!expansionLoanResolved(p))return false;
  }
  if(!p2OpeningEnabled)return true;
  if(!p)return false;
  if(p.p2Anonymous||p.p2ExternalMatchOnly)return false;
  if(p.fictional)return !String(p.id??"").startsWith("cup-only-");
- if(p2ExternalEnabled&&p.p2ExternalKey){const e=p2ExternalRecord(p);return Boolean(e?.recruit&&Number.isInteger(e.overall));}
+ if(p2ExternalEnabled&&p.p2ExternalKey){const e=p2ExternalRecord(p);return Boolean((e?.recruit||expansionLoanResolved(p))&&Number.isInteger(e?.overall));}
  if(!Number.isInteger(p2InitialOverall(p)))return false;
  return !p.p2ReviewedPersonId||Boolean(p.realLoanReturned);
 }
@@ -787,7 +787,7 @@ function expansionRouteStatus(player,seller,buyer,kind="sale"){
  const date=marketToday();
  // Academy players and others who joined during the career have no opening row.
  const joinedInCareer=expansionUsesEstimates()&&Boolean(current)&&!current.expansionProfileVersion;
- const careerOwned=Boolean(current&&(joinedInCareer||marketExpansionPolicy.isoDate(current.careerContract?.expiry)&&
+ const careerOwned=Boolean(current&&(joinedInCareer||expansionLoanResolved(current)||marketExpansionPolicy.isoDate(current.careerContract?.expiry)&&
   current.careerContract.expiry>=date)&&!realWorldLoanInfo(current,seller)&&!activeCareerLoanForMarketPlayer({...current,club:seller}));
  const buyerLeagueId=careerWorldMembership.get(buyer)??careerLeagueCatalog.leagueFor(buyer)?.id??expansionClubPolicy(buyer)?.leagueId??null;
  return marketExpansionPolicy.route(activeMarketExpansion,{player,seller,buyer,kind,date,careerOwned,buyerLeagueId});
@@ -795,6 +795,22 @@ function expansionRouteStatus(player,seller,buyer,kind="sale"){
 function expansionRouteAllowed(player,seller,buyer,kind="sale"){return expansionRouteStatus(player,seller,buyer,kind).allowed;}
 function expansionBudget(club,window){return marketExpansionPolicy.budget(activeMarketExpansion,worldCanonicalClub(club),window);}
 function expansionWageScreen(club){return marketExpansionPolicy.wageScreen(activeMarketExpansion,worldCanonicalClub(club));}
+// Reviewed opening loans of the new cohorts, or an empty list for every
+// published or verified-only profile. Owners are exact reviewed names.
+let expansionLoanCommitmentCache;
+function expansionLoanCommitments(){
+ return expansionLoanCommitmentCache??=!expansionUsesEstimates()?[]:[...activeMarketExpansion.records.values()].filter(r=>r.expansion.loanRestricted).map(row=>{
+  const clock=marketExpansionPolicy.loanClock(row),tracked=p2HasPrimaryClub(clock.owner)||Boolean(expansionClubPolicy(clock.owner));
+  if(tracked!==clock.ownerTracked)throw Error("Loan owner is not a reviewed club: "+clock.owner);
+  return {key:row.key,name:row.name,row,borrower:worldCanonicalClub(row.club),parent:worldCanonicalClub(clock.owner),tracked,expiry:clock.end,estimatedExpiry:clock.estimated};
+ });
+}
+function expansionLoanReturn(player){
+ const key=player?.p2ExternalKey;if(!key||!activeMarketExpansion)return null;
+ return (seasonOpening.loanReturns??[]).find(r=>r.expansionLoanKey===key)??null;
+}
+// Back at a modelled owner, so the opening loan no longer blocks him.
+function expansionLoanResolved(player){const r=expansionLoanReturn(player);return Boolean(r&&!r.untrackedOwner&&expansionPlayerRecord(player));}
 function expansionUsesEstimates(){return marketExpansionPolicy.usesEstimates(activeMarketExpansion);}
 // Ageing, retirement and academy replacement only. MLS contract renewals,
 // releases and incoming signings still need their own roster rules.

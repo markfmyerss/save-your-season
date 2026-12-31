@@ -1187,7 +1187,7 @@ function advanceSeason() {
     returnJanuaryLoans();
     returnWindowLoans("summer",seasonYear-1);
     returnCareerLoans();
-    if(!careerComplete())settleStartingLoans();
+    if(!careerComplete()){settleStartingLoans();settleExpansionLoans(expansionLoansThrough());}
     applySeasonValuations();
     if(!careerComplete()){advanceGenerationSummer();reviewCpuContracts();}
     if(!careerComplete())runTransferMarket(true);
@@ -1200,6 +1200,7 @@ function advanceSeason() {
   simulationDate.setUTCDate(simulationDate.getUTCDate() + 1);
   if(simulationDate.getUTCDate()===1)compactFitnessState(fixtureDayNumber(iso(simulationDate)));
   closeInheritedSummerIfDue();
+  settleExpansionLoans(expansionLoansThrough());
   const date = iso(simulationDate);
   queueMatchday(date);
   const arrivals=runTransferMarket();
@@ -1719,7 +1720,8 @@ function initializeSeason() {
     returnJanuaryLoans();returnWindowLoans("summer",seasonYear-1);returnCareerLoans();
     seasonOpening.summerWindowOpened=true;
   }
-  const migratedLoans=(seasonYear>2026||atEnd)&&settleStartingLoans();
+  const migratedOpeningLoans=(seasonYear>2026||atEnd)&&settleStartingLoans();
+  const migratedLoans=(!careerComplete()&&settleExpansionLoans(expansionLoansThrough()))||migratedOpeningLoans;
   if(seasonOpening.loanReturns?.length)syncRealLoanMarketRecords();
   const correctedRatings=reconcileMarketDevelopmentRatings();
   const migratedValuationReview=atEnd&&applySeasonValuations();

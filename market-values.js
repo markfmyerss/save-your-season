@@ -240,7 +240,7 @@ function renderContractFacts(player) {
   const loanNote = document.querySelector("#profile-loan-expiry");
   loanNote.hidden = !loanInfo;
   if(loanInfo&&!loan)loanNote.textContent=(loanInfo.parent?"On loan from "+loanInfo.parent+" · ":"On loan · ")+"Return date unverified";
-  if (loan) loanNote.textContent = (loanInfo.parent?"On loan from "+loanInfo.parent+" · ":"")+"Loan ends "+contractDateText(loan)+(loanInfo.estimatedExpiry?" (season-end assumption)":"");
+  if (loan) loanNote.textContent = (loanInfo.parent?"On loan from "+loanInfo.parent+" · ":"")+"Loan ends "+contractDateText(loan)+(loanInfo.estimatedExpiry?(loan.endsWith("-06-30")?" (season-end assumption)":" (estimated day)"):"");
   const sourceLink = document.querySelector("#profile-contract-source");
   document.querySelector("#profile-contract-agreed").hidden = contract?.[1] !== "career";
   sourceLink.hidden = !contract || contract[1] === "career" || (!player?.transfermarktId && contract[1] !== "capology");

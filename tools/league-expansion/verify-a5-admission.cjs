@@ -2,28 +2,9 @@
 // Rehearse the owner-chosen "labeled-estimate" admission standard with the real
 // inactive A5 candidate rows. Approvals exist only in this temporary VM copy.
 // Usage: node verify-a5-admission.cjs [--season]
-const fs=require('node:fs'),path=require('node:path'),os=require('node:os'),vm=require('node:vm'),assert=require('node:assert/strict');
-const root=path.resolve(__dirname,'../..'),read=f=>fs.readFileSync(path.join(root,f),'utf8');
-const {makeContext}=require(path.join(root,'verify-career-runtime.cjs')),policy=require(path.join(root,'market-expansion-policy.js'));
-const draft=JSON.parse(read('data/market-candidates/expansion-a5-candidate.json'));
-assert.equal(draft.releaseApproved,false);assert.equal(draft.selectable,false);
-const base=vm.runInNewContext(read('p2-external-data.js')+'\np2ExternalData');
-function rehearsal(standard){
- const m=structuredClone(draft);
- Object.assign(m,{schema:'sys-expansion-release-v1',version:'p2-market-expansion-test-only',releaseApproved:true,selectable:true,approvedMlsDeals:[]});
- if(standard)m.admissionStandard=standard;
- for(const f of Object.values(m.clubFinance)){
-  f.releaseApproved=true;
-  if(f.leagueId==='mls')continue;
-  f.cpuRecruit=true;f.wageCapGbp=f.unapprovedWageCapReferenceGbp;f.wageRoomGbp=f.unapprovedWageRoomReferenceGbp;
-  f.approvedBudgetGbpMillions={january:f.unapprovedBudgetReference.januaryGbpMillions,summer:f.unapprovedBudgetReference.summerGbpMillions};
- }
- for(const row of Object.values(m.externalPatch.clubs).flat()){
-  Object.assign(row.expansion,{releaseApproved:true,registrationVerified:true,priceProposalPending:false});
-  row.recruit=policy.saleReady(row,standard);
- }
- return m;
-}
+const path=require('node:path'),assert=require('node:assert/strict');
+const {root,policy,draft,base,rehearsal,checkout}=require('./a5-rehearsal.cjs');
+const {makeContext}=require(path.join(root,'verify-career-runtime.cjs'));
 // Default stays strict, and unknown standards are refused.
 const strict=rehearsal();
 assert.equal(policy.prepareRelease(base,strict).admissionStandard,'verified-only');
@@ -37,18 +18,7 @@ assert(blocked.every(r=>r.expansion.loanRestricted||r.expansion.rightsClub&&r.ex
 assert(rows.filter(r=>r.expansion.loanRestricted).every(r=>!r.recruit));
 const loan=structuredClone(manifest);Object.values(loan.externalPatch.clubs).flat().find(r=>r.expansion.loanRestricted).recruit=true;
 assert.throws(()=>policy.prepareRelease(base,loan),/unverified sale rights/);
-const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'sys-a5-'));
-process.on('exit',()=>fs.rmSync(tmp,{recursive:true,force:true}));
-for(const e of fs.readdirSync(root,{withFileTypes:true}))
- if(!['.git','p2-opening-catalogue.js','league-world.js'].includes(e.name))fs.symlinkSync(path.join(root,e.name),path.join(tmp,e.name));
-const swap=(s,a,b)=>{assert(s.includes(a),'Harness anchor missing: '+a);return s.replace(a,()=>b);};
-let world=read('league-world.js');for(const code of ['por.1','ned.1','usa.1'])world=swap(world,`"${code}","market",false`,`"${code}","market",true`);
-fs.writeFileSync(path.join(tmp,'league-world.js'),world);
-let cat=swap(read('p2-opening-catalogue.js'),'const p2CatalogueProfiles=Object.freeze','const syntheticRelease='+JSON.stringify(manifest)+';\nconst p2CatalogueProfiles=Object.freeze');
-const candidate='makeP2CatalogueProfile({version:marketExpansionPolicy.candidateVersion,selectable:false}),';
-cat=swap(cat,candidate,candidate+'\n makeP2ExpansionProfile(syntheticRelease),');
-cat=swap(cat,'const p2DefaultOpeningVersion=p2PositionReviewVersion','const p2DefaultOpeningVersion=syntheticRelease.version');
-fs.writeFileSync(path.join(tmp,'p2-opening-catalogue.js'),cat);
+const tmp=checkout(manifest);
 (async()=>{
 const {run,c}=makeContext('Arsenal',true,null,tmp,'2026-12-30T18:00:00Z');
 const json=x=>JSON.parse(run('JSON.stringify('+x+')'));

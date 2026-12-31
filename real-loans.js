@@ -87,6 +87,8 @@ function realWorldLoanInfo(player,club=player?.club??managedClub){
   if(!player||realLoanReturnForPlayer(player,club))return null;
   const expanded=typeof expansionPlayerRecord==="function"?expansionPlayerRecord(player):null;
   if(expanded&&expanded.club===worldCanonicalClub(club)&&expanded.expansion.loanRestricted){
+   const reviewed=expansionLoanCommitments().find(l=>l.key===expanded.key);
+   if(reviewed)return {name:player.name,borrower:club,parent:reviewed.parent,expiry:reviewed.expiry,estimatedExpiry:reviewed.estimatedExpiry};
    return {name:player.name,borrower:club,parent:expanded.expansion.loan?.owner??expanded.expansion.rightsClub,expiry:expanded.expansion.loan?.endExact??null,estimatedExpiry:false};
   }
   const known=startingLoanRegistry().find(l=>sameLoanPlayer(player,l)&&moveClub(l.borrower)===moveClub(club));
@@ -100,7 +102,7 @@ function realWorldLoanInfo(player,club=player?.club??managedClub){
 function realLoanClubChanged(club){return (seasonOpening.loanReturns??[]).some(r=>r.club===club||r.realLoanBorrower===club);}
 function realLoanReturnLeague(player){
   const club=player.club;
-  const league=worldClubLeagueName(club);if(league)return league;
+  const league=worldClubLeagueName(club)??additionalMarketClubLeague(club);if(league)return league;
   if(worldBoundaryCandidates.includes(club)||worldReserveClub(club)&&seasonYear>2026)return "Primera Federación (untracked)";
   if(relegatedClubs.includes(club))return careerSecondTier;
   if(Object.hasOwn(careerRosters,club))return careerLeagueName;
@@ -122,6 +124,41 @@ function syncRealLoanMarketRecords(){
   }
   // Shortlist remapping is persisted atomically with the next career save.
 }
+// New-cohort opening loans end on their own reviewed dates. This is separate
+// from settleStartingLoans(), which runs once in summer 2027 for all careers.
+// The saved return record is the only marker, so a loan can settle just once.
+function settleExpansionLoans(through){
+  if(typeof expansionLoanCommitments!=="function")return false;
+  const due=expansionLoanCommitments().filter(l=>l.expiry<=through&&!(seasonOpening.loanReturns??[]).some(r=>r.expansionLoanKey===l.key));
+  if(!due.length)return false;
+  const returns=seasonOpening.loanReturns??=[];
+  for(const loan of due){
+    const {borrower,parent}=loan,roster=marketExternalRoster(borrower,true)??[];
+    const mine=p=>p.p2ExternalKey===loan.key,original=roster.find(mine)??p2ExternalPlayer(loan.row);
+    const valueEur=careerValuationEur(original,borrower),day=new Date(loan.expiry+"T00:00:00Z");day.setUTCDate(day.getUTCDate()+1);
+    const loanReturnDate=iso(day),returned={...original,p2ExternalMatchOnly:!loan.tracked,club:parent,originalClub:borrower,realLoanBorrower:borrower,realLoanReturned:true,
+      expansionLoanKey:loan.key,...(loan.tracked?{}:{untrackedOwner:true}),contractLoanExpiry:loan.expiry,estimatedLoanExpiry:loan.estimatedExpiry,loanReturnDate,
+      loanReturnWindow:loanReturnDate.slice(5,7)==="01"?(+loanReturnDate.slice(0,4)-1)+":january":(+loanReturnDate.slice(0,4)-1)+":summer",
+      ...(valueEur?{valueEur}:{}),primaryPosition:primaryPosition(original,borrower)};
+    delete returned.currentClubId;
+    recordForcedReplacementDepartures(borrower,roster.filter(mine),"Loan expiry");
+    for(let i=roster.length-1;i>=0;i--)if(mine(roster[i]))roster.splice(i,1);
+    // An owner outside the modelled clubs never gets an invented squad.
+    if(loan.tracked){
+      const home=careerRosters[parent]??marketExternalRoster(parent,true);
+      if(home&&!home.some(p=>sameLoanPlayer(p,returned)))home.push(returned);
+      if(managedClub===parent&&!managedPlayers().some(p=>sameLoanPlayer(p,returned)))
+        snapshot.players.push({...returned,id:"career-"+valuationKey(returned.name),currentClubId:managedClubId});
+    }
+    returns.push(returned);
+  }
+  reconcileSavedLineupForRosterChange();
+  syncRealLoanMarketRecords();
+  renderManagedDealSummaries();
+  return true;
+}
+// Everything ending before today, or by 30 June once the season is over.
+function expansionLoansThrough(){return atEnd?(seasonYear+1)+"-06-30":marketDatePlus(iso(simulationDate),-1);}
 function openingLoanReturnDate(expiry){
   // Season-long June 30 loans end on summer-market opening day in the career.
   return expiry?.endsWith("-06-30")?expiry.slice(0,4)+"-07-01":expiry;

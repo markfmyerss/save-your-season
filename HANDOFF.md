@@ -1,6 +1,6 @@
 # Save Your Season — league expansion handoff
 
-**Status: A1–A4C complete as an inactive, tested draft. A5 is in progress (signing standard done; 77 rating corrections approved and applied to a new inactive draft; loan clock design AWAITING OWNER APPROVAL; first live registration audit clean). A6 not started. Do not merge into main or activate any new league/cohort without the owner's explicit approval.** No known broken checks in this checkpoint; the expansion is intentionally incomplete as a feature.
+**Status: A1–A4C complete as an inactive, tested draft. A5 is in progress (signing standard done; 77 rating corrections approved and applied to a new inactive draft; loan return clock approved and implemented, inactive; first live registration audit clean). A6 not started. Do not merge into main or activate any new league/cohort without the owner's explicit approval.** No known broken checks in this checkpoint; the expansion is intentionally incomplete as a feature.
 
 Base: public main `053a519be60e89b77a1d9a4bcc71a01b00ee7e67` (December 30, 2026). Includes Claude's `d8ca62f` test repairs and the two subsequent documentation commits. The first shared branch commit consolidates the previous local A1–A3 checkpoints onto that actual Git history. Only this branch is being handed off; the public site is unchanged.
 
@@ -21,6 +21,21 @@ Base: public main `053a519be60e89b77a1d9a4bcc71a01b00ee7e67` (December 30, 2026)
   If the local branch does not yet exist, use `git switch --track origin/codex/league-expansion` after fetching. If Git transport cannot authenticate, use the authorized GitHub connector with the same current-head/fast-forward checks, and verify the remote head afterwards.
 - Commit and push after every finished piece and before long/risky work; do not wait for an approaching usage limit. Before each push inspect the staged file list and diff (including generated data) for passwords, API keys, credentials, private information or unintended artifacts. This repository is public. Never include raw archives, personal paths, private account details or credentials.
 - Update **HANDOFF.md** with every push: finished, partially done, exact next step, changed files, checks run/results, known issues. Clearly label **UNFINISHED/BROKEN** at the top if pushing incomplete or broken work. Verify the remote branch head after pushing. Preserve the existing public-main maintenance/approval boundaries in AGENTS.md.
+
+## A5 part 4 — loan return clock implemented (Claude, 2026-12-30)
+
+**Owner decision (chat, 2026-12-30):** build the loan fix with the proposed dates. 18 loans end 30 June 2027; Turner and Moreno end 31 December 2027. 14 of the June dates have no published term and stay labelled as estimates. Terms and sources: `tools/league-expansion/a5-loan-terms.json`. Not a release approval.
+
+- `market-expansion-policy.js`: under `labeled-estimate`, a loan row without a reviewed return clock is refused. `verified-only` is unchanged.
+- `p2-opening-catalogue.js`: `expansionLoanCommitments()` (empty for every published profile) and checks that let a returned player be traded by his owner. A declared owner must match a real modelled club exactly.
+- `real-loans.js`: `settleExpansionLoans()` is separate from the one-time `settleStartingLoans()`. The saved return record is the only marker, so each loan settles once. 12 players rejoin modelled owners; 8 leave with a record but no invented squad.
+- `calendar.js` runs it daily, at season end and on load. `transfer-deals.js` files each return in its own window. `market-values.js` labels a December estimate as an estimated day. Cache suffixes bumped in `career.html`.
+- `build-a5-candidate.sh` rebuilds all A5 drafts in order. `a5-rehearsal.cjs` is the shared test harness.
+- **Not modelled:** purchase options and Turner's conditional purchase obligation are never exercised; new loans involving these clubs stay held.
+- **Checks:** new `verify-a5-loans.cjs`; `--seasons` plays a real season, save, rollover, reload and on to January 2028 (about 9 minutes). All 20 returned once and reloading added none. `verify-league-expansion-a1 --baseline d8ca62f` (seven original careers), `verify-a5-draft`, `verify-a5-admission --season`, all A3/A4 verifiers, publication, live-squads, live-sync, transfer-replacement, recruitment, development, generation, fitness and archive checks passed. A normal Bournemouth career loaded, saved and reloaded in real Chrome with no page errors. No expansion career has been opened in a browser.
+- **Watch:** New England had one keeper in January 2028 after Turner left. The season-end step took about 25s for a published career and 30s for the rehearsal in this Node harness; expansion summer steps of up to six days took 18–39s. Not measured in a browser; check speed before release.
+
+**Exact next step:** (1) choose a working January transfer source (the archive is stale; see part 2), then build version-pinned event routing for the new cohorts; (2) CPU clubs still buy nobody from the new leagues; (3) eight held ratings and nine price proposals remain open for the owner; (4) first browser test of an expansion career.
 
 ## A5 part 3 — approved rating corrections applied to a new draft (Claude, 2026-12-30)
 
