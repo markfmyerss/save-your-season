@@ -1,6 +1,6 @@
 # 38 MLS registration/rights holds: announcement re-check (2026-12-31)
 
-The six below were owner-approved and added to the inactive MLS draft on 2026-12-31. Nothing else is applied.
+Six players, then 15 more (end of file), were owner-approved and added to the inactive MLS draft on 2026-12-31.
 Scope (owner approved): settle what club announcements and reported loan dates can settle quickly.
 
 ## Added (6)
@@ -56,7 +56,7 @@ Club roster announcements named in data/league-expansion/mls-offseason-decisions
 - https://www.nashvillesc.com/news/nashville-soccer-club-acquires-forward-zidane-yanez-from-new-york-city-fc
 - https://www.stlcitysc.com/roster/
 
-## Proposal for 15 of the 17 unrated (2026-12-31, NOT applied, awaiting owner)
+## 15 of the 17 unrated: owner approved and added (2026-12-31)
 
 Editorial overalls from senior or reserve playing evidence found by web search (counts are approximate
 and from secondary match databases unless a club release). Potential from a5-model, value from the depth

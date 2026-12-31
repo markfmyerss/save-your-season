@@ -13,7 +13,7 @@ assert.throws(()=>policy.prepareRelease(base,{...rehearsal('labeled-estimate'),a
 assert.throws(()=>policy.prepareRelease(base,{...draft,admissionStandard:'labeled-estimate'}),/inactive or unapproved release/);
 const manifest=rehearsal('labeled-estimate'),rows=Object.values(manifest.externalPatch.clubs).flat();
 const blocked=rows.filter(r=>!r.recruit);
-assert.equal(rows.length,1599);assert.equal(rows.filter(r=>r.expansion.loanRestricted).length,83);
+assert.equal(rows.length,1614);assert.equal(rows.filter(r=>r.expansion.loanRestricted).length,83);
 assert(blocked.every(r=>r.expansion.loanRestricted||r.expansion.rightsClub&&r.expansion.rightsClub!==r.club));
 assert(rows.filter(r=>r.expansion.loanRestricted).every(r=>!r.recruit));
 const loan=structuredClone(manifest);Object.values(loan.externalPatch.clubs).flat().find(r=>r.expansion.loanRestricted).recruit=true;
@@ -62,5 +62,5 @@ showDate=()=>{month=new Date(Date.UTC(simulationDate.getUTCFullYear(),simulation
  console.log('First summer:',g);
  assert(g.minSquad>=11);assert.equal(g.messiRetired,true);assert(g.mlsYouth>0);assert.equal(g.youthRoute.allowed,true);
 }
-console.log('PASS A5 admission: strict default unchanged; '+open.length+' of 1,599 candidates signable under labeled-estimate, '+blocked.length+' blocked by loan/ownership; MLS sells and buys but cannot loan; candidate still inactive.');
+console.log('PASS A5 admission: strict default unchanged; '+open.length+' of 1,614 candidates signable under labeled-estimate, '+blocked.length+' blocked by loan/ownership; MLS sells and buys but cannot loan; candidate still inactive.');
 })().catch(e=>{console.error(e);process.exitCode=1;});

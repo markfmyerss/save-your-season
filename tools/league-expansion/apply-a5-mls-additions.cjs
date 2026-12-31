@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 'use strict';
-// Append the 126 MLS players, two loan-return goalkeepers and six re-checked holds the owner approved for the inactive draft on
+// Append the 126 MLS players, two loan-return goalkeepers and 21 re-checked holds the owner approved for the inactive draft on
 // 2026-12-31 (A5-MLS-ADDITIONS-PROPOSAL.md). Earlier rows are untouched.
 // Usage: apply-a5-mls-additions.cjs [ratings-output.json]
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),assert=require('node:assert/strict');
@@ -23,7 +23,7 @@ const rechecked=data.recheck.approved.map(c=>{const r=data.ledger.rows.find(x=>x
  const valuation=valueOf({personKey:r.personKey,position:r.position,age:years,overall:c.overall,club:c.club,leagueId:'mls'},dated?{date:dated.date,eur:Number(dated.market_value_in_eur)}:null);
  assert.equal(valuation.eur,c.valueEur,c.name);assert.equal(Math.round(model.careerPotentialOverall(c.overall,years,r.position,r.personKey)),c.potential,c.name);
  return {...r,age:years,overall:c.overall,potential:c.potential,proposedValue:valuation,overallConfidence:'owner-approved-editorial-estimate'};});
-const approved=[...['depth','position','followup'].flatMap(k=>data[k].rows),...returns,...rechecked];assert.equal(approved.length,134);
+const approved=[...['depth','position','followup'].flatMap(k=>data[k].rows),...returns,...rechecked];assert.equal(approved.length,149);
 const sources=new Map([...data.keepers.rows.map(r=>[r.personKey,r.publicEvidence.rosterSource]),...data.outfield.rows.map(r=>[r.personKey,r.source]),...data.returns.approved.map(r=>[r.personKey,r.source]),...data.recheck.approved.map(r=>[r.personKey,r.source])]);
 const cohort=new Map(data.cohort.players.map(p=>[p.candidateId,p]));
 const have=new Set(data.base.players.flatMap(p=>[p.personKey,p.tmId&&'tm:'+p.tmId,p.name+'|'+p.birthDate]).filter(Boolean));

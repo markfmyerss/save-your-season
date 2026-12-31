@@ -483,6 +483,9 @@ Merged into `codex/league-expansion` on 2026-12-31 along with main's data refres
 
 ## Unrated MLS players (2026-12-31)
 
-- PROPOSED, not applied: ratings for 15, leave Yañez and Rocío unrated (end of
-  `tools/league-expansion/A5-MLS-RIGHTS-38-RECHECK.md`). NEXT: owner decision, then add to the inactive
-  draft, rebuild, run the A5 verifiers; then old-save, export/import and phone tests.
+- DONE: owner approved; 15 added to the inactive draft (now 1,614 rows, 149 MLS additions, 1,531
+  signable under labeled-estimate, 83 loan/ownership blocked). Yañez and Rocío stay unrated.
+- Changed: a5-mls-recheck-decision.json, apply script, admission and additions verifiers, A5 draft data.
+- Checks: additions, admission --season, pathways, january-career, loans passed. Browser not rerun.
+- NEXT: rerun old-save, export/import and phone tests; then prepare the release switch (left off,
+  must set transferPathways:true) and check early January real transfers.

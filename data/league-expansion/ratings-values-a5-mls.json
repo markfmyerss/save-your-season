@@ -54,7 +54,7 @@
     "a5Additions.review": "4d8a428a049786978262e87ccc464d7a1225ca7002975d542429a039c4a0f68b",
     "a5Additions.returns": "de68e4d7704445b73ad5afbb8f6990fcb779d3a676eaa14f9a300f30b9f1f306",
     "a5Additions.ledger": "8f2f188c232bef870a36d7ef629a110e4edb3d2c0764b65af6f25a8e34cfb3ec",
-    "a5Additions.recheck": "b297cf49d034760e879e759e3366dc62fd92e1f37017f38e7dd4c0222c246364"
+    "a5Additions.recheck": "e21912a3499bfeab821d754d98d1bb1e8b27924fa9ee98144bfff17138d310ed"
   },
   "assumptions": {
     "valuation": "game estimate, not live quotes or transfer fees; ownership and contracts unchanged",
@@ -186904,6 +186904,1144 @@
       },
       "mlsRoster": {
         "observedRosterCategory": "Supplemental Slots 25-28",
+        "observedDesignations": []
+      }
+    },
+    {
+      "personKey": "exp:tm:1065039",
+      "candidateId": "mls-opta:598594",
+      "name": "Kenyel Michel",
+      "birthDate": "2004-09-17",
+      "tmId": "1065039",
+      "leagueId": "mls",
+      "club": "Minnesota United FC",
+      "position": "FWD",
+      "role": "FWD",
+      "existingKey": null,
+      "sourceIdentityState": "exact-source-identity",
+      "age": 22,
+      "overall": 65,
+      "overallConfidence": "owner-approved-editorial-estimate",
+      "potential": 69,
+      "valuation": {
+        "eur": 700000,
+        "lowEur": 300000,
+        "highEur": 1100000,
+        "confidence": "dated-anchor-estimate",
+        "asOf": "2026-12-30",
+        "datedAnchorWeight": 0.78,
+        "datedValueAgeMonths": 6.9,
+        "baselineModelMedianEur": 700000,
+        "modelMedianEur": 600000,
+        "marketFactor": 0.69,
+        "comparatorCount": 45,
+        "comparatorKeys": [
+          "burnley:jaydonbanel",
+          "westbromwichalbion:barneystewart",
+          "cadiz:gonzalopetit",
+          "charltonathletic:micahmbick",
+          "leganes:suleimanelhaddadimohamed"
+        ],
+        "observedCurrentQuote": false,
+        "localMarketCalibration": 0.811,
+        "localCalibrationPeers": 55,
+        "localCalibrationKeys": [
+          "exp:tm:1492796",
+          "exp:tm:893664",
+          "exp:tm:967000",
+          "exp:tm:1109953",
+          "exp:tm:1124298"
+        ]
+      },
+      "evidence": {
+        "old": null,
+        "a5Addition": true
+      },
+      "loan": null,
+      "ownershipState": "registration-corroborated-rights-unverified",
+      "rightsClub": null,
+      "contract": {
+        "status": "unverified",
+        "expiryExact": null,
+        "expiryMonth": null,
+        "announcedTerm": null
+      },
+      "recruit": false,
+      "marketHoldReasons": [
+        "not-activated",
+        "contract-not-established"
+      ],
+      "reviewFlags": [],
+      "clubAnnouncement": {
+        "source": "https://www.mnufc.com/news/minnesota-united-announces-2026-end-of-season-roster-decisions",
+        "checkedOn": "2026-12-31"
+      },
+      "mlsRoster": {
+        "observedRosterCategory": "Supplemental Slots 21-24",
+        "observedDesignations": [
+          "Loaned Out"
+        ]
+      }
+    },
+    {
+      "personKey": "exp:tm:905485",
+      "candidateId": "mls-opta:315200470",
+      "name": "Sam Williams",
+      "birthDate": "2005-03-18",
+      "tmId": "905485",
+      "leagueId": "mls",
+      "club": "Chicago Fire FC",
+      "position": "MID",
+      "role": "MID",
+      "existingKey": null,
+      "sourceIdentityState": "exact-source-identity",
+      "age": 21,
+      "overall": 63,
+      "overallConfidence": "owner-approved-editorial-estimate",
+      "potential": 68,
+      "valuation": {
+        "eur": 300000,
+        "lowEur": 175000,
+        "highEur": 800000,
+        "confidence": "model-only-review-required",
+        "asOf": "2026-12-30",
+        "datedAnchorWeight": 0,
+        "datedValueAgeMonths": null,
+        "baselineModelMedianEur": 600000,
+        "modelMedianEur": 300000,
+        "marketFactor": 0.69,
+        "comparatorCount": 45,
+        "comparatorKeys": [
+          "mallorca:jansalas",
+          "fcandorra:hugolopez",
+          "laspalmas:mateoacimovic",
+          "sportinggijon:brunorubio",
+          "albacete:capi"
+        ],
+        "observedCurrentQuote": false,
+        "localMarketCalibration": 0.539,
+        "localCalibrationPeers": 55,
+        "localCalibrationKeys": [
+          "exp:tm:1140229",
+          "exp:tm:1356836",
+          "exp:tm:1132631",
+          "exp:tm:994268",
+          "exp:tm:1202094"
+        ]
+      },
+      "evidence": {
+        "old": null,
+        "a5Addition": true
+      },
+      "loan": null,
+      "ownershipState": "registration-corroborated-rights-unverified",
+      "rightsClub": null,
+      "contract": {
+        "status": "unverified",
+        "expiryExact": null,
+        "expiryMonth": null,
+        "announcedTerm": null
+      },
+      "recruit": false,
+      "marketHoldReasons": [
+        "not-activated",
+        "contract-not-established"
+      ],
+      "reviewFlags": [],
+      "clubAnnouncement": {
+        "source": "https://www.chicagofirefc.com/news/chicago-fire-fc-announces-2026-roster-decisions",
+        "checkedOn": "2026-12-31"
+      },
+      "mlsRoster": {
+        "observedRosterCategory": "Supplemental Slots 29-30",
+        "observedDesignations": [
+          "Loaned Out"
+        ]
+      }
+    },
+    {
+      "personKey": "exp:tm:817115",
+      "candidateId": "mls-opta:496726",
+      "name": "Serge Ngoma",
+      "birthDate": "2005-07-09",
+      "tmId": "817115",
+      "leagueId": "mls",
+      "club": "Red Bull New York",
+      "position": "FWD",
+      "role": "FWD",
+      "existingKey": null,
+      "sourceIdentityState": "exact-source-identity",
+      "age": 21,
+      "overall": 63,
+      "overallConfidence": "owner-approved-editorial-estimate",
+      "potential": 68,
+      "valuation": {
+        "eur": 275000,
+        "lowEur": 200000,
+        "highEur": 600000,
+        "confidence": "model-only-review-required",
+        "asOf": "2026-12-30",
+        "datedAnchorWeight": 0,
+        "datedValueAgeMonths": null,
+        "baselineModelMedianEur": 475000,
+        "modelMedianEur": 275000,
+        "marketFactor": 0.69,
+        "comparatorCount": 45,
+        "comparatorKeys": [
+          "fcandorra:julianrijkhoff",
+          "fcandorra:enessali",
+          "eldense:paucabanes",
+          "realsociedadii:arkaitzmariezkurrena",
+          "boltonwanderers:maxlott"
+        ],
+        "observedCurrentQuote": false,
+        "localMarketCalibration": 0.582,
+        "localCalibrationPeers": 55,
+        "localCalibrationKeys": [
+          "exp:tm:1105464",
+          "exp:tm:1381205",
+          "exp:tm:893664",
+          "exp:tm:967000",
+          "exp:tm:1299718"
+        ]
+      },
+      "evidence": {
+        "old": null,
+        "a5Addition": true
+      },
+      "loan": null,
+      "ownershipState": "registration-corroborated-rights-unverified",
+      "rightsClub": null,
+      "contract": {
+        "status": "unverified",
+        "expiryExact": null,
+        "expiryMonth": null,
+        "announcedTerm": null
+      },
+      "recruit": false,
+      "marketHoldReasons": [
+        "not-activated",
+        "contract-not-established"
+      ],
+      "reviewFlags": [],
+      "clubAnnouncement": {
+        "source": "https://www.newyorkredbulls.com/news/red-bull-new-york-announces-2026-end-of-year-roster-decisions",
+        "checkedOn": "2026-12-31"
+      },
+      "mlsRoster": {
+        "observedRosterCategory": "Senior",
+        "observedDesignations": [
+          "Loaned Out"
+        ]
+      }
+    },
+    {
+      "personKey": "exp:mls-opta:555476",
+      "candidateId": "mls-opta:555476",
+      "name": "Adam Pearlman",
+      "birthDate": "2005-04-05",
+      "tmId": null,
+      "leagueId": "mls",
+      "club": "Toronto FC",
+      "position": "DEF",
+      "role": "DEF",
+      "existingKey": null,
+      "sourceIdentityState": "exact-source-identity",
+      "age": 21,
+      "overall": 63,
+      "overallConfidence": "owner-approved-editorial-estimate",
+      "potential": 68,
+      "valuation": {
+        "eur": 300000,
+        "lowEur": 175000,
+        "highEur": 500000,
+        "confidence": "model-only-review-required",
+        "asOf": "2026-12-30",
+        "datedAnchorWeight": 0,
+        "datedValueAgeMonths": null,
+        "baselineModelMedianEur": 500000,
+        "modelMedianEur": 300000,
+        "marketFactor": 0.69,
+        "comparatorCount": 45,
+        "comparatorKeys": [
+          "eldense:javierolaizola",
+          "granada:diegohormigo",
+          "prestonnorthend:ednolan",
+          "albacete:joaquindomingo",
+          "almeria:andrejpopovic"
+        ],
+        "observedCurrentQuote": false,
+        "localMarketCalibration": 0.582,
+        "localCalibrationPeers": 55,
+        "localCalibrationKeys": [
+          "exp:tm:1279774",
+          "exp:tm:1377910",
+          "exp:tm:1384705",
+          "exp:tm:1010899",
+          "exp:tm:1009730"
+        ]
+      },
+      "evidence": {
+        "old": null,
+        "a5Addition": true
+      },
+      "loan": null,
+      "ownershipState": "registration-corroborated-rights-unverified",
+      "rightsClub": null,
+      "contract": {
+        "status": "unverified",
+        "expiryExact": null,
+        "expiryMonth": null,
+        "announcedTerm": null
+      },
+      "recruit": false,
+      "marketHoldReasons": [
+        "not-activated",
+        "contract-not-established"
+      ],
+      "reviewFlags": [],
+      "clubAnnouncement": {
+        "source": "https://www.torontofc.ca/news/toronto-fc-announce-roster-decisions-ahead-of-2027",
+        "checkedOn": "2026-12-31"
+      },
+      "mlsRoster": {
+        "observedRosterCategory": "Supplemental Slots 31",
+        "observedDesignations": [
+          "Loaned Out"
+        ]
+      }
+    },
+    {
+      "personKey": "exp:tm:1162205",
+      "candidateId": "mls-opta:540915",
+      "name": "Dylan Borso",
+      "birthDate": "2006-06-02",
+      "tmId": "1162205",
+      "leagueId": "mls",
+      "club": "Chicago Fire FC",
+      "position": "DEF",
+      "role": "DEF",
+      "existingKey": null,
+      "sourceIdentityState": "exact-source-identity",
+      "age": 20,
+      "overall": 62,
+      "overallConfidence": "owner-approved-editorial-estimate",
+      "potential": 68,
+      "valuation": {
+        "eur": 225000,
+        "lowEur": 150000,
+        "highEur": 500000,
+        "confidence": "dated-anchor-estimate",
+        "asOf": "2026-12-30",
+        "datedAnchorWeight": 0.78,
+        "datedValueAgeMonths": 6.9,
+        "baselineModelMedianEur": 500000,
+        "modelMedianEur": 300000,
+        "marketFactor": 0.69,
+        "comparatorCount": 45,
+        "comparatorKeys": [
+          "swanseacity:tiagoparente",
+          "albacete:antoniovelilla",
+          "cardiffcity:jacthomas",
+          "derbycounty:raymondoffor",
+          "eldense:julienyanda"
+        ],
+        "observedCurrentQuote": false,
+        "localMarketCalibration": 0.564,
+        "localCalibrationPeers": 55,
+        "localCalibrationKeys": [
+          "exp:tm:1279774",
+          "exp:tm:1384705",
+          "exp:tm:1010899",
+          "exp:tm:1009730",
+          "exp:tm:1377910"
+        ]
+      },
+      "evidence": {
+        "old": null,
+        "a5Addition": true
+      },
+      "loan": null,
+      "ownershipState": "registration-corroborated-rights-unverified",
+      "rightsClub": null,
+      "contract": {
+        "status": "unverified",
+        "expiryExact": null,
+        "expiryMonth": null,
+        "announcedTerm": null
+      },
+      "recruit": false,
+      "marketHoldReasons": [
+        "not-activated",
+        "contract-not-established"
+      ],
+      "reviewFlags": [],
+      "clubAnnouncement": {
+        "source": "https://www.chicagofirefc.com/news/chicago-fire-fc-announces-2026-roster-decisions",
+        "checkedOn": "2026-12-31"
+      },
+      "mlsRoster": {
+        "observedRosterCategory": "Supplemental Slots 25-28",
+        "observedDesignations": [
+          "Loaned Out"
+        ]
+      }
+    },
+    {
+      "personKey": "exp:tm:1129767",
+      "candidateId": "mls-opta:315198353",
+      "name": "Richie Aman",
+      "birthDate": "2004-03-16",
+      "tmId": "1129767",
+      "leagueId": "mls",
+      "club": "D.C. United",
+      "position": "MID",
+      "role": "MID",
+      "existingKey": null,
+      "sourceIdentityState": "exact-source-identity",
+      "age": 22,
+      "overall": 62,
+      "overallConfidence": "owner-approved-editorial-estimate",
+      "potential": 66,
+      "valuation": {
+        "eur": 300000,
+        "lowEur": 175000,
+        "highEur": 600000,
+        "confidence": "model-only-review-required",
+        "asOf": "2026-12-30",
+        "datedAnchorWeight": 0,
+        "datedValueAgeMonths": null,
+        "baselineModelMedianEur": 600000,
+        "modelMedianEur": 300000,
+        "marketFactor": 0.69,
+        "comparatorCount": 45,
+        "comparatorKeys": [
+          "laspalmas:edwardcedeno",
+          "mallorca:jansalas",
+          "blackburnrovers:frankvare",
+          "burnley:ellisclark",
+          "cardiffcity:jakedavies"
+        ],
+        "observedCurrentQuote": false,
+        "localMarketCalibration": 0.539,
+        "localCalibrationPeers": 55,
+        "localCalibrationKeys": [
+          "exp:tm:1140229",
+          "exp:tm:1150821",
+          "exp:tm:1356836",
+          "exp:tm:1132631",
+          "exp:tm:994268"
+        ]
+      },
+      "evidence": {
+        "old": null,
+        "a5Addition": true
+      },
+      "loan": null,
+      "ownershipState": "registration-corroborated-rights-unverified",
+      "rightsClub": null,
+      "contract": {
+        "status": "unverified",
+        "expiryExact": null,
+        "expiryMonth": null,
+        "announcedTerm": null
+      },
+      "recruit": false,
+      "marketHoldReasons": [
+        "not-activated",
+        "contract-not-established"
+      ],
+      "reviewFlags": [],
+      "clubAnnouncement": {
+        "source": "https://www.dcunited.com/news/d-c-united-announces-roster-decisions-ahead-of-the-2027-mls-sprint-season",
+        "checkedOn": "2026-12-31"
+      },
+      "mlsRoster": {
+        "observedRosterCategory": "Supplemental Slots 25-28",
+        "observedDesignations": [
+          "Loaned Out"
+        ]
+      }
+    },
+    {
+      "personKey": "exp:tm:1046963",
+      "candidateId": "mls-opta:541382",
+      "name": "Bryce Jamison",
+      "birthDate": "2006-01-06",
+      "tmId": "1046963",
+      "leagueId": "mls",
+      "club": "Colorado Rapids",
+      "position": "MID",
+      "role": "MID",
+      "existingKey": null,
+      "sourceIdentityState": "exact-source-identity",
+      "age": 20,
+      "overall": 61,
+      "overallConfidence": "owner-approved-editorial-estimate",
+      "potential": 67,
+      "valuation": {
+        "eur": 400000,
+        "lowEur": 150000,
+        "highEur": 600000,
+        "confidence": "dated-anchor-estimate",
+        "asOf": "2026-12-30",
+        "datedAnchorWeight": 0.78,
+        "datedValueAgeMonths": 6.9,
+        "baselineModelMedianEur": 500000,
+        "modelMedianEur": 275000,
+        "marketFactor": 0.69,
+        "comparatorCount": 45,
+        "comparatorKeys": [
+          "westhamunited:lewisorford",
+          "blackburnrovers:frankvare",
+          "burnley:ellisclark",
+          "cardiffcity:jakedavies",
+          "mallorca:jansalas"
+        ],
+        "observedCurrentQuote": false,
+        "localMarketCalibration": 0.539,
+        "localCalibrationPeers": 55,
+        "localCalibrationKeys": [
+          "exp:tm:1140229",
+          "exp:tm:1150821",
+          "exp:tm:1356836",
+          "exp:tm:1132631",
+          "exp:tm:994268"
+        ]
+      },
+      "evidence": {
+        "old": null,
+        "a5Addition": true
+      },
+      "loan": null,
+      "ownershipState": "registration-corroborated-rights-unverified",
+      "rightsClub": null,
+      "contract": {
+        "status": "unverified",
+        "expiryExact": null,
+        "expiryMonth": null,
+        "announcedTerm": null
+      },
+      "recruit": false,
+      "marketHoldReasons": [
+        "not-activated",
+        "contract-not-established"
+      ],
+      "reviewFlags": [],
+      "clubAnnouncement": {
+        "source": "https://www.coloradorapids.com/news/colorado-rapids-announce-2026-year-end-roster-updates",
+        "checkedOn": "2026-12-31"
+      },
+      "mlsRoster": {
+        "observedRosterCategory": "Senior",
+        "observedDesignations": [
+          "Loaned Out"
+        ]
+      }
+    },
+    {
+      "personKey": "exp:tm:1128650",
+      "candidateId": "mls-opta:315200416",
+      "name": "Hakim Karamoko",
+      "birthDate": "2005-11-01",
+      "tmId": "1128650",
+      "leagueId": "mls",
+      "club": "D.C. United",
+      "position": "FWD",
+      "role": "FWD",
+      "existingKey": null,
+      "sourceIdentityState": "exact-source-identity",
+      "age": 21,
+      "overall": 60,
+      "overallConfidence": "owner-approved-editorial-estimate",
+      "potential": 65,
+      "valuation": {
+        "eur": 60000,
+        "lowEur": 40000,
+        "highEur": 275000,
+        "confidence": "price-model-conflict-review-required",
+        "asOf": "2026-12-30",
+        "datedAnchorWeight": 0.78,
+        "datedValueAgeMonths": 6.9,
+        "baselineModelMedianEur": 275000,
+        "modelMedianEur": 150000,
+        "marketFactor": 0.69,
+        "comparatorCount": 45,
+        "comparatorKeys": [
+          "realsociedadii:danidiaz",
+          "castellon:hamzabellari",
+          "westbromwichalbion:tammerbany",
+          "cdsabadell:xavimoreno",
+          "girona:jastingarcia"
+        ],
+        "observedCurrentQuote": false,
+        "localMarketCalibration": 0.582,
+        "localCalibrationPeers": 55,
+        "localCalibrationKeys": [
+          "exp:tm:1381205",
+          "exp:tm:1105464",
+          "exp:tm:893664",
+          "exp:tm:967000",
+          "exp:tm:1299718"
+        ]
+      },
+      "evidence": {
+        "old": null,
+        "a5Addition": true
+      },
+      "loan": null,
+      "ownershipState": "registration-corroborated-rights-unverified",
+      "rightsClub": null,
+      "contract": {
+        "status": "unverified",
+        "expiryExact": null,
+        "expiryMonth": null,
+        "announcedTerm": null
+      },
+      "recruit": false,
+      "marketHoldReasons": [
+        "not-activated",
+        "contract-not-established"
+      ],
+      "reviewFlags": [],
+      "clubAnnouncement": {
+        "source": "https://www.dcunited.com/news/d-c-united-announces-roster-decisions-ahead-of-the-2027-mls-sprint-season",
+        "checkedOn": "2026-12-31"
+      },
+      "mlsRoster": {
+        "observedRosterCategory": "Supplemental Slots 25-28",
+        "observedDesignations": [
+          "Loaned Out"
+        ]
+      }
+    },
+    {
+      "personKey": "exp:tm:1135016",
+      "candidateId": "mls-opta:541186",
+      "name": "Cielo Tschantret",
+      "birthDate": "2006-02-22",
+      "tmId": "1135016",
+      "leagueId": "mls",
+      "club": "Sporting Kansas City",
+      "position": "MID",
+      "role": "MID",
+      "existingKey": null,
+      "sourceIdentityState": "exact-source-identity",
+      "age": 20,
+      "overall": 60,
+      "overallConfidence": "owner-approved-editorial-estimate",
+      "potential": 66,
+      "valuation": {
+        "eur": 70000,
+        "lowEur": 40000,
+        "highEur": 600000,
+        "confidence": "price-model-conflict-review-required",
+        "asOf": "2026-12-30",
+        "datedAnchorWeight": 0.78,
+        "datedValueAgeMonths": 6.9,
+        "baselineModelMedianEur": 350000,
+        "modelMedianEur": 175000,
+        "marketFactor": 0.69,
+        "comparatorCount": 45,
+        "comparatorKeys": [
+          "westhamunited:lewisorford",
+          "middlesbrough:cruzibeh",
+          "rcceltafortuna:iagobarreiros",
+          "laspalmas:aboubacarbassinga",
+          "lehavreac:ismailbouneb"
+        ],
+        "observedCurrentQuote": false,
+        "localMarketCalibration": 0.539,
+        "localCalibrationPeers": 55,
+        "localCalibrationKeys": [
+          "exp:tm:1140229",
+          "exp:tm:1150821",
+          "exp:tm:1356836",
+          "exp:tm:1132631",
+          "exp:tm:994268"
+        ]
+      },
+      "evidence": {
+        "old": null,
+        "a5Addition": true
+      },
+      "loan": null,
+      "ownershipState": "registration-corroborated-rights-unverified",
+      "rightsClub": null,
+      "contract": {
+        "status": "unverified",
+        "expiryExact": null,
+        "expiryMonth": null,
+        "announcedTerm": null
+      },
+      "recruit": false,
+      "marketHoldReasons": [
+        "not-activated",
+        "contract-not-established"
+      ],
+      "reviewFlags": [],
+      "clubAnnouncement": {
+        "source": "https://www.sportingkc.com/news/sporting-kc-announces-roster-decisions-ahead-of-2027",
+        "checkedOn": "2026-12-31"
+      },
+      "mlsRoster": {
+        "observedRosterCategory": "",
+        "observedDesignations": [
+          "Loaned Out"
+        ]
+      }
+    },
+    {
+      "personKey": "exp:tm:1067266",
+      "candidateId": "mls-opta:556959",
+      "name": "Liam MacKenzie",
+      "birthDate": "2007-03-15",
+      "tmId": "1067266",
+      "leagueId": "mls",
+      "club": "Vancouver Whitecaps",
+      "position": "MID",
+      "role": "MID",
+      "existingKey": null,
+      "sourceIdentityState": "exact-source-identity",
+      "age": 19,
+      "overall": 60,
+      "overallConfidence": "owner-approved-editorial-estimate",
+      "potential": 67,
+      "valuation": {
+        "eur": 200000,
+        "lowEur": 100000,
+        "highEur": 425000,
+        "confidence": "dated-anchor-estimate",
+        "asOf": "2026-12-30",
+        "datedAnchorWeight": 0.78,
+        "datedValueAgeMonths": 6.9,
+        "baselineModelMedianEur": 350000,
+        "modelMedianEur": 175000,
+        "marketFactor": 0.69,
+        "comparatorCount": 45,
+        "comparatorKeys": [
+          "middlesbrough:cruzibeh",
+          "rcceltafortuna:iagobarreiros",
+          "westhamunited:lewisorford",
+          "scfreiburg:rouventarnutzer",
+          "svwerderbremen:darwinsoylu"
+        ],
+        "observedCurrentQuote": false,
+        "localMarketCalibration": 0.539,
+        "localCalibrationPeers": 55,
+        "localCalibrationKeys": [
+          "exp:tm:1150821",
+          "exp:tm:1356836",
+          "exp:tm:1140229",
+          "exp:tm:1132631",
+          "exp:tm:1335512"
+        ]
+      },
+      "evidence": {
+        "old": null,
+        "a5Addition": true
+      },
+      "loan": null,
+      "ownershipState": "registration-corroborated-rights-unverified",
+      "rightsClub": null,
+      "contract": {
+        "status": "unverified",
+        "expiryExact": null,
+        "expiryMonth": null,
+        "announcedTerm": null
+      },
+      "recruit": false,
+      "marketHoldReasons": [
+        "not-activated",
+        "contract-not-established"
+      ],
+      "reviewFlags": [],
+      "clubAnnouncement": {
+        "source": "https://www.whitecapsfc.com/news/vwfc-roster-update-2027",
+        "checkedOn": "2026-12-31"
+      },
+      "mlsRoster": {
+        "observedRosterCategory": "",
+        "observedDesignations": [
+          "Loaned Out"
+        ]
+      }
+    },
+    {
+      "personKey": "exp:tm:1054471",
+      "candidateId": "mls-opta:315197110",
+      "name": "Christopher Cupps",
+      "birthDate": "2008-05-26",
+      "tmId": "1054471",
+      "leagueId": "mls",
+      "club": "Chicago Fire FC",
+      "position": "DEF",
+      "role": "DEF",
+      "existingKey": null,
+      "sourceIdentityState": "exact-source-identity",
+      "age": 18,
+      "overall": 60,
+      "overallConfidence": "owner-approved-editorial-estimate",
+      "potential": 68,
+      "valuation": {
+        "eur": 100000,
+        "lowEur": 70000,
+        "highEur": 400000,
+        "confidence": "dated-anchor-estimate",
+        "asOf": "2026-12-30",
+        "datedAnchorWeight": 0.78,
+        "datedValueAgeMonths": 6.9,
+        "baselineModelMedianEur": 250000,
+        "modelMedianEur": 125000,
+        "marketFactor": 0.69,
+        "comparatorCount": 45,
+        "comparatorKeys": [
+          "derbycounty:riocanoville",
+          "girona:maurofurtado",
+          "rcceltafortuna:noahrodriguez",
+          "rcceltafortuna:raulchirveches",
+          "realsociedadii:benatisasa"
+        ],
+        "observedCurrentQuote": false,
+        "localMarketCalibration": 0.564,
+        "localCalibrationPeers": 55,
+        "localCalibrationKeys": [
+          "exp:tm:1384705",
+          "exp:tm:1279774",
+          "exp:tm:1009730",
+          "exp:tm:1150821",
+          "exp:tm:1073380"
+        ]
+      },
+      "evidence": {
+        "old": null,
+        "a5Addition": true
+      },
+      "loan": null,
+      "ownershipState": "registration-corroborated-rights-unverified",
+      "rightsClub": null,
+      "contract": {
+        "status": "unverified",
+        "expiryExact": null,
+        "expiryMonth": null,
+        "announcedTerm": null
+      },
+      "recruit": false,
+      "marketHoldReasons": [
+        "not-activated",
+        "contract-not-established"
+      ],
+      "reviewFlags": [],
+      "clubAnnouncement": {
+        "source": "https://www.chicagofirefc.com/news/chicago-fire-fc-announces-2026-roster-decisions",
+        "checkedOn": "2026-12-31"
+      },
+      "mlsRoster": {
+        "observedRosterCategory": "Supplemental Slots 25-28",
+        "observedDesignations": [
+          "Loaned Out"
+        ]
+      }
+    },
+    {
+      "personKey": "exp:tm:1168008",
+      "candidateId": "mls-opta:595547",
+      "name": "Isaiah Jones",
+      "birthDate": "2006-04-08",
+      "tmId": "1168008",
+      "leagueId": "mls",
+      "club": "Nashville SC",
+      "position": "MID",
+      "role": "MID",
+      "existingKey": null,
+      "sourceIdentityState": "exact-source-identity",
+      "age": 20,
+      "overall": 60,
+      "overallConfidence": "owner-approved-editorial-estimate",
+      "potential": 66,
+      "valuation": {
+        "eur": 175000,
+        "lowEur": 100000,
+        "highEur": 600000,
+        "confidence": "model-only-review-required",
+        "asOf": "2026-12-30",
+        "datedAnchorWeight": 0,
+        "datedValueAgeMonths": null,
+        "baselineModelMedianEur": 350000,
+        "modelMedianEur": 175000,
+        "marketFactor": 0.69,
+        "comparatorCount": 45,
+        "comparatorKeys": [
+          "westhamunited:lewisorford",
+          "middlesbrough:cruzibeh",
+          "rcceltafortuna:iagobarreiros",
+          "laspalmas:aboubacarbassinga",
+          "lehavreac:ismailbouneb"
+        ],
+        "observedCurrentQuote": false,
+        "localMarketCalibration": 0.539,
+        "localCalibrationPeers": 55,
+        "localCalibrationKeys": [
+          "exp:tm:1140229",
+          "exp:tm:1150821",
+          "exp:tm:1356836",
+          "exp:tm:1132631",
+          "exp:tm:994268"
+        ]
+      },
+      "evidence": {
+        "old": null,
+        "a5Addition": true
+      },
+      "loan": null,
+      "ownershipState": "registration-corroborated-rights-unverified",
+      "rightsClub": null,
+      "contract": {
+        "status": "unverified",
+        "expiryExact": null,
+        "expiryMonth": null,
+        "announcedTerm": null
+      },
+      "recruit": false,
+      "marketHoldReasons": [
+        "not-activated",
+        "contract-not-established"
+      ],
+      "reviewFlags": [],
+      "clubAnnouncement": {
+        "source": "https://www.nashvillesc.com/news/nashville-soccer-club-announces-2027-roster-decisions",
+        "checkedOn": "2026-12-31"
+      },
+      "mlsRoster": {
+        "observedRosterCategory": "",
+        "observedDesignations": [
+          "Loaned Out"
+        ]
+      }
+    },
+    {
+      "personKey": "exp:tm:1050888",
+      "candidateId": "mls-opta:614797",
+      "name": "Damario Mcintosh",
+      "birthDate": "2007-08-17",
+      "tmId": "1050888",
+      "leagueId": "mls",
+      "club": "New England Revolution",
+      "position": "DEF",
+      "role": "DEF",
+      "existingKey": null,
+      "sourceIdentityState": "exact-source-identity",
+      "age": 19,
+      "overall": 59,
+      "overallConfidence": "owner-approved-editorial-estimate",
+      "potential": 66,
+      "valuation": {
+        "eur": 150000,
+        "lowEur": 100000,
+        "highEur": 325000,
+        "confidence": "model-only-review-required",
+        "asOf": "2026-12-30",
+        "datedAnchorWeight": 0,
+        "datedValueAgeMonths": null,
+        "baselineModelMedianEur": 275000,
+        "modelMedianEur": 150000,
+        "marketFactor": 0.69,
+        "comparatorCount": 45,
+        "comparatorKeys": [
+          "derbycounty:riocanoville",
+          "girona:maurofurtado",
+          "rcceltafortuna:noahrodriguez",
+          "rcceltafortuna:raulchirveches",
+          "realsociedadii:benatisasa"
+        ],
+        "observedCurrentQuote": false,
+        "localMarketCalibration": 0.564,
+        "localCalibrationPeers": 55,
+        "localCalibrationKeys": [
+          "exp:tm:1384705",
+          "exp:tm:1279774",
+          "exp:tm:1009730",
+          "exp:tm:1010899",
+          "exp:tm:1377910"
+        ]
+      },
+      "evidence": {
+        "old": null,
+        "a5Addition": true
+      },
+      "loan": null,
+      "ownershipState": "registration-corroborated-rights-unverified",
+      "rightsClub": null,
+      "contract": {
+        "status": "unverified",
+        "expiryExact": null,
+        "expiryMonth": null,
+        "announcedTerm": null
+      },
+      "recruit": false,
+      "marketHoldReasons": [
+        "not-activated",
+        "contract-not-established"
+      ],
+      "reviewFlags": [],
+      "clubAnnouncement": {
+        "source": "https://www.revolutionsoccer.net/news/revolution-announce-year-end-roster-decisions-dec-21-2026",
+        "checkedOn": "2026-12-31"
+      },
+      "mlsRoster": {
+        "observedRosterCategory": "Supplemental Slots 31",
+        "observedDesignations": [
+          "Loaned Out"
+        ]
+      }
+    },
+    {
+      "personKey": "exp:tm:1135160",
+      "candidateId": "mls-opta:619018",
+      "name": "Sydney Wathuta",
+      "birthDate": "2004-06-11",
+      "tmId": "1135160",
+      "leagueId": "mls",
+      "club": "Colorado Rapids",
+      "position": "FWD",
+      "role": "FWD",
+      "existingKey": null,
+      "sourceIdentityState": "exact-source-identity",
+      "age": 22,
+      "overall": 59,
+      "overallConfidence": "owner-approved-editorial-estimate",
+      "potential": 64,
+      "valuation": {
+        "eur": 150000,
+        "lowEur": 80000,
+        "highEur": 450000,
+        "confidence": "model-only-review-required",
+        "asOf": "2026-12-30",
+        "datedAnchorWeight": 0,
+        "datedValueAgeMonths": null,
+        "baselineModelMedianEur": 275000,
+        "modelMedianEur": 150000,
+        "marketFactor": 0.69,
+        "comparatorCount": 45,
+        "comparatorKeys": [
+          "girona:jastingarcia",
+          "realsociedadii:ekainorobengoa",
+          "watford:jackgrieves",
+          "castellon:hamzabellari",
+          "eibar:carloslumbreras"
+        ],
+        "observedCurrentQuote": false,
+        "localMarketCalibration": 0.582,
+        "localCalibrationPeers": 55,
+        "localCalibrationKeys": [
+          "exp:tm:1381205",
+          "exp:tm:1105464",
+          "exp:tm:1492796",
+          "exp:tm:893664",
+          "exp:tm:967000"
+        ]
+      },
+      "evidence": {
+        "old": null,
+        "a5Addition": true
+      },
+      "loan": null,
+      "ownershipState": "registration-corroborated-rights-unverified",
+      "rightsClub": null,
+      "contract": {
+        "status": "unverified",
+        "expiryExact": null,
+        "expiryMonth": null,
+        "announcedTerm": null
+      },
+      "recruit": false,
+      "marketHoldReasons": [
+        "not-activated",
+        "contract-not-established"
+      ],
+      "reviewFlags": [],
+      "clubAnnouncement": {
+        "source": "https://www.coloradorapids.com/news/colorado-rapids-announce-2026-year-end-roster-updates",
+        "checkedOn": "2026-12-31"
+      },
+      "mlsRoster": {
+        "observedRosterCategory": "Supplemental Slots 29-30",
+        "observedDesignations": [
+          "Loaned Out"
+        ]
+      }
+    },
+    {
+      "personKey": "exp:tm:1019928",
+      "candidateId": "mls-opta:581887",
+      "name": "Aiden Jarvis",
+      "birthDate": "2006-11-14",
+      "tmId": "1019928",
+      "leagueId": "mls",
+      "club": "Red Bull New York",
+      "position": "MID",
+      "role": "MID",
+      "existingKey": null,
+      "sourceIdentityState": "exact-source-identity",
+      "age": 20,
+      "overall": 58,
+      "overallConfidence": "owner-approved-editorial-estimate",
+      "potential": 64,
+      "valuation": {
+        "eur": 150000,
+        "lowEur": 100000,
+        "highEur": 475000,
+        "confidence": "model-only-review-required",
+        "asOf": "2026-12-30",
+        "datedAnchorWeight": 0,
+        "datedValueAgeMonths": null,
+        "baselineModelMedianEur": 275000,
+        "modelMedianEur": 150000,
+        "marketFactor": 0.69,
+        "comparatorCount": 45,
+        "comparatorKeys": [
+          "southampton:romeoakachukwu",
+          "laspalmas:aboubacarbassinga",
+          "cardiffcity:robtankiewicz",
+          "realsociedadii:oihantelletxea",
+          "wolverhamptonwanderers:jeromeabbey"
+        ],
+        "observedCurrentQuote": false,
+        "localMarketCalibration": 0.539,
+        "localCalibrationPeers": 55,
+        "localCalibrationKeys": [
+          "exp:tm:1140229",
+          "exp:tm:1150821",
+          "exp:tm:1356836",
+          "exp:tm:1132631",
+          "exp:tm:994268"
+        ]
+      },
+      "evidence": {
+        "old": null,
+        "a5Addition": true
+      },
+      "loan": null,
+      "ownershipState": "registration-corroborated-rights-unverified",
+      "rightsClub": null,
+      "contract": {
+        "status": "unverified",
+        "expiryExact": null,
+        "expiryMonth": null,
+        "announcedTerm": null
+      },
+      "recruit": false,
+      "marketHoldReasons": [
+        "not-activated",
+        "contract-not-established"
+      ],
+      "reviewFlags": [],
+      "clubAnnouncement": {
+        "source": "https://www.newyorkredbulls.com/news/red-bull-new-york-announces-2026-end-of-year-roster-decisions",
+        "checkedOn": "2026-12-31"
+      },
+      "mlsRoster": {
+        "observedRosterCategory": "",
         "observedDesignations": []
       }
     }
