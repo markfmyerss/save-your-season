@@ -1,0 +1,22 @@
+# Temporary A5 source test. Expansion branch only; read-only; no schedule.
+name: Probe API-Football (expansion test)
+on:
+  push:
+    branches: [codex/league-expansion]
+    paths:
+      - tools/league-expansion/probe-api-football.mjs
+      - .github/workflows/probe-api-football.yml
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node tools/league-expansion/probe-api-football.mjs
+        env:
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
