@@ -1,6 +1,6 @@
 # Save Your Season — league expansion handoff
 
-**Status: A1–A4C complete as an inactive, tested draft. A5 is in progress (signing standard done; live-source work not started). A6 not started. Do not merge into main or activate any new league/cohort without the owner's explicit approval.** No known broken checks in this checkpoint; the expansion is intentionally incomplete as a feature.
+**Status: A1–A4C complete as an inactive, tested draft. A5 is in progress (signing standard done; rating corrections and loan clock drafted and AWAITING OWNER APPROVAL; first live registration audit clean). A6 not started. Do not merge into main or activate any new league/cohort without the owner's explicit approval.** No known broken checks in this checkpoint; the expansion is intentionally incomplete as a feature.
 
 Base: public main `053a519be60e89b77a1d9a4bcc71a01b00ee7e67` (December 30, 2026). Includes Claude's `d8ca62f` test repairs and the two subsequent documentation commits. The first shared branch commit consolidates the previous local A1–A3 checkpoints onto that actual Git history. Only this branch is being handed off; the public site is unchanged.
 
@@ -21,6 +21,22 @@ Base: public main `053a519be60e89b77a1d9a4bcc71a01b00ee7e67` (December 30, 2026)
   If the local branch does not yet exist, use `git switch --track origin/codex/league-expansion` after fetching. If Git transport cannot authenticate, use the authorized GitHub connector with the same current-head/fast-forward checks, and verify the remote head afterwards.
 - Commit and push after every finished piece and before long/risky work; do not wait for an approaching usage limit. Before each push inspect the staged file list and diff (including generated data) for passwords, API keys, credentials, private information or unintended artifacts. This repository is public. Never include raw archives, personal paths, private account details or credentials.
 - Update **HANDOFF.md** with every push: finished, partially done, exact next step, changed files, checks run/results, known issues. Clearly label **UNFINISHED/BROKEN** at the top if pushing incomplete or broken work. Verify the remote branch head after pushing. Preserve the existing public-main maintenance/approval boundaries in AGENTS.md.
+
+## A5 part 2 — drafts awaiting owner approval (Claude, 2026-12-30)
+
+**Nothing in this part is applied.** A3 ratings, the A4C candidate, runtime files and main are unchanged.
+
+**Finished:**
+- **Network access:** Claude's workspace now reaches `site.api.espn.com` and the Transfermarkt archive (`pub-e682...r2.dev`). Open issue 4 below is resolved.
+- **Rating proposal:** `tools/league-expansion/draft-a5-ratings.cjs` writes `data/league-expansion/rating-proposals-a5.json` (`PROPOSED-NOT-APPLIED`). Scope is the 105 regular participants with no usable price; 85 would drop by 1 or 2 and none would rise. Ten use a recovered archive price (exact birth date + name + club, `a5-recovered-prices.json`); the rest use the average pull seen on priced regulars in the same league. Held-out error 0.43–0.53 OVR, against 0.80–1.55 if ignored. Reviewed and editorial ratings are excluded.
+- **Loan return clock:** design in `tools/league-expansion/A5-LOAN-CLOCK.md`; not implemented.
+- **Live registration audit:** `audit-a5-registrations.py` wrote `registration-audit-a5.json`. All 66 rosters loaded; 1,461 of 1,465 still listed at their club, none listed elsewhere, 4 without an ESPN match (Saidi, Corcoran, Malachi Jones, Alex Harris), no unknown athletes. This confirms registration only, not rights or contracts.
+
+**Issue for the live game (January sync):** the transfer archive was last modified 2026-09-05 and has almost no moves dated after 1 July 2026. `refresh-live-squads.mjs` only auto-confirms moves dated in that archive, so unless it updates, January deals will not be confirmed automatically. The roster comparison still raises review candidates. Main was not changed.
+
+**Exact next step:** (1) get owner approval or edits on the rating list; then apply it as a new versioned draft, recompute dependent valuations, A4A finance and the A4C candidate, and never edit A3 in place; (2) get approval on the loan clock, then implement it; (3) version-pinned event routing for the new cohorts, after choosing a working January transfer source.
+
+**Checks:** new `verify-a5-ratings.cjs` (byte-identical replay, all 1,183 A3 price proxies and 1,407 model ratings reproduced) plus `verify-a5-admission`, `verify-a4c-data`, `verify-a4c-runtime`, `verify-a4b`, `verify-a4a`, `verify-a3`, `verify-a2d`, `verify-expansion-publication`, `verify-live-squads`, `verify-potential-model` and `verify-player-development` all passed. No browser test, because no runtime file changed.
 
 ## A5 part 1 — signing standard DECIDED and implemented (Claude, 2026-12-30)
 

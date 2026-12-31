@@ -1,0 +1,45 @@
+{
+ "schema": 1,
+ "phase": "A5",
+ "active": false,
+ "checkedAt": "2026-12-31T00:37:39+00:00",
+ "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/{league}/teams/{id}/roster?season=2026",
+ "note": "Review candidates only. No transfer, date, fee, loan or ownership is inferred.",
+ "clubsChecked": 66,
+ "clubsFailed": {},
+ "playersChecked": 1465,
+ "stillListed": 1461,
+ "listedElsewhere": [],
+ "notListedAtClub": [],
+ "noEspnLink": [
+  {
+   "personKey": "exp:tm:1073378",
+   "name": "Anisse Saidi",
+   "club": "Benfica",
+   "overall": 69,
+   "loan": true
+  },
+  {
+   "personKey": "exp:tm:886747",
+   "name": "Matthew Corcoran",
+   "club": "Charlotte FC",
+   "overall": 70,
+   "loan": false
+  },
+  {
+   "personKey": "exp:tm:1214906",
+   "name": "Malachi Jones",
+   "club": "Nashville SC",
+   "overall": 69,
+   "loan": false
+  },
+  {
+   "personKey": "exp:tm:1356045",
+   "name": "Alex Harris",
+   "club": "Nashville SC",
+   "overall": 66,
+   "loan": false
+  }
+ ],
+ "newOnRosters": []
+}

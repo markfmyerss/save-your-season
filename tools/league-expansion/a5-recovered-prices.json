@@ -1,0 +1,119 @@
+{
+ "schema": 1,
+ "asOf": "2026-12-30",
+ "source": "https://pub-e682421888d945d684bcae8890b0ec20.r2.dev/data/player_valuations.csv.gz",
+ "sourceLastModified": "2026-09-05T09:12:22Z",
+ "rule": "Accepted only when exact birth date, matching name and the registered club all agree. Name-only and different-club matches were rejected.",
+ "rows": [
+  {
+   "personKey": "exp:espn:108107",
+   "name": "Nicolás Fernández",
+   "birthDate": "2000-01-11",
+   "club": "New York City FC",
+   "archivePlayerId": "739315",
+   "archiveName": "Nicolás Fernández Mercau",
+   "archiveClub": "New York City FC",
+   "date": "2026-06-02",
+   "eur": 8500000
+  },
+  {
+   "personKey": "exp:espn:156818",
+   "name": "Sebastián Pérez",
+   "birthDate": "1993-03-29",
+   "club": "Casa Pia",
+   "archivePlayerId": "182108",
+   "archiveName": "Seba Pérez",
+   "archiveClub": "Casa Pia AC",
+   "date": "2026-05-28",
+   "eur": 500000
+  },
+  {
+   "personKey": "exp:espn:293342",
+   "name": "Nico Hansen",
+   "birthDate": "2001-07-10",
+   "club": "Colorado Rapids",
+   "archivePlayerId": "469782",
+   "archiveName": "Nicolas Hansen",
+   "archiveClub": "Colorado Rapids",
+   "date": "2026-06-02",
+   "eur": 300000
+  },
+  {
+   "personKey": "exp:espn:297079",
+   "name": "João Peglow",
+   "birthDate": "2002-01-07",
+   "club": "D.C. United",
+   "archivePlayerId": "627227",
+   "archiveName": "Peglow",
+   "archiveClub": "D.C. United",
+   "date": "2026-06-02",
+   "eur": 1200000
+  },
+  {
+   "personKey": "exp:espn:297256",
+   "name": "Jeong Sang-Bin",
+   "birthDate": "2002-04-01",
+   "club": "St. Louis CITY SC",
+   "archivePlayerId": "638571",
+   "archiveName": "Sang-bin Jeong",
+   "archiveClub": "St. Louis CITY SC",
+   "date": "2026-06-02",
+   "eur": 1500000
+  },
+  {
+   "personKey": "exp:espn:322209",
+   "name": "Adrian Leon Barisic",
+   "birthDate": "2001-07-19",
+   "club": "Braga",
+   "archivePlayerId": "625206",
+   "archiveName": "Adrian Barisic",
+   "archiveClub": "SC Braga",
+   "date": "2026-05-28",
+   "eur": 4000000
+  },
+  {
+   "personKey": "exp:espn:351581",
+   "name": "Francisco Gonçalves",
+   "birthDate": "2004-03-05",
+   "club": "CD Nacional",
+   "archivePlayerId": "1020652",
+   "archiveName": "Chico Gonçalves",
+   "archiveClub": "CD Nacional",
+   "date": "2026-05-28",
+   "eur": 200000
+  },
+  {
+   "personKey": "exp:espn:381522",
+   "name": "Kevyn",
+   "birthDate": "2005-09-13",
+   "club": "Moreirense",
+   "archivePlayerId": "1116537",
+   "archiveName": "Kevyn Monteiro",
+   "archiveClub": "Moreirense FC",
+   "date": "2026-05-28",
+   "eur": 500000
+  },
+  {
+   "personKey": "exp:espn:384984",
+   "name": "Hennadii Synchuk",
+   "birthDate": "2006-07-10",
+   "club": "CF Montréal",
+   "archivePlayerId": "1082915",
+   "archiveName": "Gennadiy Synchuk",
+   "archiveClub": "CF Montréal",
+   "date": "2026-06-02",
+   "eur": 3000000
+  },
+  {
+   "personKey": "exp:espn:5334947",
+   "name": "Barbero",
+   "birthDate": "1998-08-17",
+   "club": "Arouca",
+   "archivePlayerId": "514514",
+   "archiveName": "Iván Barbero",
+   "archiveClub": "FC Arouca",
+   "date": "2026-05-28",
+   "eur": 1000000
+  }
+ ]
+}
