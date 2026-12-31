@@ -1,4 +1,4 @@
-import {readFile,writeFile,rename} from "node:fs/promises";
+import {readFile,writeFile} from "node:fs/promises";
 import {read,loadLiveSquadInputs,primaryRosterRegistry} from "./live-squad-rosters.mjs";
 import {gunzipSync} from "node:zlib";
 import {classifyMove,sameName} from "./transfer-source.mjs";
@@ -14,6 +14,8 @@ if(expansionRehearsal&&(!cache||cache==="-"))throw Error("Expansion rehearsal re
 const now=process.env.LIVE_SQUAD_DATE??date;
 if(!model.date(now))throw Error("Invalid review date");
 if(expansionRehearsal&&(now<"2027-01-01"||now>"2027-02-08"))throw Error("Outside expansion rehearsal range");
+const rehearsalTools=expansionRehearsal?await import("./tools/league-expansion/rehearse-january-review.mjs"):null;
+if(rehearsalTools)await rehearsalTools.validateRehearsalCache(cache);
 const get=async(file,url)=>{if(cache)return readFile(cache+"/"+file);const r=await fetch(url,{signal:AbortSignal.timeout(45000)});if(!r.ok)throw Error(url+" HTTP "+r.status);return Buffer.from(await r.arrayBuffer());};
 const approved=JSON.parse(await read("live-squad-reviewed.json"));
 const existing=new Map(ledger.events.map(e=>[e.id,e]));
@@ -139,29 +141,14 @@ if(now>=windowOpens&&now<="2027-02-08"&&(cache||sourceKey&&sourceMode)){
  // Explicit, offline-only rehearsal. This runs after primary confirmations,
  // reuses that same completed broker and the original primary roster promises.
  if(expansionRehearsal){
-  const {draftProjectionInputs,initialDraftLedger,appendEvidence}=await import("./tools/league-expansion/january-transfer-ledger.mjs");
-  const {collectMonitor}=await import("./tools/league-expansion/monitor-january-rosters.mjs");
-  const {verifyExpansionEvidence}=await import("./tools/league-expansion/january-transfer-evidence.mjs");
-  const context=await draftProjectionInputs();
-  const readOptional=async(name,fallback)=>{try{return JSON.parse(await readFile(cache+"/"+name,"utf8"));}catch(e){if(e.code==="ENOENT")return fallback;throw e;}};
-  const previousLedger=await readOptional("expansion-ledger.json",await initialDraftLedger(context.profile));
-  const previous=await readOptional("expansion-roster-report.json",null);
-  const {input,rosters,report:rosterReport}=await collectMonitor({now,cache,previous,rehearsal:{context,ledger:previousLedger,primaryEvents:events},
+  const result=await rehearsalTools.rehearseJanuaryReview({cache,primaryEvents:events,now,slot,session,typedRows:typed,
    loadRoster:async c=>{
     if(c.expansion)return JSON.parse(await get("roster-"+c.espnId+".json",c.url));
     const d=await roster(c.club);
     return d?{team:{id:c.espnId},athletes:d.players}:null;
    }});
-  const evidence=await verifyExpansionEvidence({input,rosters,session,typedRows:typed,now,slot,previous});
-  const result=appendEvidence({context,ledger:previousLedger,primaryEvents:events,report:evidence,now});
-  const atomic=async(name,data)=>{
-   const destination=cache+"/"+name,tmp=destination+"."+process.pid+".tmp";
-   await writeFile(tmp,JSON.stringify(data,null,2)+"\n",{flag:"wx"});await rename(tmp,destination);
-  };
-  await atomic("expansion-ledger.json",result.ledger);
-  await atomic("expansion-roster-report.json",rosterReport);
-  await atomic("expansion-evidence-report.json",{...evidence,staged:result.staged,duplicate:result.duplicate,ledgerHolds:result.held});
-  console.log("Inactive expansion rehearsal: "+result.staged.length+" staged, "+result.held.length+" ledger holds; "+session.summary().expansionAttempts+" cached extra attempts.");
+  console.log("Inactive expansion rehearsal: "+result.staged+" staged, "+result.held+" held, "+result.ledgerHolds+" ledger holds, "+result.previews+" non-deliverable preview candidates.");
+  if(result.blocked)process.exitCode=2;
  }
  console.log("Transfer source: "+fetched.size+" clubs read, "+sourceRequests+" requests used.");
 }

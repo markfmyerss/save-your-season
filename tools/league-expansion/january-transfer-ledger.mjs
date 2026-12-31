@@ -49,7 +49,7 @@ export function appendEvidence({context,ledger,primaryEvents,report,now}){
   const prior=next.events.find(e=>e.id===event.id);
   if(prior){
    if(prior.kind===event.kind&&prior.feeEur===event.feeEur&&prior.sourceDate===event.sourceDate&&prior.espnId===event.espnId&&prior.sourcePlayerId===event.sourcePlayerId)duplicate.push(event.id);
-   else held.push({evidence,reason:"Conflicts with immutable expansion event"});
+   else held.push({evidence,reason:"Conflicts with immutable expansion event",relatedEvents:[prior]});
    continue;
   }
   const proposed={...next,events:[...next.events,event]};
@@ -58,7 +58,7 @@ export function appendEvidence({context,ledger,primaryEvents,report,now}){
    const p=projectDraft({context,ledger:proposed,primaryEvents,now});
    if(!p.events.some(e=>e.id===event.id)){duplicate.push(event.id);continue;}
    next=proposed;projection=p;staged.push(event.id);
-  }catch(error){held.push({evidence,reason:error.message});}
+  }catch(error){held.push({evidence,reason:error.message,relatedEvents:[...primaryEvents,...next.events].filter(e=>e.key===evidence.key&&e.effective<=now)});}
  }
  return {ledger:next,staged,duplicate,held,projection};
 }

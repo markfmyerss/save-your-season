@@ -6,6 +6,7 @@ import {join} from "node:path";
 import {execFileSync} from "node:child_process";
 import {gzipSync} from "node:zlib";
 import {loadLiveSquadInputs} from "../../live-squad-rosters.mjs";
+import {validateRehearsalCache,rehearseJanuaryReview} from "./rehearse-january-review.mjs";
 import {monitorInputs,detectRegistrationChanges,collectMonitor} from "./monitor-january-rosters.mjs";
 import {verifyExpansionEvidence,expansionQuery} from "./january-transfer-evidence.mjs";
 import {createCachedTransferSession,createTransferRequestSession} from "../../transfer-request-budget.mjs";
@@ -180,9 +181,12 @@ for(const mode of ["missing-origin","bad-dob","bad-id","bad-date","early"]){
   const reviewFile=new URL("../../live-squad-review.json",import.meta.url);
   const readReview=()=>readFile(reviewFile,"utf8").catch(e=>{if(e.code==="ENOENT")return null;throw e;});
   const priorReview=await readReview();
-  const run=()=>execFileSync(process.execPath,["refresh-live-squads.mjs",tmp,"--expansion-rehearsal"],{cwd,encoding:"utf8",env:{...process.env,LIVE_SQUAD_DATE:now,API_FOOTBALL_KEY:""},stdio:["ignore","pipe","pipe"]});
+  const run=(date=now)=>execFileSync(process.execPath,["refresh-live-squads.mjs",tmp,"--expansion-rehearsal"],{cwd,encoding:"utf8",env:{...process.env,LIVE_SQUAD_DATE:date,API_FOOTBALL_KEY:""},stdio:["ignore","pipe","pipe"]});
+  const raw=name=>readFile(join(tmp,name),"utf8"),json=async name=>JSON.parse(await raw(name));
+  const preview=()=>json("expansion-notification-preview.json"),queue=()=>json("expansion-review-queue.json"),snapshot=()=>json("expansion-roster-report.json");
+  const noWatcher=output=>assert(!/LIVE_SQUAD_REVIEW |EXPANSION_SQUAD_REVIEW /.test(output));
   const output=run();
-  assert(!output.includes("LIVE_SQUAD_REVIEW"));
+  noWatcher(output);
   const result=JSON.parse(await readFile(join(tmp,"expansion-evidence-report.json"),"utf8"));
   const saved=await readFile(join(tmp,"expansion-ledger.json"),"utf8"),events=JSON.parse(saved).events;
   assert.equal(result.checkedRosters,208);
@@ -190,9 +194,64 @@ for(const mode of ["missing-origin","bad-dob","bad-id","bad-date","early"]){
   assert(events.some(e=>e.key===a.p.key)&&events.some(e=>e.key===b.p.key));
   assert(!result.eligibleEvidence.some(e=>e.key===shared.p.key));
   assert(!result.review.some(e=>e.key===shared.p.key));
-  run();assert.equal(await readFile(join(tmp,"expansion-ledger.json"),"utf8"),saved);
+  assert.equal((await preview()).deliver,false);
+  assert.equal((await queue()).mode,"rehearsal");
+  noWatcher(run());assert.equal(await raw("expansion-ledger.json"),saved);
+  assert.equal((await preview()).alerts.length,0,"Stable rerun cannot generate another preview");
+
+  // Outage followed by recovery with an unmatched listing: old observation
+  // is retained and marked stale, fresh corroboration remains unavailable.
+  const c=clubs.get("San Diego FC"),rosterFile=join(tmp,"roster-"+c.espnId+".json"),oldRoster=JSON.parse(await readFile(rosterFile,"utf8"));
+  const initialSnapshot=await snapshot();
+  await rm(rosterFile);
+  noWatcher(run("2027-01-11"));
+  const outage=await snapshot();
+  assert.equal(outage.checkedRosters,207);assert(outage.failedClubs.includes(c.club));
+  assert.deepEqual(outage.snapshot[c.club],initialSnapshot.snapshot[c.club]);
+  assert.equal(outage.snapshotDates[c.club],now);assert(!outage.freshSnapshotClubs.includes(c.club));
+  assert(!(await preview()).alerts.some(x=>x.from===c.club&&x.destinations.length===0&&x.reasons.every(r=>/Origin roster unavailable/.test(r))));
+  const unknown={id:"999999999",fullName:"Synthetic Unknown Listing",dateOfBirth:"2005-01-20T00:00Z"};
+  oldRoster.athletes.push(unknown);
+  await writeFile(rosterFile,JSON.stringify(oldRoster));
+  noWatcher(run("2027-01-12"));
+  const recovered=await snapshot();assert.equal(recovered.checkedRosters,208);assert.equal(recovered.snapshotDates[c.club],"2027-01-12");
+  const alert=(await preview()).alerts.find(x=>x.player===unknown.fullName);
+  assert(alert&&alert.deliver===false&&alert.sources.includes(c.url));
+  noWatcher(run("2027-01-12"));
+  assert(!(await preview()).alerts.some(x=>x.notificationId===alert.notificationId));
+  assert((await queue()).items.some(x=>x.id===alert.id&&x.status==="held"));
+
+  // Simulate a previous expansion ledger record now contradicted by the
+  // primary run's later confirmation (same stable key/route/date, different fee).
+  const prior={key:shared.p.key,from:shared.from,to:shared.to,kind:"permanent",sourceDate:"2027-01-08",effective:"2027-01-08",
+   source:"https://www.api-football.com/",registrationSources:[clubs.get(shared.from).url,clubs.get(shared.to).url],
+   espnId:shared.a.id,sourcePlayerId:shared.record.player.id,feeEur:2000000,classificationSource:null,providerClubsRead:[cp(shared.from)],expansionProfile:input.version};
+  prior.id=api.liveSquadModel.expansionEventId(prior);
+  const oldLedger={...JSON.parse(saved),events:[...events,prior]};
+  await writeFile(join(tmp,"expansion-ledger.json"),JSON.stringify(oldLedger,null,2)+"\n");
+  const ledgerBytes=await raw("expansion-ledger.json"),snapshotBytes=await raw("expansion-roster-report.json");
+  function blockedRun(){
+   try{run("2027-01-13");assert.fail("Contradictory prefix must fail closed");}
+   catch(e){assert.equal(e.status,2,e.stderr);noWatcher(e.stdout);}
+  }
+  blockedRun();
+  const blocked=await json("expansion-evidence-report.json"),blockedPreview=await preview();
+  assert(blocked.blocked);assert.equal(blocked.checkedRosters,0);assert.equal(blocked.plannedExpansionClubIds.length,0);
+  assert.equal(blocked.ledgerHolds.length,1);assert.equal(blocked.ledgerHolds[0].relatedEvents.length,2);
+  assert(blockedPreview.health.blocked);assert.equal(blockedPreview.alerts.length,1);
+  assert.deepEqual(blockedPreview.alerts[0].feeReferencesEur,[1000000,2000000]);
+  assert.equal(await raw("expansion-ledger.json"),ledgerBytes);assert.equal(await raw("expansion-roster-report.json"),snapshotBytes);
+  blockedRun();assert.equal((await preview()).alerts.length,0);
+  assert.equal(await raw("expansion-ledger.json"),ledgerBytes);assert.equal(await raw("expansion-roster-report.json"),snapshotBytes);
+  // Guard direct calls and competing sessions; neither can write output.
+  await assert.rejects(()=>validateRehearsalCache(new URL("../..",import.meta.url)),/outside the repository/);
+  await assert.rejects(()=>rehearseJanuaryReview({session:{summary:()=>({mode:"scheduled"})}}),/offline-only/);
+  await writeFile(join(tmp,".expansion-review.lock"),"");
+  assert.throws(()=>run("2027-01-13"),e=>e.status!==0&&e.stderr.includes("locked by another rehearsal"));
+  await rm(join(tmp,".expansion-review.lock"));
+  assert.equal(await raw("expansion-ledger.json"),ledgerBytes);
   assert.equal(await readReview(),priorReview);
-  console.log("PASS shared runner: 208 cached rosters, in-memory primary reconciliation, two staged events, repeat stable, no published files or watcher lines");
+  console.log("PASS shared runner: 208 cached rosters, in-memory reconciliation, repeat dedup, outage/recovery unknown, immutable conflict freeze, cache/session guards, no published files or watcher lines");
  }finally{await rm(tmp,{recursive:true,force:true});}
 }
 assert.equal(await readFile(new URL("../../live-squad-data.js",import.meta.url),"utf8"),ledgerBefore);

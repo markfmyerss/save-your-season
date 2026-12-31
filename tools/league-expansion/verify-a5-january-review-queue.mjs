@@ -58,6 +58,7 @@ assert.equal(closed.queue.items.find(i=>i.key===null).status,"held");
 assert.equal(closed.preview.alerts.length,0);
 assert.equal(update({date:later},changed.queue,{projection:staged.projection}).queue.items.find(i=>i.key===key).status,"held");
 assert.equal(update({},reroute.queue,{projection:staged.projection}).queue.items.find(i=>i.key===key).status,"held");
+assert.equal(update({},conflict.queue,{projection:staged.projection}).queue.items.find(i=>i.key===key).status,"held");
 // Primary/expansion shared conflict is recorded with exact evidence, not
 // bypassed. An identical primary transfer has one projected fee.
 const primaryCopy={...evidence,id:"synthetic-primary"};

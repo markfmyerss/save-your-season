@@ -11,7 +11,7 @@ const idFor=(profile,...parts)=>["expansion-review",profile,...parts].map(encode
 function link(s){
  try{const u=new URL(s);return u.protocol==="https:"&&!u.username&&!u.password&&!/[?&](?:api[_-]?key|token|password|secret|auth)=/i.test(u.search)?u.href:null;}catch{return null;}
 }
-const eventLinks=e=>[e?.source,e?.classificationSource,e?.registrationSource,...(e?.registrationSources??[])];
+const eventLinks=e=>[e?.source,e?.classificationSource,e?.registrationSource,...(e?.registrationSources??[]),...(e?.sources??[])];
 const facts=e=>({to:str(e?.to),effective:day(e?.effective)?e.effective:null,sourceDate:day(e?.sourceDate)?e.sourceDate:null,
  kind:str(e?.kind),feeEur:number(e?.feeEur),espnId:e?.espnId==null?null:String(e.espnId),sourcePlayerId:e?.sourcePlayerId==null?null:String(e.sourcePlayerId)});
 const compactEvent=e=>{
@@ -61,12 +61,12 @@ function makeObservation({profile,row,evidence,reason,unknown=false,ledger=false
  const possibleDestinations=unique([to,...(row?.possibleDestinations??[])]),reportedDestination=str(row?.reportedDestination);
  const observed={...facts(e),to,effective:day(e?.effective)?e.effective:day(row?.date)?row.date:null,
   espnId:unknown?providerId:facts(e).espnId,possibleDestinations,reportedDestination,birthDate:day(row?.birthDate)?row.birthDate:null,
-  relatedEvents:compactEvents(relatedEvents),blocking};
+  listedName:unknown?player:null,relatedEvents:compactEvents(relatedEvents),blocking};
  const sources=unique([row?.source,...(row?.sourceLinks??[]),...eventLinks(e),...relatedEvents.flatMap(eventLinks),...unique([from,to,...possibleDestinations]).map(c=>clubs?.get(c)?.url)].map(link));
  // The reason text for provider lag/quota is operational, not new evidence.
  // Ignore changing receipt lists, scan dates, ordering and source URLs in the material ID.
  const observationId=hash({code,reason:code==="source-pending"||code==="roster-unavailable"?code:reason,
-  ...observed,listedName:unknown?player:null,relatedEvents:observed.relatedEvents.map(({sources,...fields})=>fields)});
+  ...observed,relatedEvents:observed.relatedEvents.map(({sources,...fields})=>fields)});
  return {id,key,from,player,category:unknown?"unknown-listing":blocking?"projection-conflict":"known-transfer",
   observation:{id:observationId,code,reason,verify,...observed,sources}};
 }
@@ -76,7 +76,9 @@ function compatible(item,e){
  const destinations=unique(observations.flatMap(o=>[o.to,...o.possibleDestinations,o.reportedDestination]));
  if(destinations.length!==1||destinations[0]!==e.to)return false;
  return observations.every(o=>!o.blocking&&(!o.effective||o.effective===e.effective)&&(!o.kind||o.kind===e.kind)&&
-  (o.feeEur===null||o.feeEur===(e.feeEur??null))&&(!o.espnId||e.espnId==null||o.espnId===String(e.espnId)));
+  (o.feeEur===null||o.feeEur===(e.feeEur??null))&&(!o.espnId||e.espnId==null||o.espnId===String(e.espnId))&&
+  o.relatedEvents.every(r=>(!r.to||r.to===e.to)&&(!r.effective||r.effective===e.effective)&&(!r.kind||r.kind===e.kind)&&
+   (r.feeEur===null||r.feeEur===(e.feeEur??null))));
 }
 // No "missing row = resolved" rule. A previously observed candidate stays held
 // until an exact compatible event exists in a successfully validated prefix.
@@ -136,8 +138,10 @@ export function updateReviewQueue({previous=null,report,ledgerHolds=[],projectio
  const alerts=changes.sort(order).map(change=>{
   const item=items.get(change.id),obs=item.observations;
   return {...change,notificationId:item.id+"@"+change.revision,scope:"expansion",profile,active:false,mode:"rehearsal",deliver:false,status:"held",
-   player:item.player,key:item.key,from:item.from,destinations:unique(obs.flatMap(o=>[o.to,...o.possibleDestinations,o.reportedDestination])),
+   player:item.player,key:item.key,from:item.from,listedNames:unique(obs.map(o=>o.listedName)),espnIds:unique(obs.map(o=>o.espnId)),birthDateReferences:unique(obs.map(o=>o.birthDate)),destinations:unique(obs.flatMap(o=>[o.to,...o.possibleDestinations,o.reportedDestination])),
    effectiveDates:unique(obs.map(o=>o.effective)),sourceDates:unique(obs.flatMap(o=>[o.sourceDate,...o.relatedEvents.map(e=>e.sourceDate??e.effective)])),kinds:unique(obs.flatMap(o=>[o.kind,...o.relatedEvents.map(e=>e.kind)])),
+   reportedDestinations:unique(obs.flatMap(o=>[o.reportedDestination,...o.relatedEvents.map(e=>e.to)])),
+   reportedMoves:compactEvents(obs.flatMap(o=>o.relatedEvents)),feeReferencesEur:[...new Set(obs.flatMap(o=>[o.feeEur,...o.relatedEvents.map(e=>e.feeEur)]).filter(n=>n!==null))].sort((a,b)=>a-b),
    reasons:unique(obs.map(o=>o.reason)),verify:unique(obs.map(o=>o.verify)),sources:unique(obs.flatMap(o=>o.sources))};
  });
  return {queue,preview:{schema:1,scope:"expansion",profile,active:false,mode:"rehearsal",deliver:false,date:now,
