@@ -1,0 +1,576 @@
+{
+ "schema": 1,
+ "source": "https://v3.football.api-sports.io/teams (2024 league lists and name searches)",
+ "checkedOn": "2026-12-30",
+ "note": "Provider club IDs by game club name.",
+ "clubs": {
+  "1.FC Köln": [
+   192,
+   "1. FC Köln"
+  ],
+  "1.FC Union Berlin": [
+   182,
+   "Union Berlin"
+  ],
+  "1.FSV Mainz 05": [
+   164,
+   "FSV Mainz 05"
+  ],
+  "AC Milan": [
+   489,
+   "AC Milan"
+  ],
+  "AC Monza": [
+   1579,
+   "Monza"
+  ],
+  "ACF Fiorentina": [
+   502,
+   "Fiorentina"
+  ],
+  "AFC Bournemouth": [
+   35,
+   "Bournemouth"
+  ],
+  "AJ Auxerre": [
+   108,
+   "Auxerre"
+  ],
+  "AS Monaco": [
+   91,
+   "Monaco"
+  ],
+  "AS Roma": [
+   497,
+   "AS Roma"
+  ],
+  "Albacete": [
+   722,
+   "Albacete"
+  ],
+  "Almería": [
+   723,
+   "Almeria"
+  ],
+  "Angers SCO": [
+   77,
+   "Angers"
+  ],
+  "Arsenal": [
+   42,
+   "Arsenal"
+  ],
+  "Aston Villa": [
+   66,
+   "Aston Villa"
+  ],
+  "Atalanta BC": [
+   499,
+   "Atalanta"
+  ],
+  "Athletic Bilbao": [
+   531,
+   "Athletic Club"
+  ],
+  "Atlético de Madrid": [
+   530,
+   "Atletico Madrid"
+  ],
+  "Bayer 04 Leverkusen": [
+   168,
+   "Bayer Leverkusen"
+  ],
+  "Birmingham City": [
+   54,
+   "Birmingham"
+  ],
+  "Blackburn Rovers": [
+   67,
+   "Blackburn"
+  ],
+  "Bologna FC 1909": [
+   500,
+   "Bologna"
+  ],
+  "Bolton Wanderers": [
+   68,
+   "Bolton"
+  ],
+  "Borussia Dortmund": [
+   165,
+   "Borussia Dortmund"
+  ],
+  "Borussia Mönchengladbach": [
+   163,
+   "Borussia Mönchengladbach"
+  ],
+  "Brentford": [
+   55,
+   "Brentford"
+  ],
+  "Brighton & Hove Albion": [
+   51,
+   "Brighton"
+  ],
+  "Bristol City": [
+   56,
+   "Bristol City"
+  ],
+  "Burgos": [
+   9580,
+   "Burgos"
+  ],
+  "Burnley": [
+   44,
+   "Burnley"
+  ],
+  "CA Osasuna": [
+   727,
+   "Osasuna"
+  ],
+  "CD Sabadell": [
+   9593,
+   "Sabadell"
+  ],
+  "Cagliari Calcio": [
+   490,
+   "Cagliari"
+  ],
+  "Cardiff City": [
+   43,
+   "Cardiff"
+  ],
+  "Castellón": [
+   5254,
+   "Castellón"
+  ],
+  "Celta de Vigo": [
+   538,
+   "Celta Vigo"
+  ],
+  "Ceuta": [
+   10139,
+   "AD Ceuta FC"
+  ],
+  "Charlton Athletic": [
+   1335,
+   "Charlton"
+  ],
+  "Chelsea": [
+   49,
+   "Chelsea"
+  ],
+  "Como 1907": [
+   895,
+   "Como"
+  ],
+  "Coventry City": [
+   1346,
+   "Coventry"
+  ],
+  "Crystal Palace": [
+   52,
+   "Crystal Palace"
+  ],
+  "Cádiz": [
+   724,
+   "Cadiz"
+  ],
+  "Córdoba": [
+   713,
+   "Cordoba"
+  ],
+  "Deportivo A Coruña": [
+   544,
+   "Deportivo La Coruna"
+  ],
+  "Deportivo Alavés": [
+   542,
+   "Alaves"
+  ],
+  "Derby County": [
+   69,
+   "Derby"
+  ],
+  "ESTAC Troyes": [
+   110,
+   "Estac Troyes"
+  ],
+  "Eibar": [
+   545,
+   "Eibar"
+  ],
+  "Eintracht Frankfurt": [
+   169,
+   "Eintracht Frankfurt"
+  ],
+  "Elche CF": [
+   797,
+   "Elche"
+  ],
+  "Eldense": [
+   9692,
+   "Eldense"
+  ],
+  "Everton": [
+   45,
+   "Everton"
+  ],
+  "FC Andorra": [
+   8157,
+   "FC Andorra"
+  ],
+  "FC Augsburg": [
+   170,
+   "FC Augsburg"
+  ],
+  "FC Barcelona": [
+   529,
+   "Barcelona"
+  ],
+  "FC Bayern Munich": [
+   157,
+   "Bayern München"
+  ],
+  "FC Lorient": [
+   97,
+   "Lorient"
+  ],
+  "FC Schalke 04": [
+   174,
+   "FC Schalke 04"
+  ],
+  "FC Toulouse": [
+   96,
+   "Toulouse"
+  ],
+  "Frosinone Calcio": [
+   512,
+   "Frosinone"
+  ],
+  "Fulham": [
+   36,
+   "Fulham"
+  ],
+  "Genoa CFC": [
+   495,
+   "Genoa"
+  ],
+  "Getafe CF": [
+   546,
+   "Getafe"
+  ],
+  "Girona": [
+   547,
+   "Girona"
+  ],
+  "Granada": [
+   715,
+   "Granada CF"
+  ],
+  "Hamburger SV": [
+   175,
+   "Hamburger SV"
+  ],
+  "Hull City": [
+   64,
+   "Hull City"
+  ],
+  "Inter Milan": [
+   505,
+   "Inter"
+  ],
+  "Ipswich Town": [
+   57,
+   "Ipswich"
+  ],
+  "Juventus FC": [
+   496,
+   "Juventus"
+  ],
+  "LOSC Lille": [
+   79,
+   "Lille"
+  ],
+  "Las Palmas": [
+   534,
+   "Las Palmas"
+  ],
+  "Le Havre AC": [
+   111,
+   "Le Havre"
+  ],
+  "Le Mans FC": [
+   1298,
+   "Le Mans"
+  ],
+  "Leeds United": [
+   63,
+   "Leeds"
+  ],
+  "Leganés": [
+   537,
+   "Leganes"
+  ],
+  "Levante UD": [
+   539,
+   "Levante"
+  ],
+  "Lincoln City": [
+   1379,
+   "Lincoln"
+  ],
+  "Liverpool": [
+   40,
+   "Liverpool"
+  ],
+  "Mallorca": [
+   798,
+   "Mallorca"
+  ],
+  "Manchester City": [
+   50,
+   "Manchester City"
+  ],
+  "Manchester United": [
+   33,
+   "Manchester United"
+  ],
+  "Middlesbrough": [
+   70,
+   "Middlesbrough"
+  ],
+  "Millwall": [
+   58,
+   "Millwall"
+  ],
+  "Málaga CF": [
+   535,
+   "Malaga"
+  ],
+  "Newcastle United": [
+   34,
+   "Newcastle"
+  ],
+  "Norwich City": [
+   71,
+   "Norwich"
+  ],
+  "Nottingham Forest": [
+   65,
+   "Nottingham Forest"
+  ],
+  "OGC Nice": [
+   84,
+   "Nice"
+  ],
+  "Olympique Lyon": [
+   80,
+   "Lyon"
+  ],
+  "Olympique Marseille": [
+   81,
+   "Marseille"
+  ],
+  "Paris FC": [
+   114,
+   "Paris FC"
+  ],
+  "Paris Saint-Germain": [
+   85,
+   "Paris Saint Germain"
+  ],
+  "Parma Calcio 1913": [
+   523,
+   "Parma"
+  ],
+  "Portsmouth": [
+   1355,
+   "Portsmouth"
+  ],
+  "Preston North End": [
+   59,
+   "Preston"
+  ],
+  "Queens Park Rangers": [
+   72,
+   "QPR"
+  ],
+  "RB Leipzig": [
+   173,
+   "RB Leipzig"
+  ],
+  "RC Celta Fortuna": [
+   9571,
+   "Celta de Vigo II"
+  ],
+  "RC Lens": [
+   116,
+   "Lens"
+  ],
+  "RC Strasbourg Alsace": [
+   95,
+   "Strasbourg"
+  ],
+  "RCD Espanyol Barcelona": [
+   540,
+   "Espanyol"
+  ],
+  "Racing Santander": [
+   4665,
+   "Racing Santander"
+  ],
+  "Rayo Vallecano": [
+   728,
+   "Rayo Vallecano"
+  ],
+  "Real Betis Balompié": [
+   543,
+   "Real Betis"
+  ],
+  "Real Madrid": [
+   541,
+   "Real Madrid"
+  ],
+  "Real Oviedo": [
+   718,
+   "Oviedo"
+  ],
+  "Real Sociedad": [
+   548,
+   "Real Sociedad"
+  ],
+  "Real Sociedad II": [
+   9585,
+   "Real Sociedad II"
+  ],
+  "Real Valladolid": [
+   720,
+   "Valladolid"
+  ],
+  "SC Freiburg": [
+   160,
+   "SC Freiburg"
+  ],
+  "SC Paderborn 07": [
+   185,
+   "SC Paderborn 07"
+  ],
+  "SS Lazio": [
+   487,
+   "Lazio"
+  ],
+  "SSC Napoli": [
+   492,
+   "Napoli"
+  ],
+  "SV 07 Elversberg": [
+   1660,
+   "SV Elversberg"
+  ],
+  "SV Werder Bremen": [
+   162,
+   "Werder Bremen"
+  ],
+  "Sevilla FC": [
+   536,
+   "Sevilla"
+  ],
+  "Sheffield United": [
+   62,
+   "Sheffield Utd"
+  ],
+  "Southampton": [
+   41,
+   "Southampton"
+  ],
+  "Sporting Gijón": [
+   731,
+   "Sporting Gijon"
+  ],
+  "Stade Brestois 29": [
+   106,
+   "Stade Brestois 29"
+  ],
+  "Stade Rennais FC": [
+   94,
+   "Rennes"
+  ],
+  "Stoke City": [
+   75,
+   "Stoke City"
+  ],
+  "Sunderland": [
+   746,
+   "Sunderland"
+  ],
+  "Swansea City": [
+   76,
+   "Swansea"
+  ],
+  "TSG 1899 Hoffenheim": [
+   167,
+   "1899 Hoffenheim"
+  ],
+  "Tenerife": [
+   719,
+   "Tenerife"
+  ],
+  "Torino FC": [
+   503,
+   "Torino"
+  ],
+  "Tottenham Hotspur": [
+   47,
+   "Tottenham"
+  ],
+  "US Lecce": [
+   867,
+   "Lecce"
+  ],
+  "US Sassuolo": [
+   488,
+   "Sassuolo"
+  ],
+  "Udinese Calcio": [
+   494,
+   "Udinese"
+  ],
+  "Valencia CF": [
+   532,
+   "Valencia"
+  ],
+  "Venezia FC": [
+   517,
+   "Venezia"
+  ],
+  "VfB Stuttgart": [
+   172,
+   "VfB Stuttgart"
+  ],
+  "Villarreal CF": [
+   533,
+   "Villarreal"
+  ],
+  "Watford": [
+   38,
+   "Watford"
+  ],
+  "West Bromwich Albion": [
+   60,
+   "West Brom"
+  ],
+  "West Ham United": [
+   48,
+   "West Ham"
+  ],
+  "Wolverhampton Wanderers": [
+   39,
+   "Wolves"
+  ],
+  "Wrexham": [
+   1837,
+   "Wrexham"
+  ]
+ }
+}
