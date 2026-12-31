@@ -41,12 +41,22 @@ Base: public main `053a519be60e89b77a1d9a4bcc71a01b00ee7e67` (December 30, 2026)
      Mimbang loans as `loan`. 81 have no incoming row; spot-checked 10 of those (Arroyave, D. Garcia,
      Lujan, Yusuf, Igor Jesus, Pereyra, Jura, Kapor, Pasalic, Fory): all signed outright or homegrown.
      The other 71 were not checked individually.
-   - NEXT: new browser season on the 1,599-row draft (temporary copy, nothing activated).
+   - DONE: browser run on the 1,599-row draft (headless Chromium, temporary copy, nothing activated).
+     Arsenal full season, rollover, summer, reload: no page errors or 404s, season-end freeze 4.6s,
+     summer steps about 2s. MLS squads 17-28 in January (releasable 306/651), 20-28 in summer
+     (377/701). One keeper only in January: D.C. United, LAFC, Moreirense. CPU clubs: 241 moves,
+     4 into the new leagues, 0 from them (known limit). Old careers from main (Bournemouth, Real
+     Madrid, mid-match) open with identical save bytes; expansion save reload and export/import
+     identical; main and the plain branch refuse it safely. At 390px no sideways scroll on calendar,
+     table, World, transfers; a Eredivisie signing and the 2027/28 opener work. The Compare button is
+     still cut off on the profile there because this branch lacks main's fix (2f6e027).
+   - Not tested: Safari/Firefox, real phone, long multi-season career, built Pages artifact.
+   - NEXT: owner decides whether computer clubs must buy from the new leagues before launch; merge
+     main into this branch (brings the Compare fix) before any release.
    - Changed: `a5-mls-recheck-decision.json` (new), `apply-a5-mls-additions.cjs`,
      `verify-a5-mls-additions.cjs`, `verify-a5-admission.cjs`, `build-a5-candidate.sh`, MLS
      ratings/finance/candidate files.
    - Checks: full draft rebuild; all A3/A4/A5 verifiers, league-expansion A1 and live-squads pass.
-     No new browser season on the 1,599 draft.
    - Known issue: Owen Presthus is filed under Nashville but is on Columbus's 2027 list.
 
 0k. **Phone Compare-button fix is LIVE** (main `2f6e027`, owner approved 2026-12-31). Checked on
