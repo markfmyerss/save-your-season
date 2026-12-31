@@ -1,6 +1,6 @@
 # Save Your Season — league expansion handoff
 
-## Expansion player-card branding — 2026-12-31 (unpublished)
+## Expansion player-card branding — 2026-12-31 (published and live verified)
 
 Owner requested matching club player-card branding for all 66 new recruitment clubs.
 Added original home-colour CSS motifs and verified A2 crest IDs/fallback abbreviations
@@ -15,8 +15,11 @@ the pre-expansion save baseline is pinned now that main has the expansion.
 The actual Pages build, seven-league legacy save comparisons, all 66 browser card
 patterns and fallback crest checks, desktop/mobile smoke and save reload passed.
 External crest requests are blocked in CI; their source IDs and fallback tiles are
-verified, not remote image availability. Next: obtain the owner’s explicit approval
-before publishing this separate branding change to main.
+verified, not remote image availability.
+**Owner approved publication**; merged to main at 6a7792e83511f4074f8705585cf3934fcfc6f78b.
+Pages deployment run 53027162726 completed successfully. Live Chromium checked
+new script versions, player-card colours/patterns and successfully loaded crest
+images for Ajax, LAFC and Académico de Viseu. No further publication needed.
 
 ## CODEX RELEASE CANDIDATE — 2026-12-31 (supersedes older inactive status)
 
