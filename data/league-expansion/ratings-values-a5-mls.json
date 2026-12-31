@@ -50,7 +50,9 @@
     "a5Additions.followup": "730b1975e55b72b67a7d88c32362780e535bcee832dff65c407924c7210ad63f",
     "a5Additions.keepers": "37b5cd31b95eeeeb10a815a80c29cbf75ecf38f51c172f2b3c7452cd83ce6d97",
     "a5Additions.outfield": "231c2f22b43e7dbffafb55859ab76adb1e6450d4c623c0d41a7a0ce33b7ada48",
-    "a5Additions.cohort": "f0bc1553b21d9e40e5826f35dad3533adae3bb5f55c4f62cce5bab8265023bb3"
+    "a5Additions.cohort": "f0bc1553b21d9e40e5826f35dad3533adae3bb5f55c4f62cce5bab8265023bb3",
+    "a5Additions.review": "4d8a428a049786978262e87ccc464d7a1225ca7002975d542429a039c4a0f68b",
+    "a5Additions.returns": "de68e4d7704445b73ad5afbb8f6990fcb779d3a676eaa14f9a300f30b9f1f306"
   },
   "assumptions": {
     "valuation": "game estimate, not live quotes or transfer fees; ownership and contracts unchanged",
@@ -186299,6 +186301,156 @@
       "mlsRoster": {
         "observedRosterCategory": "Supplemental Slots 21-24",
         "observedDesignations": []
+      }
+    },
+    {
+      "personKey": "exp:tm:1013475",
+      "candidateId": "mls-opta:539969",
+      "name": "Stanislav Lapkes",
+      "birthDate": "2006-03-03",
+      "tmId": "1013475",
+      "leagueId": "mls",
+      "club": "Columbus Crew",
+      "position": "GK",
+      "role": "GK",
+      "existingKey": null,
+      "sourceIdentityState": "exact-source-identity",
+      "age": 20,
+      "overall": 63,
+      "overallConfidence": "editorial-review-required",
+      "potential": 71,
+      "valuation": {
+        "eur": 250000,
+        "lowEur": 175000,
+        "highEur": 500000,
+        "confidence": "model-only-review-required",
+        "asOf": "2026-12-30",
+        "datedAnchorWeight": 0,
+        "datedValueAgeMonths": null,
+        "baselineModelMedianEur": 425000,
+        "modelMedianEur": 250000,
+        "marketFactor": 0.69,
+        "comparatorCount": 45,
+        "comparatorKeys": [
+          "burgos:marcmonedero",
+          "cadiz:rubendominguez",
+          "laspalmas:adrisuarez",
+          "norwichcity:calebansen",
+          "realsociedadii:theofolgado"
+        ],
+        "observedCurrentQuote": false,
+        "localMarketCalibration": 0.592,
+        "localCalibrationPeers": 55,
+        "localCalibrationKeys": [
+          "exp:tm:1006612",
+          "exp:tm:998664",
+          "exp:tm:1223311",
+          "exp:tm:1105464",
+          "exp:tm:1140229"
+        ]
+      },
+      "evidence": {
+        "old": null,
+        "a5Addition": true
+      },
+      "loan": null,
+      "ownershipState": "registration-corroborated-rights-unverified",
+      "rightsClub": null,
+      "contract": {
+        "status": "unverified",
+        "expiryExact": null,
+        "expiryMonth": null,
+        "announcedTerm": null
+      },
+      "recruit": false,
+      "marketHoldReasons": [
+        "not-activated",
+        "contract-not-established"
+      ],
+      "reviewFlags": [],
+      "clubAnnouncement": {
+        "source": "https://www.columbuscrew.com/news/columbus-crew-announce-end-of-2026-roster-decisions",
+        "checkedOn": "2026-12-31"
+      },
+      "mlsRoster": {
+        "observedRosterCategory": "Supplemental Slots 25-28",
+        "observedDesignations": []
+      }
+    },
+    {
+      "personKey": "exp:tm:1001936",
+      "candidateId": "mls-opta:501668",
+      "name": "Paul Walters",
+      "birthDate": "2004-04-11",
+      "tmId": "1001936",
+      "leagueId": "mls",
+      "club": "FC Cincinnati",
+      "position": "GK",
+      "role": "GK",
+      "existingKey": null,
+      "sourceIdentityState": "exact-source-identity",
+      "age": 22,
+      "overall": 67,
+      "overallConfidence": "editorial-review-required",
+      "potential": 73,
+      "valuation": {
+        "eur": 500000,
+        "lowEur": 325000,
+        "highEur": 700000,
+        "confidence": "model-only-review-required",
+        "asOf": "2026-12-30",
+        "datedAnchorWeight": 0,
+        "datedValueAgeMonths": null,
+        "baselineModelMedianEur": 700000,
+        "modelMedianEur": 500000,
+        "marketFactor": 0.69,
+        "comparatorCount": 45,
+        "comparatorKeys": [
+          "millwall:filipmarschall",
+          "almeria:jesuslopez",
+          "cardiffcity:matthewturner",
+          "charltonathletic:tiernanbrooks",
+          "leganes:alejandrogonzalezgorrin"
+        ],
+        "observedCurrentQuote": false,
+        "localMarketCalibration": 0.832,
+        "localCalibrationPeers": 55,
+        "localCalibrationKeys": [
+          "exp:tm:661126",
+          "exp:tm:802143",
+          "exp:tm:504143",
+          "exp:tm:978562",
+          "exp:tm:1002223"
+        ]
+      },
+      "evidence": {
+        "old": null,
+        "a5Addition": true
+      },
+      "loan": null,
+      "ownershipState": "registration-corroborated-rights-unverified",
+      "rightsClub": null,
+      "contract": {
+        "status": "unverified",
+        "expiryExact": null,
+        "expiryMonth": null,
+        "announcedTerm": null
+      },
+      "recruit": false,
+      "marketHoldReasons": [
+        "not-activated",
+        "contract-not-established"
+      ],
+      "reviewFlags": [],
+      "clubAnnouncement": {
+        "source": "https://www.fccincinnati.com/news/fc-cincinnati-announce-roster-decisions-ahead-of-the-2027-mls-sprint-season",
+        "checkedOn": "2026-12-31"
+      },
+      "mlsRoster": {
+        "observedRosterCategory": "Supplemental Slots 21-24",
+        "observedDesignations": [
+          "Loaned Out"
+        ]
       }
     }
   ]

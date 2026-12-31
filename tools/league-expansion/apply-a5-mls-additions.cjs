@@ -1,15 +1,20 @@
 #!/usr/bin/env node
 'use strict';
-// Append the 126 MLS players the owner approved for the inactive draft on
+// Append the 126 MLS players and two loan-return goalkeepers the owner approved for the inactive draft on
 // 2026-12-31 (A5-MLS-ADDITIONS-PROPOSAL.md). Earlier rows are untouched.
 // Usage: apply-a5-mls-additions.cjs [ratings-output.json]
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),assert=require('node:assert/strict');
 const DIR=path.resolve(__dirname,'../../data/league-expansion');
-const names={base:'ratings-values-a5-terms.json',depth:'mls-depth-approved-a5.json',position:'mls-depth-position-approved-a5.json',followup:'mls-depth-followup-approved-a5.json',keepers:'mls-depth-goalkeeper-rights-a5.json',outfield:'mls-depth-outfield-rights-a5.json',cohort:'mls-a2c.json'};
+const names={base:'ratings-values-a5-terms.json',depth:'mls-depth-approved-a5.json',position:'mls-depth-position-approved-a5.json',followup:'mls-depth-followup-approved-a5.json',keepers:'mls-depth-goalkeeper-rights-a5.json',outfield:'mls-depth-outfield-rights-a5.json',cohort:'mls-a2c.json',review:'mls-depth-review-a5.json'};
 const raw=Object.fromEntries(Object.entries(names).map(([k,f])=>[k,fs.readFileSync(path.join(DIR,f))]));
+raw.returns=fs.readFileSync(path.join(__dirname,'a5-mls-loan-return-decision.json'));
 const data=Object.fromEntries(Object.entries(raw).map(([k,b])=>[k,JSON.parse(b)]));
-const approved=['depth','position','followup'].flatMap(k=>data[k].rows);assert.equal(approved.length,126);
-const sources=new Map([...data.keepers.rows.map(r=>[r.personKey,r.publicEvidence.rosterSource]),...data.outfield.rows.map(r=>[r.personKey,r.source])]);
+// The two loan-return keepers keep their reviewed proposal; the decision must match it exactly.
+const listed=o=>Array.isArray(o)?o.flatMap(listed):o&&typeof o==='object'?[o,...Object.values(o).flatMap(listed)]:[];
+const returns=data.returns.approved.map(c=>{const p=listed(data.review).find(r=>r.personKey===c.personKey&&r.proposedValue);
+ assert(p,c.name);assert.deepEqual([p.name,p.club,p.overall,p.proposedPotential,p.proposedValue.eur],[c.name,c.club,c.overall,c.potential,c.valueEur]);return p;});
+const approved=[...['depth','position','followup'].flatMap(k=>data[k].rows),...returns];assert.equal(approved.length,128);
+const sources=new Map([...data.keepers.rows.map(r=>[r.personKey,r.publicEvidence.rosterSource]),...data.outfield.rows.map(r=>[r.personKey,r.source]),...data.returns.approved.map(r=>[r.personKey,r.source])]);
 const cohort=new Map(data.cohort.players.map(p=>[p.candidateId,p]));
 const have=new Set(data.base.players.flatMap(p=>[p.personKey,p.tmId&&'tm:'+p.tmId,p.name+'|'+p.birthDate]).filter(Boolean));
 const added=approved.map(a=>{
