@@ -499,6 +499,134 @@
      "status": "option-exercised"
     }
    ]
+  },
+  {
+   "club": "Nashville SC",
+   "source": "https://www.nashvillesc.com/news/nashville-soccer-club-announces-2027-roster-decisions",
+   "sourceDate": "2026-12-02",
+   "players": [
+    {
+     "name": "Thomas Williams",
+     "status": "option-exercised"
+    },
+    {
+     "name": "Famara Camara",
+     "status": "current-roster-list-only"
+    }
+   ]
+  },
+  {
+   "club": "Colorado Rapids",
+   "source": "https://www.coloradorapids.com/news/colorado-rapids-announce-2026-year-end-roster-updates",
+   "sourceDate": "2026-11-25",
+   "players": [
+    {
+     "name": "Ibrahim Sadiq",
+     "status": "named-under-contract-2027"
+    },
+    {
+     "name": "Donavan Phillip",
+     "status": "named-under-contract-2027"
+    }
+   ]
+  },
+  {
+   "club": "D.C. United",
+   "source": "https://www.dcunited.com/news/d-c-united-announces-roster-decisions-ahead-of-the-2027-mls-sprint-season",
+   "sourceDate": "2026-11-24",
+   "players": [
+    {
+     "name": "Gavin Turner",
+     "status": "named-under-contract-2027"
+    }
+   ]
+  },
+  {
+   "club": "LA Galaxy",
+   "source": "https://www.lagalaxy.com/news/la-galaxy-announce-2026-roster-decisions",
+   "sourceDate": "2026-11-20",
+   "players": [
+    {
+     "name": "Erik Thommy",
+     "status": "current-roster-list-only"
+    },
+    {
+     "name": "Riley Dalgado",
+     "status": "current-roster-list-only"
+    }
+   ]
+  },
+  {
+   "club": "Minnesota United FC",
+   "source": "https://www.mnufc.com/news/minnesota-united-announces-2026-end-of-season-roster-decisions",
+   "sourceDate": "2026-11-19",
+   "players": [
+    {
+     "name": "Joaquín Pereyra",
+     "status": "named-under-contract-2027"
+    },
+    {
+     "name": "Carlos Harvey",
+     "status": "named-under-contract-2027"
+    }
+   ]
+  },
+  {
+   "club": "San Diego FC",
+   "source": "https://www.sandiegofc.com/news/san-diego-fc-announces-roster-decisions-to-conclude-2026-season",
+   "sourceDate": "2026-11-20",
+   "players": [
+    {
+     "name": "Alejandro Alvarado Jr.",
+     "status": "option-exercised"
+    },
+    {
+     "name": "Manu Duah",
+     "status": "named-on-2027-roster"
+    }
+   ]
+  },
+  {
+   "club": "Houston Dynamo FC",
+   "source": "https://www.houstondynamofc.com/news/houston-dynamo-fc-announce-roster-decisions-following-the-2026-season",
+   "sourceDate": "2026-12-07",
+   "players": [
+    {
+     "name": "Gilberto Rivera",
+     "status": "named-under-contract-2027"
+    },
+    {
+     "name": "Matthew Arana",
+     "status": "named-under-contract-2027"
+    }
+   ]
+  },
+  {
+   "club": "Philadelphia Union",
+   "source": "https://www.philadelphiaunion.com/news/philadelphia-union-announce-2027-roster-decisions",
+   "sourceDate": "2026-12-08",
+   "players": [
+    {
+     "name": "Sal Olivas",
+     "status": "named-on-2027-roster"
+    }
+   ]
+  },
+  {
+   "club": "Toronto FC",
+   "source": "https://www.torontofc.ca/news/toronto-fc-announce-roster-decisions-ahead-of-2027",
+   "sourceDate": null,
+   "players": [
+    {
+     "name": "Stefan Kapor",
+     "status": "named-under-contract-2027"
+    },
+    {
+     "name": "Richard Chukwu",
+     "status": "named-under-contract-2027"
+    }
+   ]
   }
- ]
+ ],
+ "verificationRule": "Owner decision 2026-12-31: an official club announcement is sufficient verification. 2027 league registration is not required before the season."
 }

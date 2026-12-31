@@ -7,7 +7,7 @@ try{
  const f=path.join(tmp,'out.json');execFileSync(process.execPath,[path.join(__dirname,'build-a5-mls-outfield-rights.cjs'),f],{stdio:'ignore'});assert.deepEqual(fs.readFileSync(f),fs.readFileSync(file));
  assert.equal(out.active,false);assert.equal(out.releaseApproved,false);assert.equal(out.rows.length+out.pending.length,103);
  assert.equal(new Set([...out.rows,...out.pending].map(r=>r.personKey)).size,103);
- assert.deepEqual([out.summary.reviewed,out.summary.pending,out.summary.newlyAdmitted],[87,16,0]);
+ assert.deepEqual([out.summary.reviewed,out.summary.pending,out.summary.newlyAdmitted],[103,0,0]);
  for(const r of out.rows)assert.deepEqual([r.currentRegistrationVerified,r.rightsClub,r.contractExpiry,r.recruit,r.releaseApproved],[false,null,null,false,false]);
- console.log('PASS A5 outfield retention: 87 of 103 reviewed, 16 pending, no loan conflict, nobody admitted, byte replay.');
+ console.log('PASS A5 outfield retention: all 103 reviewed, no loan conflict, nobody admitted, byte replay.');
 }finally{fs.rmSync(tmp,{recursive:true,force:true});}

@@ -20,5 +20,5 @@ for(const c of evidence.clubs){
 const rows=[...reviewed.values()],pending=approved.filter(r=>!reviewed.has(r.personKey)).map(r=>({personKey:r.personKey,name:r.name,club:r.club,source:r.retentionSource??r.source}));
 const count=s=>rows.filter(r=>r.publicStatus===s).length;
 const summary={approvedOutfield:103,reviewed:rows.length,pending:pending.length,namedUnderContract:count(allowed[0]),optionExercised:count(allowed[1]),named2027Roster:count(allowed[2]),currentRosterListOnly:count(allowed[3]),loanConflicts:0,actualSprintRegistrationVerified:0,newlyAdmitted:0};
-const out={schema:1,active:false,releaseApproved:false,asOf:evidence.reviewedOn,status:'OUTFIELD-RETENTION-RESEARCH-PARTIAL-NOT-ADMITTED',scope:evidence.scope,inputs:Object.fromEntries(files.map(f=>[path.basename(f),sha(f)])),summary,rows,pending};
+const out={schema:1,active:false,releaseApproved:false,asOf:evidence.reviewedOn,status:'OUTFIELD-RETENTION-REVIEWED-NOT-ADMITTED',scope:evidence.scope,inputs:Object.fromEntries(files.map(f=>[path.basename(f),sha(f)])),summary,rows,pending};
 fs.writeFileSync(process.argv[2]??d('mls-depth-outfield-rights-a5.json'),JSON.stringify(out,null,2)+'\n');console.log(summary);

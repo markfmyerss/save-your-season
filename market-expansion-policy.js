@@ -122,7 +122,7 @@ function prepareRelease(baseExternal,manifest){
        !row.name||!isoDate(row.birth)||!['GK','DEF','MID','FWD'].includes(row.position)||!Array.isArray(row.aliases)||
        !Number.isInteger(row.overall)||row.overall<1||row.overall>99||!Number.isInteger(x?.potential)||x.potential<row.overall||x.potential>99||
        !money(row.valueEur)||row.valueEur===0||x.leagueId!==id||x.releaseApproved!==true||
-       x.registrationVerified!==true||x.priceProposalPending!==false||typeof x.loanRestricted!=='boolean'||
+       !registered(x)||x.priceProposalPending!==false||typeof x.loanRestricted!=='boolean'||
        !money(x.weeklyGbpReference)||typeof row.recruit!=='boolean')fail('unapproved or invalid registration '+row.key);
     if(admissionStandard==='labeled-estimate'&&x.loanRestricted&&!loanClock(row))fail('loan without a reviewed return clock '+row.key);
     if(row.recruit&&!saleReady(row,admissionStandard))fail('unverified sale rights '+row.key);
@@ -161,11 +161,19 @@ function loanClock(row){
  return c&&isoDate(c.end)&&c.end>'2027-01-31'&&typeof c.estimated==='boolean'&&typeof c.ownerTracked==='boolean'&&
   typeof c.owner==='string'&&c.owner&&c.owner!==row.club?c:null;
 }
+// Owner rule (2026-12-31): an official club announcement verifies that a player
+// is at the club. League registration for a season that has not started is not
+// required. This settles neither sale rights, loan status nor contract dates.
+function registered(x){
+ if(x?.registrationVerified===true)return true;
+ const a=x?.clubAnnouncement;
+ return typeof a?.source==='string'&&a.source.startsWith('https://')&&isoDate(a.checkedOn);
+}
 function saleReady(row,standard='verified-only'){
  const x=row?.expansion;
- if(standard==='labeled-estimate')return Boolean(x?.releaseApproved===true&&x.registrationVerified===true&&
+ if(standard==='labeled-estimate')return Boolean(x?.releaseApproved===true&&registered(x)&&
   x.loanRestricted===false&&x.activeLoan!==true&&(x.rightsClub==null||x.rightsClub===row.club));
- return Boolean(x?.releaseApproved===true&&x.registrationVerified===true&&x.currentRightsVerified===true&&
+ return Boolean(x?.releaseApproved===true&&registered(x)&&x.currentRightsVerified===true&&
   x.currentContractVerified===true&&x.activeLoan===false&&x.loanRestricted===false&&x.rightsClub===row.club&&
   x.offseasonAndPriorityRightsResolved===true);
 }
