@@ -1,6 +1,6 @@
 # Save Your Season — league expansion handoff
 
-## Cavan Sullivan position correction — 2026-12-31 (approved for publication)
+## Cavan Sullivan position correction — 2026-12-31 (published and verified)
 
 Owner specified primary RM/RW and secondary LM/LW, not AM. Added an exact-key
 position review (exp:tm:1009732, Philadelphia Union) in the new immutable
@@ -12,7 +12,10 @@ review through the catalogue identity. Rating 77, potential 89, €25m and all o
 release data are unchanged. Tests cover new and prior profiles, position fit,
 search, signing provenance, save/reload and full release browser acceptance.
 **CI passed:** run 53036061853 at d6f2d9db252c54a170116b5576150bdbd5afbd6f. Browser profile verifies both role pairs; all release, built artifact, currency and previous-save checks passed.
-Owner explicitly approved publication; verify Pages deployment and live assets.
+Owner explicitly approved publication. Main commit 59c360b048d0079d18f0573482a19da2f94cd321;
+Pages deployment run 53036449783 succeeded. All five modified runtime/HTML files
+served from saveyourseason.com matched the tested release bytes. Browser profile
+acceptance passed on the built artifact; a separate live browser rerun was not performed.
 
 ## Career display currency — 2026-12-31 (published and verified)
 
