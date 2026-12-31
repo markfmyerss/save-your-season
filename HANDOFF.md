@@ -22,6 +22,19 @@ Base: public main `053a519be60e89b77a1d9a4bcc71a01b00ee7e67` (December 30, 2026)
 - Commit and push after every finished piece and before long/risky work; do not wait for an approaching usage limit. Before each push inspect the staged file list and diff (including generated data) for passwords, API keys, credentials, private information or unintended artifacts. This repository is public. Never include raw archives, personal paths, private account details or credentials.
 - Update **HANDOFF.md** with every push: finished, partially done, exact next step, changed files, checks run/results, known issues. Clearly label **UNFINISHED/BROKEN** at the top if pushing incomplete or broken work. Verify the remote branch head after pushing. Preserve the existing public-main maintenance/approval boundaries in AGENTS.md.
 
+## A5 part 5 — January transfer source test (Claude, 2026-12-30)
+
+**No runtime or live-site change. Source not yet adopted; owner decides after seeing the results.**
+
+- **Why:** the Transfermarkt archive's page says its pipeline is paused since mid-July 2026. ESPN's `transactions` endpoint is empty after September 2025 for all ten leagues. ESPN rosters still work.
+- **Test:** `probe-api-football.mjs` with `.github/workflows/probe-api-football.yml` (runs only when those files change on this branch; read-only; the repo secret `API_FOOTBALL_KEY` is never printed). It used 9 of 100 free daily requests.
+- **Works on the free plan:** `/transfers?team=ID` returned moves into September 2026 for Man City 50, Chelsea 49, Sporting 228, Ajax 194, Inter Miami 9568 and Barcelona 529. `/teams?season=2026` is refused (free seasons are 2022–2024), so team IDs must be mapped another way.
+- **Accuracy:** all 20 permanent or free first-team summer arrivals at City and Chelsea in the Premier League feed were present with the same origin.
+- **Handle in any importer:** the same move often appears twice one day or more apart; names are abbreviated and carry no birth date; fees are almost always absent.
+- **Unproven:** speed. The newest record per club was refreshed on 28 or 21 December (both Mondays), so refreshes may be weekly.
+
+**Exact next step:** owner go-ahead, then build the importer on this branch: ESPN roster change finds the club, API-Football supplies date and type, both rosters confirm registration, everything else stays held for review. Any live-site change is separate and needs explicit approval.
+
 ## A5 part 4 — loan return clock implemented (Claude, 2026-12-30)
 
 **Owner decision (chat, 2026-12-30):** build the loan fix with the proposed dates. 18 loans end 30 June 2027; Turner and Moreno end 31 December 2027. 14 of the June dates have no published term and stay labelled as estimates. Terms and sources: `tools/league-expansion/a5-loan-terms.json`. Not a release approval.
