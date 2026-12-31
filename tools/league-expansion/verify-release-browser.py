@@ -35,7 +35,7 @@ with sync_playwright() as pw:
   p.wait_for_function("async()=>{try{return typeof careerId!=='undefined' && !!(await getCareerRecord(careerId))}catch{return false}}")
   return p.url
  def snapshot():
-  return p.evaluate("""async()=>{const rec=await getCareerRecord(careerId);return {raw:rec.raw,version:p2OpeningVersion,league:careerLeagueId,market:careerMarketLeagueCatalog.clubs().length,rows:marketPlayers.length,managed:managedClub,world:worldActiveLeagues.length}}""")
+  return p.evaluate("""async()=>{const rec=await getCareerRecord(careerId);return {raw:rec.raw,version:p2OpeningVersion,league:careerLeagueId,market:typeof careerMarketLeagueCatalog==="undefined"?0:careerMarketLeagueCatalog.clubs().length,rows:marketPlayers.length,expanded:marketPlayers.some(p=>["Liga Portugal","Eredivisie","MLS"].includes(p.league)),managed:managedClub,world:worldActiveLeagues.length}}""")
  oldurl=start('main-baseline','Bournemouth')
  old=snapshot()
  print('main existing:', {k:v for k,v in old.items() if k!='raw'},flush=True)
@@ -44,12 +44,12 @@ with sync_playwright() as pw:
  p.wait_for_timeout(1400)
  oldloaded=snapshot()
  assert old['raw']==oldloaded['raw'], 'existing save changed on load'
- assert old['version']==oldloaded['version'] and oldloaded['market']==0
+ assert old['version']==oldloaded['version'] and oldloaded['market']==0 and not old['expanded'] and not oldloaded['expanded']
  print('main save loaded byte-identically',flush=True)
  newurl=start('save-your-season','Arsenal')
  fresh=snapshot()
  print('expanded new career:',{k:v for k,v in fresh.items() if k!='raw'},flush=True)
- assert fresh['version']=='p2-market-expansion-v1' and fresh['market']==66 and fresh['world']==7
+ assert fresh['version']=='p2-market-expansion-v1' and fresh['market']==66 and fresh['world']==7 and fresh['expanded']
  # market filter is real rendered DOM; observe all three recruitment leagues.
  p.evaluate("location.hash='#transfers'")
  p.wait_for_function("document.querySelectorAll('#market-league option').length>7")

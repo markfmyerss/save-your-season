@@ -19,9 +19,12 @@ evidence rather than being declared league-registered. Offline draft files remai
   new career and prior-main v7 save state comparisons passed (VM); phase3 date, window,
   deadline, presets, compare/planner tests passed with a fixed pre-window date. The root
   match, transfer, save and phase3/34-season suites and expansion data verifiers passed.
-  The long pathways rerun was still running when this checkpoint was prepared.
-- **Pending:** run/inspect the branch-only acceptance workflow (actual Jekyll artifact
-  exclusion and Chromium browser check). Local Chromium executable and Jekyll were
+  The long pathways run also passed (one season of CPU moves).
+- **Pending:** rerun/inspect branch-only browser acceptance. The first CI run
+  (53023937303) passed all seven release/old-save comparisons, actual Jekyll build and
+  built artifact exclusion. Browser harness failed on baseline because the pre-expansion
+  main has no careerMarketLeagueCatalog variable; this is corrected by detecting the
+  absent registry and separately asserting old market leagues remain absent. Local Chromium executable and Jekyll were
   missing, so local browser/build acceptance was not performed. Do not describe CI
   as passed until verified. See `tools/league-expansion/verify-release-browser.py`.
 - Exact next step: verify this remote branch checkpoint, inspect CI result, fix any failure
