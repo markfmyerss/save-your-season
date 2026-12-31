@@ -2,7 +2,7 @@
 
 **Status: A1–A4C complete as an inactive, tested draft. A5 is in progress (signing standard done; 77 rating corrections approved and applied to a new inactive draft; loan return clock approved and implemented, inactive; first live registration audit clean). A6 not started. Do not merge into main or activate any new league/cohort without the owner's explicit approval.** No known broken checks in this checkpoint; the expansion is intentionally incomplete as a feature.
 
-Base: public main `053a519be60e89b77a1d9a4bcc71a01b00ee7e67` (December 30, 2026). Includes Claude's `d8ca62f` test repairs and the two subsequent documentation commits. The first shared branch commit consolidates the previous local A1–A3 checkpoints onto that actual Git history. Only this branch is being handed off; the public site is unchanged.
+Base: public main `053a519be60e89b77a1d9a4bcc71a01b00ee7e67` (December 30, 2026). Includes Claude's `d8ca62f` test repairs and the two subsequent documentation commits. The first shared branch commit consolidates the previous local A1–A3 checkpoints onto that actual Git history. Only this branch is being handed off. No expansion work is on the public site; separately, main has the January sync changes `9c6bbd5` and `e55e5df` (see A5 part 6).
 
 ## Required collaboration workflow (owner instructions)
 
@@ -22,6 +22,19 @@ Base: public main `053a519be60e89b77a1d9a4bcc71a01b00ee7e67` (December 30, 2026)
 - Commit and push after every finished piece and before long/risky work; do not wait for an approaching usage limit. Before each push inspect the staged file list and diff (including generated data) for passwords, API keys, credentials, private information or unintended artifacts. This repository is public. Never include raw archives, personal paths, private account details or credentials.
 - Update **HANDOFF.md** with every push: finished, partially done, exact next step, changed files, checks run/results, known issues. Clearly label **UNFINISHED/BROKEN** at the top if pushing incomplete or broken work. Verify the remote branch head after pushing. Preserve the existing public-main maintenance/approval boundaries in AGENTS.md.
 
+## START HERE — current next step (2026-12-30, Claude to Codex)
+
+Clean stop: nothing is half-finished or broken. This section replaces every older "next step" below.
+
+1. **Next: January transfers for the three new cohorts, on this branch only.** Not started. The expansion profile still has `liveSquads:false`. Cover moves within the new leagues and between them and the current seven, with the same proof rules as `refresh-live-squads.mjs` and `transfer-source.mjs`. Pin events to the profile version so existing careers never receive them.
+   - The live sync may already use 88 of 100 free API-Football requests a day (reset 00:00 UTC), so the plan discussed is to query new-league clubs only when their ESPN roster changes. The owner has not chosen a design.
+   - Confirm San Diego FC's provider ID (25484) before use.
+2. **Then the rest of A5:** MLS 2027 registration, budget and roster rules; unverified rights and contracts; CPU clubs buy nobody from the new leagues; first browser test of an expansion career, including the slow season-end step; final release version of the data.
+3. **Waiting on the owner:** nine price proposals, eight held ratings, and the review items Marc Domenech and Hugo López.
+4. **Live site:** the first real January runs on main start at the 00:11 UTC run on 1 January 2027. Check that they pass and look at what is held. Extra manual runs can use up to 22 requests each.
+
+A6 has not started. No merge to main, activation or publication without the owner's explicit approval.
+
 ## A5 part 6 — January sync with a second source (Claude, 2026-12-30)
 
 **Update 2026-12-30: live on main.** `9c6bbd5` added the reserve-team fix and source code (142 clubs only, no expansion files); `e55e5df` switched API-Football ON after the owner reviewed the terms issue (they grant no publication licence) and accepted it for a free, little-used site. If API-Football objects, remove the two env lines from `refresh-live-squads.yml` and find another source. Revisit before adding ads, charging or significant growth. First real use is 1 January 2027; watch those runs.
@@ -34,7 +47,7 @@ Base: public main `053a519be60e89b77a1d9a4bcc71a01b00ee7e67` (December 30, 2026)
 - **Checks:** `verify-transfer-source.mjs` (invented January, real sync script), `verify-live-squads.cjs`, `verify-live-sync.mjs`, and a read-only GitHub dry run dated 1 January (142 rosters, 10 requests, 2 held, 0 confirmed). Edit `tools/league-expansion/january-dry-run.txt` to run it again.
 - **Limits:** every refresh date seen in the source was a Monday, so confirmations may lag by up to a week. Moves from tracked clubs to untracked clubs are not detected by this block. No real January deal has been through it yet.
 
-**Exact next step:** (1) watch the first January sync runs on main; (2) Phase A: event routing for the new cohorts, whose profile still has `liveSquads:false`; (3) the open items in part 4.
+**Next step at that time (superseded):** (1) watch the first January sync runs on main; (2) Phase A: event routing for the new cohorts, whose profile still has `liveSquads:false`; (3) the open items in part 4.
 
 ## A5 part 5 — January transfer source test (Claude, 2026-12-30)
 
@@ -47,7 +60,7 @@ Base: public main `053a519be60e89b77a1d9a4bcc71a01b00ee7e67` (December 30, 2026)
 - **Handle in any importer:** the same move often appears twice one day or more apart; names are abbreviated and carry no birth date; fees are almost always absent.
 - **Unproven:** speed. The newest record per club was refreshed on 28 or 21 December (both Mondays), so refreshes may be weekly.
 
-**Exact next step:** owner go-ahead, then build the importer on this branch: ESPN roster change finds the club, API-Football supplies date and type, both rosters confirm registration, everything else stays held for review. Any live-site change is separate and needs explicit approval.
+**Next step at that time (superseded):** owner go-ahead, then build the importer on this branch: ESPN roster change finds the club, API-Football supplies date and type, both rosters confirm registration, everything else stays held for review. Any live-site change is separate and needs explicit approval.
 
 ## A5 part 4 — loan return clock implemented (Claude, 2026-12-30)
 
@@ -62,7 +75,7 @@ Base: public main `053a519be60e89b77a1d9a4bcc71a01b00ee7e67` (December 30, 2026)
 - **Checks:** new `verify-a5-loans.cjs`; `--seasons` plays a real season, save, rollover, reload and on to January 2028 (about 9 minutes). All 20 returned once and reloading added none. `verify-league-expansion-a1 --baseline d8ca62f` (seven original careers), `verify-a5-draft`, `verify-a5-admission --season`, all A3/A4 verifiers, publication, live-squads, live-sync, transfer-replacement, recruitment, development, generation, fitness and archive checks passed. A normal Bournemouth career loaded, saved and reloaded in real Chrome with no page errors. No expansion career has been opened in a browser.
 - **Watch:** New England had one keeper in January 2028 after Turner left. The season-end step took about 25s for a published career and 30s for the rehearsal in this Node harness; expansion summer steps of up to six days took 18–39s. Not measured in a browser; check speed before release.
 
-**Exact next step:** (1) choose a working January transfer source (the archive is stale; see part 2), then build version-pinned event routing for the new cohorts; (2) CPU clubs still buy nobody from the new leagues; (3) eight held ratings and nine price proposals remain open for the owner; (4) first browser test of an expansion career.
+**Next step at that time (superseded):** (1) choose a working January transfer source (the archive is stale; see part 2), then build version-pinned event routing for the new cohorts; (2) CPU clubs still buy nobody from the new leagues; (3) eight held ratings and nine price proposals remain open for the owner; (4) first browser test of an expansion career.
 
 ## A5 part 3 — approved rating corrections applied to a new draft (Claude, 2026-12-30)
 
@@ -75,7 +88,7 @@ Base: public main `053a519be60e89b77a1d9a4bcc71a01b00ee7e67` (December 30, 2026)
 - Known residual: Viseu is still sixth in Liga Portugal by top-11 mean (74.91), above Vitória Guimarães (74.45). Cambuur is ninth (74.27) because three of its players were held.
 - **Checks:** new `verify-a5-draft`, plus `verify-a5-ratings`, `verify-a5-admission --season` (now uses the A5 candidate; 1,445 signable, squads 20–31 after summer), `verify-a4c-data`, `verify-a4c-runtime`, `verify-a4b`, `verify-a4a`, `verify-a3`, `verify-expansion-publication`, `verify-live-squads` all passed. No browser test; no runtime file changed. CPU buying from the new leagues is still 0 of 228 moves.
 
-**Exact next step:** (1) owner approval of `A5-LOAN-CLOCK.md`, then implement it; (2) choose a working January transfer source, then version-pinned event routing for the new cohorts; (3) the eight held ratings and nine price proposals remain open for the owner.
+**Next step at that time (superseded):** (1) owner approval of `A5-LOAN-CLOCK.md`, then implement it; (2) choose a working January transfer source, then version-pinned event routing for the new cohorts; (3) the eight held ratings and nine price proposals remain open for the owner.
 
 ## A5 part 2 — drafts prepared for owner review (rating part superseded by part 3) (Claude, 2026-12-30)
 
@@ -89,7 +102,7 @@ Base: public main `053a519be60e89b77a1d9a4bcc71a01b00ee7e67` (December 30, 2026)
 
 **Issue for the live game (January sync):** the transfer archive was last modified 2026-09-05 and has almost no moves dated after 1 July 2026. `refresh-live-squads.mjs` only auto-confirms moves dated in that archive, so unless it updates, January deals will not be confirmed automatically. The roster comparison still raises review candidates. Main was not changed.
 
-**Exact next step:** (1) get owner approval or edits on the rating list; then apply it as a new versioned draft, recompute dependent valuations, A4A finance and the A4C candidate, and never edit A3 in place; (2) get approval on the loan clock, then implement it; (3) version-pinned event routing for the new cohorts, after choosing a working January transfer source.
+**Next step at that time (superseded):** (1) get owner approval or edits on the rating list; then apply it as a new versioned draft, recompute dependent valuations, A4A finance and the A4C candidate, and never edit A3 in place; (2) get approval on the loan clock, then implement it; (3) version-pinned event routing for the new cohorts, after choosing a working January transfer source.
 
 **Checks:** new `verify-a5-ratings.cjs` (byte-identical replay, all 1,183 A3 price proxies and 1,407 model ratings reproduced) plus `verify-a5-admission`, `verify-a4c-data`, `verify-a4c-runtime`, `verify-a4b`, `verify-a4a`, `verify-a3`, `verify-a2d`, `verify-expansion-publication`, `verify-live-squads`, `verify-potential-model` and `verify-player-development` all passed. No browser test, because no runtime file changed.
 
@@ -113,7 +126,7 @@ Base: public main `053a519be60e89b77a1d9a4bcc71a01b00ee7e67` (December 30, 2026)
 3. **Rating outliers:** regular starters with no price evidence get the full exposure bonus with nothing to balance it. Académico de Viseu has the fifth-highest top-11 mean in Liga Portugal (76.2), above Vitória Guimarães (74.7), with Kahraman, Messeguem and Clóvis at 79. Also check Arouca (Barbero 79) and SC Cambuur. No rating changed.
 4. **Claude's shell cannot reach** `site.api.espn.com` or the Transfermarkt archive host, so A5 live-feed work must run in Codex or GitHub Actions.
 
-**Exact next step:** (a) draft corrections for item 3 for owner approval; (b) design the loan return clock in item 2; (c) Codex: current-registration audit and version-pinned live events, as in the A5 section below.
+**Next step at that time (superseded):** (a) draft corrections for item 3 for owner approval; (b) design the loan return clock in item 2; (c) Codex: current-registration audit and version-pinned live events, as in the A5 section below.
 
 ## Completed
 
@@ -145,7 +158,7 @@ No partial coding task remains in A4C. The expansion is not a released feature; 
 - Raw source snapshots and private checkpoint archives are deliberately not committed. The staged derived ledgers retain source links/hashes and are sufficient for A4. The offline verifier works from this checkout alone; an exact historical rebuild of A2/A3 requires the original captured source snapshots (A3 needs the three hashed standings files in its source manifest). Do not claim a refreshed source matches the historical digest unless verified.
 - Our A1–A4B tests below are offline/VM checks; Claude independently reported the A3 browser review through the owner. No new-league browser, full market-release, save-migration or production-deployment acceptance yet. The original A2D transfer-harness limitation was repaired upstream by Claude and passes now.
 
-## Exact next step — A5: live source verification and version-pinned events
+## Original A5 scope (partly done; see START HERE) — live source verification and version-pinned events
 
 Read `tools/league-expansion/A4C-INTEGRATION.md`, `A4B-MLS-POLICY.md`, `A4A-FINANCE.md`, `A3-RATINGS-VALUES.md` and existing `live-squad-model.js`, `refresh-live-squads.mjs`, `live-squad-reviewed.json`, source/hold ledgers and A1 integration contract. Validate date-specific registration/rights/contracts/options/loan (especially Echeverri, MLS tracker, free agents, trade mechanisms, missing official 2027 registration/budget/transition rules and MLS roster profiles), corroborate identity/registration and confirm applicable receiver windows. Preserve unknown dates and withhold unresolved groups/loans. Do not alter the public main branch's existing 7-league refresh process or rebase old careers. Define approved future new-version roster/finance compiler and append-only event prefix, separate old and candidate profile eligibility; pin live projection to the coherent opening date and restore stored prefix rather than refreshing old careers. A4C's candidate marker is **never** a playable save version. A future owner-approved release generates a separate immutable runtime asset (not from URLs in browser, and not the excluded draft), with exact canonical membership and calibrated finance; no approval can be inferred from the draft. Review the nine price corrections and remaining ratings/values/rights with the owner before admission; rebuild budget basis if changed. Specify legitimate modeled career-local MLS outbound authorisation/expiry and future years, never pretend a real-world hypothetical deal was authorised. MLS incoming and new-cohort loans remain held until the specific rules/terms/clock are verified and implemented.
 
@@ -181,7 +194,7 @@ All passed on the A1–A3 runtime/data tree based on main (unchanged by this han
 - **Half-done / release issues:** None of the 66 clubs is released. Owner's approval on nine price proposals, 12 wage-report conflicts, original 474 valuation holds, roster/loan/rights/contract gates, actual Pages artifact and post-release URL checks remain. No wallet, current salary, actual cash/payroll or MLS cap charge inferred. Need A4B policy; no part of A4B implementation begun.
 - **Checks passed:** both source evidence extractors reproduced byte-identically from raw sources, finance rebuild from repo inputs reproduced byte-identically. `node tools/league-expansion/verify-a4a.cjs`, `verify-expansion-publication.cjs`, `verify-a3.cjs`, `verify-a2d.cjs` (same tools dir); positive/negative synthetic site artifact test (not actual build); `node verify-transfer-replacement.mjs`, `verify-recruitment-strategy.mjs`, `verify-potential-model.mjs`, `verify-player-development.mjs`, `verify-career-fitness.mjs`, `verify-live-squads.cjs`, `verify-live-sync.mjs`, `tools/phase2/verify-positional-review.cjs`, `verify-league-expansion-a1.cjs --baseline <published d8ca62f checkout>` all seven original career starts and v7 roundtrip. No new failures. Independent browser review only at A3 as reported by owner; no actual Pages build or deployment from branch.
 - **Pre-push checks:** Git staged diff whitespace check and staged secret/private-information pattern scan (including new data and source URLs). No raw capture, credential, private contact or personal workspace path included. Public sporting salary reports and source URLs are deliberate modeled/evidence inputs.
-- **Exact next step:** A4B as detailed above; no main merge, no publication, no activation.
+- **Next step at that time (superseded):** A4B as detailed above; no main merge, no publication, no activation.
 
 ## Historical checkpoint — A4B completed (2026-12-30)
 
@@ -189,7 +202,7 @@ All passed on the A1–A3 runtime/data tree based on main (unchanged by this han
 - **Half-done / known issues:** A4C not begun. 2027 transition-specific MLS registration, cap, GAM, contract and roster rules unverified, linked public roster-profile PDF unavailable; retry at A5. 2026 salary and GAM are historical only. 530 MLS candidates remain inactive, as do Portugal and Eredivisie. Prior owner-requested valuation approvals (nine, including Sullivan), all rights/loan/cohort gates and actual Pages artifact/URL checks remain. No new browser test, live site build or deployment here.
 - **Checks passed:** raw public GAM extraction byte-identical; `node tools/league-expansion/verify-a4b.cjs` (including byte-identical offline rebuild, historical rules, 30 clubs/530 identities, 820 observations, synthetic directional trade/loan/free/rights/window/currency/finance gates); `verify-a4a.cjs`, `verify-a3.cjs`, `verify-a2d.cjs`, `verify-mls-a2c.cjs`, `verify-expansion-publication.cjs` in same tools directory; `node verify-transfer-replacement.mjs`, `verify-recruitment-strategy.mjs`, `verify-potential-model.mjs`, `verify-player-development.mjs`, `verify-live-squads.cjs`; `node verify-league-expansion-a1.cjs --baseline ../a1-baseline` (seven original careers, existing v7 roundtrip and published-baseline parity). Static publication exclusion passes; actual built Pages artifact check not run.
 - **Pre-push audit:** staged file list, whitespace and credential/private-information pattern scan, including all generated JSON, code, and documentation; only public sporting evidence and offline policy files intended. No raw HTML/PDF or credentials committed.
-- **Exact next step:** A4C above. No merge into main, no activation, no publication.
+- **Next step at that time (superseded):** A4C above. No merge into main, no activation, no publication.
 
 ## Historical A4C intermediate checkpoint — data compiler (integration subsequently completed) (2026-12-30)
 
@@ -197,7 +210,7 @@ All passed on the A1–A3 runtime/data tree based on main (unchanged by this han
 - **UNFINISHED:** A4C candidate-profile runtime integration; no new opening marker is accepted by the game yet. Complete the profile isolation, data/schema validation, version-scoped guards and currency, seller/receiver, loan/contract/recruitment/replacement/development integration, then run the full regression suite. Do not activate the candidate, rebase old careers or apply price proposals.
 - **Checks passed:** `node tools/league-expansion/verify-a4c-data.cjs` (66/1,465, 236 reused, 8 withheld, 20 loans, 9 non-applied proposals, unique merged keys/Transfermarkt IDs, deterministic byte-identical replay); `node tools/league-expansion/verify-expansion-publication.cjs` (static only). Prior A4B checks remain applicable because runtime is unchanged. Actual Pages artifact and live URL tests still due at A6.
 - **Pre-push:** staged diff whitespace and credential/private-information pattern scan; only public football data and code, no private artifacts, paths or secrets.
-- **Exact next step:** A4C runtime wiring and synthetic acceptance per the "Exact next step" section above. Keep original historical compiler inputs verifiable from their pinned Git objects when runtime files change.
+- **Next step at that time (superseded):** A4C runtime wiring and synthetic acceptance per the "Exact next step" section above. Keep original historical compiler inputs verifiable from their pinned Git objects when runtime files change.
 
 ## Implementation checkpoint — A4C completed (2026-12-30)
 
@@ -205,7 +218,7 @@ All passed on the A1–A3 runtime/data tree based on main (unchanged by this han
 - **Remaining:** no real release approval or actual MLS deal approvals; unknown 2027 rules, new-cohort loan clocks and MLS incoming/intra-MLS economics remain held. A5 must validate current sources and version-pinned event routing, define future career-local modeled MLS seller authorization, and compile the separately approved release asset. Nine pending price proposals still open, Cavan Sullivan included. All A3/A4 previous release blockers remain. Actual Pages artifact and URL checks now cover both staging directories; not performed. No browser test of new profile; synthetic VM tests only. Main and published site unchanged.
 - **Checks:** A4C data/runtime verifiers passed (fictional 48-club runtime, no real activation; original 66 club candidate held). A4A/B, A3/A2D/A2C, static publication boundary, seven-career baseline and v7 roundtrip, existing transfer replacement/recruitment, potential/development, fitness, live-squad/live-sync, forward/positional, Phase 3/4 and archive/qualification checks passed. Fixed three direct-script harnesses to load actual new common policy before catalogue, not to remove assertions. Historical A3/A4A manifests verified against pinned Git source where current runtime differs; A4A replay reproduced finance JSON byte-identically.
 - **Pre-push:** staged secret/private-info scan and diff whitespace check; no raw captures, personal contact details or secrets.
-- **Exact next step:** A5 as specified above. No merge or publication.
+- **Next step at that time (superseded):** A5 as specified above. No merge or publication.
 
 ## Safe stop — owner-requested handoff (2026-12-30)
 
