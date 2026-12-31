@@ -20,8 +20,10 @@ jobs:
           node-version: '22'
       - run: node verify-transfer-source.mjs
       - run: node refresh-live-squads.mjs
-        # The second transfer source stays off until the owner accepts its terms.
-        # To enable: pass secrets.API_FOOTBALL_KEY here as env API_FOOTBALL_KEY.
+        # Second transfer source, enabled by the owner 30 December 2026.
+        # Remove these env lines to switch it off.
+        env:
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
       - run: node verify-live-squads.cjs
       - uses: actions/upload-artifact@v4
         if: always()

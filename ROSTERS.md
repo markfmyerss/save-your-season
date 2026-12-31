@@ -215,7 +215,8 @@ The archive's own page says its updates have been paused since mid-July 2026, so
 it is not expected to supply January moves. An optional second source
 (API-Football, `transfer-source.mjs`, IDs in `api-football-clubs.json`) can
 supply the date and type of a move that both ESPN rosters already show. It runs
-only when `API_FOOTBALL_KEY` is passed to the workflow and is currently off.
+only when `API_FOOTBALL_KEY` is passed to the workflow (on since 30 December
+2026) and only from 1 January to 8 February 2027.
 Without it, roster changes are held for review. Loan returns, conflicting types
 and unclear names are always held. Test with `node verify-transfer-source.mjs`.
 
