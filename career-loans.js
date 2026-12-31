@@ -15,6 +15,7 @@ function loanConsent(player,source,target,opportunity,sourceOpportunity){
   return {interest,willing:interest>=.47&&roll<chance,reason:opportunity<.46?"The player wants more regular football.":sourceOpportunity>opportunity+.12?"The player prefers their current role.":"The player is considering the projected playing time and development opportunity.",version:2,expectedRole:loanRole(opportunity)};
 }
 function outgoingLoanTerms(player,ctx,fit,decision){
+  if(typeof expansionRouteAllowed==="function"&&!expansionRouteAllowed(player,managedClub,ctx.club,"loan"))return null;
   const weeklyGbp=Math.round(fit.wage),cap=Math.min(ctx.wageCap,ctx.wageRoom);
   const maxShare=Math.min(100,Math.floor(cap/Math.max(1,weeklyGbp)*20)*5);
   if(maxShare<25)return null;
@@ -65,6 +66,7 @@ async function loanCounterOffer(offer,terms){
   renderOfferInbox();marketOfferMessage(offer.club+" agreed to the revised loan terms. Player consent is based on the agreed role and does not reroll.");return true;
 }
 function validateOutgoingLoan(offer,player){
+  if(typeof expansionRouteAllowed==="function"&&!expansionRouteAllowed(player,managedClub,offer.club,"loan"))return false;
   if(!offer.loanTerms)return true; // pending legacy offer
   const t=offer.loanTerms,ctx=recruitmentContext(offer.club),roles={starter:2,rotation:1,development:0};
   const actual=loanRole(preferenceOpportunity(player,ctx.club,ctx,null,managedClub));
@@ -74,6 +76,7 @@ function settleOutgoingLoanOption(deal){
   const t=deal.loanTerms;
   if(!t?.optionFee||deal.converted||deal.returned||!activeTransferWindow()||careerComplete())return false;
   const player=deal.player;
+  if(typeof expansionRouteAllowed==="function"&&!expansionRouteAllowed(player,managedClub,deal.club,"sale"))return false;
   if(signedInCurrentWindow(player))return false;
   const ctx=recruitmentContext(deal.club);
   const expiry=loanParentExpiry(player,managedClub)??t.parentExpiry;
@@ -93,6 +96,7 @@ function settleOutgoingLoanOption(deal){
 async function requestIncomingLoan(player,terms){
   const availability=marketTransferAvailability(player),parent=availability.club;
   const fail=message=>({ok:false,message});
+  if(typeof expansionRouteStatus==="function"){const gate=expansionRouteStatus(player,parent,managedClub,"loan");if(!gate.allowed)return fail(gate.reason);}
   if(!realisticTransfers()||availability.reason||availability.freeAgent||!activeTransferWindow()||availability.buyback)return fail(availability.reason||"This player is unavailable for a loan.");
   const rivalry=transferRivalry(parent,managedClub);
   if(rivalry!=="none"&&marketRandom(careerId+marketWindowKey()+marketPlayerKey(player,parent)+managedClub+"loan-rivalry")>rivalryOfferMultiplier(rivalry))return fail(parent+" is reluctant to loan a player to a rival.");
@@ -164,7 +168,7 @@ async function exerciseIncomingOption(l,years,weeklyGbp){
   renderOutgoingLog();render();renderMarket();showDate();return {ok:true,message:l.name+" signed permanently for "+budgetLabel(l.optionFee)+"."};
 }
 function renderLoanRequest(player,availability){
-  const panel=document.querySelector("#career-loan-request");panel.replaceChildren();panel.hidden=!player||!availability||Boolean(availability.reason)||availability.freeAgent||availability.buyback||!realisticTransfers();if(panel.hidden)return;
+  const panel=document.querySelector("#career-loan-request");panel.replaceChildren();panel.hidden=!player||!availability||Boolean(availability.reason)||availability.freeAgent||availability.buyback||!realisticTransfers();if(!panel.hidden&&typeof expansionRouteAllowed==="function"&&!expansionRouteAllowed(player,availability.club,managedClub,"loan"))panel.hidden=true;if(panel.hidden)return;
   const details=document.createElement("details");details.className="career-loan-box";const summary=document.createElement("summary");summary.textContent="Request a loan";details.append(summary);
   const description=document.createElement("p");description.className="source";description.textContent="Until "+contractDateText(loanEndDate())+" · No transfer fee unless a purchase option is later exercised.";
   const parent=availability.club,playerRecord=marketAbilityRecord(player,parent),context=preferenceClubContext(managedClub);

@@ -42,7 +42,7 @@ try{
  assert.equal(fresh.run("seasonOpening.liveSquadEvents.length"),1);
  assert.equal(fresh.run("liveSquadBudgetDelta('Arsenal')"),8.349);
  // Persisted prefix is authoritative even if the current ledger gets a new event.
- const restoredMock=vm.runInNewContext(read("p2-opening-data.js")+"\n"+read("p2-external-data.js")+"\n"+read("live-squad-model.js")+"\n"+read("live-squad-data.js")+"\n"+read("p2-opening-catalogue.js")+"\n({events:liveSquadEvents,club:p2KeyIndex.get("+key+").club})",{restoredSeason:{opening:{p2OpeningCatalogue:"p2e6-opening-v3-positional",liveSquadEvents:[event]}},careerParams:new URLSearchParams(),canStartCareer:true,worldCanonicalClub:c=>c,managedClub:"Arsenal",snapshot:{},managedClubId:"arsenal"});
+ const restoredMock=vm.runInNewContext(read("p2-opening-data.js")+"\n"+read("p2-external-data.js")+"\n"+read("live-squad-model.js")+"\n"+read("live-squad-data.js")+"\n"+read("market-expansion-policy.js")+"\n"+read("p2-opening-catalogue.js")+"\n({events:liveSquadEvents,club:p2KeyIndex.get("+key+").club})",{restoredSeason:{opening:{p2OpeningCatalogue:"p2e6-opening-v3-positional",liveSquadEvents:[event]}},careerParams:new URLSearchParams(),canStartCareer:true,worldCanonicalClub:c=>c,managedClub:"Arsenal",snapshot:{},managedClubId:"arsenal"});
  assert.equal(restoredMock.club,"Manchester United");
  changed.run('initializeManagedSquad();initializeBudgets();queueMatchday(iso(simulationDate));commitCareerRecord=async(id,revision,raw)=>{globalThis.savedRaw=raw;return {revision:"test",raw}}');
  assert(await changed.run('storeSeason()'));

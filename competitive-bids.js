@@ -86,6 +86,7 @@ function createCpuBidGroup(primary,buyers,date,global){
  return group;
 }
 function commitCpuBid(group,bid,player,fit,date){
+ if(typeof expansionRouteAllowed==="function"&&!expansionRouteAllowed(player,group.from,bid.club,"sale"))return false;
  if(!p2TransferCandidate(player)||group.status!=='pending'||bid.status!=='pending'||group.windowKey!==marketWindowKey()||cpuPlayerMovedThisWindow({...player,club:group.from})||bid.fee>unreservedRecruitBudget(bid.club,group.id)+1e-6)return false;
  const sellerRoster=careerRosters[group.from]??marketExternalRoster(group.from,true),buyerRoster=careerRosters[bid.club]??marketExternalRoster(bid.club,true);
  const index=sellerRoster?.findIndex(p=>marketPlayerKey(p,group.from)===group.key&&fitnessIdentity(p,group.from)===group.identity)??-1;

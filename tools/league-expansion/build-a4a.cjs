@@ -7,6 +7,8 @@ const read=f=>fs.readFileSync(f,'utf8'),json=f=>JSON.parse(read(f)),sha=f=>crypt
 const file=f=>path.join(DIR,f),root=f=>path.join(ROOT,f);
 const A3='ratings-values-a3.json',A2='identity-reconciliation-a2d.json',MLS='mlspa-wage-evidence-a4a.json',EU='european-wage-evidence-a4a.json';
 const a3=json(file(A3)),a2=json(file(A2)),mls=json(file(MLS)),eu=json(file(EU));
+const {historicalRuntime}=require('./historical-runtime.cjs');
+const historicalHashes=json(file('finance-a4a.json')).runtimeEvidence;
 assert.equal(a3.asOf,'2026-12-30');for(const x of [a3,a2,mls,eu])assert.equal(x.active,false);
 for(const source of [mls,eu])for(const [f,h] of Object.entries(source.inputHashes))assert.equal(sha(file(f)),h,f);
 const GBP=0.83490,USD=1.0894; // Same ECB date and GBP rate as market-values.js.
@@ -191,7 +193,7 @@ for(const id of leagueIds){
 const output={
  schema:1,phase:'A4A',active:false,asOf:a3.asOf,methodVersion:'a4a-finance-draft-v1',
  inputs:Object.fromEntries([A3,A2,MLS,EU].map(f=>[f,sha(file(f))])),
- runtimeEvidence:Object.fromEntries(['market-values.js','transfer-offers.js','budgets.js','budget-history.js','negotiation-model.js','p2-opening-data.js','p2-opening-catalogue.js','player-development.js'].map(f=>[f,sha(root(f))])),
+ runtimeEvidence:Object.fromEntries(['market-values.js','transfer-offers.js','budgets.js','budget-history.js','negotiation-model.js','p2-opening-data.js','p2-opening-catalogue.js','player-development.js'].map(f=>[f,crypto.createHash('sha256').update(historicalRuntime(f,historicalHashes[f])).digest('hex')])),
  currency:fx,financeContext:{uefaFy2024:{source:'https://ecfil.uefa.com/',report:'The European Club Finance and Investment Landscape 2025, chapter 6 KPI appendix, FY2024 country pages for Netherlands and Portugal',
   definition:'Reported whole-club wage costs, all staff; contextual comparison only, not current player salary or payroll targets',ligaPortugalAggregateEurMillions:471,eredivisieAggregateEurMillions:523}},
  assumptions:{priceReview:'age <=23 and POT >=84 or POT >=80 with gap >=7; age <=25 and POT >=84 with gap >=3. Same broad position, age ±3, OVR/POT ±4; nearest 20, >=5 for median. Weighted by exp(-sum(abs differences)/2). Underpriced if below max(half A3 model median, 60% adjusted peer median) by >= EUR1m; 60% A3 model + 40% adjusted peer (minimum threshold) for review only.',

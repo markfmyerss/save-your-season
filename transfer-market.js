@@ -248,10 +248,12 @@ function marketTransferAvailability(player) {
   const club = currentMarketClub(player);
   if(!p2TransferCandidate(player))return {club,reason:"External opening registration has not completed the P2 senior-player audit."};
   if(club===retiredClub.name)return {club,reason:"This player has retired."};
+  const expansion=expansionRouteStatus(player,club,managedClub,club===freeAgentClub.name?"free":"sale");
+  if(!expansion.allowed)return {club,reason:expansion.reason};
   const careerLoan=activeCareerLoanForMarketPlayer(player);if(careerLoan)return {club,reason:"On loan from "+careerLoan.parentClub+" until "+contractDateText(careerLoan.expiry)+"."};
   if(protectedLoanOption(player,club))return {club,reason:"Purchase option available in Loan agreements."};
   const realLoan=realWorldLoanInfo(player,club);
-  if(realLoan)return {club,reason:"On loan"+(realLoan.parent?" from "+realLoan.parent:"")+" until "+contractDateText(realLoan.expiry)+"."};
+  if(realLoan)return {club,reason:"On loan"+(realLoan.parent?" from "+realLoan.parent:"")+(realLoan.expiry?" until "+contractDateText(realLoan.expiry):" · return date unverified")+"."};
   if (club === managedClub) return {club, reason:"Already at " + managedClub + "."};
   if (club === freeAgentClub.name) return {club, buyback:careerMarketPlayer(player), freeAgent:true,
     reason:window ? "" : "Free agent · Offers open during the next transfer window."};

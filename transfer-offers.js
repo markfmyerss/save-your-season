@@ -319,6 +319,8 @@ function marketWage(player,club){return playerWeeklyWage({...player,club:player.
 const roundTransferFee=n=>Math.max(.05,Math.round(n*20)/20);
 function clubRecruitBudget(club){
   const window=activeTransferWindow();
+  const scoped=typeof expansionBudget==="function"?expansionBudget(club,window):undefined;
+  if(scoped!==undefined)return scoped;
   const cache=transferMarketState.windowBudgets[marketWindowKey()]??={};
   if(Number.isFinite(cache[club]))return cache[club];
   const domestic=(window==="summer"&&!atEnd?null:currentClubBudgets().get(club)?.[window]);
@@ -330,6 +332,8 @@ function clubRecruitBudget(club){
 }
 function remainingRecruitBudget(club){
   const key=marketWindowKey(),base=clubRecruitBudget(club);
+  // No sales or loan revenue is credited to an unapproved/MLS wallet.
+  if(typeof expansionClubCanReceive==="function"&&!expansionClubCanReceive(club))return 0;
   let balance=base;
   for(const move of transferMarketState.cpuMoves)if(move.windowKey===key){if(marketCanonicalClub(move.to)===club)balance-=move.fee;if(marketCanonicalClub(move.from)===club)balance+=move.fee;}
   for(const deal of outgoingDeals)if((deal.year??2026)===marketWindowYear()&&deal.window===activeTransferWindow()&&deal.kind==="sale"&&marketCanonicalClub(deal.club)===club)balance-=deal.fee;
@@ -350,14 +354,16 @@ function recruitmentContext(club){
   if(activeTransferWindow()){const windows=transferMarketState.recruitmentStandards??={};const standards=windows[marketWindowKey()]??={};standards[club]??=standard;}
   const values=Object.values(byRole).flat().map(p=>p.value).sort((a,b)=>b-a);
   const average=values.slice(0,11).reduce((a,b)=>a+b,0)/Math.max(1,Math.min(11,values.length));
-  const wageCap=Math.max(12000,...Object.values(byRole).flat().map(p=>p.wage))*1.2;
+  const screen=typeof expansionWageScreen==="function"?expansionWageScreen(club):null;
+  const wageCap=screen?screen.wageCap:Math.max(12000,...Object.values(byRole).flat().map(p=>p.wage))*1.2;
   const wageTotal=Object.values(byRole).flat().reduce((sum,p)=>sum+p.wage,0);
-  const wageRoom=Math.max(wageCap*.5,wageTotal*.12);
+  const wageRoom=screen?screen.wageRoom:Math.max(wageCap*.5,wageTotal*.12);
   const ages=roster.map(p=>calculatePlayerAge(p.birthDate,marketToday())).filter(Number.isFinite);
   const typical=ages.length?Math.max(22,Math.min(28,ages.reduce((sum,a)=>sum+a,0)/ages.length-1)):25;
   return {club,roster,byRole,standard,needs,average,wageCap,wageRoom,budget:remainingRecruitBudget(club),profile:marketProfiles[club]??{age:typical,style:"balanced recruitment"}};
 }
 function recruitmentScore(player,seller,ctx,kind="sale"){
+  if(typeof expansionRouteAllowed==="function"&&!expansionRouteAllowed(player,seller,ctx.club,kind))return null;
   if(!player.position||ctx.club===seller||ctx.roster.length<11||ctx.roster.length>=34)return null;
   // No inferred Basque eligibility: this club only recruits known former Athletic players.
   if(ctx.club==="Athletic Bilbao"&&player.originalClub!=="Athletic Bilbao"&&seller!=="Athletic Bilbao")return null;
@@ -575,7 +581,7 @@ function runTransferMarket(force=false){
   const previous=transferMarketState.lastRun[key];
   if(previous===date||!force&&previous&&date<marketDatePlus(previous,3)){refreshCompletedMarketDeals(completed);return 0;}
   transferMarketState.lastRun[key]=date;
-  const clubs=[...new Set([...standings.keys(),...careerWorldMembership.keys(),...Object.keys(leagueRosters),...marketArchiveClubs.keys(),...Object.keys(europeanClubData)].map(marketCanonicalClub))].filter(c=>c!==managedClub&&marketCpuRoster(c).length>=15);
+  const clubs=[...new Set([...standings.keys(),...careerWorldMembership.keys(),...Object.keys(leagueRosters),...marketArchiveClubs.keys(),...Object.keys(europeanClubData),...careerMarketLeagueCatalog.clubs()].map(marketCanonicalClub))].filter(c=>c!==managedClub&&marketCpuRoster(c).length>=15);
   // Roughly two to three recruits per eligible club over a fully advanced
   // summer, attempted through the same transfer rules. January retains its
   // smaller existing volume. A failed recruitment round is never forced.

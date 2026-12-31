@@ -85,6 +85,10 @@ function realLoanReturnForPlayer(player,club=player?.club){
 }
 function realWorldLoanInfo(player,club=player?.club??managedClub){
   if(!player||realLoanReturnForPlayer(player,club))return null;
+  const expanded=typeof expansionPlayerRecord==="function"?expansionPlayerRecord(player):null;
+  if(expanded&&expanded.club===worldCanonicalClub(club)&&expanded.expansion.loanRestricted){
+   return {name:player.name,borrower:club,parent:expanded.expansion.loan?.owner??expanded.expansion.rightsClub,expiry:expanded.expansion.loan?.endExact??null,estimatedExpiry:false};
+  }
   const known=startingLoanRegistry().find(l=>sameLoanPlayer(player,l)&&moveClub(l.borrower)===moveClub(club));
   if(known)return known;
   if(liveSquadEdit(player)?.registrationChanged)return null;

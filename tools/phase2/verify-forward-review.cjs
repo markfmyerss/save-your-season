@@ -189,7 +189,7 @@ const run=(code,{restored=false,version=null,query=null,canStartCareer=true,mana
  const ctx=vm.createContext({restoredSeason:restored?{opening:version?{p2OpeningCatalogue:version}:{}}:null,
  careerParams:new URLSearchParams(query?{opening:query}:{}),canStartCareer,worldCanonicalClub:x=>x,
  snapshot:{},managedClub,managedClubId:1,realLoanReturnForPlayer:()=>false,domesticCupClubMap:new Map(),goalModelVersion:1});
- vm.runInContext(baseData+'\n'+code,ctx);
+ vm.runInContext(baseData+'\n'+read('market-expansion-policy.js')+'\n'+code,ctx);
  return vm.runInContext(`JSON.stringify({
  version:p2OpeningVersion,enabled:p2OpeningEnabled,external:p2ExternalEnabled,
  primary:[...p2KeyIndex.values()].map(e=>[e.key,e.position,e.overall,e.confidence,e.denied,p2InitialOverall(p2OpeningPlayer(e)),p2OpeningPlayer(e)]),

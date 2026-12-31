@@ -87,7 +87,7 @@ function applySeasonValuations(){
   // Every materialized market squad ages, including clubs without simulated
   // domestic fixtures. Unknown minutes remain unknown (neutral development).
   const externalClubs=new Set([...Object.keys(europeanClubData),...Object.keys(leagueRosters),
-    ...marketArchiveClubs.keys(),...Object.keys(transferMarketState.externalRosters)].map(marketCanonicalClub));
+    ...marketArchiveClubs.keys(),...Object.keys(transferMarketState.externalRosters),...careerMarketLeagueCatalog.clubs()].map(marketCanonicalClub));
   for(const club of externalClubs)if(club!==managedClub&&!standings.has(club)){
     for(const p of marketCpuRoster(club))addCandidate(p,club,false);
   }
@@ -144,8 +144,9 @@ function applySeasonValuations(){
     const before=openingRanks.get(playedClub),after=finalRanks.get(playedClub);
     const clubChange=(before&&after?valueClamp((before-after)*.004,-.035,.035):0)+(europeanWinners.has(playedClub)?.02:0);
     const sourceClub=player.valuationSourceClub??lastDeal?.player?.club??player.originalClub??playedClub;
-    const contract=player.careerContract?.expiry??laLigaCapology({...player,club:playedClub})?.expiry
-      ??lookupPlayerMarketData({name:player.name,club:sourceClub},valuationContractDates);
+    const expansion=typeof expansionPlayerRecord==="function"?expansionPlayerRecord(player):null;
+    const contract=player.careerContract?.expiry??(expansion?expansion.contractExpiry:
+      laLigaCapology({...player,club:playedClub})?.expiry??lookupPlayerMarketData({name:player.name,club:sourceClub},valuationContractDates));
     const contractDays=validContractDate(contract)?(Date.parse(contract)-Date.parse(at))/86400000:null;
     // Outside the domestic simulation, absence from an event feed is not proof of missing minutes.
     if(!domestic&&age==null&&!stat.euroGoals&&!stat.euroAssists)continue;

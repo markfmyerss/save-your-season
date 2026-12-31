@@ -1,0 +1,197 @@
+// Version-scoped transfer-only expansion policy. No real roster, evidence,
+// registry flag, budget or activation is loaded by this module.
+const marketExpansionPolicy=(()=>{
+'use strict';
+const candidateVersion='p2-market-expansion-a4c-candidate';
+const counts=Object.freeze({'liga-portugal':18,eredivisie:18,mls:30});
+const baseVersion='p2e6-opening-v3-positional';
+const fail=message=>{throw Error('Expansion profile: '+message);};
+const money=n=>Number.isFinite(n)&&n>=0;
+function isoDate(s) {
+  return typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s) &&
+    !Number.isNaN(Date.parse(s)) && new Date(s).toISOString().slice(0,10) === s;
+}
+// Null = unknown or inconsistent; false = known closed. Never use a historical
+// season's window for another season, or derive a window from fixtures.
+function mlsWindowStatus(date, rule) {
+  if (!isoDate(date) || !rule || rule.verified !== true ||
+      !isoDate(rule.effectiveFrom) || !isoDate(rule.effectiveThrough) ||
+      date < rule.effectiveFrom || date > rule.effectiveThrough ||
+      typeof rule.source !== 'string' || !rule.source.startsWith('https://') ||
+      !Array.isArray(rule.windows) || !rule.windows.length ||
+      rule.windows.some(w => !Array.isArray(w) || w.length !== 2 ||
+        !isoDate(w[0]) || !isoDate(w[1]) || w[0] > w[1] ||
+        w[0] < rule.effectiveFrom || w[1] > rule.effectiveThrough)) return null;
+  return rule.windows.some(([lo,hi]) => lo <= date && date <= hi);
+}
+function assessDeal(deal = {}) {
+  const d = deal || {}, p = d.player || {}, m = d.mlsReceiver || {}, loan = d.loan || {};
+  const reasons = [];
+  const require = (condition, code) => { if (!condition) reasons.push(code); };
+  const outbound = d.fromLeague === 'mls' && d.toLeague !== 'mls';
+  const inbound = d.fromLeague !== 'mls' && d.toLeague === 'mls';
+  const intra = d.fromLeague === 'mls' && d.toLeague === 'mls';
+  require(outbound || inbound || intra,'not-mls-route');
+  require(typeof d.fromLeague === 'string' && d.fromLeague.length>0 &&
+    typeof d.toLeague === 'string' && d.toLeague.length>0 &&
+    typeof d.sellerClub === 'string' && d.sellerClub.length>0 &&
+    typeof d.buyerClub === 'string' && d.buyerClub.length>0 &&
+    d.sellerClub !== d.buyerClub,'invalid-route');
+  require(['sale','loan','free','trade'].includes(d.kind),'unsupported-mechanism');
+  require(intra ? ['trade','loan','free'].includes(d.kind) : d.kind !== 'trade',
+    'intra-mls-requires-authorized-mechanism');
+  require(isoDate(d.date),'invalid-deal-date');
+  require(p.confirmedOn === d.date && isoDate(p.confirmedOn),'current-player-evidence-unverified');
+  require(p.identityVerified === true,'identity-unverified');
+  require(p.activeLoan === false,'active-or-unverified-loan');
+  require(p.offseasonAndPriorityRightsResolved === true,'outstanding-option-waiver-discovery-or-priority-rights');
+  if (d.kind === 'free') {
+    require(p.releasedWithoutTransferClaim === true && p.currentContractVerified === false &&
+      p.rightsClub === null,'free-status-unverified');
+  } else {
+    require(p.rightsClub === d.sellerClub && p.sellerRightsVerified === true,'seller-rights-unverified');
+    require(p.currentContractVerified === true,'signed-contract-unverified');
+    if (outbound || intra) require(d.sellerCoverConfirmed === true,'seller-roster-cover-unverified');
+  }
+  require(d.playerConsent === true,'player-consent-unverified');
+  require(d.mlsLeagueApproval === true,'mls-approval-unverified');
+  require(d.receiverRegistrationAllowed === true,'receiving-registration-unverified-or-closed');
+  require(d.dealTermsVerified === true,'fee-and-wage-terms-unverified');
+  if (inbound || intra) {
+    // Shorthand proof fields must come from dated current MLS and federation
+    // evidence; no caller may derive them from historical base wages or GAM.
+    const window = mlsWindowStatus(d.date, m.registrationRule);
+    if (window !== true) reasons.push(window === null ? 'mls-window-unknown' : 'mls-window-closed');
+    require(m.confirmedOn === d.date && m.rosterRulesVerified === true,'mls-current-roster-rules-unverified');
+    require(m.acquisitionMechanismCleared === true,'mls-mechanism-unverified');
+    require(m.rosterSlotConfirmed === true,'mls-roster-slot-unverified');
+    require(m.domesticOrInternationalEligibilityConfirmed === true,'mls-international-eligibility-unverified');
+    require(m.dpU22AndConstructionModelConfirmed === true,'mls-dp-u22-model-unverified');
+    require(m.salaryBudgetChargeAndRoomConfirmed === true,'mls-cap-charge-or-room-unverified');
+    require(m.cashAndAllocationBudgetConfirmed === true,'mls-separate-cash-and-allocation-unverified');
+  }
+  if (d.kind === 'loan') {
+    require(isoDate(loan.endExact) && isoDate(p.contractExpiryExact) &&
+      loan.endExact > d.date && loan.endExact <= p.contractExpiryExact,'loan-or-parent-exact-term-unverified');
+    require(loan.wageSplitConfirmed === true && loan.wagePayerConfirmed === true,'loan-wage-payer-unverified');
+    require(loan.mlsRosterAndSalaryReliefConfirmed === true,'loan-roster-or-cap-relief-unverified');
+    require(loan.recallAndOptionTermsConfirmed === true,'loan-recall-option-terms-unverified');
+  }
+  return {route:outbound?'mls-outbound':inbound?'mls-inbound':intra?'mls-intra':'unsupported',
+    policyEligible:reasons.length===0, releaseEligible:false, reasons};
+}
+
+// This is a preparation boundary, not a way to activate the candidate.
+// A future approved immutable release asset must be a separate version and
+// contain only reviewed registrations. The A4C rehearsal cannot be installed.
+function prepareRelease(baseExternal,manifest){
+ if(!manifest||manifest.schema!=='sys-expansion-release-v1'||manifest.releaseApproved!==true||
+    manifest.selectable!==true||manifest.baseVersion!==baseVersion||
+    typeof manifest.version!=='string'||!manifest.version.startsWith('p2-market-expansion-')||
+    manifest.version===candidateVersion)fail('inactive or unapproved release');
+ const fx=manifest.currency;
+ if(!fx||fx.internal!=='GBP'||!isoDate(fx.asOf)||!money(fx.gbpPerUsd)||!money(fx.gbpPerEur)||fx.gbpPerUsd===0||fx.gbpPerEur===0||!money(fx.usdPerEur)||fx.usdPerEur===0||Math.abs(fx.gbpPerUsd*fx.usdPerEur-fx.gbpPerEur)>1e-8)fail('invalid currency reference');
+ const cohorts=manifest.additionalMarketClubs||{},patch=manifest.externalPatch?.clubs||{},
+       finances=manifest.clubFinance||{};
+ const ids=Object.keys(cohorts);if(!ids.length)fail('empty membership');
+ const clubs=new Map(),records=new Map(),merged={...baseExternal.clubs};
+ for(const id of ids){
+  const names=cohorts[id];
+  if(!Object.hasOwn(counts,id)||!Array.isArray(names)||names.length!==counts[id])fail('incomplete cohort '+id);
+  for(const club of names){
+   if(typeof club!=='string'||!club||clubs.has(club)||!Object.hasOwn(patch,club)||!Object.hasOwn(finances,club))fail('duplicate or missing club '+club);
+   const f=finances[club];
+   if(f.leagueId!==id||f.releaseApproved!==true||f.displayCurrency!==(id==='mls'?'USD':'EUR'))fail('unapproved club '+club);
+   // This phase has no MLS incoming registration/cap and cash-allocation
+   // engine. A future implementation must explicitly replace these holds.
+   if(id==='mls'&&(f.cpuRecruit===true||f.openingWalletGbpMillions!=null||f.wageRoomGbp!=null||f.wageCapGbp!=null))fail('generic MLS wallet');
+   if(id!=='mls'&&f.cpuRecruit===true&&(!money(f.approvedBudgetGbpMillions?.january)||!money(f.approvedBudgetGbpMillions?.summer)||!money(f.wageCapGbp)||!money(f.wageRoomGbp)))fail('unapproved European budget');
+   const rows=patch[club];if(!Array.isArray(rows)||!rows.length)fail('no reviewed registrations '+club);
+   for(const row of rows){
+    const x=row.expansion;
+    if(row.club!==club||row.kind!=='expansion'||typeof row.key!=='string'||!row.key||records.has(row.key)||
+       !row.name||!isoDate(row.birth)||!['GK','DEF','MID','FWD'].includes(row.position)||!Array.isArray(row.aliases)||
+       !Number.isInteger(row.overall)||row.overall<1||row.overall>99||!Number.isInteger(x?.potential)||x.potential<row.overall||x.potential>99||
+       !money(row.valueEur)||row.valueEur===0||x.leagueId!==id||x.releaseApproved!==true||
+       x.registrationVerified!==true||x.priceProposalPending!==false||typeof x.loanRestricted!=='boolean'||
+       !money(x.weeklyGbpReference)||typeof row.recruit!=='boolean')fail('unapproved or invalid registration '+row.key);
+    if(row.recruit&&!saleReady(row))fail('unverified sale rights '+row.key);
+    if(row.contractExpiry!=null&&(!isoDate(row.contractExpiry)||x.currentContractVerified!==true||typeof row.contractSource!=='string'||!row.contractSource.startsWith('https://')))fail('unverified exact contract expiry '+row.key);
+    records.set(row.key,row);
+   }
+   clubs.set(club,f);merged[club]=rows;
+  }
+ }
+ if(Object.keys(patch).length!==clubs.size||Object.keys(finances).length!==clubs.size)fail('unscoped clubs');
+ const keys=new Set(),tms=new Set();
+ for(const row of Object.values(merged).flat()){
+  if(keys.has(row.key))fail('duplicate external key '+row.key);keys.add(row.key);
+  if(row.tm!=null){const k=String(row.tm);if(tms.has(k))fail('duplicate external provider ID '+k);tms.add(k);}
+ }
+ // Existing reviewed external keys must remain exact identities. False matches
+ // are not resolved by replacing a row or by treating the same name as a move.
+ const oldRows=new Map(Object.values(baseExternal.clubs).flat().map(r=>[r.key,r]));
+ for(const row of records.values()){
+  const old=oldRows.get(row.key);
+  if(old&&(old.birth!==row.birth||(old.tm!=null&&String(old.tm)!==String(row.tm))||old.club!==row.club))fail('prior identity collision '+row.key);
+ }
+ return {version:manifest.version,fx:Object.freeze({...fx}),clubs,records,
+  additionalMarketClubs:cohorts,externalData:{...baseExternal,version:manifest.version,clubs:merged},
+  approvedMlsDeals:Array.isArray(manifest.approvedMlsDeals)?manifest.approvedMlsDeals:[]};
+}
+function saleReady(row){
+ const x=row?.expansion;
+ return Boolean(x?.releaseApproved===true&&x.registrationVerified===true&&x.currentRightsVerified===true&&
+  x.currentContractVerified===true&&x.activeLoan===false&&x.loanRestricted===false&&x.rightsClub===row.club&&
+  x.offseasonAndPriorityRightsResolved===true);
+}
+function clubPolicy(profile,club){return profile?.clubs.get(club)??null;}
+function rowPolicy(profile,player){
+ const row=profile?.records.get(player?.p2ExternalKey??player?.expansionKey);
+ if(!row||player.expansionProfileVersion!==profile.version||player.name!==row.name||
+    player.birthDate!==row.birth||player.position!==row.position)return null;
+ const tm=player.transfermarktId??(String(player.id??'').startsWith('tm-')?String(player.id).slice(3):null);
+ return (tm==null?null:String(tm))===(row.tm==null?null:String(row.tm))?row:null;
+}
+function route(profile,{player,seller,buyer,kind='sale',date,careerOwned=false,buyerLeagueId=null}={}){
+ const from=clubPolicy(profile,seller),to=clubPolicy(profile,buyer);
+ if(!from&&!to)return {allowed:true,reason:null};
+ const hold=reason=>({allowed:false,reason});
+ if(!isoDate(date)||!['sale','free','loan'].includes(kind)||seller===buyer)return hold('Expansion transfer date or mechanism not verified.');
+ if(to?.leagueId==='mls')return hold('MLS incoming registration, roster and allocation rules are not yet enabled.');
+ if(to&&to.cpuRecruit!==true)return hold('Receiving club recruitment finances are not approved.');
+ if(from){
+  const row=rowPolicy(profile,player);
+  // A career-owned player with a signed simulated contract is distinct from
+  // an opening registration. MLS lifecycle remains held even for such a row.
+  if(!(from.leagueId!=='mls'&&careerOwned===true)&&(!row||!saleReady(row)||!row.recruit||row.club!==seller))return hold('Current seller rights, loan status or contract are not verified.');
+  if(from.leagueId==='mls'){
+   if(kind!=='sale')return hold('MLS loan and free-agent mechanisms require a separate verified adapter.');
+   const confirmed=profile.approvedMlsDeals.find(x=>x.personKey===row.key&&x.date===date&&x.sellerClub===seller&&x.buyerClub===buyer&&x.kind===kind);
+   // Receiving-window, seller cover, consent and league clearance are separate
+   // dated checks. A5 must supply them; no historical GAM or inbound window is used.
+   if(!confirmed||confirmed.fromLeague!=='mls'||confirmed.toLeague==='mls'||!buyerLeagueId||confirmed.toLeague!==buyerLeagueId||!assessDeal(confirmed).policyEligible)
+    return hold('MLS outbound deal requires date-specific rights and authorisation.');
+  }
+ }
+ // No generic expiry or loan agreement is invented for a new cohort.
+ if(kind==='loan'&&(from||to))return hold('Expansion loan terms and return clock require explicit term verification.');
+ return {allowed:true,reason:null};
+}
+function budget(profile,club,window){
+ const c=clubPolicy(profile,club);
+ if(!c)return undefined;
+ if(c.leagueId==='mls'||c.cpuRecruit!==true)return 0;
+ const b=c.approvedBudgetGbpMillions?.[window];return money(b)?b:0;
+}
+function wageScreen(profile,club){
+ const c=clubPolicy(profile,club);if(!c)return null;
+ return c.leagueId==='mls'||c.cpuRecruit!==true?{wageCap:0,wageRoom:0}:{wageCap:c.wageCapGbp,wageRoom:c.wageRoomGbp};
+}
+function usdDisplay(pounds,profile){
+ if(!money(pounds)||!profile?.fx||!money(profile.fx.gbpPerUsd)||profile.fx.gbpPerUsd===0)return null;
+ return pounds/profile.fx.gbpPerUsd;
+}
+return Object.freeze({candidateVersion,baseVersion,prepareRelease,clubPolicy,rowPolicy,route,budget,wageScreen,usdDisplay,saleReady,isoDate,mlsWindowStatus,assessDeal});
+})();
+if(typeof module!=='undefined'&&module.exports)module.exports=marketExpansionPolicy;

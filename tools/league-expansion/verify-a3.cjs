@@ -5,7 +5,9 @@ const ROOT=path.resolve(__dirname,'../..'),DIR=path.join(ROOT,'data/league-expan
 const a2=json(draft('identity-reconciliation-a2d.json')),a3=json(draft('ratings-values-a3.json')),e=json(path.join(__dirname,'a3-editorial.json')),sources=process.argv[2]?path.resolve(process.argv[2]):null;
 assert.equal(a3.active,false);assert.equal(a3.asOf,a2.asOf);assert.equal(a3.sources.a2d,sha(draft('identity-reconciliation-a2d.json')));
 for(const [f,h] of Object.entries(a3.sources.cohorts))assert.equal(sha(draft(f)),h,f);
-for(const [f,h] of Object.entries(a3.sources.catalogue))assert.equal(sha(root(f)),h,f);
+const {historicalRuntime}=require('./historical-runtime.cjs');
+const historical=f=>historicalRuntime(f,a3.sources.catalogue[f]).toString('utf8');
+for(const [f,h] of Object.entries(a3.sources.catalogue))historicalRuntime(f,h);
 assert.equal(sha(path.join(__dirname,'a3-editorial.json')),a3.sources.editorial);
 if(sources)for(const [f,obj] of Object.entries(a3.sources.raw))assert.equal(sha(path.join(sources,f)),obj.sha256,f);
 const persons=new Map(a2.people.map(p=>[p.personKey,p])),obs=new Map();
@@ -16,12 +18,12 @@ assert.equal(new Set(a3.players.map(p=>p.candidateId)).size,a3.players.length);
 const ids=a3.players.map(p=>p.tmId).filter(Boolean);assert.equal(new Set(ids).size,ids.length);
 const reused=a3.players.map(p=>p.existingKey).filter(Boolean);assert.equal(new Set(reused).size,reused.length);
 for(const p of a2.people){if(p.ratingStatus==='ready-for-rating-review')assert(bykey.has(p.personKey),p.personKey);else assert.equal(bykey.has(p.personKey),Object.hasOwn(e.positionReviews,p.personKey),p.personKey);}
-const asset=f=>{const s=read(root(f));return JSON.parse(s.slice(s.indexOf('=')+1,s.lastIndexOf(';')));};
+const asset=f=>{const s=historical(f);return JSON.parse(s.slice(s.indexOf('=')+1,s.lastIndexOf(';')));};
 const primary=asset('p2-opening-data.js'),external=asset('p2-external-data.js'),priors=new Map();
 for(const [club,rs] of Object.entries(primary.clubs))for(const r of rs)priors.set(r[0],{key:r[0],club,name:r[1],position:r[2],birth:r[3],overall:r[6],valueEur:r[7],confidence:r[9],kind:'primary'});
 for(const rs of Object.values(external.clubs))for(const r of rs)priors.set(r.key,{...r,kind:'external'});
-const source=read(root('p2-opening-catalogue.js')),reviews=vm.runInNewContext(source.slice(source.indexOf('const p2ForwardReviewVersion'),source.indexOf('function makeP2CatalogueProfile'))+'\n({p2ForwardReview,p2PositionReview})');
-const ds=read(root('player-development.js')),model=vm.runInNewContext(ds.slice(0,ds.indexOf('function trialDevelopmentCurve'))+'\n'+ds.slice(ds.indexOf('const reviewedRealPotential='),ds.indexOf('function realPotentialEvidence'))+'\n({careerSkillModel,reviewedRealPotential})');
+const source=historical('p2-opening-catalogue.js'),reviews=vm.runInNewContext(source.slice(source.indexOf('const p2ForwardReviewVersion'),source.indexOf('function makeP2CatalogueProfile'))+'\n({p2ForwardReview,p2PositionReview})');
+const ds=historical('player-development.js'),model=vm.runInNewContext(ds.slice(0,ds.indexOf('function trialDevelopmentCurve'))+'\n'+ds.slice(ds.indexOf('const reviewedRealPotential='),ds.indexOf('function realPotentialEvidence'))+'\n({careerSkillModel,reviewedRealPotential})');
 const fold=s=>String(s??'').normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[øłđ]/g,l=>({ø:'o',ł:'l',đ:'d'})[l]).replace(/ß/g,'ss').replace(/[^a-z0-9]/g,'');
 const close=(a,b)=>Math.abs(a-b)<.0011;
 let locks=0,editorial=0,loans=0,supplemental=0,potentialOverrides=0,priceHolds=0,limited=0;

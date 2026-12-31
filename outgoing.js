@@ -275,6 +275,7 @@ outgoingForm.addEventListener("submit", event => {
 });
 async function completeOutgoingTransfer({player,kind,window,fee,club,wageShare=null,loanTerms=null,offerId=null}) {
   if(realisticTransfers()&&!offerId)return false;
+  if(!expansionRouteAllowed(player,managedClub,club,kind))return false;
   const premierClub = Object.hasOwn(leagueRosters, club) || Object.hasOwn(careerRosters, club);
   const overseasClub = europeanClubs.has(club)||marketArchiveClubs.has(marketCanonicalClub(club))||Boolean(europeanClubData[club])||p2OutgoingClubs().includes(marketCanonicalClub(club));
   if ((!premierClub && !overseasClub && !careerWorldMembership.has(marketCanonicalClub(club))) || club === managedClub
@@ -357,11 +358,11 @@ function returnWindowLoans(window,year=seasonYear) {
 // evidence-backed external European destinations. Anonymous domestic cup cover
 // is not an outgoing market destination.
 function p2OutgoingClubs(){
-  return p2ExternalEnabled?[...new Set([...careerMarketLeagueCatalog.clubs(),...[...p2ExternalClubIndex].filter(([,rows])=>rows.some(row=>row.kind==="european")).map(([club])=>club)])]:[];
+  return p2ExternalEnabled?[...new Set([...careerMarketLeagueCatalog.clubs().filter(expansionClubCanReceive),...[...p2ExternalClubIndex].filter(([,rows])=>rows.some(row=>row.kind==="european")).map(([club])=>club)])]:[];
 }
 
 function updateOutgoingDestinations() {
-  const clubs=[...new Set([...Object.keys(leagueRosters),...Object.keys(careerRosters),...europeanClubs.keys(),...historicalPromotionClubs,...p2OutgoingClubs()].map(marketCanonicalClub))].filter(club=>club!==managedClub&&marketClubLeague(club)===outgoingLeague.value);
+  const clubs=[...new Set([...Object.keys(leagueRosters),...Object.keys(careerRosters),...europeanClubs.keys(),...historicalPromotionClubs,...p2OutgoingClubs()].map(marketCanonicalClub))].filter(club=>club!==managedClub&&expansionClubCanReceive(club)&&marketClubLeague(club)===outgoingLeague.value);
   clubs.sort((a, b) => a.localeCompare(b, "en-GB"));
   outgoingDestination.replaceChildren(selectOption("", "Select a club"), ...clubs.map(club => selectOption(club)));
   outgoingDestination.value = "";
