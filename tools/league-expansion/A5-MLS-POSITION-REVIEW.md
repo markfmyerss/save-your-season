@@ -71,3 +71,7 @@ Mapping: central/defensive/attacking and wide midfield = MID; winger/striker = F
 Owner review of the 95 pending estimates; reconcile the 38 rights/registration holds, five identity holds, four other evidence holds and five unresolved position cases. Independently check 31 already approved rows for current registration and rights; only after approval and those checks should a new inactive candidate be built. The current candidate, live code and saves are untouched.
 
 Run `node tools/league-expansion/verify-a5-mls-position-review.cjs`. Full structured evidence, source links and model output are in `data/league-expansion/mls-depth-position-review-a5.json`.
+
+## Owner approval addendum (2026-12-31)
+
+The owner approved all 49 proposals above. The exact approved position, OVR, POT and value rows are recorded in `a5-mls-position-decision.json`, bound to the original proposal SHA. The separately compiled `mls-depth-position-approved-a5.json` contains only these 49 approved inactive rows. Together with the original 31 approved rows, the raw rated total is 610, with 80 registration/rights-held additions. The earlier 46 estimates remain pending. No current registration, contract rights, recruitment eligibility, candidate integration or release approval is inferred.
