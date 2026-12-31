@@ -2,11 +2,11 @@
 
 ## CODEX: LAUNCH FROM HERE — 2026-12-31 (current authoritative status)
 
-**All five owner-approved expansion releases are published and verified. No pending publication, no unfinished code change from these releases.** Production: https://saveyourseason.com/. Repository: `markfmyerss/save-your-season`. Latest main at this reconciliation: `59c360b048d0079d18f0573482a19da2f94cd321`. Expansion branch was `4900d5990579eeec7ab02fcb7ac06c8bce83d7cc` before this documentation-only update; main is its ancestor. Re-fetch both heads at the next session.
+**All five owner-approved expansion releases and the subsequent career settings layout fix are published. No pending publication or unfinished code change from these releases.** Production: https://saveyourseason.com/. Repository: `markfmyerss/save-your-season`. Latest main at this reconciliation: `435a4ccd6c8faa149b2137f8699be4c61fda2a74`. Expansion branch was `147b3f4414c3d33719d066ec680c071d1815486a` before this documentation-only merge; main is now its ancestor. Re-fetch both heads at the next session.
 
 ### Published release history (in order)
 
-All five Pages runs below were independently rechecked on 2026-12-31: completed successfully. Full changes, tested commits, checks and verification limits are recorded in the individual sections below.
+All six Pages runs below were independently rechecked on 2026-12-31: completed successfully. Full changes, tested commits, checks and verification limits are recorded in the individual sections below.
 
 | Release | Main commit | Branch acceptance CI | Production Pages deployment |
 | --- | --- | --- | --- |
@@ -15,6 +15,7 @@ All five Pages runs below were independently rechecked on 2026-12-31: completed 
 | Estimate disclosure in profiles, not Transfer Center search/shortlist | `47213aa` | [53027734520](https://github.com/markfmyerss/save-your-season/actions/runs/53027734520) | [53031393718](https://github.com/markfmyerss/save-your-season/actions/runs/53031393718) |
 | Career-wide USD/GBP/EUR display currency at setup | `cca3957` | [53032347844](https://github.com/markfmyerss/save-your-season/actions/runs/53032347844) | [53033090650](https://github.com/markfmyerss/save-your-season/actions/runs/53033090650) |
 | Cavan Sullivan primary RM/RW, secondary LM/LW | `59c360b` | [53036061853](https://github.com/markfmyerss/save-your-season/actions/runs/53036061853) | [53036449783](https://github.com/markfmyerss/save-your-season/actions/runs/53036449783) |
+| Career settings aligned card heights | `435a4cc` | [53038942288](https://github.com/markfmyerss/save-your-season/actions/runs/53038942288) | [53039163452](https://github.com/markfmyerss/save-your-season/actions/runs/53039163452) |
 
 ### Current production rules
 
@@ -24,13 +25,13 @@ All five Pages runs below were independently rechecked on 2026-12-31: completed 
 - No estimate suffix on compact search/shortlist player cards; individual player profiles retain disclosure. All 66 new clubs have home-kit-inspired branding and crest fallbacks.
 - Original seven-league January live-squad sync remains active, with the held-candidate review path; expansion monitoring/automated transfer intake is **not approved** and the expansion ledger ships empty. Do not treat older test candidates as real: output starting with TEST is synthetic, and the four previously identified test candidates (including unlabeled entries from older runs) are not actionable.
 
-### Pending visual polish — career settings
+### Published visual polish — career settings
 
-Owner requested aligned card heights. Updated the shared settings grid to stretch cards within each two-column row, with internal content aligned at the top; the single-column mobile layout remains content-sized. Bumped both HTML stylesheet cache keys to v3. No settings controls, defaults, simulation or save behavior changed. Staged on the expansion branch only; **await owner approval before publishing to main**. Local Chrome could not start in the execution environment, so native-browser acceptance is pending.
+Owner requested aligned card heights. Updated the shared settings grid to stretch cards within each two-column row, with internal content aligned at the top; the single-column mobile layout remains content-sized. Bumped both HTML stylesheet cache keys to v3. No settings controls, defaults, simulation or save behavior changed. Branch acceptance CI 53038942288 passed, including Chromium on the built artifact. Owner explicitly approved publication; main commit 435a4ccd6c8faa149b2137f8699be4c61fda2a74 contains only the three CSS/HTML changes, byte-identical to the tested branch files. Production Pages run 53039163452 succeeded. Direct custom-domain access and local Chrome launch were unavailable in this environment, so the live asset bytes and live visual rendering were not independently verified.
 
 ### Exact next step
 
-The career settings visual polish above is the only new pending change. For the next owner request, fetch the latest heads, preserve any dirty/unpushed work, use `codex/league-expansion`, read AGENTS.md and this section, implement/test in isolation, and obtain explicit approval before publishing to main. Do **not** re-run the pre-publication launch compiler or activate expansion monitoring just because older notes call it pending. If asked to continue the expansion, agree the next scope first; January expansion monitoring, further held-player verification, Safari/Firefox, real-device and long multi-season follow-up remain separate outstanding tasks. The latest two releases passed browser acceptance on the actual built artifacts and production byte comparison; a separate live browser retest was not performed. Earlier live browser checks are documented below. Existing save data must remain pinned.
+No feature work is queued for release. For the next owner request, fetch the latest heads, preserve any dirty/unpushed work, use `codex/league-expansion`, read AGENTS.md and this section, implement/test in isolation, and obtain explicit approval before publishing to main. Do **not** re-run the pre-publication launch compiler or activate expansion monitoring just because older notes call it pending. If asked to continue the expansion, agree the next scope first; January expansion monitoring, further held-player verification, Safari/Firefox, real-device and long multi-season follow-up remain separate outstanding tasks. The earlier currency and Sullivan releases passed browser acceptance on the actual built artifacts and production byte comparison; a separate live browser retest was not performed. The settings layout fix passed artifact browser acceptance and Pages deployment, but direct live asset comparison was unavailable. Earlier live browser checks are documented below. Existing save data must remain pinned.
 
 This reconciliation changes **HANDOFF.md only**, keeps all prior release evidence and historical research, and does not deploy or alter production. Older inactive-draft descriptions below are historical, not a reason to repeat publication.
 
