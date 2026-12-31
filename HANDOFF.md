@@ -24,12 +24,23 @@ Base: public main `053a519be60e89b77a1d9a4bcc71a01b00ee7e67` (December 30, 2026)
 - Commit and push after every finished piece and before long/risky work; do not wait for an approaching usage limit. Before each push inspect the staged file list and diff (including generated data) for passwords, API keys, credentials, private information or unintended artifacts. This repository is public. Never include raw archives, personal paths, private account details or credentials.
 - Update **HANDOFF.md** with every push: finished, partially done, exact next step, changed files, checks run/results, known issues. Clearly label **UNFINISHED/BROKEN** at the top if pushing incomplete or broken work. Verify the remote branch head after pushing. Preserve the existing public-main maintenance/approval boundaries in AGENTS.md.
 
-## START HERE — current next step (2026-12-31, Codex)
+## START HERE — current next step (2026-12-31, handed over by Claude)
 
-**A5.9 MLS ownership done (Claude, 2026-12-31); contracts still open.** The owner approved `ownership-proposals-a5.json` in chat and it is applied to the inactive draft only (`a5-ownership-decision.json`).
+**State:** clean stopping point, nothing half-done or broken. Expansion draft inactive; main untouched at `e55e5df`. A5.9 rights, loans and contract dates are applied to the draft as far as evidence allows.
 
-- **Applied:** 4 loans now permanent (Zengue, Baker, Valerius, Jackson); Bright to Atlanta and Nwobodo to Austin; 10 loan terms with published ends (Galoppo exact, Reid now 31 May 2027). 16 opening loans remain. No rating, potential, price, European budget or price proposal changed; five MLS wage references moved slightly.
-- **Current files:** `ratings-values-a5-rights.json`, `finance-a5-rights.json`, `a5-loan-terms-rights.json`, and the rebuilt `expansion-a5-candidate.json`. `apply-a5-ownership.cjs` builds them from the unchanged A5 ratings step; `build-a5-candidate.sh` runs everything in order. Older A3/A4/A5 files are history.
+**Next steps, in order:**
+
+1. **Owner decision, asked and NOT yet answered:** should the game show the 618 archive contract months marked "estimated"? Do not build it until the owner says yes. If yes: a labelled field in the candidate plus display support on this branch; never set `currentContractVerified` for them, and leave published career versions unchanged.
+2. **Speed up the season-end step (no owner decision needed):** index the loan lookups in `realWorldLoanInfo` / `realLoanReturnForPlayer` (`real-loans.js`) with identical results. Rerun `verify-a5-loans.cjs --seasons`, `verify-a5-admission.cjs --season` and the published-career checks.
+3. **First browser test of an expansion career**, including the slow season end and thin squads after loan returns. None has been done. Use a temporary rehearsal copy; do not activate the candidate.
+4. **Then remaining A5 and owner items** in the numbered list at the end of this section.
+
+Details of what was applied today follow.
+
+**A5.9 MLS ownership done (Claude, 2026-12-31).** The owner approved `ownership-proposals-a5.json` in chat and it is applied to the inactive draft only (`a5-ownership-decision.json`).
+
+- **Applied:** 4 loans now permanent (Zengue, Baker, Valerius, Jackson); Bright to Atlanta and Nwobodo to Austin; 10 loan terms with published ends (Galoppo exact, Reid now 31 May 2027). 16 opening loans remained at that step (now 83, below). No rating, potential, price, European budget or price proposal changed; five MLS wage references moved slightly.
+- **Files from this step (since superseded, see below):** `ratings-values-a5-rights.json`, `finance-a5-rights.json`, `a5-loan-terms-rights.json`, and the rebuilt `expansion-a5-candidate.json`. `apply-a5-ownership.cjs` builds them from the unchanged A5 ratings step; `build-a5-candidate.sh` runs everything in order. Older A3/A4/A5 files are history.
 - **Codex's A5.8 decision review is pinned** to the squads at `4bed52e`, so its evidence links still replay. It is a dated review, not the current ownership state.
 - **Resolved, no change:** Turner, Moreno, Wynder, Allen, Miller, Pantemis, Godoy; Ennali and Sofo were position-label differences only.
 - **Checks:** 18 A3-A5 verifiers, `verify-a5-admission --season` (1,449 signable; squads 20-31) and `verify-a5-loans --seasons` (all 16 return once, reload adds none). No browser test; no runtime or main file changed.
@@ -45,9 +56,9 @@ Base: public main `053a519be60e89b77a1d9a4bcc71a01b00ee7e67` (December 30, 2026)
 - **Watch:** the season-end step takes about 35s in Node, up from 27s. `realWorldLoanInfo` and `realLoanReturnForPlayer` scan every returned loan for every player; index them before release. Before summer signings Marítimo has 18 players, Excelsior 19, Fortuna 20 with one forward, Ajax one keeper and Rio Ave two midfielders.
 - **Still open:** 380 players with no usable date (incl. Sudakov); 142 whose listed deal ends or ended by Dec 2026; 7 held loans (Stepanov, Land, Mancha, Zamora, Alders, Romão, Brau); 46 arrivals of unknown type.
 
-**Exact next step:** ask the owner whether the game should show labelled estimated contract dates, then speed up the loan lookups and run the first browser test of an expansion career. Piedrahita (Toronto) and Báez (Inter Miami) are not in the draft; adding them needs owner-approved ratings. In the list below, item 1's MLS cases are finished.
+**Remaining A5 and owner items:**
 
-1. **Next: A5.9 — resolve individual rights, contracts and opening-loan clocks (High reasoning).** Read `tools/league-expansion/A5-MLS-TRANSITION.md`, `data/league-expansion/mls-offseason-review-a5.json`, `mls-offseason-decisions-a5.json`, `registration-audit-a5.json`, `tools/league-expansion/a5-loan-terms.json` and inactive candidate. Begin with 25 priority MLS rows including all 17 known MLS loans. Check official dated transaction/club announcements and exact identity before changing any rights or loan clocks: Bright/Nwobodo still at origins in both ESPN feeds; Baker and Valerius purchase/trade-option notices conflict with opening loan clocks; compare unmatched AZ Jackson to Aziel Jackson only with independent identity evidence, and Toronto's unlinked Piedrahita. Verify all confirmed endings/extensions and exact dates across three new cohorts; retain holds for unknown terms or contested ownership. Create reproducible corrections/evidence and regression tests, seek owner approval for material model policy changes. Do not treat option declines, offseason roster omissions, or names alone as free-agent proof. Do not enable MLS transactions or use the dated CBA reference amounts as balances.
+1. **A5.9 leftovers (hold unless new evidence appears):** the open cases listed above. Piedrahita (Toronto) and Báez (Inter Miami) are not in the draft; adding them needs owner-approved ratings. Do not treat option declines, roster omissions or names alone as free-agent proof. Do not enable MLS transactions or use the dated CBA amounts as balances.
 2. **Separate owner decision before real expansion monitoring/notification activation:** offline January pipeline only; no expansion schedule, authenticated branch call, ledger activation, or new alert stream without explicit approval. Observe main's existing January runs (00:11 UTC Jan 1 2027), without redundant API calls. Reconcile latest main data/ledger/workflow changes before release.
 3. **Remaining A5:** CPU clubs buying nobody from new leagues (investigate recruitment), actual browser tests of unchanged and expansion careers including slow season-end, final release version. A6: actual built Pages artifact, staged-directory 404 checks, approved publication and merge.
 4. **Waiting on owner:** nine price proposals (including Cavan Sullivan's €6.25m at 77 OVR/89 POT; audit other high-potential valuations), eight held ratings, Marc Domenech and Hugo López. Keep `data/league-expansion` and `data/market-candidates` out of the published site.
