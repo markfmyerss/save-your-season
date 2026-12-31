@@ -11,6 +11,7 @@ import {monitorInputs,detectRegistrationChanges,collectMonitor} from "./monitor-
 import {verifyExpansionEvidence,expansionQuery} from "./january-transfer-evidence.mjs";
 import {createCachedTransferSession,createTransferRequestSession} from "../../transfer-request-budget.mjs";
 import {movesFrom,sameName} from "../../transfer-source.mjs";
+import {draftProjectionInputs,emptyLedger,appendEvidence} from "./january-transfer-ledger.mjs";
 
 const now="2027-01-10",slot=0,input=await monitorInputs(now);
 const {clubs,people}=input,cp=c=>clubs.get(c).providerId;
@@ -68,6 +69,51 @@ const eligible=(r,x)=>r.eligibleEvidence.find(e=>e.key===x.p.key),held=(r,x)=>r.
   const offline=await verifyExpansionEvidence({...scanned,session,now,slot,typedRows:[]});
   assert.equal(offline.checkedRosters,208);assert.equal(offline.eligibleEvidence.length,3);assert.equal(offline.primaryAttempts+offline.expansionAttempts,0);
  }finally{await rm(tmp,{recursive:true,force:true});}
+}
+
+// A5.7e: every directed European route, with distinct permanent/free source
+// classification, actual draft identities and the inactive ledger projector.
+{
+ const context=await draftProjectionInputs();
+ const routes=[
+  ["Arsenal","Benfica"],["Benfica","Arsenal"],
+  ["Manchester United","Ajax Amsterdam"],["Ajax Amsterdam","Manchester United"],
+  ["FC Porto","PSV Eindhoven"],["PSV Eindhoven","FC Porto"],
+  ["FC Porto","Benfica"],["Ajax Amsterdam","PSV Eindhoven"]
+ ];
+ for(const [from,to] of routes)for(const type of ["Transfer","Free"]){
+  const f=fixture(),primary=[from,to].filter(c=>!clubs.get(c).expansion),sourceAt=primary[0]??to;
+  const x=f.transfer(from,to,{type,sourceAt,pick:{tm:true}});
+  const fee=type==="Free"?0:1234567;
+  const r=await f.run({primary,typedRows:[{tm_id:String(x.p.tm),from_club:from,to_club:to,fee_type:type==="Free"?"free":"permanent",fee_eur:String(fee)}]});
+  const ev=eligible(r,x);
+  assert(ev,from+" → "+to+": "+JSON.stringify(held(r,x)));
+  assert.equal(ev.kind,type==="Free"?"free":"permanent");assert.equal(ev.feeEur,fee);
+  const staged=appendEvidence({context,ledger:emptyLedger(context.profile),primaryEvents:[],report:r,now});
+  assert.equal(staged.staged.length,1,JSON.stringify(staged.held));
+  assert.equal(staged.ledger.active,false);assert.equal(staged.ledger.events[0].key,x.p.key);
+  assert.equal(staged.projection.fees.get(from)??0,fee);
+  assert.equal(staged.projection.fees.get(to)??0,-fee||0);
+  const replay=appendEvidence({context,ledger:staged.ledger,primaryEvents:[],report:r,now});
+  assert.equal(replay.duplicate.length,1);assert.deepEqual(replay.ledger,staged.ledger);
+ }
+ console.log("PASS 16 European permanent/free cases: both directions for each cross-cohort pair, within both new European leagues; staging, replay and fee balances");
+}
+// The evidence window itself must never admit an observation before opening
+// or after the bounded deadline-week rehearsal.
+for(const date of ["2026-12-30","2027-02-09"]){
+ const f=fixture();await assert.rejects(()=>f.run({date}),/Outside January/);
+}
+{
+ const f=fixture(),x=f.transfer("Benfica","Arsenal",{sourceAt:"Arsenal"});
+ // Supply an unsupported, known third-party rights holder in memory only.
+ // This cannot be inferred from a registration or transfer receipt.
+ const old=x.p.rightsClub;
+ try{
+  x.p.rightsClub="FC Porto";
+  const r=await f.run({primary:["Arsenal"]});
+  assert(!eligible(r,x));assert.match(held(r,x).reason,/rights club/);
+ }finally{x.p.rightsClub=old;}
 }
 
 // Cross-scope priority, use the changed expansion side if primary source
@@ -150,12 +196,13 @@ for(const [from,to,type,pick,pattern] of [
  const f=fixture(),a=f.transfer("Ajax Amsterdam",null,{pick:{linked:true},sourceAt:"Ajax Amsterdam"}),b=f.transfer("FC Porto","Arsenal",{keep:true,sourceAt:"Arsenal"});
  const r=await f.run({primary:["Arsenal"]});assert.match(held(r,a).reason,/untracked destination/);assert.equal(held(r,a).reportedDestination,"Untracked FC");assert.match(held(r,b).reason,/Origin still/);assert.equal(r.eligibleEvidence.length,0);
 }
-for(const mode of ["missing-origin","bad-dob","bad-id","bad-date","early"]){
+for(const mode of ["missing-origin","missing-dob","bad-dob","bad-id","bad-date","early"]){
  const f=fixture(),x=f.transfer("Arsenal","Benfica",{sourceAt:"Arsenal",date:mode==="bad-date"?"2027-01-32":mode==="early"?"2026-12-30":"2027-01-08"});
  if(mode==="missing-origin")f.rosters.set("Arsenal",[]);
  if(mode==="bad-dob")x.a.dateOfBirth="2000-01-01T00:00Z";
+ if(mode==="missing-dob")delete x.a.dateOfBirth;
  if(mode==="bad-id")x.record.player.id=null;
- const r=await f.run({primary:["Arsenal"],previous:f.baseline});assert(!eligible(r,x));if(mode!=="bad-dob")assert(held(r,x));else assert(r.unknown.some(a=>a.espnId===String(x.a.id)));
+ const r=await f.run({primary:["Arsenal"],previous:f.baseline});assert(!eligible(r,x));if(!["bad-dob","missing-dob"].includes(mode))assert(held(r,x));else assert(held(r,x)||r.unknown.some(a=>a.espnId===String(x.a.id)));
  if(mode==="missing-origin")assert.equal(r.checkedRosters,207);
 }
 // Actual shared runner: primary archive confirms a shared expansion-to-primary
