@@ -1,0 +1,5521 @@
+{
+ "schema": 1,
+ "phase": "A5.9",
+ "status": "PROPOSED-NOT-APPLIED",
+ "active": false,
+ "reviewedOn": "2026-12-31",
+ "note": "For owner approval. Nothing here is in the draft. Most loans rest on one source and no source gives a loan end except for Ajax; 30 June 2027 is otherwise an estimate. Archive contract months are published estimates as of about July 2026, used only where the player was at the same club.",
+ "checks": {
+  "loanLabelsComparedWithWikipedia": 17,
+  "loanLabelsAgreeing": 17,
+  "archiveMonthsComparedWithHeldMonths": 160,
+  "archiveMonthsEqual": 138,
+  "archiveEarlier": 15,
+  "archiveLater": 7
+ },
+ "loans": [
+  {
+   "personKey": "ajaxamsterdam:toluarokodare",
+   "name": "Tolu Arokodare",
+   "club": "Ajax Amsterdam",
+   "overall": 80,
+   "valueEur": 21000000,
+   "owner": "Wolverhampton Wanderers",
+   "loanDate": null,
+   "sources": [
+    "https://en.wikipedia.org/wiki/2026–27_AFC_Ajax_season",
+    "API-Football transfers for Ajax Amsterdam"
+   ],
+   "proposedEnd": "2027-06-30",
+   "estimated": false,
+   "evidence": "two-sources"
+  },
+  {
+   "personKey": "psveindhoven:lutsharelgeertruida",
+   "name": "Lutsharel Geertruida",
+   "club": "PSV Eindhoven",
+   "overall": 80,
+   "valueEur": 20000000,
+   "owner": "RB Leipzig",
+   "loanDate": "2026-08-20",
+   "sources": [
+    "API-Football transfers for PSV Eindhoven",
+    "https://bulinews.com/official-leipzig-geertruida-joins-psv-eindhoven-loan"
+   ],
+   "proposedEnd": "2027-06-30",
+   "estimated": true,
+   "evidence": "two-sources"
+  },
+  {
+   "personKey": "ajaxamsterdam:simonadingra",
+   "name": "Simon Adingra",
+   "club": "Ajax Amsterdam",
+   "overall": 77,
+   "valueEur": 19000000,
+   "owner": "Sunderland",
+   "loanDate": null,
+   "sources": [
+    "https://en.wikipedia.org/wiki/2026–27_AFC_Ajax_season",
+    "API-Football transfers for Ajax Amsterdam"
+   ],
+   "proposedEnd": "2027-06-30",
+   "estimated": false,
+   "evidence": "two-sources"
+  },
+  {
+   "personKey": "fcporto:santiagogimenez",
+   "name": "Santiago Gimenez",
+   "club": "FC Porto",
+   "overall": 79,
+   "valueEur": 18500000,
+   "owner": "AC Milan",
+   "loanDate": null,
+   "sources": [
+    "https://en.wikipedia.org/wiki/2026–27_FC_Porto_season",
+    "API-Football transfers for FC Porto"
+   ],
+   "proposedEnd": "2027-06-30",
+   "estimated": true,
+   "evidence": "two-sources"
+  },
+  {
+   "personKey": "benfica:jhonduran",
+   "name": "Jhon Durán",
+   "club": "Benfica",
+   "overall": 78,
+   "valueEur": 15500000,
+   "owner": "Al-Nassr",
+   "loanDate": null,
+   "sources": [
+    "https://en.wikipedia.org/wiki/2026–27_S.L._Benfica_season"
+   ],
+   "proposedEnd": "2027-06-30",
+   "estimated": true,
+   "evidence": "one-source"
+  },
+  {
+   "personKey": "benfica:souffianelkarouani",
+   "name": "Souffian El Karouani",
+   "club": "Benfica",
+   "overall": 77,
+   "valueEur": 13500000,
+   "owner": "Al-Qadisiyah",
+   "loanDate": null,
+   "sources": [
+    "https://en.wikipedia.org/wiki/2026–27_S.L._Benfica_season"
+   ],
+   "proposedEnd": "2027-06-30",
+   "estimated": true,
+   "evidence": "one-source"
+  },
+  {
+   "personKey": "ajaxamsterdam:thilokehrer",
+   "name": "Thilo Kehrer",
+   "club": "Ajax Amsterdam",
+   "overall": 78,
+   "valueEur": 11000000,
+   "owner": "AS Monaco",
+   "loanDate": null,
+   "sources": [
+    "https://en.wikipedia.org/wiki/2026–27_AFC_Ajax_season",
+    "API-Football transfers for Ajax Amsterdam"
+   ],
+   "proposedEnd": "2027-06-30",
+   "estimated": false,
+   "evidence": "two-sources"
+  },
+  {
+   "personKey": "fcporto:souza",
+   "name": "Souza",
+   "club": "FC Porto",
+   "overall": 73,
+   "valueEur": 10000000,
+   "owner": "Tottenham Hotspur",
+   "loanDate": null,
+   "sources": [
+    "https://en.wikipedia.org/wiki/2026–27_FC_Porto_season",
+    "API-Football transfers for FC Porto"
+   ],
+   "proposedEnd": "2027-06-30",
+   "estimated": true,
+   "evidence": "two-sources"
+  },
+  {
+   "personKey": "fcporto:sekofofana",
+   "name": "Seko Fofana",
+   "club": "FC Porto",
+   "overall": 76,
+   "valueEur": 7000000,
+   "owner": "Rennes",
+   "loanDate": null,
+   "sources": [
+    "https://en.wikipedia.org/wiki/2026–27_FC_Porto_season",
+    "API-Football transfers for FC Porto"
+   ],
+   "proposedEnd": "2027-06-30",
+   "estimated": true,
+   "evidence": "two-sources"
+  },
+  {
+   "personKey": "feyenoordrotterdam:javilopez",
+   "name": "Javi López",
+   "club": "Feyenoord Rotterdam",
+   "overall": 76,
+   "valueEur": 5500000,
+   "owner": "Real Sociedad",
+   "loanDate": null,
+   "sources": [
+    "https://en.wikipedia.org/wiki/2026–27_Feyenoord_season",
+    "API-Football transfers for Feyenoord Rotterdam"
+   ],
+   "proposedEnd": "2027-06-30",
+   "estimated": true,
+   "evidence": "two-sources"
+  },
+  {
+   "personKey": "exp:tm:745625",
+   "name": "Jan Plug",
+   "club": "Excelsior",
+   "overall": 76,
+   "valueEur": 5250000,
+   "owner": "Feyenoord",
+   "loanDate": "2026-07-12",
+   "sources": [
+    "API-Football transfers for Excelsior"
+   ],
+   "proposedEnd": "2027-06-30",
+   "estimated": true,
+   "evidence": "one-source"
+  },
+  {
+   "personKey": "exp:tm:971663",
+   "name": "Jeremy Arévalo",
+   "club": "Estrela Amadora",
+   "overall": 68,
+   "valueEur": 4250000,
+   "owner": "VfB Stuttgart",
+   "loanDate": "2026-09-03",
+   "sources": [
+    "API-Football transfers for Estrela Amadora"
+   ],
+   "proposedEnd": "2027-06-30",
+   "estimated": true,
+   "evidence": "one-source"
+  },
+  {
+   "personKey": "exp:tm:743597",
+   "name": "Matheus França",
+   "club": "Alverca",
+   "overall": 69,
+   "valueEur": 3750000,
+   "owner": "Crystal Palace",
+   "loanDate": "2026-09-03",
+   "sources": [
+    "API-Football transfers for Alverca"
+   ],
+   "proposedEnd": "2027-06-30",
+   "estimated": true,
+   "evidence": "one-source"
+  },
+  {
+   "personKey": "exp:tm:663237",
+   "name": "Jacob Ondrejka",
+   "club": "FC Groningen",
+   "overall": 73,
+   "valueEur": 3500000,
+   "owner": "Parma",
+   "loanDate": "2026-08-13",
+   "sources": [
+    "API-Football transfers for FC Groningen"
+   ],
+   "proposedEnd": "2027-06-30",
+   "estimated": true,
+   "evidence": "one-source"
+  },
+  {
+   "personKey": "exp:tm:903359",
+   "name": "Marius Broholm",
+   "club": "FC Utrecht",
+   "overall": 70,
+   "valueEur": 3500000,
+   "owner": "Lille",
+   "loanDate": "2026-08-19",
+   "sources": [
+    "API-Football transfers for FC Utrecht"
+   ],
+   "proposedEnd": "2027-06-30",
+   "estimated": true,
+   "evidence": "one-source"
+  },
+  {
+   "personKey": "exp:tm:987672",
+   "name": "Andrej Kostic",
+   "club": "Sparta Rotterdam",
+   "overall": 67,
+   "valueEur": 3250000,
+   "owner": "AC Milan",
+   "loanDate": "2026-08-18",
+   "sources": [
+    "API-Football transfers for Sparta Rotterdam"
+   ],
+   "proposedEnd": "2027-06-30",
+   "estimated": true,
+   "evidence": "one-source"
+  },
+  {
+   "personKey": "exp:tm:654099",
+   "name": "Diogo Nascimento",
+   "club": "Rio Ave",
+   "overall": 73,
+   "valueEur": 3000000,
+   "owner": "Olympiakos Piraeus",
+   "loanDate": "2026-07-14",
+   "sources": [
+    "API-Football transfers for Rio Ave"
+   ],
+   "proposedEnd": "2027-06-30",
+   "estimated": true,
+   "evidence": "one-source"
+  },
+  {
+   "personKey": "exp:tm:1150372",
+   "name": "Patricio Salas",
+   "club": "FC Famalicão",
+   "overall": 68,
+   "valueEur": 2750000,
+   "owner": "Club America",
+   "loanDate": "2026-09-01",
+   "sources": [
+    "API-Football transfers for FC Famalicão"
+   ],
+   "proposedEnd": "2027-06-30",
+   "estimated": true,
+   "evidence": "one-source"
+  },
+  {
+   "personKey": "necnijmegen:clementbischoff",
+   "name": "Clement Bischoff",
+   "club": "NEC Nijmegen",
+   "overall": 71,
+   "valueEur": 2500000,
+   "owner": "Red Bull Salzburg",
+   "loanDate": "2026-07-21",
+   "sources": [
+    "API-Football transfers for NEC Nijmegen"
+   ],
+   "proposedEnd": "2027-06-30",
+   "estimated": true,
+   "evidence": "one-source"
+  },
+  {
+   "personKey": "exp:tm:486814",
+   "name": "Filip Yavorov Krastev",
+   "club": "PEC Zwolle",
+   "overall": 71,
+   "valueEur": 2500000,
+   "owner": "Lommel United",
+   "loanDate": "2026-09-01",
+   "sources": [
+    "API-Football transfers for PEC Zwolle"
+   ],
+   "proposedEnd": "2027-06-30",
+   "estimated": true,
+   "evidence": "one-source"
+  },
+  {
+   "personKey": "exp:tm:742034",
+   "name": "Leo Linck",
+   "club": "Estrela Amadora",
+   "overall": 74,
+   "valueEur": 2250000,
+   "owner": "Botafogo",
+   "loanDate": "2026-07-20",
+   "sources": [
+    "API-Football transfers for Estrela Amadora"
+   ],
+   "proposedEnd": "2027-06-30",
+   "estimated": true,
+   "evidence": "one-source"
+  },
+  {
+   "personKey": "exp:tm:724025",
+   "name": "Matej Sin",
+   "club": "ADO Den Haag",
+   "overall": 69,
+   "valueEur": 2250000,
+   "owner": "AZ Alkmaar",
+   "loanDate": "2026-08-30",
+   "sources": [
+    "API-Football transfers for ADO Den Haag"
+   ],
+   "proposedEnd": "2027-06-30",
+   "estimated": true,
+   "evidence": "one-source"
+  },
+  {
+   "personKey": "exp:tm:930998",
+   "name": "Yannick Eduardo",
+   "club": "ADO Den Haag",
+   "overall": 72,
+   "valueEur": 2250000,
+   "owner": "1899 Hoffenheim",
+   "loanDate": "2026-07-20",
+   "sources": [
+    "API-Football transfers for ADO Den Haag"
+   ],
+   "proposedEnd": "2027-06-30",
+   "estimated": true,
+   "evidence": "one-source"
+  },
+  {
+   "personKey": "exp:tm:775257",
+   "name": "Aymen Sliti",
+   "club": "Excelsior",
+   "overall": 73,
+   "valueEur": 2250000,
+   "owner": "Feyenoord",
+   "loanDate": "2026-08-03",
+   "sources": [
+    "API-Football transfers for Excelsior"
+   ],
+   "proposedEnd": "2027-06-30",
+   "estimated": true,
+   "evidence": "one-source"
+  },
+  {
+   "personKey": "necnijmegen:almugerakabar",
+   "name": "Almugera Kabar",
+   "club": "NEC Nijmegen",
+   "overall": 68,
+   "valueEur": 2250000,
+   "owner": "Borussia Dortmund",
+   "loanDate": "2026-08-13",
+   "sources": [
+    "API-Football transfers for NEC Nijmegen"
+   ],
+   "proposedEnd": "2027-06-30",
+   "estimated": true,
+   "evidence": "one-source"
+  },
+  {
+   "personKey": "sportingcp:jessederry",
+   "name": "Jesse Derry",
+   "club": "Sporting CP",
+   "overall": 67,
+   "valueEur": 2250000,
+   "owner": "Chelsea",
+   "loanDate": null,
+   "sources": [
+    "https://en.wikipedia.org/wiki/2026–27_Sporting_CP_season",
+    "API-Football transfers for Sporting CP"
+   ],
+   "proposedEnd": "2027-06-30",
+   "estimated": true,
+   "evidence": "two-sources"
+  },
+  {
+   "personKey": "exp:tm:555074",
+   "name": "Oliwier Zych",
+   "club": "Vitória Guimarães",
+   "overall": 73,
+   "valueEur": 2000000,
+   "owner": "Aston Villa",
+   "loanDate": "2026-07-14",
+   "sources": [
+    "API-Football transfers for Vitória Guimarães"
+   ],
+   "proposedEnd": "2027-06-30",
+   "estimated": true,
+   "evidence": "one-source"
+  },
+  {
+   "personKey": "exp:tm:670718",
+   "name": "Diogo Prioste",
+   "club": "Gil Vicente",
+   "overall": 73,
+   "valueEur": 1900000,
+   "owner": "Benfica",
+   "loanDate": "2026-07-02",
+   "sources": [
+    "API-Football transfers for Gil Vicente"
+   ],
+   "proposedEnd": "2027-06-30",
+   "estimated": true,
+   "evidence": "one-source"
+  },
+  {
+   "personKey": "exp:tm:396342",
+   "name": "Toni Borevkovic",
+   "club": "Vitória Guimarães",
+   "overall": 74,
+   "valueEur": 1900000,
+   "owner": "Samsunspor",
+   "loanDate": "2026-09-03",
+   "sources": [
+    "API-Football transfers for Vitória Guimarães"
+   ],
+   "proposedEnd": "2027-06-30",
+   "estimated": true,
+   "evidence": "one-source"
+  },
+  {
+   "personKey": "exp:tm:988406",
+   "name": "Kasper Boogaard",
+   "club": "Willem II",
+   "overall": 69,
+   "valueEur": 1900000,
+   "owner": "AZ Alkmaar",
+   "loanDate": "2026-07-22",
+   "sources": [
+    "API-Football transfers for Willem II"
+   ],
+   "proposedEnd": "2027-06-30",
+   "estimated": true,
+   "evidence": "one-source"
+  },
+  {
+   "personKey": "exp:espn:283177",
+   "name": "William Kokolo",
+   "club": "CD Nacional",
+   "overall": 74,
+   "valueEur": 1800000,
+   "owner": "Hannover 96",
+   "loanDate": "2026-08-19",
+   "sources": [
+    "API-Football transfers for CD Nacional"
+   ],
+   "proposedEnd": "2027-06-30",
+   "estimated": true,
+   "evidence": "one-source"
+  },
+  {
+   "personKey": "exp:tm:613964",
+   "name": "Stelios Andreou",
+   "club": "Estoril",
+   "overall": 71,
+   "valueEur": 1600000,
+   "owner": "Widzew Łódź",
+   "loanDate": "2026-08-05",
+   "sources": [
+    "API-Football transfers for Estoril"
+   ],
+   "proposedEnd": "2027-06-30",
+   "estimated": true,
+   "evidence": "one-source"
+  },
+  {
+   "personKey": "exp:tm:808477",
+   "name": "Ahmed Sidibé",
+   "club": "Vitória Guimarães",
+   "overall": 73,
+   "valueEur": 1500000,
+   "owner": "Venezia",
+   "loanDate": "2026-08-05",
+   "sources": [
+    "API-Football transfers for Vitória Guimarães"
+   ],
+   "proposedEnd": "2027-06-30",
+   "estimated": true,
+   "evidence": "one-source"
+  },
+  {
+   "personKey": "exp:tm:1126894",
+   "name": "Malcolm Jeng",
+   "club": "FC Groningen",
+   "overall": 68,
+   "valueEur": 1500000,
+   "owner": "Reims",
+   "loanDate": "2026-07-29",
+   "sources": [
+    "API-Football transfers for FC Groningen"
+   ],
+   "proposedEnd": "2027-06-30",
+   "estimated": true,
+   "evidence": "one-source"
+  },
+  {
+   "personKey": "exp:tm:1008564",
+   "name": "Billy Van Duijl",
+   "club": "SC Cambuur",
+   "overall": 72,
+   "valueEur": 1400000,
+   "owner": "AZ Alkmaar",
+   "loanDate": "2026-08-24",
+   "sources": [
+    "API-Football transfers for SC Cambuur"
+   ],
+   "proposedEnd": "2027-06-30",
+   "estimated": true,
+   "evidence": "one-source"
+  },
+  {
+   "personKey": "exp:tm:1096744",
+   "name": "Lanroy Machine",
+   "club": "Heerenveen",
+   "overall": 69,
+   "valueEur": 1400000,
+   "owner": "Angers",
+   "loanDate": "2026-07-26",
+   "sources": [
+    "API-Football transfers for Heerenveen"
+   ],
+   "proposedEnd": "2027-06-30",
+   "estimated": true,
+   "evidence": "one-source"
+  },
+  {
+   "personKey": "exp:tm:813437",
+   "name": "Isaac Babadi",
+   "club": "Sparta Rotterdam",
+   "overall": 71,
+   "valueEur": 1400000,
+   "owner": "PSV Eindhoven",
+   "loanDate": "2026-09-01",
+   "sources": [
+    "API-Football transfers for Sparta Rotterdam"
+   ],
+   "proposedEnd": "2027-06-30",
+   "estimated": true,
+   "evidence": "one-source"
+  },
+  {
+   "personKey": "exp:tm:488755",
+   "name": "Jakov Medic",
+   "club": "FC Utrecht",
+   "overall": 71,
+   "valueEur": 1400000,
+   "owner": "Norwich",
+   "loanDate": "2026-08-31",
+   "sources": [
+    "API-Football transfers for FC Utrecht"
+   ],
+   "proposedEnd": "2027-06-30",
+   "estimated": true,
+   "evidence": "one-source"
+  },
+  {
+   "personKey": "exp:tm:637792",
+   "name": "João Veloso",
+   "club": "Moreirense",
+   "overall": 70,
+   "valueEur": 1300000,
+   "owner": "Benfica",
+   "loanDate": "2026-07-12",
+   "sources": [
+    "API-Football transfers for Moreirense"
+   ],
+   "proposedEnd": "2027-06-30",
+   "estimated": true,
+   "evidence": "one-source"
+  },
+  {
+   "personKey": "exp:tm:492313",
+   "name": "Rodrigo Guth",
+   "club": "Fortuna Sittard",
+   "overall": 74,
+   "valueEur": 1300000,
+   "owner": "Talleres Cordoba",
+   "loanDate": "2026-08-18",
+   "sources": [
+    "API-Football transfers for Fortuna Sittard"
+   ],
+   "proposedEnd": "2027-06-30",
+   "estimated": true,
+   "evidence": "one-source"
+  },
+  {
+   "personKey": "exp:tm:409490",
+   "name": "Maxime Delanghe",
+   "club": "Willem II",
+   "overall": 71,
+   "valueEur": 1300000,
+   "owner": "Cercle Brugge",
+   "loanDate": "2026-08-31",
+   "sources": [
+    "API-Football transfers for Willem II"
+   ],
+   "proposedEnd": "2027-06-30",
+   "estimated": true,
+   "evidence": "one-source"
+  },
+  {
+   "personKey": "exp:tm:842718",
+   "name": "Paulinho",
+   "club": "Académico de Viseu",
+   "overall": 71,
+   "valueEur": 1100000,
+   "owner": "Wieczysta Kraków",
+   "loanDate": "2026-08-20",
+   "sources": [
+    "API-Football transfers for Académico de Viseu"
+   ],
+   "proposedEnd": "2027-06-30",
+   "estimated": true,
+   "evidence": "one-source"
+  },
+  {
+   "personKey": "exp:espn:366820",
+   "name": "Leonardo Vonic",
+   "club": "Moreirense",
+   "overall": 73,
+   "valueEur": 1100000,
+   "owner": "FC Porto B",
+   "loanDate": "2026-08-31",
+   "sources": [
+    "API-Football transfers for Moreirense"
+   ],
+   "proposedEnd": "2027-06-30",
+   "estimated": true,
+   "evidence": "one-source"
+  },
+  {
+   "personKey": "exp:espn:290512",
+   "name": "Jason Ceka",
+   "club": "SC Cambuur",
+   "overall": 73,
+   "valueEur": 1100000,
+   "owner": "SV Elversberg",
+   "loanDate": "2026-09-01",
+   "sources": [
+    "API-Football transfers for SC Cambuur"
+   ],
+   "proposedEnd": "2027-06-30",
+   "estimated": true,
+   "evidence": "one-source"
+  },
+  {
+   "personKey": "exp:tm:1014243",
+   "name": "Vivaldo Semedo",
+   "club": "Alverca",
+   "overall": 71,
+   "valueEur": 1000000,
+   "owner": "Watford",
+   "loanDate": "2026-07-15",
+   "sources": [
+    "API-Football transfers for Alverca"
+   ],
+   "proposedEnd": "2027-06-30",
+   "estimated": true,
+   "evidence": "one-source"
+  },
+  {
+   "personKey": "exp:tm:830057",
+   "name": "Gábor Szalai",
+   "club": "Marítimo",
+   "overall": 72,
+   "valueEur": 1000000,
+   "owner": "Ferencvarosi TC",
+   "loanDate": "2026-07-23",
+   "sources": [
+    "API-Football transfers for Marítimo"
+   ],
+   "proposedEnd": "2027-06-30",
+   "estimated": true,
+   "evidence": "one-source"
+  },
+  {
+   "personKey": "exp:tm:997478",
+   "name": "Othniël Raterink",
+   "club": "ADO Den Haag",
+   "overall": 69,
+   "valueEur": 1000000,
+   "owner": "Cagliari",
+   "loanDate": "2026-08-11",
+   "sources": [
+    "API-Football transfers for ADO Den Haag"
+   ],
+   "proposedEnd": "2027-06-30",
+   "estimated": true,
+   "evidence": "one-source"
+  },
+  {
+   "personKey": "exp:tm:439292",
+   "name": "Sydney van Hooijdonk",
+   "club": "PEC Zwolle",
+   "overall": 73,
+   "valueEur": 1000000,
+   "owner": "Estrela",
+   "loanDate": "2026-08-31",
+   "sources": [
+    "API-Football transfers for PEC Zwolle"
+   ],
+   "proposedEnd": "2027-06-30",
+   "estimated": true,
+   "evidence": "one-source"
+  },
+  {
+   "personKey": "exp:tm:728864",
+   "name": "Lequincio Zeefuik",
+   "club": "Fortuna Sittard",
+   "overall": 71,
+   "valueEur": 900000,
+   "owner": "AZ Alkmaar",
+   "loanDate": "2026-06-30",
+   "sources": [
+    "API-Football transfers for Fortuna Sittard"
+   ],
+   "proposedEnd": "2027-06-30",
+   "estimated": true,
+   "evidence": "one-source"
+  },
+  {
+   "personKey": "exp:tm:1050373",
+   "name": "Allen Obando",
+   "club": "CD Nacional",
+   "overall": 67,
+   "valueEur": 800000,
+   "owner": "Inter Miami",
+   "loanDate": "2026-08-12",
+   "sources": [
+    "API-Football transfers for CD Nacional"
+   ],
+   "proposedEnd": "2027-06-30",
+   "estimated": true,
+   "evidence": "one-source"
+  },
+  {
+   "personKey": "exp:tm:738479",
+   "name": "Rafik El Arguioui",
+   "club": "SC Cambuur",
+   "overall": 75,
+   "valueEur": 800000,
+   "owner": "Utrecht",
+   "loanDate": "2026-07-30",
+   "sources": [
+    "API-Football transfers for SC Cambuur"
+   ],
+   "proposedEnd": "2027-06-30",
+   "estimated": true,
+   "evidence": "one-source"
+  },
+  {
+   "personKey": "exp:tm:897481",
+   "name": "Eric Da Silva Moreira",
+   "club": "Excelsior",
+   "overall": 68,
+   "valueEur": 800000,
+   "owner": "Nottingham Forest",
+   "loanDate": "2026-08-25",
+   "sources": [
+    "API-Football transfers for Excelsior"
+   ],
+   "proposedEnd": "2027-06-30",
+   "estimated": true,
+   "evidence": "one-source"
+  },
+  {
+   "personKey": "exp:tm:361070",
+   "name": "Ole Romeny",
+   "club": "Fortuna Sittard",
+   "overall": 72,
+   "valueEur": 800000,
+   "owner": "Oxford United",
+   "loanDate": "2026-07-10",
+   "sources": [
+    "API-Football transfers for Fortuna Sittard"
+   ],
+   "proposedEnd": "2027-06-30",
+   "estimated": true,
+   "evidence": "one-source"
+  },
+  {
+   "personKey": "exp:tm:572519",
+   "name": "Ar'jany Martha",
+   "club": "Telstar",
+   "overall": 70,
+   "valueEur": 800000,
+   "owner": "Rotherham",
+   "loanDate": "2026-09-01",
+   "sources": [
+    "API-Football transfers for Telstar"
+   ],
+   "proposedEnd": "2027-06-30",
+   "estimated": true,
+   "evidence": "one-source"
+  },
+  {
+   "personKey": "exp:tm:926491",
+   "name": "Sem van Duijn",
+   "club": "FC Utrecht",
+   "overall": 69,
+   "valueEur": 800000,
+   "owner": "AZ Alkmaar",
+   "loanDate": "2026-08-27",
+   "sources": [
+    "API-Football transfers for FC Utrecht"
+   ],
+   "proposedEnd": "2027-06-30",
+   "estimated": true,
+   "evidence": "one-source"
+  },
+  {
+   "personKey": "exp:tm:727480",
+   "name": "Jaden Slory",
+   "club": "Willem II",
+   "overall": 70,
+   "valueEur": 800000,
+   "owner": "Feyenoord",
+   "loanDate": "2026-07-06",
+   "sources": [
+    "API-Football transfers for Willem II"
+   ],
+   "proposedEnd": "2027-06-30",
+   "estimated": true,
+   "evidence": "one-source"
+  },
+  {
+   "personKey": "exp:tm:940858",
+   "name": "Leo Shahar",
+   "club": "Arouca",
+   "overall": 68,
+   "valueEur": 700000,
+   "owner": "Newcastle",
+   "loanDate": "2026-09-03",
+   "sources": [
+    "API-Football transfers for Arouca"
+   ],
+   "proposedEnd": "2027-06-30",
+   "estimated": true,
+   "evidence": "one-source"
+  },
+  {
+   "personKey": "exp:espn:3119835",
+   "name": "Aymen Zouin",
+   "club": "Casa Pia",
+   "overall": 66,
+   "valueEur": 700000,
+   "owner": "Parma",
+   "loanDate": "2026-08-20",
+   "sources": [
+    "API-Football transfers for Casa Pia"
+   ],
+   "proposedEnd": "2027-06-30",
+   "estimated": true,
+   "evidence": "one-source"
+  },
+  {
+   "personKey": "exp:tm:908236",
+   "name": "Felipe Florencio Da Silva",
+   "club": "Casa Pia",
+   "overall": 69,
+   "valueEur": 700000,
+   "owner": "FC Porto B",
+   "loanDate": "2026-09-03",
+   "sources": [
+    "API-Football transfers for Casa Pia"
+   ],
+   "proposedEnd": "2027-06-30",
+   "estimated": true,
+   "evidence": "one-source"
+  },
+  {
+   "personKey": "exp:espn:365953",
+   "name": "Samuel Amissah",
+   "club": "Estoril",
+   "overall": 68,
+   "valueEur": 700000,
+   "owner": "Fulham",
+   "loanDate": "2026-08-29",
+   "sources": [
+    "API-Football transfers for Estoril"
+   ],
+   "proposedEnd": "2027-06-30",
+   "estimated": true,
+   "evidence": "one-source"
+  },
+  {
+   "personKey": "exp:tm:1154876",
+   "name": "Kasey Bos",
+   "club": "Excelsior",
+   "overall": 71,
+   "valueEur": 700000,
+   "owner": "FSV Mainz 05",
+   "loanDate": "2026-06-30",
+   "sources": [
+    "API-Football transfers for Excelsior"
+   ],
+   "proposedEnd": "2027-06-30",
+   "estimated": true,
+   "evidence": "one-source"
+  },
+  {
+   "personKey": "exp:tm:565434",
+   "name": "Anthony Descotte",
+   "club": "Fortuna Sittard",
+   "overall": 73,
+   "valueEur": 700000,
+   "owner": "Charleroi",
+   "loanDate": "2026-07-20",
+   "sources": [
+    "API-Football transfers for Fortuna Sittard"
+   ],
+   "proposedEnd": "2027-06-30",
+   "estimated": true,
+   "evidence": "one-source"
+  },
+  {
+   "personKey": "exp:tm:1130803",
+   "name": "Eser Gürbüz",
+   "club": "Willem II",
+   "overall": 68,
+   "valueEur": 700000,
+   "owner": "Heerenveen",
+   "loanDate": "2026-07-20",
+   "sources": [
+    "API-Football transfers for Willem II"
+   ],
+   "proposedEnd": "2027-06-30",
+   "estimated": true,
+   "evidence": "one-source"
+  },
+  {
+   "personKey": "exp:tm:744074",
+   "name": "Rafael Fernandes",
+   "club": "Marítimo",
+   "overall": 72,
+   "valueEur": 600000,
+   "owner": "Lille",
+   "loanDate": "2026-06-30",
+   "sources": [
+    "API-Football transfers for Marítimo"
+   ],
+   "proposedEnd": "2027-06-30",
+   "estimated": true,
+   "evidence": "one-source"
+  },
+  {
+   "personKey": "exp:tm:918445",
+   "name": "Emirhan Demircan",
+   "club": "Telstar",
+   "overall": 68,
+   "valueEur": 500000,
+   "owner": "Utrecht",
+   "loanDate": "2026-07-20",
+   "sources": [
+    "API-Football transfers for Telstar"
+   ],
+   "proposedEnd": "2027-06-30",
+   "estimated": true,
+   "evidence": "one-source"
+  },
+  {
+   "personKey": "exp:tm:1061660",
+   "name": "Silvi Clua",
+   "club": "Casa Pia",
+   "overall": 71,
+   "valueEur": 400000,
+   "owner": "Almeria",
+   "loanDate": "2026-07-24",
+   "sources": [
+    "API-Football transfers for Casa Pia"
+   ],
+   "proposedEnd": "2027-06-30",
+   "estimated": true,
+   "evidence": "one-source"
+  },
+  {
+   "personKey": "exp:tm:1129892",
+   "name": "Israel Ayuma",
+   "club": "Marítimo",
+   "overall": 67,
+   "valueEur": 325000,
+   "owner": "Istra 1961",
+   "loanDate": "2026-08-01",
+   "sources": [
+    "API-Football transfers for Marítimo"
+   ],
+   "proposedEnd": "2027-06-30",
+   "estimated": true,
+   "evidence": "one-source"
+  }
+ ],
+ "special": [
+  {
+   "personKey": "benfica:clementlenglet",
+   "name": "Clément Lenglet",
+   "club": "Benfica",
+   "owner": "Atlético de Madrid",
+   "note": "Loan to June 2027 that then becomes permanent to 2029. Propose keeping him at Benfica with a 2029 contract and no return.",
+   "source": "https://www.rtp.pt/noticias/benfica/clement-lenglet-reforca-o-benfica-por-emprestimo-do-atletico-de-madrid_d1750489"
+  }
+ ],
+ "heldLoans": [
+  {
+   "personKey": "exp:tm:731899",
+   "name": "Álvaro Zamora",
+   "club": "Académico de Viseu",
+   "overall": 72,
+   "valueEur": 1000000,
+   "owner": "Aris Thessalonikis",
+   "loanDate": "2025-08-21",
+   "sources": [
+    "API-Football transfers for Académico de Viseu"
+   ],
+   "reason": "Source also shows him returning to his owner on 2026-06-29, but he is still registered here"
+  },
+  {
+   "personKey": "exp:tm:1082582",
+   "name": "Gustavo Mancha",
+   "club": "Rio Ave",
+   "overall": 72,
+   "valueEur": 1200000,
+   "owner": "Olympiakos Piraeus",
+   "loanDate": "2026-02-01",
+   "sources": [
+    "API-Football transfers for Rio Ave"
+   ],
+   "reason": "Source also shows him returning to his owner on 2026-06-29, but he is still registered here"
+  },
+  {
+   "personKey": "exp:tm:519879",
+   "name": "Guilherme Romão",
+   "club": "Santa Clara",
+   "overall": 76,
+   "valueEur": 600000,
+   "owner": "Atletico Goianiense",
+   "loanDate": "2026-01-30",
+   "sources": [
+    "API-Football transfers for Santa Clara"
+   ],
+   "reason": "Source also shows him returning to his owner on 2026-06-29, but he is still registered here"
+  },
+  {
+   "personKey": "exp:tm:816974",
+   "name": "Tygo Land",
+   "club": "FC Groningen",
+   "overall": 71,
+   "valueEur": 2250000,
+   "owner": "PSV Eindhoven",
+   "loanDate": "2025-08-28",
+   "sources": [
+    "API-Football transfers for FC Groningen"
+   ],
+   "reason": "Source also shows him returning to his owner on 2026-06-29, but he is still registered here"
+  },
+  {
+   "personKey": "exp:tm:891854",
+   "name": "Gerald Alders",
+   "club": "Telstar",
+   "overall": 71,
+   "valueEur": 800000,
+   "owner": "Ajax",
+   "loanDate": "2026-02-02",
+   "sources": [
+    "API-Football transfers for Telstar"
+   ],
+   "reason": "Source also shows him returning to his owner on 2026-06-29, but he is still registered here"
+  },
+  {
+   "personKey": "exp:tm:1045344",
+   "name": "Artem Stepanov",
+   "club": "FC Utrecht",
+   "overall": 73,
+   "valueEur": 5250000,
+   "owner": "Bayer Leverkusen",
+   "loanDate": "2026-01-29",
+   "sources": [
+    "API-Football transfers for FC Utrecht"
+   ],
+   "reason": "Source also shows him returning to his owner on 2026-06-29, but he is still registered here"
+  },
+  {
+   "personKey": "exp:tm:713649",
+   "name": "Miguel Ángel Brau",
+   "club": "Académico de Viseu",
+   "overall": 72,
+   "valueEur": 800000,
+   "owner": "Coventry",
+   "loanDate": "2026-08-27",
+   "sources": [
+    "API-Football transfers for Académico de Viseu"
+   ],
+   "reason": "Source names Coventry as the owner, which looks wrong; owner not confirmed"
+  }
+ ],
+ "contracts": {
+  "published": [
+   {
+    "personKey": "sportingcp:rodrigozalazar",
+    "name": "Rodrigo Zalazar",
+    "club": "Sporting CP",
+    "valueEur": 29000000,
+    "proposedMonth": "2031-06",
+    "source": "https://eco.sapo.pt/2026/05/15/sporting-contrata-zalazar-ao-sporting-de-braga-por-cinco-epocas-e-um-recorde-de-30-milhoes/"
+   },
+   {
+    "personKey": "sportingcp:issadoumbia",
+    "name": "Issa Doumbia",
+    "club": "Sporting CP",
+    "valueEur": 17000000,
+    "proposedMonth": "2031-06",
+    "source": "https://www.record.pt/futebol/futebol-nacional/liga-betclic/sporting/detalhe/oficial-issa-doumbia-assina-pelo-sporting-ate-2031-e-fica-blindado-por-80-milhoes-de-euros"
+   },
+   {
+    "personKey": "sportingcp:sergialtimira",
+    "name": "Sergi Altimira",
+    "club": "Sporting CP",
+    "valueEur": 22000000,
+    "proposedMonth": "2031-06",
+    "source": "https://en.wikipedia.org/wiki/Sergi_Altimira",
+    "note": "Five-year contract signed 30 June 2026; the end month is worked out from that"
+   },
+   {
+    "personKey": "exp:espn:149945",
+    "name": "Son Heung-Min",
+    "club": "LAFC",
+    "valueEur": 17000000,
+    "proposedMonth": "2027-12",
+    "source": "https://www.lafc.com/news/lafc-signs-global-football-icon-son-heung-min",
+    "note": "Club options for 2028 and to June 2029 are not counted"
+   }
+  ],
+  "corrections": [
+   {
+    "personKey": "exp:tm:504143",
+    "name": "Damian Las",
+    "club": "Austin FC",
+    "currentMonth": "2026-12",
+    "proposedMonth": "2027-12",
+    "source": "archive"
+   },
+   {
+    "personKey": "exp:tm:642967",
+    "name": "Brayan Vera",
+    "club": "CF Montréal",
+    "currentMonth": "2026-12",
+    "proposedMonth": "2028-06",
+    "source": "archive"
+   },
+   {
+    "personKey": "exp:tm:323874",
+    "name": "Evander",
+    "club": "FC Cincinnati",
+    "currentMonth": "2026-12",
+    "proposedMonth": "2027-12",
+    "source": "https://www.fccincinnati.com/news/fc-cincinnati-acquire-brazilian-attacking-midfielder-evander-as-designated-player"
+   }
+  ],
+  "archiveMonths": [
+   {
+    "personKey": "exp:tm:991268",
+    "name": "Samu Aghehowa",
+    "club": "FC Porto",
+    "valueEur": 41000000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "sportingcp:goncaloinacio",
+    "name": "Gonçalo Inácio",
+    "club": "Sporting CP",
+    "valueEur": 40000000,
+    "proposedMonth": "2030-06"
+   },
+   {
+    "personKey": "fcporto:diogocosta",
+    "name": "Diogo Costa",
+    "club": "FC Porto",
+    "valueEur": 36500000,
+    "proposedMonth": "2030-06"
+   },
+   {
+    "personKey": "benfica:vangelispavlidis",
+    "name": "Vangelis Pavlidis",
+    "club": "Benfica",
+    "valueEur": 28500000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "sportingcp:luissuarez",
+    "name": "Luis Suárez",
+    "club": "Sporting CP",
+    "valueEur": 27500000,
+    "proposedMonth": "2030-06"
+   },
+   {
+    "personKey": "feyenoordrotterdam:givairoread",
+    "name": "Givairo Read",
+    "club": "Feyenoord Rotterdam",
+    "valueEur": 25000000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "benfica:anatoliytrubin",
+    "name": "Anatoliy Trubin",
+    "club": "Benfica",
+    "valueEur": 25000000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "feyenoordrotterdam:anishadjmoussa",
+    "name": "Anis Hadj Moussa",
+    "club": "Feyenoord Rotterdam",
+    "valueEur": 23500000,
+    "proposedMonth": "2030-06"
+   },
+   {
+    "personKey": "sportingcp:zenodebast",
+    "name": "Zeno Debast",
+    "club": "Sporting CP",
+    "valueEur": 23000000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "psveindhoven:paulwanner",
+    "name": "Paul Wanner",
+    "club": "PSV Eindhoven",
+    "valueEur": 21000000,
+    "proposedMonth": "2030-06"
+   },
+   {
+    "personKey": "fcporto:albertocosta",
+    "name": "Alberto Costa",
+    "club": "FC Porto",
+    "valueEur": 19500000,
+    "proposedMonth": "2030-06"
+   },
+   {
+    "personKey": "feyenoordrotterdam:lucianovalente",
+    "name": "Luciano Valente",
+    "club": "Feyenoord Rotterdam",
+    "valueEur": 18500000,
+    "proposedMonth": "2030-06"
+   },
+   {
+    "personKey": "psveindhoven:serginodest",
+    "name": "Sergiño Dest",
+    "club": "PSV Eindhoven",
+    "valueEur": 18500000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "psveindhoven:maurojunior",
+    "name": "Mauro Júnior",
+    "club": "PSV Eindhoven",
+    "valueEur": 18000000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "braga:pauvictor",
+    "name": "Pau Víctor",
+    "club": "Braga",
+    "valueEur": 17000000,
+    "proposedMonth": "2030-06"
+   },
+   {
+    "personKey": "psveindhoven:yarekgasiorowski",
+    "name": "Yarek Gasiorowski",
+    "club": "PSV Eindhoven",
+    "valueEur": 16000000,
+    "proposedMonth": "2030-06"
+   },
+   {
+    "personKey": "sportingcp:ivanfresneda",
+    "name": "Iván Fresneda",
+    "club": "Sporting CP",
+    "valueEur": 16000000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "psveindhoven:guustil",
+    "name": "Guus Til",
+    "club": "PSV Eindhoven",
+    "valueEur": 15000000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "psveindhoven:dennisman",
+    "name": "Dennis Man",
+    "club": "PSV Eindhoven",
+    "valueEur": 14000000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "benfica:fredrikaursnes",
+    "name": "Fredrik Aursnes",
+    "club": "Benfica",
+    "valueEur": 13000000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "azalkmaar:peerkoopmeiners",
+    "name": "Peer Koopmeiners",
+    "club": "AZ Alkmaar",
+    "valueEur": 12000000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "psveindhoven:rubenvanbommel",
+    "name": "Ruben Van Bommel",
+    "club": "PSV Eindhoven",
+    "valueEur": 12000000,
+    "proposedMonth": "2030-06"
+   },
+   {
+    "personKey": "feyenoordrotterdam:jordanbos",
+    "name": "Jordan Bos",
+    "club": "Feyenoord Rotterdam",
+    "valueEur": 11000000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "feyenoordrotterdam:semsteijn",
+    "name": "Sem Steijn",
+    "club": "Feyenoord Rotterdam",
+    "valueEur": 10500000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "exp:tm:482072",
+    "name": "Kévin Denkey",
+    "club": "FC Cincinnati",
+    "valueEur": 10500000,
+    "proposedMonth": "2028-12"
+   },
+   {
+    "personKey": "feyenoordrotterdam:tsuyoshiwatanabe",
+    "name": "Tsuyoshi Watanabe",
+    "club": "Feyenoord Rotterdam",
+    "valueEur": 10000000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "braga:ricardohorta",
+    "name": "Ricardo Horta",
+    "club": "Braga",
+    "valueEur": 10000000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:631404",
+    "name": "Gorby",
+    "club": "Braga",
+    "valueEur": 10000000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "fctwente:bartvanrooij",
+    "name": "Bart van Rooij",
+    "club": "FC Twente",
+    "valueEur": 9750000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:569376",
+    "name": "Yanis Begraoui",
+    "club": "Estoril",
+    "valueEur": 9250000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "braga:mariodorgeles",
+    "name": "Mario Dorgeles",
+    "club": "Braga",
+    "valueEur": 9000000,
+    "proposedMonth": "2030-06"
+   },
+   {
+    "personKey": "exp:tm:331511",
+    "name": "Ricard Puig",
+    "club": "LA Galaxy",
+    "valueEur": 9000000,
+    "proposedMonth": "2027-12"
+   },
+   {
+    "personKey": "fctwente:ruudnijstad",
+    "name": "Ruud Nijstad",
+    "club": "FC Twente",
+    "valueEur": 8750000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "exp:tm:1061975",
+    "name": "Mathias De Amorim",
+    "club": "FC Famalicão",
+    "valueEur": 8750000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "azalkmaar:mexxmeerdink",
+    "name": "Mexx Meerdink",
+    "club": "AZ Alkmaar",
+    "valueEur": 8250000,
+    "proposedMonth": "2030-06"
+   },
+   {
+    "personKey": "exp:tm:236045",
+    "name": "Denis Bouanga",
+    "club": "LAFC",
+    "valueEur": 8250000,
+    "proposedMonth": "2028-12"
+   },
+   {
+    "personKey": "benfica:alexanderbah",
+    "name": "Alexander Bah",
+    "club": "Benfica",
+    "valueEur": 8000000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "exp:tm:546186",
+    "name": "Georgios Vagiannidis",
+    "club": "Sporting CP",
+    "valueEur": 8000000,
+    "proposedMonth": "2030-06"
+   },
+   {
+    "personKey": "exp:tm:440988",
+    "name": "Martín Ojeda",
+    "club": "Orlando City SC",
+    "valueEur": 8000000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "exp:tm:398402",
+    "name": "Sam Surridge",
+    "club": "Nashville SC",
+    "valueEur": 7750000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:542684",
+    "name": "Jacob Trenskow",
+    "club": "Heerenveen",
+    "valueEur": 7500000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "ajaxamsterdam:abdellahouazane",
+    "name": "Abdellah Ouazane",
+    "club": "Ajax Amsterdam",
+    "valueEur": 7250000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "fctwente:sondreorjasaeter",
+    "name": "Sondre Ørjasaeter",
+    "club": "FC Twente",
+    "valueEur": 7250000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "exp:tm:1053206",
+    "name": "Oumar Camara",
+    "club": "Vitória Guimarães",
+    "valueEur": 7250000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "azalkmaar:elijahdijkstra",
+    "name": "Elijah Dijkstra",
+    "club": "AZ Alkmaar",
+    "valueEur": 7000000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "fctwente:ramizzerrouki",
+    "name": "Ramiz Zerrouki",
+    "club": "FC Twente",
+    "valueEur": 6750000,
+    "proposedMonth": "2027-06"
+   },
+   {
+    "personKey": "exp:tm:782476",
+    "name": "Yoann Cathline",
+    "club": "FC Utrecht",
+    "valueEur": 6500000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "exp:tm:1009732",
+    "name": "Cavan Sullivan",
+    "club": "Philadelphia Union",
+    "valueEur": 6250000,
+    "proposedMonth": "2028-12"
+   },
+   {
+    "personKey": "exp:tm:263804",
+    "name": "Pep Biel",
+    "club": "Charlotte FC",
+    "valueEur": 6000000,
+    "proposedMonth": "2027-12"
+   },
+   {
+    "personKey": "exp:tm:795738",
+    "name": "Paxten Aaronson",
+    "club": "Colorado Rapids",
+    "valueEur": 5750000,
+    "proposedMonth": "2030-12"
+   },
+   {
+    "personKey": "exp:tm:858719",
+    "name": "Telasco Segovia",
+    "club": "Inter Miami CF",
+    "valueEur": 5750000,
+    "proposedMonth": "2029-12"
+   },
+   {
+    "personKey": "exp:tm:1193844",
+    "name": "Adri Mehmeti",
+    "club": "Red Bull New York",
+    "valueEur": 5750000,
+    "proposedMonth": "2028-12"
+   },
+   {
+    "personKey": "azalkmaar:densokasius",
+    "name": "Denso Kasius",
+    "club": "AZ Alkmaar",
+    "valueEur": 5250000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "fctwente:daanrots",
+    "name": "Daan Rots",
+    "club": "FC Twente",
+    "valueEur": 5250000,
+    "proposedMonth": "2027-06"
+   },
+   {
+    "personKey": "fctwente:kristianhlynsson",
+    "name": "Kristian Hlynsson",
+    "club": "FC Twente",
+    "valueEur": 5250000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "psveindhoven:armandoobispo",
+    "name": "Armando Obispo",
+    "club": "PSV Eindhoven",
+    "valueEur": 5250000,
+    "proposedMonth": "2027-06"
+   },
+   {
+    "personKey": "benfica:danielbanjaqui",
+    "name": "Daniel Banjaqui",
+    "club": "Benfica",
+    "valueEur": 5250000,
+    "proposedMonth": "2031-06"
+   },
+   {
+    "personKey": "exp:tm:499859",
+    "name": "Kristoffer Velde",
+    "club": "Portland Timbers",
+    "valueEur": 5250000,
+    "proposedMonth": "2028-12"
+   },
+   {
+    "personKey": "ajaxamsterdam:antongaaei",
+    "name": "Anton Gaaei",
+    "club": "Ajax Amsterdam",
+    "valueEur": 5000000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "azalkmaar:meesdewit",
+    "name": "Mees De Wit",
+    "club": "AZ Alkmaar",
+    "valueEur": 5000000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "fctwente:stavlemkin",
+    "name": "Stav Lemkin",
+    "club": "FC Twente",
+    "valueEur": 5000000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:565436",
+    "name": "Alonzo Engwanda",
+    "club": "FC Utrecht",
+    "valueEur": 5000000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:593862",
+    "name": "Thomas Beelen",
+    "club": "Feyenoord Rotterdam",
+    "valueEur": 5000000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:719442",
+    "name": "David Da Costa",
+    "club": "Portland Timbers",
+    "valueEur": 5000000,
+    "proposedMonth": "2028-12"
+   },
+   {
+    "personKey": "exp:tm:950873",
+    "name": "Jorge Ruvalcaba",
+    "club": "Red Bull New York",
+    "valueEur": 5000000,
+    "proposedMonth": "2030-06"
+   },
+   {
+    "personKey": "feyenoordrotterdam:thijskraaijeveld",
+    "name": "Thijs Kraaijeveld",
+    "club": "Feyenoord Rotterdam",
+    "valueEur": 4750000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:577455",
+    "name": "Ringo Meerveld",
+    "club": "Heerenveen",
+    "valueEur": 4750000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "benfica:anisiocabral",
+    "name": "Anísio Cabral",
+    "club": "Benfica",
+    "valueEur": 4750000,
+    "proposedMonth": "2031-06"
+   },
+   {
+    "personKey": "sportingcp:eduardofelicissimo",
+    "name": "Eduardo Felicíssimo",
+    "club": "Sporting CP",
+    "valueEur": 4750000,
+    "proposedMonth": "2030-06"
+   },
+   {
+    "personKey": "azalkmaar:mateochavez",
+    "name": "Mateo Chávez",
+    "club": "AZ Alkmaar",
+    "valueEur": 4500000,
+    "proposedMonth": "2030-06"
+   },
+   {
+    "personKey": "feyenoordrotterdam:gijssmal",
+    "name": "Gijs Smal",
+    "club": "Feyenoord Rotterdam",
+    "valueEur": 4500000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:869067",
+    "name": "Oliver Braude",
+    "club": "Heerenveen",
+    "valueEur": 4500000,
+    "proposedMonth": "2027-06"
+   },
+   {
+    "personKey": "psveindhoven:noahfernandez",
+    "name": "Noah Fernandez",
+    "club": "PSV Eindhoven",
+    "valueEur": 4500000,
+    "proposedMonth": "2030-06"
+   },
+   {
+    "personKey": "exp:tm:868622",
+    "name": "Taichi Fukui",
+    "club": "Arouca",
+    "valueEur": 4500000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "braga:diegorodrigues",
+    "name": "Diego Rodrigues",
+    "club": "Braga",
+    "valueEur": 4500000,
+    "proposedMonth": "2030-06"
+   },
+   {
+    "personKey": "exp:tm:703460",
+    "name": "Dor Turgeman",
+    "club": "New England Revolution",
+    "valueEur": 4500000,
+    "proposedMonth": "2028-12"
+   },
+   {
+    "personKey": "exp:tm:907131",
+    "name": "Agustin Ojeda",
+    "club": "New York City FC",
+    "valueEur": 4500000,
+    "proposedMonth": "2028-12"
+   },
+   {
+    "personKey": "ajaxamsterdam:aaronbouwman",
+    "name": "Aaron Bouwman",
+    "club": "Ajax Amsterdam",
+    "valueEur": 4250000,
+    "proposedMonth": "2030-06"
+   },
+   {
+    "personKey": "azalkmaar:romejaydenowusuoduro",
+    "name": "Rome-Jayden Owusu-Oduro",
+    "club": "AZ Alkmaar",
+    "valueEur": 4250000,
+    "proposedMonth": "2030-06"
+   },
+   {
+    "personKey": "azalkmaar:weslleypatati",
+    "name": "Weslley Patati",
+    "club": "AZ Alkmaar",
+    "valueEur": 4250000,
+    "proposedMonth": "2030-06"
+   },
+   {
+    "personKey": "exp:tm:928592",
+    "name": "Marvin Young",
+    "club": "Sparta Rotterdam",
+    "valueEur": 4250000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "exp:tm:549038",
+    "name": "Rodrigo Pinheiro",
+    "club": "FC Famalicão",
+    "valueEur": 4250000,
+    "proposedMonth": "2027-06"
+   },
+   {
+    "personKey": "exp:tm:868101",
+    "name": "Sorriso",
+    "club": "FC Famalicão",
+    "valueEur": 4250000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "exp:tm:1057523",
+    "name": "Rafael Nel",
+    "club": "Sporting CP",
+    "valueEur": 4250000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "exp:tm:1047860",
+    "name": "Gustavo da Silva",
+    "club": "Vitória Guimarães",
+    "valueEur": 4250000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:877140",
+    "name": "Gonçalo Nogueira",
+    "club": "Vitória Guimarães",
+    "valueEur": 4250000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:1213080",
+    "name": "Mateo Silvetti",
+    "club": "Inter Miami CF",
+    "valueEur": 4250000,
+    "proposedMonth": "2029-12"
+   },
+   {
+    "personKey": "exp:tm:484756",
+    "name": "Djordje Mihailovic",
+    "club": "Toronto FC",
+    "valueEur": 4250000,
+    "proposedMonth": "2028-12"
+   },
+   {
+    "personKey": "exp:tm:899163",
+    "name": "Marcus Linday",
+    "club": "Heerenveen",
+    "valueEur": 4000000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "exp:tm:703324",
+    "name": "Figueiredo",
+    "club": "Alverca",
+    "valueEur": 4000000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:955253",
+    "name": "Bastien Meupiyou",
+    "club": "Alverca",
+    "valueEur": 4000000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "braga:vitorcarvalho",
+    "name": "Vítor Carvalho",
+    "club": "Braga",
+    "valueEur": 4000000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:656409",
+    "name": "Léo Realpe",
+    "club": "FC Famalicão",
+    "valueEur": 4000000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "exp:tm:389255",
+    "name": "Brandon Vázquez",
+    "club": "Austin FC",
+    "valueEur": 4000000,
+    "proposedMonth": "2028-12"
+   },
+   {
+    "personKey": "exp:tm:950443",
+    "name": "Idan Toklomati",
+    "club": "Charlotte FC",
+    "valueEur": 4000000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "exp:tm:271098",
+    "name": "Philip Zinckernagel",
+    "club": "Chicago Fire FC",
+    "valueEur": 4000000,
+    "proposedMonth": "2028-12"
+   },
+   {
+    "personKey": "exp:tm:479870",
+    "name": "Alonso Martínez",
+    "club": "New York City FC",
+    "valueEur": 4000000,
+    "proposedMonth": "2027-12"
+   },
+   {
+    "personKey": "exp:tm:407663",
+    "name": "Onni Valakari",
+    "club": "San Diego FC",
+    "valueEur": 4000000,
+    "proposedMonth": "2028-12"
+   },
+   {
+    "personKey": "exp:tm:805451",
+    "name": "Maas Willemsen",
+    "club": "Heerenveen",
+    "valueEur": 3750000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "exp:tm:258005",
+    "name": "João Carvalho",
+    "club": "Estoril",
+    "valueEur": 3750000,
+    "proposedMonth": "2027-06"
+   },
+   {
+    "personKey": "exp:tm:429309",
+    "name": "Jordan Holsgrove",
+    "club": "Estoril",
+    "valueEur": 3750000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:344457",
+    "name": "Lazar Carevic",
+    "club": "FC Famalicão",
+    "valueEur": 3750000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:420189",
+    "name": "Tom van de Looi",
+    "club": "FC Famalicão",
+    "valueEur": 3750000,
+    "proposedMonth": "2027-06"
+   },
+   {
+    "personKey": "exp:tm:1137979",
+    "name": "Tiago Silva",
+    "club": "FC Porto",
+    "valueEur": 3750000,
+    "proposedMonth": "2031-06"
+   },
+   {
+    "personKey": "exp:tm:724035",
+    "name": "Andreas Ntoi",
+    "club": "Rio Ave",
+    "valueEur": 3750000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:207593",
+    "name": "Prince Owusu",
+    "club": "CF Montréal",
+    "valueEur": 3750000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:658529",
+    "name": "Maxwell Woledzi",
+    "club": "Nashville SC",
+    "valueEur": 3750000,
+    "proposedMonth": "2028-12"
+   },
+   {
+    "personKey": "exp:tm:1016918",
+    "name": "Peyton Miller",
+    "club": "New England Revolution",
+    "valueEur": 3750000,
+    "proposedMonth": "2027-12"
+   },
+   {
+    "personKey": "azalkmaar:rozangelodaal",
+    "name": "Ro-Zangelo Daal",
+    "club": "AZ Alkmaar",
+    "valueEur": 3500000,
+    "proposedMonth": "2030-06"
+   },
+   {
+    "personKey": "exp:tm:340459",
+    "name": "Dani de Wit",
+    "club": "FC Utrecht",
+    "valueEur": 3500000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:422760",
+    "name": "Mathis Suray",
+    "club": "Go Ahead Eagles",
+    "valueEur": 3500000,
+    "proposedMonth": "2027-06"
+   },
+   {
+    "personKey": "exp:tm:898721",
+    "name": "Chissumba",
+    "club": "Alverca",
+    "valueEur": 3500000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:732096",
+    "name": "Santi García",
+    "club": "Gil Vicente",
+    "valueEur": 3500000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:958473",
+    "name": "Édier Ocampo",
+    "club": "Vancouver Whitecaps",
+    "valueEur": 3500000,
+    "proposedMonth": "2027-12"
+   },
+   {
+    "personKey": "ajaxamsterdam:owenwijndal",
+    "name": "Owen Wijndal",
+    "club": "Ajax Amsterdam",
+    "valueEur": 3250000,
+    "proposedMonth": "2027-06"
+   },
+   {
+    "personKey": "exp:tm:671738",
+    "name": "Thom Van Bergen",
+    "club": "FC Groningen",
+    "valueEur": 3250000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "fctwente:thomasvandenbelt",
+    "name": "Thomas van den Belt",
+    "club": "FC Twente",
+    "valueEur": 3250000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "exp:tm:314915",
+    "name": "Siebe Horemans",
+    "club": "FC Utrecht",
+    "valueEur": 3250000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:288253",
+    "name": "Jerry St. Juste",
+    "club": "Feyenoord Rotterdam",
+    "valueEur": 3250000,
+    "proposedMonth": "2027-06"
+   },
+   {
+    "personKey": "exp:tm:503638",
+    "name": "Mohamed Ihattaren",
+    "club": "Fortuna Sittard",
+    "valueEur": 3250000,
+    "proposedMonth": "2027-06"
+   },
+   {
+    "personKey": "necnijmegen:gonzalocrettaz",
+    "name": "Gonzalo Crettaz",
+    "club": "NEC Nijmegen",
+    "valueEur": 3250000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "necnijmegen:noelebreton",
+    "name": "Noé Lebreton",
+    "club": "NEC Nijmegen",
+    "valueEur": 3250000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "exp:tm:1073601",
+    "name": "Rúben Furtado",
+    "club": "Braga",
+    "valueEur": 3250000,
+    "proposedMonth": "2027-06"
+   },
+   {
+    "personKey": "exp:tm:487167",
+    "name": "Cezary Miszta",
+    "club": "Rio Ave",
+    "valueEur": 3250000,
+    "proposedMonth": "2027-06"
+   },
+   {
+    "personKey": "exp:tm:666539",
+    "name": "Beni Mukendi",
+    "club": "Vitória Guimarães",
+    "valueEur": 3250000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "exp:tm:1086377",
+    "name": "Kaick",
+    "club": "FC Dallas",
+    "valueEur": 3250000,
+    "proposedMonth": "2028-12"
+   },
+   {
+    "personKey": "exp:tm:474249",
+    "name": "Jesús Ferreira",
+    "club": "Seattle Sounders FC",
+    "valueEur": 3250000,
+    "proposedMonth": "2027-12"
+   },
+   {
+    "personKey": "exp:tm:193081",
+    "name": "Ryan Gauld",
+    "club": "Vancouver Whitecaps",
+    "valueEur": 3250000,
+    "proposedMonth": "2027-12"
+   },
+   {
+    "personKey": "exp:tm:613781",
+    "name": "Vasilios Zagaritis",
+    "club": "Heerenveen",
+    "valueEur": 3000000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:735700",
+    "name": "Maxence Rivera",
+    "club": "Heerenveen",
+    "valueEur": 3000000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "necnijmegen:darkonejasmic",
+    "name": "Darko Nejasmic",
+    "club": "NEC Nijmegen",
+    "valueEur": 3000000,
+    "proposedMonth": "2027-06"
+   },
+   {
+    "personKey": "exp:tm:291939",
+    "name": "Samu",
+    "club": "Vitória Guimarães",
+    "valueEur": 3000000,
+    "proposedMonth": "2027-06"
+   },
+   {
+    "personKey": "exp:tm:950131",
+    "name": "Tomás Jacob",
+    "club": "Atlanta United FC",
+    "valueEur": 3000000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "exp:tm:833817",
+    "name": "Ahmed Qasim",
+    "club": "Nashville SC",
+    "valueEur": 3000000,
+    "proposedMonth": "2027-12"
+   },
+   {
+    "personKey": "exp:tm:867762",
+    "name": "Patrick Yazbek",
+    "club": "Nashville SC",
+    "valueEur": 3000000,
+    "proposedMonth": "2027-12"
+   },
+   {
+    "personKey": "exp:tm:371864",
+    "name": "David Brekalo",
+    "club": "Orlando City SC",
+    "valueEur": 3000000,
+    "proposedMonth": "2027-12"
+   },
+   {
+    "personKey": "exp:tm:605144",
+    "name": "Cole Bassett",
+    "club": "Portland Timbers",
+    "valueEur": 3000000,
+    "proposedMonth": "2027-12"
+   },
+   {
+    "personKey": "exp:tm:1245678",
+    "name": "Beau Leroux",
+    "club": "San Jose Earthquakes",
+    "valueEur": 3000000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:855145",
+    "name": "Preston Judd",
+    "club": "San Jose Earthquakes",
+    "valueEur": 3000000,
+    "proposedMonth": "2027-12"
+   },
+   {
+    "personKey": "exp:tm:309196",
+    "name": "Yohei Takaoka",
+    "club": "Vancouver Whitecaps",
+    "valueEur": 3000000,
+    "proposedMonth": "2027-06"
+   },
+   {
+    "personKey": "exp:tm:562383",
+    "name": "Tristan Blackmon",
+    "club": "Vancouver Whitecaps",
+    "valueEur": 3000000,
+    "proposedMonth": "2030-06"
+   },
+   {
+    "personKey": "exp:tm:1088697",
+    "name": "Jinairo Johnson",
+    "club": "Ajax Amsterdam",
+    "valueEur": 2750000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:570597",
+    "name": "Matisse Didden",
+    "club": "FC Utrecht",
+    "valueEur": 2750000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:725816",
+    "name": "Bernt Klaverboer",
+    "club": "Heerenveen",
+    "valueEur": 2750000,
+    "proposedMonth": "2027-06"
+   },
+   {
+    "personKey": "exp:tm:1255744",
+    "name": "Lushendry Martes",
+    "club": "Sparta Rotterdam",
+    "valueEur": 2750000,
+    "proposedMonth": "2030-06"
+   },
+   {
+    "personKey": "benfica:joseneto",
+    "name": "José Neto",
+    "club": "Benfica",
+    "valueEur": 2750000,
+    "proposedMonth": "2031-06"
+   },
+   {
+    "personKey": "exp:tm:388545",
+    "name": "Ricard Sánchez",
+    "club": "Estoril",
+    "valueEur": 2750000,
+    "proposedMonth": "2027-06"
+   },
+   {
+    "personKey": "exp:tm:862628",
+    "name": "Marvin Elimbi",
+    "club": "Gil Vicente",
+    "valueEur": 2750000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:663254",
+    "name": "Dinis Pinto",
+    "club": "Moreirense",
+    "valueEur": 2750000,
+    "proposedMonth": "2027-06"
+   },
+   {
+    "personKey": "exp:tm:684348",
+    "name": "João Mendes",
+    "club": "Vitória Guimarães",
+    "valueEur": 2750000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:1378320",
+    "name": "Mbekezeli Mbokazi",
+    "club": "Chicago Fire FC",
+    "valueEur": 2750000,
+    "proposedMonth": "2029-12"
+   },
+   {
+    "personKey": "exp:tm:1220232",
+    "name": "Lucas Sanabria",
+    "club": "LA Galaxy",
+    "valueEur": 2750000,
+    "proposedMonth": "2029-12"
+   },
+   {
+    "personKey": "exp:tm:446093",
+    "name": "Ryan Porteous",
+    "club": "LAFC",
+    "valueEur": 2750000,
+    "proposedMonth": "2028-12"
+   },
+   {
+    "personKey": "exp:tm:1309585",
+    "name": "Ezekiel Alladoh",
+    "club": "Philadelphia Union",
+    "valueEur": 2750000,
+    "proposedMonth": "2028-12"
+   },
+   {
+    "personKey": "exp:tm:1242126",
+    "name": "Aiden Hezarkhani",
+    "club": "Real Salt Lake",
+    "valueEur": 2750000,
+    "proposedMonth": "2028-12"
+   },
+   {
+    "personKey": "exp:tm:562560",
+    "name": "Alex Roldan",
+    "club": "Seattle Sounders FC",
+    "valueEur": 2750000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "exp:tm:663424",
+    "name": "Lasse Berg Johnsen",
+    "club": "Sporting Kansas City",
+    "valueEur": 2750000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:1242183",
+    "name": "Jivayno Zinhagel",
+    "club": "Feyenoord Rotterdam",
+    "valueEur": 2500000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:378482",
+    "name": "Patrick Sequeira",
+    "club": "Casa Pia",
+    "valueEur": 2500000,
+    "proposedMonth": "2027-06"
+   },
+   {
+    "personKey": "exp:tm:879236",
+    "name": "Zé Vitor",
+    "club": "CD Nacional",
+    "valueEur": 2500000,
+    "proposedMonth": "2027-06"
+   },
+   {
+    "personKey": "exp:tm:337799",
+    "name": "Pedro Ferreira",
+    "club": "Santa Clara",
+    "valueEur": 2500000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:688881",
+    "name": "Vinícius Lopes",
+    "club": "Santa Clara",
+    "valueEur": 2500000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:808475",
+    "name": "MT",
+    "club": "Santa Clara",
+    "valueEur": 2500000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:1086722",
+    "name": "Rodrigo Dias",
+    "club": "Sporting CP",
+    "valueEur": 2500000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "sportingcp:salvadorblopa",
+    "name": "Salvador Blopa",
+    "club": "Sporting CP",
+    "valueEur": 2500000,
+    "proposedMonth": "2030-06"
+   },
+   {
+    "personKey": "exp:tm:661147",
+    "name": "Wikelman Carmona",
+    "club": "CF Montréal",
+    "valueEur": 2500000,
+    "proposedMonth": "2027-12"
+   },
+   {
+    "personKey": "exp:tm:718312",
+    "name": "Hamzat Ojediran",
+    "club": "Colorado Rapids",
+    "valueEur": 2500000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "exp:tm:508941",
+    "name": "Dylan Chambost",
+    "club": "Columbus Crew",
+    "valueEur": 2500000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "exp:tm:1018754",
+    "name": "Samuel Gidi",
+    "club": "FC Cincinnati",
+    "valueEur": 2500000,
+    "proposedMonth": "2028-12"
+   },
+   {
+    "personKey": "exp:tm:659802",
+    "name": "Patrickson Delgado",
+    "club": "FC Dallas",
+    "valueEur": 2500000,
+    "proposedMonth": "2027-12"
+   },
+   {
+    "personKey": "exp:tm:957224",
+    "name": "Nectarios Triantis",
+    "club": "Minnesota United FC",
+    "valueEur": 2500000,
+    "proposedMonth": "2029-12"
+   },
+   {
+    "personKey": "exp:tm:940016",
+    "name": "Brooklyn Raines",
+    "club": "New England Revolution",
+    "valueEur": 2500000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "exp:tm:945017",
+    "name": "Ilay Feingold",
+    "club": "New England Revolution",
+    "valueEur": 2500000,
+    "proposedMonth": "2027-12"
+   },
+   {
+    "personKey": "exp:tm:511534",
+    "name": "Lukas Engel",
+    "club": "Real Salt Lake",
+    "valueEur": 2500000,
+    "proposedMonth": "2028-12"
+   },
+   {
+    "personKey": "exp:tm:638416",
+    "name": "Daniel Munie",
+    "club": "San Jose Earthquakes",
+    "valueEur": 2500000,
+    "proposedMonth": "2028-12"
+   },
+   {
+    "personKey": "exp:tm:337807",
+    "name": "Jordan Morris",
+    "club": "Seattle Sounders FC",
+    "valueEur": 2500000,
+    "proposedMonth": "2027-12"
+   },
+   {
+    "personKey": "exp:tm:507901",
+    "name": "Jackson Ragen",
+    "club": "Seattle Sounders FC",
+    "valueEur": 2500000,
+    "proposedMonth": "2027-12"
+   },
+   {
+    "personKey": "azalkmaar:bendeguzkovacs",
+    "name": "Bendegúz Kovács",
+    "club": "AZ Alkmaar",
+    "valueEur": 2250000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:806245",
+    "name": "Irakli Yegoian",
+    "club": "Excelsior",
+    "valueEur": 2250000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:426280",
+    "name": "Melle Meulensteen",
+    "club": "Go Ahead Eagles",
+    "valueEur": 2250000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "exp:tm:430797",
+    "name": "Sam Kersten",
+    "club": "Heerenveen",
+    "valueEur": 2250000,
+    "proposedMonth": "2027-06"
+   },
+   {
+    "personKey": "exp:tm:502289",
+    "name": "Dylan Mbayo",
+    "club": "PEC Zwolle",
+    "valueEur": 2250000,
+    "proposedMonth": "2027-06"
+   },
+   {
+    "personKey": "exp:tm:1135623",
+    "name": "Fabian Merién",
+    "club": "PSV Eindhoven",
+    "valueEur": 2250000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:797572",
+    "name": "Stefan Lekovic",
+    "club": "Estrela Amadora",
+    "valueEur": 2250000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "exp:tm:847484",
+    "name": "Pedro Bondo",
+    "club": "FC Famalicão",
+    "valueEur": 2250000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "exp:tm:698539",
+    "name": "Mateja Stjepanovic",
+    "club": "Moreirense",
+    "valueEur": 2250000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "exp:tm:1004681",
+    "name": "Tony Strata",
+    "club": "Vitória Guimarães",
+    "valueEur": 2250000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "exp:tm:657225",
+    "name": "Joseph Rosales",
+    "club": "Austin FC",
+    "valueEur": 2250000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "exp:tm:746837",
+    "name": "Darren Yapi",
+    "club": "Colorado Rapids",
+    "valueEur": 2250000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "exp:tm:674013",
+    "name": "Mohamed Farsi",
+    "club": "Columbus Crew",
+    "valueEur": 2250000,
+    "proposedMonth": "2027-12"
+   },
+   {
+    "personKey": "exp:tm:972454",
+    "name": "Roman Celentano",
+    "club": "FC Cincinnati",
+    "valueEur": 2250000,
+    "proposedMonth": "2027-12"
+   },
+   {
+    "personKey": "exp:tm:222565",
+    "name": "Mark Delgado",
+    "club": "LAFC",
+    "valueEur": 2250000,
+    "proposedMonth": "2028-12"
+   },
+   {
+    "personKey": "exp:tm:863144",
+    "name": "Nicolás Romero",
+    "club": "Minnesota United FC",
+    "valueEur": 2250000,
+    "proposedMonth": "2027-12"
+   },
+   {
+    "personKey": "exp:tm:491536",
+    "name": "Andrés Perea",
+    "club": "New York City FC",
+    "valueEur": 2250000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:1253921",
+    "name": "Luis Otávio",
+    "club": "Orlando City SC",
+    "valueEur": 2250000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:659826",
+    "name": "Juan Mosquera",
+    "club": "Portland Timbers",
+    "valueEur": 2250000,
+    "proposedMonth": "2027-12"
+   },
+   {
+    "personKey": "exp:tm:1273983",
+    "name": "Matthew Dos Santos",
+    "club": "Red Bull New York",
+    "valueEur": 2250000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "exp:tm:972453",
+    "name": "Ousseni Bouda",
+    "club": "San Jose Earthquakes",
+    "valueEur": 2250000,
+    "proposedMonth": "2027-12"
+   },
+   {
+    "personKey": "exp:tm:562494",
+    "name": "Daniel Musovski",
+    "club": "Seattle Sounders FC",
+    "valueEur": 2250000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:504189",
+    "name": "Conrad Wallem",
+    "club": "St. Louis CITY SC",
+    "valueEur": 2250000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "exp:tm:381187",
+    "name": "Emmanuel Sabbi",
+    "club": "Vancouver Whitecaps",
+    "valueEur": 2250000,
+    "proposedMonth": "2027-12"
+   },
+   {
+    "personKey": "ajaxamsterdam:stevenberghuis",
+    "name": "Steven Berghuis",
+    "club": "Ajax Amsterdam",
+    "valueEur": 2000000,
+    "proposedMonth": "2027-06"
+   },
+   {
+    "personKey": "exp:tm:387197",
+    "name": "Etienne Vaessen",
+    "club": "FC Groningen",
+    "valueEur": 2000000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "feyenoordrotterdam:gaoussoudiarra",
+    "name": "Gaoussou Diarra",
+    "club": "Feyenoord Rotterdam",
+    "valueEur": 2000000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "feyenoordrotterdam:matsdeijl",
+    "name": "Mats Deijl",
+    "club": "Feyenoord Rotterdam",
+    "valueEur": 2000000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "feyenoordrotterdam:tobiasvandenelshout",
+    "name": "Tobias van den Elshout",
+    "club": "Feyenoord Rotterdam",
+    "valueEur": 2000000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "psveindhoven:nickolij",
+    "name": "Nick Olij",
+    "club": "PSV Eindhoven",
+    "valueEur": 2000000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "exp:tm:609361",
+    "name": "José Fontán",
+    "club": "Arouca",
+    "valueEur": 2000000,
+    "proposedMonth": "2027-06"
+   },
+   {
+    "personKey": "exp:tm:324806",
+    "name": "Jeremy Livolant",
+    "club": "Casa Pia",
+    "valueEur": 2000000,
+    "proposedMonth": "2027-06"
+   },
+   {
+    "personKey": "exp:tm:658674",
+    "name": "Luan Patrick",
+    "club": "Estrela Amadora",
+    "valueEur": 2000000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:947404",
+    "name": "Diogo Bezerra",
+    "club": "Rio Ave",
+    "valueEur": 2000000,
+    "proposedMonth": "2030-06"
+   },
+   {
+    "personKey": "exp:tm:476237",
+    "name": "Steven Alzate",
+    "club": "Atlanta United FC",
+    "valueEur": 2000000,
+    "proposedMonth": "2030-12"
+   },
+   {
+    "personKey": "exp:tm:500309",
+    "name": "Matt Freese",
+    "club": "New York City FC",
+    "valueEur": 2000000,
+    "proposedMonth": "2030-12"
+   },
+   {
+    "personKey": "exp:tm:1090787",
+    "name": "Sergi Solans",
+    "club": "Real Salt Lake",
+    "valueEur": 2000000,
+    "proposedMonth": "2027-06"
+   },
+   {
+    "personKey": "exp:tm:1135739",
+    "name": "Ronald Donkor",
+    "club": "Red Bull New York",
+    "valueEur": 2000000,
+    "proposedMonth": "2030-06"
+   },
+   {
+    "personKey": "exp:tm:666545",
+    "name": "Capita",
+    "club": "Sporting Kansas City",
+    "valueEur": 2000000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "exp:tm:367423",
+    "name": "Christopher Durkin",
+    "club": "St. Louis CITY SC",
+    "valueEur": 2000000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:671735",
+    "name": "Jorg Schreuders",
+    "club": "FC Groningen",
+    "valueEur": 1900000,
+    "proposedMonth": "2027-06"
+   },
+   {
+    "personKey": "exp:tm:671737",
+    "name": "David Van Der Werff",
+    "club": "FC Groningen",
+    "valueEur": 1900000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "exp:tm:709166",
+    "name": "Lee Hyun-Ju",
+    "club": "Arouca",
+    "valueEur": 1900000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:973249",
+    "name": "Jalen Blesa",
+    "club": "Rio Ave",
+    "valueEur": 1900000,
+    "proposedMonth": "2030-06"
+   },
+   {
+    "personKey": "exp:tm:740293",
+    "name": "Guilherme Biro",
+    "club": "Austin FC",
+    "valueEur": 1900000,
+    "proposedMonth": "2027-12"
+   },
+   {
+    "personKey": "exp:tm:504205",
+    "name": "Joshua Atencio",
+    "club": "Colorado Rapids",
+    "valueEur": 1900000,
+    "proposedMonth": "2027-12"
+   },
+   {
+    "personKey": "exp:tm:803018",
+    "name": "Joaquín Valiente",
+    "club": "FC Dallas",
+    "valueEur": 1900000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:321155",
+    "name": "Christopher McVey",
+    "club": "San Diego FC",
+    "valueEur": 1900000,
+    "proposedMonth": "2027-12"
+   },
+   {
+    "personKey": "azalkmaar:davekwakman",
+    "name": "Dave Kwakman",
+    "club": "AZ Alkmaar",
+    "valueEur": 1800000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "azalkmaar:seiyamaikuma",
+    "name": "Seiya Maikuma",
+    "club": "AZ Alkmaar",
+    "valueEur": 1800000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:653725",
+    "name": "Tika De Jonge",
+    "club": "FC Groningen",
+    "valueEur": 1800000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:875581",
+    "name": "Adrian Blake",
+    "club": "FC Utrecht",
+    "valueEur": 1800000,
+    "proposedMonth": "2027-06"
+   },
+   {
+    "personKey": "exp:tm:326329",
+    "name": "Joris Kramer",
+    "club": "Go Ahead Eagles",
+    "valueEur": 1800000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:594926",
+    "name": "Näis Djouahra",
+    "club": "Arouca",
+    "valueEur": 1800000,
+    "proposedMonth": "2027-06"
+   },
+   {
+    "personKey": "exp:tm:741517",
+    "name": "Alfonso Trezza",
+    "club": "Arouca",
+    "valueEur": 1800000,
+    "proposedMonth": "2027-06"
+   },
+   {
+    "personKey": "exp:tm:329723",
+    "name": "Gil Dias",
+    "club": "FC Famalicão",
+    "valueEur": 1800000,
+    "proposedMonth": "2027-06"
+   },
+   {
+    "personKey": "exp:tm:562553",
+    "name": "Jon Gallagher",
+    "club": "Austin FC",
+    "valueEur": 1800000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:1214806",
+    "name": "Logan Farrington",
+    "club": "FC Dallas",
+    "valueEur": 1800000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:884070",
+    "name": "Felipe Andrade",
+    "club": "Houston Dynamo FC",
+    "valueEur": 1800000,
+    "proposedMonth": "2027-12"
+   },
+   {
+    "personKey": "exp:tm:606872",
+    "name": "Leonardo Campana",
+    "club": "New England Revolution",
+    "valueEur": 1800000,
+    "proposedMonth": "2027-12"
+   },
+   {
+    "personKey": "exp:tm:241501",
+    "name": "Stijn Spierings",
+    "club": "Real Salt Lake",
+    "valueEur": 1800000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:343334",
+    "name": "Noel Caliskan",
+    "club": "Real Salt Lake",
+    "valueEur": 1800000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "exp:tm:670168",
+    "name": "Emeka Eneli",
+    "club": "Real Salt Lake",
+    "valueEur": 1800000,
+    "proposedMonth": "2028-12"
+   },
+   {
+    "personKey": "exp:tm:638385",
+    "name": "Dylan Nealis",
+    "club": "Red Bull New York",
+    "valueEur": 1800000,
+    "proposedMonth": "2027-12"
+   },
+   {
+    "personKey": "exp:tm:640852",
+    "name": "Jahkeele Marshall-Rutty",
+    "club": "Red Bull New York",
+    "valueEur": 1800000,
+    "proposedMonth": "2027-12"
+   },
+   {
+    "personKey": "exp:tm:468540",
+    "name": "Or Blorian",
+    "club": "Sporting Kansas City",
+    "valueEur": 1800000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "exp:tm:1005510",
+    "name": "Tate Johnson",
+    "club": "Vancouver Whitecaps",
+    "valueEur": 1800000,
+    "proposedMonth": "2027-12"
+   },
+   {
+    "personKey": "exp:tm:422932",
+    "name": "Niklas Vesterlund",
+    "club": "FC Utrecht",
+    "valueEur": 1700000,
+    "proposedMonth": "2027-06"
+   },
+   {
+    "personKey": "feyenoordrotterdam:shaqueelvanpersie",
+    "name": "Shaqueel Van Persie",
+    "club": "Feyenoord Rotterdam",
+    "valueEur": 1700000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:332530",
+    "name": "Alfons Sampsted",
+    "club": "Go Ahead Eagles",
+    "valueEur": 1700000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:198516",
+    "name": "Harry Toffolo",
+    "club": "Charlotte FC",
+    "valueEur": 1700000,
+    "proposedMonth": "2028-12"
+   },
+   {
+    "personKey": "exp:tm:996140",
+    "name": "Georgi Minoungou",
+    "club": "Colorado Rapids",
+    "valueEur": 1700000,
+    "proposedMonth": "2028-12"
+   },
+   {
+    "personKey": "exp:tm:912098",
+    "name": "Jackson Hopkins",
+    "club": "D.C. United",
+    "valueEur": 1700000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "exp:tm:437993",
+    "name": "Maximiliano Falcón",
+    "club": "Inter Miami CF",
+    "valueEur": 1700000,
+    "proposedMonth": "2028-12"
+   },
+   {
+    "personKey": "exp:tm:661128",
+    "name": "Julián Aude",
+    "club": "LA Galaxy",
+    "valueEur": 1700000,
+    "proposedMonth": "2027-12"
+   },
+   {
+    "personKey": "exp:tm:189014",
+    "name": "Maxime Crépeau",
+    "club": "Orlando City SC",
+    "valueEur": 1700000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:658053",
+    "name": "Jacob Davis",
+    "club": "Sporting Kansas City",
+    "valueEur": 1700000,
+    "proposedMonth": "2027-12"
+   },
+   {
+    "personKey": "exp:tm:605395",
+    "name": "Casper Widell",
+    "club": "Excelsior",
+    "valueEur": 1600000,
+    "proposedMonth": "2027-06"
+   },
+   {
+    "personKey": "feyenoordrotterdam:bartnieuwkoop",
+    "name": "Bart Nieuwkoop",
+    "club": "Feyenoord Rotterdam",
+    "valueEur": 1600000,
+    "proposedMonth": "2027-06"
+   },
+   {
+    "personKey": "exp:tm:900072",
+    "name": "Philip Brittijn",
+    "club": "Fortuna Sittard",
+    "valueEur": 1600000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:464454",
+    "name": "Stefan Ingi Sigurdarson",
+    "club": "Go Ahead Eagles",
+    "valueEur": 1600000,
+    "proposedMonth": "2030-06"
+   },
+   {
+    "personKey": "exp:tm:529223",
+    "name": "Dean James",
+    "club": "Go Ahead Eagles",
+    "valueEur": 1600000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:918365",
+    "name": "Levi Smans",
+    "club": "Heerenveen",
+    "valueEur": 1600000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:542858",
+    "name": "Simon Graves",
+    "club": "PEC Zwolle",
+    "valueEur": 1600000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:566013",
+    "name": "Shunsuke Mito",
+    "club": "Sparta Rotterdam",
+    "valueEur": 1600000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:668178",
+    "name": "Rodri Alonso",
+    "club": "Moreirense",
+    "valueEur": 1600000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:973703",
+    "name": "Brenner",
+    "club": "Santa Clara",
+    "valueEur": 1600000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:959979",
+    "name": "Matija Mitrovic",
+    "club": "Vitória Guimarães",
+    "valueEur": 1600000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "exp:tm:322077",
+    "name": "Besard Sabovic",
+    "club": "Austin FC",
+    "valueEur": 1600000,
+    "proposedMonth": "2027-12"
+   },
+   {
+    "personKey": "exp:tm:691326",
+    "name": "Kai Trewin",
+    "club": "New York City FC",
+    "valueEur": 1600000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "exp:tm:562389",
+    "name": "Brandon Bye",
+    "club": "Portland Timbers",
+    "valueEur": 1600000,
+    "proposedMonth": "2027-12"
+   },
+   {
+    "personKey": "exp:tm:361082",
+    "name": "Jasper Schendelaar",
+    "club": "PEC Zwolle",
+    "valueEur": 1500000,
+    "proposedMonth": "2027-06"
+   },
+   {
+    "personKey": "exp:tm:1052795",
+    "name": "Uriel Van Aalst",
+    "club": "Willem II",
+    "valueEur": 1500000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:815384",
+    "name": "Matheus Dias",
+    "club": "CD Nacional",
+    "valueEur": 1500000,
+    "proposedMonth": "2030-06"
+   },
+   {
+    "personKey": "exp:tm:684061",
+    "name": "Lucas Soares",
+    "club": "Santa Clara",
+    "valueEur": 1500000,
+    "proposedMonth": "2027-06"
+   },
+   {
+    "personKey": "exp:tm:345627",
+    "name": "Brooks Lennon",
+    "club": "Columbus Crew",
+    "valueEur": 1500000,
+    "proposedMonth": "2027-06"
+   },
+   {
+    "personKey": "exp:tm:972456",
+    "name": "Lucas Bartlett",
+    "club": "D.C. United",
+    "valueEur": 1500000,
+    "proposedMonth": "2027-12"
+   },
+   {
+    "personKey": "exp:tm:794116",
+    "name": "Ayoub Jabbari",
+    "club": "FC Cincinnati",
+    "valueEur": 1500000,
+    "proposedMonth": "2028-12"
+   },
+   {
+    "personKey": "exp:tm:799682",
+    "name": "Warren Madrigal",
+    "club": "Nashville SC",
+    "valueEur": 1500000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "exp:tm:792345",
+    "name": "Raul Gustavo",
+    "club": "New York City FC",
+    "valueEur": 1500000,
+    "proposedMonth": "2027-12"
+   },
+   {
+    "personKey": "exp:tm:1012174",
+    "name": "Iago Teodoro",
+    "club": "Orlando City SC",
+    "valueEur": 1500000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "exp:tm:348630",
+    "name": "Joao Ortiz",
+    "club": "Portland Timbers",
+    "valueEur": 1500000,
+    "proposedMonth": "2027-12"
+   },
+   {
+    "personKey": "exp:tm:1241373",
+    "name": "Bruno Caicedo",
+    "club": "Vancouver Whitecaps",
+    "valueEur": 1500000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "exp:tm:865641",
+    "name": "Kenji Cabrera",
+    "club": "Vancouver Whitecaps",
+    "valueEur": 1500000,
+    "proposedMonth": "2028-12"
+   },
+   {
+    "personKey": "fctwente:maxbruns",
+    "name": "Max Bruns",
+    "club": "FC Twente",
+    "valueEur": 1400000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "exp:tm:576682",
+    "name": "Jasper Dahlhaus",
+    "club": "Fortuna Sittard",
+    "valueEur": 1400000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:453121",
+    "name": "Koen Kostons",
+    "club": "PEC Zwolle",
+    "valueEur": 1400000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "exp:espn:5334947",
+    "name": "Barbero",
+    "club": "Arouca",
+    "valueEur": 1400000,
+    "proposedMonth": "2027-06"
+   },
+   {
+    "personKey": "exp:tm:401526",
+    "name": "Liziero",
+    "club": "CD Nacional",
+    "valueEur": 1400000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:700479",
+    "name": "Roméo Beney",
+    "club": "FC Famalicão",
+    "valueEur": 1400000,
+    "proposedMonth": "2030-06"
+   },
+   {
+    "personKey": "exp:tm:816572",
+    "name": "Gilberto Batista",
+    "club": "Moreirense",
+    "valueEur": 1400000,
+    "proposedMonth": "2027-06"
+   },
+   {
+    "personKey": "exp:tm:934031",
+    "name": "Kiko",
+    "club": "Moreirense",
+    "valueEur": 1400000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "exp:tm:641029",
+    "name": "Keisuke Kurokawa",
+    "club": "D.C. United",
+    "valueEur": 1400000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "exp:tm:947362",
+    "name": "Owen Gene",
+    "club": "Minnesota United FC",
+    "valueEur": 1400000,
+    "proposedMonth": "2027-12"
+   },
+   {
+    "personKey": "exp:tm:999299",
+    "name": "Frankie Westfield",
+    "club": "Philadelphia Union",
+    "valueEur": 1400000,
+    "proposedMonth": "2028-12"
+   },
+   {
+    "personKey": "exp:tm:739438",
+    "name": "Matheus Pereira",
+    "club": "Toronto FC",
+    "valueEur": 1400000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "azalkmaar:rionichihara",
+    "name": "Rion Ichihara",
+    "club": "AZ Alkmaar",
+    "valueEur": 1300000,
+    "proposedMonth": "2031-06"
+   },
+   {
+    "personKey": "exp:tm:578544",
+    "name": "Noah Naujoks",
+    "club": "Excelsior",
+    "valueEur": 1300000,
+    "proposedMonth": "2027-06"
+   },
+   {
+    "personKey": "exp:tm:464444",
+    "name": "Brynjólfur Willumsson",
+    "club": "FC Groningen",
+    "valueEur": 1300000,
+    "proposedMonth": "2027-06"
+   },
+   {
+    "personKey": "fctwente:robinpropper",
+    "name": "Robin Pröpper",
+    "club": "FC Twente",
+    "valueEur": 1300000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "necnijmegen:kevinkers",
+    "name": "Kevin Kers",
+    "club": "NEC Nijmegen",
+    "valueEur": 1300000,
+    "proposedMonth": "2027-06"
+   },
+   {
+    "personKey": "necnijmegen:willumthorwillumsson",
+    "name": "Willum Thór Willumsson",
+    "club": "NEC Nijmegen",
+    "valueEur": 1300000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:393239",
+    "name": "Mitchell van Bergen",
+    "club": "Sparta Rotterdam",
+    "valueEur": 1300000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "exp:tm:607144",
+    "name": "Espen Van Ee",
+    "club": "Arouca",
+    "valueEur": 1300000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "exp:tm:537477",
+    "name": "Joao Goulart",
+    "club": "Casa Pia",
+    "valueEur": 1300000,
+    "proposedMonth": "2027-06"
+   },
+   {
+    "personKey": "exp:tm:1064121",
+    "name": "Marcos Peña",
+    "club": "FC Famalicão",
+    "valueEur": 1300000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "exp:tm:574758",
+    "name": "Gustavo Garcia",
+    "club": "FC Famalicão",
+    "valueEur": 1300000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "exp:tm:412372",
+    "name": "Lucão",
+    "club": "Gil Vicente",
+    "valueEur": 1300000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:566677",
+    "name": "Nelson Abbey",
+    "club": "Rio Ave",
+    "valueEur": 1300000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:631996",
+    "name": "Brandon Aguilera",
+    "club": "Rio Ave",
+    "valueEur": 1300000,
+    "proposedMonth": "2027-06"
+   },
+   {
+    "personKey": "exp:tm:985683",
+    "name": "Francisco Petrasso",
+    "club": "Rio Ave",
+    "valueEur": 1300000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:763768",
+    "name": "Bode Hidalgo",
+    "club": "CF Montréal",
+    "valueEur": 1300000,
+    "proposedMonth": "2027-12"
+   },
+   {
+    "personKey": "exp:tm:856791",
+    "name": "Ender Echenique",
+    "club": "FC Cincinnati",
+    "valueEur": 1300000,
+    "proposedMonth": "2028-12"
+   },
+   {
+    "personKey": "exp:tm:984971",
+    "name": "Ran Binyamin",
+    "club": "FC Dallas",
+    "valueEur": 1300000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "exp:tm:237244",
+    "name": "Marco Rente",
+    "club": "FC Groningen",
+    "valueEur": 1200000,
+    "proposedMonth": "2027-06"
+   },
+   {
+    "personKey": "exp:tm:678641",
+    "name": "Justin Hubner",
+    "club": "Fortuna Sittard",
+    "valueEur": 1200000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "necnijmegen:deveronfonville",
+    "name": "Deveron Fonville",
+    "club": "NEC Nijmegen",
+    "valueEur": 1200000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "exp:tm:627069",
+    "name": "Teo Quintero",
+    "club": "Sparta Rotterdam",
+    "valueEur": 1200000,
+    "proposedMonth": "2027-06"
+   },
+   {
+    "personKey": "exp:tm:740159",
+    "name": "David Sousa",
+    "club": "Casa Pia",
+    "valueEur": 1200000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:503858",
+    "name": "Antef Tsoungui",
+    "club": "Estoril",
+    "valueEur": 1200000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "exp:tm:1056907",
+    "name": "Mauro Couto",
+    "club": "Sporting CP",
+    "valueEur": 1200000,
+    "proposedMonth": "2027-06"
+   },
+   {
+    "personKey": "sportingcp:samueljusto",
+    "name": "Samuel Justo",
+    "club": "Sporting CP",
+    "valueEur": 1200000,
+    "proposedMonth": "2027-06"
+   },
+   {
+    "personKey": "exp:tm:984093",
+    "name": "Thiago Balieiro",
+    "club": "Vitória Guimarães",
+    "valueEur": 1200000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "exp:tm:221873",
+    "name": "Mikkel Desler",
+    "club": "Austin FC",
+    "valueEur": 1200000,
+    "proposedMonth": "2027-12"
+   },
+   {
+    "personKey": "exp:espn:384984",
+    "name": "Hennadii Synchuk",
+    "club": "CF Montréal",
+    "valueEur": 1200000,
+    "proposedMonth": "2028-12"
+   },
+   {
+    "personKey": "exp:tm:1246704",
+    "name": "Morrison Agyemang",
+    "club": "Charlotte FC",
+    "valueEur": 1200000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "exp:tm:271183",
+    "name": "Brandt Bronico",
+    "club": "Charlotte FC",
+    "valueEur": 1200000,
+    "proposedMonth": "2027-12"
+   },
+   {
+    "personKey": "exp:espn:297079",
+    "name": "João Peglow",
+    "club": "D.C. United",
+    "valueEur": 1200000,
+    "proposedMonth": "2027-12"
+   },
+   {
+    "personKey": "exp:tm:667157",
+    "name": "Elijah Wynder",
+    "club": "LA Galaxy",
+    "valueEur": 1200000,
+    "proposedMonth": "2027-12"
+   },
+   {
+    "personKey": "exp:tm:301696",
+    "name": "Stijn van Gassel",
+    "club": "Excelsior",
+    "valueEur": 1100000,
+    "proposedMonth": "2027-06"
+   },
+   {
+    "personKey": "exp:tm:847498",
+    "name": "Nils Eggens",
+    "club": "FC Groningen",
+    "valueEur": 1100000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "exp:tm:361112",
+    "name": "Evert Linthorst",
+    "club": "Go Ahead Eagles",
+    "valueEur": 1100000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:541601",
+    "name": "Sören Tengstedt",
+    "club": "Go Ahead Eagles",
+    "valueEur": 1100000,
+    "proposedMonth": "2027-06"
+   },
+   {
+    "personKey": "exp:tm:367651",
+    "name": "Ignacio De Arruabarrena",
+    "club": "Arouca",
+    "valueEur": 1100000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:294321",
+    "name": "Ferro",
+    "club": "Estoril",
+    "valueEur": 1100000,
+    "proposedMonth": "2027-06"
+   },
+   {
+    "personKey": "exp:tm:699632",
+    "name": "Abraham Marcus",
+    "club": "Estrela Amadora",
+    "valueEur": 1100000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:1292917",
+    "name": "Djé",
+    "club": "Santa Clara",
+    "valueEur": 1100000,
+    "proposedMonth": "2030-06"
+   },
+   {
+    "personKey": "exp:tm:244271",
+    "name": "Oleksandr Svatok",
+    "club": "Austin FC",
+    "valueEur": 1100000,
+    "proposedMonth": "2027-12"
+   },
+   {
+    "personKey": "exp:tm:1132631",
+    "name": "Baye Coulibaly",
+    "club": "Charlotte FC",
+    "valueEur": 1100000,
+    "proposedMonth": "2028-12"
+   },
+   {
+    "personKey": "exp:tm:1007391",
+    "name": "Neil Pierre",
+    "club": "Philadelphia Union",
+    "valueEur": 1100000,
+    "proposedMonth": "2028-12"
+   },
+   {
+    "personKey": "exp:tm:978562",
+    "name": "Duran Ferree",
+    "club": "San Diego FC",
+    "valueEur": 1100000,
+    "proposedMonth": "2027-12"
+   },
+   {
+    "personKey": "exp:tm:846899",
+    "name": "Simon Becher",
+    "club": "St. Louis CITY SC",
+    "valueEur": 1100000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:1001938",
+    "name": "Alonso Coello",
+    "club": "Toronto FC",
+    "valueEur": 1100000,
+    "proposedMonth": "2027-12"
+   },
+   {
+    "personKey": "exp:tm:728312",
+    "name": "Oliver Larraz",
+    "club": "Vancouver Whitecaps",
+    "valueEur": 1100000,
+    "proposedMonth": "2027-06"
+   },
+   {
+    "personKey": "exp:tm:596178",
+    "name": "Rick Meissen",
+    "club": "Excelsior",
+    "valueEur": 1000000,
+    "proposedMonth": "2027-06"
+   },
+   {
+    "personKey": "fctwente:daoudaweidmann",
+    "name": "Daouda Weidmann",
+    "club": "FC Twente",
+    "valueEur": 1000000,
+    "proposedMonth": "2030-06"
+   },
+   {
+    "personKey": "exp:tm:361066",
+    "name": "Davy van den Berg",
+    "club": "FC Utrecht",
+    "valueEur": 1000000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:265324",
+    "name": "Victor Edvardsen",
+    "club": "Go Ahead Eagles",
+    "valueEur": 1000000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:551085",
+    "name": "Luca Oyen",
+    "club": "Heerenveen",
+    "valueEur": 1000000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "exp:tm:1347762",
+    "name": "Jadiel Pereira Da Gama",
+    "club": "PEC Zwolle",
+    "valueEur": 1000000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "exp:tm:679597",
+    "name": "Casper Terho",
+    "club": "Sparta Rotterdam",
+    "valueEur": 1000000,
+    "proposedMonth": "2030-06"
+   },
+   {
+    "personKey": "exp:tm:593824",
+    "name": "Patrick Brouwer",
+    "club": "Telstar",
+    "valueEur": 1000000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:1061283",
+    "name": "Mateo Flores",
+    "club": "Arouca",
+    "valueEur": 1000000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "exp:tm:470796",
+    "name": "Boris Popovic",
+    "club": "Arouca",
+    "valueEur": 1000000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:581121",
+    "name": "Tiago Esgaio",
+    "club": "Arouca",
+    "valueEur": 1000000,
+    "proposedMonth": "2027-06"
+   },
+   {
+    "personKey": "exp:tm:862352",
+    "name": "Dylan Nandín",
+    "club": "Arouca",
+    "valueEur": 1000000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "braga:joaocarvalho",
+    "name": "João Carvalho",
+    "club": "Braga",
+    "valueEur": 1000000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:633377",
+    "name": "Kaique Rocha",
+    "club": "Casa Pia",
+    "valueEur": 1000000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:305946",
+    "name": "José Gomes",
+    "club": "CD Nacional",
+    "valueEur": 1000000,
+    "proposedMonth": "2027-06"
+   },
+   {
+    "personKey": "exp:tm:351894",
+    "name": "Léo Santos",
+    "club": "CD Nacional",
+    "valueEur": 1000000,
+    "proposedMonth": "2027-06"
+   },
+   {
+    "personKey": "exp:tm:678991",
+    "name": "Ulisses",
+    "club": "CD Nacional",
+    "valueEur": 1000000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:282654",
+    "name": "Ivan Zlobin",
+    "club": "FC Famalicão",
+    "valueEur": 1000000,
+    "proposedMonth": "2027-06"
+   },
+   {
+    "personKey": "exp:tm:581140",
+    "name": "Joelson Mendes",
+    "club": "Gil Vicente",
+    "valueEur": 1000000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "exp:tm:999072",
+    "name": "Agustín Moreira",
+    "club": "Gil Vicente",
+    "valueEur": 1000000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "exp:tm:1173926",
+    "name": "Leandro Santos",
+    "club": "Moreirense",
+    "valueEur": 1000000,
+    "proposedMonth": "2030-06"
+   },
+   {
+    "personKey": "exp:tm:1219689",
+    "name": "Landerson",
+    "club": "Moreirense",
+    "valueEur": 1000000,
+    "proposedMonth": "2030-06"
+   },
+   {
+    "personKey": "exp:tm:403290",
+    "name": "Dario Spikic",
+    "club": "Rio Ave",
+    "valueEur": 1000000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:807124",
+    "name": "Alioune Ndoye",
+    "club": "Vitória Guimarães",
+    "valueEur": 1000000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "exp:tm:890557",
+    "name": "Óscar Rivas",
+    "club": "Vitória Guimarães",
+    "valueEur": 1000000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:1111922",
+    "name": "Rodolfo Aloko",
+    "club": "Charlotte FC",
+    "valueEur": 1000000,
+    "proposedMonth": "2030-06"
+   },
+   {
+    "personKey": "exp:tm:1151605",
+    "name": "Puso Dithejane",
+    "club": "Chicago Fire FC",
+    "valueEur": 1000000,
+    "proposedMonth": "2030-06"
+   },
+   {
+    "personKey": "exp:tm:741501",
+    "name": "Leonardo Barroso",
+    "club": "Chicago Fire FC",
+    "valueEur": 1000000,
+    "proposedMonth": "2028-12"
+   },
+   {
+    "personKey": "exp:tm:666929",
+    "name": "Sékou Tidiany Bangoura",
+    "club": "Columbus Crew",
+    "valueEur": 1000000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "exp:tm:1117720",
+    "name": "Philippe Ndinga Ossibadjouo",
+    "club": "Philadelphia Union",
+    "valueEur": 1000000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "exp:tm:532096",
+    "name": "CJ dos Santos",
+    "club": "San Diego FC",
+    "valueEur": 1000000,
+    "proposedMonth": "2027-12"
+   },
+   {
+    "personKey": "exp:tm:595238",
+    "name": "Lennard Hartjes",
+    "club": "Excelsior",
+    "valueEur": 900000,
+    "proposedMonth": "2027-06"
+   },
+   {
+    "personKey": "exp:tm:566930",
+    "name": "Julius Dirksen",
+    "club": "Go Ahead Eagles",
+    "valueEur": 900000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "exp:tm:657429",
+    "name": "Vasco Moreira",
+    "club": "Alverca",
+    "valueEur": 900000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:746642",
+    "name": "Isaac James",
+    "club": "Alverca",
+    "valueEur": 900000,
+    "proposedMonth": "2027-06"
+   },
+   {
+    "personKey": "exp:tm:937720",
+    "name": "Tiago Dias Freitas",
+    "club": "Benfica",
+    "valueEur": 900000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "exp:tm:699679",
+    "name": "Bernardo Schappo",
+    "club": "Estrela Amadora",
+    "valueEur": 900000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:1133954",
+    "name": "Umar Abubakar",
+    "club": "FC Famalicão",
+    "valueEur": 900000,
+    "proposedMonth": "2030-06"
+   },
+   {
+    "personKey": "exp:tm:345061",
+    "name": "Murilo",
+    "club": "Gil Vicente",
+    "valueEur": 900000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:877787",
+    "name": "Ryan Guilherme",
+    "club": "Rio Ave",
+    "valueEur": 900000,
+    "proposedMonth": "2030-06"
+   },
+   {
+    "personKey": "exp:tm:494826",
+    "name": "Luca Petrasso",
+    "club": "CF Montréal",
+    "valueEur": 900000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "exp:tm:724439",
+    "name": "Jalen Neal",
+    "club": "CF Montréal",
+    "valueEur": 900000,
+    "proposedMonth": "2027-12"
+   },
+   {
+    "personKey": "exp:tm:635864",
+    "name": "Jonathan Dean",
+    "club": "Chicago Fire FC",
+    "valueEur": 900000,
+    "proposedMonth": "2027-12"
+   },
+   {
+    "personKey": "exp:tm:830604",
+    "name": "Sergio Oregel",
+    "club": "Chicago Fire FC",
+    "valueEur": 900000,
+    "proposedMonth": "2028-12"
+   },
+   {
+    "personKey": "exp:tm:237666",
+    "name": "Silvan Hefti",
+    "club": "D.C. United",
+    "valueEur": 900000,
+    "proposedMonth": "2027-06"
+   },
+   {
+    "personKey": "exp:tm:744586",
+    "name": "Ian Fray",
+    "club": "Inter Miami CF",
+    "valueEur": 900000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "exp:tm:1010906",
+    "name": "Harbor Miller",
+    "club": "LA Galaxy",
+    "valueEur": 900000,
+    "proposedMonth": "2027-12"
+   },
+   {
+    "personKey": "exp:tm:351504",
+    "name": "John Nelson",
+    "club": "LA Galaxy",
+    "valueEur": 900000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:927635",
+    "name": "Carlos Garcés",
+    "club": "LA Galaxy",
+    "valueEur": 900000,
+    "proposedMonth": "2028-12"
+   },
+   {
+    "personKey": "exp:tm:1073177",
+    "name": "Mauricio Gonzalez",
+    "club": "Minnesota United FC",
+    "valueEur": 900000,
+    "proposedMonth": "2030-06"
+   },
+   {
+    "personKey": "exp:tm:793957",
+    "name": "Reed Baker-Whiting",
+    "club": "Nashville SC",
+    "valueEur": 900000,
+    "proposedMonth": "2028-12"
+   },
+   {
+    "personKey": "exp:tm:393327",
+    "name": "William Sands",
+    "club": "New England Revolution",
+    "valueEur": 900000,
+    "proposedMonth": "2030-06"
+   },
+   {
+    "personKey": "exp:tm:644781",
+    "name": "Samuel Junqua",
+    "club": "Real Salt Lake",
+    "valueEur": 900000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:1002223",
+    "name": "Omar Valencia",
+    "club": "Red Bull New York",
+    "valueEur": 900000,
+    "proposedMonth": "2027-12"
+   },
+   {
+    "personKey": "exp:tm:1056759",
+    "name": "Andy Rojas",
+    "club": "Red Bull New York",
+    "valueEur": 900000,
+    "proposedMonth": "2028-12"
+   },
+   {
+    "personKey": "exp:tm:452392",
+    "name": "Robert Voloder",
+    "club": "Red Bull New York",
+    "valueEur": 900000,
+    "proposedMonth": "2028-12"
+   },
+   {
+    "personKey": "exp:tm:796429",
+    "name": "Justin Che",
+    "club": "Red Bull New York",
+    "valueEur": 900000,
+    "proposedMonth": "2028-12"
+   },
+   {
+    "personKey": "exp:tm:1010300",
+    "name": "David Vazquez",
+    "club": "San Diego FC",
+    "valueEur": 900000,
+    "proposedMonth": "2027-12"
+   },
+   {
+    "personKey": "exp:tm:635673",
+    "name": "Andy Thomas",
+    "club": "Seattle Sounders FC",
+    "valueEur": 900000,
+    "proposedMonth": "2027-12"
+   },
+   {
+    "personKey": "exp:tm:1095789",
+    "name": "Diego Borges",
+    "club": "Sporting Kansas City",
+    "valueEur": 900000,
+    "proposedMonth": "2030-06"
+   },
+   {
+    "personKey": "exp:tm:627141",
+    "name": "Calvin Harris",
+    "club": "Sporting Kansas City",
+    "valueEur": 900000,
+    "proposedMonth": "2027-06"
+   },
+   {
+    "personKey": "exp:tm:972875",
+    "name": "Luka Gavran",
+    "club": "Toronto FC",
+    "valueEur": 900000,
+    "proposedMonth": "2027-12"
+   },
+   {
+    "personKey": "exp:tm:1067259",
+    "name": "Jeevan Badwal",
+    "club": "Vancouver Whitecaps",
+    "valueEur": 900000,
+    "proposedMonth": "2027-12"
+   },
+   {
+    "personKey": "azalkmaar:jasperhartog",
+    "name": "Jasper Hartog",
+    "club": "AZ Alkmaar",
+    "valueEur": 800000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "fctwente:larsunnerstall",
+    "name": "Lars Unnerstall",
+    "club": "FC Twente",
+    "valueEur": 800000,
+    "proposedMonth": "2027-06"
+   },
+   {
+    "personKey": "exp:tm:205128",
+    "name": "Mattijs Branderhorst",
+    "club": "Fortuna Sittard",
+    "valueEur": 800000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "exp:tm:485586",
+    "name": "Syb van Ottele",
+    "club": "Fortuna Sittard",
+    "valueEur": 800000,
+    "proposedMonth": "2027-06"
+   },
+   {
+    "personKey": "exp:tm:566911",
+    "name": "Yassin Oukili",
+    "club": "Fortuna Sittard",
+    "valueEur": 800000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:315211",
+    "name": "Sherel Floranus",
+    "club": "PEC Zwolle",
+    "valueEur": 800000,
+    "proposedMonth": "2027-06"
+   },
+   {
+    "personKey": "exp:tm:720791",
+    "name": "Olivier Aertssen",
+    "club": "PEC Zwolle",
+    "valueEur": 800000,
+    "proposedMonth": "2027-06"
+   },
+   {
+    "personKey": "exp:tm:595937",
+    "name": "Jorn Berkhout",
+    "club": "SC Cambuur",
+    "valueEur": 800000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:271549",
+    "name": "Ronald Koeman",
+    "club": "Telstar",
+    "valueEur": 800000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:694039",
+    "name": "Nils Rossen",
+    "club": "Telstar",
+    "valueEur": 800000,
+    "proposedMonth": "2027-06"
+   },
+   {
+    "personKey": "exp:tm:859923",
+    "name": "Cédric Nuozzi",
+    "club": "Alverca",
+    "valueEur": 800000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:1072238",
+    "name": "Pedro Carvalho",
+    "club": "Estoril",
+    "valueEur": 800000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:290256",
+    "name": "Xeka",
+    "club": "Estoril",
+    "valueEur": 800000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:752442",
+    "name": "André Lacximicant",
+    "club": "Estoril",
+    "valueEur": 800000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "fcporto:claudioramos",
+    "name": "Cláudio Ramos",
+    "club": "FC Porto",
+    "valueEur": 800000,
+    "proposedMonth": "2027-06"
+   },
+   {
+    "personKey": "exp:tm:273738",
+    "name": "Hector Hernández",
+    "club": "Gil Vicente",
+    "valueEur": 800000,
+    "proposedMonth": "2027-06"
+   },
+   {
+    "personKey": "exp:tm:412367",
+    "name": "Weverson",
+    "club": "Gil Vicente",
+    "valueEur": 800000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:908936",
+    "name": "Zé Carlos",
+    "club": "Gil Vicente",
+    "valueEur": 800000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:590302",
+    "name": "Kiko Bondoso",
+    "club": "Moreirense",
+    "valueEur": 800000,
+    "proposedMonth": "2027-06"
+   },
+   {
+    "personKey": "exp:tm:181547",
+    "name": "Gonçalo Paciência",
+    "club": "Santa Clara",
+    "valueEur": 800000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:1042945",
+    "name": "Jonathan Shore",
+    "club": "New York City FC",
+    "valueEur": 800000,
+    "proposedMonth": "2027-12"
+   },
+   {
+    "personKey": "exp:tm:1245665",
+    "name": "Ian James",
+    "club": "Sporting Kansas City",
+    "valueEur": 800000,
+    "proposedMonth": "2027-12"
+   },
+   {
+    "personKey": "exp:tm:59027",
+    "name": "Roman Bürki",
+    "club": "St. Louis CITY SC",
+    "valueEur": 800000,
+    "proposedMonth": "2027-12"
+   },
+   {
+    "personKey": "exp:tm:657940",
+    "name": "Lukas MacNaughton",
+    "club": "St. Louis CITY SC",
+    "valueEur": 800000,
+    "proposedMonth": "2027-06"
+   },
+   {
+    "personKey": "exp:tm:1273985",
+    "name": "Rayan Elloumi",
+    "club": "Vancouver Whitecaps",
+    "valueEur": 800000,
+    "proposedMonth": "2028-12"
+   },
+   {
+    "personKey": "exp:tm:1143430",
+    "name": "Ryan Metu",
+    "club": "FC Groningen",
+    "valueEur": 700000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "exp:tm:937571",
+    "name": "Per Kloosterboer",
+    "club": "FC Utrecht",
+    "valueEur": 700000,
+    "proposedMonth": "2027-06"
+   },
+   {
+    "personKey": "exp:tm:465326",
+    "name": "Richonell Margaret",
+    "club": "Go Ahead Eagles",
+    "valueEur": 700000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "exp:tm:203357",
+    "name": "Ryan Thomas",
+    "club": "PEC Zwolle",
+    "valueEur": 700000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:729010",
+    "name": "Tom De Graaff",
+    "club": "PEC Zwolle",
+    "valueEur": 700000,
+    "proposedMonth": "2030-06"
+   },
+   {
+    "personKey": "exp:tm:616340",
+    "name": "Julian Baas",
+    "club": "Sparta Rotterdam",
+    "valueEur": 700000,
+    "proposedMonth": "2027-06"
+   },
+   {
+    "personKey": "exp:tm:670105",
+    "name": "Alwande Roaldsøy",
+    "club": "Sparta Rotterdam",
+    "valueEur": 700000,
+    "proposedMonth": "2030-06"
+   },
+   {
+    "personKey": "exp:tm:461644",
+    "name": "Tyrone Owusu",
+    "club": "Telstar",
+    "valueEur": 700000,
+    "proposedMonth": "2027-06"
+   },
+   {
+    "personKey": "exp:tm:928330",
+    "name": "Amine Lachkar",
+    "club": "Willem II",
+    "valueEur": 700000,
+    "proposedMonth": "2027-06"
+   },
+   {
+    "personKey": "exp:tm:211628",
+    "name": "Mohamed Bouldini",
+    "club": "Académico de Viseu",
+    "valueEur": 700000,
+    "proposedMonth": "2027-06"
+   },
+   {
+    "personKey": "exp:tm:1321322",
+    "name": "Davy Gui",
+    "club": "Alverca",
+    "valueEur": 700000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:629077",
+    "name": "Matheus Mendes",
+    "club": "Alverca",
+    "valueEur": 700000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:622992",
+    "name": "Pablo Gozálbez",
+    "club": "Arouca",
+    "valueEur": 700000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "exp:espn:156818",
+    "name": "Sebastián Pérez",
+    "club": "Casa Pia",
+    "valueEur": 700000,
+    "proposedMonth": "2027-06"
+   },
+   {
+    "personKey": "exp:tm:337798",
+    "name": "Abdu Conté",
+    "club": "Casa Pia",
+    "valueEur": 700000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:357163",
+    "name": "Filipe Soares",
+    "club": "CD Nacional",
+    "valueEur": 700000,
+    "proposedMonth": "2027-06"
+   },
+   {
+    "personKey": "exp:tm:351441",
+    "name": "Atanas Chernev",
+    "club": "Estrela Amadora",
+    "valueEur": 700000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:372051",
+    "name": "Sergio Bermejo",
+    "club": "Gil Vicente",
+    "valueEur": 700000,
+    "proposedMonth": "2027-06"
+   },
+   {
+    "personKey": "exp:tm:290346",
+    "name": "André Ferreira",
+    "club": "Moreirense",
+    "valueEur": 700000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:1087843",
+    "name": "Lucas Furtado",
+    "club": "Vitória Guimarães",
+    "valueEur": 700000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:189019",
+    "name": "Samuel Piette",
+    "club": "CF Montréal",
+    "valueEur": 700000,
+    "proposedMonth": "2027-12"
+   },
+   {
+    "personKey": "exp:tm:746832",
+    "name": "Efraín Morales",
+    "club": "CF Montréal",
+    "valueEur": 700000,
+    "proposedMonth": "2028-12"
+   },
+   {
+    "personKey": "exp:tm:865590",
+    "name": "Archie Goodwin",
+    "club": "Charlotte FC",
+    "valueEur": 700000,
+    "proposedMonth": "2028-12"
+   },
+   {
+    "personKey": "exp:tm:268302",
+    "name": "Keegan Rosenberry",
+    "club": "Colorado Rapids",
+    "valueEur": 700000,
+    "proposedMonth": "2027-12"
+   },
+   {
+    "personKey": "exp:tm:544931",
+    "name": "Christian Cappis",
+    "club": "FC Dallas",
+    "valueEur": 700000,
+    "proposedMonth": "2027-12"
+   },
+   {
+    "personKey": "exp:tm:1008429",
+    "name": "Justin Ellis",
+    "club": "Orlando City SC",
+    "valueEur": 700000,
+    "proposedMonth": "2027-06"
+   },
+   {
+    "personKey": "exp:tm:1280147",
+    "name": "Geiner Martínez",
+    "club": "Philadelphia Union",
+    "valueEur": 700000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:1097930",
+    "name": "Julián Bazán",
+    "club": "Red Bull New York",
+    "valueEur": 700000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:994266",
+    "name": "Pedro Soma",
+    "club": "San Diego FC",
+    "valueEur": 700000,
+    "proposedMonth": "2027-12"
+   },
+   {
+    "personKey": "exp:tm:232015",
+    "name": "Oskar Zawada",
+    "club": "FC Groningen",
+    "valueEur": 600000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:913289",
+    "name": "Tyrique Mercera",
+    "club": "FC Groningen",
+    "valueEur": 600000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "exp:tm:1274531",
+    "name": "Nigel Groenewald",
+    "club": "FC Twente",
+    "valueEur": 600000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "fctwente:gijsbesselink",
+    "name": "Gijs Besselink",
+    "club": "FC Twente",
+    "valueEur": 600000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:486043",
+    "name": "Thibo Baeten",
+    "club": "Go Ahead Eagles",
+    "valueEur": 600000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "exp:tm:360520",
+    "name": "Odysseus Velanas",
+    "club": "PEC Zwolle",
+    "valueEur": 600000,
+    "proposedMonth": "2027-06"
+   },
+   {
+    "personKey": "exp:tm:818445",
+    "name": "Milan Zonneveld",
+    "club": "Sparta Rotterdam",
+    "valueEur": 600000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "exp:tm:606023",
+    "name": "Nathan Tjoe-A-On",
+    "club": "Willem II",
+    "valueEur": 600000,
+    "proposedMonth": "2027-06"
+   },
+   {
+    "personKey": "exp:tm:1105188",
+    "name": "Julián Martinez",
+    "club": "Alverca",
+    "valueEur": 600000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "exp:tm:1173903",
+    "name": "Ikker Julian",
+    "club": "Alverca",
+    "valueEur": 600000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:657435",
+    "name": "Pedro Santos",
+    "club": "Arouca",
+    "valueEur": 600000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "braga:joaomoutinho",
+    "name": "João Moutinho",
+    "club": "Braga",
+    "valueEur": 600000,
+    "proposedMonth": "2027-06"
+   },
+   {
+    "personKey": "exp:tm:1083068",
+    "name": "Pablo Ruan",
+    "club": "CD Nacional",
+    "valueEur": 600000,
+    "proposedMonth": "2030-06"
+   },
+   {
+    "personKey": "exp:tm:673511",
+    "name": "Chiheb Labidi",
+    "club": "CD Nacional",
+    "valueEur": 600000,
+    "proposedMonth": "2027-06"
+   },
+   {
+    "personKey": "exp:tm:925417",
+    "name": "Tiago Parente",
+    "club": "Estoril",
+    "valueEur": 600000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "exp:tm:1093626",
+    "name": "Robinho",
+    "club": "Estrela Amadora",
+    "valueEur": 600000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:137313",
+    "name": "Buatu",
+    "club": "Gil Vicente",
+    "valueEur": 600000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:641576",
+    "name": "Tidjany Touré",
+    "club": "Gil Vicente",
+    "valueEur": 600000,
+    "proposedMonth": "2027-06"
+   },
+   {
+    "personKey": "exp:tm:886047",
+    "name": "Antonio Espigares",
+    "club": "Gil Vicente",
+    "valueEur": 600000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "exp:espn:381522",
+    "name": "Kevyn",
+    "club": "Moreirense",
+    "valueEur": 600000,
+    "proposedMonth": "2030-06"
+   },
+   {
+    "personKey": "exp:tm:862568",
+    "name": "Yan Maranhão",
+    "club": "Moreirense",
+    "valueEur": 600000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "exp:tm:551981",
+    "name": "João Tomé",
+    "club": "Rio Ave",
+    "valueEur": 600000,
+    "proposedMonth": "2027-06"
+   },
+   {
+    "personKey": "exp:tm:290508",
+    "name": "Pedro Pacheco",
+    "club": "Santa Clara",
+    "valueEur": 600000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:741492",
+    "name": "Francisco Silva",
+    "club": "Sporting CP",
+    "valueEur": 600000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "exp:tm:830602",
+    "name": "Nolan Norris",
+    "club": "FC Dallas",
+    "valueEur": 600000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "exp:tm:271072",
+    "name": "Aaron Long",
+    "club": "LAFC",
+    "valueEur": 600000,
+    "proposedMonth": "2027-12"
+   },
+   {
+    "personKey": "exp:tm:638798",
+    "name": "Ryan Raposo",
+    "club": "LAFC",
+    "valueEur": 600000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:457092",
+    "name": "Simon Janssen",
+    "club": "Excelsior",
+    "valueEur": 500000,
+    "proposedMonth": "2027-06"
+   },
+   {
+    "personKey": "exp:tm:671734",
+    "name": "Wouter Prins",
+    "club": "FC Groningen",
+    "valueEur": 500000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:738475",
+    "name": "Oualid Agougil",
+    "club": "FC Utrecht",
+    "valueEur": 500000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "feyenoordrotterdam:jeraynoschaken",
+    "name": "Jerayno Schaken",
+    "club": "Feyenoord Rotterdam",
+    "valueEur": 500000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:1161423",
+    "name": "Moussa Gbemou",
+    "club": "Fortuna Sittard",
+    "valueEur": 500000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:1088311",
+    "name": "Yassir Rahmouni",
+    "club": "Go Ahead Eagles",
+    "valueEur": 500000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "exp:tm:715510",
+    "name": "Oskar Siira Sivertsen",
+    "club": "Go Ahead Eagles",
+    "valueEur": 500000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:628042",
+    "name": "Hristiyan Petrov",
+    "club": "Heerenveen",
+    "valueEur": 500000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "exp:tm:568377",
+    "name": "Tijs Velthuis",
+    "club": "PEC Zwolle",
+    "valueEur": 500000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "exp:tm:988468",
+    "name": "Steven Baseya",
+    "club": "Alverca",
+    "valueEur": 500000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:1159661",
+    "name": "Eddy Doué",
+    "club": "Estrela Amadora",
+    "valueEur": 500000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:626854",
+    "name": "Kevin Höög Jansson",
+    "club": "Estrela Amadora",
+    "valueEur": 500000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "fcporto:joaocosta",
+    "name": "João Costa",
+    "club": "FC Porto",
+    "valueEur": 500000,
+    "proposedMonth": "2030-06"
+   },
+   {
+    "personKey": "exp:tm:822141",
+    "name": "Martín Fernández",
+    "club": "Gil Vicente",
+    "valueEur": 500000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "exp:tm:529425",
+    "name": "Ennio van der Gouw",
+    "club": "Rio Ave",
+    "valueEur": 500000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "exp:tm:1091608",
+    "name": "Fernando",
+    "club": "Santa Clara",
+    "valueEur": 500000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "exp:tm:661126",
+    "name": "Rocco Ríos Novo",
+    "club": "Inter Miami CF",
+    "valueEur": 500000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "exp:tm:951659",
+    "name": "Osvald Søe",
+    "club": "San Diego FC",
+    "valueEur": 500000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:1034052",
+    "name": "Mihail Gherasimencov",
+    "club": "Vancouver Whitecaps",
+    "valueEur": 500000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "ajaxamsterdam:mohamedabdalla",
+    "name": "Mohamed Abdalla",
+    "club": "Ajax Amsterdam",
+    "valueEur": 475000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:1111077",
+    "name": "Jaygo Van Ommeren",
+    "club": "FC Utrecht",
+    "valueEur": 475000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:186704",
+    "name": "Kristoffer Peterson",
+    "club": "Fortuna Sittard",
+    "valueEur": 475000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:640558",
+    "name": "Damian Van Der Haar",
+    "club": "PEC Zwolle",
+    "valueEur": 475000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:263555",
+    "name": "Jeff Hardeveld",
+    "club": "Telstar",
+    "valueEur": 475000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:928390",
+    "name": "Karst De Leeuw",
+    "club": "Willem II",
+    "valueEur": 475000,
+    "proposedMonth": "2027-06"
+   },
+   {
+    "personKey": "exp:tm:1241219",
+    "name": "Kaly",
+    "club": "Casa Pia",
+    "valueEur": 475000,
+    "proposedMonth": "2027-06"
+   },
+   {
+    "personKey": "exp:tm:707350",
+    "name": "Max Scholze",
+    "club": "Estrela Amadora",
+    "valueEur": 475000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:1365020",
+    "name": "Afonso Assis",
+    "club": "Moreirense",
+    "valueEur": 475000,
+    "proposedMonth": "2030-06"
+   },
+   {
+    "personKey": "azalkmaar:wassimbouziane",
+    "name": "Wassim Bouziane",
+    "club": "AZ Alkmaar",
+    "valueEur": 450000,
+    "proposedMonth": "2030-06"
+   },
+   {
+    "personKey": "exp:tm:296227",
+    "name": "Iván Márquez",
+    "club": "Fortuna Sittard",
+    "valueEur": 450000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:929573",
+    "name": "Joel Silva",
+    "club": "CD Nacional",
+    "valueEur": 450000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "exp:tm:687361",
+    "name": "Welinton Torrão",
+    "club": "Santa Clara",
+    "valueEur": 450000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:662446",
+    "name": "Juan Castillo",
+    "club": "Vitória Guimarães",
+    "valueEur": 450000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "exp:tm:1073380",
+    "name": "Andrei Chirila",
+    "club": "FC Cincinnati",
+    "valueEur": 450000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "exp:tm:1109953",
+    "name": "Ariath Piol",
+    "club": "Real Salt Lake",
+    "valueEur": 450000,
+    "proposedMonth": "2027-12"
+   },
+   {
+    "personKey": "necnijmegen:tjaronnchery",
+    "name": "Tjaronn Chery",
+    "club": "NEC Nijmegen",
+    "valueEur": 425000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:806384",
+    "name": "Nick Fichtinger",
+    "club": "PEC Zwolle",
+    "valueEur": 425000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:1292845",
+    "name": "Gui Beleza",
+    "club": "Gil Vicente",
+    "valueEur": 425000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:112948",
+    "name": "Jakub Brabec",
+    "club": "Rio Ave",
+    "valueEur": 425000,
+    "proposedMonth": "2027-06"
+   },
+   {
+    "personKey": "exp:tm:256354",
+    "name": "Ryan Hollingshead",
+    "club": "LAFC",
+    "valueEur": 425000,
+    "proposedMonth": "2027-12"
+   },
+   {
+    "personKey": "exp:tm:972143",
+    "name": "Ben Bender",
+    "club": "Philadelphia Union",
+    "valueEur": 425000,
+    "proposedMonth": "2027-06"
+   },
+   {
+    "personKey": "exp:tm:1246384",
+    "name": "Taylor Calheira",
+    "club": "Sporting Kansas City",
+    "valueEur": 425000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:862204",
+    "name": "Julien Lomboto",
+    "club": "Rio Ave",
+    "valueEur": 400000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:938155",
+    "name": "Adrian Gill",
+    "club": "Atlanta United FC",
+    "valueEur": 400000,
+    "proposedMonth": "2027-06"
+   },
+   {
+    "personKey": "exp:tm:735811",
+    "name": "Jon Bell",
+    "club": "Austin FC",
+    "valueEur": 400000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:1053908",
+    "name": "Travis Hearnes",
+    "club": "FC Groningen",
+    "valueEur": 375000,
+    "proposedMonth": "2030-06"
+   },
+   {
+    "personKey": "exp:tm:946855",
+    "name": "Dylan Ruward",
+    "club": "PEC Zwolle",
+    "valueEur": 375000,
+    "proposedMonth": "2027-06"
+   },
+   {
+    "personKey": "exp:tm:760508",
+    "name": "Joel Ideho",
+    "club": "Sparta Rotterdam",
+    "valueEur": 375000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:espn:293342",
+    "name": "Nico Hansen",
+    "club": "Colorado Rapids",
+    "valueEur": 375000,
+    "proposedMonth": "2028-12"
+   },
+   {
+    "personKey": "exp:tm:989968",
+    "name": "Maxi Carrizo",
+    "club": "New York City FC",
+    "valueEur": 375000,
+    "proposedMonth": "2027-12"
+   },
+   {
+    "personKey": "exp:tm:805149",
+    "name": "Giovanni van Zwam",
+    "club": "Go Ahead Eagles",
+    "valueEur": 350000,
+    "proposedMonth": "2027-06"
+   },
+   {
+    "personKey": "exp:tm:85904",
+    "name": "Gerrit Nauber",
+    "club": "Go Ahead Eagles",
+    "valueEur": 350000,
+    "proposedMonth": "2027-06"
+   },
+   {
+    "personKey": "exp:tm:1030525",
+    "name": "Mats Egbring",
+    "club": "Heerenveen",
+    "valueEur": 350000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:775984",
+    "name": "Merijn Van De Wiel",
+    "club": "NEC Nijmegen",
+    "valueEur": 350000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "necnijmegen:bryanlinssen",
+    "name": "Bryan Linssen",
+    "club": "NEC Nijmegen",
+    "valueEur": 350000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:670713",
+    "name": "Diogo Monteiro",
+    "club": "Arouca",
+    "valueEur": 350000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:892926",
+    "name": "Leandro Antonetti",
+    "club": "Estrela Amadora",
+    "valueEur": 350000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:937727",
+    "name": "Gil Martins",
+    "club": "Gil Vicente",
+    "valueEur": 350000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:378521",
+    "name": "Kevin Chamorro",
+    "club": "Rio Ave",
+    "valueEur": 350000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "exp:tm:1492790",
+    "name": "Nikola Markovic",
+    "club": "D.C. United",
+    "valueEur": 350000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "exp:tm:307890",
+    "name": "Nick Hagglund",
+    "club": "FC Cincinnati",
+    "valueEur": 350000,
+    "proposedMonth": "2027-12"
+   },
+   {
+    "personKey": "exp:tm:1315993",
+    "name": "Malik Jakupovic",
+    "club": "Philadelphia Union",
+    "valueEur": 350000,
+    "proposedMonth": "2030-06"
+   },
+   {
+    "personKey": "exp:tm:892175",
+    "name": "Rafael Mosquera",
+    "club": "Red Bull New York",
+    "valueEur": 350000,
+    "proposedMonth": "2028-12"
+   },
+   {
+    "personKey": "exp:tm:1175060",
+    "name": "Guilliano Cairo",
+    "club": "Excelsior",
+    "valueEur": 325000,
+    "proposedMonth": "2027-06"
+   },
+   {
+    "personKey": "fctwente:lucasvennegoorofhesselink",
+    "name": "Lucas Vennegoor Of Hesselink",
+    "club": "FC Twente",
+    "valueEur": 325000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "necnijmegen:yassinmoslih",
+    "name": "Yassin Moslih",
+    "club": "NEC Nijmegen",
+    "valueEur": 325000,
+    "proposedMonth": "2027-06"
+   },
+   {
+    "personKey": "braga:tiagosa",
+    "name": "Tiago Sá",
+    "club": "Braga",
+    "valueEur": 325000,
+    "proposedMonth": "2027-06"
+   },
+   {
+    "personKey": "exp:tm:815219",
+    "name": "Ivan Mandic",
+    "club": "Casa Pia",
+    "valueEur": 325000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "exp:tm:700643",
+    "name": "Martin Turk",
+    "club": "Estoril",
+    "valueEur": 325000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:459842",
+    "name": "Sébastian Breza",
+    "club": "CF Montréal",
+    "valueEur": 325000,
+    "proposedMonth": "2027-12"
+   },
+   {
+    "personKey": "exp:tm:1024694",
+    "name": "Jismerai Dillema",
+    "club": "FC Groningen",
+    "valueEur": 300000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:82281",
+    "name": "Ivo Pinto",
+    "club": "Fortuna Sittard",
+    "valueEur": 300000,
+    "proposedMonth": "2027-06"
+   },
+   {
+    "personKey": "exp:tm:1102425",
+    "name": "Giannino Vianello",
+    "club": "Sparta Rotterdam",
+    "valueEur": 300000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "exp:tm:1175838",
+    "name": "Jens Mathijsen",
+    "club": "Willem II",
+    "valueEur": 300000,
+    "proposedMonth": "2027-06"
+   },
+   {
+    "personKey": "exp:tm:912688",
+    "name": "Jakub Vinarcik",
+    "club": "Arouca",
+    "valueEur": 300000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:340524",
+    "name": "Ivanildo Fernandes",
+    "club": "CD Nacional",
+    "valueEur": 300000,
+    "proposedMonth": "2027-06"
+   },
+   {
+    "personKey": "exp:tm:1020686",
+    "name": "Tiago Brito",
+    "club": "Estoril",
+    "valueEur": 300000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "exp:tm:670711",
+    "name": "Diogo Pinto",
+    "club": "Estrela Amadora",
+    "valueEur": 300000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:1335120",
+    "name": "Francisco Dias",
+    "club": "Vitória Guimarães",
+    "valueEur": 300000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "exp:tm:1492798",
+    "name": "Kwaku Agyabeng",
+    "club": "Sporting Kansas City",
+    "valueEur": 300000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:1010899",
+    "name": "Lazar Stefanovic",
+    "club": "Toronto FC",
+    "valueEur": 300000,
+    "proposedMonth": "2028-12"
+   },
+   {
+    "personKey": "exp:tm:802143",
+    "name": "Isaac Boehmer",
+    "club": "Vancouver Whitecaps",
+    "valueEur": 300000,
+    "proposedMonth": "2027-12"
+   },
+   {
+    "personKey": "exp:tm:235108",
+    "name": "Luuk Koopmans",
+    "club": "Fortuna Sittard",
+    "valueEur": 275000,
+    "proposedMonth": "2027-06"
+   },
+   {
+    "personKey": "exp:tm:690665",
+    "name": "Robbin Weijenberg",
+    "club": "Go Ahead Eagles",
+    "valueEur": 275000,
+    "proposedMonth": "2027-06"
+   },
+   {
+    "personKey": "exp:tm:827711",
+    "name": "Gabriel Reiziger",
+    "club": "PEC Zwolle",
+    "valueEur": 275000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:espn:351581",
+    "name": "Francisco Gonçalves",
+    "club": "CD Nacional",
+    "valueEur": 275000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "exp:tm:1159044",
+    "name": "Peixinho",
+    "club": "Estoril",
+    "valueEur": 275000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:902869",
+    "name": "Rica Rocha",
+    "club": "Vitória Guimarães",
+    "valueEur": 275000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:1407420",
+    "name": "Samsy Keita",
+    "club": "CF Montréal",
+    "valueEur": 275000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "exp:tm:1006612",
+    "name": "Andrew Rick",
+    "club": "Philadelphia Union",
+    "valueEur": 275000,
+    "proposedMonth": "2028-12"
+   },
+   {
+    "personKey": "exp:tm:952414",
+    "name": "Nolhan Courtens",
+    "club": "Heerenveen",
+    "valueEur": 250000,
+    "proposedMonth": "2027-06"
+   },
+   {
+    "personKey": "exp:tm:155158",
+    "name": "Filip Bednarek",
+    "club": "Sparta Rotterdam",
+    "valueEur": 250000,
+    "proposedMonth": "2027-06"
+   },
+   {
+    "personKey": "exp:tm:1261642",
+    "name": "Deivison",
+    "club": "CD Nacional",
+    "valueEur": 250000,
+    "proposedMonth": "2030-06"
+   },
+   {
+    "personKey": "exp:tm:1503054",
+    "name": "Harvey Sarajian",
+    "club": "Orlando City SC",
+    "valueEur": 250000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:1384705",
+    "name": "Joshua Torquato",
+    "club": "FC Dallas",
+    "valueEur": 225000,
+    "proposedMonth": "2027-12"
+   },
+   {
+    "personKey": "exp:tm:1009730",
+    "name": "Andrew Baiera",
+    "club": "New York City FC",
+    "valueEur": 225000,
+    "proposedMonth": "2027-12"
+   },
+   {
+    "personKey": "exp:tm:1279774",
+    "name": "Finn Sundstrom",
+    "club": "Philadelphia Union",
+    "valueEur": 225000,
+    "proposedMonth": "2028-12"
+   },
+   {
+    "personKey": "exp:tm:103916",
+    "name": "Rafael",
+    "club": "Real Salt Lake",
+    "valueEur": 225000,
+    "proposedMonth": "2027-12"
+   },
+   {
+    "personKey": "exp:tm:399350",
+    "name": "Nigel Ogidi Nwankwo",
+    "club": "Telstar",
+    "valueEur": 200000,
+    "proposedMonth": "2027-06"
+   },
+   {
+    "personKey": "exp:tm:154319",
+    "name": "André Geraldes",
+    "club": "Casa Pia",
+    "valueEur": 200000,
+    "proposedMonth": "2027-06"
+   },
+   {
+    "personKey": "exp:tm:998664",
+    "name": "Adam Beaudry",
+    "club": "Colorado Rapids",
+    "valueEur": 200000,
+    "proposedMonth": "2027-12"
+   },
+   {
+    "personKey": "exp:tm:236792",
+    "name": "Benjamin Lundt",
+    "club": "St. Louis CITY SC",
+    "valueEur": 200000,
+    "proposedMonth": "2027-12"
+   },
+   {
+    "personKey": "exp:tm:728516",
+    "name": "Lovro Štubljar",
+    "club": "FC Groningen",
+    "valueEur": 175000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "exp:tm:351477",
+    "name": "Pablo Sisniega",
+    "club": "San Diego FC",
+    "valueEur": 175000,
+    "proposedMonth": "2027-12"
+   },
+   {
+    "personKey": "azalkmaar:hobieverhulst",
+    "name": "Hobie Verhulst",
+    "club": "AZ Alkmaar",
+    "valueEur": 150000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:775044",
+    "name": "Nesto Groen",
+    "club": "Excelsior",
+    "valueEur": 150000,
+    "proposedMonth": "2027-06"
+   },
+   {
+    "personKey": "exp:tm:647098",
+    "name": "André Paulo",
+    "club": "Alverca",
+    "valueEur": 150000,
+    "proposedMonth": "2027-06"
+   },
+   {
+    "personKey": "exp:tm:1270605",
+    "name": "Alisson Souza",
+    "club": "Estrela Amadora",
+    "valueEur": 150000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:372468",
+    "name": "David Grilo",
+    "club": "Estrela Amadora",
+    "valueEur": 150000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:1089809",
+    "name": "Gonçalo Maia",
+    "club": "Gil Vicente",
+    "valueEur": 150000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:890718",
+    "name": "Jimi Gower",
+    "club": "Moreirense",
+    "valueEur": 150000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:1010296",
+    "name": "Ervin Torres",
+    "club": "Austin FC",
+    "valueEur": 150000,
+    "proposedMonth": "2028-12"
+   },
+   {
+    "personKey": "exp:tm:994268",
+    "name": "Micah Burton",
+    "club": "Austin FC",
+    "valueEur": 150000,
+    "proposedMonth": "2027-12"
+   },
+   {
+    "personKey": "exp:tm:1150821",
+    "name": "Cristiano Oliveira",
+    "club": "New England Revolution",
+    "valueEur": 150000,
+    "proposedMonth": "2029-12"
+   },
+   {
+    "personKey": "exp:tm:746830",
+    "name": "Kobi Henry",
+    "club": "Real Salt Lake",
+    "valueEur": 150000,
+    "proposedMonth": "2027-12"
+   },
+   {
+    "personKey": "exp:tm:1202094",
+    "name": "Nehuen Benedetti",
+    "club": "Red Bull New York",
+    "valueEur": 150000,
+    "proposedMonth": "2029-12"
+   },
+   {
+    "personKey": "exp:tm:1172424",
+    "name": "Elvis Laan",
+    "club": "FC Groningen",
+    "valueEur": 125000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:624698",
+    "name": "Pim Saathof",
+    "club": "Go Ahead Eagles",
+    "valueEur": 125000,
+    "proposedMonth": "2027-06"
+   },
+   {
+    "personKey": "exp:tm:1146453",
+    "name": "Givaro Rahajaän",
+    "club": "PEC Zwolle",
+    "valueEur": 125000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "exp:tm:804775",
+    "name": "Max De Ligt",
+    "club": "Sparta Rotterdam",
+    "valueEur": 125000,
+    "proposedMonth": "2027-06"
+   },
+   {
+    "personKey": "exp:tm:1104231",
+    "name": "Rojendro Oudsten",
+    "club": "Telstar",
+    "valueEur": 125000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:412946",
+    "name": "Daan Reiziger",
+    "club": "Telstar",
+    "valueEur": 125000,
+    "proposedMonth": "2027-06"
+   },
+   {
+    "personKey": "exp:tm:1510255",
+    "name": "Miguel Silva",
+    "club": "Moreirense",
+    "valueEur": 125000,
+    "proposedMonth": "2027-06"
+   },
+   {
+    "personKey": "exp:tm:1381205",
+    "name": "Mamadou Billo Diop",
+    "club": "Colorado Rapids",
+    "valueEur": 125000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:1088035",
+    "name": "Tijmen Holla",
+    "club": "Excelsior",
+    "valueEur": 100000,
+    "proposedMonth": "2027-06"
+   },
+   {
+    "personKey": "exp:tm:1184614",
+    "name": "Ofosu Boakye",
+    "club": "Go Ahead Eagles",
+    "valueEur": 100000,
+    "proposedMonth": "2029-06"
+   },
+   {
+    "personKey": "exp:tm:1052803",
+    "name": "Sam De Laat",
+    "club": "NEC Nijmegen",
+    "valueEur": 100000,
+    "proposedMonth": "2027-06"
+   },
+   {
+    "personKey": "exp:tm:1140229",
+    "name": "Aron John",
+    "club": "Charlotte FC",
+    "valueEur": 100000,
+    "proposedMonth": "2028-06"
+   },
+   {
+    "personKey": "exp:tm:398015",
+    "name": "Josh Cohen",
+    "club": "Chicago Fire FC",
+    "valueEur": 100000,
+    "proposedMonth": "2027-06"
+   },
+   {
+    "personKey": "exp:tm:1356836",
+    "name": "Caleb Swann",
+    "club": "FC Dallas",
+    "valueEur": 70000,
+    "proposedMonth": "2027-12"
+   },
+   {
+    "personKey": "exp:tm:933570",
+    "name": "Duke Verduin",
+    "club": "PEC Zwolle",
+    "valueEur": 40000,
+    "proposedMonth": "2028-06"
+   }
+  ]
+ },
+ "counts": {
+  "still unknown": 380,
+  "ends or ended by Dec 2026, unresolved": 142,
+  "already dated": 212,
+  "on loan or held": 91,
+  "new date": 616,
+  "already official": 17
+ }
+}
