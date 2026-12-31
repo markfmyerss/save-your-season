@@ -1,5 +1,7 @@
 # A4C — inactive transfer-market candidate integration
 
+> Updated in A5: the owner chose the `labeled-estimate` admission standard. See HANDOFF.md and `verify-a5-admission.cjs`. The rules below describe the `verified-only` default.
+
 The owner has **not** approved expansion release, the nine price proposals, or
 new paid transfer admission. All three real cohorts remain market-unready.
 No new competitions, playable clubs, fixture providers, live feeds, production

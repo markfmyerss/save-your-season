@@ -1,6 +1,6 @@
 # Save Your Season — league expansion handoff
 
-**Status: A1–A4C complete as an inactive, tested draft. A5 is next; A5–A6 not started. Do not merge into main or activate any new league/cohort without the owner's explicit approval.** No known broken checks in this checkpoint; the expansion is intentionally incomplete as a feature.
+**Status: A1–A4C complete as an inactive, tested draft. A5 is in progress (signing standard done; live-source work not started). A6 not started. Do not merge into main or activate any new league/cohort without the owner's explicit approval.** No known broken checks in this checkpoint; the expansion is intentionally incomplete as a feature.
 
 Base: public main `053a519be60e89b77a1d9a4bcc71a01b00ee7e67` (December 30, 2026). Includes Claude's `d8ca62f` test repairs and the two subsequent documentation commits. The first shared branch commit consolidates the previous local A1–A3 checkpoints onto that actual Git history. Only this branch is being handed off; the public site is unchanged.
 
@@ -22,15 +22,27 @@ Base: public main `053a519be60e89b77a1d9a4bcc71a01b00ee7e67` (December 30, 2026)
 - Commit and push after every finished piece and before long/risky work; do not wait for an approaching usage limit. Before each push inspect the staged file list and diff (including generated data) for passwords, API keys, credentials, private information or unintended artifacts. This repository is public. Never include raw archives, personal paths, private account details or credentials.
 - Update **HANDOFF.md** with every push: finished, partially done, exact next step, changed files, checks run/results, known issues. Clearly label **UNFINISHED/BROKEN** at the top if pushing incomplete or broken work. Verify the remote branch head after pushing. Preserve the existing public-main maintenance/approval boundaries in AGENTS.md.
 
-## Claude review of `fc39a19` (2026-12-30) — OPEN OWNER DECISION before A5 implementation
+## A5 part 1 — signing standard DECIDED and implemented (Claude, 2026-12-30)
 
-Reviewed A4A–A4C code, reran 35 verifiers (all passed) and started a new Bournemouth career on this branch in real Chrome (seven-league market loaded, no page errors). No runtime or data file changed by this review.
+**Owner decision (chat, 2026-12-30): option A.** New cohorts use the published seven-league standard: labeled estimates are allowed, known loans stay blocked. This supersedes older notes below that require individually verified rights/contracts or date-specific approval for simulated MLS sales. It does not approve release, ratings, the nine price proposals or publication. In the live game 1,811 of 4,081 market players already have no known contract end.
 
-1. **Admission gates currently admit nobody.** Under `saleReady()` in `market-expansion-policy.js`, 0 of 1,465 candidate players qualify: none has `currentRightsVerified`, `currentContractVerified`, `activeLoan:false` or resolved priority rights recorded. Only one A3 row has an exact contract expiry. MLS outbound sales additionally need a pre-approved deal for the exact date, seller and buyer, which cannot exist for a simulated future transfer, so MLS players could never be bought at any point in a career.
-2. **This is stricter than the published game.** In the seven live leagues 1,811 of 4,081 market players have no known contract end (all 708 Championship and 704 Segunda rows). They are not blocked for that reason: the UI says "Contract end unavailable" and normal negotiation applies.
-3. **Owner decision needed:** (a) apply the published game's standard to the new cohorts, with labeled estimates and known loans still blocked, or (b) keep the verified-only gates. Do not loosen the gates until the owner answers here or in chat. MLS buying/roster rules are a separate question and stay held either way.
-4. **A3 rating outliers to review.** Regular starters with no price evidence receive the full exposure bonus with nothing to balance it. Newly checked example: Académico de Viseu has the fifth-highest top-11 mean in Liga Portugal (76.2), above Vitória Guimarães (74.7), with Kahraman, Messeguem and Clóvis at 79 and Ewerton and Correia at 78. Also check Arouca (75.5; Barbero 79) and SC Cambuur (75.1). No rating changed.
-5. **Environment note:** Claude's shell cannot reach `site.api.espn.com` or the Transfermarkt archive host, so A5 live-feed runs must happen in Codex or GitHub Actions unless the owner allows those hosts.
+**Implemented (all still inactive):**
+- `market-expansion-policy.js`: manifest field `admissionStandard`. Default `verified-only` keeps the A4C behavior; `labeled-estimate` is the owner's choice and must be set by the future release manifest. Unknown values are refused. Known loans, a known different owner, unapproved rows and pending prices stay blocked.
+- MLS clubs can sell through the ordinary fee/wage/cover/consent negotiation. MLS buying, MLS free-agent mechanisms and every loan involving a new cohort stay held.
+- `p2-opening-catalogue.js`: academy players and others who join these clubs during a career can be traded.
+- `cpu-contracts.js`: unknown Portuguese/Dutch contracts get the same estimated term at the first summer review as existing clubs.
+- `career-generations.js`: MLS clubs get ageing, retirement and academy replacement. MLS contract renewal/release remains held.
+- New `tools/league-expansion/verify-a5-admission.cjs` (`--season` adds a simulated half-season and first summer). It uses the real candidate rows with approvals that exist only in a temporary copy.
+
+**Results:** 1,445 of 1,465 signable (Portugal 449, Netherlands 483, MLS 513); the 20 blocked rows are the known loans. After the first summer all 66 squads had 20–31 players. Transfer rounds took about as long as with the current market. 36 verifiers passed, and a new Bournemouth career loaded in real Chrome with no page errors. No expansion career has been tested in a browser yet.
+
+**Open issues found:**
+1. **CPU clubs rarely buy from the new leagues:** 0 of 233 moves in the one simulated half-season. Not blocked (21 viable bids in a one-day sample), but 28 clubs have 20 or fewer rated players and the CPU seller rule needs more than 20. Resolve held identities before tuning.
+2. **The 20 opening loans never end.** Rows without an exact end date stay blocked for the whole career. The live game estimates 30 June 2027; an equivalent return clock is needed.
+3. **Rating outliers:** regular starters with no price evidence get the full exposure bonus with nothing to balance it. Académico de Viseu has the fifth-highest top-11 mean in Liga Portugal (76.2), above Vitória Guimarães (74.7), with Kahraman, Messeguem and Clóvis at 79. Also check Arouca (Barbero 79) and SC Cambuur. No rating changed.
+4. **Claude's shell cannot reach** `site.api.espn.com` or the Transfermarkt archive host, so A5 live-feed work must run in Codex or GitHub Actions.
+
+**Exact next step:** (a) draft corrections for item 3 for owner approval; (b) design the loan return clock in item 2; (c) Codex: current-registration audit and version-pinned live events, as in the A5 section below.
 
 ## Completed
 

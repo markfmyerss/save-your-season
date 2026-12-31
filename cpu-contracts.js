@@ -73,7 +73,7 @@ function reviewCpuContracts(){
         p.careerContract=cpuNewContract(p,club,club,date);cpuContractSnapshotOwner(p,club,club,p.careerContract);summary.newDeals++;continue;
       }
       if(!expiry){
-        if(expansionClubPolicy(club)&&p.expansionProfileVersion)continue; // no guessed opening term
+        if(expansionClubPolicy(club)&&p.expansionProfileVersion&&!expansionUsesEstimates())continue; // no guessed opening term under verified-only
         const draw=generationDraw(careerId+"|"+fitnessIdentity(p,club),"opening-contract");
         const age=calculatePlayerAge(valuationBirthDate(p,club),date)??26;
         p.careerContract={expiry:(year+1+Math.floor(draw*(age>=32?2:4)))+"-06-30",weeklyGbp:sourcePlayerWeeklyWage(cpuContractSource(p,club)).pounds??25000};

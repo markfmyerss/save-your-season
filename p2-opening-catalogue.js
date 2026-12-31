@@ -785,14 +785,20 @@ function expansionRouteStatus(player,seller,buyer,kind="sale"){
  const index=player&&roster.length?marketRosterPlayerIndex(roster,player):-1;
  const current=index>=0?roster[index]:null;
  const date=marketToday();
- const careerOwned=Boolean(current?.careerContract&&marketExpansionPolicy.isoDate(current.careerContract.expiry)&&
-  current.careerContract.expiry>=date&&!realWorldLoanInfo(current,seller)&&!activeCareerLoanForMarketPlayer({...current,club:seller}));
+ // Academy players and others who joined during the career have no opening row.
+ const joinedInCareer=expansionUsesEstimates()&&Boolean(current)&&!current.expansionProfileVersion;
+ const careerOwned=Boolean(current&&(joinedInCareer||marketExpansionPolicy.isoDate(current.careerContract?.expiry)&&
+  current.careerContract.expiry>=date)&&!realWorldLoanInfo(current,seller)&&!activeCareerLoanForMarketPlayer({...current,club:seller}));
  const buyerLeagueId=careerWorldMembership.get(buyer)??careerLeagueCatalog.leagueFor(buyer)?.id??expansionClubPolicy(buyer)?.leagueId??null;
  return marketExpansionPolicy.route(activeMarketExpansion,{player,seller,buyer,kind,date,careerOwned,buyerLeagueId});
 }
 function expansionRouteAllowed(player,seller,buyer,kind="sale"){return expansionRouteStatus(player,seller,buyer,kind).allowed;}
 function expansionBudget(club,window){return marketExpansionPolicy.budget(activeMarketExpansion,worldCanonicalClub(club),window);}
 function expansionWageScreen(club){return marketExpansionPolicy.wageScreen(activeMarketExpansion,worldCanonicalClub(club));}
+function expansionUsesEstimates(){return marketExpansionPolicy.usesEstimates(activeMarketExpansion);}
+// Ageing, retirement and academy replacement only. MLS contract renewals,
+// releases and incoming signings still need their own roster rules.
+function expansionGenerationAllowed(club){return expansionLifecycleAllowed(club)||expansionUsesEstimates();}
 function expansionLifecycleAllowed(club){
  const c=expansionClubPolicy(club);
  return !c||c.leagueId!=="mls"&&c.cpuRecruit===true;

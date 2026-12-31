@@ -131,7 +131,7 @@ function advanceGenerationSummer(){
     ...europeanKeys.flatMap(key=>seasonOpening[key]?.clubs??[]),...Object.keys(leagueRosters),...marketArchiveClubs.keys(),
     ...Object.keys(transferMarketState.externalRosters),...Object.values(seasonOpening.cups??{}).flatMap(c=>c.clubs??[]),...careerMarketLeagueCatalog.clubs()].map(marketCanonicalClub));
   for(const club of clubs){
-    if(club===managedClub||!expansionLifecycleAllowed(club))continue;
+    if(club===managedClub||!expansionGenerationAllowed(club))continue;
     const marketRoster=marketCpuRoster(club);
     // Match-only anonymous slots must never be persisted as academy players.
     if(p2ExternalEnabled&&!p2HasPrimaryClub(club)&&!marketRoster.length)continue;

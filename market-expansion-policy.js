@@ -7,6 +7,13 @@ const counts=Object.freeze({'liga-portugal':18,eredivisie:18,mls:30});
 const baseVersion='p2e6-opening-v3-positional';
 const fail=message=>{throw Error('Expansion profile: '+message);};
 const money=n=>Number.isFinite(n)&&n>=0;
+// How much evidence a release needs before a registered player can be signed.
+// verified-only: current rights and contract individually confirmed (default).
+// labeled-estimate: the published seven-league standard. An unknown contract or
+// unconfirmed ownership is allowed and shown as unknown/estimated, while known
+// loans, known different owners and unapproved rows stay blocked.
+const admissionStandards=Object.freeze(['verified-only','labeled-estimate']);
+const usesEstimates=profile=>profile?.admissionStandard==='labeled-estimate';
 function isoDate(s) {
   return typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s) &&
     !Number.isNaN(Date.parse(s)) && new Date(s).toISOString().slice(0,10) === s;
@@ -89,6 +96,8 @@ function prepareRelease(baseExternal,manifest){
     manifest.selectable!==true||manifest.baseVersion!==baseVersion||
     typeof manifest.version!=='string'||!manifest.version.startsWith('p2-market-expansion-')||
     manifest.version===candidateVersion)fail('inactive or unapproved release');
+ const admissionStandard=manifest.admissionStandard??'verified-only';
+ if(!admissionStandards.includes(admissionStandard))fail('unknown admission standard');
  const fx=manifest.currency;
  if(!fx||fx.internal!=='GBP'||!isoDate(fx.asOf)||!money(fx.gbpPerUsd)||!money(fx.gbpPerEur)||fx.gbpPerUsd===0||fx.gbpPerEur===0||!money(fx.usdPerEur)||fx.usdPerEur===0||Math.abs(fx.gbpPerUsd*fx.usdPerEur-fx.gbpPerEur)>1e-8)fail('invalid currency reference');
  const cohorts=manifest.additionalMarketClubs||{},patch=manifest.externalPatch?.clubs||{},
@@ -115,7 +124,7 @@ function prepareRelease(baseExternal,manifest){
        !money(row.valueEur)||row.valueEur===0||x.leagueId!==id||x.releaseApproved!==true||
        x.registrationVerified!==true||x.priceProposalPending!==false||typeof x.loanRestricted!=='boolean'||
        !money(x.weeklyGbpReference)||typeof row.recruit!=='boolean')fail('unapproved or invalid registration '+row.key);
-    if(row.recruit&&!saleReady(row))fail('unverified sale rights '+row.key);
+    if(row.recruit&&!saleReady(row,admissionStandard))fail('unverified sale rights '+row.key);
     if(row.contractExpiry!=null&&(!isoDate(row.contractExpiry)||x.currentContractVerified!==true||typeof row.contractSource!=='string'||!row.contractSource.startsWith('https://')))fail('unverified exact contract expiry '+row.key);
     records.set(row.key,row);
    }
@@ -135,12 +144,14 @@ function prepareRelease(baseExternal,manifest){
   const old=oldRows.get(row.key);
   if(old&&(old.birth!==row.birth||(old.tm!=null&&String(old.tm)!==String(row.tm))||old.club!==row.club))fail('prior identity collision '+row.key);
  }
- return {version:manifest.version,fx:Object.freeze({...fx}),clubs,records,
+ return {version:manifest.version,admissionStandard,fx:Object.freeze({...fx}),clubs,records,
   additionalMarketClubs:cohorts,externalData:{...baseExternal,version:manifest.version,clubs:merged},
   approvedMlsDeals:Array.isArray(manifest.approvedMlsDeals)?manifest.approvedMlsDeals:[]};
 }
-function saleReady(row){
+function saleReady(row,standard='verified-only'){
  const x=row?.expansion;
+ if(standard==='labeled-estimate')return Boolean(x?.releaseApproved===true&&x.registrationVerified===true&&
+  x.loanRestricted===false&&x.activeLoan!==true&&(x.rightsClub==null||x.rightsClub===row.club));
  return Boolean(x?.releaseApproved===true&&x.registrationVerified===true&&x.currentRightsVerified===true&&
   x.currentContractVerified===true&&x.activeLoan===false&&x.loanRestricted===false&&x.rightsClub===row.club&&
   x.offseasonAndPriorityRightsResolved===true);
@@ -163,10 +174,15 @@ function route(profile,{player,seller,buyer,kind='sale',date,careerOwned=false,b
  if(from){
   const row=rowPolicy(profile,player);
   // A career-owned player with a signed simulated contract is distinct from
-  // an opening registration. MLS lifecycle remains held even for such a row.
-  if(!(from.leagueId!=='mls'&&careerOwned===true)&&(!row||!saleReady(row)||!row.recruit||row.club!==seller))return hold('Current seller rights, loan status or contract are not verified.');
+  // an opening registration. Under verified-only, MLS stays held even then.
+  const estimates=usesEstimates(profile);
+  if(!((from.leagueId!=='mls'||estimates)&&careerOwned===true)&&(!row||!saleReady(row,profile.admissionStandard)||!row.recruit||row.club!==seller))
+   return hold(estimates?'This player is on loan or his ownership is unresolved.':'Current seller rights, loan status or contract are not verified.');
   if(from.leagueId==='mls'){
    if(kind!=='sale')return hold('MLS loan and free-agent mechanisms require a separate verified adapter.');
+   // A simulated sale is not a real MLS approval. The published standard uses
+   // the game's ordinary fee, wage, cover and consent negotiation instead.
+   if(estimates)return {allowed:true,reason:null};
    const confirmed=profile.approvedMlsDeals.find(x=>x.personKey===row.key&&x.date===date&&x.sellerClub===seller&&x.buyerClub===buyer&&x.kind===kind);
    // Receiving-window, seller cover, consent and league clearance are separate
    // dated checks. A5 must supply them; no historical GAM or inbound window is used.
@@ -192,6 +208,6 @@ function usdDisplay(pounds,profile){
  if(!money(pounds)||!profile?.fx||!money(profile.fx.gbpPerUsd)||profile.fx.gbpPerUsd===0)return null;
  return pounds/profile.fx.gbpPerUsd;
 }
-return Object.freeze({candidateVersion,baseVersion,prepareRelease,clubPolicy,rowPolicy,route,budget,wageScreen,usdDisplay,saleReady,isoDate,mlsWindowStatus,assessDeal});
+return Object.freeze({candidateVersion,baseVersion,admissionStandards,usesEstimates,prepareRelease,clubPolicy,rowPolicy,route,budget,wageScreen,usdDisplay,saleReady,isoDate,mlsWindowStatus,assessDeal});
 })();
 if(typeof module!=='undefined'&&module.exports)module.exports=marketExpansionPolicy;
