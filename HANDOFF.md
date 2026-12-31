@@ -1,6 +1,18 @@
 # Save Your Season — league expansion handoff
 
-## START HERE — January routes with the new leagues: published (Claude, 2026-12-31)
+## START HERE — long-career speed fix ready, awaiting owner approval (Claude, 2026-12-31)
+
+**On `codex/league-expansion` only, NOT on main.**
+
+- **Multi-season test:** Real Madrid, 2026 to July 2031, computer transfers on, real save and rollover each summer (Node VM, not a browser), on the released expansion and on pre-expansion main `716a60c`. No game crash and no player at two clubs. New-league clubs stayed at 19-31 players with 2+ keepers from summer 2027. Average best-eleven rating, start to end: Portugal 75.1 to 75.0, Netherlands 74.9 to 74.8, MLS 73.2 to 73.5. Save size (raw text) 1.0MB to 2.5MB (0.8 to 2.2 before the expansion). The managed club's contract expiries were switched off for the test; without that, an unmanaged Arsenal ran out of keepers and the game correctly refused to kick off.
+- **Slowdown found and fixed:** `cpuMovesFor` re-read the whole career transfer history for every player considered. `transfer-offers.js` now indexes the append-only history; the original predicate still decides. The slowdown predates the expansion.
+- **Proof:** same seed and save, old code against new, gave byte-identical saves for the full 2027-28 season (258s to 147s) and for July-August 2030 (570s to 89s). `verify-cpu-move-index.cjs` compares lookups with a full scan. Release, January, loans, admission and publication verifiers and local Chrome acceptance passed.
+- **Files for main:** `transfer-offers.js`, `career.html` (cache key), `verify-cpu-move-index.cjs`, `.github/workflows/check-expansion-release.yml`.
+- **Open bug, not fixed (also before the expansion):** Real Zaragoza and FC Cartagena have empty squads in careers using the reviewed catalogue, because `p2ExternalRoster` returns `[]` and `marketExternalRoster` never reaches `boundaryRosters`. When Real Sociedad or Celta share a division with their reserve side, one replaces the reserves in Segunda with no players and plays with "Simulated" ones. It happened in two of three long expansion runs. Fixing it needs owner-approved ratings for those squads or another agreed approach.
+
+**Exact next step:** publish on owner approval; read the first January sync run (00:11 UTC, 1 January 2027); then the Zaragoza decision, then automatic confirmation of moves to new-league clubs (not approved).
+
+## January routes with the new leagues: published (Claude, 2026-12-31)
 
 **PUBLISHED** with explicit owner approval: main `94d8076`, Pages run 53042159197 succeeded, and saveyourseason.com serves the new `live-squad-model.js`. Manual sync run 53042326940 passed on the new code and published nothing (pre-window). No live-site browser rerun; Chrome acceptance ran on the same files locally. Lets new careers load confirmed January loans, recalls and MLS moves that the guard (next section) held before this.
 

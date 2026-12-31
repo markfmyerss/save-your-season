@@ -271,10 +271,39 @@ function marketPlayerKey(player,club){return valuationClub(marketCanonicalClub(p
 function transferComparisonKey(player,club){
   return valuationClub(marketCanonicalClub(player.originalClub??club))+":"+transferNameKey(player.name);
 }
+// Career history is append-only and grows every season. Index it so a lookup
+// reads only moves that could match; the original predicate still decides, and
+// matches keep their history order.
+let cpuMoveIndexCache;
+function cpuMoveIndex(){
+  const rows=transferMarketState.cpuMoves;
+  if(cpuMoveIndexCache?.rows!==rows||cpuMoveIndexCache.length>rows.length)
+    cpuMoveIndexCache={rows,length:0,fictional:[],byId:new Map(),byKey:new Map(),byPrefix:new Map(),dottedByPrefix:new Map()};
+  const index=cpuMoveIndexCache,add=(map,key,i)=>{const bucket=map.get(key);if(bucket)bucket.push(i);else map.set(key,[i]);};
+  for(let i=index.length;i<rows.length;i++){
+    const move=rows[i];
+    if(move.player?.fictional){index.fictional.push(i);continue;}
+    const id=move.transfermarktId!=null?String(move.transfermarktId):transfermarktIdentity(move.player);
+    if(id)add(index.byId,id,i);
+    const key=String(move.key??""),prefix=key.split(":")[0];
+    add(index.byKey,key,i);add(index.byPrefix,prefix,i);
+    if(/[ıİ]/.test(move.name??move.player?.name??""))add(index.dottedByPrefix,prefix,i);
+  }
+  index.length=rows.length;
+  return index;
+}
 function cpuMovesFor(player){
   const key=marketPlayerKey(player,player.club),legacyKey=valuationClub(player.originalClub??player.club)+":"+valuationKey(player.name);
   const identity=transfermarktIdentity(player),source=key.split(":")[0],legacySource=legacyKey.split(":")[0];
-  return transferMarketState.cpuMoves.filter(move=>{
+  const index=cpuMoveIndex(),found=new Set(),take=bucket=>{if(bucket)for(const i of bucket)found.add(i);};
+  if(player.fictional)take(index.fictional);
+  else{
+    if(identity)take(index.byId.get(identity));
+    take(index.byKey.get(key));take(index.byKey.get(legacyKey));
+    const prefixes=/[ıİ]/.test(player.name)?index.byPrefix:index.dottedByPrefix;
+    take(prefixes.get(source));take(prefixes.get(legacySource));
+  }
+  return [...found].sort((a,b)=>a-b).map(i=>index.rows[i]).filter(move=>{
     if(player.fictional||move.player?.fictional)return sameLoanPlayer(player,move.player);
     if(identity){const otherId=move.transfermarktId!=null?String(move.transfermarktId):transfermarktIdentity(move.player);if(otherId)return identity===otherId;}
     if(move.key===key||move.key===legacyKey)return !move.player||sameLoanPlayer(player,move.player);
