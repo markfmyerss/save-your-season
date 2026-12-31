@@ -56,7 +56,7 @@ const {makeContext}=require(path.join(root,'verify-career-runtime.cjs'));
  assert.equal(reopened.run('liveSquadEvents.some(e=>e.key==='+JSON.stringify(later.key)+')'),false);
  // A genuine v3 save keeps the old seven-league catalogue even in this test
  // checkout with a registered expansion release and later events.
- const oldProfile=makeContext('Arsenal',true,null,root,'2026-12-30T18:00:00Z');
+ const oldProfile=makeContext('Arsenal',true,null,require("./a5-rehearsal.cjs").inactiveCheckout(),'2026-12-30T18:00:00Z');
  oldProfile.run('initializeManagedSquad();initializeBudgets();queueMatchday(iso(simulationDate));commitCareerRecord=async(id,revision,raw)=>{globalThis.savedRaw=raw;return {revision:"test",raw}}');
  assert(await oldProfile.run('storeSeason()'));
  const oldSaved=JSON.parse(JSON.stringify(oldProfile.run('parseSeasonSave(savedRaw)')));

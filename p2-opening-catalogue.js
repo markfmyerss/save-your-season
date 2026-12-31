@@ -583,8 +583,9 @@ const p2CatalogueProfiles=Object.freeze(Object.fromEntries([
  makeP2CatalogueProfile({version:p2ForwardReviewVersion,external:true,forwards:true}),
  makeP2CatalogueProfile({version:p2PositionReviewVersion,external:true,forwards:true,positional:true,liveSquads:true}),
  makeP2CatalogueProfile({version:marketExpansionPolicy.candidateVersion,selectable:false}),
+ ...(typeof expansionRelease==="undefined"?[]:[makeP2ExpansionProfile(expansionRelease,expansionReleaseLedger)]),
 ].map(profile=>[profile.version,profile])));
-const p2DefaultOpeningVersion=p2PositionReviewVersion; // Unchanged until an audited release.
+const p2DefaultOpeningVersion=typeof expansionRelease==="undefined"?p2PositionReviewVersion:expansionRelease.version;
 const p2KnownPrior=typeof p2PriorVersion==="string"&&Object.hasOwn(p2CatalogueProfiles,p2PriorVersion)&&p2CatalogueProfiles[p2PriorVersion].selectable;
 if(!restoredSeason&&p2RequestedOpening===marketExpansionPolicy.candidateVersion)throw Error('Expansion candidate is not released');
 const p2OpeningVersion=restoredSeason?(p2KnownPrior?p2PriorVersion:p2OpeningData.version):

@@ -1,5 +1,37 @@
 # Save Your Season — league expansion handoff
 
+## CODEX RELEASE CANDIDATE — 2026-12-31 (supersedes older inactive status)
+
+**UNFINISHED launch acceptance. DO NOT publish to main without explicit owner approval.**
+The release switch is applied on the expansion branch only; no public feature activation.
+Fetched the branch at 91846bc and main at 716a60c; main is already an ancestor.
+The release is version `p2-market-expansion-v1`, 66 recruitment-only clubs, 1,614
+rated records, 1,531 recruitable, 83 loan/rights held, pathways enabled, owner-approved
+budgets, and an empty expansion live-squad ledger. Seven playable leagues / 142 clubs
+and old catalogue routing are retained. Club-announcement rows retain their announcement
+evidence rather than being declared league-registered. Offline draft files remain excluded.
+
+- Changed: generated `expansion-release.js`, world/career/index registration and cache keys,
+  release compiler (omit audit-only metadata), test-only inactive/synthetic harness,
+  historical A1/A2/A4/A5 verifier fixtures, Phase 3 fixed date test, new actual
+  release and browser verifiers, branch-only non-deploying Pages/browser CI workflow.
+- Checks: static Pages exclusion guard passed; the actual release manifest and all seven
+  new career and prior-main v7 save state comparisons passed (VM); phase3 date, window,
+  deadline, presets, compare/planner tests passed with a fixed pre-window date. The root
+  match, transfer, save and phase3/34-season suites and expansion data verifiers passed.
+  The long pathways rerun was still running when this checkpoint was prepared.
+- **Pending:** run/inspect the branch-only acceptance workflow (actual Jekyll artifact
+  exclusion and Chromium browser check). Local Chromium executable and Jekyll were
+  missing, so local browser/build acceptance was not performed. Do not describe CI
+  as passed until verified. See `tools/league-expansion/verify-release-browser.py`.
+- Exact next step: verify this remote branch checkpoint, inspect CI result, fix any failure
+  on the expansion branch, then report readiness/limitations and explicitly ask the owner
+  to approve merging/publishing to main. Only after approval fetch main again,
+  preserve any newer live-data changes, merge/push normally, verify Pages and staged-path
+  denial on saveyourseason.com. No transfer monitoring until separately approved.
+  Safari/Firefox, real phone, long multi-season career remain follow-up.
+
+
 **UNFINISHED A5 MLS squad-depth evidence intake (inactive):** owner approved all 126 proposed additions (31 initial + 49 position-reviewed + 46 follow-up); exact approvals recorded in three inactive supplements (656 combined raw rated MLS rows, 126 registration-held additions). All 147 remaining leads triaged, no rating/value proposals awaiting owner approval, 52 specific holds still require adjudication. Public first-team contract/retention corroborated for all 23 approved keepers; actual Sprint registration remains unverified, other 103 approved players not yet rights-reviewed. Candidate integration and broader roster verification pending. No candidate or gameplay change.
 
 **A5.8 checkpoint complete (inactive):** transition research, MLS roster-season guards and year-end club decision audit are finished. No live changes. Exact 2027 operating rules and individual rights remain unresolved; all MLS deals remain held.

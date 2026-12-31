@@ -5,7 +5,8 @@
  */
 const assert=require("node:assert/strict"),fs=require("node:fs"),vm=require("node:vm"),path=require("node:path"),crypto=require("node:crypto");
 const {makeContext}=require("./verify-career-runtime.cjs");
-const source=fs.readFileSync(path.join(__dirname,"league-world.js"),"utf8");
+const {inactiveWorld,inactiveCheckout}=require("./tools/league-expansion/a5-rehearsal.cjs");
+const source=inactiveWorld();
 const runRegistry=(code=source)=>{
  const c=vm.createContext({});vm.runInContext(code,c);
  return expr=>vm.runInContext(expr,c);
@@ -82,7 +83,7 @@ assert.throws(()=>background("careerWorldMetadata('eredivisie',{year:2026})"),/U
 const baselineDir=process.argv.includes("--baseline")?path.resolve(process.argv[process.argv.indexOf("--baseline")+1]):null;
 // Optional TEMPORARY checkout with matching public snapshot files. Never
 // overwrite the working branch just to make a comparison pass.
-const candidateDir=process.argv.includes("--candidate")?path.resolve(process.argv[process.argv.indexOf("--candidate")+1]):__dirname;
+const candidateDir=process.argv.includes("--candidate")?path.resolve(process.argv[process.argv.indexOf("--candidate")+1]):inactiveCheckout();
 const now="2026-12-30T18:00:00Z";
 const summaryExpr=`JSON.stringify({
  managed:managedClub,league:careerLeagueId,version:p2OpeningVersion,clubs:careerClubs,

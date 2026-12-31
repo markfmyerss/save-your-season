@@ -67,6 +67,6 @@ for(const t of d.latestTracker){assert.ok(t.published<=d.asOf);for(const k of t.
 assert.equal(d.latestTracker.length,30);assert.equal(d.summary.trackerUnmatched,4);
 assert.equal(d.transactionRegister.length,887);assert.equal(d.transactionUnparsed.length,1);
 assert.equal(ready.size,d.summary.ready);assert.equal(d.summary.priorReady,1441);
-const pending=vm.runInNewContext(fs.readFileSync(path.join(root,"league-world.js"),"utf8")+"\n({ready:['liga-portugal','eredivisie','mls'].every(id=>!leagueDefinition(id).marketReady),world:worldActiveLeagues.length})");
+const pending=vm.runInNewContext(require("./a5-rehearsal.cjs").inactiveWorld()+"\n({ready:['liga-portugal','eredivisie','mls'].every(id=>!leagueDefinition(id).marketReady),world:worldActiveLeagues.length})");
 assert.equal(pending.ready,true);assert.equal(pending.world,7);
 console.log(JSON.stringify({observations:obs.size,identityGroups:people.size,existingKeysReused:d.summary.existingKeysReused,duplicateGroups:d.summary.multiObservationGroups,priorReady:d.summary.priorReady,ready:ready.size,promoted:d.summary.promoted,reheld:d.summary.reheld,documentedLoans:d.people.filter(p=>p.ownershipState==="documented-loan").length,loanRelationships:d.people.filter(p=>p.loan).length,contractPeopleMatched:d.summary.contractPeopleMatched,contractMonthProxies:d.people.filter(p=>p.contract.expiryMonth).length,keeperGateHolds:Object.entries(d.summary.clubs).filter(([,c])=>c.readyGK<2).map(([club])=>club),trackerIntake:d.summary.trackerUnmatched,marketActivated:false},null,2));

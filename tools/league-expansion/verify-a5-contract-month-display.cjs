@@ -60,6 +60,6 @@ assert.equal(example.moved,null);
 assert.equal(example.signed,'30 June 2030');
 assert.equal(example.loanLabel,'Contract end unavailable');
 assert.match(example.loanNote,/Loan ends/);
-const old=makeContext('Arsenal',true,null,root,now);
+const old=makeContext('Arsenal',true,null,require("./a5-rehearsal.cjs").inactiveCheckout(),now);
 assert.equal(old.run('marketPlayers.filter(p=>expansionContractMonthLabel(p)).length'),0);
 console.log('PASS A5 contract month display: 618 estimated + 238 published references; 83 loans withheld, no exact dates or lifecycle entries, profile and comparison labels, moved/renewed and old careers isolated.');

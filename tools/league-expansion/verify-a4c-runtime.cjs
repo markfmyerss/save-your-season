@@ -3,7 +3,9 @@ const fs=require('node:fs'),path=require('node:path'),os=require('node:os'),vm=r
 const root=path.resolve(__dirname,'../..'),read=f=>fs.readFileSync(path.join(root,f),'utf8');
 const {makeContext}=require(path.join(root,'verify-career-runtime.cjs')),policy=require(path.join(root,'market-expansion-policy.js'));
 const draft=JSON.parse(read('data/market-candidates/expansion-a4c-candidate.json'));
-const defaultCtx=makeContext('Arsenal',true,null,root,'2026-12-30T18:00:00Z'),q=defaultCtx.run;
+const {inactiveCheckout,inactiveCatalogue,inactiveWorld}=require('./a5-rehearsal.cjs');
+const inactive=inactiveCheckout();
+const defaultCtx=makeContext('Arsenal',true,null,inactive,'2026-12-30T18:00:00Z'),q=defaultCtx.run;
 assert.equal(q('p2DefaultOpeningVersion'),'p2e6-opening-v3-positional');
 assert.equal(q('p2CatalogueProfiles[marketExpansionPolicy.candidateVersion].selectable'),false);
 assert.equal(q('activeMarketExpansion'),null);
@@ -16,7 +18,7 @@ assert.equal(q("expansionRouteAllowed({},'Philadelphia Union','Arsenal')"),true)
 // selection script, without loading any of the real rehearsal rows.
 const context=(restored,query)=>({restoredSeason:restored,careerParams:new URLSearchParams(query),
   canStartCareer:true,worldCanonicalClub:c=>c,managedClub:'Arsenal',managedClubId:1,snapshot:{}});
-const catCode=read('p2-opening-data.js')+'\n'+read('p2-external-data.js')+'\n'+read('market-expansion-policy.js')+'\n'+read('p2-opening-catalogue.js');
+const catCode=read('p2-opening-data.js')+'\n'+read('p2-external-data.js')+'\n'+read('market-expansion-policy.js')+'\n'+inactiveCatalogue();
 assert.throws(()=>vm.runInNewContext(catCode,context(null,{opening:policy.candidateVersion})),/not released/);
 assert.throws(()=>vm.runInNewContext(catCode,context({opening:{p2OpeningCatalogue:policy.candidateVersion}},{})),/original opening catalogue version/);
 // Fictional clubs, players & confirmations only. A temporary VM-only checkout
@@ -56,12 +58,12 @@ const price=structuredClone(manifest);price.externalPatch.clubs[seller][0].expan
 const badRights=structuredClone(manifest);badRights.externalPatch.clubs[seller][0].expansion.currentRightsVerified=false;assert.throws(()=>policy.prepareRelease(base,badRights),/unverified sale rights/);
 const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'sys-expansion-runtime-'));
 try {
- for(const e of fs.readdirSync(root,{withFileTypes:true})){
+ for(const e of fs.readdirSync(inactive,{withFileTypes:true})){
   if(['.git','p2-opening-catalogue.js','league-world.js'].includes(e.name))continue;
-  fs.symlinkSync(path.join(root,e.name),path.join(tmp,e.name));
+  fs.symlinkSync(path.join(inactive,e.name),path.join(tmp,e.name));
  }
- fs.writeFileSync(path.join(tmp,'league-world.js'),read('league-world.js').replace('"por.1","market",false','"por.1","market",true').replace('"usa.1","market",false','"usa.1","market",true'));
- fs.writeFileSync(path.join(tmp,'p2-opening-catalogue.js'),read('p2-opening-catalogue.js')
+ fs.writeFileSync(path.join(tmp,'league-world.js'),inactiveWorld().replace('"por.1","market",false','"por.1","market",true').replace('"usa.1","market",false','"usa.1","market",true'));
+ fs.writeFileSync(path.join(tmp,'p2-opening-catalogue.js'),inactiveCatalogue()
   .replace('const p2CatalogueProfiles=Object.freeze','const syntheticRelease='+JSON.stringify(manifest)+';\nconst p2CatalogueProfiles=Object.freeze')
   .replace('makeP2CatalogueProfile({version:marketExpansionPolicy.candidateVersion,selectable:false}),','makeP2CatalogueProfile({version:marketExpansionPolicy.candidateVersion,selectable:false}),\n makeP2ExpansionProfile(syntheticRelease),')
   .replace('const p2DefaultOpeningVersion=p2PositionReviewVersion','const p2DefaultOpeningVersion=syntheticRelease.version'));

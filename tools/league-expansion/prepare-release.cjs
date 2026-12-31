@@ -11,6 +11,8 @@ const [out,flag]=process.argv.slice(2);assert(out,'Usage: prepare-release.cjs <o
 const dir=path.resolve(out);
 assert(flag==='--apply'||dir!==root&&!dir.startsWith(root+path.sep),'Writing into the repository needs --apply');
 const manifest=Object.assign(rehearsal('labeled-estimate'),{version:VERSION,liveSquads:true});
+// Audit-only metadata stays in excluded candidate files.
+for(const key of ['inputs','holdProfiles','summary','unverifiedDefaults'])delete manifest[key];
 // Starts empty: expansion transfers are added only once monitoring is approved.
 // The original leagues keep receiving their confirmed live-squad events.
 const ledger={schema:1,active:true,profile:VERSION,events:[]};

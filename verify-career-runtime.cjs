@@ -29,8 +29,8 @@ function makeContext(club,optin=true,restored=null,sourceDir=dir,now=null){
  return {c,run};
 }
 
-function make(club="Arsenal",restored=null,seed=12345){
- const {c,run}=makeContext(club,null,restored,dir);
+function make(club="Arsenal",restored=null,seed=12345,now=null){
+ const {c,run}=makeContext(club,null,restored,dir,now);
  c.confirm=()=>true;c.location.reload=()=>{c.reloaded=true};c.Math=Object.create(Math);
  c.Math.random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
  run('commitCareerRecord=async(id,revision,raw,list,meta)=>{globalThis.savedRaw=raw;globalThis.savedMeta=meta;globalThis.savedShortlist=list;globalThis.commitCount=(globalThis.commitCount??0)+1;return {revision:"vm-"+globalThis.commitCount,raw}}');

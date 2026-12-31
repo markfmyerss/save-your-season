@@ -24,24 +24,34 @@ function rehearsal(standard,sourceDraft=draft){
   f.approvedBudgetGbpMillions={january,summer};
  }
  for(const row of Object.values(m.externalPatch.clubs).flat()){
-  Object.assign(row.expansion,{releaseApproved:true,registrationVerified:true,priceProposalPending:false});
+  Object.assign(row.expansion,{releaseApproved:true,registrationVerified:!row.expansion.clubAnnouncement,priceProposalPending:false});
   row.recruit=policy.saleReady(row,standard);
  }
  return m;
 }
-function checkout(manifest,ledger=null){
+// Test-only inactive variant of current runtime, preserving historical guards.
+function inactiveWorld(){return read('league-world.js').replace(/"(por.1|ned.1|usa.1)","market",true/g,'"$1","market",false');}
+function inactiveCatalogue(){return read('p2-opening-catalogue.js').replace(/^ .*typeof expansionRelease.*makeP2ExpansionProfile.*$/m,'').replace(/^const p2DefaultOpeningVersion=.*$/m,'const p2DefaultOpeningVersion=p2PositionReviewVersion; // Unchanged until an audited release.');}
+function inactiveCheckout(){
  const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'sys-a5-'));
  process.on('exit',()=>fs.rmSync(tmp,{recursive:true,force:true}));
  for(const e of fs.readdirSync(root,{withFileTypes:true}))
-  if(!['.git','p2-opening-catalogue.js','league-world.js'].includes(e.name))fs.symlinkSync(path.join(root,e.name),path.join(tmp,e.name));
+  if(!['.git','p2-opening-catalogue.js','league-world.js','career.html','expansion-release.js'].includes(e.name))fs.symlinkSync(path.join(root,e.name),path.join(tmp,e.name));
+ fs.writeFileSync(path.join(tmp,'league-world.js'),inactiveWorld());
+ fs.writeFileSync(path.join(tmp,'p2-opening-catalogue.js'),inactiveCatalogue());
+ fs.writeFileSync(path.join(tmp,'career.html'),read('career.html').replace(/"expansion-release.js[^"]*", /,''));
+ return tmp;
+}
+function checkout(manifest,ledger=null){
+ const tmp=inactiveCheckout();
  const swap=(s,a,b)=>{assert(s.includes(a),'Harness anchor missing: '+a);return s.replace(a,()=>b);};
- let world=read('league-world.js');for(const code of ['por.1','ned.1','usa.1'])world=swap(world,`"${code}","market",false`,`"${code}","market",true`);
+ let world=inactiveWorld();for(const code of ['por.1','ned.1','usa.1'])world=swap(world,`"${code}","market",false`,`"${code}","market",true`);
  fs.writeFileSync(path.join(tmp,'league-world.js'),world);
- let cat=swap(read('p2-opening-catalogue.js'),'const p2CatalogueProfiles=Object.freeze','const syntheticRelease='+JSON.stringify(manifest)+';\nconst syntheticLedger='+JSON.stringify(ledger)+';\nconst p2CatalogueProfiles=Object.freeze');
+ let cat=swap(inactiveCatalogue(),'const p2CatalogueProfiles=Object.freeze','const syntheticRelease='+JSON.stringify(manifest)+';\nconst syntheticLedger='+JSON.stringify(ledger)+';\nconst p2CatalogueProfiles=Object.freeze');
  const candidate='makeP2CatalogueProfile({version:marketExpansionPolicy.candidateVersion,selectable:false}),';
  cat=swap(cat,candidate,candidate+'\n makeP2ExpansionProfile(syntheticRelease,syntheticLedger),');
  cat=swap(cat,'const p2DefaultOpeningVersion=p2PositionReviewVersion','const p2DefaultOpeningVersion=syntheticRelease.version');
  fs.writeFileSync(path.join(tmp,'p2-opening-catalogue.js'),cat);
  return tmp;
 }
-module.exports={root,read,policy,draft,base,rehearsal,checkout};
+module.exports={root,read,policy,draft,base,rehearsal,checkout,inactiveWorld,inactiveCatalogue,inactiveCheckout};

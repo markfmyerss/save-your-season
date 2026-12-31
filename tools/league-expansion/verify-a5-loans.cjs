@@ -31,7 +31,7 @@ function check(x,through,label){
 }
 (async()=>{
 // Every published profile is untouched: no commitments and no settlement.
-const live=makeContext('Arsenal',true,null,root,now);
+const live=makeContext('Arsenal',true,null,require("./a5-rehearsal.cjs").inactiveCheckout(),now);
 assert.equal(live.run('expansionLoanCommitments().length'),0);assert.equal(live.run("settleExpansionLoans('2039-12-31')"),false);
 assert.equal(live.run('(seasonOpening.loanReturns??[]).length'),0);
 const x=make('Arsenal');x.run('initializeManagedSquad();initializeBudgets();');

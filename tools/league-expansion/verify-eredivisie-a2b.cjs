@@ -47,7 +47,7 @@ for(const club of ["AZ Alkmaar","Ajax Amsterdam","FC Twente","Feyenoord Rotterda
  assert.ok(d.clubs[club]&&canonical.clubs[club]);
 }
 const loan=d.players.find(p=>p.tmId==="74857"&&p.club==="Ajax Amsterdam");assert.equal(loan.status,"held");assert.ok(loan.flags.includes("documented-current-loan-review"));assert.equal(loan.currentEvidence.loanFrom,"FC Barcelona");assert.ok(sourceUrls.has(loan.currentEvidence.source));
-const pending=vm.runInNewContext(fs.readFileSync(path.join(root,"league-world.js"),"utf8")+"\n({ready:leagueDefinition('eredivisie').marketReady,world:worldActiveLeagues.length})");
+const pending=vm.runInNewContext(require("./a5-rehearsal.cjs").inactiveWorld()+"\n({ready:leagueDefinition('eredivisie').marketReady,world:worldActiveLeagues.length})");
 assert.equal(pending.ready,false);assert.equal(pending.world,7);
 assert.equal(d.summary.status["ready-for-rating-review"],accepted.length);assert.equal(d.summary.status.held,held.length);
 console.log(JSON.stringify({clubs:Object.keys(d.clubs).length,official:d.players.filter(p=>p.official).length,espn:d.players.filter(p=>p.espn).length,matched:d.players.filter(p=>p.official&&p.espn).length,ready:accepted.length,held:held.length,existingKeys:d.players.filter(p=>p.preserveExistingKey).length,readyWithDatedValue:accepted.filter(p=>p.datedValuation).length,goalkeeperGateHolds:Object.entries(d.summary.clubs).filter(([,c])=>c.readyGK<2).map(([c])=>c),marketActivated:false},null,2));

@@ -30,9 +30,9 @@ const leagueRegistry=Object.freeze(Object.fromEntries([
   ["segunda-division","Segunda División","ESP",2,22,"EUR","€","Europe/Madrid",null,"segunda-division","esp.2","playable",true],
   // A1: registration metadata only. No club names, player data, providers or
   // live feed activation until the relevant audit/adapter phases are complete.
-  ["liga-portugal","Liga Portugal","POR",1,18,"EUR","€","Europe/Lisbon",null,null,"por.1","market",false],
-  ["eredivisie","Eredivisie","NED",1,18,"EUR","€","Europe/Amsterdam",null,null,"ned.1","market",false],
-  ["mls","MLS","USA/CAN",1,30,"USD","$",null,null,null,"usa.1","market",false],
+  ["liga-portugal","Liga Portugal","POR",1,18,"EUR","€","Europe/Lisbon",null,null,"por.1","market",true],
+  ["eredivisie","Eredivisie","NED",1,18,"EUR","€","Europe/Amsterdam",null,null,"ned.1","market",true],
+  ["mls","MLS","USA/CAN",1,30,"USD","$",null,null,null,"usa.1","market",true],
 ].map(([id,name,country,tier,clubCount,currency,currencySymbol,timeZone,secondTier,selectionKey,espnCode,integrationLevel,marketReady])=>
   [id,createLeagueDefinition({id,name,country,tier,clubCount,currency,currencySymbol,timeZone,secondTier,selectionKey,espnCode,
     integrationLevel,marketReady,

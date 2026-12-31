@@ -55,7 +55,7 @@ for(const field of ["candidateId","tmId"]){
 for(const name of ["Matt Turner","Santiago Moreno"]){
  const row=d.players.find(p=>p.name===name&&p.official&&p.espn);assert.ok(row,name);assert.equal(row.status,"held");assert.ok(row.offseasonEvidence.some(e=>e.loanFrom));
 }
-const pending=vm.runInNewContext(fs.readFileSync(path.join(root,"league-world.js"),"utf8")+"\n({ready:leagueDefinition('mls').marketReady,world:worldActiveLeagues.length,format:leagueDefinition('mls').fixtureFormat,fixtures:leagueDefinition('mls').fixtureCount})");
+const pending=vm.runInNewContext(require("./a5-rehearsal.cjs").inactiveWorld()+"\n({ready:leagueDefinition('mls').marketReady,world:worldActiveLeagues.length,format:leagueDefinition('mls').fixtureFormat,fixtures:leagueDefinition('mls').fixtureCount})");
 assert.equal(pending.ready,false);assert.equal(pending.world,7);assert.equal(pending.format,"mls-transition");assert.equal(pending.fixtures,null);
 assert.equal(d.summary.status["ready-for-rating-review"],accepted.length);assert.equal(d.summary.status.held,held.length);
 console.log(JSON.stringify({clubs:clubs.length,official:d.players.filter(p=>p.official).length,espn:d.players.filter(p=>p.espn).length,matched:d.players.filter(p=>p.official&&p.espn).length,ready:accepted.length,held:held.length,existingKeys:d.players.filter(p=>p.preserveExistingKey).length,readyWithDatedValue:accepted.filter(p=>p.datedValuation).length,goalkeeperGateHolds:Object.entries(d.summary.clubs).filter(([,c])=>c.readyGK<2).map(([c])=>c),yearEndDecisions:d.offseasonDecisions.length,offseasonMechanismEntries:d.offseasonMechanisms.length,marketActivated:false},null,2));
