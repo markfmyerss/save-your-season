@@ -1,5 +1,5 @@
 import {readFile,writeFile} from "node:fs/promises";
-import {read,loadLiveSquadInputs,primaryRosterRegistry} from "./live-squad-rosters.mjs";
+import {read,loadLiveSquadInputs,primaryRosterRegistry,loadReleaseReplay} from "./live-squad-rosters.mjs";
 import {gunzipSync} from "node:zlib";
 import {classifyMove,sameName} from "./transfer-source.mjs";
 import {primaryTransferQuery,sharedSourceRunMode,apiFootballTransport,createTransferRequestSession,createCachedTransferSession} from "./transfer-request-budget.mjs";
@@ -19,10 +19,19 @@ if(rehearsalTools)await rehearsalTools.validateRehearsalCache(cache);
 const get=async(file,url)=>{if(cache)return readFile(cache+"/"+file);const r=await fetch(url,{signal:AbortSignal.timeout(45000)});if(!r.ok)throw Error(url+" HTTP "+r.status);return Buffer.from(await r.arrayBuffer());};
 const approved=JSON.parse(await read("live-squad-reviewed.json"));
 const existing=new Map(ledger.events.map(e=>[e.id,e]));
-for(const e of approved){if(existing.has(e.id)&&JSON.stringify(existing.get(e.id))!==JSON.stringify(e))throw Error("Cannot rewrite published event "+e.id);if(!existing.has(e.id)&&e.effective<=now)existing.set(e.id,e);}
+for(const e of approved){if(existing.has(e.id)&&JSON.stringify(existing.get(e.id))!==JSON.stringify(e))throw Error("Cannot rewrite published event "+e.id);}
+const replay=await loadReleaseReplay(api);
 const sort=rows=>rows.sort((a,b)=>a.effective.localeCompare(b.effective)||a.id.localeCompare(b.id));
-const project=events=>model.project(primary,external,events,canon);
+const project=events=>{const next=model.project(primary,external,events,canon);replay(events,now);return next;};
 let events=sort([...existing.values()]);let state=project(events);
+const review=[],seen=new Set();
+// Owner-reviewed moves still fail loudly when invalid, but one that only the
+// released profile refuses is held so the other confirmed moves can publish.
+for(const e of sort(approved.filter(e=>!existing.has(e.id)&&e.effective<=now))){
+ const next=sort([...events,e]);model.project(primary,external,next,canon);
+ try{state=project(next);events=next;existing.set(e.id,e);}
+ catch(error){seen.add(e.id);review.push({id:e.id,player:e.newPlayer?.[1]??e.key,from:e.from,to:e.to,date:e.effective,reason:error.message,source:e.source});}
+}
 const primaryClubs=new Set(Object.keys(primary.clubs).map(canon));
 const knownClubs=new Map();
 for(const c of [...primaryClubs,...Object.keys(external.clubs).map(canon),"Free agents"]){const k=moveClub(c);if(knownClubs.has(k)&&knownClubs.get(k)!==c)knownClubs.set(k,null);else knownClubs.set(k,c);}
@@ -38,7 +47,6 @@ const archive=marketCsvRows(gunzipSync(archiveBytes).toString("utf8"),["player_i
 const typed=marketCsvRows(typedBytes.toString("utf8"),["tm_id","from_club","to_club","fee_type","fee_eur","transfer_id"]);
 if(archive.length<10000||typed.length<100)throw Error("Transfer sources unexpectedly incomplete");
 const candidates=archive.filter(r=>model.date(r.transfer_date)&&r.transfer_date>="2027-01-01"&&r.transfer_date<=now&&(primaryClubs.has(resolve(r.from_club_name))||primaryClubs.has(resolve(r.to_club_name)))).sort((a,b)=>a.transfer_date.localeCompare(b.transfer_date));
-const review=[],seen=new Set();
 const names=(row)=>new Set([row[1],...(row[5]??[])].map(valuationKey));
 for(const r of candidates){
  const from=resolve(r.from_club_name),to=resolve(r.to_club_name),tm=String(r.player_id),effective=r.transfer_date;

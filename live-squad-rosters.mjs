@@ -19,3 +19,16 @@ for(const [club,[id]] of reserveSides)espn.set(canon(club),[api.leagueDefinition
 const sameClubSides=(a,b)=>[...reserveSides].some(([side,[,parent]])=>[canon(side),canon(parent)].every(c=>c===a||c===b)&&a!==b);
  return {espn,sameClubSides};
 }
+// New careers replay the confirmed ledger through the released expansion
+// profile, which refuses some routes. Run that same replay before publishing,
+// so an event that would stop new careers loading is held for review instead.
+export async function loadReleaseReplay(api){
+ const src=(await Promise.all(["market-expansion-policy.js","expansion-release.js"].map(read))).join("\n");
+ const {policy,release}=runInNewContext(src+"\n({policy:marketExpansionPolicy,release:expansionRelease})",{structuredClone});
+ const {externalData,additionalMarketClubs}=policy.prepareRelease(api.p2ExternalData,release);
+ return (events,through)=>{
+  const args={profile:release.version,primary:api.p2OpeningData,external:externalData,cohorts:additionalMarketClubs,primaryEvents:events,events:[],through,canonical:api.worldCanonicalClub};
+  try{api.liveSquadModel.project(args.primary,args.external,api.liveSquadModel.expansionPrefix(args),args.canonical);}
+  catch(e){throw Error("New careers cannot load this move yet; review needed ("+e.message+")");}
+ };
+}
