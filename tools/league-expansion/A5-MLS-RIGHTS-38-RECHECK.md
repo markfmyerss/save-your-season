@@ -32,9 +32,9 @@ Aiden Jarvis, Serge Ngoma, Cielo Tschantret, Liam MacKenzie, Adam Pearlman.
   loan has an extension option).
 - Borrowed by the listed club, so not its to sell (7): Zaroury (from Panathinaikos), Tylon Smith
   (QPR), Piedrahita (CSKA Sofia), Sebastian Ramirez (Fortaleza), Mimbang (Nordsjaelland),
-  Ruben Ramos Jr. (LA Galaxy).
+  Ruben Ramos Jr. (LA Galaxy), Owen Presthus (Columbus).
 - Transferred away (1): Rafael Santos to Vila Nova.
-  Owen Presthus (from Columbus) is the seventh. Corrected 2026-12-31: an earlier line called his
+- Note on Presthus: Corrected 2026-12-31: an earlier line called his
   club wrong. Nashville's 31 Aug 2026 release says he is on loan there through the 2027 Sprint
   season (February to May) with a purchase option, so Columbus listing him is expected.
   https://www.nashvillesc.com/news/nashville-sc-acquires-owen-presthus-on-loan
