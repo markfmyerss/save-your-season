@@ -1,5 +1,35 @@
 # Save Your Season — league expansion handoff
 
+## CODEX: LAUNCH FROM HERE — 2026-12-31 (current authoritative status)
+
+**All five owner-approved expansion releases are published and verified. No pending publication, no unfinished code change from these releases.** Production: https://saveyourseason.com/. Repository: `markfmyerss/save-your-season`. Latest main at this reconciliation: `59c360b048d0079d18f0573482a19da2f94cd321`. Expansion branch was `4900d5990579eeec7ab02fcb7ac06c8bce83d7cc` before this documentation-only update; main is its ancestor. Re-fetch both heads at the next session.
+
+### Published release history (in order)
+
+All five Pages runs below were independently rechecked on 2026-12-31: completed successfully. Full changes, tested commits, checks and verification limits are recorded in the individual sections below.
+
+| Release | Main commit | Branch acceptance CI | Production Pages deployment |
+| --- | --- | --- | --- |
+| Liga Portugal, Eredivisie and MLS recruitment expansion | `0ac8b8b` | [53024403444](https://github.com/markfmyerss/save-your-season/actions/runs/53024403444) | [53025520936](https://github.com/markfmyerss/save-your-season/actions/runs/53025520936) |
+| Home-kit player-card branding for all 66 new clubs | `6a7792e` | [53026605203](https://github.com/markfmyerss/save-your-season/actions/runs/53026605203) | [53027162726](https://github.com/markfmyerss/save-your-season/actions/runs/53027162726) |
+| Estimate disclosure in profiles, not Transfer Center search/shortlist | `47213aa` | [53027734520](https://github.com/markfmyerss/save-your-season/actions/runs/53027734520) | [53031393718](https://github.com/markfmyerss/save-your-season/actions/runs/53031393718) |
+| Career-wide USD/GBP/EUR display currency at setup | `cca3957` | [53032347844](https://github.com/markfmyerss/save-your-season/actions/runs/53032347844) | [53033090650](https://github.com/markfmyerss/save-your-season/actions/runs/53033090650) |
+| Cavan Sullivan primary RM/RW, secondary LM/LW | `59c360b` | [53036061853](https://github.com/markfmyerss/save-your-season/actions/runs/53036061853) | [53036449783](https://github.com/markfmyerss/save-your-season/actions/runs/53036449783) |
+
+### Current production rules
+
+- Seven playable leagues / 142 playable clubs; Liga Portugal (18), Eredivisie (18) and MLS (30) are **recruitment-only**, not additional playable careers. 1,614 expansion records, 1,531 recruitable, 83 held; approved transfer pathways and budgets enabled. Draft inputs remain excluded from Pages.
+- New careers use **`p2-market-expansion-v2-positions`**; the previous `p2-market-expansion-v1` and earlier catalogues remain immutable for existing saves. Cavan Sullivan's corrected roles apply only to new careers; 77 OVR, 89 POT and €25m valuation remain unchanged.
+- Currency is selected once at career launch (GBP/USD/EUR, league default preselected), persisted in optional v7 `displayCurrency`; transfers, values, wages and budgets use the selected denomination. Fixed exchange references and internal GBP calculations are unchanged. Old saves retain legacy currency behavior.
+- No estimate suffix on compact search/shortlist player cards; individual player profiles retain disclosure. All 66 new clubs have home-kit-inspired branding and crest fallbacks.
+- Original seven-league January live-squad sync remains active, with the held-candidate review path; expansion monitoring/automated transfer intake is **not approved** and the expansion ledger ships empty. Do not treat older test candidates as real: output starting with TEST is synthetic, and the four previously identified test candidates (including unlabeled entries from older runs) are not actionable.
+
+### Exact next step
+
+No feature work is queued for release. For the next owner request, fetch the latest heads, preserve any dirty/unpushed work, use `codex/league-expansion`, read AGENTS.md and this section, implement/test in isolation, and obtain explicit approval before publishing to main. Do **not** re-run the pre-publication launch compiler or activate expansion monitoring just because older notes call it pending. If asked to continue the expansion, agree the next scope first; January expansion monitoring, further held-player verification, Safari/Firefox, real-device and long multi-season follow-up remain separate outstanding tasks. The latest two releases passed browser acceptance on the actual built artifacts and production byte comparison; a separate live browser retest was not performed. Earlier live browser checks are documented below. Existing save data must remain pinned.
+
+This reconciliation changes **HANDOFF.md only**, keeps all prior release evidence and historical research, and does not deploy or alter production. Older inactive-draft descriptions below are historical, not a reason to repeat publication.
+
 ## Cavan Sullivan position correction — 2026-12-31 (published and verified)
 
 Owner specified primary RM/RW and secondary LM/LW, not AM. Added an exact-key
@@ -77,7 +107,7 @@ Pages deployment run 53027162726 completed successfully. Live Chromium checked
 new script versions, player-card colours/patterns and successfully loaded crest
 images for Ajax, LAFC and Académico de Viseu. No further publication needed.
 
-## CODEX RELEASE CANDIDATE — 2026-12-31 (supersedes older inactive status)
+## Original expansion release — 2026-12-31 (published and live verified)
 
 **PUBLISHED AND LIVE VERIFIED. Owner explicitly approved publication to main (2026-12-31).**
 Main merged as `0ac8b8bd1680d3e4c79a5113fb26a20afda69260`; the production
@@ -88,7 +118,7 @@ Direct example URLs in both excluded staging directories returned HTTP 404. A fr
 Manchester United career launched on the public site; Transfers displayed 5,609 players
 and Liga Portugal, Eredivisie and MLS league filters.
 Fetched the branch at 91846bc and main at 716a60c; main is already an ancestor.
-The release is version `p2-market-expansion-v1`, 66 recruitment-only clubs, 1,614
+The original release was version `p2-market-expansion-v1`, 66 recruitment-only clubs, 1,614
 rated records, 1,531 recruitable, 83 loan/rights held, pathways enabled, owner-approved
 budgets, and an empty expansion live-squad ledger. Seven playable leagues / 142 clubs
 and old catalogue routing are retained. Club-announcement rows retain their announcement
@@ -117,11 +147,15 @@ evidence rather than being declared league-registered. Offline draft files remai
   January sync is unchanged; the expansion ledger ships empty.
 
 
-**UNFINISHED A5 MLS squad-depth evidence intake (inactive):** owner approved all 126 proposed additions (31 initial + 49 position-reviewed + 46 follow-up); exact approvals recorded in three inactive supplements (656 combined raw rated MLS rows, 126 registration-held additions). All 147 remaining leads triaged, no rating/value proposals awaiting owner approval, 52 specific holds still require adjudication. Public first-team contract/retention corroborated for all 23 approved keepers; actual Sprint registration remains unverified, other 103 approved players not yet rights-reviewed. Candidate integration and broader roster verification pending. No candidate or gameplay change.
+## Historical pre-launch checkpoints (superseded by subsequent release)
+
+The following two draft checkpoints and base-status paragraph are preserved for audit history, not current work instructions.
+
+**Historical unfinished A5 MLS squad-depth evidence intake (inactive at the time):** owner approved all 126 proposed additions (31 initial + 49 position-reviewed + 46 follow-up); exact approvals recorded in three inactive supplements (656 combined raw rated MLS rows, 126 registration-held additions). All 147 remaining leads triaged, no rating/value proposals awaiting owner approval, 52 specific holds still require adjudication. Public first-team contract/retention corroborated for all 23 approved keepers; actual Sprint registration remains unverified, other 103 approved players not yet rights-reviewed. Candidate integration and broader roster verification pending. No candidate or gameplay change.
 
 **A5.8 checkpoint complete (inactive):** transition research, MLS roster-season guards and year-end club decision audit are finished. No live changes. Exact 2027 operating rules and individual rights remain unresolved; all MLS deals remain held.
 
-**Status: A1–A4C complete as an inactive, tested draft. A5 is in progress (signing standard done; 77 rating corrections approved and applied to a new inactive draft; loan return clock approved and implemented, inactive; first live registration audit clean; A5.7c inactive January ledger/shared runner and version-pinned career projection tested; A5.7d persistent offline held-transfer queue and notification preview tested; A5.7e January scenario matrix and original-career/save isolation passed in the offline/VM harness, browser acceptance pending). A6 not started. Do not merge into main or activate any new league/cohort without the owner's explicit approval.** No known broken checks in this checkpoint; the expansion is intentionally incomplete as a feature.
+**Historical status: A1–A4C complete as an inactive, tested draft. A5 is in progress (signing standard done; 77 rating corrections approved and applied to a new inactive draft; loan return clock approved and implemented, inactive; first live registration audit clean; A5.7c inactive January ledger/shared runner and version-pinned career projection tested; A5.7d persistent offline held-transfer queue and notification preview tested; A5.7e January scenario matrix and original-career/save isolation passed in the offline/VM harness, browser acceptance pending). A6 not started. Do not merge into main or activate any new league/cohort without the owner's explicit approval.** No known broken checks in this checkpoint; the expansion is intentionally incomplete as a feature.
 
 Base: public main `053a519be60e89b77a1d9a4bcc71a01b00ee7e67` (December 30, 2026). Includes Claude's `d8ca62f` test repairs and the two subsequent documentation commits. The first shared branch commit consolidates the previous local A1–A3 checkpoints onto that actual Git history. Only this branch is being handed off. No expansion work is on the public site; separately, main has the January sync changes `9c6bbd5` and `e55e5df` (see A5 part 6).
 
@@ -143,23 +177,9 @@ Base: public main `053a519be60e89b77a1d9a4bcc71a01b00ee7e67` (December 30, 2026)
 - Commit and push after every finished piece and before long/risky work; do not wait for an approaching usage limit. Before each push inspect the staged file list and diff (including generated data) for passwords, API keys, credentials, private information or unintended artifacts. This repository is public. Never include raw archives, personal paths, private account details or credentials.
 - Update **HANDOFF.md** with every push: finished, partially done, exact next step, changed files, checks run/results, known issues. Clearly label **UNFINISHED/BROKEN** at the top if pushing incomplete or broken work. Verify the remote branch head after pushing. Preserve the existing public-main maintenance/approval boundaries in AGENTS.md.
 
-## CODEX: LAUNCH FROM HERE (2026-12-31, supersedes START HERE below)
+## HISTORICAL START HERE — pre-publication A5 checkpoints (2026-12-31)
 
-State: the owner explicitly approved the tested release for publication to main on 2026-12-31.
-The release candidate passed actual VM, Pages build and Chromium checks in
-[CI run 53024403444](https://github.com/markfmyerss/save-your-season/actions/runs/53024403444)
-at `1a0ff61e8d5bebf38058226645e9a125271d31d3`. See the top checkpoint for results.
-**Published and verified live.** Main merge `0ac8b8b`; Pages run 53025520936 passed,
-with live asset, excluded path and fresh-career checks. Do not activate expansion
-monitoring without separate approval.
-The expansion is recruitment-only, 66 clubs, 1,531 recruitable and 83 withheld.
-Approved release budgets and transfer pathways are enabled. Club announcements
-suffice for verification; expansion live transfers ship empty and monitoring needs
-separate approval. Early January transfers are not a launch blocker. Safari, real
-phone and multi-season career follow-up are not complete.
-
-
-## START HERE — current next step (2026-12-31, Codex follow-up)
+**Archived context only.** The expansion was subsequently published and the current next step is in CODEX: LAUNCH FROM HERE above. Do not execute the old next steps without checking the current release.
 
 **State:** expansion draft inactive; main untouched. A5.9 rights, loans and contract dates applied as far as evidence allows. Contract-month display and loan indexing complete; pushed checkpoint 5531892 verified. A5 owner-approved prices applied and CPU diagnosis/targeted proposal complete; no gameplay recruitment tuning has been applied. Browser acceptance and A6 remain outstanding.
 
