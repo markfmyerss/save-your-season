@@ -78,20 +78,60 @@ function marketRosterPlayerIndex(roster,player,buyback=null){
   const matches=roster.flatMap((p,i)=>sameLoanPlayer(p,player)?[i]:[]);
   return matches.length===1?matches[0]:-1;
 }
+// Index only identity candidates; sameLoanPlayer and the caller's club
+// predicate still decide matches. Preserve array order (including ambiguous
+// legacy name matches), and rebuild when returns are appended or restored.
+function buildRealLoanIndex(rows){
+  const byId=new Map(),byName=new Map(),byFitness=new Map(),byExpansionKey=new Map();
+  const add=(map,key,index)=>{if(key!=null){const bucket=map.get(key);if(bucket)bucket.push(index);else map.set(key,[index]);}};
+  rows.forEach((row,index)=>{
+    if(row?.expansionLoanKey&&!byExpansionKey.has(row.expansionLoanKey))byExpansionKey.set(row.expansionLoanKey,row);
+    if(!row?.name)return;
+    add(byId,transfermarktIdentity(row),index);
+    add(byName,transferNameKey(row.name),index);
+    if(row.fitnessIdentityKey)add(byFitness,row.fitnessIdentityKey,index);
+  });
+  return {rows,length:rows.length,byId,byName,byFitness,byExpansionKey};
+}
+function indexedRealLoanMatch(index,player,predicate){
+  if(!player?.name)return null;
+  const candidates=new Set();
+  for(const bucket of [index.byId.get(transfermarktIdentity(player)),index.byName.get(transferNameKey(player.name)),index.byFitness.get(player.fitnessIdentityKey)])
+    if(bucket)for(const i of bucket)candidates.add(i);
+  let first=Infinity;
+  for(const i of candidates)if(i<first&&sameLoanPlayer(player,index.rows[i])&&predicate(index.rows[i]))first=i;
+  return first===Infinity?null:index.rows[first];
+}
+let realLoanReturnIndexCache,startingLoanIndexCache,expansionLoanByKeyCache;
+function realLoanReturnIndex(){
+  const rows=seasonOpening.loanReturns??[];
+  if(realLoanReturnIndexCache?.rows!==rows||realLoanReturnIndexCache.length!==rows.length)realLoanReturnIndexCache=buildRealLoanIndex(rows);
+  return realLoanReturnIndexCache;
+}
+function realLoanReturnForExpansionKey(key){return realLoanReturnIndex().byExpansionKey.get(key)??null;}
 function realLoanReturnForPlayer(player,club=player?.club){
-  const returns=seasonOpening.loanReturns??[];
   const id=player?.transfermarktId??(String(player?.id??"").startsWith("tm-")?String(player.id).slice(3):null);
-  return returns.find(r=>sameLoanPlayer(player,r)&&(id&&r.transfermarktId||!club||[r.club,r.realLoanBorrower].some(c=>c&&moveClub(c)===moveClub(club))))??null;
+  return indexedRealLoanMatch(realLoanReturnIndex(),player,r=>id&&r.transfermarktId||!club||[r.club,r.realLoanBorrower].some(c=>c&&moveClub(c)===moveClub(club)));
+}
+function startingRealLoanForPlayer(player,club){
+  const rows=startingLoanRegistry();
+  if(startingLoanIndexCache?.rows!==rows||startingLoanIndexCache.length!==rows.length)startingLoanIndexCache=buildRealLoanIndex(rows);
+  return indexedRealLoanMatch(startingLoanIndexCache,player,l=>moveClub(l.borrower)===moveClub(club));
+}
+function expansionRealLoanForKey(key){
+  const rows=expansionLoanCommitments();
+  if(expansionLoanByKeyCache?.rows!==rows)expansionLoanByKeyCache={rows,byKey:new Map(rows.map(l=>[l.key,l]))};
+  return expansionLoanByKeyCache.byKey.get(key);
 }
 function realWorldLoanInfo(player,club=player?.club??managedClub){
   if(!player||realLoanReturnForPlayer(player,club))return null;
   const expanded=typeof expansionPlayerRecord==="function"?expansionPlayerRecord(player):null;
   if(expanded&&expanded.club===worldCanonicalClub(club)&&expanded.expansion.loanRestricted){
-   const reviewed=expansionLoanCommitments().find(l=>l.key===expanded.key);
+   const reviewed=expansionRealLoanForKey(expanded.key);
    if(reviewed)return {name:player.name,borrower:club,parent:reviewed.parent,expiry:reviewed.expiry,estimatedExpiry:reviewed.estimatedExpiry};
    return {name:player.name,borrower:club,parent:expanded.expansion.loan?.owner??expanded.expansion.rightsClub,expiry:expanded.expansion.loan?.endExact??null,estimatedExpiry:false};
   }
-  const known=startingLoanRegistry().find(l=>sameLoanPlayer(player,l)&&moveClub(l.borrower)===moveClub(club));
+  const known=startingRealLoanForPlayer(player,club);
   if(known)return known;
   if(liveSquadEdit(player)?.registrationChanged)return null;
   const reviewed=p2ReviewedLoanMatch(player);
@@ -129,7 +169,7 @@ function syncRealLoanMarketRecords(){
 // The saved return record is the only marker, so a loan can settle just once.
 function settleExpansionLoans(through){
   if(typeof expansionLoanCommitments!=="function")return false;
-  const due=expansionLoanCommitments().filter(l=>l.expiry<=through&&!(seasonOpening.loanReturns??[]).some(r=>r.expansionLoanKey===l.key));
+  const due=expansionLoanCommitments().filter(l=>l.expiry<=through&&!realLoanReturnForExpansionKey(l.key));
   if(!due.length)return false;
   const returns=seasonOpening.loanReturns??=[];
   for(const loan of due){

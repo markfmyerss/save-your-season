@@ -24,17 +24,17 @@ Base: public main `053a519be60e89b77a1d9a4bcc71a01b00ee7e67` (December 30, 2026)
 - Commit and push after every finished piece and before long/risky work; do not wait for an approaching usage limit. Before each push inspect the staged file list and diff (including generated data) for passwords, API keys, credentials, private information or unintended artifacts. This repository is public. Never include raw archives, personal paths, private account details or credentials.
 - Update **HANDOFF.md** with every push: finished, partially done, exact next step, changed files, checks run/results, known issues. Clearly label **UNFINISHED/BROKEN** at the top if pushing incomplete or broken work. Verify the remote branch head after pushing. Preserve the existing public-main maintenance/approval boundaries in AGENTS.md.
 
-## START HERE — current next step (2026-12-31, handed over by Claude)
+## START HERE — current next step (2026-12-31, Codex follow-up)
 
-**State:** clean stopping point, nothing half-done or broken. Expansion draft inactive; main untouched at `e55e5df`. A5.9 rights, loans and contract dates are applied to the draft as far as evidence allows.
+**State:** expansion draft inactive; main untouched. A5.9 rights, loans and contract dates are applied to the draft as far as evidence allows. Loan lookup optimization implemented; full two-season loan test still running when this checkpoint was prepared. No known broken check.
 
 **Next steps, in order:**
 
-1. **Owner decision, asked and NOT yet answered:** should the game show the 618 archive contract months marked "estimated"? Do not build it until the owner says yes. If yes: a labelled field in the candidate plus display support on this branch; never set `currentContractVerified` for them, and leave published career versions unchanged.
-2. **Speed up the season-end step (no owner decision needed):** index the loan lookups in `realWorldLoanInfo` / `realLoanReturnForPlayer` (`real-loans.js`) with identical results. Rerun `verify-a5-loans.cjs --seasons`, `verify-a5-admission.cjs --season` and the published-career checks.
-3. **First browser test of an expansion career**, including the slow season end and thin squads after loan returns. None has been done. Use a temporary rehearsal copy; do not activate the candidate.
-4. **Then remaining A5 and owner items** in the numbered list at the end of this section.
-
+1. **Owner decision received:** show archive-estimated months and published month-only references, never treat them as exact contract dates. Keep players on loan unknown. Implement the display-only candidate field and runtime labels, with no effect on published careers or contract lifecycle. One of the 239 published-month rows is loan-restricted, so only 238 of those may display.
+2. **Loan lookup optimization implemented:** `real-loans.js` indexes candidate identities by TM ID/name/fitness key, retains the first matching row and existing club predicate, rebuilds on append/restore; indexes starting loans and expansion keys. `verify-a5-loan-index.cjs` passed 5,212 parity comparisons. A5 admission first season passed (16s slow step); A5 loans reached first season end (20s, 81 returns) and is still testing through January 2028. Seven original career starts and public v7 restore plus January career regression passed. Also passed live squads, transfer replacement, recruitment strategy, player development and Phase 3/4 season. Timing compared with the earlier reported ~35s is indicative, not a controlled benchmark.
+3. **Browser test still blocked:** isolated rehearsal HTTP server was running locally, but the cloud browser returned connection refused; local Chromium binary absent. No browser acceptance or production test claimed. Retry when a browser can reach the temporary rehearsal, including season end and thin squads.
+4. **CPU recruitment investigation, preliminary:** full first season had 231 CPU moves, 0 from the new leagues, 3 into Portugal/Netherlands, 0 into MLS. A Jan 15 isolated sample across six buyers found 827 recruitable seller options in Portugal/NL of which 487 passed replacement assessment, 20 formation fits, 3 fully eligible bid pairs (Jari De Busser twice, Cláudio Ramos once). Only 1/30 MLS squads exceeded the existing 20-player seller floor, 19 eligible options, 2 formation fits, no full bid pairs. Routes are not globally blocked; investigate pool/ranking/budget/cover effects before proposing changes; do not weaken safeguards or tune without owner approval. No recruitment logic changed.
+5. Then remaining A5 and owner items below; no activation or publication.
 Details of what was applied today follow.
 
 **A5.9 MLS ownership done (Claude, 2026-12-31).** The owner approved `ownership-proposals-a5.json` in chat and it is applied to the inactive draft only (`a5-ownership-decision.json`).
