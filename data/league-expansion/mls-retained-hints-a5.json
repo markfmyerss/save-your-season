@@ -1,0 +1,900 @@
+{
+  "schema": 1,
+  "observedOn": "2026-12-31",
+  "active": false,
+  "sourceKind": "official-club-offseason-positive-list-name-hints",
+  "scope": "Exact normalized name matches to prior official-player observations not currently rated. Not proof of current registration or individual rights; source lists may predate trades and may include loans, future signings and conflicting position tags. No inferred admission.",
+  "clubs": [
+    {
+      "club": "Atlanta United FC",
+      "url": "https://www.atlutd.com/news/atlanta-united-announces-year-end-roster-moves-november-2026",
+      "positiveListMatches": [
+        {
+          "candidateId": "mls-opta:315200494",
+          "name": "Santiago Pita"
+        },
+        {
+          "candidateId": "mls-opta:315197246",
+          "name": "Dominik Chong Qui"
+        },
+        {
+          "candidateId": "mls-opta:533266",
+          "name": "Luke Brennan"
+        },
+        {
+          "candidateId": "mls-opta:179018",
+          "name": "Miguel Almirón"
+        }
+      ]
+    },
+    {
+      "club": "Austin FC",
+      "url": "https://www.austinfc.com/news/austin-fc-announces-roster-decisions-ahead-of-2027-mls-sprint-season",
+      "positiveListMatches": []
+    },
+    {
+      "club": "CF Montréal",
+      "url": "https://en.cfmontreal.com/news/cf-montreal-exercises-options-for-five-players-for-the-2027-sprint-season",
+      "positiveListMatches": [
+        {
+          "candidateId": "mls-opta:315206613",
+          "name": "Noah Streit"
+        },
+        {
+          "candidateId": "mls-opta:315206154",
+          "name": "Josh-Duc Nteziryayo"
+        },
+        {
+          "candidateId": "mls-opta:315200407",
+          "name": "Owen Graham-Roache"
+        },
+        {
+          "candidateId": "mls-opta:499511",
+          "name": "Olger Escobar"
+        },
+        {
+          "candidateId": "mls-opta:437110",
+          "name": "Dante Sealy"
+        }
+      ]
+    },
+    {
+      "club": "Charlotte FC",
+      "url": "https://www.charlottefootballclub.com/news/charlotte-fc-announces-end-of-2026-season-roster-decisions",
+      "positiveListMatches": [
+        {
+          "candidateId": "mls-opta:315200214",
+          "name": "Andrew Johnson"
+        },
+        {
+          "candidateId": "mls-opta:613951",
+          "name": "Isaac Walker"
+        },
+        {
+          "candidateId": "mls-opta:485429",
+          "name": "Andrew Privett"
+        },
+        {
+          "candidateId": "mls-opta:559455",
+          "name": "Nimfasha Berchimas"
+        }
+      ]
+    },
+    {
+      "club": "Chicago Fire FC",
+      "url": "https://www.chicagofirefc.com/news/chicago-fire-fc-announces-2026-roster-decisions",
+      "positiveListMatches": [
+        {
+          "candidateId": "mls-opta:315209957",
+          "name": "Johan Gómez"
+        },
+        {
+          "candidateId": "mls-opta:315200470",
+          "name": "Sam Williams"
+        },
+        {
+          "candidateId": "mls-opta:315200282",
+          "name": "Dean Boltz"
+        },
+        {
+          "candidateId": "mls-opta:315200283",
+          "name": "Robert Turdean"
+        },
+        {
+          "candidateId": "mls-opta:315197110",
+          "name": "Christopher Cupps"
+        },
+        {
+          "candidateId": "mls-opta:540915",
+          "name": "Dylan Borso"
+        },
+        {
+          "candidateId": "mls-opta:430906",
+          "name": "Maren Haile-Selassie"
+        },
+        {
+          "candidateId": "mls-opta:244766",
+          "name": "Mauricio Pineda"
+        }
+      ]
+    },
+    {
+      "club": "Colorado Rapids",
+      "url": "https://www.coloradorapids.com/news/colorado-rapids-announce-2026-year-end-roster-updates",
+      "positiveListMatches": [
+        {
+          "candidateId": "mls-opta:438251",
+          "name": "Ibrahim Sadiq"
+        },
+        {
+          "candidateId": "mls-opta:315206312",
+          "name": "Donavan Phillip"
+        },
+        {
+          "candidateId": "mls-opta:619018",
+          "name": "Sydney Wathuta"
+        },
+        {
+          "candidateId": "mls-opta:541382",
+          "name": "Bryce Jamison"
+        }
+      ]
+    },
+    {
+      "club": "Columbus Crew",
+      "url": "https://www.columbuscrew.com/news/columbus-crew-announce-end-of-2026-roster-decisions",
+      "positiveListMatches": [
+        {
+          "candidateId": "mls-opta:315209555",
+          "name": "Lautaro Giaccone"
+        },
+        {
+          "candidateId": "mls-opta:315200547",
+          "name": "Luke Pruter"
+        },
+        {
+          "candidateId": "mls-opta:587920",
+          "name": "Nariman Akhundzada"
+        },
+        {
+          "candidateId": "mls-opta:315205412",
+          "name": "Hugo Picard"
+        },
+        {
+          "candidateId": "mls-opta:315197256",
+          "name": "Chase Adams"
+        },
+        {
+          "candidateId": "mls-opta:499685",
+          "name": "Tristan Brown"
+        },
+        {
+          "candidateId": "mls-opta:511783",
+          "name": "Anass Zaroury"
+        },
+        {
+          "candidateId": "mls-opta:539969",
+          "name": "Stanislav Lapkes"
+        },
+        {
+          "candidateId": "mls-opta:214552",
+          "name": "Nicholas Hagen"
+        },
+        {
+          "candidateId": "mls-opta:474842",
+          "name": "Santiago Rodriguez"
+        }
+      ]
+    },
+    {
+      "club": "D.C. United",
+      "url": "https://www.dcunited.com/news/d-c-united-announces-roster-decisions-ahead-of-the-2027-mls-sprint-season",
+      "positiveListMatches": [
+        {
+          "candidateId": "mls-opta:315209646",
+          "name": "Kamil Castillo"
+        },
+        {
+          "candidateId": "mls-opta:315206675",
+          "name": "Grant Leveille"
+        },
+        {
+          "candidateId": "mls-opta:315206024",
+          "name": "Oscar Avilez"
+        },
+        {
+          "candidateId": "mls-opta:315200416",
+          "name": "Hakim Karamoko"
+        },
+        {
+          "candidateId": "mls-opta:541435",
+          "name": "Gavin Turner"
+        },
+        {
+          "candidateId": "mls-opta:315198353",
+          "name": "Richie Aman"
+        }
+      ]
+    },
+    {
+      "club": "FC Cincinnati",
+      "url": "https://www.fccincinnati.com/news/fc-cincinnati-announce-roster-decisions-ahead-of-the-2027-mls-sprint-season",
+      "positiveListMatches": [
+        {
+          "candidateId": "mls-opta:315206985",
+          "name": "Connor Dale"
+        },
+        {
+          "candidateId": "mls-opta:315206006",
+          "name": "Bryan Ramirez"
+        },
+        {
+          "candidateId": "mls-opta:315200554",
+          "name": "Ademar Chavez"
+        },
+        {
+          "candidateId": "mls-opta:315197332",
+          "name": "Stefan Chirila"
+        },
+        {
+          "candidateId": "mls-opta:501668",
+          "name": "Paul Walters"
+        },
+        {
+          "candidateId": "mls-opta:497040",
+          "name": "Gerardo Valenzuela"
+        },
+        {
+          "candidateId": "mls-opta:227733",
+          "name": "Kyle Smith"
+        }
+      ]
+    },
+    {
+      "club": "FC Dallas",
+      "url": "https://www.fcdallas.com/news/fc-dallas-announces-year-end-roster-decisions-ahead-of-2027-mls-sprint-season",
+      "positiveListMatches": [
+        {
+          "candidateId": "mls-opta:315206172",
+          "name": "Slade Starnes"
+        },
+        {
+          "candidateId": "mls-opta:315200041",
+          "name": "Kaka Scabin"
+        },
+        {
+          "candidateId": "mls-opta:315206164",
+          "name": "Herman Johansson"
+        },
+        {
+          "candidateId": "mls-opta:546643",
+          "name": "Diego García"
+        },
+        {
+          "candidateId": "mls-opta:537185",
+          "name": "Bernard Kamungo"
+        }
+      ]
+    },
+    {
+      "club": "Houston Dynamo FC",
+      "url": "https://www.houstondynamofc.com/news/houston-dynamo-fc-announce-roster-decisions-following-the-2026-season",
+      "positiveListMatches": [
+        {
+          "candidateId": "mls-opta:315206773",
+          "name": "Gilberto Rivera"
+        },
+        {
+          "candidateId": "mls-opta:315205404",
+          "name": "Matthew Arana"
+        },
+        {
+          "candidateId": "mls-opta:483018",
+          "name": "Logan Erb"
+        }
+      ]
+    },
+    {
+      "club": "Inter Miami CF",
+      "url": "https://www.intermiamicf.com/news/inter-miami-cf-announces-2026-roster-decisions",
+      "positiveListMatches": [
+        {
+          "candidateId": "mls-opta:315204115",
+          "name": "Daniel Sumalla"
+        },
+        {
+          "candidateId": "mls-opta:473948",
+          "name": "Facundo Mura"
+        },
+        {
+          "candidateId": "mls-opta:315200286",
+          "name": "Gonzalo Luján"
+        },
+        {
+          "candidateId": "mls-opta:315198570",
+          "name": "Dániel Pintér"
+        },
+        {
+          "candidateId": "mls-opta:596302",
+          "name": "Tomas Aviles"
+        },
+        {
+          "candidateId": "mls-opta:540952",
+          "name": "Santiago Morales"
+        },
+        {
+          "candidateId": "mls-opta:499422",
+          "name": "Tyler Hall"
+        },
+        {
+          "candidateId": "mls-opta:234311",
+          "name": "Luis Barraza"
+        }
+      ]
+    },
+    {
+      "club": "LA Galaxy",
+      "url": "https://www.lagalaxy.com/news/la-galaxy-announce-2026-roster-decisions",
+      "positiveListMatches": [
+        {
+          "candidateId": "mls-opta:499403",
+          "name": "Riley Dalgado"
+        },
+        {
+          "candidateId": "mls-opta:179028",
+          "name": "Erik Thommy"
+        }
+      ]
+    },
+    {
+      "club": "LAFC",
+      "url": "https://www.lafc.com/news/lafc-announces-roster-moves-ahead-of-2027-mls-sprint-season",
+      "positiveListMatches": [
+        {
+          "candidateId": "mls-opta:315200585",
+          "name": "Cabral Carter"
+        },
+        {
+          "candidateId": "mls-opta:315197229",
+          "name": "Jude Terry"
+        },
+        {
+          "candidateId": "mls-opta:541626",
+          "name": "Christian Diaz"
+        },
+        {
+          "candidateId": "mls-opta:543959",
+          "name": "Igor Jesus"
+        }
+      ]
+    },
+    {
+      "club": "Minnesota United FC",
+      "url": "https://www.mnufc.com/news/minnesota-united-announces-2026-end-of-season-roster-decisions",
+      "positiveListMatches": [
+        {
+          "candidateId": "mls-opta:598594",
+          "name": "Kenyel Michel"
+        },
+        {
+          "candidateId": "mls-opta:315205800",
+          "name": "Dominik Fitz"
+        },
+        {
+          "candidateId": "mls-opta:315200431",
+          "name": "Hoyeon Jung"
+        },
+        {
+          "candidateId": "mls-opta:315200123",
+          "name": "Joaquín Pereyra"
+        },
+        {
+          "candidateId": "mls-opta:315197330",
+          "name": "Kayne Rizvanovich"
+        },
+        {
+          "candidateId": "mls-opta:459639",
+          "name": "Carlos Harvey"
+        }
+      ]
+    },
+    {
+      "club": "Nashville SC",
+      "url": "https://www.nashvillesc.com/news/nashville-soccer-club-announces-2027-roster-decisions",
+      "positiveListMatches": [
+        {
+          "candidateId": "mls-opta:315209635",
+          "name": "Famara Camara"
+        },
+        {
+          "candidateId": "mls-opta:563269",
+          "name": "Zidane Yañez"
+        },
+        {
+          "candidateId": "mls-opta:542273",
+          "name": "Owen Presthus"
+        },
+        {
+          "candidateId": "mls-opta:595547",
+          "name": "Isaiah Jones"
+        },
+        {
+          "candidateId": "mls-opta:559171",
+          "name": "Will Mackay"
+        },
+        {
+          "candidateId": "mls-opta:495730",
+          "name": "Xavier Valdez"
+        },
+        {
+          "candidateId": "mls-opta:495767",
+          "name": "Thomas Williams"
+        }
+      ]
+    },
+    {
+      "club": "New England Revolution",
+      "url": "https://www.revolutionsoccer.net/news/revolution-announce-year-end-roster-decisions-dec-21-2026",
+      "positiveListMatches": [
+        {
+          "candidateId": "mls-opta:315208243",
+          "name": "Tylon Smith"
+        },
+        {
+          "candidateId": "mls-opta:315200715",
+          "name": "Judah Siqueira"
+        },
+        {
+          "candidateId": "mls-opta:641719",
+          "name": "Allan Oyirwoth"
+        },
+        {
+          "candidateId": "mls-opta:315200210",
+          "name": "Donovan Parisian"
+        },
+        {
+          "candidateId": "mls-opta:459212",
+          "name": "Alhassan Yusuf"
+        },
+        {
+          "candidateId": "mls-opta:614797",
+          "name": "Damario Mcintosh"
+        },
+        {
+          "candidateId": "mls-opta:537288",
+          "name": "Ethan Kohler"
+        },
+        {
+          "candidateId": "mls-opta:221399",
+          "name": "Jack Harrison"
+        },
+        {
+          "candidateId": "mls-opta:197428",
+          "name": "Matt Polster"
+        }
+      ]
+    },
+    {
+      "club": "New York City FC",
+      "url": "https://www.newyorkcityfc.com/news/new-york-city-fc-announces-roster-moves-for-2027",
+      "positiveListMatches": [
+        {
+          "candidateId": "mls-opta:315203699",
+          "name": "Aiden O'Neill"
+        },
+        {
+          "candidateId": "mls-opta:315200473",
+          "name": "Max Murray"
+        },
+        {
+          "candidateId": "mls-opta:315197265",
+          "name": "Peter Molinari"
+        },
+        {
+          "candidateId": "mls-opta:315196953",
+          "name": "Jovan Mijatović"
+        },
+        {
+          "candidateId": "mls-opta:223586",
+          "name": "Hannes Wolf"
+        },
+        {
+          "candidateId": "mls-opta:540876",
+          "name": "Jacob Arroyave"
+        },
+        {
+          "candidateId": "mls-opta:568181",
+          "name": "Julian Fernandez"
+        },
+        {
+          "candidateId": "mls-opta:211539",
+          "name": "Greg Ranjitsingh"
+        }
+      ]
+    },
+    {
+      "club": "Orlando City SC",
+      "url": "https://www.orlandocitysc.com/news/orlando-city-sc-announces-end-of-season-roster-statuses",
+      "positiveListMatches": [
+        {
+          "candidateId": "mls-opta:315206157",
+          "name": "Tiago"
+        },
+        {
+          "candidateId": "mls-opta:315200626",
+          "name": "Tristan Himes"
+        },
+        {
+          "candidateId": "mls-opta:315200719",
+          "name": "Clovis Archange"
+        },
+        {
+          "candidateId": "mls-opta:315199795",
+          "name": "Gustavo Caraballo"
+        },
+        {
+          "candidateId": "mls-opta:543825",
+          "name": "Marco Pasalic"
+        },
+        {
+          "candidateId": "mls-opta:315200414",
+          "name": "Nicolás Rodríguez"
+        },
+        {
+          "candidateId": "mls-opta:615400",
+          "name": "Tyrese Spicer"
+        }
+      ]
+    },
+    {
+      "club": "Philadelphia Union",
+      "url": "https://www.philadelphiaunion.com/news/philadelphia-union-announce-2027-roster-decisions",
+      "positiveListMatches": [
+        {
+          "candidateId": "mls-opta:315204787",
+          "name": "Pierce Holbrook"
+        },
+        {
+          "candidateId": "mls-opta:315198150",
+          "name": "Stas Korzeniowski"
+        },
+        {
+          "candidateId": "mls-opta:612879",
+          "name": "Sal Olivas"
+        },
+        {
+          "candidateId": "mls-opta:250963",
+          "name": "George Marks"
+        }
+      ]
+    },
+    {
+      "club": "Portland Timbers",
+      "url": "https://www.timbers.com/news/timbers-announce-end-of-season-roster-status",
+      "positiveListMatches": [
+        {
+          "candidateId": "mls-opta:501836",
+          "name": "Jimer Fory"
+        },
+        {
+          "candidateId": "mls-opta:541639",
+          "name": "Sawyer Jura"
+        },
+        {
+          "candidateId": "mls-opta:479846",
+          "name": "José Caicedo"
+        },
+        {
+          "candidateId": "mls-opta:436988",
+          "name": "Hunter Sulte"
+        }
+      ]
+    },
+    {
+      "club": "Real Salt Lake",
+      "url": "https://www.rsl.com/news/real-salt-lake-announces-2027-roster-decisions?lt_utm_source=lt_admin_share_link",
+      "positiveListMatches": [
+        {
+          "candidateId": "mls-opta:315209962",
+          "name": "Dušan Žagar"
+        },
+        {
+          "candidateId": "mls-opta:315205765",
+          "name": "Victor Olatunji"
+        },
+        {
+          "candidateId": "mls-opta:315200182",
+          "name": "Antonio Riquelme"
+        },
+        {
+          "candidateId": "mls-opta:315194077",
+          "name": "Max Kerkvliet"
+        },
+        {
+          "candidateId": "mls-opta:315200121",
+          "name": "Dominik Marczuk"
+        },
+        {
+          "candidateId": "mls-opta:315198564",
+          "name": "Diego Rocío"
+        },
+        {
+          "candidateId": "mls-opta:315197168",
+          "name": "Gio Villa"
+        },
+        {
+          "candidateId": "mls-opta:315197167",
+          "name": "Omar Marquez"
+        },
+        {
+          "candidateId": "mls-opta:315196630",
+          "name": "Chance Cowell"
+        },
+        {
+          "candidateId": "mls-opta:541797",
+          "name": "Owen Anderson"
+        },
+        {
+          "candidateId": "mls-opta:559159",
+          "name": "Luca Moisa"
+        },
+        {
+          "candidateId": "mls-opta:425710",
+          "name": "Juan Manuel Sanabria"
+        }
+      ]
+    },
+    {
+      "club": "Red Bull New York",
+      "url": "https://www.newyorkredbulls.com/news/red-bull-new-york-announces-2026-end-of-year-roster-decisions",
+      "positiveListMatches": [
+        {
+          "candidateId": "mls-opta:315206571",
+          "name": "Sekou Kone"
+        },
+        {
+          "candidateId": "mls-opta:315203888",
+          "name": "Mijahir Jiménez"
+        },
+        {
+          "candidateId": "mls-opta:315200621",
+          "name": "Dennis Nelich"
+        },
+        {
+          "candidateId": "mls-opta:315194489",
+          "name": "Tobias Szewczyk"
+        },
+        {
+          "candidateId": "mls-opta:581887",
+          "name": "Aiden Jarvis"
+        },
+        {
+          "candidateId": "mls-opta:593691",
+          "name": "Tanner Rosborough"
+        },
+        {
+          "candidateId": "mls-opta:496726",
+          "name": "Serge Ngoma"
+        },
+        {
+          "candidateId": "mls-opta:427231",
+          "name": "Cameron Harper"
+        }
+      ]
+    },
+    {
+      "club": "San Diego FC",
+      "url": "https://www.sandiegofc.com/news/san-diego-fc-announces-roster-decisions-to-conclude-2026-season",
+      "positiveListMatches": [
+        {
+          "candidateId": "mls-opta:315209960",
+          "name": "David Mimbang"
+        },
+        {
+          "candidateId": "mls-opta:315200426",
+          "name": "Alejandro Alvarado Jr."
+        },
+        {
+          "candidateId": "mls-opta:315200428",
+          "name": "Manu Duah"
+        }
+      ]
+    },
+    {
+      "club": "San Jose Earthquakes",
+      "url": "https://www.sjearthquakes.com/news/news-earthquakes-announce-roster-moves-ahead-of-2027-mls-sprint-season",
+      "positiveListMatches": [
+        {
+          "candidateId": "mls-opta:315199839",
+          "name": "Kaedren Spivey"
+        },
+        {
+          "candidateId": "mls-opta:315196959",
+          "name": "Jamar Ricketts"
+        },
+        {
+          "candidateId": "mls-opta:541835",
+          "name": "Rohan Rajagopal"
+        },
+        {
+          "candidateId": "mls-opta:541727",
+          "name": "Edwyn Mendoza"
+        }
+      ]
+    },
+    {
+      "club": "Seattle Sounders FC",
+      "url": "https://www.soundersfc.com/news/sounders-fc-announces-roster-decisions-to-conclude-2026-season",
+      "positiveListMatches": [
+        {
+          "candidateId": "mls-opta:465479",
+          "name": "Pedro de la Vega"
+        },
+        {
+          "candidateId": "mls-opta:617007",
+          "name": "Kalani Kossa-Rienzi"
+        },
+        {
+          "candidateId": "mls-opta:542543",
+          "name": "Sebastian Gomez"
+        },
+        {
+          "candidateId": "mls-opta:495812",
+          "name": "Max Anchor"
+        },
+        {
+          "candidateId": "mls-opta:250711",
+          "name": "Paul Rothrock"
+        },
+        {
+          "candidateId": "mls-opta:474163",
+          "name": "Hassani Dotson"
+        },
+        {
+          "candidateId": "mls-opta:166921",
+          "name": "Paul Arriola"
+        },
+        {
+          "candidateId": "mls-opta:60238",
+          "name": "Stefan Frei"
+        }
+      ]
+    },
+    {
+      "club": "Sporting Kansas City",
+      "url": "https://www.sportingkc.com/news/sporting-kc-announces-roster-decisions-ahead-of-2027",
+      "positiveListMatches": [
+        {
+          "candidateId": "mls-opta:315200419",
+          "name": "Wyatt Meyer"
+        },
+        {
+          "candidateId": "mls-opta:315198652",
+          "name": "Jack Kortkamp"
+        },
+        {
+          "candidateId": "mls-opta:514153",
+          "name": "Moisés Mosquera"
+        },
+        {
+          "candidateId": "mls-opta:541186",
+          "name": "Cielo Tschantret"
+        },
+        {
+          "candidateId": "mls-opta:502061",
+          "name": "Jacob Bartlett"
+        },
+        {
+          "candidateId": "mls-opta:558296",
+          "name": "Rubén Ramos Jr."
+        },
+        {
+          "candidateId": "mls-opta:477554",
+          "name": "Zorhan Bassong"
+        }
+      ]
+    },
+    {
+      "club": "St. Louis CITY SC",
+      "url": "https://www.stlcitysc.com/news/st-louis-city-sc-announces-roster-decisions-ahead-of-2027-mls-sprint-season",
+      "positiveListMatches": [
+        {
+          "candidateId": "mls-opta:315209643",
+          "name": "Carlo Holse"
+        },
+        {
+          "candidateId": "mls-opta:562388",
+          "name": "Palmer Ault"
+        },
+        {
+          "candidateId": "mls-opta:560731",
+          "name": "Tyson Pearce"
+        },
+        {
+          "candidateId": "mls-opta:554813",
+          "name": "Caden Glover"
+        },
+        {
+          "candidateId": "mls-opta:246999",
+          "name": "Rafael Santos"
+        },
+        {
+          "candidateId": "mls-opta:554855",
+          "name": "Mykhi Joyner"
+        },
+        {
+          "candidateId": "mls-opta:540871",
+          "name": "Tahir Reid-Brown"
+        }
+      ]
+    },
+    {
+      "club": "Toronto FC",
+      "url": "https://www.torontofc.ca/news/toronto-fc-announce-roster-decisions-ahead-of-2027",
+      "positiveListMatches": [
+        {
+          "candidateId": "mls-opta:315209970",
+          "name": "Alejandro Piedrahita"
+        },
+        {
+          "candidateId": "mls-opta:315200163",
+          "name": "Stefan Kapor"
+        },
+        {
+          "candidateId": "mls-opta:559587",
+          "name": "Richard Chukwu"
+        },
+        {
+          "candidateId": "mls-opta:545364",
+          "name": "Nelson Palacio"
+        },
+        {
+          "candidateId": "mls-opta:564721",
+          "name": "Adisa De Rosario"
+        },
+        {
+          "candidateId": "mls-opta:555476",
+          "name": "Adam Pearlman"
+        },
+        {
+          "candidateId": "mls-opta:221403",
+          "name": "Richie Laryea"
+        }
+      ]
+    },
+    {
+      "club": "Vancouver Whitecaps",
+      "url": "https://www.whitecapsfc.com/news/vwfc-roster-update-2027",
+      "positiveListMatches": [
+        {
+          "candidateId": "mls-opta:519809",
+          "name": "Rui Modesto"
+        },
+        {
+          "candidateId": "mls-opta:315203832",
+          "name": "Emrick Fotsing"
+        },
+        {
+          "candidateId": "mls-opta:315209933",
+          "name": "Sebastián Ramírez"
+        },
+        {
+          "candidateId": "mls-opta:213875",
+          "name": "Adrián Zendejas"
+        },
+        {
+          "candidateId": "mls-opta:315198933",
+          "name": "Johnny Selemani"
+        },
+        {
+          "candidateId": "mls-opta:315196774",
+          "name": "Belal Halbouni"
+        },
+        {
+          "candidateId": "mls-opta:556959",
+          "name": "Liam MacKenzie"
+        }
+      ]
+    }
+  ]
+}

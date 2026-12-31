@@ -1,0 +1,4849 @@
+{
+  "schema": 1,
+  "phase": "A5",
+  "active": false,
+  "status": "PROPOSED-NOT-APPLIED",
+  "asOf": "2026-12-31",
+  "inputs": {
+    "mls-a2c.json": "f0bc1553b21d9e40e5826f35dad3533adae3bb5f55c4f62cce5bab8265023bb3",
+    "identity-reconciliation-a2d.json": "8025446b5fa3a6425992718f4934b5796612535d104b519c8cea1e8612135bfb",
+    "ratings-values-a3.json": "2f53a100c969ac1be03309fd4243081493896845118f4b551f5f8b2ae7ada84f",
+    "ratings-values-a5-terms.json": "f45a1bede971cb0752a647c7b4b590ad4e73b2ff82c783b70df0188eda123328",
+    "mls-retained-hints-a5.json": "8430c8cf64a33d162975509f1ffc5a6797d1101362173818bcf2fb2509d0dde3",
+    "a5-mls-depth-performance.json": "58f6b277bf0087333bf7102d9616346f8ad9320230a6070b280d9523264c61e0",
+    "mls-depth-wages-a5.json": "757bf018cefc15df0cb4ee33ceb4ce1f68055f96d96f4a1248a5f1c27c199270"
+  },
+  "scope": "Current inactive MLS ratings unchanged; positive 2027 official name hints and individual verified professional participation for first batch. Estimates require owner approval, roster eligibility and rights adjudication; no automatic signing. All future contract expiries remain unknown unless separately established. Value uses exact existing A5 valuation model with dated anchor where available; official youth participation is never MLS seniorShare.",
+  "summary": {
+    "rated": 530,
+    "officialRetainedNameHints": 180,
+    "performanceRows": 33,
+    "proposed": 31,
+    "proposedGK": 23,
+    "conditionalRights": 2,
+    "publishedSalaryMatches": 31,
+    "proposedSalaryMatches": 29,
+    "afterProposals": 561,
+    "underTwoGKBefore": 12,
+    "underTwoGKIfApproved": 2,
+    "over20Before": 1,
+    "over20IfApproved": 4,
+    "otherHints": 147
+  },
+  "clubs": {
+    "Atlanta United FC": {
+      "rated": 18,
+      "ratedGK": 2,
+      "proposed": 1,
+      "proposedGK": 0,
+      "conditionalRights": 0,
+      "otherHints": [
+        {
+          "candidateId": "mls-opta:315197246",
+          "personKey": "exp:tm:1190006",
+          "name": "Dominik Chong Qui",
+          "position": "DEF",
+          "flags": [
+            "no-confirmed-senior-appearance"
+          ],
+          "ownershipState": "registration-corroborated-rights-unverified",
+          "source": "https://www.atlutd.com/news/atlanta-united-announces-year-end-roster-moves-november-2026",
+          "status": "needs-individual-performance-and-rights-review"
+        },
+        {
+          "candidateId": "mls-opta:533266",
+          "personKey": "exp:tm:943910",
+          "name": "Luke Brennan",
+          "position": "FWD",
+          "flags": [
+            "position-disagreement"
+          ],
+          "ownershipState": "registration-corroborated-rights-unverified",
+          "source": "https://www.atlutd.com/news/atlanta-united-announces-year-end-roster-moves-november-2026",
+          "status": "needs-individual-performance-and-rights-review"
+        },
+        {
+          "candidateId": "mls-opta:179018",
+          "personKey": "exp:tm:272999",
+          "name": "Miguel Almirón",
+          "position": "MID",
+          "flags": [
+            "position-disagreement"
+          ],
+          "ownershipState": "registration-corroborated-rights-unverified",
+          "source": "https://www.atlutd.com/news/atlanta-united-announces-year-end-roster-moves-november-2026",
+          "status": "needs-individual-performance-and-rights-review"
+        }
+      ]
+    },
+    "Austin FC": {
+      "rated": 18,
+      "ratedGK": 2,
+      "proposed": 0,
+      "proposedGK": 0,
+      "conditionalRights": 0,
+      "otherHints": []
+    },
+    "CF Montréal": {
+      "rated": 18,
+      "ratedGK": 2,
+      "proposed": 0,
+      "proposedGK": 0,
+      "conditionalRights": 0,
+      "otherHints": [
+        {
+          "candidateId": "mls-opta:315206613",
+          "personKey": "exp:tm:688614",
+          "name": "Noah Streit",
+          "position": "FWD",
+          "flags": [
+            "position-disagreement"
+          ],
+          "ownershipState": "reported-club-rights",
+          "source": "https://en.cfmontreal.com/news/cf-montreal-exercises-options-for-five-players-for-the-2027-sprint-season",
+          "status": "needs-individual-performance-and-rights-review"
+        },
+        {
+          "candidateId": "mls-opta:315206154",
+          "personKey": "exp:espn:413750",
+          "name": "Josh-Duc Nteziryayo",
+          "position": "DEF",
+          "flags": [
+            "mls-unclassified-roster-slot",
+            "no-confirmed-senior-appearance",
+            "position-disagreement"
+          ],
+          "ownershipState": "registration-corroborated-rights-unverified",
+          "source": "https://en.cfmontreal.com/news/cf-montreal-exercises-options-for-five-players-for-the-2027-sprint-season",
+          "status": "needs-individual-performance-and-rights-review"
+        },
+        {
+          "candidateId": "mls-opta:315200407",
+          "personKey": "exp:tm:1341188",
+          "name": "Owen Graham-Roache",
+          "position": "FWD",
+          "flags": [
+            "mls-official-loan-review",
+            "no-confirmed-senior-appearance",
+            "official-only-no-current-espn-corroboration"
+          ],
+          "ownershipState": "loan-rights-review",
+          "source": "https://en.cfmontreal.com/news/cf-montreal-exercises-options-for-five-players-for-the-2027-sprint-season",
+          "status": "needs-individual-performance-and-rights-review"
+        },
+        {
+          "candidateId": "mls-opta:499511",
+          "personKey": "exp:tm:1039953",
+          "name": "Olger Escobar",
+          "position": "MID",
+          "flags": [
+            "position-disagreement"
+          ],
+          "ownershipState": "registration-corroborated-rights-unverified",
+          "source": "https://en.cfmontreal.com/news/cf-montreal-exercises-options-for-five-players-for-the-2027-sprint-season",
+          "status": "needs-individual-performance-and-rights-review"
+        },
+        {
+          "candidateId": "mls-opta:437110",
+          "personKey": "exp:tm:568179",
+          "name": "Dante Sealy",
+          "position": "MID",
+          "flags": [
+            "position-disagreement"
+          ],
+          "ownershipState": "reported-club-rights",
+          "source": "https://en.cfmontreal.com/news/cf-montreal-exercises-options-for-five-players-for-the-2027-sprint-season",
+          "status": "needs-individual-performance-and-rights-review"
+        }
+      ]
+    },
+    "Charlotte FC": {
+      "rated": 19,
+      "ratedGK": 2,
+      "proposed": 3,
+      "proposedGK": 1,
+      "conditionalRights": 0,
+      "otherHints": [
+        {
+          "candidateId": "mls-opta:485429",
+          "personKey": "exp:mls-opta:485429",
+          "name": "Andrew Privett",
+          "position": "DEF",
+          "flags": [
+            "missing-birth-date",
+            "no-confirmed-senior-appearance",
+            "official-only-no-current-espn-corroboration",
+            "possible-name-only-identity-review"
+          ],
+          "ownershipState": "official-registration-only",
+          "source": "https://www.charlottefootballclub.com/news/charlotte-fc-announces-end-of-2026-season-roster-decisions",
+          "status": "needs-individual-performance-and-rights-review"
+        }
+      ]
+    },
+    "Chicago Fire FC": {
+      "rated": 19,
+      "ratedGK": 2,
+      "proposed": 0,
+      "proposedGK": 0,
+      "conditionalRights": 0,
+      "otherHints": [
+        {
+          "candidateId": "mls-opta:315209957",
+          "personKey": "exp:espn:364592",
+          "name": "Johan Gómez",
+          "position": "MID",
+          "flags": [
+            "position-disagreement"
+          ],
+          "ownershipState": "reported-club-rights",
+          "source": "https://www.chicagofirefc.com/news/chicago-fire-fc-announces-2026-roster-decisions",
+          "status": "needs-individual-performance-and-rights-review"
+        },
+        {
+          "candidateId": "mls-opta:315200470",
+          "personKey": "exp:tm:905485",
+          "name": "Sam Williams",
+          "position": "MID",
+          "flags": [
+            "mls-official-loan-review",
+            "no-confirmed-senior-appearance",
+            "no-current-cohort-observation",
+            "not-current-canonical-observation",
+            "official-only-no-current-espn-corroboration",
+            "reported-loan-out"
+          ],
+          "ownershipState": "reported-loan-out",
+          "source": "https://www.chicagofirefc.com/news/chicago-fire-fc-announces-2026-roster-decisions",
+          "status": "needs-individual-performance-and-rights-review"
+        },
+        {
+          "candidateId": "mls-opta:315200282",
+          "personKey": "exp:tm:1356044",
+          "name": "Dean Boltz",
+          "position": "FWD",
+          "flags": [
+            "no-confirmed-senior-appearance"
+          ],
+          "ownershipState": "registration-corroborated-rights-unverified",
+          "source": "https://www.chicagofirefc.com/news/chicago-fire-fc-announces-2026-roster-decisions",
+          "status": "needs-individual-performance-and-rights-review"
+        },
+        {
+          "candidateId": "mls-opta:315200283",
+          "personKey": "exp:tm:1193854",
+          "name": "Robert Turdean",
+          "position": "MID",
+          "flags": [
+            "mls-unclassified-roster-slot",
+            "no-confirmed-senior-appearance",
+            "position-disagreement"
+          ],
+          "ownershipState": "registration-corroborated-rights-unverified",
+          "source": "https://www.chicagofirefc.com/news/chicago-fire-fc-announces-2026-roster-decisions",
+          "status": "needs-individual-performance-and-rights-review"
+        },
+        {
+          "candidateId": "mls-opta:315197110",
+          "personKey": "exp:tm:1054471",
+          "name": "Christopher Cupps",
+          "position": "DEF",
+          "flags": [
+            "mls-official-loan-review",
+            "no-confirmed-senior-appearance",
+            "no-current-cohort-observation",
+            "not-current-canonical-observation",
+            "official-only-no-current-espn-corroboration",
+            "reported-loan-out"
+          ],
+          "ownershipState": "reported-loan-out",
+          "source": "https://www.chicagofirefc.com/news/chicago-fire-fc-announces-2026-roster-decisions",
+          "status": "needs-individual-performance-and-rights-review"
+        },
+        {
+          "candidateId": "mls-opta:540915",
+          "personKey": "exp:tm:1162205",
+          "name": "Dylan Borso",
+          "position": "DEF",
+          "flags": [
+            "mls-official-loan-review",
+            "no-confirmed-senior-appearance",
+            "no-current-cohort-observation",
+            "not-current-canonical-observation",
+            "official-only-no-current-espn-corroboration",
+            "reported-loan-out"
+          ],
+          "ownershipState": "reported-loan-out",
+          "source": "https://www.chicagofirefc.com/news/chicago-fire-fc-announces-2026-roster-decisions",
+          "status": "needs-individual-performance-and-rights-review"
+        },
+        {
+          "candidateId": "mls-opta:430906",
+          "personKey": "exp:tm:421807",
+          "name": "Maren Haile-Selassie",
+          "position": "FWD",
+          "flags": [
+            "position-disagreement"
+          ],
+          "ownershipState": "registration-corroborated-rights-unverified",
+          "source": "https://www.chicagofirefc.com/news/chicago-fire-fc-announces-2026-roster-decisions",
+          "status": "needs-individual-performance-and-rights-review"
+        },
+        {
+          "candidateId": "mls-opta:244766",
+          "personKey": "exp:tm:345621",
+          "name": "Mauricio Pineda",
+          "position": "MID",
+          "flags": [
+            "position-disagreement"
+          ],
+          "ownershipState": "registration-corroborated-rights-unverified",
+          "source": "https://www.chicagofirefc.com/news/chicago-fire-fc-announces-2026-roster-decisions",
+          "status": "needs-individual-performance-and-rights-review"
+        }
+      ]
+    },
+    "Colorado Rapids": {
+      "rated": 18,
+      "ratedGK": 2,
+      "proposed": 0,
+      "proposedGK": 0,
+      "conditionalRights": 0,
+      "otherHints": [
+        {
+          "candidateId": "mls-opta:438251",
+          "personKey": "exp:tm:543501",
+          "name": "Ibrahim Sadiq",
+          "position": "MID",
+          "flags": [
+            "position-disagreement"
+          ],
+          "ownershipState": "documented-club-rights",
+          "source": "https://www.coloradorapids.com/news/colorado-rapids-announce-2026-year-end-roster-updates",
+          "status": "needs-individual-performance-and-rights-review"
+        },
+        {
+          "candidateId": "mls-opta:315206312",
+          "personKey": "exp:tm:1495908",
+          "name": "Donavan Phillip",
+          "position": "FWD",
+          "flags": [
+            "no-confirmed-senior-appearance",
+            "official-only-no-current-espn-corroboration"
+          ],
+          "ownershipState": "official-registration-only",
+          "source": "https://www.coloradorapids.com/news/colorado-rapids-announce-2026-year-end-roster-updates",
+          "status": "needs-individual-performance-and-rights-review"
+        },
+        {
+          "candidateId": "mls-opta:619018",
+          "personKey": "exp:tm:1135160",
+          "name": "Sydney Wathuta",
+          "position": "FWD",
+          "flags": [
+            "mls-official-loan-review",
+            "no-confirmed-senior-appearance",
+            "no-current-cohort-observation",
+            "not-current-canonical-observation",
+            "official-only-no-current-espn-corroboration",
+            "reported-loan-out"
+          ],
+          "ownershipState": "reported-loan-out",
+          "source": "https://www.coloradorapids.com/news/colorado-rapids-announce-2026-year-end-roster-updates",
+          "status": "needs-individual-performance-and-rights-review"
+        },
+        {
+          "candidateId": "mls-opta:541382",
+          "personKey": "exp:tm:1046963",
+          "name": "Bryce Jamison",
+          "position": "MID",
+          "flags": [
+            "mls-official-loan-review",
+            "no-confirmed-senior-appearance",
+            "official-only-no-current-espn-corroboration"
+          ],
+          "ownershipState": "loan-rights-review",
+          "source": "https://www.coloradorapids.com/news/colorado-rapids-announce-2026-year-end-roster-updates",
+          "status": "needs-individual-performance-and-rights-review"
+        }
+      ]
+    },
+    "Columbus Crew": {
+      "rated": 19,
+      "ratedGK": 1,
+      "proposed": 2,
+      "proposedGK": 2,
+      "conditionalRights": 1,
+      "otherHints": [
+        {
+          "candidateId": "mls-opta:315209555",
+          "personKey": "exp:tm:851803",
+          "name": "Lautaro Giaccone",
+          "position": "MID",
+          "flags": [
+            "no-confirmed-senior-appearance",
+            "official-only-no-current-espn-corroboration",
+            "unmerged-same-club-birth-date-review"
+          ],
+          "ownershipState": "official-registration-only",
+          "source": "https://www.columbuscrew.com/news/columbus-crew-announce-end-of-2026-roster-decisions",
+          "status": "needs-individual-performance-and-rights-review"
+        },
+        {
+          "candidateId": "mls-opta:587920",
+          "personKey": "exp:tm:865793",
+          "name": "Nariman Akhundzada",
+          "position": "FWD",
+          "flags": [
+            "mls-official-loan-review",
+            "no-current-cohort-observation",
+            "not-current-canonical-observation",
+            "official-only-no-current-espn-corroboration",
+            "reported-loan-out"
+          ],
+          "ownershipState": "reported-loan-out",
+          "source": "https://www.columbuscrew.com/news/columbus-crew-announce-end-of-2026-roster-decisions",
+          "status": "needs-individual-performance-and-rights-review"
+        },
+        {
+          "candidateId": "mls-opta:315205412",
+          "personKey": "estactroyes:hugopicard",
+          "name": "Hugo Picard",
+          "position": "MID",
+          "flags": [
+            "cross-catalogue-club-conflict",
+            "existing-primary-rating-retained",
+            "mls-official-loan-review",
+            "no-confirmed-senior-appearance",
+            "no-current-cohort-observation",
+            "not-current-canonical-observation",
+            "official-only-no-current-espn-corroboration"
+          ],
+          "ownershipState": "documented-loan",
+          "source": "https://www.columbuscrew.com/news/columbus-crew-announce-end-of-2026-roster-decisions",
+          "status": "needs-individual-performance-and-rights-review"
+        },
+        {
+          "candidateId": "mls-opta:315197256",
+          "personKey": "exp:tm:1163430",
+          "name": "Chase Adams",
+          "position": "FWD",
+          "flags": [
+            "mls-unclassified-roster-slot"
+          ],
+          "ownershipState": "registration-corroborated-rights-unverified",
+          "source": "https://www.columbuscrew.com/news/columbus-crew-announce-end-of-2026-roster-decisions",
+          "status": "needs-individual-performance-and-rights-review"
+        },
+        {
+          "candidateId": "mls-opta:499685",
+          "personKey": "exp:tm:1182320",
+          "name": "Tristan Brown",
+          "position": "MID",
+          "flags": [
+            "no-confirmed-senior-appearance",
+            "position-disagreement"
+          ],
+          "ownershipState": "registration-corroborated-rights-unverified",
+          "source": "https://www.columbuscrew.com/news/columbus-crew-announce-end-of-2026-roster-decisions",
+          "status": "needs-individual-performance-and-rights-review"
+        },
+        {
+          "candidateId": "mls-opta:511783",
+          "personKey": "exp:tm:491296",
+          "name": "Anass Zaroury",
+          "position": "MID",
+          "flags": [
+            "position-disagreement"
+          ],
+          "ownershipState": "reported-loan-in",
+          "source": "https://www.columbuscrew.com/news/columbus-crew-announce-end-of-2026-roster-decisions",
+          "status": "needs-individual-performance-and-rights-review"
+        },
+        {
+          "candidateId": "mls-opta:474842",
+          "personKey": "exp:tm:465819",
+          "name": "Santiago Rodriguez",
+          "position": "MID",
+          "flags": [
+            "no-confirmed-senior-appearance",
+            "official-only-no-current-espn-corroboration"
+          ],
+          "ownershipState": "official-registration-only",
+          "source": "https://www.columbuscrew.com/news/columbus-crew-announce-end-of-2026-roster-decisions",
+          "status": "needs-individual-performance-and-rights-review"
+        }
+      ]
+    },
+    "D.C. United": {
+      "rated": 16,
+      "ratedGK": 1,
+      "proposed": 0,
+      "proposedGK": 0,
+      "conditionalRights": 0,
+      "otherHints": [
+        {
+          "candidateId": "mls-opta:315209646",
+          "personKey": "exp:mls-opta:315209646",
+          "name": "Kamil Castillo",
+          "position": "MID",
+          "flags": [
+            "no-confirmed-senior-appearance",
+            "official-only-no-current-espn-corroboration"
+          ],
+          "ownershipState": "official-registration-only",
+          "source": "https://www.dcunited.com/news/d-c-united-announces-roster-decisions-ahead-of-the-2027-mls-sprint-season",
+          "status": "needs-individual-performance-and-rights-review"
+        },
+        {
+          "candidateId": "mls-opta:315206675",
+          "personKey": "exp:tm:1457747",
+          "name": "Grant Leveille",
+          "position": "GK",
+          "flags": [
+            "mls-unclassified-roster-slot",
+            "no-confirmed-senior-appearance"
+          ],
+          "ownershipState": "registration-corroborated-rights-unverified",
+          "source": "https://www.dcunited.com/news/d-c-united-announces-roster-decisions-ahead-of-the-2027-mls-sprint-season",
+          "status": "needs-individual-performance-and-rights-review"
+        },
+        {
+          "candidateId": "mls-opta:315206024",
+          "personKey": "exp:espn:412984",
+          "name": "Oscar Avilez",
+          "position": "MID",
+          "flags": [
+            "position-disagreement"
+          ],
+          "ownershipState": "registration-corroborated-rights-unverified",
+          "source": "https://www.dcunited.com/news/d-c-united-announces-roster-decisions-ahead-of-the-2027-mls-sprint-season",
+          "status": "needs-individual-performance-and-rights-review"
+        },
+        {
+          "candidateId": "mls-opta:315200416",
+          "personKey": "exp:tm:1128650",
+          "name": "Hakim Karamoko",
+          "position": "FWD",
+          "flags": [
+            "mls-official-loan-review",
+            "no-confirmed-senior-appearance",
+            "no-current-cohort-observation",
+            "not-current-canonical-observation",
+            "official-only-no-current-espn-corroboration",
+            "reported-loan-out"
+          ],
+          "ownershipState": "reported-loan-out",
+          "source": "https://www.dcunited.com/news/d-c-united-announces-roster-decisions-ahead-of-the-2027-mls-sprint-season",
+          "status": "needs-individual-performance-and-rights-review"
+        },
+        {
+          "candidateId": "mls-opta:541435",
+          "personKey": "exp:tm:994277",
+          "name": "Gavin Turner",
+          "position": "FWD",
+          "flags": [
+            "position-disagreement"
+          ],
+          "ownershipState": "registration-corroborated-rights-unverified",
+          "source": "https://www.dcunited.com/news/d-c-united-announces-roster-decisions-ahead-of-the-2027-mls-sprint-season",
+          "status": "needs-individual-performance-and-rights-review"
+        },
+        {
+          "candidateId": "mls-opta:315198353",
+          "personKey": "exp:tm:1129767",
+          "name": "Richie Aman",
+          "position": "MID",
+          "flags": [
+            "mls-official-loan-review",
+            "no-confirmed-senior-appearance",
+            "no-current-cohort-observation",
+            "not-current-canonical-observation",
+            "official-only-no-current-espn-corroboration",
+            "reported-loan-out"
+          ],
+          "ownershipState": "reported-loan-out",
+          "source": "https://www.dcunited.com/news/d-c-united-announces-roster-decisions-ahead-of-the-2027-mls-sprint-season",
+          "status": "needs-individual-performance-and-rights-review"
+        }
+      ]
+    },
+    "FC Cincinnati": {
+      "rated": 18,
+      "ratedGK": 2,
+      "proposed": 2,
+      "proposedGK": 1,
+      "conditionalRights": 1,
+      "otherHints": [
+        {
+          "candidateId": "mls-opta:315206006",
+          "personKey": "exp:tm:989271",
+          "name": "Bryan Ramirez",
+          "position": "FWD",
+          "flags": [
+            "position-disagreement"
+          ],
+          "ownershipState": "reported-club-rights",
+          "source": "https://www.fccincinnati.com/news/fc-cincinnati-announce-roster-decisions-ahead-of-the-2027-mls-sprint-season",
+          "status": "needs-individual-performance-and-rights-review"
+        },
+        {
+          "candidateId": "mls-opta:315200554",
+          "personKey": "exp:tm:1186346",
+          "name": "Ademar Chavez",
+          "position": "FWD",
+          "flags": [
+            "mls-unclassified-roster-slot",
+            "no-confirmed-senior-appearance",
+            "position-disagreement"
+          ],
+          "ownershipState": "registration-corroborated-rights-unverified",
+          "source": "https://www.fccincinnati.com/news/fc-cincinnati-announce-roster-decisions-ahead-of-the-2027-mls-sprint-season",
+          "status": "needs-individual-performance-and-rights-review"
+        },
+        {
+          "candidateId": "mls-opta:315197332",
+          "personKey": "exp:tm:1246471",
+          "name": "Stefan Chirila",
+          "position": "FWD",
+          "flags": [
+            "no-confirmed-senior-appearance",
+            "position-disagreement"
+          ],
+          "ownershipState": "registration-corroborated-rights-unverified",
+          "source": "https://www.fccincinnati.com/news/fc-cincinnati-announce-roster-decisions-ahead-of-the-2027-mls-sprint-season",
+          "status": "needs-individual-performance-and-rights-review"
+        },
+        {
+          "candidateId": "mls-opta:497040",
+          "personKey": "exp:tm:999302",
+          "name": "Gerardo Valenzuela",
+          "position": "FWD",
+          "flags": [
+            "position-disagreement"
+          ],
+          "ownershipState": "registration-corroborated-rights-unverified",
+          "source": "https://www.fccincinnati.com/news/fc-cincinnati-announce-roster-decisions-ahead-of-the-2027-mls-sprint-season",
+          "status": "needs-individual-performance-and-rights-review"
+        }
+      ]
+    },
+    "FC Dallas": {
+      "rated": 20,
+      "ratedGK": 2,
+      "proposed": 0,
+      "proposedGK": 0,
+      "conditionalRights": 0,
+      "otherHints": [
+        {
+          "candidateId": "mls-opta:315206172",
+          "personKey": "exp:tm:1499041",
+          "name": "Slade Starnes",
+          "position": "DEF",
+          "flags": [
+            "no-confirmed-senior-appearance"
+          ],
+          "ownershipState": "registration-corroborated-rights-unverified",
+          "source": "https://www.fcdallas.com/news/fc-dallas-announces-year-end-roster-decisions-ahead-of-2027-mls-sprint-season",
+          "status": "needs-individual-performance-and-rights-review"
+        },
+        {
+          "candidateId": "mls-opta:315200041",
+          "personKey": "exp:tm:1284488",
+          "name": "Kaka Scabin",
+          "position": "DEF",
+          "flags": [
+            "mls-unclassified-roster-slot",
+            "no-confirmed-senior-appearance"
+          ],
+          "ownershipState": "registration-corroborated-rights-unverified",
+          "source": "https://www.fcdallas.com/news/fc-dallas-announces-year-end-roster-decisions-ahead-of-2027-mls-sprint-season",
+          "status": "needs-individual-performance-and-rights-review"
+        },
+        {
+          "candidateId": "mls-opta:315206164",
+          "personKey": "exp:tm:744853",
+          "name": "Herman Johansson",
+          "position": "DEF",
+          "flags": [
+            "position-disagreement"
+          ],
+          "ownershipState": "reported-club-rights",
+          "source": "https://www.fcdallas.com/news/fc-dallas-announces-year-end-roster-decisions-ahead-of-2027-mls-sprint-season",
+          "status": "needs-individual-performance-and-rights-review"
+        },
+        {
+          "candidateId": "mls-opta:546643",
+          "personKey": "exp:tm:917594",
+          "name": "Diego García",
+          "position": "MID",
+          "flags": [
+            "no-confirmed-senior-appearance"
+          ],
+          "ownershipState": "registration-corroborated-rights-unverified",
+          "source": "https://www.fcdallas.com/news/fc-dallas-announces-year-end-roster-decisions-ahead-of-2027-mls-sprint-season",
+          "status": "needs-individual-performance-and-rights-review"
+        },
+        {
+          "candidateId": "mls-opta:537185",
+          "personKey": "exp:tm:876809",
+          "name": "Bernard Kamungo",
+          "position": "MID",
+          "flags": [
+            "position-disagreement"
+          ],
+          "ownershipState": "registration-corroborated-rights-unverified",
+          "source": "https://www.fcdallas.com/news/fc-dallas-announces-year-end-roster-decisions-ahead-of-2027-mls-sprint-season",
+          "status": "needs-individual-performance-and-rights-review"
+        }
+      ]
+    },
+    "Houston Dynamo FC": {
+      "rated": 15,
+      "ratedGK": 2,
+      "proposed": 1,
+      "proposedGK": 1,
+      "conditionalRights": 0,
+      "otherHints": [
+        {
+          "candidateId": "mls-opta:315206773",
+          "personKey": "exp:espn:420366",
+          "name": "Gilberto Rivera",
+          "position": "MID",
+          "flags": [
+            "no-confirmed-senior-appearance"
+          ],
+          "ownershipState": "registration-corroborated-rights-unverified",
+          "source": "https://www.houstondynamofc.com/news/houston-dynamo-fc-announce-roster-decisions-following-the-2026-season",
+          "status": "needs-individual-performance-and-rights-review"
+        },
+        {
+          "candidateId": "mls-opta:315205404",
+          "personKey": "exp:mls-opta:315205404",
+          "name": "Matthew Arana",
+          "position": "MID",
+          "flags": [
+            "no-confirmed-senior-appearance",
+            "official-only-no-current-espn-corroboration"
+          ],
+          "ownershipState": "official-registration-only",
+          "source": "https://www.houstondynamofc.com/news/houston-dynamo-fc-announce-roster-decisions-following-the-2026-season",
+          "status": "needs-individual-performance-and-rights-review"
+        }
+      ]
+    },
+    "Inter Miami CF": {
+      "rated": 17,
+      "ratedGK": 2,
+      "proposed": 2,
+      "proposedGK": 1,
+      "conditionalRights": 0,
+      "otherHints": [
+        {
+          "candidateId": "mls-opta:473948",
+          "personKey": "exp:tm:642759",
+          "name": "Facundo Mura",
+          "position": "DEF",
+          "flags": [
+            "no-confirmed-senior-appearance",
+            "official-only-no-current-espn-corroboration"
+          ],
+          "ownershipState": "official-registration-only",
+          "source": "https://www.intermiamicf.com/news/inter-miami-cf-announces-2026-roster-decisions",
+          "status": "needs-individual-performance-and-rights-review"
+        },
+        {
+          "candidateId": "mls-opta:315200286",
+          "personKey": "exp:mls-opta:315200286",
+          "name": "Gonzalo Luján",
+          "position": "DEF",
+          "flags": [
+            "no-confirmed-senior-appearance",
+            "official-only-no-current-espn-corroboration"
+          ],
+          "ownershipState": "official-registration-only",
+          "source": "https://www.intermiamicf.com/news/inter-miami-cf-announces-2026-roster-decisions",
+          "status": "needs-individual-performance-and-rights-review"
+        },
+        {
+          "candidateId": "mls-opta:315198570",
+          "personKey": "exp:tm:1096186",
+          "name": "Dániel Pintér",
+          "position": "FWD",
+          "flags": [
+            "mls-unclassified-roster-slot"
+          ],
+          "ownershipState": "registration-corroborated-rights-unverified",
+          "source": "https://www.intermiamicf.com/news/inter-miami-cf-announces-2026-roster-decisions",
+          "status": "needs-individual-performance-and-rights-review"
+        },
+        {
+          "candidateId": "mls-opta:596302",
+          "personKey": "exp:tm:1064191",
+          "name": "Tomas Aviles",
+          "position": "DEF",
+          "flags": [
+            "mls-official-loan-review",
+            "no-confirmed-senior-appearance",
+            "no-current-cohort-observation",
+            "not-current-canonical-observation",
+            "official-only-no-current-espn-corroboration",
+            "reported-loan-out"
+          ],
+          "ownershipState": "reported-loan-out",
+          "source": "https://www.intermiamicf.com/news/inter-miami-cf-announces-2026-roster-decisions",
+          "status": "needs-individual-performance-and-rights-review"
+        },
+        {
+          "candidateId": "mls-opta:540952",
+          "personKey": "exp:mls-opta:540952",
+          "name": "Santiago Morales",
+          "position": "MID",
+          "flags": [
+            "no-confirmed-senior-appearance",
+            "official-only-no-current-espn-corroboration"
+          ],
+          "ownershipState": "official-registration-only",
+          "source": "https://www.intermiamicf.com/news/inter-miami-cf-announces-2026-roster-decisions",
+          "status": "needs-individual-performance-and-rights-review"
+        },
+        {
+          "candidateId": "mls-opta:499422",
+          "personKey": "exp:tm:994254",
+          "name": "Tyler Hall",
+          "position": "DEF",
+          "flags": [
+            "mls-unclassified-roster-slot",
+            "no-confirmed-senior-appearance"
+          ],
+          "ownershipState": "registration-corroborated-rights-unverified",
+          "source": "https://www.intermiamicf.com/news/inter-miami-cf-announces-2026-roster-decisions",
+          "status": "needs-individual-performance-and-rights-review"
+        }
+      ]
+    },
+    "LA Galaxy": {
+      "rated": 16,
+      "ratedGK": 1,
+      "proposed": 1,
+      "proposedGK": 1,
+      "conditionalRights": 0,
+      "otherHints": [
+        {
+          "candidateId": "mls-opta:499403",
+          "personKey": "exp:tm:994253",
+          "name": "Riley Dalgado",
+          "position": "DEF",
+          "flags": [
+            "no-confirmed-senior-appearance"
+          ],
+          "ownershipState": "registration-corroborated-rights-unverified",
+          "source": "https://www.lagalaxy.com/news/la-galaxy-announce-2026-roster-decisions",
+          "status": "needs-individual-performance-and-rights-review"
+        },
+        {
+          "candidateId": "mls-opta:179028",
+          "personKey": "exp:tm:156779",
+          "name": "Erik Thommy",
+          "position": "FWD",
+          "flags": [
+            "position-disagreement"
+          ],
+          "ownershipState": "registration-corroborated-rights-unverified",
+          "source": "https://www.lagalaxy.com/news/la-galaxy-announce-2026-roster-decisions",
+          "status": "needs-individual-performance-and-rights-review"
+        }
+      ]
+    },
+    "LAFC": {
+      "rated": 18,
+      "ratedGK": 0,
+      "proposed": 1,
+      "proposedGK": 1,
+      "conditionalRights": 0,
+      "otherHints": [
+        {
+          "candidateId": "mls-opta:315197229",
+          "personKey": "exp:tm:1046464",
+          "name": "Jude Terry",
+          "position": "MID",
+          "flags": [
+            "mls-unclassified-roster-slot"
+          ],
+          "ownershipState": "registration-corroborated-rights-unverified",
+          "source": "https://www.lafc.com/news/lafc-announces-roster-moves-ahead-of-2027-mls-sprint-season",
+          "status": "needs-individual-performance-and-rights-review"
+        },
+        {
+          "candidateId": "mls-opta:541626",
+          "personKey": "exp:tm:1008508",
+          "name": "Christian Diaz",
+          "position": "DEF",
+          "flags": [
+            "mls-unclassified-roster-slot",
+            "no-confirmed-senior-appearance"
+          ],
+          "ownershipState": "registration-corroborated-rights-unverified",
+          "source": "https://www.lafc.com/news/lafc-announces-roster-moves-ahead-of-2027-mls-sprint-season",
+          "status": "needs-individual-performance-and-rights-review"
+        },
+        {
+          "candidateId": "mls-opta:543959",
+          "personKey": "exp:tm:978037",
+          "name": "Igor Jesus",
+          "position": "DEF",
+          "flags": [
+            "position-disagreement"
+          ],
+          "ownershipState": "registration-corroborated-rights-unverified",
+          "source": "https://www.lafc.com/news/lafc-announces-roster-moves-ahead-of-2027-mls-sprint-season",
+          "status": "needs-individual-performance-and-rights-review"
+        }
+      ]
+    },
+    "Minnesota United FC": {
+      "rated": 18,
+      "ratedGK": 1,
+      "proposed": 1,
+      "proposedGK": 1,
+      "conditionalRights": 0,
+      "otherHints": [
+        {
+          "candidateId": "mls-opta:598594",
+          "personKey": "exp:tm:1065039",
+          "name": "Kenyel Michel",
+          "position": "FWD",
+          "flags": [
+            "mls-official-loan-review",
+            "no-confirmed-senior-appearance",
+            "no-current-cohort-observation",
+            "not-current-canonical-observation",
+            "official-only-no-current-espn-corroboration",
+            "reported-loan-out"
+          ],
+          "ownershipState": "reported-loan-out",
+          "source": "https://www.mnufc.com/news/minnesota-united-announces-2026-end-of-season-roster-decisions",
+          "status": "needs-individual-performance-and-rights-review"
+        },
+        {
+          "candidateId": "mls-opta:315205800",
+          "personKey": "exp:tm:354022",
+          "name": "Dominik Fitz",
+          "position": "MID",
+          "flags": [
+            "mls-official-loan-review",
+            "no-confirmed-senior-appearance",
+            "no-current-cohort-observation",
+            "not-current-canonical-observation",
+            "official-only-no-current-espn-corroboration",
+            "reported-loan-out"
+          ],
+          "ownershipState": "reported-loan-out",
+          "source": "https://www.mnufc.com/news/minnesota-united-announces-2026-end-of-season-roster-decisions",
+          "status": "needs-individual-performance-and-rights-review"
+        },
+        {
+          "candidateId": "mls-opta:315200431",
+          "personKey": "exp:tm:721602",
+          "name": "Hoyeon Jung",
+          "position": "MID",
+          "flags": [
+            "mls-official-loan-review",
+            "no-confirmed-senior-appearance",
+            "no-current-cohort-observation",
+            "not-current-canonical-observation",
+            "official-only-no-current-espn-corroboration"
+          ],
+          "ownershipState": "documented-club-rights",
+          "source": "https://www.mnufc.com/news/minnesota-united-announces-2026-end-of-season-roster-decisions",
+          "status": "needs-individual-performance-and-rights-review"
+        },
+        {
+          "candidateId": "mls-opta:315200123",
+          "personKey": "exp:tm:424043",
+          "name": "Joaquín Pereyra",
+          "position": "MID",
+          "flags": [
+            "position-disagreement"
+          ],
+          "ownershipState": "registration-corroborated-rights-unverified",
+          "source": "https://www.mnufc.com/news/minnesota-united-announces-2026-end-of-season-roster-decisions",
+          "status": "needs-individual-performance-and-rights-review"
+        },
+        {
+          "candidateId": "mls-opta:459639",
+          "personKey": "exp:tm:628806",
+          "name": "Carlos Harvey",
+          "position": "DEF",
+          "flags": [
+            "position-disagreement"
+          ],
+          "ownershipState": "registration-corroborated-rights-unverified",
+          "source": "https://www.mnufc.com/news/minnesota-united-announces-2026-end-of-season-roster-decisions",
+          "status": "needs-individual-performance-and-rights-review"
+        }
+      ]
+    },
+    "Nashville SC": {
+      "rated": 18,
+      "ratedGK": 1,
+      "proposed": 2,
+      "proposedGK": 1,
+      "conditionalRights": 0,
+      "otherHints": [
+        {
+          "candidateId": "mls-opta:315209635",
+          "personKey": "exp:espn:3101442",
+          "name": "Famara Camara",
+          "position": "MID",
+          "flags": [
+            "no-confirmed-senior-appearance"
+          ],
+          "ownershipState": "reported-club-rights",
+          "source": "https://www.nashvillesc.com/news/nashville-soccer-club-announces-2027-roster-decisions",
+          "status": "needs-individual-performance-and-rights-review"
+        },
+        {
+          "candidateId": "mls-opta:563269",
+          "personKey": "exp:tm:1151028",
+          "name": "Zidane Yañez",
+          "position": "FWD",
+          "flags": [
+            "mls-unclassified-roster-slot",
+            "no-confirmed-senior-appearance"
+          ],
+          "ownershipState": "registration-corroborated-rights-unverified",
+          "source": "https://www.nashvillesc.com/news/nashville-soccer-club-announces-2027-roster-decisions",
+          "status": "needs-individual-performance-and-rights-review"
+        },
+        {
+          "candidateId": "mls-opta:542273",
+          "personKey": "exp:tm:1152155",
+          "name": "Owen Presthus",
+          "position": "DEF",
+          "flags": [
+            "mls-unclassified-roster-slot",
+            "no-confirmed-senior-appearance"
+          ],
+          "ownershipState": "reported-loan-in",
+          "source": "https://www.nashvillesc.com/news/nashville-soccer-club-announces-2027-roster-decisions",
+          "status": "needs-individual-performance-and-rights-review"
+        },
+        {
+          "candidateId": "mls-opta:595547",
+          "personKey": "exp:tm:1168008",
+          "name": "Isaiah Jones",
+          "position": "MID",
+          "flags": [
+            "mls-official-loan-review",
+            "mls-unclassified-roster-slot",
+            "no-confirmed-senior-appearance",
+            "no-current-cohort-observation",
+            "not-current-canonical-observation",
+            "official-only-no-current-espn-corroboration",
+            "reported-loan-out"
+          ],
+          "ownershipState": "reported-loan-out",
+          "source": "https://www.nashvillesc.com/news/nashville-soccer-club-announces-2027-roster-decisions",
+          "status": "needs-individual-performance-and-rights-review"
+        },
+        {
+          "candidateId": "mls-opta:559171",
+          "personKey": "exp:mls-opta:559171",
+          "name": "Will Mackay",
+          "position": "GK",
+          "flags": [
+            "mls-unclassified-roster-slot",
+            "no-confirmed-senior-appearance",
+            "official-only-no-current-espn-corroboration",
+            "unmerged-same-club-birth-date-review"
+          ],
+          "ownershipState": "official-registration-only",
+          "source": "https://www.nashvillesc.com/news/nashville-soccer-club-announces-2027-roster-decisions",
+          "status": "needs-individual-performance-and-rights-review"
+        }
+      ]
+    },
+    "New England Revolution": {
+      "rated": 17,
+      "ratedGK": 1,
+      "proposed": 1,
+      "proposedGK": 1,
+      "conditionalRights": 0,
+      "otherHints": [
+        {
+          "candidateId": "mls-opta:315208243",
+          "personKey": "exp:tm:1245612",
+          "name": "Tylon Smith",
+          "position": "DEF",
+          "flags": [
+            "no-confirmed-senior-appearance"
+          ],
+          "ownershipState": "reported-loan-in",
+          "source": "https://www.revolutionsoccer.net/news/revolution-announce-year-end-roster-decisions-dec-21-2026",
+          "status": "needs-individual-performance-and-rights-review"
+        },
+        {
+          "candidateId": "mls-opta:315200715",
+          "personKey": "exp:mls-opta:315200715",
+          "name": "Judah Siqueira",
+          "position": "FWD",
+          "flags": [
+            "no-confirmed-senior-appearance",
+            "official-only-no-current-espn-corroboration",
+            "possible-name-only-identity-review"
+          ],
+          "ownershipState": "official-registration-only",
+          "source": "https://www.revolutionsoccer.net/news/revolution-announce-year-end-roster-decisions-dec-21-2026",
+          "status": "needs-individual-performance-and-rights-review"
+        },
+        {
+          "candidateId": "mls-opta:641719",
+          "personKey": "exp:tm:1202417",
+          "name": "Allan Oyirwoth",
+          "position": "MID",
+          "flags": [
+            "mls-official-loan-review",
+            "no-confirmed-senior-appearance",
+            "no-current-cohort-observation",
+            "not-current-canonical-observation",
+            "official-only-no-current-espn-corroboration",
+            "reported-loan-out"
+          ],
+          "ownershipState": "reported-loan-out",
+          "source": "https://www.revolutionsoccer.net/news/revolution-announce-year-end-roster-decisions-dec-21-2026",
+          "status": "needs-individual-performance-and-rights-review"
+        },
+        {
+          "candidateId": "mls-opta:459212",
+          "personKey": "exp:mls-opta:459212",
+          "name": "Alhassan Yusuf",
+          "position": "MID",
+          "flags": [
+            "no-confirmed-senior-appearance",
+            "official-only-no-current-espn-corroboration"
+          ],
+          "ownershipState": "official-registration-only",
+          "source": "https://www.revolutionsoccer.net/news/revolution-announce-year-end-roster-decisions-dec-21-2026",
+          "status": "needs-individual-performance-and-rights-review"
+        },
+        {
+          "candidateId": "mls-opta:614797",
+          "personKey": "exp:tm:1050888",
+          "name": "Damario Mcintosh",
+          "position": "DEF",
+          "flags": [
+            "mls-official-loan-review",
+            "no-confirmed-senior-appearance"
+          ],
+          "ownershipState": "loan-rights-review",
+          "source": "https://www.revolutionsoccer.net/news/revolution-announce-year-end-roster-decisions-dec-21-2026",
+          "status": "needs-individual-performance-and-rights-review"
+        },
+        {
+          "candidateId": "mls-opta:537288",
+          "personKey": "exp:tm:1000301",
+          "name": "Ethan Kohler",
+          "position": "MID",
+          "flags": [
+            "position-disagreement"
+          ],
+          "ownershipState": "reported-club-rights",
+          "source": "https://www.revolutionsoccer.net/news/revolution-announce-year-end-roster-decisions-dec-21-2026",
+          "status": "needs-individual-performance-and-rights-review"
+        },
+        {
+          "candidateId": "mls-opta:221399",
+          "personKey": "exp:tm:417346",
+          "name": "Jack Harrison",
+          "position": "MID",
+          "flags": [
+            "position-disagreement"
+          ],
+          "ownershipState": "reported-club-rights",
+          "source": "https://www.revolutionsoccer.net/news/revolution-announce-year-end-roster-decisions-dec-21-2026",
+          "status": "needs-individual-performance-and-rights-review"
+        },
+        {
+          "candidateId": "mls-opta:197428",
+          "personKey": "exp:tm:354613",
+          "name": "Matt Polster",
+          "position": "DEF",
+          "flags": [
+            "position-disagreement"
+          ],
+          "ownershipState": "registration-corroborated-rights-unverified",
+          "source": "https://www.revolutionsoccer.net/news/revolution-announce-year-end-roster-decisions-dec-21-2026",
+          "status": "needs-individual-performance-and-rights-review"
+        }
+      ]
+    },
+    "New York City FC": {
+      "rated": 17,
+      "ratedGK": 2,
+      "proposed": 1,
+      "proposedGK": 1,
+      "conditionalRights": 0,
+      "otherHints": [
+        {
+          "candidateId": "mls-opta:315203699",
+          "personKey": "exp:tm:385918",
+          "name": "Aiden O'Neill",
+          "position": "DEF",
+          "flags": [
+            "position-disagreement"
+          ],
+          "ownershipState": "registration-corroborated-rights-unverified",
+          "source": "https://www.newyorkcityfc.com/news/new-york-city-fc-announces-roster-moves-for-2027",
+          "status": "needs-individual-performance-and-rights-review"
+        },
+        {
+          "candidateId": "mls-opta:315200473",
+          "personKey": "exp:tm:1249896",
+          "name": "Max Murray",
+          "position": "FWD",
+          "flags": [
+            "position-disagreement"
+          ],
+          "ownershipState": "registration-corroborated-rights-unverified",
+          "source": "https://www.newyorkcityfc.com/news/new-york-city-fc-announces-roster-moves-for-2027",
+          "status": "needs-individual-performance-and-rights-review"
+        },
+        {
+          "candidateId": "mls-opta:315197265",
+          "personKey": "exp:tm:1238722",
+          "name": "Peter Molinari",
+          "position": "FWD",
+          "flags": [
+            "mls-unclassified-roster-slot",
+            "no-confirmed-senior-appearance",
+            "position-disagreement"
+          ],
+          "ownershipState": "registration-corroborated-rights-unverified",
+          "source": "https://www.newyorkcityfc.com/news/new-york-city-fc-announces-roster-moves-for-2027",
+          "status": "needs-individual-performance-and-rights-review"
+        },
+        {
+          "candidateId": "mls-opta:315196953",
+          "personKey": "exp:tm:673432",
+          "name": "Jovan Mijatović",
+          "position": "FWD",
+          "flags": [
+            "mls-official-loan-review",
+            "no-current-cohort-observation",
+            "not-current-canonical-observation",
+            "official-only-no-current-espn-corroboration",
+            "reported-loan-out"
+          ],
+          "ownershipState": "reported-loan-out",
+          "source": "https://www.newyorkcityfc.com/news/new-york-city-fc-announces-roster-moves-for-2027",
+          "status": "needs-individual-performance-and-rights-review"
+        },
+        {
+          "candidateId": "mls-opta:223586",
+          "personKey": "exp:tm:321070",
+          "name": "Hannes Wolf",
+          "position": "MID",
+          "flags": [
+            "position-disagreement"
+          ],
+          "ownershipState": "registration-corroborated-rights-unverified",
+          "source": "https://www.newyorkcityfc.com/news/new-york-city-fc-announces-roster-moves-for-2027",
+          "status": "needs-individual-performance-and-rights-review"
+        },
+        {
+          "candidateId": "mls-opta:540876",
+          "personKey": "exp:tm:1158466",
+          "name": "Jacob Arroyave",
+          "position": "MID",
+          "flags": [
+            "mls-unclassified-roster-slot",
+            "no-confirmed-senior-appearance"
+          ],
+          "ownershipState": "registration-corroborated-rights-unverified",
+          "source": "https://www.newyorkcityfc.com/news/new-york-city-fc-announces-roster-moves-for-2027",
+          "status": "needs-individual-performance-and-rights-review"
+        },
+        {
+          "candidateId": "mls-opta:568181",
+          "personKey": "exp:tm:984053",
+          "name": "Julian Fernandez",
+          "position": "FWD",
+          "flags": [
+            "mls-official-loan-review",
+            "no-confirmed-senior-appearance",
+            "no-current-cohort-observation",
+            "not-current-canonical-observation",
+            "official-only-no-current-espn-corroboration",
+            "reported-loan-out"
+          ],
+          "ownershipState": "reported-loan-out",
+          "source": "https://www.newyorkcityfc.com/news/new-york-city-fc-announces-roster-moves-for-2027",
+          "status": "needs-individual-performance-and-rights-review"
+        }
+      ]
+    },
+    "Orlando City SC": {
+      "rated": 15,
+      "ratedGK": 2,
+      "proposed": 2,
+      "proposedGK": 1,
+      "conditionalRights": 0,
+      "otherHints": [
+        {
+          "candidateId": "mls-opta:315206157",
+          "personKey": "exp:tm:1083095",
+          "name": "Tiago",
+          "position": "MID",
+          "flags": [
+            "position-disagreement"
+          ],
+          "ownershipState": "reported-club-rights",
+          "source": "https://www.orlandocitysc.com/news/orlando-city-sc-announces-end-of-season-roster-statuses",
+          "status": "needs-individual-performance-and-rights-review"
+        },
+        {
+          "candidateId": "mls-opta:315200719",
+          "personKey": "exp:espn:403752",
+          "name": "Clovis Archange",
+          "position": "DEF",
+          "flags": [
+            "mls-unclassified-roster-slot",
+            "no-confirmed-senior-appearance"
+          ],
+          "ownershipState": "registration-corroborated-rights-unverified",
+          "source": "https://www.orlandocitysc.com/news/orlando-city-sc-announces-end-of-season-roster-statuses",
+          "status": "needs-individual-performance-and-rights-review"
+        },
+        {
+          "candidateId": "mls-opta:315199795",
+          "personKey": "exp:tm:1056807",
+          "name": "Gustavo Caraballo",
+          "position": "MID",
+          "flags": [
+            "no-confirmed-senior-appearance"
+          ],
+          "ownershipState": "registration-corroborated-rights-unverified",
+          "source": "https://www.orlandocitysc.com/news/orlando-city-sc-announces-end-of-season-roster-statuses",
+          "status": "needs-individual-performance-and-rights-review"
+        },
+        {
+          "candidateId": "mls-opta:543825",
+          "personKey": "exp:tm:395928",
+          "name": "Marco Pasalic",
+          "position": "MID",
+          "flags": [
+            "position-disagreement"
+          ],
+          "ownershipState": "registration-corroborated-rights-unverified",
+          "source": "https://www.orlandocitysc.com/news/orlando-city-sc-announces-end-of-season-roster-statuses",
+          "status": "needs-individual-performance-and-rights-review"
+        },
+        {
+          "candidateId": "mls-opta:315200414",
+          "personKey": "exp:mls-opta:315200414",
+          "name": "Nicolás Rodríguez",
+          "position": "MID",
+          "flags": [
+            "mls-official-loan-review",
+            "no-confirmed-senior-appearance",
+            "no-current-cohort-observation",
+            "not-current-canonical-observation",
+            "official-only-no-current-espn-corroboration",
+            "reported-loan-out"
+          ],
+          "ownershipState": "reported-loan-out",
+          "source": "https://www.orlandocitysc.com/news/orlando-city-sc-announces-end-of-season-roster-statuses",
+          "status": "needs-individual-performance-and-rights-review"
+        },
+        {
+          "candidateId": "mls-opta:615400",
+          "personKey": "exp:tm:1214898",
+          "name": "Tyrese Spicer",
+          "position": "MID",
+          "flags": [
+            "position-disagreement"
+          ],
+          "ownershipState": "registration-corroborated-rights-unverified",
+          "source": "https://www.orlandocitysc.com/news/orlando-city-sc-announces-end-of-season-roster-statuses",
+          "status": "needs-individual-performance-and-rights-review"
+        }
+      ]
+    },
+    "Philadelphia Union": {
+      "rated": 21,
+      "ratedGK": 2,
+      "proposed": 2,
+      "proposedGK": 2,
+      "conditionalRights": 0,
+      "otherHints": [
+        {
+          "candidateId": "mls-opta:315198150",
+          "personKey": "exp:tm:1382108",
+          "name": "Stas Korzeniowski",
+          "position": "FWD",
+          "flags": [
+            "mls-official-loan-review"
+          ],
+          "ownershipState": "loan-rights-review",
+          "source": "https://www.philadelphiaunion.com/news/philadelphia-union-announce-2027-roster-decisions",
+          "status": "needs-individual-performance-and-rights-review"
+        },
+        {
+          "candidateId": "mls-opta:612879",
+          "personKey": "exp:tm:1159253",
+          "name": "Sal Olivas",
+          "position": "FWD",
+          "flags": [
+            "mls-unclassified-roster-slot"
+          ],
+          "ownershipState": "registration-corroborated-rights-unverified",
+          "source": "https://www.philadelphiaunion.com/news/philadelphia-union-announce-2027-roster-decisions",
+          "status": "needs-individual-performance-and-rights-review"
+        }
+      ]
+    },
+    "Portland Timbers": {
+      "rated": 19,
+      "ratedGK": 1,
+      "proposed": 1,
+      "proposedGK": 1,
+      "conditionalRights": 0,
+      "otherHints": [
+        {
+          "candidateId": "mls-opta:501836",
+          "personKey": "exp:tm:659838",
+          "name": "Jimer Fory",
+          "position": "DEF",
+          "flags": [
+            "position-disagreement"
+          ],
+          "ownershipState": "registration-corroborated-rights-unverified",
+          "source": "https://www.timbers.com/news/timbers-announce-end-of-season-roster-status",
+          "status": "needs-individual-performance-and-rights-review"
+        },
+        {
+          "candidateId": "mls-opta:541639",
+          "personKey": "exp:tm:1046965",
+          "name": "Sawyer Jura",
+          "position": "DEF",
+          "flags": [
+            "no-confirmed-senior-appearance"
+          ],
+          "ownershipState": "registration-corroborated-rights-unverified",
+          "source": "https://www.timbers.com/news/timbers-announce-end-of-season-roster-status",
+          "status": "needs-individual-performance-and-rights-review"
+        },
+        {
+          "candidateId": "mls-opta:479846",
+          "personKey": "exp:tm:662451",
+          "name": "José Caicedo",
+          "position": "MID",
+          "flags": [
+            "no-confirmed-senior-appearance",
+            "official-only-no-current-espn-corroboration"
+          ],
+          "ownershipState": "official-registration-only",
+          "source": "https://www.timbers.com/news/timbers-announce-end-of-season-roster-status",
+          "status": "needs-individual-performance-and-rights-review"
+        }
+      ]
+    },
+    "Real Salt Lake": {
+      "rated": 18,
+      "ratedGK": 1,
+      "proposed": 1,
+      "proposedGK": 1,
+      "conditionalRights": 0,
+      "otherHints": [
+        {
+          "candidateId": "mls-opta:315209962",
+          "personKey": "exp:tm:999057",
+          "name": "Dušan Žagar",
+          "position": "MID",
+          "flags": [
+            "no-confirmed-senior-appearance"
+          ],
+          "ownershipState": "reported-club-rights",
+          "source": "https://www.rsl.com/news/real-salt-lake-announces-2027-roster-decisions?lt_utm_source=lt_admin_share_link",
+          "status": "needs-individual-performance-and-rights-review"
+        },
+        {
+          "candidateId": "mls-opta:315205765",
+          "personKey": "exp:tm:565045",
+          "name": "Victor Olatunji",
+          "position": "FWD",
+          "flags": [
+            "mls-official-loan-review",
+            "no-current-cohort-observation",
+            "not-current-canonical-observation",
+            "official-only-no-current-espn-corroboration",
+            "reported-loan-out"
+          ],
+          "ownershipState": "reported-loan-out",
+          "source": "https://www.rsl.com/news/real-salt-lake-announces-2027-roster-decisions?lt_utm_source=lt_admin_share_link",
+          "status": "needs-individual-performance-and-rights-review"
+        },
+        {
+          "candidateId": "mls-opta:315200182",
+          "personKey": "exp:tm:1368117",
+          "name": "Antonio Riquelme",
+          "position": "MID",
+          "flags": [
+            "mls-unclassified-roster-slot",
+            "no-confirmed-senior-appearance"
+          ],
+          "ownershipState": "registration-corroborated-rights-unverified",
+          "source": "https://www.rsl.com/news/real-salt-lake-announces-2027-roster-decisions?lt_utm_source=lt_admin_share_link",
+          "status": "needs-individual-performance-and-rights-review"
+        },
+        {
+          "candidateId": "mls-opta:315200121",
+          "personKey": "exp:tm:699488",
+          "name": "Dominik Marczuk",
+          "position": "MID",
+          "flags": [
+            "position-disagreement"
+          ],
+          "ownershipState": "registration-corroborated-rights-unverified",
+          "source": "https://www.rsl.com/news/real-salt-lake-announces-2027-roster-decisions?lt_utm_source=lt_admin_share_link",
+          "status": "needs-individual-performance-and-rights-review"
+        },
+        {
+          "candidateId": "mls-opta:315198564",
+          "personKey": "exp:mls-opta:315198564",
+          "name": "Diego Rocío",
+          "position": "FWD",
+          "flags": [
+            "mls-unclassified-roster-slot",
+            "no-confirmed-senior-appearance",
+            "official-only-no-current-espn-corroboration"
+          ],
+          "ownershipState": "official-registration-only",
+          "source": "https://www.rsl.com/news/real-salt-lake-announces-2027-roster-decisions?lt_utm_source=lt_admin_share_link",
+          "status": "needs-individual-performance-and-rights-review"
+        },
+        {
+          "candidateId": "mls-opta:315197168",
+          "personKey": "exp:tm:1002551",
+          "name": "Gio Villa",
+          "position": "DEF",
+          "flags": [
+            "mls-unclassified-roster-slot",
+            "no-confirmed-senior-appearance"
+          ],
+          "ownershipState": "registration-corroborated-rights-unverified",
+          "source": "https://www.rsl.com/news/real-salt-lake-announces-2027-roster-decisions?lt_utm_source=lt_admin_share_link",
+          "status": "needs-individual-performance-and-rights-review"
+        },
+        {
+          "candidateId": "mls-opta:315197167",
+          "personKey": "exp:tm:1054495",
+          "name": "Omar Marquez",
+          "position": "MID",
+          "flags": [
+            "mls-unclassified-roster-slot",
+            "no-confirmed-senior-appearance",
+            "position-disagreement"
+          ],
+          "ownershipState": "registration-corroborated-rights-unverified",
+          "source": "https://www.rsl.com/news/real-salt-lake-announces-2027-roster-decisions?lt_utm_source=lt_admin_share_link",
+          "status": "needs-individual-performance-and-rights-review"
+        },
+        {
+          "candidateId": "mls-opta:315196630",
+          "personKey": "exp:tm:1011269",
+          "name": "Chance Cowell",
+          "position": "FWD",
+          "flags": [
+            "mls-unclassified-roster-slot",
+            "no-confirmed-senior-appearance"
+          ],
+          "ownershipState": "registration-corroborated-rights-unverified",
+          "source": "https://www.rsl.com/news/real-salt-lake-announces-2027-roster-decisions?lt_utm_source=lt_admin_share_link",
+          "status": "needs-individual-performance-and-rights-review"
+        },
+        {
+          "candidateId": "mls-opta:541797",
+          "personKey": "exp:tm:1007389",
+          "name": "Owen Anderson",
+          "position": "MID",
+          "flags": [
+            "mls-unclassified-roster-slot"
+          ],
+          "ownershipState": "registration-corroborated-rights-unverified",
+          "source": "https://www.rsl.com/news/real-salt-lake-announces-2027-roster-decisions?lt_utm_source=lt_admin_share_link",
+          "status": "needs-individual-performance-and-rights-review"
+        },
+        {
+          "candidateId": "mls-opta:559159",
+          "personKey": "exp:tm:1054541",
+          "name": "Luca Moisa",
+          "position": "DEF",
+          "flags": [
+            "position-disagreement"
+          ],
+          "ownershipState": "registration-corroborated-rights-unverified",
+          "source": "https://www.rsl.com/news/real-salt-lake-announces-2027-roster-decisions?lt_utm_source=lt_admin_share_link",
+          "status": "needs-individual-performance-and-rights-review"
+        },
+        {
+          "candidateId": "mls-opta:425710",
+          "personKey": "exp:tm:446106",
+          "name": "Juan Manuel Sanabria",
+          "position": "DEF",
+          "flags": [
+            "position-disagreement"
+          ],
+          "ownershipState": "reported-club-rights",
+          "source": "https://www.rsl.com/news/real-salt-lake-announces-2027-roster-decisions?lt_utm_source=lt_admin_share_link",
+          "status": "needs-individual-performance-and-rights-review"
+        }
+      ]
+    },
+    "Red Bull New York": {
+      "rated": 16,
+      "ratedGK": 1,
+      "proposed": 1,
+      "proposedGK": 1,
+      "conditionalRights": 0,
+      "otherHints": [
+        {
+          "candidateId": "mls-opta:315206571",
+          "personKey": "exp:mls-opta:315206571",
+          "name": "Sekou Kone",
+          "position": "MID",
+          "flags": [
+            "no-confirmed-senior-appearance",
+            "official-only-no-current-espn-corroboration"
+          ],
+          "ownershipState": "official-registration-only",
+          "source": "https://www.newyorkredbulls.com/news/red-bull-new-york-announces-2026-end-of-year-roster-decisions",
+          "status": "needs-individual-performance-and-rights-review"
+        },
+        {
+          "candidateId": "mls-opta:315203888",
+          "personKey": "exp:mls-opta:315203888",
+          "name": "Mijahir Jiménez",
+          "position": "FWD",
+          "flags": [
+            "no-confirmed-senior-appearance",
+            "official-only-no-current-espn-corroboration"
+          ],
+          "ownershipState": "official-registration-only",
+          "source": "https://www.newyorkredbulls.com/news/red-bull-new-york-announces-2026-end-of-year-roster-decisions",
+          "status": "needs-individual-performance-and-rights-review"
+        },
+        {
+          "candidateId": "mls-opta:315200621",
+          "personKey": "exp:espn:3135793",
+          "name": "Dennis Nelich",
+          "position": "FWD",
+          "flags": [
+            "mls-unclassified-roster-slot"
+          ],
+          "ownershipState": "registration-corroborated-rights-unverified",
+          "source": "https://www.newyorkredbulls.com/news/red-bull-new-york-announces-2026-end-of-year-roster-decisions",
+          "status": "needs-individual-performance-and-rights-review"
+        },
+        {
+          "candidateId": "mls-opta:581887",
+          "personKey": "exp:tm:1019928",
+          "name": "Aiden Jarvis",
+          "position": "MID",
+          "flags": [
+            "mls-profile-club-conflict",
+            "mls-roster-club-id-conflict",
+            "mls-unclassified-roster-slot",
+            "no-confirmed-senior-appearance",
+            "official-only-no-current-espn-corroboration"
+          ],
+          "ownershipState": "official-registration-only",
+          "source": "https://www.newyorkredbulls.com/news/red-bull-new-york-announces-2026-end-of-year-roster-decisions",
+          "status": "needs-individual-performance-and-rights-review"
+        },
+        {
+          "candidateId": "mls-opta:593691",
+          "personKey": "exp:tm:1132396",
+          "name": "Tanner Rosborough",
+          "position": "FWD",
+          "flags": [
+            "mls-unclassified-roster-slot",
+            "position-disagreement"
+          ],
+          "ownershipState": "registration-corroborated-rights-unverified",
+          "source": "https://www.newyorkredbulls.com/news/red-bull-new-york-announces-2026-end-of-year-roster-decisions",
+          "status": "needs-individual-performance-and-rights-review"
+        },
+        {
+          "candidateId": "mls-opta:496726",
+          "personKey": "exp:tm:817115",
+          "name": "Serge Ngoma",
+          "position": "FWD",
+          "flags": [
+            "mls-official-loan-review",
+            "no-confirmed-senior-appearance",
+            "no-current-cohort-observation",
+            "not-current-canonical-observation",
+            "official-only-no-current-espn-corroboration",
+            "reported-loan-out"
+          ],
+          "ownershipState": "reported-loan-out",
+          "source": "https://www.newyorkredbulls.com/news/red-bull-new-york-announces-2026-end-of-year-roster-decisions",
+          "status": "needs-individual-performance-and-rights-review"
+        },
+        {
+          "candidateId": "mls-opta:427231",
+          "personKey": "exp:tm:699461",
+          "name": "Cameron Harper",
+          "position": "FWD",
+          "flags": [
+            "official-only-no-current-espn-corroboration"
+          ],
+          "ownershipState": "official-registration-only",
+          "source": "https://www.newyorkredbulls.com/news/red-bull-new-york-announces-2026-end-of-year-roster-decisions",
+          "status": "needs-individual-performance-and-rights-review"
+        }
+      ]
+    },
+    "San Diego FC": {
+      "rated": 19,
+      "ratedGK": 3,
+      "proposed": 0,
+      "proposedGK": 0,
+      "conditionalRights": 0,
+      "otherHints": [
+        {
+          "candidateId": "mls-opta:315209960",
+          "personKey": "exp:mls-opta:315209960",
+          "name": "David Mimbang",
+          "position": "MID",
+          "flags": [
+            "no-confirmed-senior-appearance",
+            "official-only-no-current-espn-corroboration"
+          ],
+          "ownershipState": "official-registration-only",
+          "source": "https://www.sandiegofc.com/news/san-diego-fc-announces-roster-decisions-to-conclude-2026-season",
+          "status": "needs-individual-performance-and-rights-review"
+        },
+        {
+          "candidateId": "mls-opta:315200426",
+          "personKey": "exp:tm:763798",
+          "name": "Alejandro Alvarado Jr.",
+          "position": "MID",
+          "flags": [
+            "position-disagreement"
+          ],
+          "ownershipState": "registration-corroborated-rights-unverified",
+          "source": "https://www.sandiegofc.com/news/san-diego-fc-announces-roster-decisions-to-conclude-2026-season",
+          "status": "needs-individual-performance-and-rights-review"
+        },
+        {
+          "candidateId": "mls-opta:315200428",
+          "personKey": "exp:tm:1355954",
+          "name": "Manu Duah",
+          "position": "DEF",
+          "flags": [
+            "position-disagreement"
+          ],
+          "ownershipState": "registration-corroborated-rights-unverified",
+          "source": "https://www.sandiegofc.com/news/san-diego-fc-announces-roster-decisions-to-conclude-2026-season",
+          "status": "needs-individual-performance-and-rights-review"
+        }
+      ]
+    },
+    "San Jose Earthquakes": {
+      "rated": 18,
+      "ratedGK": 2,
+      "proposed": 0,
+      "proposedGK": 0,
+      "conditionalRights": 0,
+      "otherHints": [
+        {
+          "candidateId": "mls-opta:315199839",
+          "personKey": "exp:tm:1193846",
+          "name": "Kaedren Spivey",
+          "position": "MID",
+          "flags": [
+            "mls-unclassified-roster-slot",
+            "no-confirmed-senior-appearance"
+          ],
+          "ownershipState": "registration-corroborated-rights-unverified",
+          "source": "https://www.sjearthquakes.com/news/news-earthquakes-announce-roster-moves-ahead-of-2027-mls-sprint-season",
+          "status": "needs-individual-performance-and-rights-review"
+        },
+        {
+          "candidateId": "mls-opta:315196959",
+          "personKey": "exp:tm:1214952",
+          "name": "Jamar Ricketts",
+          "position": "MID",
+          "flags": [
+            "position-disagreement"
+          ],
+          "ownershipState": "registration-corroborated-rights-unverified",
+          "source": "https://www.sjearthquakes.com/news/news-earthquakes-announce-roster-moves-ahead-of-2027-mls-sprint-season",
+          "status": "needs-individual-performance-and-rights-review"
+        },
+        {
+          "candidateId": "mls-opta:541835",
+          "personKey": "exp:tm:1007386",
+          "name": "Rohan Rajagopal",
+          "position": "MID",
+          "flags": [
+            "mls-unclassified-roster-slot",
+            "no-confirmed-senior-appearance"
+          ],
+          "ownershipState": "registration-corroborated-rights-unverified",
+          "source": "https://www.sjearthquakes.com/news/news-earthquakes-announce-roster-moves-ahead-of-2027-mls-sprint-season",
+          "status": "needs-individual-performance-and-rights-review"
+        },
+        {
+          "candidateId": "mls-opta:541727",
+          "personKey": "exp:tm:994264",
+          "name": "Edwyn Mendoza",
+          "position": "MID",
+          "flags": [
+            "mls-unclassified-roster-slot",
+            "no-confirmed-senior-appearance"
+          ],
+          "ownershipState": "registration-corroborated-rights-unverified",
+          "source": "https://www.sjearthquakes.com/news/news-earthquakes-announce-roster-moves-ahead-of-2027-mls-sprint-season",
+          "status": "needs-individual-performance-and-rights-review"
+        }
+      ]
+    },
+    "Seattle Sounders FC": {
+      "rated": 14,
+      "ratedGK": 1,
+      "proposed": 2,
+      "proposedGK": 2,
+      "conditionalRights": 0,
+      "otherHints": [
+        {
+          "candidateId": "mls-opta:465479",
+          "personKey": "exp:tm:618984",
+          "name": "Pedro de la Vega",
+          "position": "FWD",
+          "flags": [
+            "no-confirmed-senior-appearance"
+          ],
+          "ownershipState": "registration-corroborated-rights-unverified",
+          "source": "https://www.soundersfc.com/news/sounders-fc-announces-roster-decisions-to-conclude-2026-season",
+          "status": "needs-individual-performance-and-rights-review"
+        },
+        {
+          "candidateId": "mls-opta:617007",
+          "personKey": "exp:tm:1129770",
+          "name": "Kalani Kossa-Rienzi",
+          "position": "DEF",
+          "flags": [
+            "position-disagreement"
+          ],
+          "ownershipState": "registration-corroborated-rights-unverified",
+          "source": "https://www.soundersfc.com/news/sounders-fc-announces-roster-decisions-to-conclude-2026-season",
+          "status": "needs-individual-performance-and-rights-review"
+        },
+        {
+          "candidateId": "mls-opta:542543",
+          "personKey": "exp:tm:1123280",
+          "name": "Sebastian Gomez",
+          "position": "FWD",
+          "flags": [
+            "mls-unclassified-roster-slot",
+            "position-disagreement"
+          ],
+          "ownershipState": "registration-corroborated-rights-unverified",
+          "source": "https://www.soundersfc.com/news/sounders-fc-announces-roster-decisions-to-conclude-2026-season",
+          "status": "needs-individual-performance-and-rights-review"
+        },
+        {
+          "candidateId": "mls-opta:250711",
+          "personKey": "exp:tm:503092",
+          "name": "Paul Rothrock",
+          "position": "MID",
+          "flags": [
+            "position-disagreement"
+          ],
+          "ownershipState": "registration-corroborated-rights-unverified",
+          "source": "https://www.soundersfc.com/news/sounders-fc-announces-roster-decisions-to-conclude-2026-season",
+          "status": "needs-individual-performance-and-rights-review"
+        },
+        {
+          "candidateId": "mls-opta:474163",
+          "personKey": "exp:tm:636081",
+          "name": "Hassani Dotson",
+          "position": "DEF",
+          "flags": [
+            "position-disagreement"
+          ],
+          "ownershipState": "registration-corroborated-rights-unverified",
+          "source": "https://www.soundersfc.com/news/sounders-fc-announces-roster-decisions-to-conclude-2026-season",
+          "status": "needs-individual-performance-and-rights-review"
+        },
+        {
+          "candidateId": "mls-opta:166921",
+          "personKey": "exp:tm:189876",
+          "name": "Paul Arriola",
+          "position": "MID",
+          "flags": [
+            "position-disagreement"
+          ],
+          "ownershipState": "registration-corroborated-rights-unverified",
+          "source": "https://www.soundersfc.com/news/sounders-fc-announces-roster-decisions-to-conclude-2026-season",
+          "status": "needs-individual-performance-and-rights-review"
+        }
+      ]
+    },
+    "Sporting Kansas City": {
+      "rated": 17,
+      "ratedGK": 1,
+      "proposed": 2,
+      "proposedGK": 1,
+      "conditionalRights": 0,
+      "otherHints": [
+        {
+          "candidateId": "mls-opta:514153",
+          "personKey": "exp:mls-opta:514153",
+          "name": "Moisés Mosquera",
+          "position": "DEF",
+          "flags": [
+            "no-confirmed-senior-appearance",
+            "official-only-no-current-espn-corroboration"
+          ],
+          "ownershipState": "official-registration-only",
+          "source": "https://www.sportingkc.com/news/sporting-kc-announces-roster-decisions-ahead-of-2027",
+          "status": "needs-individual-performance-and-rights-review"
+        },
+        {
+          "candidateId": "mls-opta:541186",
+          "personKey": "exp:tm:1135016",
+          "name": "Cielo Tschantret",
+          "position": "MID",
+          "flags": [
+            "mls-official-loan-review",
+            "mls-unclassified-roster-slot",
+            "no-confirmed-senior-appearance",
+            "official-only-no-current-espn-corroboration"
+          ],
+          "ownershipState": "loan-rights-review",
+          "source": "https://www.sportingkc.com/news/sporting-kc-announces-roster-decisions-ahead-of-2027",
+          "status": "needs-individual-performance-and-rights-review"
+        },
+        {
+          "candidateId": "mls-opta:502061",
+          "personKey": "exp:tm:1130945",
+          "name": "Jacob Bartlett",
+          "position": "MID",
+          "flags": [
+            "position-disagreement"
+          ],
+          "ownershipState": "registration-corroborated-rights-unverified",
+          "source": "https://www.sportingkc.com/news/sporting-kc-announces-roster-decisions-ahead-of-2027",
+          "status": "needs-individual-performance-and-rights-review"
+        },
+        {
+          "candidateId": "mls-opta:558296",
+          "personKey": "exp:mls-opta:558296",
+          "name": "Rubén Ramos Jr.",
+          "position": "FWD",
+          "flags": [
+            "no-confirmed-senior-appearance",
+            "official-only-no-current-espn-corroboration"
+          ],
+          "ownershipState": "official-registration-only",
+          "source": "https://www.sportingkc.com/news/sporting-kc-announces-roster-decisions-ahead-of-2027",
+          "status": "needs-individual-performance-and-rights-review"
+        },
+        {
+          "candidateId": "mls-opta:477554",
+          "personKey": "exp:tm:531835",
+          "name": "Zorhan Bassong",
+          "position": "MID",
+          "flags": [
+            "position-disagreement"
+          ],
+          "ownershipState": "registration-corroborated-rights-unverified",
+          "source": "https://www.sportingkc.com/news/sporting-kc-announces-roster-decisions-ahead-of-2027",
+          "status": "needs-individual-performance-and-rights-review"
+        }
+      ]
+    },
+    "St. Louis CITY SC": {
+      "rated": 19,
+      "ratedGK": 2,
+      "proposed": 0,
+      "proposedGK": 0,
+      "conditionalRights": 0,
+      "otherHints": [
+        {
+          "candidateId": "mls-opta:315209643",
+          "personKey": "exp:tm:345577",
+          "name": "Carlo Holse",
+          "position": "MID",
+          "flags": [
+            "position-disagreement"
+          ],
+          "ownershipState": "reported-club-rights",
+          "source": "https://www.stlcitysc.com/news/st-louis-city-sc-announces-roster-decisions-ahead-of-2027-mls-sprint-season",
+          "status": "needs-individual-performance-and-rights-review"
+        },
+        {
+          "candidateId": "mls-opta:562388",
+          "personKey": "exp:espn:337005",
+          "name": "Palmer Ault",
+          "position": "MID",
+          "flags": [
+            "position-disagreement"
+          ],
+          "ownershipState": "registration-corroborated-rights-unverified",
+          "source": "https://www.stlcitysc.com/news/st-louis-city-sc-announces-roster-decisions-ahead-of-2027-mls-sprint-season",
+          "status": "needs-individual-performance-and-rights-review"
+        },
+        {
+          "candidateId": "mls-opta:560731",
+          "personKey": "exp:tm:1094202",
+          "name": "Tyson Pearce",
+          "position": "MID",
+          "flags": [
+            "mls-unclassified-roster-slot",
+            "no-confirmed-senior-appearance"
+          ],
+          "ownershipState": "registration-corroborated-rights-unverified",
+          "source": "https://www.stlcitysc.com/news/st-louis-city-sc-announces-roster-decisions-ahead-of-2027-mls-sprint-season",
+          "status": "needs-individual-performance-and-rights-review"
+        },
+        {
+          "candidateId": "mls-opta:554813",
+          "personKey": "exp:tm:1007384",
+          "name": "Caden Glover",
+          "position": "FWD",
+          "flags": [
+            "no-confirmed-senior-appearance"
+          ],
+          "ownershipState": "registration-corroborated-rights-unverified",
+          "source": "https://www.stlcitysc.com/news/st-louis-city-sc-announces-roster-decisions-ahead-of-2027-mls-sprint-season",
+          "status": "needs-individual-performance-and-rights-review"
+        },
+        {
+          "candidateId": "mls-opta:246999",
+          "personKey": "exp:tm:625617",
+          "name": "Rafael Santos",
+          "position": "DEF",
+          "flags": [
+            "no-current-cohort-observation",
+            "not-current-canonical-observation"
+          ],
+          "ownershipState": "documented-club-rights",
+          "source": "https://www.stlcitysc.com/news/st-louis-city-sc-announces-roster-decisions-ahead-of-2027-mls-sprint-season",
+          "status": "needs-individual-performance-and-rights-review"
+        },
+        {
+          "candidateId": "mls-opta:554855",
+          "personKey": "exp:tm:1039275",
+          "name": "Mykhi Joyner",
+          "position": "FWD",
+          "flags": [
+            "position-disagreement"
+          ],
+          "ownershipState": "registration-corroborated-rights-unverified",
+          "source": "https://www.stlcitysc.com/news/st-louis-city-sc-announces-roster-decisions-ahead-of-2027-mls-sprint-season",
+          "status": "needs-individual-performance-and-rights-review"
+        },
+        {
+          "candidateId": "mls-opta:540871",
+          "personKey": "exp:tm:998204",
+          "name": "Tahir Reid-Brown",
+          "position": "DEF",
+          "flags": [
+            "no-confirmed-senior-appearance"
+          ],
+          "ownershipState": "reported-club-rights",
+          "source": "https://www.stlcitysc.com/news/st-louis-city-sc-announces-roster-decisions-ahead-of-2027-mls-sprint-season",
+          "status": "needs-individual-performance-and-rights-review"
+        }
+      ]
+    },
+    "Toronto FC": {
+      "rated": 15,
+      "ratedGK": 2,
+      "proposed": 1,
+      "proposedGK": 1,
+      "conditionalRights": 0,
+      "otherHints": [
+        {
+          "candidateId": "mls-opta:315209970",
+          "personKey": "exp:tm:853948",
+          "name": "Alejandro Piedrahita",
+          "position": "MID",
+          "flags": [
+            "position-disagreement"
+          ],
+          "ownershipState": "reported-loan-in",
+          "source": "https://www.torontofc.ca/news/toronto-fc-announce-roster-decisions-ahead-of-2027",
+          "status": "needs-individual-performance-and-rights-review"
+        },
+        {
+          "candidateId": "mls-opta:315200163",
+          "personKey": "exp:tm:1164963",
+          "name": "Stefan Kapor",
+          "position": "DEF",
+          "flags": [
+            "mls-unclassified-roster-slot",
+            "no-confirmed-senior-appearance"
+          ],
+          "ownershipState": "registration-corroborated-rights-unverified",
+          "source": "https://www.torontofc.ca/news/toronto-fc-announce-roster-decisions-ahead-of-2027",
+          "status": "needs-individual-performance-and-rights-review"
+        },
+        {
+          "candidateId": "mls-opta:559587",
+          "personKey": "exp:espn:371470",
+          "name": "Richard Chukwu",
+          "position": "DEF",
+          "flags": [
+            "mls-unclassified-roster-slot"
+          ],
+          "ownershipState": "registration-corroborated-rights-unverified",
+          "source": "https://www.torontofc.ca/news/toronto-fc-announce-roster-decisions-ahead-of-2027",
+          "status": "needs-individual-performance-and-rights-review"
+        },
+        {
+          "candidateId": "mls-opta:545364",
+          "personKey": "exp:tm:842357",
+          "name": "Nelson Palacio",
+          "position": "MID",
+          "flags": [
+            "no-confirmed-senior-appearance"
+          ],
+          "ownershipState": "reported-club-rights",
+          "source": "https://www.torontofc.ca/news/toronto-fc-announce-roster-decisions-ahead-of-2027",
+          "status": "needs-individual-performance-and-rights-review"
+        },
+        {
+          "candidateId": "mls-opta:555476",
+          "personKey": "exp:mls-opta:555476",
+          "name": "Adam Pearlman",
+          "position": "DEF",
+          "flags": [
+            "mls-official-loan-review",
+            "no-confirmed-senior-appearance",
+            "no-current-cohort-observation",
+            "not-current-canonical-observation",
+            "official-only-no-current-espn-corroboration",
+            "reported-loan-out"
+          ],
+          "ownershipState": "reported-loan-out",
+          "source": "https://www.torontofc.ca/news/toronto-fc-announce-roster-decisions-ahead-of-2027",
+          "status": "needs-individual-performance-and-rights-review"
+        },
+        {
+          "candidateId": "mls-opta:221403",
+          "personKey": "exp:tm:417348",
+          "name": "Richie Laryea",
+          "position": "DEF",
+          "flags": [
+            "mls-official-loan-review"
+          ],
+          "ownershipState": "loan-rights-review",
+          "source": "https://www.torontofc.ca/news/toronto-fc-announce-roster-decisions-ahead-of-2027",
+          "status": "needs-individual-performance-and-rights-review"
+        }
+      ]
+    },
+    "Vancouver Whitecaps": {
+      "rated": 20,
+      "ratedGK": 2,
+      "proposed": 1,
+      "proposedGK": 1,
+      "conditionalRights": 0,
+      "otherHints": [
+        {
+          "candidateId": "mls-opta:519809",
+          "personKey": "exp:tm:671799",
+          "name": "Rui Modesto",
+          "position": "DEF",
+          "flags": [
+            "position-disagreement"
+          ],
+          "ownershipState": "reported-club-rights",
+          "source": "https://www.whitecapsfc.com/news/vwfc-roster-update-2027",
+          "status": "needs-individual-performance-and-rights-review"
+        },
+        {
+          "candidateId": "mls-opta:315203832",
+          "personKey": "exp:mls-opta:315203832",
+          "name": "Emrick Fotsing",
+          "position": "MID",
+          "flags": [
+            "no-confirmed-senior-appearance",
+            "official-only-no-current-espn-corroboration"
+          ],
+          "ownershipState": "official-registration-only",
+          "source": "https://www.whitecapsfc.com/news/vwfc-roster-update-2027",
+          "status": "needs-individual-performance-and-rights-review"
+        },
+        {
+          "candidateId": "mls-opta:315209933",
+          "personKey": "exp:tm:1254833",
+          "name": "Sebastián Ramírez",
+          "position": "DEF",
+          "flags": [
+            "position-disagreement"
+          ],
+          "ownershipState": "reported-loan-in",
+          "source": "https://www.whitecapsfc.com/news/vwfc-roster-update-2027",
+          "status": "needs-individual-performance-and-rights-review"
+        },
+        {
+          "candidateId": "mls-opta:315198933",
+          "personKey": "exp:mls-opta:315198933",
+          "name": "Johnny Selemani",
+          "position": "FWD",
+          "flags": [
+            "mls-unclassified-roster-slot",
+            "no-confirmed-senior-appearance",
+            "official-only-no-current-espn-corroboration"
+          ],
+          "ownershipState": "official-registration-only",
+          "source": "https://www.whitecapsfc.com/news/vwfc-roster-update-2027",
+          "status": "needs-individual-performance-and-rights-review"
+        },
+        {
+          "candidateId": "mls-opta:315196774",
+          "personKey": "exp:tm:741044",
+          "name": "Belal Halbouni",
+          "position": "DEF",
+          "flags": [
+            "no-confirmed-senior-appearance"
+          ],
+          "ownershipState": "registration-corroborated-rights-unverified",
+          "source": "https://www.whitecapsfc.com/news/vwfc-roster-update-2027",
+          "status": "needs-individual-performance-and-rights-review"
+        },
+        {
+          "candidateId": "mls-opta:556959",
+          "personKey": "exp:tm:1067266",
+          "name": "Liam MacKenzie",
+          "position": "MID",
+          "flags": [
+            "mls-official-loan-review",
+            "mls-unclassified-roster-slot",
+            "no-confirmed-senior-appearance",
+            "no-current-cohort-observation",
+            "not-current-canonical-observation",
+            "official-only-no-current-espn-corroboration",
+            "reported-loan-out"
+          ],
+          "ownershipState": "reported-loan-out",
+          "source": "https://www.whitecapsfc.com/news/vwfc-roster-update-2027",
+          "status": "needs-individual-performance-and-rights-review"
+        }
+      ]
+    }
+  },
+  "rows": [
+    {
+      "personKey": "exp:tm:1115454",
+      "leagueId": "mls",
+      "club": "Charlotte FC",
+      "position": "GK",
+      "age": 26,
+      "overall": 62,
+      "candidateId": "mls-opta:613951",
+      "name": "Isaac Walker",
+      "birthDate": "2000-07-03",
+      "tmId": "1115454",
+      "proposedPotential": 65,
+      "proposedValue": {
+        "eur": 225000,
+        "lowEur": 150000,
+        "highEur": 500000,
+        "confidence": "model-only-review-required",
+        "asOf": "2026-12-30",
+        "datedAnchorWeight": 0,
+        "datedValueAgeMonths": 36.4,
+        "baselineModelMedianEur": 425000,
+        "modelMedianEur": 225000,
+        "marketFactor": 0.69,
+        "comparatorCount": 45,
+        "comparatorKeys": [
+          "sportinggijon:egoitzarana",
+          "burgos:marcmonedero",
+          "cadiz:rubendominguez",
+          "laspalmas:adrisuarez",
+          "norwichcity:calebansen"
+        ],
+        "observedCurrentQuote": false,
+        "localMarketCalibration": 0.564,
+        "localCalibrationPeers": 55,
+        "localCalibrationKeys": [
+          "exp:tm:1223311",
+          "exp:tm:1376943",
+          "exp:tm:750807",
+          "exp:tm:998664",
+          "exp:tm:465105"
+        ]
+      },
+      "datedValue": {
+        "date": "2023-12-18",
+        "eur": 25000
+      },
+      "status": "proposed-rating-not-applied",
+      "rightsReview": null,
+      "retentionSource": "https://www.charlottefootballclub.com/news/charlotte-fc-announces-end-of-2026-season-roster-decisions",
+      "identitySource": "https://www.mlssoccer.com/players/isaac-walker/",
+      "priorFlags": [
+        "no-confirmed-senior-appearance"
+      ],
+      "priorOwnershipState": "registration-corroborated-rights-unverified",
+      "rosterCategory": "Supplemental Slots 21-24",
+      "performance": {
+        "competition": "MLS NEXT Pro",
+        "playedFor": "Crown Legacy FC",
+        "season": "2026",
+        "appearances": 5,
+        "minutes": 450,
+        "source": "https://theanalyst.com/players/13211/isaac-walker/stats",
+        "note": "Experienced reserve, not first-team regular"
+      },
+      "overallConfidence": "editorial-review-required",
+      "historicalWageReference": {
+        "candidateId": "mls-opta:613951",
+        "reportedName": "Isaac Walker",
+        "reportedClub": "Charlotte FC",
+        "reportedPosition": "Goalkeeper",
+        "baseAnnualUsd": 113400,
+        "guaranteedAnnualUsd": 123474,
+        "source": "https://www.mlsplayers.org/salary-guide",
+        "asOf": "2026-10-09",
+        "currentWage": false,
+        "capCharge": false
+      },
+      "contractExpiry": null,
+      "recruit": false
+    },
+    {
+      "personKey": "exp:tm:688739",
+      "leagueId": "mls",
+      "club": "Columbus Crew",
+      "position": "GK",
+      "age": 25,
+      "overall": 64,
+      "candidateId": "mls-opta:315200547",
+      "name": "Luke Pruter",
+      "birthDate": "2001-09-03",
+      "tmId": "688739",
+      "proposedPotential": 67,
+      "proposedValue": {
+        "eur": 40000,
+        "lowEur": 25000,
+        "highEur": 450000,
+        "confidence": "price-model-conflict-review-required",
+        "asOf": "2026-12-30",
+        "datedAnchorWeight": 0.78,
+        "datedValueAgeMonths": 6.9,
+        "baselineModelMedianEur": 375000,
+        "modelMedianEur": 225000,
+        "marketFactor": 0.69,
+        "comparatorCount": 45,
+        "comparatorKeys": [
+          "albacete:marioramos",
+          "blackburnrovers:felixgoddard",
+          "burgos:brunoaleman",
+          "castellon:sergitorner",
+          "eldense:davidbernabeu"
+        ],
+        "observedCurrentQuote": false,
+        "localMarketCalibration": 0.582,
+        "localCalibrationPeers": 55,
+        "localCalibrationKeys": [
+          "exp:tm:1376943",
+          "exp:tm:750807",
+          "exp:tm:504143",
+          "exp:tm:802143",
+          "exp:tm:1223311"
+        ]
+      },
+      "datedValue": {
+        "date": "2026-06-02",
+        "eur": 25000
+      },
+      "status": "proposed-rating-not-applied",
+      "rightsReview": null,
+      "retentionSource": "https://www.columbuscrew.com/news/columbus-crew-announce-end-of-2026-roster-decisions",
+      "identitySource": "https://www.mlssoccer.com/players/luke-pruter/",
+      "priorFlags": [
+        "no-confirmed-senior-appearance"
+      ],
+      "priorOwnershipState": "registration-corroborated-rights-unverified",
+      "rosterCategory": "Supplemental Slots 21-24",
+      "performance": {
+        "competition": "MLS NEXT Pro",
+        "playedFor": "Columbus Crew 2",
+        "season": "2026",
+        "appearances": 24,
+        "minutes": 2072,
+        "source": "https://theanalyst.com/players/13135/luke-pruter/stats",
+        "note": "Regular reserve and previous USL appearances"
+      },
+      "overallConfidence": "editorial-review-required",
+      "historicalWageReference": {
+        "candidateId": "mls-opta:315200547",
+        "reportedName": "Luke Pruter",
+        "reportedClub": "Columbus Crew",
+        "reportedPosition": "Goalkeeper",
+        "baseAnnualUsd": 113400,
+        "guaranteedAnnualUsd": 113400,
+        "source": "https://www.mlsplayers.org/salary-guide",
+        "asOf": "2026-10-09",
+        "currentWage": false,
+        "capCharge": false
+      },
+      "contractExpiry": null,
+      "recruit": false
+    },
+    {
+      "personKey": "exp:tm:1018733",
+      "leagueId": "mls",
+      "club": "Houston Dynamo FC",
+      "position": "GK",
+      "age": 22,
+      "overall": 63,
+      "candidateId": "mls-opta:483018",
+      "name": "Logan Erb",
+      "birthDate": "2004-01-07",
+      "tmId": "1018733",
+      "proposedPotential": 69,
+      "proposedValue": {
+        "eur": 250000,
+        "lowEur": 175000,
+        "highEur": 500000,
+        "confidence": "model-only-review-required",
+        "asOf": "2026-12-30",
+        "datedAnchorWeight": 0,
+        "datedValueAgeMonths": null,
+        "baselineModelMedianEur": 425000,
+        "modelMedianEur": 250000,
+        "marketFactor": 0.69,
+        "comparatorCount": 45,
+        "comparatorKeys": [
+          "albacete:marioramos",
+          "blackburnrovers:felixgoddard",
+          "burgos:brunoaleman",
+          "castellon:sergitorner",
+          "eldense:davidbernabeu"
+        ],
+        "observedCurrentQuote": false,
+        "localMarketCalibration": 0.592,
+        "localCalibrationPeers": 55,
+        "localCalibrationKeys": [
+          "exp:tm:1223311",
+          "exp:tm:1006612",
+          "exp:tm:998664",
+          "exp:tm:1376943",
+          "exp:tm:750807"
+        ]
+      },
+      "datedValue": null,
+      "status": "proposed-rating-not-applied",
+      "rightsReview": null,
+      "retentionSource": "https://www.houstondynamofc.com/news/houston-dynamo-fc-announce-roster-decisions-following-the-2026-season",
+      "identitySource": "https://www.mlssoccer.com/players/logan-erb/",
+      "priorFlags": [
+        "no-confirmed-senior-appearance"
+      ],
+      "priorOwnershipState": "registration-corroborated-rights-unverified",
+      "rosterCategory": "Supplemental Slots 25-28",
+      "performance": {
+        "competition": "MLS NEXT Pro",
+        "playedFor": "Houston Dynamo 2",
+        "season": "2026",
+        "appearances": 12,
+        "minutes": 1080,
+        "source": "https://theanalyst.com/players/12834/logan-erb/career",
+        "note": "Reserve starts, first-team backup"
+      },
+      "overallConfidence": "editorial-review-required",
+      "historicalWageReference": {
+        "candidateId": "mls-opta:483018",
+        "reportedName": "Logan Erb",
+        "reportedClub": "Houston Dynamo",
+        "reportedPosition": "Goalkeeper",
+        "baseAnnualUsd": 88025,
+        "guaranteedAnnualUsd": 100980,
+        "source": "https://www.mlsplayers.org/salary-guide",
+        "asOf": "2026-10-09",
+        "currentWage": false,
+        "capCharge": false
+      },
+      "contractExpiry": null,
+      "recruit": false
+    },
+    {
+      "personKey": "exp:tm:989980",
+      "leagueId": "mls",
+      "club": "Nashville SC",
+      "position": "GK",
+      "age": 23,
+      "overall": 63,
+      "candidateId": "mls-opta:495730",
+      "name": "Xavier Valdez",
+      "birthDate": "2003-11-23",
+      "tmId": "989980",
+      "proposedPotential": 68,
+      "proposedValue": {
+        "eur": 100000,
+        "lowEur": 60000,
+        "highEur": 500000,
+        "confidence": "price-model-conflict-review-required",
+        "asOf": "2026-12-30",
+        "datedAnchorWeight": 0.78,
+        "datedValueAgeMonths": 6.9,
+        "baselineModelMedianEur": 425000,
+        "modelMedianEur": 250000,
+        "marketFactor": 0.69,
+        "comparatorCount": 45,
+        "comparatorKeys": [
+          "albacete:marioramos",
+          "blackburnrovers:felixgoddard",
+          "burgos:brunoaleman",
+          "castellon:sergitorner",
+          "eldense:davidbernabeu"
+        ],
+        "observedCurrentQuote": false,
+        "localMarketCalibration": 0.592,
+        "localCalibrationPeers": 55,
+        "localCalibrationKeys": [
+          "exp:tm:1223311",
+          "exp:tm:1376943",
+          "exp:tm:750807",
+          "exp:tm:1006612",
+          "exp:tm:998664"
+        ]
+      },
+      "datedValue": {
+        "date": "2026-06-02",
+        "eur": 75000
+      },
+      "status": "proposed-rating-not-applied",
+      "rightsReview": null,
+      "retentionSource": "https://www.nashvillesc.com/news/nashville-soccer-club-announces-2027-roster-decisions",
+      "identitySource": "https://www.mlssoccer.com/players/xavier-valdez/",
+      "priorFlags": [
+        "no-confirmed-senior-appearance"
+      ],
+      "priorOwnershipState": "registration-corroborated-rights-unverified",
+      "rosterCategory": "Supplemental Slots 29-30",
+      "performance": {
+        "competition": "MLS NEXT Pro",
+        "playedFor": "Huntsville City FC",
+        "season": "2026",
+        "appearances": 7,
+        "minutes": 630,
+        "source": "https://theanalyst.com/players/10202/xavier-valdez/career",
+        "note": "Reserve and prior developmental experience"
+      },
+      "overallConfidence": "editorial-review-required",
+      "historicalWageReference": {
+        "candidateId": "mls-opta:495730",
+        "reportedName": "Xavier Valdez",
+        "reportedClub": "Nashville SC",
+        "reportedPosition": "Goalkeeper",
+        "baseAnnualUsd": 88025,
+        "guaranteedAnnualUsd": 98025,
+        "source": "https://www.mlsplayers.org/salary-guide",
+        "asOf": "2026-10-09",
+        "currentWage": false,
+        "capCharge": false
+      },
+      "contractExpiry": null,
+      "recruit": false
+    },
+    {
+      "personKey": "exp:tm:1360939",
+      "leagueId": "mls",
+      "club": "New England Revolution",
+      "position": "GK",
+      "age": 22,
+      "overall": 65,
+      "candidateId": "mls-opta:315200210",
+      "name": "Donovan Parisian",
+      "birthDate": "2004-09-27",
+      "tmId": "1360939",
+      "proposedPotential": 70,
+      "proposedValue": {
+        "eur": 325000,
+        "lowEur": 250000,
+        "highEur": 600000,
+        "confidence": "model-only-review-required",
+        "asOf": "2026-12-30",
+        "datedAnchorWeight": 0,
+        "datedValueAgeMonths": null,
+        "baselineModelMedianEur": 425000,
+        "modelMedianEur": 325000,
+        "marketFactor": 0.69,
+        "comparatorCount": 45,
+        "comparatorKeys": [
+          "albacete:marioramos",
+          "blackburnrovers:felixgoddard",
+          "burgos:brunoaleman",
+          "castellon:sergitorner",
+          "eldense:davidbernabeu"
+        ],
+        "observedCurrentQuote": false,
+        "localMarketCalibration": 0.77,
+        "localCalibrationPeers": 55,
+        "localCalibrationKeys": [
+          "exp:tm:1376943",
+          "exp:tm:750807",
+          "exp:tm:1223311",
+          "exp:tm:1006612",
+          "exp:tm:504143"
+        ]
+      },
+      "datedValue": null,
+      "status": "proposed-rating-not-applied",
+      "rightsReview": null,
+      "retentionSource": "https://www.revolutionsoccer.net/news/revolution-announce-year-end-roster-decisions-dec-21-2026",
+      "identitySource": "https://www.mlssoccer.com/players/donovan-parisian/",
+      "priorFlags": [
+        "no-confirmed-senior-appearance"
+      ],
+      "priorOwnershipState": "registration-corroborated-rights-unverified",
+      "rosterCategory": "Supplemental Slots 25-28",
+      "performance": {
+        "competition": "US Open Cup",
+        "playedFor": "New England Revolution",
+        "season": "2026",
+        "appearances": 2,
+        "minutes": 210,
+        "source": "https://theanalyst.com/players/12673/donovan-parisian/career",
+        "note": "Two senior cup games and 13 reserve starts per club profile"
+      },
+      "overallConfidence": "editorial-review-required",
+      "historicalWageReference": {
+        "candidateId": "mls-opta:315200210",
+        "reportedName": "Donovan Parisian",
+        "reportedClub": "New England Revolution",
+        "reportedPosition": "Goalkeeper",
+        "baseAnnualUsd": 88025,
+        "guaranteedAnnualUsd": 88025,
+        "source": "https://www.mlsplayers.org/salary-guide",
+        "asOf": "2026-10-09",
+        "currentWage": false,
+        "capCharge": false
+      },
+      "contractExpiry": null,
+      "recruit": false
+    },
+    {
+      "personKey": "exp:tm:497142",
+      "leagueId": "mls",
+      "club": "Philadelphia Union",
+      "position": "GK",
+      "age": 27,
+      "overall": 65,
+      "candidateId": "mls-opta:250963",
+      "name": "George Marks",
+      "birthDate": "1999-11-10",
+      "tmId": "497142",
+      "proposedPotential": 67,
+      "proposedValue": {
+        "eur": 125000,
+        "lowEur": 80000,
+        "highEur": 400000,
+        "confidence": "dated-anchor-estimate",
+        "asOf": "2026-12-30",
+        "datedAnchorWeight": 0.78,
+        "datedValueAgeMonths": 6.9,
+        "baselineModelMedianEur": 300000,
+        "modelMedianEur": 175000,
+        "marketFactor": 0.69,
+        "comparatorCount": 45,
+        "comparatorKeys": [
+          "cdsabadell:marcvidal",
+          "lemansfc:ewanhatfout",
+          "valenciacf:cristianrivero",
+          "vfbstuttgart:stefandrljaca",
+          "1fckoln:matthiaskobbing"
+        ],
+        "observedCurrentQuote": false,
+        "localMarketCalibration": 0.592,
+        "localCalibrationPeers": 55,
+        "localCalibrationKeys": [
+          "exp:tm:1376943",
+          "exp:tm:750807",
+          "exp:tm:465105",
+          "exp:tm:504143",
+          "exp:tm:802143"
+        ]
+      },
+      "datedValue": {
+        "date": "2026-06-02",
+        "eur": 100000
+      },
+      "status": "proposed-rating-not-applied",
+      "rightsReview": null,
+      "retentionSource": "https://www.philadelphiaunion.com/news/philadelphia-union-announce-2027-roster-decisions",
+      "identitySource": "https://www.mlssoccer.com/players/george-marks/",
+      "priorFlags": [
+        "no-confirmed-senior-appearance"
+      ],
+      "priorOwnershipState": "registration-corroborated-rights-unverified",
+      "rosterCategory": "Senior",
+      "performance": {
+        "competition": "MLS NEXT Pro",
+        "playedFor": "Philadelphia Union II",
+        "season": "2026",
+        "appearances": 7,
+        "minutes": 630,
+        "source": "https://www.fotmob.com/en-GB/leagues/10282/stats/season/1000000329/players/mins_played/team/722264/philadelphia-union-ii",
+        "note": "Older reserve goalkeeper with first-team experience"
+      },
+      "overallConfidence": "editorial-review-required",
+      "historicalWageReference": {
+        "candidateId": "mls-opta:250963",
+        "reportedName": "George Marks",
+        "reportedClub": "Philadelphia Union",
+        "reportedPosition": "Goalkeeper",
+        "baseAnnualUsd": 125000,
+        "guaranteedAnnualUsd": 140938,
+        "source": "https://www.mlsplayers.org/salary-guide",
+        "asOf": "2026-10-09",
+        "currentWage": false,
+        "capCharge": false
+      },
+      "contractExpiry": null,
+      "recruit": false
+    },
+    {
+      "personKey": "exp:tm:1368116",
+      "leagueId": "mls",
+      "club": "Real Salt Lake",
+      "position": "GK",
+      "age": 21,
+      "overall": 64,
+      "candidateId": "mls-opta:315194077",
+      "name": "Max Kerkvliet",
+      "birthDate": "2005-10-01",
+      "tmId": "1368116",
+      "proposedPotential": 71,
+      "proposedValue": {
+        "eur": 250000,
+        "lowEur": 175000,
+        "highEur": 500000,
+        "confidence": "model-only-review-required",
+        "asOf": "2026-12-30",
+        "datedAnchorWeight": 0,
+        "datedValueAgeMonths": null,
+        "baselineModelMedianEur": 425000,
+        "modelMedianEur": 250000,
+        "marketFactor": 0.69,
+        "comparatorCount": 45,
+        "comparatorKeys": [
+          "albacete:marioramos",
+          "blackburnrovers:felixgoddard",
+          "burgos:brunoaleman",
+          "castellon:sergitorner",
+          "eldense:davidbernabeu"
+        ],
+        "observedCurrentQuote": false,
+        "localMarketCalibration": 0.598,
+        "localCalibrationPeers": 55,
+        "localCalibrationKeys": [
+          "exp:tm:1006612",
+          "exp:tm:1223311",
+          "exp:tm:978562",
+          "exp:tm:998664",
+          "exp:tm:1377910"
+        ]
+      },
+      "datedValue": null,
+      "status": "proposed-rating-not-applied",
+      "rightsReview": null,
+      "retentionSource": "https://www.rsl.com/news/real-salt-lake-announces-2027-roster-decisions?lt_utm_source=lt_admin_share_link",
+      "identitySource": "https://www.mlssoccer.com/players/max-kerkvliet/",
+      "priorFlags": [
+        "no-confirmed-senior-appearance"
+      ],
+      "priorOwnershipState": "registration-corroborated-rights-unverified",
+      "rosterCategory": "Supplemental Slots 25-28",
+      "performance": {
+        "competition": "MLS NEXT Pro",
+        "playedFor": "Real Monarchs",
+        "season": "2026",
+        "appearances": 20,
+        "minutes": 1726,
+        "source": "https://theanalyst.com/players/12627/max-kerkvliet/career",
+        "note": "Regular younger reserve"
+      },
+      "overallConfidence": "editorial-review-required",
+      "historicalWageReference": {
+        "candidateId": "mls-opta:315194077",
+        "reportedName": "Max Kerkvliet",
+        "reportedClub": "Real Salt Lake",
+        "reportedPosition": "Goalkeeper",
+        "baseAnnualUsd": 88025,
+        "guaranteedAnnualUsd": 88025,
+        "source": "https://www.mlsplayers.org/salary-guide",
+        "asOf": "2026-10-09",
+        "currentWage": false,
+        "capCharge": false
+      },
+      "contractExpiry": null,
+      "recruit": false
+    },
+    {
+      "personKey": "exp:tm:1002283",
+      "leagueId": "mls",
+      "club": "Seattle Sounders FC",
+      "position": "GK",
+      "age": 22,
+      "overall": 64,
+      "candidateId": "mls-opta:495812",
+      "name": "Max Anchor",
+      "birthDate": "2004-07-21",
+      "tmId": "1002283",
+      "proposedPotential": 70,
+      "proposedValue": {
+        "eur": 175000,
+        "lowEur": 125000,
+        "highEur": 475000,
+        "confidence": "dated-anchor-estimate",
+        "asOf": "2026-12-30",
+        "datedAnchorWeight": 0.78,
+        "datedValueAgeMonths": 6.9,
+        "baselineModelMedianEur": 425000,
+        "modelMedianEur": 275000,
+        "marketFactor": 0.69,
+        "comparatorCount": 45,
+        "comparatorKeys": [
+          "albacete:marioramos",
+          "blackburnrovers:felixgoddard",
+          "burgos:brunoaleman",
+          "castellon:sergitorner",
+          "eldense:davidbernabeu"
+        ],
+        "observedCurrentQuote": false,
+        "localMarketCalibration": 0.641,
+        "localCalibrationPeers": 55,
+        "localCalibrationKeys": [
+          "exp:tm:1223311",
+          "exp:tm:1006612",
+          "exp:tm:1376943",
+          "exp:tm:750807",
+          "exp:tm:504143"
+        ]
+      },
+      "datedValue": {
+        "date": "2026-06-02",
+        "eur": 150000
+      },
+      "status": "proposed-rating-not-applied",
+      "rightsReview": null,
+      "retentionSource": "https://www.soundersfc.com/news/sounders-fc-announces-roster-decisions-to-conclude-2026-season",
+      "identitySource": "https://www.mlssoccer.com/players/max-anchor/",
+      "priorFlags": [
+        "no-confirmed-senior-appearance"
+      ],
+      "priorOwnershipState": "registration-corroborated-rights-unverified",
+      "rosterCategory": "Supplemental Slots 29-30",
+      "performance": {
+        "competition": "MLS NEXT Pro",
+        "playedFor": "Tacoma Defiance",
+        "season": "2026",
+        "appearances": 20,
+        "minutes": 1830,
+        "source": "https://theanalyst.com/players/11287/max-anchor/career",
+        "note": "Regular reserve and past CPL exposure"
+      },
+      "overallConfidence": "editorial-review-required",
+      "historicalWageReference": {
+        "candidateId": "mls-opta:495812",
+        "reportedName": "Max Anchor",
+        "reportedClub": "Seattle Sounders FC",
+        "reportedPosition": "Goalkeeper",
+        "baseAnnualUsd": 113400,
+        "guaranteedAnnualUsd": 113400,
+        "source": "https://www.mlsplayers.org/salary-guide",
+        "asOf": "2026-10-09",
+        "currentWage": false,
+        "capCharge": false
+      },
+      "contractExpiry": null,
+      "recruit": false
+    },
+    {
+      "personKey": "exp:tm:1001937",
+      "leagueId": "mls",
+      "club": "Toronto FC",
+      "position": "GK",
+      "age": 22,
+      "overall": 63,
+      "candidateId": "mls-opta:564721",
+      "name": "Adisa De Rosario",
+      "birthDate": "2004-10-27",
+      "tmId": "1001937",
+      "proposedPotential": 69,
+      "proposedValue": {
+        "eur": 250000,
+        "lowEur": 175000,
+        "highEur": 500000,
+        "confidence": "model-only-review-required",
+        "asOf": "2026-12-30",
+        "datedAnchorWeight": 0,
+        "datedValueAgeMonths": null,
+        "baselineModelMedianEur": 425000,
+        "modelMedianEur": 250000,
+        "marketFactor": 0.69,
+        "comparatorCount": 45,
+        "comparatorKeys": [
+          "albacete:marioramos",
+          "blackburnrovers:felixgoddard",
+          "burgos:brunoaleman",
+          "castellon:sergitorner",
+          "eldense:davidbernabeu"
+        ],
+        "observedCurrentQuote": false,
+        "localMarketCalibration": 0.592,
+        "localCalibrationPeers": 55,
+        "localCalibrationKeys": [
+          "exp:tm:1223311",
+          "exp:tm:1006612",
+          "exp:tm:998664",
+          "exp:tm:1376943",
+          "exp:tm:750807"
+        ]
+      },
+      "datedValue": null,
+      "status": "proposed-rating-not-applied",
+      "rightsReview": null,
+      "retentionSource": "https://www.torontofc.ca/news/toronto-fc-announce-roster-decisions-ahead-of-2027",
+      "identitySource": "https://www.mlssoccer.com/players/adisa-de-rosario/",
+      "priorFlags": [
+        "no-confirmed-senior-appearance"
+      ],
+      "priorOwnershipState": "registration-corroborated-rights-unverified",
+      "rosterCategory": "Supplemental Slots 25-28",
+      "performance": {
+        "competition": "MLS NEXT Pro",
+        "playedFor": "Toronto FC II",
+        "season": "2026",
+        "appearances": 13,
+        "minutes": 1170,
+        "source": "https://www.fotmob.com/en-GB/leagues/10282/stats/season/1000000329/players/mins_played/team/614319/toronto-fc-ii",
+        "note": "Reserve regular and past CPL appearances"
+      },
+      "overallConfidence": "editorial-review-required",
+      "historicalWageReference": {
+        "candidateId": "mls-opta:564721",
+        "reportedName": "Adisa De Rosario",
+        "reportedClub": "Toronto FC",
+        "reportedPosition": "Goalkeeper",
+        "baseAnnualUsd": 88025,
+        "guaranteedAnnualUsd": 104638,
+        "source": "https://www.mlsplayers.org/salary-guide",
+        "asOf": "2026-10-09",
+        "currentWage": false,
+        "capCharge": false
+      },
+      "contractExpiry": null,
+      "recruit": false
+    },
+    {
+      "personKey": "exp:tm:384129",
+      "leagueId": "mls",
+      "club": "Vancouver Whitecaps",
+      "position": "GK",
+      "age": 31,
+      "overall": 65,
+      "candidateId": "mls-opta:213875",
+      "name": "Adrián Zendejas",
+      "birthDate": "1995-08-30",
+      "tmId": "384129",
+      "proposedPotential": 65,
+      "proposedValue": {
+        "eur": 125000,
+        "lowEur": 40000,
+        "highEur": 175000,
+        "confidence": "dated-anchor-estimate",
+        "asOf": "2026-12-30",
+        "datedAnchorWeight": 0.78,
+        "datedValueAgeMonths": 6.9,
+        "baselineModelMedianEur": 150000,
+        "modelMedianEur": 90000,
+        "marketFactor": 0.69,
+        "comparatorCount": 45,
+        "comparatorKeys": [
+          "everton:tomking",
+          "hullcity:dillonphillips",
+          "1fckoln:matthiaskobbing",
+          "genoacfc:danielesommariva",
+          "crystalpalace:remimatthews"
+        ],
+        "observedCurrentQuote": false,
+        "localMarketCalibration": 0.623,
+        "localCalibrationPeers": 55,
+        "localCalibrationKeys": [
+          "exp:tm:236792",
+          "exp:tm:351477",
+          "exp:tm:353479",
+          "exp:tm:375564",
+          "exp:tm:398015"
+        ]
+      },
+      "datedValue": {
+        "date": "2026-06-02",
+        "eur": 150000
+      },
+      "status": "proposed-rating-not-applied",
+      "rightsReview": null,
+      "retentionSource": "https://www.whitecapsfc.com/news/vwfc-roster-update-2027",
+      "identitySource": "https://www.mlssoccer.com/players/adrian-zendejas/",
+      "priorFlags": [
+        "no-confirmed-senior-appearance"
+      ],
+      "priorOwnershipState": "registration-corroborated-rights-unverified",
+      "rosterCategory": "Supplemental Slots 21-24",
+      "performance": {
+        "competition": "MLS NEXT Pro",
+        "playedFor": "Whitecaps FC 2",
+        "season": "2026",
+        "appearances": 3,
+        "minutes": 270,
+        "source": "https://theanalyst.com/players/13106/adrian-zendejas/career",
+        "note": "Experienced depth keeper, small recent sample"
+      },
+      "overallConfidence": "editorial-review-required",
+      "historicalWageReference": {
+        "candidateId": "mls-opta:213875",
+        "reportedName": "Adrián Zendejas",
+        "reportedClub": "Vancouver Whitecaps",
+        "reportedPosition": "Goalkeeper",
+        "baseAnnualUsd": 113400,
+        "guaranteedAnnualUsd": 113400,
+        "source": "https://www.mlsplayers.org/salary-guide",
+        "asOf": "2026-10-09",
+        "currentWage": false,
+        "capCharge": false
+      },
+      "contractExpiry": null,
+      "recruit": false
+    },
+    {
+      "personKey": "exp:tm:354667",
+      "leagueId": "mls",
+      "club": "Columbus Crew",
+      "position": "GK",
+      "age": 30,
+      "overall": 67,
+      "candidateId": "mls-opta:214552",
+      "name": "Nicholas Hagen",
+      "birthDate": "1996-08-02",
+      "tmId": "354667",
+      "proposedPotential": 67,
+      "proposedValue": {
+        "eur": 200000,
+        "lowEur": 125000,
+        "highEur": 500000,
+        "confidence": "dated-anchor-estimate",
+        "asOf": "2026-12-30",
+        "datedAnchorWeight": 0.78,
+        "datedValueAgeMonths": 6.9,
+        "baselineModelMedianEur": 350000,
+        "modelMedianEur": 225000,
+        "marketFactor": 0.69,
+        "comparatorCount": 45,
+        "comparatorKeys": [
+          "vfbstuttgart:mariusfunk",
+          "olympiquemarseille:theovermot",
+          "uslecce:marcobleve",
+          "cagliaricalcio:borisradunovic",
+          "sscnapoli:nikitacontini"
+        ],
+        "observedCurrentQuote": false,
+        "localMarketCalibration": 0.623,
+        "localCalibrationPeers": 55,
+        "localCalibrationKeys": [
+          "exp:tm:375564",
+          "exp:tm:236792",
+          "exp:tm:351477",
+          "exp:tm:353479",
+          "exp:tm:398015"
+        ]
+      },
+      "datedValue": {
+        "date": "2026-06-02",
+        "eur": 200000
+      },
+      "status": "proposed-rating-not-applied",
+      "rightsReview": null,
+      "retentionSource": "https://www.columbuscrew.com/news/columbus-crew-announce-end-of-2026-roster-decisions",
+      "identitySource": "https://www.mlssoccer.com/players/nicholas-hagen/",
+      "priorFlags": [
+        "no-confirmed-senior-appearance"
+      ],
+      "priorOwnershipState": "registration-corroborated-rights-unverified",
+      "rosterCategory": "Supplemental Slots 21-24",
+      "performance": {
+        "competition": "MLS",
+        "playedFor": "Columbus Crew",
+        "season": "2025",
+        "appearances": 3,
+        "minutes": 270,
+        "source": "https://images.mlssoccer.com/image/upload/v1774539302/assets/clb/2026%20Media%20Resources/F_2026_Media_Guide_-_Columbus_Crew-compressed_1_cke2yp.pdf#page=45",
+        "note": "Historical senior evidence, not current playing time"
+      },
+      "overallConfidence": "editorial-review-required",
+      "historicalWageReference": {
+        "candidateId": "mls-opta:214552",
+        "reportedName": "Nicholas Hagen",
+        "reportedClub": "Columbus Crew",
+        "reportedPosition": "Goalkeeper",
+        "baseAnnualUsd": 165000,
+        "guaranteedAnnualUsd": 183600,
+        "source": "https://www.mlsplayers.org/salary-guide",
+        "asOf": "2026-10-09",
+        "currentWage": false,
+        "capCharge": false
+      },
+      "contractExpiry": null,
+      "recruit": false
+    },
+    {
+      "personKey": "exp:tm:99617",
+      "leagueId": "mls",
+      "club": "Seattle Sounders FC",
+      "position": "GK",
+      "age": 40,
+      "overall": 70,
+      "candidateId": "mls-opta:60238",
+      "name": "Stefan Frei",
+      "birthDate": "1986-04-20",
+      "tmId": "99617",
+      "proposedPotential": 70,
+      "proposedValue": {
+        "eur": 125000,
+        "lowEur": 80000,
+        "highEur": 1200000,
+        "confidence": "dated-anchor-estimate",
+        "asOf": "2026-12-30",
+        "datedAnchorWeight": 0.78,
+        "datedValueAgeMonths": 6.9,
+        "baselineModelMedianEur": 425000,
+        "modelMedianEur": 300000,
+        "marketFactor": 0.69,
+        "comparatorCount": 45,
+        "comparatorKeys": [
+          "almeria:andresfernandez",
+          "wolverhamptonwanderers:johnruddy",
+          "udinesecalcio:danielepadelli",
+          "middlesbrough:jonmclaughlin",
+          "southampton:jamiejones"
+        ],
+        "observedCurrentQuote": false,
+        "localMarketCalibration": 0.702,
+        "localCalibrationPeers": 55,
+        "localCalibrationKeys": [
+          "exp:tm:75462",
+          "exp:tm:77163",
+          "exp:tm:126630",
+          "exp:tm:300600",
+          "exp:tm:103916"
+        ]
+      },
+      "datedValue": {
+        "date": "2026-06-02",
+        "eur": 100000
+      },
+      "status": "proposed-rating-not-applied",
+      "rightsReview": null,
+      "retentionSource": "https://www.soundersfc.com/news/sounders-fc-announces-roster-decisions-to-conclude-2026-season",
+      "identitySource": "https://www.mlssoccer.com/players/stefan-frei/",
+      "priorFlags": [
+        "no-confirmed-senior-appearance"
+      ],
+      "priorOwnershipState": "registration-corroborated-rights-unverified",
+      "rosterCategory": "Senior",
+      "performance": {
+        "competition": "MLS",
+        "playedFor": "Seattle Sounders FC",
+        "season": "2024",
+        "appearances": 29,
+        "minutes": null,
+        "source": "https://www.mlssoccer.com/players/stefan-frei/",
+        "note": "Veteran former starter with age decline and uncertain current game exposure"
+      },
+      "overallConfidence": "editorial-review-required",
+      "historicalWageReference": {
+        "candidateId": "mls-opta:60238",
+        "reportedName": "Stefan Frei",
+        "reportedClub": "Seattle Sounders FC",
+        "reportedPosition": "Goalkeeper",
+        "baseAnnualUsd": 365000,
+        "guaranteedAnnualUsd": 390750,
+        "source": "https://www.mlsplayers.org/salary-guide",
+        "asOf": "2026-10-09",
+        "currentWage": false,
+        "capCharge": false
+      },
+      "contractExpiry": null,
+      "recruit": false
+    },
+    {
+      "personKey": "exp:tm:617576",
+      "leagueId": "mls",
+      "club": "Portland Timbers",
+      "position": "GK",
+      "age": 24,
+      "overall": 66,
+      "candidateId": "mls-opta:436988",
+      "name": "Hunter Sulte",
+      "birthDate": "2002-04-25",
+      "tmId": "617576",
+      "proposedPotential": 71,
+      "proposedValue": {
+        "eur": 175000,
+        "lowEur": 125000,
+        "highEur": 600000,
+        "confidence": "dated-anchor-estimate",
+        "asOf": "2026-12-30",
+        "datedAnchorWeight": 0.78,
+        "datedValueAgeMonths": 6.9,
+        "baselineModelMedianEur": 450000,
+        "modelMedianEur": 350000,
+        "marketFactor": 0.69,
+        "comparatorCount": 45,
+        "comparatorKeys": [
+          "realsociedadii:aitorfraga",
+          "tenerife:oiergastesi",
+          "almeria:jesuslopez",
+          "cardiffcity:matthewturner",
+          "charltonathletic:tiernanbrooks"
+        ],
+        "observedCurrentQuote": false,
+        "localMarketCalibration": 0.77,
+        "localCalibrationPeers": 55,
+        "localCalibrationKeys": [
+          "exp:tm:504143",
+          "exp:tm:1376943",
+          "exp:tm:661126",
+          "exp:tm:750807",
+          "exp:tm:802143"
+        ]
+      },
+      "datedValue": {
+        "date": "2026-06-02",
+        "eur": 150000
+      },
+      "status": "proposed-rating-not-applied",
+      "rightsReview": null,
+      "retentionSource": "https://www.timbers.com/news/timbers-announce-end-of-season-roster-status",
+      "identitySource": "https://www.mlssoccer.com/players/hunter-sulte/",
+      "priorFlags": [
+        "no-confirmed-senior-appearance"
+      ],
+      "priorOwnershipState": "registration-corroborated-rights-unverified",
+      "rosterCategory": "Supplemental Slots 21-24",
+      "performance": {
+        "competition": "USL Championship and cups",
+        "playedFor": "Indy Eleven",
+        "season": "2024-2025",
+        "appearances": 59,
+        "minutes": null,
+        "source": "https://www.timbers.com/players/hunter-sulte/",
+        "note": "Extensive senior loan evidence; contract with Portland through 2027-28"
+      },
+      "overallConfidence": "editorial-review-required",
+      "historicalWageReference": {
+        "candidateId": "mls-opta:436988",
+        "reportedName": "Hunter Sulte",
+        "reportedClub": "Portland Timbers",
+        "reportedPosition": "Goalkeeper",
+        "baseAnnualUsd": 135000,
+        "guaranteedAnnualUsd": 153250,
+        "source": "https://www.mlsplayers.org/salary-guide",
+        "asOf": "2026-10-09",
+        "currentWage": false,
+        "capCharge": false
+      },
+      "contractExpiry": null,
+      "recruit": false
+    },
+    {
+      "personKey": "exp:tm:644782",
+      "leagueId": "mls",
+      "club": "Inter Miami CF",
+      "position": "GK",
+      "age": 30,
+      "overall": 69,
+      "candidateId": "mls-opta:234311",
+      "name": "Luis Barraza",
+      "birthDate": "1996-11-08",
+      "tmId": "644782",
+      "proposedPotential": 69,
+      "proposedValue": {
+        "eur": 400000,
+        "lowEur": 250000,
+        "highEur": 1900000,
+        "confidence": "price-model-conflict-review-required",
+        "asOf": "2026-12-30",
+        "datedAnchorWeight": 0.78,
+        "datedValueAgeMonths": 6.9,
+        "baselineModelMedianEur": 1000000,
+        "modelMedianEur": 1000000,
+        "marketFactor": 0.69,
+        "comparatorCount": 45,
+        "comparatorKeys": [
+          "wrexham:callumburton",
+          "bristolcity:lewisthomas",
+          "millwall:joelcoleman",
+          "portsmouth:benkillip",
+          "fclorient:bingouroukamara"
+        ],
+        "observedCurrentQuote": false,
+        "localMarketCalibration": 0.978,
+        "localCalibrationPeers": 55,
+        "localCalibrationKeys": [
+          "exp:tm:375564",
+          "exp:tm:459842",
+          "exp:tm:236792",
+          "exp:tm:351477",
+          "exp:tm:201574"
+        ]
+      },
+      "datedValue": {
+        "date": "2026-06-02",
+        "eur": 300000
+      },
+      "status": "proposed-rating-not-applied",
+      "rightsReview": null,
+      "retentionSource": "https://www.intermiamicf.com/news/inter-miami-cf-announces-2026-roster-decisions",
+      "identitySource": "https://www.mlssoccer.com/players/luis-barraza/",
+      "priorFlags": [
+        "no-confirmed-senior-appearance"
+      ],
+      "priorOwnershipState": "registration-corroborated-rights-unverified",
+      "rosterCategory": "Supplemental Slots 21-24",
+      "performance": {
+        "competition": "MLS",
+        "playedFor": "D.C. United",
+        "season": "2025",
+        "appearances": 24,
+        "minutes": 2090,
+        "source": "https://fbref.com/en/squads/44117292/2025/DC-United-Stats",
+        "note": "Former MLS starter now third-choice Miami goalkeeper"
+      },
+      "overallConfidence": "editorial-review-required",
+      "historicalWageReference": {
+        "candidateId": "mls-opta:234311",
+        "reportedName": "Luis Barraza",
+        "reportedClub": "Inter Miami",
+        "reportedPosition": "Goalkeeper",
+        "baseAnnualUsd": 113400,
+        "guaranteedAnnualUsd": 120900,
+        "source": "https://www.mlsplayers.org/salary-guide",
+        "asOf": "2026-10-09",
+        "currentWage": false,
+        "capCharge": false
+      },
+      "contractExpiry": null,
+      "recruit": false
+    },
+    {
+      "personKey": "exp:espn:330021",
+      "leagueId": "mls",
+      "club": "Orlando City SC",
+      "position": "GK",
+      "age": 23,
+      "overall": 64,
+      "candidateId": "mls-opta:315200626",
+      "name": "Tristan Himes",
+      "birthDate": "2003-07-15",
+      "tmId": null,
+      "proposedPotential": 69,
+      "proposedValue": {
+        "eur": 250000,
+        "lowEur": 175000,
+        "highEur": 400000,
+        "confidence": "model-only-review-required",
+        "asOf": "2026-12-30",
+        "datedAnchorWeight": 0,
+        "datedValueAgeMonths": null,
+        "baselineModelMedianEur": 425000,
+        "modelMedianEur": 250000,
+        "marketFactor": 0.69,
+        "comparatorCount": 45,
+        "comparatorKeys": [
+          "albacete:marioramos",
+          "blackburnrovers:felixgoddard",
+          "burgos:brunoaleman",
+          "castellon:sergitorner",
+          "eldense:davidbernabeu"
+        ],
+        "observedCurrentQuote": false,
+        "localMarketCalibration": 0.592,
+        "localCalibrationPeers": 55,
+        "localCalibrationKeys": [
+          "exp:tm:1223311",
+          "exp:tm:1376943",
+          "exp:tm:750807",
+          "exp:tm:1006612",
+          "exp:tm:504143"
+        ]
+      },
+      "datedValue": null,
+      "status": "proposed-rating-not-applied",
+      "rightsReview": null,
+      "retentionSource": "https://www.orlandocitysc.com/news/orlando-city-sc-announces-end-of-season-roster-statuses",
+      "identitySource": "https://www.mlssoccer.com/players/tristan-himes/",
+      "priorFlags": [
+        "no-confirmed-senior-appearance"
+      ],
+      "priorOwnershipState": "registration-corroborated-rights-unverified",
+      "rosterCategory": "Supplemental Slots 21-24",
+      "performance": {
+        "competition": "MLS NEXT Pro",
+        "playedFor": "Orlando City B",
+        "season": "2026",
+        "appearances": 19,
+        "minutes": 1710,
+        "source": "https://www.fotmob.com/en-GB/leagues/10282/stats/season/1000000329/players/mins_played/team/722266/orlando-city-b",
+        "note": "Regular reserve"
+      },
+      "overallConfidence": "editorial-review-required",
+      "historicalWageReference": {
+        "candidateId": "mls-opta:315200626",
+        "reportedName": "Tristan Himes",
+        "reportedClub": "Orlando City SC",
+        "reportedPosition": "Goalkeeper",
+        "baseAnnualUsd": 113400,
+        "guaranteedAnnualUsd": 122547,
+        "source": "https://www.mlsplayers.org/salary-guide",
+        "asOf": "2026-10-09",
+        "currentWage": false,
+        "capCharge": false
+      },
+      "contractExpiry": null,
+      "recruit": false
+    },
+    {
+      "personKey": "exp:mls-opta:315200585",
+      "leagueId": "mls",
+      "club": "LAFC",
+      "position": "GK",
+      "age": 22,
+      "overall": 65,
+      "candidateId": "mls-opta:315200585",
+      "name": "Cabral Carter",
+      "birthDate": "2004-05-07",
+      "tmId": null,
+      "proposedPotential": 71,
+      "proposedValue": {
+        "eur": 325000,
+        "lowEur": 250000,
+        "highEur": 600000,
+        "confidence": "model-only-review-required",
+        "asOf": "2026-12-30",
+        "datedAnchorWeight": 0,
+        "datedValueAgeMonths": null,
+        "baselineModelMedianEur": 425000,
+        "modelMedianEur": 325000,
+        "marketFactor": 0.69,
+        "comparatorCount": 45,
+        "comparatorKeys": [
+          "albacete:marioramos",
+          "blackburnrovers:felixgoddard",
+          "burgos:brunoaleman",
+          "castellon:sergitorner",
+          "eldense:davidbernabeu"
+        ],
+        "observedCurrentQuote": false,
+        "localMarketCalibration": 0.77,
+        "localCalibrationPeers": 55,
+        "localCalibrationKeys": [
+          "exp:tm:1376943",
+          "exp:tm:750807",
+          "exp:tm:1223311",
+          "exp:tm:1006612",
+          "exp:tm:504143"
+        ]
+      },
+      "datedValue": null,
+      "status": "proposed-rating-not-applied",
+      "rightsReview": null,
+      "retentionSource": "https://www.lafc.com/news/lafc-announces-roster-moves-ahead-of-2027-mls-sprint-season",
+      "identitySource": "https://www.mlssoccer.com/players/cabral-carter/",
+      "priorFlags": [
+        "no-confirmed-senior-appearance",
+        "official-only-no-current-espn-corroboration"
+      ],
+      "priorOwnershipState": "official-registration-only",
+      "rosterCategory": "Supplemental Slots 25-28",
+      "performance": {
+        "competition": "MLS",
+        "playedFor": "LAFC",
+        "season": "2026",
+        "appearances": 3,
+        "minutes": 240,
+        "source": "https://www.lafc.com/players/cabral-carter-x9023/stats/",
+        "note": "Senior debut/backup plus reserve history; official first-team signing"
+      },
+      "overallConfidence": "editorial-review-required",
+      "historicalWageReference": {
+        "candidateId": "mls-opta:315200585",
+        "reportedName": "Cabral Carter",
+        "reportedClub": "LAFC",
+        "reportedPosition": "Goalkeeper",
+        "baseAnnualUsd": 88025,
+        "guaranteedAnnualUsd": 91775,
+        "source": "https://www.mlsplayers.org/salary-guide",
+        "asOf": "2026-10-09",
+        "currentWage": false,
+        "capCharge": false
+      },
+      "contractExpiry": null,
+      "recruit": false
+    },
+    {
+      "personKey": "exp:espn:192111",
+      "leagueId": "mls",
+      "club": "FC Cincinnati",
+      "position": "GK",
+      "age": 16,
+      "overall": 58,
+      "candidateId": "mls-opta:315206985",
+      "name": "Connor Dale",
+      "birthDate": "2010-06-29",
+      "tmId": null,
+      "proposedPotential": 67,
+      "proposedValue": {
+        "eur": 150000,
+        "lowEur": 100000,
+        "highEur": 275000,
+        "confidence": "model-only-review-required",
+        "asOf": "2026-12-30",
+        "datedAnchorWeight": 0,
+        "datedValueAgeMonths": null,
+        "baselineModelMedianEur": 250000,
+        "modelMedianEur": 150000,
+        "marketFactor": 0.69,
+        "comparatorCount": 45,
+        "comparatorKeys": [
+          "ceuta:ayoubeakabou",
+          "cordoba:alejandroarevalo",
+          "girona:jordidanso",
+          "laspalmas:jorgevalverde",
+          "wolverhamptonwanderers:joshgracey"
+        ],
+        "observedCurrentQuote": false,
+        "localMarketCalibration": 0.592,
+        "localCalibrationPeers": 55,
+        "localCalibrationKeys": [
+          "exp:tm:998664",
+          "exp:tm:1150821",
+          "exp:tm:1006612",
+          "exp:tm:1299718",
+          "exp:tm:1223311"
+        ]
+      },
+      "datedValue": null,
+      "status": "proposed-rating-not-applied",
+      "rightsReview": null,
+      "retentionSource": "https://www.fccincinnati.com/news/fc-cincinnati-announce-roster-decisions-ahead-of-the-2027-mls-sprint-season",
+      "identitySource": "https://www.mlssoccer.com/players/connor-dale/",
+      "priorFlags": [
+        "mls-unclassified-roster-slot",
+        "no-confirmed-senior-appearance"
+      ],
+      "priorOwnershipState": "registration-corroborated-rights-unverified",
+      "rosterCategory": null,
+      "performance": {
+        "competition": "MLS NEXT Pro",
+        "playedFor": "FC Cincinnati 2",
+        "season": "2026",
+        "appearances": 8,
+        "minutes": null,
+        "source": "https://fccincinnati.exposure.co/the-fc-cincinnati-academy-have-had-a-banner-year-in-2026-with-professional-debuts-and-proplayer-pathway-success-leading-the-way",
+        "note": "16-year-old first-team signee with eight developmental starts"
+      },
+      "overallConfidence": "editorial-review-required",
+      "historicalWageReference": {
+        "candidateId": "mls-opta:315206985",
+        "reportedName": "Connor Dale",
+        "reportedClub": "FC Cincinnati",
+        "reportedPosition": "Goalkeeper",
+        "baseAnnualUsd": 88025,
+        "guaranteedAnnualUsd": 115283,
+        "source": "https://www.mlsplayers.org/salary-guide",
+        "asOf": "2026-10-09",
+        "currentWage": false,
+        "capCharge": false
+      },
+      "contractExpiry": null,
+      "recruit": false
+    },
+    {
+      "personKey": "exp:tm:1246468",
+      "leagueId": "mls",
+      "club": "Minnesota United FC",
+      "position": "GK",
+      "age": 19,
+      "overall": 59,
+      "candidateId": "mls-opta:315197330",
+      "name": "Kayne Rizvanovich",
+      "birthDate": "2007-10-26",
+      "tmId": "1246468",
+      "proposedPotential": 68,
+      "proposedValue": {
+        "eur": 125000,
+        "lowEur": 80000,
+        "highEur": 475000,
+        "confidence": "dated-anchor-estimate",
+        "asOf": "2026-12-30",
+        "datedAnchorWeight": 0.78,
+        "datedValueAgeMonths": 6.9,
+        "baselineModelMedianEur": 350000,
+        "modelMedianEur": 200000,
+        "marketFactor": 0.69,
+        "comparatorCount": 45,
+        "comparatorKeys": [
+          "ceuta:ayoubeakabou",
+          "cordoba:alejandroarevalo",
+          "girona:jordidanso",
+          "laspalmas:jorgevalverde",
+          "wolverhamptonwanderers:joshgracey"
+        ],
+        "observedCurrentQuote": false,
+        "localMarketCalibration": 0.592,
+        "localCalibrationPeers": 55,
+        "localCalibrationKeys": [
+          "exp:tm:998664",
+          "exp:tm:1006612",
+          "exp:tm:1223311",
+          "exp:tm:1150821",
+          "exp:tm:1381205"
+        ]
+      },
+      "datedValue": {
+        "date": "2026-06-02",
+        "eur": 100000
+      },
+      "status": "proposed-rating-not-applied",
+      "rightsReview": null,
+      "retentionSource": "https://www.mnufc.com/news/minnesota-united-announces-2026-end-of-season-roster-decisions",
+      "identitySource": "https://www.mlssoccer.com/players/kayne-rizvanovich/",
+      "priorFlags": [
+        "mls-unclassified-roster-slot",
+        "no-confirmed-senior-appearance"
+      ],
+      "priorOwnershipState": "registration-corroborated-rights-unverified",
+      "rosterCategory": null,
+      "performance": {
+        "competition": "MLS NEXT Pro",
+        "playedFor": "MNUFC2",
+        "season": "2026",
+        "appearances": 6,
+        "minutes": 540,
+        "source": "https://theanalyst.com/players/19896/kayne-rizvanovich/career",
+        "note": "Young depth goalkeeper with limited reserve sample"
+      },
+      "overallConfidence": "editorial-review-required",
+      "historicalWageReference": {
+        "candidateId": "mls-opta:315197330",
+        "reportedName": "Kayne Rizvanovich",
+        "reportedClub": "Minnesota United",
+        "reportedPosition": "Goalkeeper",
+        "baseAnnualUsd": 88025,
+        "guaranteedAnnualUsd": 93493,
+        "source": "https://www.mlsplayers.org/salary-guide",
+        "asOf": "2026-10-09",
+        "currentWage": false,
+        "capCharge": false
+      },
+      "contractExpiry": null,
+      "recruit": false
+    },
+    {
+      "personKey": "exp:tm:1193840",
+      "leagueId": "mls",
+      "club": "Red Bull New York",
+      "position": "GK",
+      "age": 17,
+      "overall": 60,
+      "candidateId": "mls-opta:315194489",
+      "name": "Tobias Szewczyk",
+      "birthDate": "2009-01-26",
+      "tmId": "1193840",
+      "proposedPotential": 69,
+      "proposedValue": {
+        "eur": 250000,
+        "lowEur": 150000,
+        "highEur": 475000,
+        "confidence": "model-only-review-required",
+        "asOf": "2026-12-30",
+        "datedAnchorWeight": 0,
+        "datedValueAgeMonths": null,
+        "baselineModelMedianEur": 425000,
+        "modelMedianEur": 250000,
+        "marketFactor": 0.69,
+        "comparatorCount": 45,
+        "comparatorKeys": [
+          "almeria:aronyaakobishvili",
+          "burgos:diegogonzalez",
+          "granada:ikergarcia",
+          "leganes:nicolozano",
+          "rcceltafortuna:caiobarone"
+        ],
+        "observedCurrentQuote": false,
+        "localMarketCalibration": 0.592,
+        "localCalibrationPeers": 55,
+        "localCalibrationKeys": [
+          "exp:tm:998664",
+          "exp:tm:1150821",
+          "exp:tm:1006612",
+          "exp:tm:1299718",
+          "exp:tm:1223311"
+        ]
+      },
+      "datedValue": null,
+      "status": "proposed-rating-not-applied",
+      "rightsReview": null,
+      "retentionSource": "https://www.newyorkredbulls.com/news/red-bull-new-york-announces-2026-end-of-year-roster-decisions",
+      "identitySource": "https://www.mlssoccer.com/players/tobias-szewczyk/",
+      "priorFlags": [
+        "mls-unclassified-roster-slot",
+        "no-confirmed-senior-appearance",
+        "official-only-no-current-espn-corroboration"
+      ],
+      "priorOwnershipState": "official-registration-only",
+      "rosterCategory": null,
+      "performance": {
+        "competition": "MLS NEXT Pro",
+        "playedFor": "Red Bull New York II",
+        "season": "2026",
+        "appearances": 17,
+        "minutes": 1476,
+        "source": "https://www.newyorkredbulls.com/players/tobias-szewczyk/",
+        "note": "Young regular reserve; club profile snapshot, not final season total"
+      },
+      "overallConfidence": "editorial-review-required",
+      "historicalWageReference": {
+        "candidateId": "mls-opta:315194489",
+        "reportedName": "Tobias Szewczyk",
+        "reportedClub": "New York Red Bulls",
+        "reportedPosition": "Goalkeeper",
+        "baseAnnualUsd": 88025,
+        "guaranteedAnnualUsd": 110640,
+        "source": "https://www.mlsplayers.org/salary-guide",
+        "asOf": "2026-10-09",
+        "currentWage": false,
+        "capCharge": false
+      },
+      "contractExpiry": null,
+      "recruit": false
+    },
+    {
+      "personKey": "exp:espn:409646",
+      "leagueId": "mls",
+      "club": "Philadelphia Union",
+      "position": "GK",
+      "age": 23,
+      "overall": 64,
+      "candidateId": "mls-opta:315204787",
+      "name": "Pierce Holbrook",
+      "birthDate": "2003-04-10",
+      "tmId": null,
+      "proposedPotential": 69,
+      "proposedValue": {
+        "eur": 250000,
+        "lowEur": 175000,
+        "highEur": 400000,
+        "confidence": "model-only-review-required",
+        "asOf": "2026-12-30",
+        "datedAnchorWeight": 0,
+        "datedValueAgeMonths": null,
+        "baselineModelMedianEur": 425000,
+        "modelMedianEur": 250000,
+        "marketFactor": 0.69,
+        "comparatorCount": 45,
+        "comparatorKeys": [
+          "albacete:marioramos",
+          "blackburnrovers:felixgoddard",
+          "burgos:brunoaleman",
+          "castellon:sergitorner",
+          "eldense:davidbernabeu"
+        ],
+        "observedCurrentQuote": false,
+        "localMarketCalibration": 0.592,
+        "localCalibrationPeers": 55,
+        "localCalibrationKeys": [
+          "exp:tm:1223311",
+          "exp:tm:1376943",
+          "exp:tm:750807",
+          "exp:tm:1006612",
+          "exp:tm:504143"
+        ]
+      },
+      "datedValue": null,
+      "status": "proposed-rating-not-applied",
+      "rightsReview": null,
+      "retentionSource": "https://www.philadelphiaunion.com/news/philadelphia-union-announce-2027-roster-decisions",
+      "identitySource": "https://www.mlssoccer.com/players/pierce-holbrook/",
+      "priorFlags": [
+        "mls-unclassified-roster-slot",
+        "no-confirmed-senior-appearance"
+      ],
+      "priorOwnershipState": "registration-corroborated-rights-unverified",
+      "rosterCategory": null,
+      "performance": {
+        "competition": "MLS NEXT Pro",
+        "playedFor": "Philadelphia Union II",
+        "season": "2026",
+        "appearances": 16,
+        "minutes": null,
+        "source": "https://www.philadelphiaunion.com/news/philadelphia-union-sign-goalkeeper-pierce-holbrook",
+        "note": "First-team signing announced; 81 saves in 16 starts"
+      },
+      "overallConfidence": "editorial-review-required",
+      "historicalWageReference": null,
+      "contractExpiry": null,
+      "recruit": false
+    },
+    {
+      "personKey": "exp:tm:1013475",
+      "leagueId": "mls",
+      "club": "Columbus Crew",
+      "position": "GK",
+      "age": 20,
+      "overall": 63,
+      "candidateId": "mls-opta:539969",
+      "name": "Stanislav Lapkes",
+      "birthDate": "2006-03-03",
+      "tmId": "1013475",
+      "proposedPotential": 71,
+      "proposedValue": {
+        "eur": 250000,
+        "lowEur": 175000,
+        "highEur": 500000,
+        "confidence": "model-only-review-required",
+        "asOf": "2026-12-30",
+        "datedAnchorWeight": 0,
+        "datedValueAgeMonths": null,
+        "baselineModelMedianEur": 425000,
+        "modelMedianEur": 250000,
+        "marketFactor": 0.69,
+        "comparatorCount": 45,
+        "comparatorKeys": [
+          "burgos:marcmonedero",
+          "cadiz:rubendominguez",
+          "laspalmas:adrisuarez",
+          "norwichcity:calebansen",
+          "realsociedadii:theofolgado"
+        ],
+        "observedCurrentQuote": false,
+        "localMarketCalibration": 0.592,
+        "localCalibrationPeers": 55,
+        "localCalibrationKeys": [
+          "exp:tm:1006612",
+          "exp:tm:998664",
+          "exp:tm:1223311",
+          "exp:tm:1105464",
+          "exp:tm:1140229"
+        ]
+      },
+      "datedValue": null,
+      "status": "rights-review-before-intake",
+      "rightsReview": "Loan to Sarasota through end of USL League One 2026 reported; verify return/registration separately.",
+      "retentionSource": "https://www.columbuscrew.com/news/columbus-crew-announce-end-of-2026-roster-decisions",
+      "identitySource": "https://www.mlssoccer.com/players/stanislav-lapkes/",
+      "priorFlags": [
+        "no-confirmed-senior-appearance"
+      ],
+      "priorOwnershipState": "registration-corroborated-rights-unverified",
+      "rosterCategory": "Supplemental Slots 25-28",
+      "performance": {
+        "competition": "MLS NEXT Pro",
+        "playedFor": "Columbus Crew 2",
+        "season": "2023-2025",
+        "appearances": 42,
+        "minutes": 3762,
+        "source": "https://www.columbuscrew.com/news/columbus-crew-loan-goalkeeper-stanislav-lapkes-to-usl-league-one-s-sarasota-paradise",
+        "note": "Previously contracted reserve; confirm ended Sarasota loan before adding"
+      },
+      "overallConfidence": "editorial-review-required",
+      "historicalWageReference": {
+        "candidateId": "mls-opta:539969",
+        "reportedName": "Stanislav Lapkes",
+        "reportedClub": "Columbus Crew",
+        "reportedPosition": "Goalkeeper",
+        "baseAnnualUsd": 88025,
+        "guaranteedAnnualUsd": 107115,
+        "source": "https://www.mlsplayers.org/salary-guide",
+        "asOf": "2026-10-09",
+        "currentWage": false,
+        "capCharge": false
+      },
+      "contractExpiry": null,
+      "recruit": false
+    },
+    {
+      "personKey": "exp:tm:1001936",
+      "leagueId": "mls",
+      "club": "FC Cincinnati",
+      "position": "GK",
+      "age": 22,
+      "overall": 67,
+      "candidateId": "mls-opta:501668",
+      "name": "Paul Walters",
+      "birthDate": "2004-04-11",
+      "tmId": "1001936",
+      "proposedPotential": 73,
+      "proposedValue": {
+        "eur": 500000,
+        "lowEur": 325000,
+        "highEur": 700000,
+        "confidence": "model-only-review-required",
+        "asOf": "2026-12-30",
+        "datedAnchorWeight": 0,
+        "datedValueAgeMonths": null,
+        "baselineModelMedianEur": 700000,
+        "modelMedianEur": 500000,
+        "marketFactor": 0.69,
+        "comparatorCount": 45,
+        "comparatorKeys": [
+          "millwall:filipmarschall",
+          "almeria:jesuslopez",
+          "cardiffcity:matthewturner",
+          "charltonathletic:tiernanbrooks",
+          "leganes:alejandrogonzalezgorrin"
+        ],
+        "observedCurrentQuote": false,
+        "localMarketCalibration": 0.832,
+        "localCalibrationPeers": 55,
+        "localCalibrationKeys": [
+          "exp:tm:661126",
+          "exp:tm:802143",
+          "exp:tm:504143",
+          "exp:tm:978562",
+          "exp:tm:1002223"
+        ]
+      },
+      "datedValue": null,
+      "status": "rights-review-before-intake",
+      "rightsReview": "FC Cincinnati year-end announcement explicitly says player returned from Bohemian FC; A2D canonical record still points to Ireland. Review return separately before intake.",
+      "retentionSource": "https://www.fccincinnati.com/news/fc-cincinnati-announce-roster-decisions-ahead-of-the-2027-mls-sprint-season",
+      "identitySource": "https://www.mlssoccer.com/players/paul-walters/",
+      "priorFlags": [
+        "mls-official-loan-review",
+        "no-confirmed-senior-appearance",
+        "no-current-cohort-observation",
+        "not-current-canonical-observation",
+        "official-only-no-current-espn-corroboration",
+        "reported-loan-out"
+      ],
+      "priorOwnershipState": "reported-loan-out",
+      "rosterCategory": "Supplemental Slots 21-24",
+      "performance": {
+        "competition": "League of Ireland Premier Division",
+        "playedFor": "Bohemian FC",
+        "season": "2026",
+        "appearances": 16,
+        "minutes": 1440,
+        "source": "https://fbref.com/en/squads/2cf146dc/2026/c80/Bohemian-FC-Stats-League-of-Ireland-Premier-Division",
+        "note": "Senior loan starter; club explicitly confirms return, resolve canonical loan/rights record separately"
+      },
+      "overallConfidence": "editorial-review-required",
+      "historicalWageReference": {
+        "candidateId": "mls-opta:501668",
+        "reportedName": "Paul Walters",
+        "reportedClub": "FC Cincinnati",
+        "reportedPosition": "Goalkeeper",
+        "baseAnnualUsd": 113400,
+        "guaranteedAnnualUsd": 121367,
+        "source": "https://www.mlsplayers.org/salary-guide",
+        "asOf": "2026-10-09",
+        "currentWage": false,
+        "capCharge": false
+      },
+      "contractExpiry": null,
+      "recruit": false
+    },
+    {
+      "personKey": "exp:tm:367436",
+      "leagueId": "mls",
+      "club": "New York City FC",
+      "position": "GK",
+      "age": 33,
+      "overall": 65,
+      "candidateId": "mls-opta:211539",
+      "name": "Greg Ranjitsingh",
+      "birthDate": "1993-07-18",
+      "tmId": "367436",
+      "proposedPotential": 65,
+      "proposedValue": {
+        "eur": 80000,
+        "lowEur": 40000,
+        "highEur": 175000,
+        "confidence": "dated-anchor-estimate",
+        "asOf": "2026-12-30",
+        "datedAnchorWeight": 0.78,
+        "datedValueAgeMonths": 6.9,
+        "baselineModelMedianEur": 150000,
+        "modelMedianEur": 90000,
+        "marketFactor": 0.69,
+        "comparatorCount": 45,
+        "comparatorKeys": [
+          "veneziafc:matteograndi",
+          "leedsunited:alexcairns",
+          "everton:tomking",
+          "crystalpalace:remimatthews",
+          "estactroyes:zacharieboucher"
+        ],
+        "observedCurrentQuote": false,
+        "localMarketCalibration": 0.623,
+        "localCalibrationPeers": 55,
+        "localCalibrationKeys": [
+          "exp:tm:353479",
+          "exp:tm:398015",
+          "exp:tm:354886",
+          "exp:tm:215473",
+          "exp:tm:236792"
+        ]
+      },
+      "datedValue": {
+        "date": "2026-06-02",
+        "eur": 75000
+      },
+      "status": "proposed-rating-not-applied",
+      "rightsReview": null,
+      "retentionSource": "https://www.newyorkcityfc.com/news/new-york-city-fc-announces-roster-moves-for-2027",
+      "identitySource": "https://www.mlssoccer.com/players/greg-ranjitsingh/",
+      "priorFlags": [
+        "no-confirmed-senior-appearance"
+      ],
+      "priorOwnershipState": "registration-corroborated-rights-unverified",
+      "rosterCategory": "Senior",
+      "performance": {
+        "competition": "MLS",
+        "playedFor": "Toronto FC",
+        "season": "2022-2024",
+        "appearances": 4,
+        "minutes": 360,
+        "source": "https://theanalyst.com/players/12570/greg-ranjitsingh/career",
+        "note": "Veteran backup with sparse recent first-team minutes"
+      },
+      "overallConfidence": "editorial-review-required",
+      "historicalWageReference": {
+        "candidateId": "mls-opta:211539",
+        "reportedName": "Greg Ranjitsingh",
+        "reportedClub": "New York City FC",
+        "reportedPosition": "Goalkeeper",
+        "baseAnnualUsd": 113400,
+        "guaranteedAnnualUsd": 113400,
+        "source": "https://www.mlsplayers.org/salary-guide",
+        "asOf": "2026-10-09",
+        "currentWage": false,
+        "capCharge": false
+      },
+      "contractExpiry": null,
+      "recruit": false
+    },
+    {
+      "personKey": "exp:tm:1073381",
+      "leagueId": "mls",
+      "club": "Sporting Kansas City",
+      "position": "GK",
+      "age": 18,
+      "overall": 61,
+      "candidateId": "mls-opta:315198652",
+      "name": "Jack Kortkamp",
+      "birthDate": "2008-01-28",
+      "tmId": "1073381",
+      "proposedPotential": 70,
+      "proposedValue": {
+        "eur": 250000,
+        "lowEur": 175000,
+        "highEur": 500000,
+        "confidence": "model-only-review-required",
+        "asOf": "2026-12-30",
+        "datedAnchorWeight": 0,
+        "datedValueAgeMonths": null,
+        "baselineModelMedianEur": 425000,
+        "modelMedianEur": 250000,
+        "marketFactor": 0.69,
+        "comparatorCount": 45,
+        "comparatorKeys": [
+          "westhamunited:finlayherrick",
+          "girona:vladyslavkrapyvtsov",
+          "almeria:aronyaakobishvili",
+          "burgos:diegogonzalez",
+          "granada:ikergarcia"
+        ],
+        "observedCurrentQuote": false,
+        "localMarketCalibration": 0.592,
+        "localCalibrationPeers": 55,
+        "localCalibrationKeys": [
+          "exp:tm:998664",
+          "exp:tm:1150821",
+          "exp:tm:1006612",
+          "exp:tm:1299718",
+          "exp:tm:1223311"
+        ]
+      },
+      "datedValue": null,
+      "status": "proposed-rating-not-applied",
+      "rightsReview": null,
+      "retentionSource": "https://www.sportingkc.com/news/sporting-kc-announces-roster-decisions-ahead-of-2027",
+      "identitySource": "https://www.mlssoccer.com/players/jack-kortkamp/",
+      "priorFlags": [
+        "no-confirmed-senior-appearance"
+      ],
+      "priorOwnershipState": "registration-corroborated-rights-unverified",
+      "rosterCategory": "Supplemental Slots 25-28",
+      "performance": {
+        "competition": "MLS NEXT Pro",
+        "playedFor": "Sporting Kansas City II",
+        "season": "2025-2026",
+        "appearances": 24,
+        "minutes": null,
+        "source": "https://www.sportingkc.com/skcii/news/jack-kortkamp-and-jacob-molinaro-called-up-for-usynt-goalkeeping-camp",
+        "note": "Young reserve with 24 starts across two seasons as of club report"
+      },
+      "overallConfidence": "editorial-review-required",
+      "historicalWageReference": {
+        "candidateId": "mls-opta:315198652",
+        "reportedName": "Jack Kortkamp",
+        "reportedClub": "Sporting Kansas City",
+        "reportedPosition": "Goalkeeper",
+        "baseAnnualUsd": 88025,
+        "guaranteedAnnualUsd": 90025,
+        "source": "https://www.mlsplayers.org/salary-guide",
+        "asOf": "2026-10-09",
+        "currentWage": false,
+        "capCharge": false
+      },
+      "contractExpiry": null,
+      "recruit": false
+    },
+    {
+      "personKey": "exp:tm:1271391",
+      "leagueId": "mls",
+      "club": "Atlanta United FC",
+      "position": "MID",
+      "age": 19,
+      "overall": 62,
+      "candidateId": "mls-opta:315200494",
+      "name": "Santiago Pita",
+      "birthDate": "2007-06-01",
+      "tmId": "1271391",
+      "proposedPotential": 69,
+      "proposedValue": {
+        "eur": 375000,
+        "lowEur": 150000,
+        "highEur": 600000,
+        "confidence": "model-only-review-required",
+        "asOf": "2026-12-30",
+        "datedAnchorWeight": 0,
+        "datedValueAgeMonths": null,
+        "baselineModelMedianEur": 700000,
+        "modelMedianEur": 375000,
+        "marketFactor": 0.69,
+        "comparatorCount": 45,
+        "comparatorKeys": [
+          "blackburnrovers:frankvare",
+          "burnley:ellisclark",
+          "cardiffcity:jakedavies",
+          "norwichcity:elliotmyles",
+          "prestonnorthend:cathalosullivan"
+        ],
+        "observedCurrentQuote": false,
+        "localMarketCalibration": 0.539,
+        "localCalibrationPeers": 55,
+        "localCalibrationKeys": [
+          "exp:tm:1150821",
+          "exp:tm:1356836",
+          "exp:tm:1140229",
+          "exp:tm:1132631",
+          "exp:tm:1335512"
+        ]
+      },
+      "datedValue": null,
+      "status": "proposed-rating-not-applied",
+      "rightsReview": null,
+      "retentionSource": "https://www.atlutd.com/news/atlanta-united-announces-year-end-roster-moves-november-2026",
+      "identitySource": "https://www.mlssoccer.com/players/santiago-pita/",
+      "priorFlags": [
+        "no-confirmed-senior-appearance"
+      ],
+      "priorOwnershipState": "registration-corroborated-rights-unverified",
+      "rosterCategory": "Supplemental Slots 25-28",
+      "performance": {
+        "competition": "MLS NEXT Pro",
+        "playedFor": "Atlanta United 2",
+        "season": "2026",
+        "appearances": 18,
+        "minutes": 922,
+        "source": "https://www.fotmob.com/es-419/leagues/10282/stats/season/1000000329/players/mins_played/team/915806/atlanta-united-2",
+        "note": "Young midfielder with developing reserve role"
+      },
+      "overallConfidence": "editorial-review-required",
+      "historicalWageReference": {
+        "candidateId": "mls-opta:315200494",
+        "reportedName": "Santiago Pita",
+        "reportedClub": "Atlanta United",
+        "reportedPosition": "Attacking Midfield",
+        "baseAnnualUsd": 88025,
+        "guaranteedAnnualUsd": 88025,
+        "source": "https://www.mlsplayers.org/salary-guide",
+        "asOf": "2026-10-09",
+        "currentWage": false,
+        "capCharge": false
+      },
+      "contractExpiry": null,
+      "recruit": false
+    },
+    {
+      "personKey": "exp:tm:1305202",
+      "leagueId": "mls",
+      "club": "Charlotte FC",
+      "position": "DEF",
+      "age": 22,
+      "overall": 64,
+      "candidateId": "mls-opta:315200214",
+      "name": "Andrew Johnson",
+      "birthDate": "2004-02-03",
+      "tmId": "1305202",
+      "proposedPotential": 68,
+      "proposedValue": {
+        "eur": 325000,
+        "lowEur": 225000,
+        "highEur": 900000,
+        "confidence": "model-only-review-required",
+        "asOf": "2026-12-30",
+        "datedAnchorWeight": 0,
+        "datedValueAgeMonths": null,
+        "baselineModelMedianEur": 500000,
+        "modelMedianEur": 325000,
+        "marketFactor": 0.69,
+        "comparatorCount": 45,
+        "comparatorKeys": [
+          "castellon:iliaskostis",
+          "albacete:joaquindomingo",
+          "almeria:andrejpopovic",
+          "bristolcity:elijahmorrison",
+          "bristolcity:riocardines"
+        ],
+        "observedCurrentQuote": false,
+        "localMarketCalibration": 0.641,
+        "localCalibrationPeers": 55,
+        "localCalibrationKeys": [
+          "exp:tm:1377910",
+          "exp:tm:1010899",
+          "exp:tm:1095789",
+          "exp:tm:1009730",
+          "exp:tm:1279774"
+        ]
+      },
+      "datedValue": null,
+      "status": "proposed-rating-not-applied",
+      "rightsReview": null,
+      "retentionSource": "https://www.charlottefootballclub.com/news/charlotte-fc-announces-end-of-2026-season-roster-decisions",
+      "identitySource": "https://www.mlssoccer.com/players/andrew-johnson/",
+      "priorFlags": [
+        "no-confirmed-senior-appearance"
+      ],
+      "priorOwnershipState": "registration-corroborated-rights-unverified",
+      "rosterCategory": "Supplemental Slots 25-28",
+      "performance": {
+        "competition": "MLS NEXT Pro",
+        "playedFor": "Crown Legacy FC",
+        "season": "2026",
+        "appearances": 26,
+        "minutes": 2209,
+        "source": "https://theanalyst.com/players/13209/andrew-johnson/career",
+        "note": "Regular reserve defender"
+      },
+      "overallConfidence": "editorial-review-required",
+      "historicalWageReference": {
+        "candidateId": "mls-opta:315200214",
+        "reportedName": "Andrew Johnson",
+        "reportedClub": "Charlotte FC",
+        "reportedPosition": "Center-back",
+        "baseAnnualUsd": 88025,
+        "guaranteedAnnualUsd": 89309,
+        "source": "https://www.mlsplayers.org/salary-guide",
+        "asOf": "2026-10-09",
+        "currentWage": false,
+        "capCharge": false
+      },
+      "contractExpiry": null,
+      "recruit": false
+    },
+    {
+      "personKey": "exp:tm:1000273",
+      "leagueId": "mls",
+      "club": "Charlotte FC",
+      "position": "FWD",
+      "age": 18,
+      "overall": 67,
+      "candidateId": "mls-opta:559455",
+      "name": "Nimfasha Berchimas",
+      "birthDate": "2008-02-22",
+      "tmId": "1000273",
+      "proposedPotential": 75,
+      "proposedValue": {
+        "eur": 1300000,
+        "lowEur": 450000,
+        "highEur": 2000000,
+        "confidence": "dated-anchor-estimate",
+        "asOf": "2026-12-30",
+        "datedAnchorWeight": 0.78,
+        "datedValueAgeMonths": 6.9,
+        "baselineModelMedianEur": 900000,
+        "modelMedianEur": 800000,
+        "marketFactor": 0.69,
+        "comparatorCount": 45,
+        "comparatorKeys": [
+          "burnley:dastansatpaev",
+          "cadiz:antoniocordero",
+          "sportinggijon:alejosarco",
+          "watford:mamadoudoumbia",
+          "westbromwichalbion:jimmymorgan"
+        ],
+        "observedCurrentQuote": false,
+        "localMarketCalibration": 0.952,
+        "localCalibrationPeers": 55,
+        "localCalibrationKeys": [
+          "exp:tm:1111922",
+          "exp:tm:1008429",
+          "exp:tm:1242126",
+          "exp:tm:1273985",
+          "exp:tm:1516901"
+        ]
+      },
+      "datedValue": {
+        "date": "2026-06-02",
+        "eur": 1500000
+      },
+      "status": "proposed-rating-not-applied",
+      "rightsReview": null,
+      "retentionSource": "https://www.charlottefootballclub.com/news/charlotte-fc-announces-end-of-2026-season-roster-decisions",
+      "identitySource": "https://www.mlssoccer.com/players/nimfasha-berchimas/",
+      "priorFlags": [
+        "no-confirmed-senior-appearance"
+      ],
+      "priorOwnershipState": "registration-corroborated-rights-unverified",
+      "rosterCategory": "Supplemental Slots 21-24",
+      "performance": {
+        "competition": "MLS NEXT Pro",
+        "playedFor": "Crown Legacy FC",
+        "season": "2026",
+        "appearances": 16,
+        "minutes": 1362,
+        "source": "https://www.charlottefootballclub.com/players/nimfasha-berchimas/stats/",
+        "note": "Eight goals and three assists; promising reserve forward, not an automatic elite potential"
+      },
+      "overallConfidence": "editorial-review-required",
+      "historicalWageReference": {
+        "candidateId": "mls-opta:559455",
+        "reportedName": "Nimfasha Berchimas",
+        "reportedClub": "Charlotte FC",
+        "reportedPosition": "Left Wing",
+        "baseAnnualUsd": 150000,
+        "guaranteedAnnualUsd": 164934,
+        "source": "https://www.mlsplayers.org/salary-guide",
+        "asOf": "2026-10-09",
+        "currentWage": false,
+        "capCharge": false
+      },
+      "contractExpiry": null,
+      "recruit": false
+    },
+    {
+      "personKey": "exp:espn:401415",
+      "leagueId": "mls",
+      "club": "Inter Miami CF",
+      "position": "DEF",
+      "age": 19,
+      "overall": 62,
+      "candidateId": "mls-opta:315204115",
+      "name": "Daniel Sumalla",
+      "birthDate": "2007-06-25",
+      "tmId": null,
+      "proposedPotential": 69,
+      "proposedValue": {
+        "eur": 300000,
+        "lowEur": 125000,
+        "highEur": 475000,
+        "confidence": "model-only-review-required",
+        "asOf": "2026-12-30",
+        "datedAnchorWeight": 0,
+        "datedValueAgeMonths": null,
+        "baselineModelMedianEur": 500000,
+        "modelMedianEur": 300000,
+        "marketFactor": 0.69,
+        "comparatorCount": 45,
+        "comparatorKeys": [
+          "albacete:antoniovelilla",
+          "cardiffcity:jacthomas",
+          "derbycounty:raymondoffor",
+          "eldense:julienyanda",
+          "girona:gibertjordana"
+        ],
+        "observedCurrentQuote": false,
+        "localMarketCalibration": 0.564,
+        "localCalibrationPeers": 55,
+        "localCalibrationKeys": [
+          "exp:tm:1384705",
+          "exp:tm:1279774",
+          "exp:tm:1009730",
+          "exp:tm:1010899",
+          "exp:tm:1377910"
+        ]
+      },
+      "datedValue": null,
+      "status": "proposed-rating-not-applied",
+      "rightsReview": null,
+      "retentionSource": "https://www.intermiamicf.com/news/inter-miami-cf-announces-2026-roster-decisions",
+      "identitySource": "https://www.mlssoccer.com/players/daniel-sumalla/",
+      "priorFlags": [
+        "no-confirmed-senior-appearance"
+      ],
+      "priorOwnershipState": "registration-corroborated-rights-unverified",
+      "rosterCategory": "Supplemental Slots 25-28",
+      "performance": {
+        "competition": "MLS NEXT Pro",
+        "playedFor": "Inter Miami CF II",
+        "season": "2026",
+        "appearances": 13,
+        "minutes": 1164,
+        "source": "https://www.intermiamicf.com/intermiamicfii/players/daniel-sumalla/stats/",
+        "note": "First-team signed teenage defender with regular reserve exposure"
+      },
+      "overallConfidence": "editorial-review-required",
+      "historicalWageReference": {
+        "candidateId": "mls-opta:315204115",
+        "reportedName": "Daniel Sumalla",
+        "reportedClub": "Inter Miami",
+        "reportedPosition": "Center-back",
+        "baseAnnualUsd": 88025,
+        "guaranteedAnnualUsd": 88025,
+        "source": "https://www.mlsplayers.org/salary-guide",
+        "asOf": "2026-10-09",
+        "currentWage": false,
+        "capCharge": false
+      },
+      "contractExpiry": null,
+      "recruit": false
+    },
+    {
+      "personKey": "exp:tm:746834",
+      "leagueId": "mls",
+      "club": "Nashville SC",
+      "position": "DEF",
+      "age": 22,
+      "overall": 64,
+      "candidateId": "mls-opta:495767",
+      "name": "Thomas Williams",
+      "birthDate": "2004-08-15",
+      "tmId": "746834",
+      "proposedPotential": 69,
+      "proposedValue": {
+        "eur": 200000,
+        "lowEur": 150000,
+        "highEur": 900000,
+        "confidence": "dated-anchor-estimate",
+        "asOf": "2026-12-30",
+        "datedAnchorWeight": 0.78,
+        "datedValueAgeMonths": 6.9,
+        "baselineModelMedianEur": 500000,
+        "modelMedianEur": 325000,
+        "marketFactor": 0.69,
+        "comparatorCount": 45,
+        "comparatorKeys": [
+          "castellon:iliaskostis",
+          "albacete:joaquindomingo",
+          "almeria:andrejpopovic",
+          "bristolcity:elijahmorrison",
+          "bristolcity:riocardines"
+        ],
+        "observedCurrentQuote": false,
+        "localMarketCalibration": 0.641,
+        "localCalibrationPeers": 55,
+        "localCalibrationKeys": [
+          "exp:tm:1377910",
+          "exp:tm:1010899",
+          "exp:tm:1095789",
+          "exp:tm:1009730",
+          "exp:tm:1279774"
+        ]
+      },
+      "datedValue": {
+        "date": "2026-06-02",
+        "eur": 175000
+      },
+      "status": "proposed-rating-not-applied",
+      "rightsReview": null,
+      "retentionSource": "https://www.nashvillesc.com/news/nashville-soccer-club-announces-2027-roster-decisions",
+      "identitySource": "https://www.mlssoccer.com/players/thomas-williams-x7014/",
+      "priorFlags": [
+        "no-confirmed-senior-appearance"
+      ],
+      "priorOwnershipState": "reported-club-rights",
+      "rosterCategory": "Supplemental Slots 21-24",
+      "performance": {
+        "competition": "MLS NEXT Pro",
+        "playedFor": "Huntsville City FC",
+        "season": "2026",
+        "appearances": 11,
+        "minutes": 941,
+        "source": "https://theanalyst.com/players/12575/thomas-williams/career",
+        "note": "Reserve defender; earlier reported club rights"
+      },
+      "overallConfidence": "editorial-review-required",
+      "historicalWageReference": {
+        "candidateId": "mls-opta:495767",
+        "reportedName": "Thomas Williams",
+        "reportedClub": "Nashville SC",
+        "reportedPosition": "Center-back",
+        "baseAnnualUsd": 150000,
+        "guaranteedAnnualUsd": 163875,
+        "source": "https://www.mlsplayers.org/salary-guide",
+        "asOf": "2026-10-09",
+        "currentWage": false,
+        "capCharge": false
+      },
+      "contractExpiry": null,
+      "recruit": false
+    },
+    {
+      "personKey": "exp:mls-opta:534584",
+      "leagueId": "mls",
+      "club": "Orlando City SC",
+      "position": "DEF",
+      "age": 22,
+      "overall": 65,
+      "candidateId": "mls-opta:534584",
+      "name": "Nolan Miller",
+      "birthDate": "2004-03-08",
+      "tmId": null,
+      "proposedPotential": 69,
+      "proposedValue": {
+        "eur": 350000,
+        "lowEur": 200000,
+        "highEur": 1000000,
+        "confidence": "model-only-review-required",
+        "asOf": "2026-12-30",
+        "datedAnchorWeight": 0,
+        "datedValueAgeMonths": null,
+        "baselineModelMedianEur": 500000,
+        "modelMedianEur": 350000,
+        "marketFactor": 0.69,
+        "comparatorCount": 45,
+        "comparatorKeys": [
+          "rcceltafortuna:alexisolmedo",
+          "blackburnrovers:mattylitherland",
+          "burgos:ivanmartinez",
+          "castellon:iliaskostis",
+          "cordoba:alexlopez"
+        ],
+        "observedCurrentQuote": false,
+        "localMarketCalibration": 0.673,
+        "localCalibrationPeers": 55,
+        "localCalibrationKeys": [
+          "exp:tm:1095789",
+          "exp:tm:1377910",
+          "exp:tm:1002223",
+          "exp:tm:1492790",
+          "exp:tm:745451"
+        ]
+      },
+      "datedValue": null,
+      "status": "proposed-rating-not-applied",
+      "rightsReview": null,
+      "retentionSource": "https://www.orlandocitysc.com/news/orlando-city-sc-announces-end-of-season-roster-statuses",
+      "identitySource": "https://www.mlssoccer.com/players/nolan-miller/",
+      "priorFlags": [
+        "no-confirmed-senior-appearance",
+        "official-only-no-current-espn-corroboration"
+      ],
+      "priorOwnershipState": "official-registration-only",
+      "rosterCategory": "Supplemental Slots 25-28",
+      "performance": {
+        "competition": "MLS",
+        "playedFor": "Orlando City SC",
+        "season": "2026",
+        "appearances": 5,
+        "minutes": 329,
+        "source": "https://theanalyst.com/players/13247/nolan-miller/career",
+        "note": "Senior minutes as well as reserve appearances"
+      },
+      "overallConfidence": "editorial-review-required",
+      "historicalWageReference": {
+        "candidateId": "mls-opta:534584",
+        "reportedName": "Nolan Miller",
+        "reportedClub": "Orlando City SC",
+        "reportedPosition": "Center-back",
+        "baseAnnualUsd": 88025,
+        "guaranteedAnnualUsd": 88025,
+        "source": "https://www.mlsplayers.org/salary-guide",
+        "asOf": "2026-10-09",
+        "currentWage": false,
+        "capCharge": false
+      },
+      "contractExpiry": null,
+      "recruit": false
+    },
+    {
+      "personKey": "exp:mls-opta:315200419",
+      "leagueId": "mls",
+      "club": "Sporting Kansas City",
+      "position": "DEF",
+      "age": 25,
+      "overall": 69,
+      "candidateId": "mls-opta:315200419",
+      "name": "Wyatt Meyer",
+      "birthDate": "2001-11-12",
+      "tmId": null,
+      "proposedPotential": 71,
+      "proposedValue": {
+        "eur": 1100000,
+        "lowEur": 500000,
+        "highEur": 1700000,
+        "confidence": "model-only-review-required",
+        "asOf": "2026-12-30",
+        "datedAnchorWeight": 0,
+        "datedValueAgeMonths": null,
+        "baselineModelMedianEur": 1200000,
+        "modelMedianEur": 1100000,
+        "marketFactor": 0.69,
+        "comparatorCount": 45,
+        "comparatorKeys": [
+          "burnley:shurandysambo",
+          "charltonathletic:ivanmesik",
+          "blackburnrovers:lewismiller",
+          "charltonathletic:billykoumetio",
+          "rcceltafortuna:joellopez"
+        ],
+        "observedCurrentQuote": false,
+        "localMarketCalibration": 0.885,
+        "localCalibrationPeers": 55,
+        "localCalibrationKeys": [
+          "exp:tm:1381733",
+          "exp:tm:650863",
+          "exp:tm:830108",
+          "exp:tm:1013240",
+          "exp:tm:468540"
+        ]
+      },
+      "datedValue": null,
+      "status": "proposed-rating-not-applied",
+      "rightsReview": null,
+      "retentionSource": "https://www.sportingkc.com/news/sporting-kc-announces-roster-decisions-ahead-of-2027",
+      "identitySource": "https://www.mlssoccer.com/players/wyatt-meyer/",
+      "priorFlags": [
+        "no-confirmed-senior-appearance",
+        "official-only-no-current-espn-corroboration"
+      ],
+      "priorOwnershipState": "official-registration-only",
+      "rosterCategory": "Senior",
+      "performance": {
+        "competition": "MLS",
+        "playedFor": "Sporting Kansas City",
+        "season": "2026",
+        "appearances": 28,
+        "minutes": null,
+        "source": "https://www.sportingkc.com/players/wyatt-meyer/",
+        "note": "25 senior starts; club profile directly resolves missing senior evidence"
+      },
+      "overallConfidence": "editorial-review-required",
+      "historicalWageReference": {
+        "candidateId": "mls-opta:315200419",
+        "reportedName": "Wyatt Meyer",
+        "reportedClub": "Sporting Kansas City",
+        "reportedPosition": "Center-back",
+        "baseAnnualUsd": 113400,
+        "guaranteedAnnualUsd": 116550,
+        "source": "https://www.mlsplayers.org/salary-guide",
+        "asOf": "2026-10-09",
+        "currentWage": false,
+        "capCharge": false
+      },
+      "contractExpiry": null,
+      "recruit": false
+    },
+    {
+      "personKey": "exp:tm:429271",
+      "leagueId": "mls",
+      "club": "FC Cincinnati",
+      "position": "DEF",
+      "age": 34,
+      "overall": 69,
+      "candidateId": "mls-opta:227733",
+      "name": "Kyle Smith",
+      "birthDate": "1992-01-09",
+      "tmId": "429271",
+      "proposedPotential": 69,
+      "proposedValue": {
+        "eur": 350000,
+        "lowEur": 250000,
+        "highEur": 1200000,
+        "confidence": "dated-anchor-estimate",
+        "asOf": "2026-12-30",
+        "datedAnchorWeight": 0.78,
+        "datedValueAgeMonths": 6.9,
+        "baselineModelMedianEur": 600000,
+        "modelMedianEur": 600000,
+        "marketFactor": 0.69,
+        "comparatorCount": 45,
+        "comparatorKeys": [
+          "castellon:federicoceccherini",
+          "westbromwichalbion:conortownsend",
+          "millwall:ryanleonard",
+          "tenerife:marcmateu",
+          "almeria:rodrigoely"
+        ],
+        "observedCurrentQuote": false,
+        "localMarketCalibration": 0.913,
+        "localCalibrationPeers": 55,
+        "localCalibrationKeys": [
+          "exp:tm:245315",
+          "exp:tm:286384",
+          "exp:tm:170904",
+          "exp:tm:268302",
+          "exp:tm:271072"
+        ]
+      },
+      "datedValue": {
+        "date": "2026-06-02",
+        "eur": 300000
+      },
+      "status": "proposed-rating-not-applied",
+      "rightsReview": null,
+      "retentionSource": "https://www.fccincinnati.com/news/fc-cincinnati-announce-roster-decisions-ahead-of-the-2027-mls-sprint-season",
+      "identitySource": "https://www.mlssoccer.com/players/kyle-smith/",
+      "priorFlags": [
+        "no-confirmed-senior-appearance",
+        "official-only-no-current-espn-corroboration"
+      ],
+      "priorOwnershipState": "official-registration-only",
+      "rosterCategory": "Supplemental Slots 21-24",
+      "performance": {
+        "competition": "MLS",
+        "playedFor": "FC Cincinnati",
+        "season": "2026",
+        "appearances": 26,
+        "minutes": 1361,
+        "source": "https://theanalyst.com/players/12790/kyle-smith",
+        "note": "Regular veteran first-team defender"
+      },
+      "overallConfidence": "editorial-review-required",
+      "historicalWageReference": {
+        "candidateId": "mls-opta:227733",
+        "reportedName": "Kyle Smith",
+        "reportedClub": "FC Cincinnati",
+        "reportedPosition": "Right-back",
+        "baseAnnualUsd": 113400,
+        "guaranteedAnnualUsd": 118400,
+        "source": "https://www.mlsplayers.org/salary-guide",
+        "asOf": "2026-10-09",
+        "currentWage": false,
+        "capCharge": false
+      },
+      "contractExpiry": null,
+      "recruit": false
+    },
+    {
+      "personKey": "exp:espn:289124",
+      "leagueId": "mls",
+      "club": "LA Galaxy",
+      "position": "GK",
+      "age": 23,
+      "overall": 65,
+      "candidateId": "mls-opta:315206952",
+      "name": "Sebastian Conlon",
+      "birthDate": "2003-06-02",
+      "tmId": null,
+      "proposedPotential": 70,
+      "proposedValue": {
+        "eur": 300000,
+        "lowEur": 200000,
+        "highEur": 500000,
+        "confidence": "model-only-review-required",
+        "asOf": "2026-12-30",
+        "datedAnchorWeight": 0,
+        "datedValueAgeMonths": null,
+        "baselineModelMedianEur": 425000,
+        "modelMedianEur": 300000,
+        "marketFactor": 0.69,
+        "comparatorCount": 45,
+        "comparatorKeys": [
+          "realsociedadii:aitorfraga",
+          "tenerife:oiergastesi",
+          "albacete:marioramos",
+          "blackburnrovers:felixgoddard",
+          "burgos:brunoaleman"
+        ],
+        "observedCurrentQuote": false,
+        "localMarketCalibration": 0.702,
+        "localCalibrationPeers": 55,
+        "localCalibrationKeys": [
+          "exp:tm:1376943",
+          "exp:tm:750807",
+          "exp:tm:504143",
+          "exp:tm:1223311",
+          "exp:tm:661126"
+        ]
+      },
+      "datedValue": null,
+      "status": "proposed-rating-not-applied",
+      "rightsReview": null,
+      "retentionSource": "https://www.lagalaxy.com/news/la-galaxy-sign-goalkeeper-sebastian-conlon-to-first-team-contract-through-2027-28-season",
+      "identitySource": "https://www.mlssoccer.com/players/sebastian-conlon/",
+      "priorFlags": [
+        "mls-unclassified-roster-slot",
+        "no-confirmed-senior-appearance"
+      ],
+      "priorOwnershipState": "registration-corroborated-rights-unverified",
+      "rosterCategory": null,
+      "performance": {
+        "competition": "MLS NEXT Pro",
+        "playedFor": "Ventura County FC",
+        "season": "2026",
+        "appearances": 28,
+        "minutes": null,
+        "source": "https://www.lagalaxy.com/news/la-galaxy-sign-goalkeeper-sebastian-conlon-to-first-team-contract-through-2027-28-season",
+        "note": "28 reserve appearances, eight clean sheets; signed to first-team December 14 with matching DOB"
+      },
+      "overallConfidence": "editorial-review-required",
+      "historicalWageReference": null,
+      "contractExpiry": null,
+      "recruit": false
+    }
+  ],
+  "additionalPriorityCases": [
+    {
+      "name": "Grant Leveille",
+      "club": "D.C. United",
+      "candidateId": "mls-opta:315206675",
+      "status": "hold-no-competitive-professional-evidence",
+      "source": "https://www.dcunited.com/news/d-c-united-signs-goalkeeper-grant-leveille-to-a-homegrown-contract",
+      "additionalSource": "https://www.dcunited.com/news/post-match-facts-dcvscp",
+      "note": "Confirmed first-team contract and 45-minute senior friendly, not competitive professional evidence; do not assign rating without separate review."
+    },
+    {
+      "name": "Ethan Scally",
+      "club": "LAFC",
+      "birthDate": "2008-06-08",
+      "status": "new-identity-and-effective-date-review",
+      "source": "https://www.lafc.com/news/lafc-announces-roster-moves-ahead-of-2027-mls-sprint-season",
+      "profile": "https://www.lafc.com/players/ethan-scally/",
+      "performanceSource": "https://www.mlsnextpro.com/players/ethan-scally/stats/",
+      "appearances": 12,
+      "minutes": 1022,
+      "effective": "2027-01-01",
+      "note": "Not present in A2C; actual MLS contract portion starts tomorrow. Must use new identity intake and date guard; do not treat as currently registered."
+    }
+  ]
+}

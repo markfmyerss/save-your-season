@@ -1,0 +1,403 @@
+{
+ "schema": 1,
+ "active": false,
+ "observedOn": "2026-12-31",
+ "scope": "Manually reviewed public match evidence and provisional editorial OVR only. No reserve minutes treated as MLS minutes. Null means not established. Retained roster evidence is separately matched. All values and potential are computed by the existing A5 model in the proposal compiler.",
+ "rows": [
+  [
+   "mls-opta:613951",
+   62,
+   "MLS NEXT Pro",
+   "Crown Legacy FC",
+   "2026",
+   5,
+   450,
+   "https://theanalyst.com/players/13211/isaac-walker/stats",
+   "Experienced reserve, not first-team regular"
+  ],
+  [
+   "mls-opta:315200547",
+   64,
+   "MLS NEXT Pro",
+   "Columbus Crew 2",
+   "2026",
+   24,
+   2072,
+   "https://theanalyst.com/players/13135/luke-pruter/stats",
+   "Regular reserve and previous USL appearances"
+  ],
+  [
+   "mls-opta:483018",
+   63,
+   "MLS NEXT Pro",
+   "Houston Dynamo 2",
+   "2026",
+   12,
+   1080,
+   "https://theanalyst.com/players/12834/logan-erb/career",
+   "Reserve starts, first-team backup"
+  ],
+  [
+   "mls-opta:495730",
+   63,
+   "MLS NEXT Pro",
+   "Huntsville City FC",
+   "2026",
+   7,
+   630,
+   "https://theanalyst.com/players/10202/xavier-valdez/career",
+   "Reserve and prior developmental experience"
+  ],
+  [
+   "mls-opta:315200210",
+   65,
+   "US Open Cup",
+   "New England Revolution",
+   "2026",
+   2,
+   210,
+   "https://theanalyst.com/players/12673/donovan-parisian/career",
+   "Two senior cup games and 13 reserve starts per club profile"
+  ],
+  [
+   "mls-opta:250963",
+   65,
+   "MLS NEXT Pro",
+   "Philadelphia Union II",
+   "2026",
+   7,
+   630,
+   "https://www.fotmob.com/en-GB/leagues/10282/stats/season/1000000329/players/mins_played/team/722264/philadelphia-union-ii",
+   "Older reserve goalkeeper with first-team experience"
+  ],
+  [
+   "mls-opta:315194077",
+   64,
+   "MLS NEXT Pro",
+   "Real Monarchs",
+   "2026",
+   20,
+   1726,
+   "https://theanalyst.com/players/12627/max-kerkvliet/career",
+   "Regular younger reserve"
+  ],
+  [
+   "mls-opta:495812",
+   64,
+   "MLS NEXT Pro",
+   "Tacoma Defiance",
+   "2026",
+   20,
+   1830,
+   "https://theanalyst.com/players/11287/max-anchor/career",
+   "Regular reserve and past CPL exposure"
+  ],
+  [
+   "mls-opta:564721",
+   63,
+   "MLS NEXT Pro",
+   "Toronto FC II",
+   "2026",
+   13,
+   1170,
+   "https://www.fotmob.com/en-GB/leagues/10282/stats/season/1000000329/players/mins_played/team/614319/toronto-fc-ii",
+   "Reserve regular and past CPL appearances"
+  ],
+  [
+   "mls-opta:213875",
+   65,
+   "MLS NEXT Pro",
+   "Whitecaps FC 2",
+   "2026",
+   3,
+   270,
+   "https://theanalyst.com/players/13106/adrian-zendejas/career",
+   "Experienced depth keeper, small recent sample"
+  ],
+  [
+   "mls-opta:214552",
+   67,
+   "MLS",
+   "Columbus Crew",
+   "2025",
+   3,
+   270,
+   "https://images.mlssoccer.com/image/upload/v1774539302/assets/clb/2026%20Media%20Resources/F_2026_Media_Guide_-_Columbus_Crew-compressed_1_cke2yp.pdf#page=45",
+   "Historical senior evidence, not current playing time"
+  ],
+  [
+   "mls-opta:60238",
+   70,
+   "MLS",
+   "Seattle Sounders FC",
+   "2024",
+   29,
+   null,
+   "https://www.mlssoccer.com/players/stefan-frei/",
+   "Veteran former starter with age decline and uncertain current game exposure"
+  ],
+  [
+   "mls-opta:436988",
+   66,
+   "USL Championship and cups",
+   "Indy Eleven",
+   "2024-2025",
+   59,
+   null,
+   "https://www.timbers.com/players/hunter-sulte/",
+   "Extensive senior loan evidence; contract with Portland through 2027-28"
+  ],
+  [
+   "mls-opta:234311",
+   69,
+   "MLS",
+   "D.C. United",
+   "2025",
+   24,
+   2090,
+   "https://fbref.com/en/squads/44117292/2025/DC-United-Stats",
+   "Former MLS starter now third-choice Miami goalkeeper"
+  ],
+  [
+   "mls-opta:315200626",
+   64,
+   "MLS NEXT Pro",
+   "Orlando City B",
+   "2026",
+   19,
+   1710,
+   "https://www.fotmob.com/en-GB/leagues/10282/stats/season/1000000329/players/mins_played/team/722266/orlando-city-b",
+   "Regular reserve"
+  ],
+  [
+   "mls-opta:315200585",
+   65,
+   "MLS",
+   "LAFC",
+   "2026",
+   3,
+   240,
+   "https://www.lafc.com/players/cabral-carter-x9023/stats/",
+   "Senior debut/backup plus reserve history; official first-team signing"
+  ],
+  [
+   "mls-opta:315206985",
+   58,
+   "MLS NEXT Pro",
+   "FC Cincinnati 2",
+   "2026",
+   8,
+   null,
+   "https://fccincinnati.exposure.co/the-fc-cincinnati-academy-have-had-a-banner-year-in-2026-with-professional-debuts-and-proplayer-pathway-success-leading-the-way",
+   "16-year-old first-team signee with eight developmental starts"
+  ],
+  [
+   "mls-opta:315197330",
+   59,
+   "MLS NEXT Pro",
+   "MNUFC2",
+   "2026",
+   6,
+   540,
+   "https://theanalyst.com/players/19896/kayne-rizvanovich/career",
+   "Young depth goalkeeper with limited reserve sample"
+  ],
+  [
+   "mls-opta:315194489",
+   60,
+   "MLS NEXT Pro",
+   "Red Bull New York II",
+   "2026",
+   17,
+   1476,
+   "https://www.newyorkredbulls.com/players/tobias-szewczyk/",
+   "Young regular reserve; club profile snapshot, not final season total"
+  ],
+  [
+   "mls-opta:315204787",
+   64,
+   "MLS NEXT Pro",
+   "Philadelphia Union II",
+   "2026",
+   16,
+   null,
+   "https://www.philadelphiaunion.com/news/philadelphia-union-sign-goalkeeper-pierce-holbrook",
+   "First-team signing announced; 81 saves in 16 starts"
+  ],
+  [
+   "mls-opta:539969",
+   63,
+   "MLS NEXT Pro",
+   "Columbus Crew 2",
+   "2023-2025",
+   42,
+   3762,
+   "https://www.columbuscrew.com/news/columbus-crew-loan-goalkeeper-stanislav-lapkes-to-usl-league-one-s-sarasota-paradise",
+   "Previously contracted reserve; confirm ended Sarasota loan before adding"
+  ],
+  [
+   "mls-opta:501668",
+   67,
+   "League of Ireland Premier Division",
+   "Bohemian FC",
+   "2026",
+   16,
+   1440,
+   "https://fbref.com/en/squads/2cf146dc/2026/c80/Bohemian-FC-Stats-League-of-Ireland-Premier-Division",
+   "Senior loan starter; club explicitly confirms return, resolve canonical loan/rights record separately"
+  ],
+  [
+   "mls-opta:211539",
+   65,
+   "MLS",
+   "Toronto FC",
+   "2022-2024",
+   4,
+   360,
+   "https://theanalyst.com/players/12570/greg-ranjitsingh/career",
+   "Veteran backup with sparse recent first-team minutes"
+  ],
+  [
+   "mls-opta:315198652",
+   61,
+   "MLS NEXT Pro",
+   "Sporting Kansas City II",
+   "2025-2026",
+   24,
+   null,
+   "https://www.sportingkc.com/skcii/news/jack-kortkamp-and-jacob-molinaro-called-up-for-usynt-goalkeeping-camp",
+   "Young reserve with 24 starts across two seasons as of club report"
+  ],
+  [
+   "mls-opta:315200494",
+   62,
+   "MLS NEXT Pro",
+   "Atlanta United 2",
+   "2026",
+   18,
+   922,
+   "https://www.fotmob.com/es-419/leagues/10282/stats/season/1000000329/players/mins_played/team/915806/atlanta-united-2",
+   "Young midfielder with developing reserve role"
+  ],
+  [
+   "mls-opta:315200214",
+   64,
+   "MLS NEXT Pro",
+   "Crown Legacy FC",
+   "2026",
+   26,
+   2209,
+   "https://theanalyst.com/players/13209/andrew-johnson/career",
+   "Regular reserve defender"
+  ],
+  [
+   "mls-opta:559455",
+   67,
+   "MLS NEXT Pro",
+   "Crown Legacy FC",
+   "2026",
+   16,
+   1362,
+   "https://www.charlottefootballclub.com/players/nimfasha-berchimas/stats/",
+   "Eight goals and three assists; promising reserve forward, not an automatic elite potential"
+  ],
+  [
+   "mls-opta:315204115",
+   62,
+   "MLS NEXT Pro",
+   "Inter Miami CF II",
+   "2026",
+   13,
+   1164,
+   "https://www.intermiamicf.com/intermiamicfii/players/daniel-sumalla/stats/",
+   "First-team signed teenage defender with regular reserve exposure"
+  ],
+  [
+   "mls-opta:495767",
+   64,
+   "MLS NEXT Pro",
+   "Huntsville City FC",
+   "2026",
+   11,
+   941,
+   "https://theanalyst.com/players/12575/thomas-williams/career",
+   "Reserve defender; earlier reported club rights"
+  ],
+  [
+   "mls-opta:534584",
+   65,
+   "MLS",
+   "Orlando City SC",
+   "2026",
+   5,
+   329,
+   "https://theanalyst.com/players/13247/nolan-miller/career",
+   "Senior minutes as well as reserve appearances"
+  ],
+  [
+   "mls-opta:315200419",
+   69,
+   "MLS",
+   "Sporting Kansas City",
+   "2026",
+   28,
+   null,
+   "https://www.sportingkc.com/players/wyatt-meyer/",
+   "25 senior starts; club profile directly resolves missing senior evidence"
+  ],
+  [
+   "mls-opta:227733",
+   69,
+   "MLS",
+   "FC Cincinnati",
+   "2026",
+   26,
+   1361,
+   "https://theanalyst.com/players/12790/kyle-smith",
+   "Regular veteran first-team defender"
+  ],
+  [
+   "mls-opta:315206952",
+   65,
+   "MLS NEXT Pro",
+   "Ventura County FC",
+   "2026",
+   28,
+   null,
+   "https://www.lagalaxy.com/news/la-galaxy-sign-goalkeeper-sebastian-conlon-to-first-team-contract-through-2027-28-season",
+   "28 reserve appearances, eight clean sheets; signed to first-team December 14 with matching DOB"
+  ]
+ ],
+ "extraRetentionSources": {
+  "mls-opta:534584": "https://www.orlandocitysc.com/news/orlando-city-sc-announces-end-of-season-roster-statuses",
+  "mls-opta:315206952": "https://www.lagalaxy.com/news/la-galaxy-sign-goalkeeper-sebastian-conlon-to-first-team-contract-through-2027-28-season"
+ },
+ "separateRightsReview": {
+  "mls-opta:539969": "Loan to Sarasota through end of USL League One 2026 reported; verify return/registration separately.",
+  "mls-opta:501668": "FC Cincinnati year-end announcement explicitly says player returned from Bohemian FC; A2D canonical record still points to Ireland. Review return separately before intake."
+ },
+ "additionalPriorityCases": [
+  {
+   "name": "Grant Leveille",
+   "club": "D.C. United",
+   "candidateId": "mls-opta:315206675",
+   "status": "hold-no-competitive-professional-evidence",
+   "source": "https://www.dcunited.com/news/d-c-united-signs-goalkeeper-grant-leveille-to-a-homegrown-contract",
+   "additionalSource": "https://www.dcunited.com/news/post-match-facts-dcvscp",
+   "note": "Confirmed first-team contract and 45-minute senior friendly, not competitive professional evidence; do not assign rating without separate review."
+  },
+  {
+   "name": "Ethan Scally",
+   "club": "LAFC",
+   "birthDate": "2008-06-08",
+   "status": "new-identity-and-effective-date-review",
+   "source": "https://www.lafc.com/news/lafc-announces-roster-moves-ahead-of-2027-mls-sprint-season",
+   "profile": "https://www.lafc.com/players/ethan-scally/",
+   "performanceSource": "https://www.mlsnextpro.com/players/ethan-scally/stats/",
+   "appearances": 12,
+   "minutes": 1022,
+   "effective": "2027-01-01",
+   "note": "Not present in A2C; actual MLS contract portion starts tomorrow. Must use new identity intake and date guard; do not treat as currently registered."
+  }
+ ]
+}
