@@ -42,10 +42,20 @@ export async function monitorInputs(now,mlsSeason="2026"){
   if(e.effective<=now)events.set(e.id,e);
  }
  const project=api.liveSquadModel.project(api.p2OpeningData,api.p2ExternalData,[...events.values()].filter(e=>e.effective<=now).sort((a,b)=>a.effective.localeCompare(b.effective)||a.id.localeCompare(b.id)),canon);
- const people=new Map();
+ const people=new Map(),clubAliases=new Map();
+ for(const c of clubs.values())for(const name of [c.club,provider.clubs[c.club]?.[1]])if(name){
+  const alias=api.moveClub(name);
+  if(clubAliases.has(alias)&&clubAliases.get(alias)!==c.club)clubAliases.set(alias,null);
+  else if(!clubAliases.has(alias))clubAliases.set(alias,c.club);
+ }
+ const resolveClub=name=>clubAliases.get(api.moveClub(name))??null;
  // Confirmed primary-ledger events take precedence over the draft baseline.
- for(const [club,rows] of [...project.clubs,...project.outside])for(const {row} of rows)
-  people.set(row[0],{key:row[0],club,name:row[1],birth:row[3],aliases:row[5]??[],espnId:null});
+ for(const [club,rows] of [...project.clubs,...project.outside])for(const {row} of rows){
+  const edit=project.edits.get(row[0]),loan=edit?.registrationChanged?edit.loan:api.p2OpeningData.reviewedLoans.find(l=>l.activeLoan&&
+   (l.tmId!=null&&row[4]!=null&&String(l.tmId)===String(row[4])||l.name===row[1]&&l.birth===row[3]));
+  people.set(row[0],{key:row[0],club,name:row[1],birth:row[3],aliases:row[5]??[],espnId:null,tm:row[4],overall:row[6],
+   loanRestricted:Boolean(loan),rightsClub:loan?canon(loan.parent??loan.owner):null});
+ }
  const sourceRows=new Map(cohorts.flatMap(c=>c.players.map(p=>[p.candidateId,p])));
  const rated=new Map(ratings.players.map(p=>[p.personKey,p]));
  for(const [raw,rows] of Object.entries(candidate.externalPatch.clubs))for(const p of rows){
@@ -57,9 +67,9 @@ export async function monitorInputs(now,mlsSeason="2026"){
    continue;
   }
   people.set(p.key,{key:p.key,club:canon(raw),name:p.name,birth:p.birth,aliases:[...(p.aliases??[]),source?.name,source?.fullName,source?.shortName].filter(Boolean),
-   espnId:source?.espnId?String(source.espnId):null,formerListing:r.evidence?.usage?.formerClub?canon(r.evidence.usage.club):null});
+   espnId:source?.espnId?String(source.espnId):null,tm:p.tm,overall:p.overall,loanRestricted:p.expansion.loanRestricted,rightsClub:p.expansion.rightsClub?canon(p.expansion.rightsClub):null,formerListing:r.evidence?.usage?.formerClub?canon(r.evidence.usage.club):null});
  }
- return {clubs,people,version:candidate.version,fold:api.valuationKey,sameClubSides};
+ return {clubs,people,version:candidate.version,fold:api.valuationKey,sameClubSides,resolveClub};
 }
 
 export function parseRoster(data,club){
@@ -127,7 +137,7 @@ export function detectRegistrationChanges({clubs,people,version,fold},rosters,{p
  return {schema:1,profile:version,active:false,date:now,clubCount:clubs.size,checkedRosters:rosters.size,failedClubs:[...clubs.keys()].filter(c=>!rosters.has(c)),review:review.sort((a,b)=>a.id.localeCompare(b.id)),unknown:unknown.sort((a,b)=>a.club.localeCompare(b.club)||a.espnId.localeCompare(b.espnId)),rosterSeasons:Object.fromEntries([...clubs.values()].map(c=>[c.club,c.season])),snapshot:Object.fromEntries(Object.entries(snapshot).sort(([a],[b])=>a.localeCompare(b)))};
 }
 
-export async function runMonitor({now,cache,previous,mlsSeason}){
+export async function collectMonitor({now,cache,previous,mlsSeason}){
  const input=await monitorInputs(now,mlsSeason),rosters=new Map(),clubs=[...input.clubs.values()];
  if(previous&&(previous.profile!==input.version||previous.active!==false||previous.date>now))throw Error("Previous snapshot is not from this profile/date");
  for(let i=0;i<clubs.length;i+=6)await Promise.all(clubs.slice(i,i+6).map(async c=>{
@@ -137,8 +147,9 @@ export async function runMonitor({now,cache,previous,mlsSeason}){
    rosters.set(c.club,parseRoster(data,c));
   }catch(e){console.error("Roster unavailable:",c.club,e.message);}
  }));
- return detectRegistrationChanges(input,rosters,{previous,now});
+ return {input,rosters,report:detectRegistrationChanges(input,rosters,{previous,now})};
 }
+export async function runMonitor(args){return (await collectMonitor(args)).report;}
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
  const [now,cache,previousFile,mlsSeason]=process.argv.slice(2);
  if(!now)throw Error("Usage: node tools/league-expansion/monitor-january-rosters.mjs YYYY-MM-DD [cache-dir|-] [previous-report|-] [MLS-season]");

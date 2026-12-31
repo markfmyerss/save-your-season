@@ -150,7 +150,7 @@ export function createCachedTransferSession(load){
    const wanted=[...new Set(ids)].filter(id=>!attempted.has(id)).slice(0,cap);
    for(const id of wanted){
     attempted.add(id);
-    try{const d=await load(id);if(Array.isArray(d?.response))fetched.set(id,movesFrom(d.response,firstDate));}catch{/* missing cached fixture */}
+    try{const d=await load(id);if(Array.isArray(d?.response)&&(d.errors==null||typeof d.errors==="object"&&Object.keys(d.errors).length===0))fetched.set(id,movesFrom(d.response,firstDate));}catch{/* missing cached fixture */}
    }
   }finally{busy=false;if(kind==="primary")primaryDone=true;else expansionDone=true;}
   return new Map(fetched);

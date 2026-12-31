@@ -1,0 +1,158 @@
+// Synthetic scenario tests only: none of these invented deals are live data.
+import assert from "node:assert/strict";
+import {mkdtemp,writeFile,rm,readFile} from "node:fs/promises";
+import {tmpdir} from "node:os";
+import {join} from "node:path";
+import {monitorInputs,detectRegistrationChanges,collectMonitor} from "./monitor-january-rosters.mjs";
+import {verifyExpansionEvidence,expansionQuery} from "./january-transfer-evidence.mjs";
+import {createCachedTransferSession,createTransferRequestSession} from "../../transfer-request-budget.mjs";
+import {movesFrom,sameName} from "../../transfer-source.mjs";
+
+const now="2027-01-10",slot=0,input=await monitorInputs(now);
+const {clubs,people}=input,cp=c=>clubs.get(c).providerId;
+const ledgerBefore=await readFile(new URL("../../live-squad-data.js",import.meta.url),"utf8");
+function fixture(){
+ const rosters=new Map([...clubs.keys()].map(c=>[c,[]])),byKey=new Map(),moved=new Set(),responses=new Map();
+ let generated=90000000,seq=1000000;
+ for(const p of people.values())if(rosters.has(p.club)&&p.birth){
+  const a={id:p.espnId??String(++generated),fullName:p.name,dateOfBirth:p.birth+"T00:00Z"};rosters.get(p.club).push(a);byKey.set(p.key,a);
+ }
+ const baseline=detectRegistrationChanges(input,rosters,{now});
+ const person=(from,{tm=false,linked=false,loan=false}={})=>[...people.values()].find(p=>p.club===from&&byKey.has(p.key)&&!moved.has(p.key)&&
+  Boolean(p.loanRestricted)===loan&&!p.formerListing&&(loan||!p.rightsClub||p.rightsClub===from)&&(!tm||p.tm!=null)&&(!linked||p.espnId)&&
+  !baseline.review.some(r=>r.key===p.key)&&
+  ![...people.values()].some(o=>o.club===p.club&&o.key!==p.key&&sameName(p.name,[o.name,...o.aliases])));
+ const transfer=(from,to,{type="Transfer",date="2027-01-08",sourceAt=null,keep=false,pick={},sourceId=null}={})=>{
+  const p=person(from,pick);assert(p,"No eligible fixture identity for "+from);
+  moved.add(p.key);const a=byKey.get(p.key);
+  if(!keep)rosters.get(from).splice(rosters.get(from).indexOf(a),1);
+  if(to)rosters.get(to).push(a);
+  const record={player:{id:sourceId??++seq,name:p.name},transfers:[{date,type,teams:{out:{id:cp(from),name:from},in:{id:to?cp(to):999999,name:to??"Untracked FC"}}}]};
+  const add=(club,r=record)=>{const id=cp(club);if(!responses.has(id))responses.set(id,[]);responses.get(id).push(r);};
+  if(sourceAt)add(sourceAt);
+  return {p,from,to,record,add,a};
+ };
+ const run=async({primary=[],typedRows=[],at=slot,session=null,previous=null,date=now}={})=>{
+  session??=createCachedTransferSession(async id=>({response:responses.get(id)??[]}));
+  await session.runPrimary(primary.map(cp));
+  return verifyExpansionEvidence({input,rosters,session,typedRows,now:date,slot:at,previous});
+ };
+ return {rosters,responses,transfer,run,baseline,person};
+}
+const eligible=(r,x)=>r.eligibleEvidence.find(e=>e.key===x.p.key),held=(r,x)=>r.review.find(e=>e.key===x.p.key);
+
+// Real draft and primary identity sets, mock data; existing-club receipts are
+// reused across scopes and one extra receiving-club request covers intra-new.
+{
+ const f=fixture(),a=f.transfer("Arsenal","Benfica",{pick:{tm:true},sourceAt:"Arsenal"}),b=f.transfer("Ajax Amsterdam","Manchester United",{sourceAt:"Manchester United",type:"Free"}),c=f.transfer("FC Porto","PSV Eindhoven",{sourceAt:"PSV Eindhoven"});
+ const results=await f.run({primary:["Arsenal","Manchester United"],typedRows:[{tm_id:String(a.p.tm),from_club:a.from,to_club:a.to,fee_type:"permanent",fee_eur:"1234567"}]});
+ assert.equal(results.active,false);assert.equal(results.checkedRosters,208);
+ assert.equal(eligible(results,a).feeEur,1234567);assert.equal(eligible(results,b).feeEur,0);assert.equal(eligible(results,c).feeEur,null);
+ assert.deepEqual(results.plannedExpansionClubIds,[cp(c.to)]);
+ for(const x of [a,b,c]){
+  const ev=eligible(results,x);assert.equal(ev.key,x.p.key);assert.equal(ev.from,x.from);assert.equal(ev.to,x.to);
+  assert.equal(ev.registrationSources.length,2);assert.equal(ev.effective,"2027-01-08");assert(!held(results,x));
+ }
+ // Same actual path, complete cached roster data from all 208 teams.
+ const tmp=await mkdtemp(join(tmpdir(),"sys-expansion-evidence-"));
+ try{
+  await Promise.all([...clubs.values()].map(c=>writeFile(join(tmp,"roster-"+c.espnId+".json"),JSON.stringify({team:{id:c.espnId},athletes:f.rosters.get(c.club)}))));
+  for(const [id,response] of f.responses)await writeFile(join(tmp,"api-"+id+".json"),JSON.stringify({response}));
+  const scanned=await collectMonitor({now,cache:tmp});
+  const session=createCachedTransferSession(async id=>JSON.parse(await readFile(join(tmp,"api-"+id+".json"),"utf8")));
+  await session.runPrimary([cp("Arsenal"),cp("Manchester United")]);
+  const offline=await verifyExpansionEvidence({...scanned,session,now,slot,typedRows:[]});
+  assert.equal(offline.checkedRosters,208);assert.equal(offline.eligibleEvidence.length,3);assert.equal(offline.primaryAttempts+offline.expansionAttempts,0);
+ }finally{await rm(tmp,{recursive:true,force:true});}
+}
+
+// Cross-scope priority, use the changed expansion side if primary source
+// doesn't yet list the move, enforce two additional distinct clubs per run.
+{
+ const f=fixture(),a=f.transfer("Arsenal","Benfica",{sourceAt:"Benfica"}),b=f.transfer("Ajax Amsterdam","Manchester United",{sourceAt:"Ajax Amsterdam"});
+ const c=f.transfer("FC Porto","PSV Eindhoven",{sourceAt:"PSV Eindhoven"}),d=f.transfer("Sporting CP","AZ Alkmaar",{sourceAt:"AZ Alkmaar"});
+ const report=detectRegistrationChanges(input,f.rosters,{now}),planned=expansionQuery({report,input,replies:new Map([[cp("Arsenal"),[]]]),slot});
+ assert.deepEqual(new Set(planned),new Set([cp(a.to),cp(b.from)]));
+ let attempts=[],used=0,clock=Date.parse("2027-01-10T18:11:00Z");
+ const session=createTransferRequestSession({mode:"scheduled",clock:()=>new Date(clock),sleep:async ms=>{clock+=ms;},transport:{
+  status:async()=>({limit:100,used,minute:9}),
+  club:async id=>{attempts.push(id);used++;return {limit:100,used,minute:9,moves:movesFrom(f.responses.get(id)??[],"2026-12-30")};}
+ }});
+ const r=await f.run({primary:["Arsenal"],session});assert.equal(r.primaryAttempts,1);assert.equal(r.expansionAttempts,2);
+ assert.deepEqual(new Set(attempts.slice(1)),new Set(planned));assert.equal(r.eligibleEvidence.length,2);
+ for(const x of [c,d])assert.match(held(r,x).reason,/quota or query priority/);
+}
+
+// Unresolved identity rows alone do not even initialize the provider status.
+{
+ const f=fixture(),a=f.transfer("Ajax Amsterdam","Arsenal",{keep:true,sourceAt:"Arsenal"});
+ let statusCalls=0;
+ const session=createTransferRequestSession({mode:"scheduled",clock:()=>new Date("2027-01-10T18:11:00Z"),transport:{
+  status:async()=>{statusCalls++;throw Error("Must not ask for quota");},
+  club:async()=>{throw Error("Must not ask for transfers");}
+ }});
+ const r=await f.run({session});
+ assert.match(held(r,a).reason,/Origin still/);assert.equal(r.plannedExpansionClubIds.length,0);assert.equal(statusCalls,0);
+}
+// Overloaded cross-scope groups rotate between slots rather than always
+// spending both requests on the same first two unresolved rows.
+{
+ const f=fixture(),a=f.transfer("Arsenal","Benfica"),b=f.transfer("Ajax Amsterdam","Manchester United"),c=f.transfer("FC Porto","Chelsea"),d=f.transfer("Sporting CP","Villarreal CF");
+ const report=detectRegistrationChanges(input,f.rosters,{now});
+ const planned=new Set([0,1].flatMap(slot=>expansionQuery({report,input,replies:new Map(),slot})));
+ assert.deepEqual(planned,new Set([cp(a.to),cp(b.from),cp(c.from),cp(d.from)]));
+}
+
+// Contradictory source types on two different club replies. The additional
+// club was requested for another move, not just to re-query an existing one.
+{
+ const f=fixture(),a=f.transfer("Arsenal","Benfica",{sourceAt:"Arsenal"}),b=f.transfer("Benfica","Manchester United",{sourceAt:"Benfica"});
+ const conflicting=structuredClone(a.record);conflicting.transfers[0].type="Loan";a.add("Benfica",conflicting);
+ const r=await f.run({primary:["Arsenal","Manchester United"]});assert.match(held(r,a).reason,/conflicting/);assert(eligible(r,b));
+}
+
+// Same reply repeated on both sides, fee/type validation and date boundaries.
+{
+ const f=fixture(),a=f.transfer("Arsenal","Ajax Amsterdam",{pick:{tm:true},sourceAt:"Arsenal",date:"2026-12-31"});
+ const b=f.transfer("Ajax Amsterdam","Chelsea",{pick:{tm:true},sourceAt:"Chelsea"}),c=f.transfer("Ajax Amsterdam","Villarreal CF",{sourceAt:"Ajax Amsterdam",date:"2027-01-15"});
+ const duplicate=structuredClone(a.record);a.add("Ajax Amsterdam",duplicate);
+ const r=await f.run({primary:["Arsenal","Chelsea","Villarreal CF"],typedRows:[
+  {tm_id:String(a.p.tm),from_club:a.from,to_club:"Ajax",fee_type:"permanent",fee_eur:""},
+  {tm_id:String(b.p.tm),from_club:"Ajax",to_club:b.to,fee_type:"loan",fee_eur:"1"}
+ ]});
+ assert.equal(eligible(r,a).sourceDate,"2026-12-31");assert.equal(eligible(r,a).effective,"2027-01-01");assert.equal(eligible(r,a).feeEur,null);
+ assert.match(held(r,b).reason,/disagrees/);assert.match(held(r,c).reason,/future/);
+}
+
+// No automatic MLS entry, intra-MLS move or outbound authorization. Existing
+// known loans and new loan/recall events remain held even with exact rosters.
+for(const [from,to,type,pick,pattern] of [
+ ["Arsenal","San Diego FC","Transfer",{},/MLS receiver/],
+ ["LAFC","Manchester United","Transfer",{},/MLS departure/],
+ ["Inter Miami CF","San Diego FC","Free",{},/MLS receiver/],
+ ["Ajax Amsterdam","Arsenal","Loan",{},/Loan or loan return/],
+ ["Benfica","Arsenal","Return from loan",{},/Loan or loan return/],
+ ["Benfica","Arsenal","Transfer",{loan:true},/Loan or loan return/]
+]){
+ const f=fixture(),x=f.transfer(from,to,{type,pick,sourceAt:clubs.get(from).expansion?from:to});
+ // Both-new route preference is destination; make receipt available there too.
+ x.add(clubs.get(to).expansion?to:from);
+ const r=await f.run();assert(!eligible(r,x));assert.match(held(r,x).reason,pattern);assert(held(r,x).typedEvidence);
+}
+
+// Known absence, unknown destination, dual origins, stale MLS rows, malformed
+// source identities, invalid dates and unavailable origin all stop admission.
+{
+ const f=fixture(),a=f.transfer("Ajax Amsterdam",null,{pick:{linked:true},sourceAt:"Ajax Amsterdam"}),b=f.transfer("FC Porto","Arsenal",{keep:true,sourceAt:"Arsenal"});
+ const r=await f.run({primary:["Arsenal"]});assert.match(held(r,a).reason,/untracked destination/);assert.equal(held(r,a).reportedDestination,"Untracked FC");assert.match(held(r,b).reason,/Origin still/);assert.equal(r.eligibleEvidence.length,0);
+}
+for(const mode of ["missing-origin","bad-dob","bad-id","bad-date","early"]){
+ const f=fixture(),x=f.transfer("Arsenal","Benfica",{sourceAt:"Arsenal",date:mode==="bad-date"?"2027-01-32":mode==="early"?"2026-12-30":"2027-01-08"});
+ if(mode==="missing-origin")f.rosters.set("Arsenal",[]);
+ if(mode==="bad-dob")x.a.dateOfBirth="2000-01-01T00:00Z";
+ if(mode==="bad-id")x.record.player.id=null;
+ const r=await f.run({primary:["Arsenal"],previous:f.baseline});assert(!eligible(r,x));if(mode!=="bad-dob")assert(held(r,x));else assert(r.unknown.some(a=>a.espnId===String(x.a.id)));
+ if(mode==="missing-origin")assert.equal(r.checkedRosters,207);
+}
+assert.equal(await readFile(new URL("../../live-squad-data.js",import.meta.url),"utf8"),ledgerBefore);
+console.log("PASS A5.7b: 208-club cached rehearsal; primary receipt reuse, two-query priority, cross-scope/intra-cohort evidence, independent source/date/fee checks, MLS/loan/unknown/partial holds; no ledger changes or real source requests.");
