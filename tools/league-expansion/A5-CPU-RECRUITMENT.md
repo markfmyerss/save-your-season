@@ -65,3 +65,26 @@ labeled-estimate standard). The rehearsal sets it; **the real release manifest m
 Offline result, two managed clubs, one season each: January 8 moves from the new leagues to the top
 five and about 15 MLS imports; summer 15–22 and about 60–65. Real-world volume to the top five is
 probably higher; raise `interest` or the ceilings if the owner wants more.
+
+### Tuning, 2026-12-31: the best prospects now move
+
+Owner asked how often the best young players leave. Measured on one January and
+summer (two managed clubs): 1 of the best 10 and 4-5 of the best 25 (age 23 or
+under, by potential) joined a top-five club, almost none a leading one. Owner
+approved aiming for about a third of the best 25.
+
+Changes, all behind `transferPathways`:
+
+- Top-five clubs buy a top prospect even when the position is full
+  (`Step-up prospect`, `Step-up squad place`).
+- Players with potential 84+ are offered to the 20 strongest clubs as well as a
+  random shortlist.
+- A much stronger top-five buyer can take a player without ready cover
+  (`expansionStepSale`), if the seller keeps more than 22 players and enough in
+  that position.
+- Potential 83+ is pursued less often in January (.10) than summer (.40).
+- No pathway move before age 18.
+
+Result: 5 of the best 10 and 7-8 of the best 25 moved. All went to top-five
+clubs, mostly leading ones. Test season totals: 8 January, 31 summer step-ups.
+Only one season measured; multi-season rates are unknown.

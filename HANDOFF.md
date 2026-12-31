@@ -60,6 +60,12 @@ Base: public main `053a519be60e89b77a1d9a4bcc71a01b00ee7e67` (December 30, 2026)
      Browser full season (before the trim): no errors; season-end pause 5.5s (was 4.6s), summer
      advance about 3s (was 2s). Not re-timed after the trim; old-save and phone runs not repeated.
      Release manifest must set `transferPathways: true`.
+   - DONE (2026-12-31, owner approved): best prospects now move. About a third of the best 25 a
+     season (was 4-5), top 10: 5. Changed `market-expansion-policy.js`, `transfer-offers.js`,
+     `competitive-bids.js`, `player-preferences.js`, `verify-a5-pathways.cjs`; details in the last
+     section of `A5-CPU-RECRUITMENT.md`. Passed: A5 pathways, admission --season, January career,
+     MLS transition, A5 loans, A3, A4a-c, A1, live squads, career runtime, phase34. Not run: browser
+     test since this tuning; more than one season.
    - NEXT: owner tries the volumes; merge main into this branch (Compare fix) before any release.
    - Changed: `a5-mls-recheck-decision.json` (new), `apply-a5-mls-additions.cjs`,
      `verify-a5-mls-additions.cjs`, `verify-a5-admission.cjs`, `build-a5-candidate.sh`, MLS

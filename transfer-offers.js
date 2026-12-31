@@ -427,6 +427,15 @@ function stepUpRecruitmentFit(player,seller,buyer){
   return {...base,score,strategy,ovr,standard:buyer.standard,targetRole:base.role,targetQuality:ovr,targetFloor:Math.round(buyer.standard-4),
     reason:strategy+" · "+buyer.profile.style};
 }
+// A much bigger top-five club's bid is one these leagues accept, even without
+// ready cover, as long as the squad can still field the position.
+function expansionStepSale(player,seller,buyer){
+  if(typeof expansionPathwaysActive!=="function"||!expansionPathwaysActive())return false;
+  const rules=marketExpansionPolicy.pathways;
+  if(!expansionClubPolicy(seller.club)||!rules.topLeagues.includes(marketClubLeague(buyer.club))||rules.topLeagues.includes(marketClubLeague(seller.club)))return false;
+  const left=seller.roster.filter(p=>p.position===player.position).length-1;
+  return seller.roster.length>22&&buyer.standard>=seller.standard+3&&left>=({GK:2,DEF:5,MID:4,FWD:3}[player.position]??3);
+}
 function cpuSellerOptions(seller,global){
   return Object.entries(seller.byRole).filter(([,group])=>group.length>=3).flatMap(([position,group])=>{
     const ranked=[...group].sort((a,b)=>b.ovr-a.ovr);
@@ -622,6 +631,9 @@ function recruitExpansionPathways(contexts,date){
   let room=Math.min(step.perRun[window],step.perWindow[window]-moves().filter(upward).length);
   if(room>0){
     const buyers=everyClub.filter(top);
+    // The very best prospects are on the biggest clubs' radar, not a random few.
+    const strength=new Map(buyers.map(b=>[b,context(b).standard]));
+    const biggest=[...buyers].sort((a,b)=>strength.get(b)-strength.get(a)).slice(0,20);
     const targets=careerMarketLeagueCatalog.clubs().map(marketCanonicalClub).filter(c=>c!==managedClub).flatMap(club=>marketCpuRoster(club).map(player=>{
       const age=calculatePlayerAge(valuationBirthDate(player,club),marketToday());
       if(!(age<=25))return null;
@@ -629,15 +641,16 @@ function recruitExpansionPathways(contexts,date){
       const potential=developmentDisplay(developmentEntry(player,club)?.[1]??playerImpact(player,club),player.position);
       if(!marketExpansionPolicy.stepUpCandidate({age,ovr,potential}))return null;
       const id=marketPlayerKey(player,club);
-      return marketRandom(careerId+key+id+"step")<step.interest[window]?{club,player,rank:ovr+potential+marketRandom(careerId+key+id+"rank")*8}:null;
+      return marketRandom(careerId+key+id+"step")<(potential>=step.starPotential?step.starInterest:step.interest)[window]?{club,player,potential,rank:ovr+potential+marketRandom(careerId+key+id+"rank")*8}:null;
     }).filter(Boolean)).sort((a,b)=>b.rank-a.rank).slice(0,step.scouted);
     for(const t of targets){
       if(room<=0)break;
       const done=moves();
       if(done.filter(m=>upward(m)&&marketCanonicalClub(m.from)===t.club).length>=step.perSeller[window]||!available(t.player,t.club))continue;
       const price=marketValueMillions(t.player,t.club);
-      const open=buyers.filter(b=>done.filter(m=>upward(m)&&marketCanonicalClub(m.to)===b).length<step.perBuyer&&unreservedRecruitBudget(b)>=price*.8)
-        .sort((a,b)=>marketRandom(date+t.player.name+a)-marketRandom(date+t.player.name+b)).slice(0,24);
+      const able=buyers.filter(b=>done.filter(m=>upward(m)&&marketCanonicalClub(m.to)===b).length<step.perBuyer&&unreservedRecruitBudget(b)>=price*.8)
+        .sort((a,b)=>marketRandom(date+t.player.name+a)-marketRandom(date+t.player.name+b));
+      const open=[...new Set([...(t.potential>=84?able.filter(b=>biggest.includes(b)):[]),...able.slice(0,24)])];
       if(attempt(t.club,t,open,"step"))room--;
     }
   }

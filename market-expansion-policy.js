@@ -22,6 +22,8 @@ const pathways=Object.freeze({
   topLeagues:Object.freeze(['Premier League','La Liga','Bundesliga','Serie A','Ligue 1']),
   stepUp:Object.freeze({
     interest:{summer:.55,january:.35},   // chance a qualifying player is pursued
+    // The standouts mostly move in summer, and not all in their first one.
+    starPotential:83,starInterest:{summer:.40,january:.10},
     perWindow:{summer:30,january:8},     // plausibility ceiling across all three leagues
     perRun:{summer:6,january:3},         // spreads business over the window
     perBuyer:2,perSeller:{summer:4,january:2},scouted:60
@@ -33,15 +35,16 @@ const pathways=Object.freeze({
   // year, close to the league's reported 2026 incoming total.
   mlsAllowance:Object.freeze({summer:.13,january:.07,floor:1,ceiling:30})
 });
-const stepUpCandidate=({age,ovr,potential})=>Number.isFinite(age)&&(age<=23&&potential>=76||age<=25&&ovr>=73);
+// No international move before 18.
+const stepUpCandidate=({age,ovr,potential})=>Number.isFinite(age)&&age>=18&&(age<=23&&potential>=76||age<=25&&ovr>=73);
 // A top-five club also signs players who are not yet an obvious upgrade: near
 // its first-team level, or young with a ceiling above it. It will not stack a
 // position that already has enough players at least as good.
 function stepUpFits({age,ovr,potential,standard,asGoodInPosition,position}){
   const room={GK:2,DEF:5,MID:4,FWD:4}[position];
-  if(!room||!(asGoodInPosition<room))return null;
-  if(ovr>=standard-4)return 'Competitive squad depth';
-  return age<=23&&potential>=standard+1&&ovr>=standard-14?'High-potential prospect':null;
+  // Big clubs buy a top prospect whether or not the position is already full.
+  if(age<=23&&potential>=standard-3&&ovr>=standard-12)return 'Step-up prospect';
+  return room&&asGoodInPosition<room&&ovr>=standard-7?'Step-up squad place':null;
 }
 // MLS mostly buys from below the top five leagues; from them it takes veterans.
 function mlsTargetAllowed({sellerLeague,age}){

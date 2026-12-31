@@ -54,7 +54,7 @@ function preferenceEuropean(club){
  return preferenceEuropeanOutlook(participation,preferenceRankSnapshot().get(canonical),atEnd);
 }
 function preferenceOpportunity(player,club,ctx,fit=null,sourceClub=club){
- if(fit?.strategy)return ({'First-team upgrade':.88,'First-team replacement':.88,'Replacement depth':.57,'Succession signing':.64,'Competitive squad depth':.57,'High-potential prospect':.42,'High-potential prospects':.42})[fit.strategy]??.58;
+ if(fit?.strategy)return ({'First-team upgrade':.88,'First-team replacement':.88,'Replacement depth':.57,'Succession signing':.64,'Competitive squad depth':.57,'Step-up squad place':.66,'Step-up prospect':.60,'High-potential prospect':.42,'High-potential prospects':.42})[fit.strategy]??.58;
  const roster=ctx?.roster??(club===managedClub?managedPlayers():marketCpuRoster(club));
  if(club===managedClub&&roster.some(p=>p.id&&p.id===player.id)){
   const slot=reconciledOrder(savedTeamSheet.order,savedTeamSheet.formation,availableTeam()).indexOf(player.id);
