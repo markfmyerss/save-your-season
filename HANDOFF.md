@@ -22,12 +22,26 @@ Base: public main `053a519be60e89b77a1d9a4bcc71a01b00ee7e67` (December 30, 2026)
 - Commit and push after every finished piece and before long/risky work; do not wait for an approaching usage limit. Before each push inspect the staged file list and diff (including generated data) for passwords, API keys, credentials, private information or unintended artifacts. This repository is public. Never include raw archives, personal paths, private account details or credentials.
 - Update **HANDOFF.md** with every push: finished, partially done, exact next step, changed files, checks run/results, known issues. Clearly label **UNFINISHED/BROKEN** at the top if pushing incomplete or broken work. Verify the remote branch head after pushing. Preserve the existing public-main maintenance/approval boundaries in AGENTS.md.
 
+## A5 part 6 — January sync with a second source (Claude, 2026-12-30)
+
+**Built and tested on this branch only. NOT on main: the live sync still uses the paused archive until the owner approves a separate live change.**
+
+- `transfer-source.mjs` (pure matching rules), `api-football-clubs.json` (208 provider club IDs; San Diego FC was found by name only and needs confirming before use), and a new block in `refresh-live-squads.mjs`. The key comes from the `API_FOOTBALL_KEY` repo secret; without it that block is skipped.
+- **Rule:** a deal is confirmed only with a matching source move (name, both clubs, date, one clear type), the player on the new ESPN roster by exact name and birth date, and gone from the old one. The Premier League feed must not disagree on type. Loan returns, conflicts and unclear names stay held. Unknown fees stay null.
+- **Requests:** at most 22 clubs a run, four runs a day (free limit 100). Clubs with roster changes first, then a rotating sweep.
+- **Existing bug fixed here, still present on main:** RC Celta Fortuna and Real Sociedad II used their parents' ESPN IDs, so their rosters were empty and first-team call-ups looked like transfers. A 1 January simulation went from 11 review items to 2 (Marc Domenech, Hugo López; both real roster differences to check).
+- **Accuracy on summer 2026:** of 133 testable Premier League arrivals, 131 matched with the correct type, 0 wrong, 2 held (nicknames). This tested matching, not the roster checks, because past rosters are unavailable.
+- **Checks:** `verify-transfer-source.mjs` (invented January, real sync script), `verify-live-squads.cjs`, `verify-live-sync.mjs`, and a read-only GitHub dry run dated 1 January (142 rosters, 10 requests, 2 held, 0 confirmed). Edit `tools/league-expansion/january-dry-run.txt` to run it again.
+- **Limits:** every refresh date seen in the source was a Monday, so confirmations may lag by up to a week. Moves from tracked clubs to untracked clubs are not detected by this block. No real January deal has been through it yet.
+
+**Exact next step:** (1) owner decision on the live change; main needs its own small version because this branch's refresher also uses expansion registry helpers; (2) Phase A: event routing for the new cohorts, whose profile still has `liveSquads:false`; (3) the open items in part 4.
+
 ## A5 part 5 — January transfer source test (Claude, 2026-12-30)
 
 **No runtime or live-site change. Source not yet adopted; owner decides after seeing the results.**
 
 - **Why:** the Transfermarkt archive's page says its pipeline is paused since mid-July 2026. ESPN's `transactions` endpoint is empty after September 2025 for all ten leagues. ESPN rosters still work.
-- **Test:** `probe-api-football.mjs` with `.github/workflows/probe-api-football.yml` (runs only when those files change on this branch; read-only; the repo secret `API_FOOTBALL_KEY` is never printed). It used 9 of 100 free daily requests.
+- **Test:** a read-only probe script, since removed; the repo secret `API_FOOTBALL_KEY` was never printed. It used 9 of 100 free daily requests.
 - **Works on the free plan:** `/transfers?team=ID` returned moves into September 2026 for Man City 50, Chelsea 49, Sporting 228, Ajax 194, Inter Miami 9568 and Barcelona 529. `/teams?season=2026` is refused (free seasons are 2022–2024), so team IDs must be mapped another way.
 - **Accuracy:** all 20 permanent or free first-team summer arrivals at City and Chelsea in the Premier League feed were present with the same origin.
 - **Handle in any importer:** the same move often appears twice one day or more apart; names are abbreviated and carry no birth date; fees are almost always absent.
