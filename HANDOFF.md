@@ -66,6 +66,10 @@ Base: public main `053a519be60e89b77a1d9a4bcc71a01b00ee7e67` (December 30, 2026)
      section of `A5-CPU-RECRUITMENT.md`. Passed: A5 pathways, admission --season, January career,
      MLS transition, A5 loans, A3, A4a-c, A1, live squads, career runtime, phase34. Not run: browser
      test since this tuning; more than one season.
+   - DONE: browser run with the tuning (b2b513f, temporary copy): Arsenal full season, summer,
+     reload, no errors or 404s. Season-end 5.2s, summer steps about 2.4s, full-season sim 335s
+     (before pathways: 4.6s, 2s, 293s). Step-ups to top five: 8 January, 30 summer (includes
+     Froholdt and Aghehowa). No one-keeper squads by August. Not repeated: old-save and phone runs.
    - NEXT: owner tries the volumes; merge main into this branch (Compare fix) before any release.
    - Changed: `a5-mls-recheck-decision.json` (new), `apply-a5-mls-additions.cjs`,
      `verify-a5-mls-additions.cjs`, `verify-a5-admission.cjs`, `build-a5-candidate.sh`, MLS
