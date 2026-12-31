@@ -111,3 +111,7 @@ Total 530 → 561 → 607. Clubs above 20 rated rows: 1 → 4 → 13. Still not 
 ## Reproduce
 
 `node tools/league-expansion/build-a5-mls-depth-followup.cjs` and `node tools/league-expansion/verify-a5-mls-depth-followup.cjs`. Input facts and specific external source URLs: `a5-mls-depth-followup-evidence.json`. Approved decision: `a5-mls-depth-decision.json`. Complete per-player ledger: `data/league-expansion/mls-depth-followup-a5.json`. The prior valuation code is extracted into a shared helper with no output change; original first review replay, original A5 draft replay, and static publication passed. No actual browser/Pages artifact check.
+
+## Owner approval addendum (2026-12-31)
+
+All 46 remaining OVR/POT/value proposals from this follow-up are approved by the owner. The exact approved rows are bound to the original ledger SHA in `a5-mls-followup-decision.json`; `mls-depth-followup-approved-a5.json` is the separately compiled, inactive supplement. Together with the initial 31 and position-reviewed 49, all 126 proposed additions now have owner-approved editorial estimates (656 combined raw rated MLS rows). The 52 remaining evidence holds are unchanged. Current registration/rights for the 126 are not verified; no candidate integration, runtime, contract or recruitment eligibility changes. Run `node tools/league-expansion/verify-a5-mls-followup-approved.cjs`.
