@@ -1,4 +1,4 @@
-from playwright.sync_api import sync_playwright, Error
+from playwright.sync_api import sync_playwright, Error, expect
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -119,8 +119,8 @@ with sync_playwright() as pw:
  p.locator('#market-query').fill('Cavan Sullivan')
  card=p.locator('#market-results .target-card').filter(has_text='Cavan Sullivan')
  card.locator('.market-player-link').click()
- assert 'Right midfielder / Right winger' in p.locator('#player-profile-description').inner_text()
- assert 'Left midfielder / Left winger' in p.locator('#profile-secondary-position').inner_text()
+ expect(p.locator('#player-profile-description')).to_contain_text('Right midfielder / Right winger',timeout=15000)
+ expect(p.locator('#profile-secondary-position')).to_contain_text('Left midfielder / Left winger',timeout=15000)
  p.locator('#player-back').click()
  p.wait_for_function("location.hash==='#transfers'")
  print('PASS Sullivan primary and secondary positions in browser profile',flush=True)
