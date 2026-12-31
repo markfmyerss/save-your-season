@@ -4,7 +4,12 @@
 const fs=require('node:fs'),path=require('node:path');
 const root=path.resolve(__dirname,'../..');
 const source=require('../../data/league-expansion/mls-offseason-decisions-a5.json');
-const candidate=require('../../data/market-candidates/expansion-a5-candidate.json');
+// This is a dated A5.8 review. It replays against the squads it reviewed, before
+// A5.9 moved any player, so its evidence links stay intact.
+const reviewedCommit='4bed52e9669de9369cdb170e8930d8f6c66a39bc',reviewedSha='4a47612b72e7c56cf4016d21225d9d394a0dc783ea6dbcecb8fe073521f77a2d';
+const candidateRaw=require('node:child_process').execFileSync('git',['show',reviewedCommit+':data/market-candidates/expansion-a5-candidate.json'],{cwd:root,maxBuffer:60*1024*1024});
+require('node:assert/strict').equal(require('node:crypto').createHash('sha256').update(candidateRaw).digest('hex'),reviewedSha);
+const candidate=JSON.parse(candidateRaw);
 const output=path.join(root,'data/league-expansion/mls-offseason-review-a5.json');
 const fold=s=>s.normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
 const adverse=new Set(['option-declined','out-of-contract','in-discussions','loan-ending','retired','decision-pending','purchase-option-exercised','transfer-announced','loan-term-announced']);
@@ -35,4 +40,4 @@ function build(d=source,c=candidate){
   rows,unlinked};
 }
 if(require.main===module){const data=build();fs.writeFileSync(process.argv[2]??output,JSON.stringify(data,null,2)+'\n');console.log(data.summary);}
-module.exports={build,fold};
+module.exports={build,fold,candidate};

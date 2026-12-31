@@ -1,11 +1,11 @@
 'use strict';
-// Loan return clock for the 20 opening loans of the new cohorts, in the real
+// Loan return clock for the 16 opening loans of the new cohorts, in the real
 // runtime. --seasons also plays to January 2028 through a real save/rollover.
 const path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict');
 const {root,policy,base,rehearsal,checkout}=require('./a5-rehearsal.cjs');
 const {makeContext}=require(path.join(root,'verify-career-runtime.cjs'));
-const terms=require('./a5-loan-terms.json').rows;
-assert.equal(terms.length,20);
+const terms=require('./a5-loan-terms-rights.json').rows;
+assert.equal(terms.length,16);
 const manifest=rehearsal('labeled-estimate'),rows=Object.values(manifest.externalPatch.clubs).flat();
 const noClock=structuredClone(manifest);delete Object.values(noClock.externalPatch.clubs).flat().find(r=>r.expansion.loanRestricted).expansion.loan.clock;
 assert.throws(()=>policy.prepareRelease(base,noClock),/without a reviewed return clock/);
@@ -37,6 +37,8 @@ assert.equal(live.run('(seasonOpening.loanReturns??[]).length'),0);
 const x=make('Arsenal');x.run('initializeManagedSquad();initializeBudgets();');
 assert.equal(x.run('settleExpansionLoans(expansionLoansThrough())'),false);
 const thinBefore=check(x,'2026-12-29','opening');
+assert.equal(x.run("settleExpansionLoans('2027-05-30')"),false);
+assert.equal(x.run("settleExpansionLoans('2027-05-31')"),true);check(x,'2027-05-31','may');
 assert.equal(x.run("settleExpansionLoans('2027-06-29')"),false);
 assert.equal(x.run("settleExpansionLoans('2027-06-30')"),true);const thinJune=check(x,'2027-06-30','june');
 assert.equal(x.run("settleExpansionLoans('2027-06-30')"),false);check(x,'2027-06-30','june repeat');
@@ -63,21 +65,21 @@ commitCareerRecord=async(id,revision,raw)=>{globalThis.savedRaw=raw;globalThis.n
  const y=make('Arsenal');y.run('initializeManagedSquad();initializeBudgets();queueMatchday(iso(simulationDate));');setup(y);
  play(y,'atEnd');
  const count=z=>z.json("(seasonOpening.loanReturns??[]).filter(r=>r.expansionLoanKey).map(r=>r.name)");
- assert.equal(count(y).length,18);console.log('Season end',y.run('iso(simulationDate)'),'returned',count(y).length);
+ assert.equal(count(y).length,14);console.log('Season end',y.run('iso(simulationDate)'),'returned',count(y).length);
  assert(await y.run('finishSummerWindow()'));assert(y.c.reloaded);
  const saved=JSON.parse(y.run('JSON.stringify(parseSeasonSave(savedRaw))'));
  const z=make('Arsenal',saved);z.run('restoreSeasonTransfers(restoredSeason);normalizeWorldRosterOwnership();reconcileSavedLineupForRosterChange();initializeBudgets();');setup(z);
- assert.equal(z.run('seasonYear'),2027);assert.equal(count(z).length,18);
+ assert.equal(z.run('seasonYear'),2027);assert.equal(count(z).length,14);
  const where=()=>z.json("['Matt Turner','Santiago Moreno'].map(n=>{const l=expansionLoanCommitments().find(l=>l.name===n);return [n,marketCpuRoster(l.borrower).some(p=>p.p2ExternalKey===l.key),l.tracked&&marketCpuRoster(l.parent).some(p=>p.p2ExternalKey===l.key)]})");
  assert.deepEqual(where(),[['Matt Turner',true,false],['Santiago Moreno',true,false]]);
  z.run('queueMatchday(iso(simulationDate));');
- play(z,"iso(simulationDate)>='2027-12-31'");assert.equal(z.run('iso(simulationDate)'),'2027-12-31');assert.equal(count(z).length,18);
- play(z,"iso(simulationDate)>='2028-01-02'");assert.equal(count(z).length,20);assert.equal(new Set(count(z)).size,20);
+ play(z,"iso(simulationDate)>='2027-12-31'");assert.equal(z.run('iso(simulationDate)'),'2027-12-31');assert.equal(count(z).length,14);
+ play(z,"iso(simulationDate)>='2028-01-02'");assert.equal(count(z).length,16);assert.equal(new Set(count(z)).size,16);
  assert.equal(where()[0][1],false);assert.equal(where()[1][1],false);
  assert(await z.run('storeSeason()'));const again=JSON.parse(z.run('JSON.stringify(parseSeasonSave(savedRaw))'));
  const w=make('Arsenal',again);w.run('restoreSeasonTransfers(restoredSeason);normalizeWorldRosterOwnership();');
- assert.equal(count(w).length,20);assert.equal(w.run('settleExpansionLoans(expansionLoansThrough())'),false);
- console.log('January 2028: all 20 returned once and the reload adds none.',where(),'New England keepers:',w.run("marketCpuRoster('New England Revolution').filter(p=>p.position==='GK').length"));
+ assert.equal(count(w).length,16);assert.equal(w.run('settleExpansionLoans(expansionLoansThrough())'),false);
+ console.log('January 2028: all 16 returned once and the reload adds none.',where(),'New England keepers:',w.run("marketCpuRoster('New England Revolution').filter(p=>p.position==='GK').length"));
 }
-console.log('PASS A5 loans: 18 return for 30 June 2027 and 2 for 31 December 2027; 12 rejoin modelled owners and can be sold, 8 leave without an invented squad; published careers unchanged.');
+console.log("PASS A5 loans: 1 returns for 31 May 2027, 13 for 30 June and 2 for 31 December; "+terms.filter(t=>t.ownerTracked).length+" rejoin modelled owners and can be sold, "+terms.filter(t=>!t.ownerTracked).length+" leave without an invented squad; published careers unchanged.");
 })().catch(e=>{console.error(e);process.exitCode=1;});

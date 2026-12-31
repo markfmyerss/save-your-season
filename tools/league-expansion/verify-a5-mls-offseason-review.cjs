@@ -1,8 +1,7 @@
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
-const {build}=require('./build-a5-mls-offseason-review.cjs');
+const {build,candidate}=require('./build-a5-mls-offseason-review.cjs');
 const source=require('../../data/league-expansion/mls-offseason-decisions-a5.json');
-const candidate=require('../../data/market-candidates/expansion-a5-candidate.json');
 const result=build();
 assert.equal(fs.readFileSync(path.join(__dirname,'../../data/league-expansion/mls-offseason-review-a5.json'),'utf8'),JSON.stringify(result,null,2)+'\n');
 assert.equal(source.active,false);assert.equal(result.active,false);assert.equal(result.autoApprove,false);

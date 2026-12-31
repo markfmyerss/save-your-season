@@ -13,7 +13,7 @@ assert.throws(()=>policy.prepareRelease(base,{...rehearsal('labeled-estimate'),a
 assert.throws(()=>policy.prepareRelease(base,{...draft,admissionStandard:'labeled-estimate'}),/inactive or unapproved release/);
 const manifest=rehearsal('labeled-estimate'),rows=Object.values(manifest.externalPatch.clubs).flat();
 const blocked=rows.filter(r=>!r.recruit);
-assert.equal(rows.length,1465);assert.equal(rows.filter(r=>r.expansion.loanRestricted).length,20);
+assert.equal(rows.length,1465);assert.equal(rows.filter(r=>r.expansion.loanRestricted).length,16);
 assert(blocked.every(r=>r.expansion.loanRestricted||r.expansion.rightsClub&&r.expansion.rightsClub!==r.club));
 assert(rows.filter(r=>r.expansion.loanRestricted).every(r=>!r.recruit));
 const loan=structuredClone(manifest);Object.values(loan.externalPatch.clubs).flat().find(r=>r.expansion.loanRestricted).recruit=true;
