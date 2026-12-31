@@ -1,5 +1,7 @@
 # Save Your Season — league expansion handoff
 
+**UNFINISHED A5.7c:** inactive ledger/projection core and synthetic tests complete; shared-runner integration and career prefix/metadata wiring not yet done. No known broken checks. Do not release.
+
 **Status: A1–A4C complete as an inactive, tested draft. A5 is in progress (signing standard done; 77 rating corrections approved and applied to a new inactive draft; loan return clock approved and implemented, inactive; first live registration audit clean). A6 not started. Do not merge into main or activate any new league/cohort without the owner's explicit approval.** No known broken checks in this checkpoint; the expansion is intentionally incomplete as a feature.
 
 Base: public main `053a519be60e89b77a1d9a4bcc71a01b00ee7e67` (December 30, 2026). Includes Claude's `d8ca62f` test repairs and the two subsequent documentation commits. The first shared branch commit consolidates the previous local A1–A3 checkpoints onto that actual Git history. Only this branch is being handed off. No expansion work is on the public site; separately, main has the January sync changes `9c6bbd5` and `e55e5df` (see A5 part 6).
@@ -24,7 +26,7 @@ Base: public main `053a519be60e89b77a1d9a4bcc71a01b00ee7e67` (December 30, 2026)
 
 ## START HERE — current next step (2026-12-30, Codex)
 
-Clean stop: A5.7b complete and tested as an inactive evidence-only pipeline. No half-finished coding or known broken checks. This section supersedes older next steps.
+Intermediate safe checkpoint: A5.7c core is done. Next, wire the cache-only shared runner after the primary stage using in-memory primary events and roster cache, then the approved-profile-only runtime prefix and metadata preservation in a temporary career harness. No live requests or activation. This section supersedes older next steps.
 
 1. **Next: A5.7c — version-specific transfer ledger and career integration (High reasoning).** Implement a new immutable, non-active/test-only ledger and profile-specific append-only projection. Use A5.7b's `verifyExpansionEvidence` from the *same* serialized primary source session after its primary stage; reuse ESPN rosters/primary responses, reconcile newly confirmed primary events in memory (not just a stale disk snapshot), and constrain candidate events to the actual profile's stable keys. Preserve expansion metadata, approved OVR/POT/finance/loan/rights fields, and deduplicate any shared primary event. Only eligible typed evidence from European permanent/free moves may be staged automatically for the new profile; MLS, loans, new identities/untracked routes and conflicts stay held. No change to old profile prefixes or existing careers. New careers may consume a coherent-date prefix only when separately approved and released. Keep both draft directories out of Pages, no default profile activation.
 2. **A5.7d:** held-transfer queue and notification compatibility; **A5.7e:** full transfer scenarios, old-save regressions and dry run. No independent scheduled job or real authenticated branch calls. The inactive profile remains `liveSquads:false` pending release.
@@ -32,6 +34,13 @@ Clean stop: A5.7b complete and tested as an inactive evidence-only pipeline. No 
 4. **Waiting on owner:** nine price proposals, eight held ratings, Marc Domenech and Hugo López. Live main's first January runs start 00:11 UTC on 1 January 2027; monitor without triggering unnecessary API requests.
 
 A6 not started. No merge, activation or publication without explicit owner approval.
+
+## A5.7c intermediate — inactive ledger core (Codex, 2026-12-30)
+
+- Done: added immutable, profile-scoped event projection and append/dedup validation. Core uses actual draft's stable primary/expansion keys and merged baseline. Only tracked European permanent/free routes can be staged; the same primary event counts once, discrepancies held, unsupported primary/expansion routes fail closed. Existing primary projection unchanged.
+- Changed: `live-squad-model.js`, `tools/league-expansion/january-transfer-ledger.mjs`, `tools/league-expansion/verify-a5-january-ledger.mjs`, `HANDOFF.md`. No actual event or release data committed.
+- Checks: new ledger synthetic verifier passed (three route types, immutable replay, duplicate shared fee, holds, coherent cutoff); static publication guard passed. Actual built Pages check deferred to A6. Staged diff and public-repo credential/private-data inspection before push.
+- Half-done: no runner caller or runtime activation path yet. Exact next step at top; regression suite after integration.
 
 ## A5.7b completed — typed evidence and shared request management (Codex, 2026-12-30)
 
