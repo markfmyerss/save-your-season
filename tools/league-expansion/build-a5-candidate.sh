@@ -10,4 +10,7 @@ node $T/build-a4a.cjs data/league-expansion/finance-a5.json >/dev/null
 node $T/apply-a5-ownership.cjs
 export EXPANSION_RATINGS=ratings-values-a5-rights.json
 node $T/build-a4a.cjs data/league-expansion/finance-a5-rights.json >/dev/null
-EXPANSION_FINANCE=finance-a5-rights.json EXPANSION_LOANS=a5-loan-terms-rights.json EXPANSION_CANDIDATE=p2-market-expansion-a5-candidate node $T/build-a4c.cjs data/market-candidates/expansion-a5-candidate.json
+node $T/apply-a5-terms.cjs
+export EXPANSION_RATINGS=ratings-values-a5-terms.json
+node $T/build-a4a.cjs data/league-expansion/finance-a5-terms.json >/dev/null
+EXPANSION_FINANCE=finance-a5-terms.json EXPANSION_LOANS=a5-loan-terms-full.json EXPANSION_CANDIDATE=p2-market-expansion-a5-candidate node $T/build-a4c.cjs data/market-candidates/expansion-a5-candidate.json

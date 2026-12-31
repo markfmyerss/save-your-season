@@ -2,7 +2,7 @@
 // Rehearse the owner-chosen "labeled-estimate" admission standard with the real
 // inactive A5 candidate rows. Approvals exist only in this temporary VM copy.
 // Usage: node verify-a5-admission.cjs [--season]
-const path=require('node:path'),assert=require('node:assert/strict');
+const path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict');
 const {root,policy,draft,base,rehearsal,checkout}=require('./a5-rehearsal.cjs');
 const {makeContext}=require(path.join(root,'verify-career-runtime.cjs'));
 // Default stays strict, and unknown standards are refused.
@@ -13,7 +13,7 @@ assert.throws(()=>policy.prepareRelease(base,{...rehearsal('labeled-estimate'),a
 assert.throws(()=>policy.prepareRelease(base,{...draft,admissionStandard:'labeled-estimate'}),/inactive or unapproved release/);
 const manifest=rehearsal('labeled-estimate'),rows=Object.values(manifest.externalPatch.clubs).flat();
 const blocked=rows.filter(r=>!r.recruit);
-assert.equal(rows.length,1465);assert.equal(rows.filter(r=>r.expansion.loanRestricted).length,16);
+assert.equal(rows.length,1465);assert.equal(rows.filter(r=>r.expansion.loanRestricted).length,83);
 assert(blocked.every(r=>r.expansion.loanRestricted||r.expansion.rightsClub&&r.expansion.rightsClub!==r.club));
 assert(rows.filter(r=>r.expansion.loanRestricted).every(r=>!r.recruit));
 const loan=structuredClone(manifest);Object.values(loan.externalPatch.clubs).flat().find(r=>r.expansion.loanRestricted).recruit=true;
@@ -47,7 +47,7 @@ renderStandings=(sorted=rankedStandings())=>sorted.findIndex(x=>x.club===managed
 renderFitnessCalendar=()=>{};renderFitnessSettings=()=>{};renderMatchManagement=()=>{};renderSimulationControls=()=>{};
 renderMarketClubFilter=()=>{};renderMarket=()=>{};renderShortlist=()=>{};renderValuationReview=()=>{};renderSummerCalendarControls=()=>{};renderMarketOfferNotice=()=>{};
 showDate=()=>{month=new Date(Date.UTC(simulationDate.getUTCFullYear(),simulationDate.getUTCMonth(),1));};`);
- let steps=0;while(!run('atEnd')){steps+=run('(()=>{let n=0;while(!atEnd&&n<12){tick();n++}return n})()');assert(steps<30000);}
+ let steps=0;while(!run('atEnd')){/* The season-end step can pass the harness's 30s limit in Node. */const t=Date.now();steps+=vm.runInContext('(()=>{let n=0;while(!atEnd&&n<12){tick();n++}return n})()',c);if(Date.now()-t>15000)console.log('Slow step',run('iso(simulationDate)'),Math.round((Date.now()-t)/1000)+'s');assert(steps<30000);}
  const s=json(`(()=>{const exp=new Set(careerMarketLeagueCatalog.clubs()),mlsClubs=new Set(careerMarketLeagueCatalog.clubsFor('mls'));const m=transferMarketState.cpuMoves;
   return {date:iso(simulationDate),moves:m.length,fromNew:m.filter(x=>exp.has(marketCanonicalClub(x.from))).length,toNew:m.filter(x=>exp.has(marketCanonicalClub(x.to))).length,toMls:m.filter(x=>mlsClubs.has(marketCanonicalClub(x.to))).length,fromMls:m.filter(x=>mlsClubs.has(marketCanonicalClub(x.from))).length,
   examples:m.filter(x=>exp.has(marketCanonicalClub(x.from))||exp.has(marketCanonicalClub(x.to))).slice(0,8).map(x=>x.name+': '+x.from+' > '+x.to+' £'+x.fee+'m')}})()`);

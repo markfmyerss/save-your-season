@@ -38,8 +38,10 @@ const {makeContext}=require(path.join(root,'verify-career-runtime.cjs'));
  assert.equal(run('expansionRouteAllowed(p2ExternalRoster('+JSON.stringify(b)+').find(p=>p.expansionKey==='+j+'),'+JSON.stringify(a)+',"Arsenal","sale")'),false);
  assert.equal(run('expansionRouteAllowed(p2ExternalRoster('+JSON.stringify(b)+').find(p=>p.expansionKey==='+j+'),'+JSON.stringify(b)+',"Arsenal","loan")'),false);
  assert.equal(run('liveSquadBudgetDelta("Arsenal")'),2*run('poundsPerEuro'));
- assert.equal(run('expansionBudget('+JSON.stringify(a)+',"january")'),manifest.clubFinance[a].approvedBudgetGbpMillions.january+3*run('poundsPerEuro'));
- assert.equal(run('expansionBudget('+JSON.stringify(b)+',"january")'),Math.max(0,manifest.clubFinance[b].approvedBudgetGbpMillions.january-5*run('poundsPerEuro')));
+ // Same money added in a different order may differ in the last binary digit.
+ const near=(x,y)=>assert(Math.abs(x-y)<1e-9,x+' vs '+y);
+ near(run('expansionBudget('+JSON.stringify(a)+',"january")'),manifest.clubFinance[a].approvedBudgetGbpMillions.january+3*run('poundsPerEuro'));
+ near(run('expansionBudget('+JSON.stringify(b)+',"january")'),Math.max(0,manifest.clubFinance[b].approvedBudgetGbpMillions.january-5*run('poundsPerEuro')));
  run('initializeManagedSquad();initializeBudgets();queueMatchday(iso(simulationDate));commitCareerRecord=async(id,revision,raw)=>{globalThis.savedRaw=raw;return {revision:"test",raw}}');
  assert(await run('storeSeason()'));
  const saved=JSON.parse(JSON.stringify(run('parseSeasonSave(savedRaw)')));

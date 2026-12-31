@@ -26,7 +26,7 @@ export async function monitorInputs(now,mlsSeason=defaultMlsRosterSeason(now),re
  const api=await loadLiveSquadInputs(),canon=api.worldCanonicalClub;
  if(!api.liveSquadModel.date(now)||!["2026","2027"].includes(mlsSeason))throw Error("Invalid date or MLS season");
  const [candidate,ratings,provider,reviewed,...cohorts]=await Promise.all([
-  "data/market-candidates/expansion-a5-candidate.json","data/league-expansion/ratings-values-a5-rights.json",
+  "data/market-candidates/expansion-a5-candidate.json","data/league-expansion/ratings-values-a5-terms.json",
   "api-football-clubs.json","live-squad-reviewed.json",
   ...["liga-portugal-a2a","eredivisie-a2b","mls-a2c"].map(x=>"data/league-expansion/"+x+".json")
  ].map(json));
