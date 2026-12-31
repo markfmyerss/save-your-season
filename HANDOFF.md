@@ -26,6 +26,25 @@ Base: public main `053a519be60e89b77a1d9a4bcc71a01b00ee7e67` (December 30, 2026)
 - Commit and push after every finished piece and before long/risky work; do not wait for an approaching usage limit. Before each push inspect the staged file list and diff (including generated data) for passwords, API keys, credentials, private information or unintended artifacts. This repository is public. Never include raw archives, personal paths, private account details or credentials.
 - Update **HANDOFF.md** with every push: finished, partially done, exact next step, changed files, checks run/results, known issues. Clearly label **UNFINISHED/BROKEN** at the top if pushing incomplete or broken work. Verify the remote branch head after pushing. Preserve the existing public-main maintenance/approval boundaries in AGENTS.md.
 
+## CODEX: LAUNCH FROM HERE (2026-12-31, supersedes START HERE below)
+
+State: everything is on `codex/league-expansion`; includes origin/main as of this commit. The leagues
+are still OFF and nothing from this branch is on main beyond the earlier Compare-button fix.
+The owner is handing the launch to Codex. He was asked whether to publish and did not answer Claude
+with a yes: get his explicit approval before merging into or pushing main.
+
+1. Fetch; bring in any newer origin/main.
+2. `node tools/league-expansion/prepare-release.cjs . --apply` (writes expansion-release.js,
+   league-world.js, p2-opening-catalogue.js, career.html). Also consider the `league-world.js?v=` in
+   index.html.
+3. Rerun verifiers. Some assume the leagues are off and may need updating, not weakening.
+4. Browser test, publish only with approval, then check saveyourseason.com.
+
+Decided: release budgets (`a5-release-budget-decision.json`), transfer pathways on, club announcements
+suffice for verification, new leagues are recruitment-only. Early-January transfer check is not a
+launch blocker. After launch: expansion transfer monitoring (needs approval; ledger ships empty),
+Safari, real phone, multi-season career. Details and test results are in the sections at the end.
+
 ## START HERE — current next step (2026-12-31, Codex follow-up)
 
 **State:** expansion draft inactive; main untouched. A5.9 rights, loans and contract dates applied as far as evidence allows. Contract-month display and loan indexing complete; pushed checkpoint 5531892 verified. A5 owner-approved prices applied and CPU diagnosis/targeted proposal complete; no gameplay recruitment tuning has been applied. Browser acceptance and A6 remain outstanding.
