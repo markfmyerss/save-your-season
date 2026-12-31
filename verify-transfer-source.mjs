@@ -36,7 +36,8 @@ try{
  const replies=new Map(plan.map(p=>[p.to,[]]));
  plan.forEach((p,i)=>{if(p.type)replies.get(p.to).push({player:{id:i+1,name:p.row[1][0]+". "+p.row[1].split(" ").at(-1)},transfers:[{date:"2027-01-08",type:p.type,teams:{out:{id:ids[p.from][0],name:"x"},in:{id:ids[p.to][0],name:"y"}}}]});});
  for(const [to,response] of replies)writeFileSync(join(cache,"api-"+ids[to][0]+".json"),JSON.stringify({response}));
- console.log(run().split("\n").filter(l=>!l.startsWith("LIVE_SQUAD")).join("\n").trim());
+ // Label every line so log readers never mistake these invented moves for the real refresh.
+ console.log(run().split("\n").filter(l=>l.trim()&&!l.startsWith("LIVE_SQUAD")).map(l=>"TEST (invented moves): "+l).join("\n"));
  const ledger=()=>runInNewContext(readFileSync(join(dir,"live-squad-data.js"),"utf8")+"\nJSON.stringify(liveSquadData.events)"),events=JSON.parse(ledger()),review=JSON.parse(readFileSync(join(dir,"live-squad-review.json"))).review;
  for(const p of plan){
   const e=events.filter(x=>x.key===p.row[0]),h=review.filter(x=>x.player===p.row[1]);

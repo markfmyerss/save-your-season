@@ -823,3 +823,6 @@ body {margin:0;background:transparent}
   .standings-table tbody td:last-child{font-weight:800}
   .touchline #background-standings tr[data-managed="true"]{background:color-mix(in srgb,var(--accent) 12%,var(--panel))}
 }
+/* Long player names push the star and Compare buttons onto their own line instead of off the card. */
+.touchline .player-title-row{flex-wrap:wrap}
+@media(max-width:600px){.touchline .player-title-row{justify-content:flex-start}}

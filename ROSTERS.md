@@ -211,6 +211,15 @@ currently lacks a reliable loan/permanent field, so moves without the PL type
 feed, ambiguous IDs, unknown players, contract renewals and releases lacking
 complete evidence are held in the Actions review artifact rather than guessed.
 
+The archive's own page says its updates have been paused since mid-July 2026, so
+it is not expected to supply January moves. An optional second source
+(API-Football, `transfer-source.mjs`, IDs in `api-football-clubs.json`) can
+supply the date and type of a move that both ESPN rosters already show. It runs
+only when `API_FOOTBALL_KEY` is passed to the workflow (on since 30 December
+2026) and only from 1 January to 8 February 2027.
+Without it, roster changes are held for review. Loan returns, conflicting types
+and unclear names are always held. Test with `node verify-transfer-source.mjs`.
+
 For a reviewed move, append to `live-squad-reviewed.json` an object:
 `{"id":"unique-review-id","key":"existing-stable-catalogue-key","from":"Old club","to":"New club","kind":"permanent","effective":"2027-01-15","source":"https://official-confirmation.example","feeEur":null,"expiry":null}`.
 Use exact canonical names; kinds: permanent, free, loan, recall, release,

@@ -468,3 +468,14 @@ All passed on the A1–A3 runtime/data tree based on main (unchanged by this han
 - **Half-done:** no uncommitted/in-progress coding; A5 and A6 have not started. The expansion itself remains incomplete and unreleased. The outstanding source, valuation (including Sullivan), MLS contract/registration/financial rules, new-cohort loan clocks, and publication artifact/browser acceptance issues are listed above. Prior historical intermediate checkpoints do not represent current unfinished coding.
 - **Exact first action for Claude:** fetch and ff-only pull `origin/codex/league-expansion`, read this handoff and AGENTS.md, then start A5 by auditing the current official Portuguese/Dutch/MLS registrations, known rights/loan/opening-contract holds and MLS transition rules against A2D/A4B. Validate the existing live-squad event pipeline before modifying version-specific new-cohort intake; preserve the coherent opening-date prefix and old saves. Do not activate or merge into main.
 - **Checks / files changed:** `HANDOFF.md` only; verified clean synced Git state before edit, staged whitespace and secret/private-info scan before push. All implementation checks are recorded at the A4C checkpoint; no new code changed and suites were not rerun for this note.
+
+## Phone Compare button fix (branch `fix/phone-compare-button`, 2026-12-31)
+
+- DONE, merged to main 2026-12-31 after the owner saw it and approved: long player names pushed Compare off the profile card.
+  `touchline.css` lets the title row wrap; `career.html` bumps the stylesheet version. Nothing else.
+- Checks: headless Chromium at 320/360/390/430/1280px, four players, nothing clipped. Root
+  verify-*.cjs passed except `verify-phase3-acceptance.cjs`, which fails the same way on main without
+  this change (no January window target from the test's start date). Safari not tested.
+- Next: owner check on a real iPhone; 320px "Start career" tap problem seen in a test is unconfirmed.
+
+Merged into `codex/league-expansion` on 2026-12-31 along with main's data refreshes; for the shared sync files the branch versions were kept.
