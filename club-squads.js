@@ -73,7 +73,7 @@ function renderOtherSquads(requested,origin=null){
   status.textContent=roster.length+" players · "+(average?"Average OVR "+average+" · ":"")+"Current career roster";
   const rank={GK:0,DEF:1,MID:2,FWD:3};
   rows.sort((a,b)=>(rank[a.player.position]??4)-(rank[b.player.position]??4)||b.ovr-a.ovr||a.player.name.localeCompare(b.player.name));
-  const number=new Intl.NumberFormat("en-GB",{style:"currency",currency:careerCurrency,notation:"compact",maximumFractionDigits:1});
+  const number=new Intl.NumberFormat("en-GB",{style:"currency",currency:careerCurrency, currencyDisplay:"narrowSymbol",notation:"compact",maximumFractionDigits:1});
   let group=null;
   const nodes=[];
   for(const {player,profile,ovr,age,value} of rows){

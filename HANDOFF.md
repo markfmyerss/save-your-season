@@ -1,6 +1,26 @@
 # Save Your Season — league expansion handoff
 
-## Transfer search estimate labels — 2026-12-31 (unpublished)
+## Career display currency — 2026-12-31 (approved for publication)
+
+Owner requested a per-career USD/GBP/EUR display choice at launch. Added the
+selector within transfer budget setup, defaulting to the chosen club’s league
+currency; custom budgets use the selected denomination. The selected currency
+is saved as optional v7 displayCurrency and shown in Career Settings; it is fixed
+for that career. Old saves lacking the field retain legacy league/MLS presentation,
+including old backup compatibility. The fixed 30 November ECB GBP/EUR and GBP/USD
+references match existing expansion finance, and all monetary ledgers remain GBP.
+Market values, wages, fees, offers, deals, budgets and custom transfer inputs use
+one display denomination; existing estimate labelling rules remain. Runtime setup
+checks passed for all three choices, including amount round trips, custom budgets,
+profile values, save/reload, conflicting URL parameters and invalid saved code.
+Branch CI includes actual browser launch and cross-league value/wage verification.
+**CI passed:** run 53032347844 at 6d73832dc1b8f3c84ae35e6f76ed2acac51ae1aa.
+All release, Pages artifact, legacy isolation and Chromium acceptance checks passed,
+including USD/EUR launch, cross-club market/profile values and wage displays,
+custom budget conversion, reload and existing-save compatibility.
+Owner explicitly approved publication to main; verify Pages deployment and live assets.
+
+## Transfer search estimate labels — 2026-12-31 (published and live verified)
 
 Owner requested uncluttered transfer search results while retaining estimate disclosure
 in player details. Compact player cards (search and shortlist) show the unchanged
@@ -10,8 +30,10 @@ the same compact flag. Both career script cache keys bumped; no valuations or
 gameplay altered. Targeted runtime tests cover GBP/USD, non-modelled amounts and
 async refresh; branch browser acceptance covers the actual search-to-profile flow.
 CI run 53027734520 passed the full legacy-save, Pages build and Chromium checks,
-including GBP/USD search-to-profile estimate visibility. Await explicit approval
-to publish to main.
+including GBP/USD search-to-profile estimate visibility. Owner approved publication.
+Main commit 47213aa8b8d10e8e69e2abd182538de17a9db7a9; Pages run 53031393718
+passed. Live Chromium verified new script versions and Aaron Long's card showed
+$654K while his profile displayed $654K (estimate). No further release required.
 
 ## Expansion player-card branding — 2026-12-31 (published and live verified)
 

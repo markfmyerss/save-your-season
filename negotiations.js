@@ -14,7 +14,7 @@ let negotiation;
 let negotiationRequest = 0;
 let sellerCounter = 0;
 const feeLabel = pounds => new Intl.NumberFormat("en-GB",{
-  style:"currency",currency:careerCurrency,maximumFractionDigits:0,
+  style:"currency",currency:careerCurrency, currencyDisplay:"narrowSymbol",maximumFractionDigits:0,
 }).format(careerMoney(pounds));
 
 function marketSigningForIdentity(player){

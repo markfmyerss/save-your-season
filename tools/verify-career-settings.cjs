@@ -59,6 +59,42 @@ const get=t=>clone(t.run('({fitness:careerFitnessState.mode,availability:careerA
  assert(await defaults.run('storeSeason()'));const legacy=clone(defaults.run('parseSeasonSave(savedRaw)'));delete legacy.matchSpeed;
  const restoreLegacy=make('Manchester United',legacy,12345,params);restoreLegacy.run('restoreSeasonTransfers(restoredSeason);initializeBudgets()');assert.deepEqual(get(restoreLegacy),d);
  console.log('PASS: default, malformed setup, and legacy save restore.');
+ // New display choices are saved independently of internal GBP balances.
+ for(const [club,currency,rate,symbol] of [
+  ['Manchester United','USD',0.7663851661465026,'$'],
+  ['Manchester United','EUR',0.83490,'€'],
+  ['Real Madrid','GBP',1,'£'],
+ ]){
+  const t=make(club,null,12345,params+'&currency='+currency);init(t);
+  assert.equal(t.run('careerCurrency'),currency);
+  assert.equal(t.run('careerCurrencySymbol'),symbol);
+  assert.ok(Math.abs(t.run('budgetPlan.january')-55.5*rate)<1e-8);
+  assert.ok(Math.abs(t.run('budgetPlan.summer')-121*rate)<1e-8);
+  assert.equal(t.run('careerPounds(1000000)'),Math.round(rate*1000000));
+  assert.equal(t.run('careerMoney(fromCareerMoney(55.5))').toFixed(6),'55.500000');
+  assert(t.run('feeLabel(1000000)').startsWith(symbol));
+  assert(t.run('budgetLabel(1)').startsWith(symbol));
+  assert(t.run('weeklyWageText(10000)').startsWith(symbol));
+  for(const name of ['Cihan Kahraman','Aaron Long']){
+   t.c.testName=name;
+   assert(t.run('marketValueText(marketPlayers.find(p=>p.name===testName),false)').startsWith(symbol));
+   assert(t.run('marketValueText(marketPlayers.find(p=>p.name===testName))').endsWith(' (estimate)'));
+  }
+  assert(await t.run('storeSeason()'));
+  const saved=clone(t.run('parseSeasonSave(savedRaw)'));
+  assert.equal(saved.displayCurrency,currency);assert.ok(Math.abs(saved.transfers.plan.january-55.5*rate)<1e-8);
+  const reopened=make(club,saved,12345,'&setup=1&currency=JPY');
+  reopened.run('restoreSeasonTransfers(restoredSeason);initializeBudgets()');
+  assert.equal(reopened.run('careerCurrency'),currency);
+  assert.deepEqual(clone(reopened.run('budgetPlan')),saved.transfers.plan);
+  assert(await reopened.run('storeSeason()'));
+  assert.equal(reopened.run('parseSeasonSave(savedRaw).displayCurrency'),currency);
+  console.log('PASS: '+club+' '+currency+' display preference and GBP-ledger persistence.');
+ }
+ assert.equal(restoreLegacy.run('careerDisplayCurrency'),null);
+ invalid.c.invalidCurrencySave=JSON.stringify({...legacy,displayCurrency:'JPY'});
+ assert.throws(()=>invalid.run('parseSeasonSave(invalidCurrencySave)'),/Invalid display currency/);
+
  const t=make();init(t);await t.run('storeSeason()');
  t.c.location.hash='#settings';await t.run('route()');
  assert.equal(t.c.document.querySelector('#view-settings').hidden,false);
