@@ -1,6 +1,15 @@
 # Save Your Season — league expansion handoff
 
-## START HERE — long-career speed fix published (Claude, 2026-12-31)
+## START HERE — Zaragoza and Cartagena ratings await the owner's answer (Claude, 2026-12-31)
+
+**Proposal only, nothing applied.** `data/league-expansion/boundary-squad-proposal.json` (`verify-boundary-squad-proposal.cjs`) has positions, OVR and values for 54 players: Zaragoza 30 (best eleven 70.8), Cartagena 24 (70.3). They are judgements from 2026-27 minutes, goals, age and level (La Preferente squad pages, partial seasons), set about two points below typical second-division starters (72).
+
+- **Leave out three Cartagena rows:** Abdel Lah (Numancia), Lamptey-Mills and Korca (not confirmed). Five position fixes: Sangalli and Jurado to DEF, Rubén Díez to MID, Dacosta and Benito Ramírez to FWD. Eight players have no birth date in our data. Boston Billups is reported on loan from Eldense.
+- **If approved:** ship as a new immutable catalogue version for new careers only (existing saves stay pinned), make `marketExternalRoster` reach these squads, and test a promoted Zaragoza through a full season, save and reload, market and squad page. The two clubs get no youth intake while outside the tracked leagues, so check the squad does not wear away before promotion.
+
+**Also next:** read the first January sync run (due 00:11 UTC, 1 January 2027).
+
+## Long-career speed fix published (Claude, 2026-12-31)
 
 **PUBLISHED** with explicit owner approval: main `82d05ea`, Pages run 53055369469.
 
