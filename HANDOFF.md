@@ -1,6 +1,6 @@
 # Save Your Season — league expansion handoff
 
-## Career display currency — 2026-12-31 (approved for publication)
+## Career display currency — 2026-12-31 (published and verified)
 
 Owner requested a per-career USD/GBP/EUR display choice at launch. Added the
 selector within transfer budget setup, defaulting to the chosen club’s league
@@ -18,7 +18,11 @@ Branch CI includes actual browser launch and cross-league value/wage verificatio
 All release, Pages artifact, legacy isolation and Chromium acceptance checks passed,
 including USD/EUR launch, cross-club market/profile values and wage displays,
 custom budget conversion, reload and existing-save compatibility.
-Owner explicitly approved publication to main; verify Pages deployment and live assets.
+Owner explicitly approved publication to main. Main commit cca39570e0efcd51cc7b99942e605a822c5d7043;
+Pages deployment run 53033090650 succeeded. All 11 changed runtime/HTML assets
+served from saveyourseason.com matched the approved commit bytes. Chromium
+acceptance passed on the identical release artifact; a separate live browser
+rerun was unavailable because the local Chromium executable was missing.
 
 ## Transfer search estimate labels — 2026-12-31 (published and live verified)
 
