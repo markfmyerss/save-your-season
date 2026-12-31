@@ -9,7 +9,15 @@
 - **Tested (Node VM):** a 2030 career with Zaragoza promoted, switched to the new version, played a full Segunda season and rollover: 30 to 25 players, no simulated stand-ins. A fresh Real Sociedad career to July 2031: neither club was promoted; both settled at 20 players with two keepers, best elevens 71.6 and 71.0. Saves made on live main reopen to identical state for Arsenal, Real Madrid and AC Milan. Release, January, loans, admission and guard checks and local Chrome acceptance passed.
 - **Limits:** eight players have no birth date; Boston Billups may be on loan from Eldense and is treated as Cartagena's.
 
-**Exact next step:** read the first January sync run (due 00:11 UTC, 1 January 2027).
+**Exact next step:**
+
+1. Read the first January sync run (due 00:11 UTC, 1 January 2027). If it failed or a new career does not open, fix that first and do nothing below.
+2. **Approved by the owner (testing only, no publishing):** test automatic confirmation for Liga Portugal and Eredivisie on this branch. MLS stays with the owner's review.
+   - `january-transfer-ledger.mjs` and `monitor-january-rosters.mjs` still read the old inactive candidate (1,465 players) and its ratings file. Point them at the released data (`expansion-release.js`, 1,614 players, version `p2-market-expansion-v3-boundary`, plus `boundary-squads.js`). Their four verifiers pass today against the old draft only.
+   - Then rehearse with real ESPN rosters in a temporary cache (ESPN answers from the cloud shell). Compare with what the live sync confirms and holds.
+   - The API-Football key works only in the scheduled main workflow, with two of 24 requests per run set aside for these clubs, so dates and types cannot be tested live from the branch. Report that limit; do not work around it.
+   - No main change, live ledger entry, schedule or notification without new approval.
+
 
 ## Long-career speed fix published (Claude, 2026-12-31)
 
