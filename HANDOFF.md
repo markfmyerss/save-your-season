@@ -24,7 +24,10 @@ evidence rather than being declared league-registered. Offline draft files remai
   (53023937303) passed all seven release/old-save comparisons, actual Jekyll build and
   built artifact exclusion. Browser harness failed on baseline because the pre-expansion
   main has no careerMarketLeagueCatalog variable; this is corrected by detecting the
-  absent registry and separately asserting old market leagues remain absent. Local Chromium executable and Jekyll were
+  absent registry and separately asserting old market leagues remain absent. Second CI
+  run 53024145279 passed those same VM / artifact checks and opened a real old Bournemouth
+  save byte-identically, then read the new Arsenal record before its async IndexedDB write
+  had finished. Browser harness now explicitly polls the awaited IndexedDB read. Local Chromium executable and Jekyll were
   missing, so local browser/build acceptance was not performed. Do not describe CI
   as passed until verified. See `tools/league-expansion/verify-release-browser.py`.
 - Exact next step: verify this remote branch checkpoint, inspect CI result, fix any failure

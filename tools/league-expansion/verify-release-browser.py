@@ -1,4 +1,4 @@
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright, Error
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -23,7 +23,14 @@ with sync_playwright() as pw:
  errs=[]; missing=[]
  p.on('pageerror',lambda e:errs.append(str(e)))
  p.on('response',lambda r:missing.append(r.url) if r.status>=400 and r.url.startswith(base) else None)
- p.route('**/*',lambda route:route.continue_() if route.request.url.startswith(base) else route.abort())
+ def route_request(route):
+  try:
+   if route.request.url.startswith(base): route.continue_()
+   else: route.abort()
+  except Error:
+   # Navigation can cancel an intercepted request before abort/continue.
+   pass
+ p.route('**/*',route_request)
  def start(folder,club):
   p.goto(base+folder+'/index.html')
   p.locator('.club-choice').filter(has_text=club).click()
@@ -32,9 +39,18 @@ with sync_playwright() as pw:
   p.locator('[name=offerPause]').uncheck()
   p.locator('#setup-start').click()
   p.wait_for_function("typeof p2OpeningVersion !== 'undefined' && typeof marketPlayers !== 'undefined' && typeof storeSeason === 'function'")
-  p.wait_for_function("async()=>{try{return typeof careerId!=='undefined' && !!(await getCareerRecord(careerId))}catch{return false}}")
+  wait_saved()
   return p.url
+ def wait_saved():
+  # Explicitly await each IndexedDB read; a Promise returned from a JS polling
+  # predicate can otherwise be treated as truthy before its value is resolved.
+  for _ in range(100):
+   if p.evaluate("async()=>{try{return typeof careerId!=='undefined' && !!(await getCareerRecord(careerId))}catch{return false}}"):
+    return
+   p.wait_for_timeout(100)
+  raise AssertionError(f'Career did not commit; page errors: {errs}; local HTTP errors: {missing}')
  def snapshot():
+  wait_saved()
   return p.evaluate("""async()=>{const rec=await getCareerRecord(careerId);return {raw:rec.raw,version:p2OpeningVersion,league:careerLeagueId,market:typeof careerMarketLeagueCatalog==="undefined"?0:careerMarketLeagueCatalog.clubs().length,rows:marketPlayers.length,expanded:marketPlayers.some(p=>["Liga Portugal","Eredivisie","MLS"].includes(p.league)),managed:managedClub,world:worldActiveLeagues.length}}""")
  oldurl=start('main-baseline','Bournemouth')
  old=snapshot()
