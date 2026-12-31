@@ -1,16 +1,16 @@
 # Save Your Season — league expansion handoff
 
-## START HERE — January sync guard awaiting owner approval (Claude, 2026-12-31)
+## START HERE — January sync guard published (Claude, 2026-12-31)
 
-**NOT YET ON MAIN. Time-sensitive:** the live sync starts acting on real January moves at 00:11 UTC on 1 January 2027 (7:11pm ET, 31 December).
+**PUBLISHED** with explicit owner approval: main `95fc2c2`, exactly the five files below, Pages run 53040391914 succeeded. A manual pre-window sync run (53040618652) on the new code passed and published nothing. The first scheduled run that can act on January moves is 00:11 UTC on 1 January 2027 (GitHub may start it late).
 
-- **Problem on live main:** a new career replays the confirmed ledger through the released expansion profile. `liveSquadModel.expansionPrefix` throws on loans or recalls between a playable club and a Portuguese, Dutch or MLS club, and on every MLS move. One such event in `live-squad-data.js` stops every NEW career loading. The ledger is empty today, so nothing is broken yet and existing saves are fine. The old checks did not replay the released profile. The archive route can publish arrivals and recalls from Portuguese/Dutch clubs by itself; the opposite direction needs `live-squad-reviewed.json`.
+- **Problem it fixes:** a new career replays the confirmed ledger through the released expansion profile. `liveSquadModel.expansionPrefix` throws on loans or recalls between a playable club and a Portuguese, Dutch or MLS club, and on every MLS move. One such event in `live-squad-data.js` stops every NEW career loading. The ledger is empty today, so nothing is broken yet and existing saves are fine. The old checks did not replay the released profile. The archive route can publish arrivals and recalls from Portuguese/Dutch clubs by itself; the opposite direction needs `live-squad-reviewed.json`.
 - **Fix:** `loadReleaseReplay` in `live-squad-rosters.mjs` runs the same replay inside `refresh-live-squads.mjs`. A refused move is held in the review output ("New careers cannot load this move yet") and other confirmed moves still publish. `verify-live-squads.cjs` now opens a new career on the real ledger, and new `verify-live-release-replay.mjs` checks the guard against real career loading for nine transfer types; the sync workflow runs both before publishing.
-- **Files for main (5):** `.github/workflows/refresh-live-squads.yml`, `live-squad-rosters.mjs`, `refresh-live-squads.mjs`, `verify-live-squads.cjs`, `verify-live-release-replay.mjs`. No browser asset, save, rating or ledger change.
+- **Files published (5):** `.github/workflows/refresh-live-squads.yml`, `live-squad-rosters.mjs`, `refresh-live-squads.mjs`, `verify-live-squads.cjs`, `verify-live-release-replay.mjs`. No browser asset, save, rating or ledger change.
 - **Checks passed:** both verifiers, live sync, transfer source, request budget and the four January expansion verifiers. The real sync script on invented moves published 3 of 3 before (two would break new careers) and 1 of 3 after. Headless Chrome on main `435a4cc`: full release acceptance passed; a career dated 1 January and one with a safe move open; an Ajax loan event fails to load.
 - **Limit:** the guard holds these moves, it does not support them. Showing them needs a runtime change to `expansionPrefix` plus loan-parent and MLS handling, with save tests.
 
-**Exact next step:** if the owner approves, put only those five files on main, then check the 00:11 UTC run. Afterwards propose runtime support for the held routes.
+**Exact next step:** read the first January sync run (confirmed, held and any error), then build runtime support for the held routes on this branch and show the owner before publishing.
 
 ## CODEX: LAUNCH FROM HERE — 2026-12-31 (current authoritative status)
 
