@@ -23,9 +23,9 @@ const sameClubSides=(a,b)=>[...reserveSides].some(([side,[,parent]])=>[canon(sid
 // profile, which refuses some routes. Run that same replay before publishing,
 // so an event that would stop new careers loading is held for review instead.
 export async function loadReleaseReplay(api){
- const src=(await Promise.all(["market-expansion-policy.js","expansion-release.js"].map(read))).join("\n");
- const {policy,release}=runInNewContext(src+"\n({policy:marketExpansionPolicy,release:expansionRelease})",{structuredClone});
- const {externalData,additionalMarketClubs}=policy.prepareRelease(api.p2ExternalData,release);
+ const src=(await Promise.all(["market-expansion-policy.js","expansion-release.js","boundary-squads.js"].map(read))).join("\n");
+ const {policy,release,boundary}=runInNewContext(src+"\n({policy:marketExpansionPolicy,release:expansionRelease,boundary:boundarySquadRelease})",{structuredClone});
+ const {externalData:base,additionalMarketClubs}=policy.prepareRelease(api.p2ExternalData,release),externalData={...base,clubs:{...base.clubs,...boundary.clubs}};
  return (events,through)=>{
   const args={profile:release.version,primary:api.p2OpeningData,external:externalData,cohorts:additionalMarketClubs,primaryEvents:events,events:[],through,canonical:api.worldCanonicalClub};
   try{api.liveSquadModel.project(args.primary,args.external,api.liveSquadModel.expansionPrefix(args),args.canonical);}

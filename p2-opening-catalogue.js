@@ -566,7 +566,7 @@ function makeP2CatalogueProfile({version,external=false,forwards=false,positiona
 }
 // A4C's marker is deliberately rejected by the live selector. A later
 // owner-approved immutable release must register a different version here.
-function makeP2ExpansionProfile(manifest,ledger=null){
+function makeP2ExpansionProfile(manifest,ledger=null,boundary=null){
  const marketExpansion=marketExpansionPolicy.prepareRelease(p2ExternalData,manifest);
  // Separate approval and an exact version pin are mandatory. The inactive
  // candidate ledger can never be consumed directly, including in a restored save.
@@ -575,7 +575,15 @@ function makeP2ExpansionProfile(manifest,ledger=null){
      manifest.version.endsWith("-candidate")||!Array.isArray(ledger.events))throw Error("Expansion live ledger not approved for this version");
  }
  return makeP2CatalogueProfile({version:marketExpansion.version,external:true,forwards:true,positional:true,
-  liveSquads:ledger!==null,expansionLiveLedger:ledger,externalData:marketExpansion.externalData,additionalMarketClubs:marketExpansion.additionalMarketClubs,marketExpansion});
+  liveSquads:ledger!==null,expansionLiveLedger:ledger,externalData:boundary?withBoundarySquads(marketExpansion.externalData,boundary):marketExpansion.externalData,additionalMarketClubs:marketExpansion.additionalMarketClubs,marketExpansion});
+}
+// Third-tier Spanish clubs that can enter Segunda had no usable squad. Reviewed
+// rows go into a new version only; saved careers keep the version they started on.
+const p2BoundarySquadVersion="p2-market-expansion-v3-boundary";
+function withBoundarySquads(externalData,release){
+ const clubs={...externalData.clubs};
+ for(const [club,rows] of Object.entries(release.clubs)){if(clubs[club])throw Error("Boundary squad collision: "+club);clubs[club]=rows;}
+ return {...externalData,clubs};
 }
 // Owner position correction; retain the original released catalogue for saved careers.
 const p2ExpansionPositionVersion="p2-market-expansion-v2-positions";
@@ -594,8 +602,9 @@ const p2CatalogueProfiles=Object.freeze(Object.fromEntries([
  makeP2CatalogueProfile({version:p2PositionReviewVersion,external:true,forwards:true,positional:true,liveSquads:true}),
  makeP2CatalogueProfile({version:marketExpansionPolicy.candidateVersion,selectable:false}),
  ...(typeof expansionRelease==="undefined"?[]:[makeP2ExpansionProfile(expansionRelease,expansionReleaseLedger),makeP2ExpansionProfile(p2ExpansionPositionManifest(expansionRelease),{...expansionReleaseLedger,profile:p2ExpansionPositionVersion})]),
+ ...(typeof boundarySquadRelease==="undefined"?[]:[makeP2ExpansionProfile({...p2ExpansionPositionManifest(expansionRelease),version:p2BoundarySquadVersion},{...expansionReleaseLedger,profile:p2BoundarySquadVersion},boundarySquadRelease)]),
 ].map(profile=>[profile.version,profile])));
-const p2DefaultOpeningVersion=typeof expansionRelease==="undefined"?p2PositionReviewVersion:p2ExpansionPositionVersion;
+const p2DefaultOpeningVersion=typeof expansionRelease==="undefined"?p2PositionReviewVersion:typeof boundarySquadRelease==="undefined"?p2ExpansionPositionVersion:p2BoundarySquadVersion;
 const p2KnownPrior=typeof p2PriorVersion==="string"&&Object.hasOwn(p2CatalogueProfiles,p2PriorVersion)&&p2CatalogueProfiles[p2PriorVersion].selectable;
 if(!restoredSeason&&p2RequestedOpening===marketExpansionPolicy.candidateVersion)throw Error('Expansion candidate is not released');
 const p2OpeningVersion=restoredSeason?(p2KnownPrior?p2PriorVersion:p2OpeningData.version):
@@ -789,7 +798,7 @@ function p2TransferCandidate(p){
  if(!p)return false;
  if(p.p2Anonymous||p.p2ExternalMatchOnly)return false;
  if(p.fictional)return !String(p.id??"").startsWith("cup-only-");
- if(p2ExternalEnabled&&p.p2ExternalKey){const e=p2ExternalRecord(p);return Boolean((e?.recruit||expansionLoanResolved(p))&&Number.isInteger(e?.overall));}
+ if(p2ExternalEnabled&&p.p2ExternalKey){const e=p2ExternalRecord(p);return Boolean((p2ExternalRecruit(e)||e?.kind==="boundary"&&p.careerContract||expansionLoanResolved(p))&&Number.isInteger(e?.overall));}
  if(!Number.isInteger(p2InitialOverall(p)))return false;
  return !p.p2ReviewedPersonId||Boolean(p.realLoanReturned);
 }
@@ -896,18 +905,22 @@ function p2ExternalImpact(club){
  const tier=domesticCupClubMap.get(club)?.tier??4;
  return ({1:.92,2:.84,3:.76,4:.70,5:.65})[tier]??.65;
 }
+// Reviewed third-tier squads trade once their club plays in a tracked league.
+function p2ExternalRecruit(e){
+ return Boolean(e?.recruit||e?.kind==="boundary"&&typeof careerWorldMembership!=="undefined"&&careerWorldMembership.has(worldCanonicalClub(e.club)));
+}
 function p2ExternalPlayer(e){
  const club=worldCanonicalClub(e.club);
  return {id:e.tm?"tm-"+e.tm:"p2ext-"+e.key,name:e.name,position:e.position,birthDate:e.birth,
   ...(e.tm?{transfermarktId:e.tm}:{}),...(e.valueEur?{valueEur:e.valueEur,p2PriceSource:e.kind==="expansion"?"expansion-estimate":"dated-proxy"}:{}),
   ...(Number.isInteger(e.overall)?{p2OpeningOverall:e.overall}:{}),...(e.kind==="domestic"?{impact:p2ExternalImpact(club),impactVersion:goalModelVersion}:{}),
-  p2ExternalKey:e.key,p2ExternalMatchOnly:!e.recruit,p2Aliases:e.aliases,p2RatingConfidence:e.confidence,
+  p2ExternalKey:e.key,p2ExternalMatchOnly:e.kind!=="boundary"&&!e.recruit,...(e.kind==="boundary"?{modeledValue:true}:{}),p2Aliases:e.aliases,p2RatingConfidence:e.confidence,
   ...(e.kind==="expansion"?{expansionProfileVersion:activeMarketExpansion.version,expansionKey:e.key,primaryPosition:e.expansion.role,modeledValue:true}:{}),
   verifiedSenior:true,originalClub:club};
 }
 function p2ExternalMarketPlayers(leagueFor=()=>null){
  if(!p2ExternalEnabled)return [];
- return [...p2ExternalClubIndex].flatMap(([club,rows])=>rows.filter(e=>e.recruit).map(e=>({...p2ExternalPlayer(e),club,league:leagueFor(club)??"Other clubs",marketId:"p2ext-"+e.key})));
+ return [...p2ExternalClubIndex].flatMap(([club,rows])=>rows.filter(p2ExternalRecruit).map(e=>({...p2ExternalPlayer(e),club,league:leagueFor(club)??"Other clubs",marketId:"p2ext-"+e.key})));
 }
 function p2ExternalRoster(club){
  if(!p2ExternalEnabled)return null;
