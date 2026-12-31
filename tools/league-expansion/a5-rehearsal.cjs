@@ -7,8 +7,9 @@ const policy=require(path.join(root,'market-expansion-policy.js'));
 const draft=JSON.parse(read('data/market-candidates/expansion-a5-candidate.json'));
 assert.equal(draft.releaseApproved,false);assert.equal(draft.selectable,false);
 const base=vm.runInNewContext(read('p2-external-data.js')+'\np2ExternalData');
-function rehearsal(standard){
- const m=structuredClone(draft);
+function rehearsal(standard,sourceDraft=draft){
+ assert.equal(sourceDraft.releaseApproved,false);assert.equal(sourceDraft.selectable,false);
+ const m=structuredClone(sourceDraft);
  Object.assign(m,{schema:'sys-expansion-release-v1',version:'p2-market-expansion-test-only',releaseApproved:true,selectable:true,approvedMlsDeals:[]});
  if(standard)m.admissionStandard=standard;
  for(const f of Object.values(m.clubFinance)){

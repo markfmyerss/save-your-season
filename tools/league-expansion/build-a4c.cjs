@@ -21,6 +21,12 @@ const loanTerms=process.env.EXPANSION_LOANS?new Map(JSON.parse(read(process.env.
 // Owner-approved display only. Never turn a month reference into an exact date.
 const showContractMonths=process.env.EXPANSION_CONTRACT_MONTHS==='approved';
 const displayMonthKinds=new Set(['estimated-month-archive','published-month-proxy','published-term-month']);
+// A5 owner price approval is a separate overlay: preserve immutable evidence
+// and existing wage references (a higher game value is not a new salary).
+const priceDecision=process.env.EXPANSION_PRICE_DECISIONS?JSON.parse(read(process.env.EXPANSION_PRICE_DECISIONS,__dirname)):null;
+const approvedPrices=new Map((priceDecision?.approved??[]).map(r=>[r.personKey,r]));
+if(priceDecision){assert.equal(priceDecision.schema,1);assert.equal(approvedPrices.size,priceDecision.approved.length);}
+const usedPrices=new Set();
 const holdProfiles=[],holdIndexes=new Map();
 function holdProfile(reasons){const k=JSON.stringify([...new Set(reasons)].sort());if(!holdIndexes.has(k)){holdIndexes.set(k,holdProfiles.length);holdProfiles.push(JSON.parse(k));}return holdIndexes.get(k);}
 const clubs={},clubFinance={},cohorts={'liga-portugal':[],eredivisie:[],mls:[]};
@@ -34,6 +40,14 @@ for(const p of a3.players){
  assert(!primaryKeys.has(p.personKey));assert(!oldByKey.has(p.personKey)||p.existingKey===p.personKey);
  if(p.existingKey){assert(old&&p.existingKey===p.personKey);assert.equal(old.club,p.club);if(p.evidence.old?.reviewSource)assert.equal(p.overall,p.evidence.old.overall);}
  if(p.leagueId==='mls')assert(m);
+ const approvedPrice=approvedPrices.get(p.personKey);
+ if(approvedPrice){
+  assert.equal(approvedPrice.name,p.name);assert.equal(approvedPrice.overall,p.overall);assert.equal(approvedPrice.potential,p.potential);
+  assert.equal(approvedPrice.previousEur,p.valuation.eur);assert.equal(approvedPrice.approvedEur,f.proposedValueEur);
+  assert.equal(approvedPrice.approvedEur,f.gameValueEur);assert(Number.isSafeInteger(approvedPrice.approvedEur)&&approvedPrice.approvedEur>0);
+  usedPrices.add(p.personKey);
+ }
+ const valueEur=approvedPrice?.approvedEur??p.valuation.eur;
  const loan=p.loan?{owner:p.loan.owner,borrower:p.loan.borrower,endExact:p.loan.endExact??null,term:p.loan.term??null}:null;
  if(loan&&loanTerms){
   const t=loanTerms.get(p.personKey);assert(t&&t.borrower===p.club&&t.publishedOwner===p.loan.owner);
@@ -45,10 +59,11 @@ for(const p of a3.players){
  // contains staged reviewed/calibrated OVRs, never reapplies old overlays.
  const row={key:p.personKey,club:p.club,name:p.name,birth:p.birthDate,position:p.position,tm:p.tmId==null?null:String(p.tmId),
   aliases:[...new Set([...(old?.aliases??[]),...(old&&old.name!==p.name?[old.name]:[])])],
-  overall:p.overall,valueEur:p.valuation.eur,confidence:p.overallConfidence,recruit:false,kind:'expansion',
+  overall:p.overall,valueEur,confidence:p.overallConfidence,recruit:false,kind:'expansion',
   contractExpiry:null,contractSource:null,
   expansion:{leagueId:p.leagueId,role:p.role,potential:p.potential,existingKey:p.existingKey,
-    valueGbpReference:Math.round(p.valuation.eur*gbpPerEur),priceProposalPending:f.proposedValueEur!==null,
+    valueGbpReference:Math.round(valueEur*gbpPerEur),priceProposalPending:f.proposedValueEur!==null&&!approvedPrice,
+    ...(approvedPrice?{priceReview:{status:'owner-approved-gameplay-estimate',previousEur:approvedPrice.previousEur}}:{}),
     weeklyGbpReference:f.wage.weeklyGbpReference,wageReferenceKind:f.wage.kind,
     wageSourceAsOf:f.wage.sourceAsOf,
     rightsClub:f.rightsClub,ownershipState:f.ownershipState,contractStatus:f.contract.status,
@@ -56,12 +71,12 @@ for(const p of a3.players){
     contractTermReference:f.contract.announcedTerm,loan,loanRestricted:f.loanRestricted,
     ...(showContractMonths&&!f.loanRestricted&&displayMonthKinds.has(f.contract.status)&&/^\d{4}-(0[1-9]|1[0-2])$/.test(f.contract.expiryMonth??'')?{contractMonthDisplay:{month:f.contract.expiryMonth,kind:f.contract.status}}:{}),
     releaseApproved:false,
-    holdProfile:holdProfile([...f.marketHoldReasons,'A4C-candidate-not-approved']),
+    holdProfile:holdProfile([...f.marketHoldReasons.filter(r=>!approvedPrice||r!=='A4A-prospect-price-review'),'A4C-candidate-not-approved']),
     ...(m?{observedRosterCategory:m.observedRosterCategory,observedDesignations:m.observedDesignations}:{}),
   }};
  clubs[p.club].push(row);
 }
-assert.equal(ratedKeys.size,1465);
+assert.equal(ratedKeys.size,1465);assert.equal(usedPrices.size,approvedPrices.size);
 const withheldLegacyExternalKeys=[];
 for(const [club,rows] of Object.entries(external.clubs))if(Object.hasOwn(clubs,club))
  for(const r of rows)if(!ratedKeys.has(r.key)){assert.equal(r.recruit,false);withheldLegacyExternalKeys.push(r.key);}
@@ -69,7 +84,7 @@ for(const [club,cf] of Object.entries(a4a.clubs)){
  const rows=clubs[club],notLoan=rows.filter(r=>!r.expansion.loanRestricted),value=notLoan.reduce((s,r)=>s+r.valueEur,0)*gbpPerEur/1e6;
  const weight=Math.max(0,Math.min(1,(cf.top11Overall-73)/7));
  const blend=(lo,hi)=>round(lo*(1-weight)+hi*weight);
- // Preserve the A4A formula but do NOT use any pending price proposal.
+ // Preserve the A4A formula; only the owner-approved price overlay may enter it.
  const reference=cf.leagueId==='mls'?null:{
    januaryGbpMillions:blend(Math.max(.5,value*.025),round(Math.max(2,Math.min(60,value*.075)))),
    summerGbpMillions:blend(Math.max(1,value*.08),round(Math.max(5,Math.min(150,value*.18))))};
@@ -88,7 +103,7 @@ const result={schema:'sys-expansion-candidate-v1',version:process.env.EXPANSION_
  currency:{asOf:a4a.currency.asOf,internal:'GBP',gbpPerEur,gbpPerUsd,usdPerEur:a4a.currency.usdPerEur},
  additionalMarketClubs:cohorts,externalPatch:{clubs,withheldLegacyExternalKeys:withheldLegacyExternalKeys.sort()},
  clubFinance,holdProfiles,summary:{clubs:66,players:1465,reusedExternalKeys:a3.players.filter(p=>p.existingKey).length,
-  withheldLegacyExternalKeys:withheldLegacyExternalKeys.length,pendingPriceProposals:a4a.summary.proposedPriceCorrections,
+  withheldLegacyExternalKeys:withheldLegacyExternalKeys.length,pendingPriceProposals:Object.values(clubs).flat().filter(r=>r.expansion.priceProposalPending).length,
   recruitable:0,activeBudgets:0}};
 const output=process.argv[2]??path.join(ROOT,'data/market-candidates/expansion-a4c-candidate.json');
 // One roster entry per line makes review/diff feasible without embedding raw reports.

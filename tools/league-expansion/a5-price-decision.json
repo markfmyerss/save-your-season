@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "decidedOn": "2026-12-31",
+  "decision": "Owner approved all nine proposed gameplay values for the inactive expansion draft; no approval of current real-world market prices, wages, ownership, admission or release.",
+  "approved": [
+    {"personKey":"exp:tm:1009732","name":"Cavan Sullivan","overall":77,"potential":89,"previousEur":6250000,"approvedEur":25000000},
+    {"personKey":"ajaxamsterdam:aaronbouwman","name":"Aaron Bouwman","overall":75,"potential":86,"previousEur":4250000,"approvedEur":13500000},
+    {"personKey":"fctwente:ruudnijstad","name":"Ruud Nijstad","overall":75,"potential":86,"previousEur":8750000,"approvedEur":11500000},
+    {"personKey":"benfica:gianlucaprestianni","name":"Gianluca Prestianni","overall":80,"potential":87,"previousEur":22500000,"approvedEur":38500000},
+    {"personKey":"feyenoordrotterdam:gjivaizechiel","name":"Gjivai Zechiël","overall":79,"potential":85,"previousEur":12000000,"approvedEur":25500000},
+    {"personKey":"ajaxamsterdam:oscargloukh","name":"Oscar Gloukh","overall":79,"potential":84,"previousEur":14500000,"approvedEur":24500000},
+    {"personKey":"psveindhoven:rubenvanbommel","name":"Ruben Van Bommel","overall":79,"potential":84,"previousEur":12000000,"approvedEur":25500000},
+    {"personKey":"ajaxamsterdam:jorthymokio","name":"Jorthy Mokio","overall":75,"potential":83,"previousEur":8750000,"approvedEur":13500000},
+    {"personKey":"azalkmaar:elijahdijkstra","name":"Elijah Dijkstra","overall":76,"potential":83,"previousEur":7000000,"approvedEur":12500000}
+  ]
+}

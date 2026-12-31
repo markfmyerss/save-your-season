@@ -25,7 +25,8 @@ assert.deepEqual(pending(fin),pending(fin4),'the nine owner price decisions must
 assert.equal(cand.releaseApproved,false);assert.equal(cand.selectable,false);assert.equal(cand.summary.recruitable,0);
 const rights=read(d('ratings-values-a5-terms.json'));
 const byKey=new Map(rights.players.map(r=>[r.personKey,r]));
-for(const r of Object.values(cand.externalPatch.clubs).flat()){const p=byKey.get(r.key);assert.equal(r.overall,p.overall);assert.equal(r.expansion.potential,p.potential);assert.equal(r.valueEur,p.valuation.eur);assert.equal(r.recruit,false);assert.equal(r.club,p.club);assert.equal(r.expansion.rightsClub,p.rightsClub);}
+const priceDecision=read(path.join(__dirname,'a5-price-decision.json')),priceMap=new Map(priceDecision.approved.map(r=>[r.personKey,r]));assert.equal(priceMap.size,9);assert.equal(cand.summary.pendingPriceProposals,0);
+for(const r of Object.values(cand.externalPatch.clubs).flat()){const p=byKey.get(r.key);assert.equal(r.overall,p.overall);assert.equal(r.expansion.potential,p.potential);assert.equal(r.valueEur,priceMap.get(r.key)?.approvedEur??p.valuation.eur);assert.equal(r.expansion.priceProposalPending,false);assert.equal(r.recruit,false);assert.equal(r.club,p.club);assert.equal(r.expansion.rightsClub,p.rightsClub);}
 assert.deepEqual(pending(read(d('finance-a5-rights.json'))),pending(fin4),'ownership moves must not change price decisions');
 assert.deepEqual(pending(read(d('finance-a5-terms.json'))),pending(fin4),'loans and contract months must not change price decisions');
 {const before=new Map(read(d('ratings-values-a5-rights.json')).players.map(r=>[r.personKey,r]));
@@ -40,7 +41,7 @@ try{
  go('build-a4a.cjs',d('finance-a5-rights.json'),{EXPANSION_RATINGS:'ratings-values-a5-rights.json'});
  {const a=path.join(tmp,'r2.json'),b=path.join(tmp,'t2.json');execFileSync(process.execPath,[path.join(__dirname,'apply-a5-terms.cjs'),a,b],{cwd:ROOT,stdio:'ignore'});assert(fs.readFileSync(a).equals(fs.readFileSync(d('ratings-values-a5-terms.json'))));assert(fs.readFileSync(b).equals(fs.readFileSync(path.join(__dirname,'a5-loan-terms-full.json'))));}
  go('build-a4a.cjs',d('finance-a5-terms.json'),{EXPANSION_RATINGS:'ratings-values-a5-terms.json'});
- go('build-a4c.cjs',path.join(MARKET,'expansion-a5-candidate.json'),{EXPANSION_RATINGS:'ratings-values-a5-terms.json',EXPANSION_FINANCE:'finance-a5-terms.json',EXPANSION_CANDIDATE:'p2-market-expansion-a5-candidate',EXPANSION_LOANS:'a5-loan-terms-full.json',EXPANSION_CONTRACT_MONTHS:'approved'});
+ go('build-a4c.cjs',path.join(MARKET,'expansion-a5-candidate.json'),{EXPANSION_RATINGS:'ratings-values-a5-terms.json',EXPANSION_FINANCE:'finance-a5-terms.json',EXPANSION_CANDIDATE:'p2-market-expansion-a5-candidate',EXPANSION_LOANS:'a5-loan-terms-full.json',EXPANSION_CONTRACT_MONTHS:'approved',EXPANSION_PRICE_DECISIONS:'a5-price-decision.json'});
 }finally{fs.rmSync(tmp,{recursive:true,force:true});}
 for(const f of ['index.html','career.html','p2-opening-catalogue.js'])assert(!/expansion-a5-candidate|ratings-values-a5/.test(fs.readFileSync(path.join(ROOT,f),'utf8')),f);
-console.log('PASS A5 draft: 77 corrections applied, 8 held, 1,388 rows identical to A3; nine price proposals unchanged; byte-identical replay; inactive.');
+console.log('PASS A5 draft: 77 corrections applied, 8 held, 1,388 rows identical to A3; nine approved gameplay prices overlaid on immutable historical proposals; byte-identical replay; inactive.');
