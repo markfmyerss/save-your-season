@@ -1,0 +1,20 @@
+# Temporary A5.9 loan check. Expansion branch only; read-only; no schedule.
+name: Loan check (expansion test)
+on:
+  push:
+    branches: [codex/league-expansion]
+    paths: [tools/league-expansion/probe-loans.json]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node tools/league-expansion/probe-loans.mjs
+        env:
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
