@@ -1,0 +1,192 @@
+{
+  "schema": 1,
+  "reviewedOn": "2026-12-31",
+  "scope": "Public club/league evidence of contracted first-team membership, not governing-body registration certification. No new recruitment approval.",
+  "rows": [
+    {
+      "name": "Isaac Walker",
+      "rosterSource": "https://www.charlottefootballclub.com/news/charlotte-fc-announces-end-of-2026-season-roster-decisions",
+      "contractSource": "https://www.charlottefootballclub.com/news/charlotte-fc-signs-crown-legacy-fc-goalkeeper-isaac-walker",
+      "note": "Option exercised; first MLS deal had June 2027 and 2027-28 options."
+    },
+    {
+      "name": "Luke Pruter",
+      "rosterSource": "https://www.columbuscrew.com/news/columbus-crew-announce-end-of-2026-roster-decisions",
+      "contractSource": "https://www.columbuscrew.com/news/columbus-crew-sign-goalkeeper-luke-pruter-and-midfielder-zach-zengue",
+      "note": "2027 option exercised; original first-team contract through 2026."
+    },
+    {
+      "name": "Logan Erb",
+      "rosterSource": "https://www.houstondynamofc.com/news/houston-dynamo-fc-announce-roster-decisions-following-the-2026-season",
+      "contractSource": "https://www.houstondynamofc.com/news/houston-dynamo-fc-sign-humble-tx-goalkeeper-logan-erb-as-homegrown-player",
+      "note": "Option through Sprint Season exercised; prior Corpus Christi loan recalled June 5, 2026.",
+      "loanReturnSource": "https://www.houstondynamofc.com/news/houston-dynamo-fc-recall-homegrown-goalkeeper-logan-erb-from-loan-to-corpus-christi-fc"
+    },
+    {
+      "name": "Xavier Valdez",
+      "rosterSource": "https://www.nashvillesc.com/news/nashville-soccer-club-announces-2027-roster-decisions",
+      "contractSource": "https://www.nashvillesc.com/news/nashville-sc-signs-goalkeeper-xavier-valdez",
+      "note": "Option exercised and named current Nashville keeper; original deal included 2027 option."
+    },
+    {
+      "name": "Donovan Parisian",
+      "rosterSource": "https://www.mlssoccer.com/news/new-england-revolution-roster-update-matt-turner-loan-extended",
+      "contractSource": "https://www.revolutionsoccer.net/news/revolution-sign-rookie-goalkeeper-donovan-parisian",
+      "note": "2027 option exercised; original two-year MLS contract."
+    },
+    {
+      "name": "George Marks",
+      "rosterSource": "https://www.philadelphiaunion.com/news/philadelphia-union-announce-2027-roster-decisions",
+      "contractSource": "https://www.philadelphiaunion.com/news/philadelphia-union-sign-goalkeeper-george-marks-to-new-contract",
+      "note": "2027 option exercised; preceding option through June 2027."
+    },
+    {
+      "name": "Max Kerkvliet",
+      "rosterSource": "https://www.rsl.com/news/real-salt-lake-select-eight-players-in-2027-mls-superdraft",
+      "contractSource": "https://www.rsl.com/news/real-salt-lake-adds-df-zack-farnsworth-gk-max-kerkvliet-to-2025-mls-roster",
+      "note": "Listed among two current 2027 keepers on December 21; original MLS contract documented."
+    },
+    {
+      "name": "Max Anchor",
+      "rosterSource": "https://www.soundersfc.com/news/sounders-fc-announces-roster-decisions-to-conclude-2026-season",
+      "contractSource": "https://www.soundersfc.com/news/sounders-fc-signs-free-agent-defender-ryan-sailor",
+      "note": "2027 option exercised; previously signed by Seattle."
+    },
+    {
+      "name": "Adisa De Rosario",
+      "rosterSource": "https://www.torontofc.ca/news/toronto-fc-announce-roster-decisions-ahead-of-2027",
+      "contractSource": "https://www.torontofc.ca/news/toronto-fc-sign-homegrown-goalkeeper-adisa-de-rosario",
+      "note": "Option exercised through 2027 calendar year; first-team Homegrown contract."
+    },
+    {
+      "name": "Adrián Zendejas",
+      "rosterSource": "https://vansoccer.deltatre.net/news/vwfc-roster-update-2027",
+      "contractSource": "https://www.sportsnet.ca/mls/article/whitecaps-extend-goalkeeper-zendejas-decline-options-on-several-players/",
+      "note": "Contract extended through 2027-28 season; independently reported by Sportsnet."
+    },
+    {
+      "name": "Nicholas Hagen",
+      "rosterSource": "https://www.columbuscrew.com/news/columbus-crew-announce-end-of-2026-roster-decisions",
+      "contractSource": "https://www.columbuscrew.com/news/columbus-crew-sign-goalkeeper-nicholas-hagen-to-multi-year-contract-extension",
+      "note": "2027 option exercised; preceding extension documented."
+    },
+    {
+      "name": "Stefan Frei",
+      "rosterSource": "https://www.soundersfc.com/news/sounders-fc-announces-roster-decisions-to-conclude-2026-season",
+      "contractSource": "https://www.soundersfc.com/news/sounders-fc-re-signs-goalkeeper-stefan-frei",
+      "note": "Retained under contract, published through June 2027."
+    },
+    {
+      "name": "Hunter Sulte",
+      "rosterSource": "https://www.timbers.com/news/timbers-announce-end-of-season-roster-status",
+      "contractSource": "https://www.timbers.com/news/timbers-re-sign-goalkeeper-hunter-sulte-to-multi-year-contract",
+      "note": "Under contract for Sprint; new contract through 2027-28; prior Indy loan ended in 2025."
+    },
+    {
+      "name": "Luis Barraza",
+      "rosterSource": "https://www.intermiamicf.com/news/inter-miami-cf-announces-2026-roster-decisions",
+      "contractSource": "https://www.intermiamicf.com/news/inter-miami-cf-signs-goalkeeper-luis-barraza",
+      "note": "Guaranteed for 2027; signed as free agent through June 2027."
+    },
+    {
+      "name": "Tristan Himes",
+      "rosterSource": "https://orlsoccer.deltatre.net/news/orlando-city-sc-announces-end-of-season-roster-statuses",
+      "contractSource": "https://www.orlandocitysc.com/news/orlando-city-sc-signs-homegrown-goalkeeper-tristan-himes-to-first-team-contract",
+      "note": "Guaranteed for Sprint; first-team homegrown contract."
+    },
+    {
+      "name": "Cabral Carter",
+      "rosterSource": "https://www.lafc.com/news/lafc-announces-roster-moves-ahead-of-2027-mls-sprint-season",
+      "contractSource": "https://www.lafc.com/news/goalkeeper-cabral-carter-joins-lafc-from-lafc2",
+      "note": "Named in 2027 roster; first-team contract through 2027."
+    },
+    {
+      "name": "Connor Dale",
+      "rosterSource": "https://www.fccincinnati.com/news/fc-cincinnati-announce-roster-decisions-ahead-of-the-2027-mls-sprint-season",
+      "contractSource": "https://www.fccincinnati.com/news/fc-cincinnati-sign-goalkeeper-connor-dale-as-homegrown-player",
+      "note": "Named in 2027 contracted roster; contract through 2028-29; opening slot unclassified."
+    },
+    {
+      "name": "Kayne Rizvanovich",
+      "rosterSource": "https://www.mnufc.com/news/minnesota-united-announces-2026-end-of-season-roster-decisions",
+      "contractSource": "https://www.mnufc.com/news/minnesota-united-signs-mnufc2-goalkeeper-kayne-rizvanovich-to-homegrown-contract",
+      "note": "Guaranteed through calendar 2027; first team signing, public profile specifies Off-Roster Homegrown.",
+      "slotSource": "https://www.mnufc.com/players/kayne-rizvanovich/"
+    },
+    {
+      "name": "Tobias Szewczyk",
+      "rosterSource": "https://www.newyorkredbulls.com/news/red-bull-new-york-announces-2026-end-of-year-roster-decisions",
+      "contractSource": "https://fe-en.rbny-prd.deltatre.digital/2/news/red-bull-new-york-ii-midfielder-deven-cadigan-and-goalkeeper-tobias-szewczyk-called-to-u-17-usynt-camp",
+      "note": "Named first-team keeper in November 25 roster; club reports deal through 2029; opening slot unclassified."
+    },
+    {
+      "name": "Pierce Holbrook",
+      "rosterSource": "https://www.philadelphiaunion.com/news/philadelphia-union-announce-2027-roster-decisions",
+      "contractSource": "https://www.philadelphiaunion.com/news/philadelphia-union-sign-goalkeeper-pierce-holbrook",
+      "note": "Recent first-team signing through Sprint, reiterated in club roster update; opening slot unclassified."
+    },
+    {
+      "name": "Greg Ranjitsingh",
+      "rosterSource": "https://www.newyorkcityfc.com/news/new-york-city-fc-announces-roster-moves-for-2027",
+      "contractSource": "https://www.newyorkcityfc.com/news/new-york-city-fc-goalkeeper-greg-ranjitsingh-signs-contract-extension",
+      "note": "Listed in 2027 roster; extension through 2027-28."
+    },
+    {
+      "name": "Jack Kortkamp",
+      "rosterSource": "https://www.sportingkc.com/news/sporting-kc-announces-roster-decisions-ahead-of-2027",
+      "contractSource": "https://www.sportingkc.com/news/sporting-kc-signs-16-year-old-academy-products-ian-james-and-jack-kortkamp-as-homegrown-players",
+      "note": "Named one of two contracted Sprint keepers; original first-team contract through 2027."
+    },
+    {
+      "name": "Sebastian Conlon",
+      "rosterSource": "https://www.lagalaxy.com/news/la-galaxy-sign-goalkeeper-sebastian-conlon-to-first-team-contract-through-2027-28-season",
+      "contractSource": "https://www.lagalaxy.com/news/la-galaxy-sign-sebastian-conlon-mason-vanney-to-short-term-agreements-from-ventura-county-fc",
+      "note": "December 14 first-team signing through June 30, 2028; earlier short-term call-up not equivalent to long-term signing; opening slot unclassified.",
+      "publishedExactExpiry": "2028-06-30"
+    }
+  ],
+  "extra": [
+    {
+      "name": "Stanislav Lapkes",
+      "status": "loan-return-corroborated-rating-approval-pending",
+      "sources": [
+        "https://www.sarasotaparadise.us/news/2026/05/08/paradise-announce-loan-recall-of-goalkeeper-stanislav-lapkes-to-parent-club-columbus-crew-sc/",
+        "https://www.columbuscrew.com/news/columbus-crew-announce-end-of-2026-roster-decisions"
+      ],
+      "note": "Borrowing club confirms recall May 8, 2026; parent lists him under contract for Sprint. Prior proposal still unapproved."
+    },
+    {
+      "name": "Paul Walters",
+      "status": "loan-return-corroborated-rating-approval-pending",
+      "sources": [
+        "https://www.fccincinnati.com/news/fc-cincinnati-announce-roster-decisions-ahead-of-the-2027-mls-sprint-season",
+        "https://www.fccincinnati.com/news/fc-cincinnati-loan-goalkeeper-paul-walters-to-irish-side-bohemian-fc"
+      ],
+      "note": "Parent confirms return and exercised option. A2D still points to Irish loan; do not rewrite canonical ledger until versioned intake. Prior proposal still unapproved."
+    },
+    {
+      "name": "Will Mackay",
+      "status": "alias-reconciliation-proposed-rating-pending",
+      "canonicalCandidateId": "mls-opta:559171",
+      "aliasCandidateId": "espn:399973",
+      "birthDate": "2008-03-21",
+      "sources": [
+        "https://www.nashvillesc.com/players/william-mackay/",
+        "https://www.nashvillesc.com/news/nashville-soccer-club-announces-2027-roster-decisions",
+        "https://www.huntsvillecityfc.com/news/huntsville-city-fc-announces-roster-updates-ahead-of-the-2027-mls-next-pro-season",
+        "https://www.rsl.com/news/real-salt-lake-trades-utah-native-will-mackay-s-homegrown-priority"
+      ],
+      "note": "Will/William same club, DOB and role. RSL traded homegrown priority; not a player transfer fee. Huntsville reports promotion ahead of 2027; effective day not established. Propose one identity, preserving both candidate IDs; no automatic merge or rating."
+    },
+    {
+      "name": "Ethan Scally",
+      "status": "future-effective-identity-intake-held",
+      "effectiveDate": "2027-01-01",
+      "sources": [
+        "https://www.lafc.com/news/lafc-announces-roster-moves-ahead-of-2027-mls-sprint-season",
+        "https://www.lafc.com/players/ethan-scally/"
+      ],
+      "note": "LAFC says MLS portion starts January 1, 2027; club profile still LAFC2 as of review. Not in current A2C intake; new exact identity, rating and registration review after effective date. No pre-effective admission."
+    }
+  ]
+}

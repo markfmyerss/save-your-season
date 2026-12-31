@@ -1,0 +1,1044 @@
+{
+  "schema": 1,
+  "phase": "A5.8",
+  "active": false,
+  "asOf": "2026-12-31",
+  "currency": "USD",
+  "sources": {
+    "cbaRatification": {
+      "url": "https://www.mlssoccer.com/news/major-league-soccer-mlspa-ratify-new-collective-bargaining-agreement-release",
+      "published": "2021-02-08"
+    },
+    "cbaLongForm": {
+      "url": "https://s3.amazonaws.com/mlspa/2020-2028-CBA-Long-Form_FINAL.pdf",
+      "section": "10.3, 10.4 (p.31)"
+    },
+    "calendar": {
+      "url": "https://www.mlssoccer.com/news/mls-announces-calendar-of-2026-2027-offseason-roster-building-events",
+      "published": "2026-11-09"
+    },
+    "eligibleLists": {
+      "url": "https://www.mlssoccer.com/news/mls-announces-eligible-player-lists-for-offseason-roster-mechanisms-including-free-agency-end-of-year-waivers-and-stage-1-of-the-re-entry-process-x4810",
+      "published": "2026-12-21"
+    },
+    "reentry": {
+      "url": "https://www.mlssoccer.com/news/2026-mls-re-entry-process-rules-procedures"
+    },
+    "waivers": {
+      "url": "https://www.mlssoccer.com/news/2026-mls-end-of-year-waivers-rules-procedures"
+    },
+    "sprint": {
+      "url": "https://www.mlssoccer.com/news/major-league-soccer-announces-2027-sprint-season-schedule",
+      "published": "2026-10-29"
+    },
+    "fullSeason": {
+      "url": "https://www.mlssoccer.com/news/mls-announces-new-competition-format-for-the-2027-28-mls-season",
+      "published": "2026-12-03"
+    },
+    "rosterRules": {
+      "url": "https://www.mlssoccer.com/about/roster-rules-and-regulations",
+      "scope": "2026"
+    },
+    "rosterIndex": {
+      "url": "https://www.mlssoccer.com/news/every-mls-club-roster-updates-2027-season-transfer-decisions"
+    },
+    "rosterProfiles": {
+      "url": "https://mlssoccer.box.com/s/om9oaesg5gcztfle9tog5bioo13gbcnd",
+      "scope": "September 15, 2026; retrieval blocked"
+    },
+    "usa": {
+      "url": "https://inside.fifa.com/associations/USA/snapshot",
+      "scope": "2026 only visible"
+    },
+    "canada": {
+      "url": "https://inside.fifa.com/en/associations/CAN/snapshot",
+      "scope": "2026 only visible"
+    },
+    "fifaTransferRules": {
+      "url": "https://inside.fifa.com/transfer-system/news/bureau-council-new-regulatory-framework-global-football-transfer-system-2027",
+      "scope": "new RSTP effective January 1, 2027"
+    },
+    "bright": {
+      "url": "https://bracket.mlssoccer.com/news/atlanta-united-acquire-yannick-bright-from-inter-miami"
+    },
+    "nwobodo": {
+      "url": "https://www.austinfc.com/news/austin-fc-trades-for-midfielder-obinna-nwobodo"
+    },
+    "austinRoster": {
+      "url": "https://www.austinfc.com/news/austin-fc-announces-roster-decisions-ahead-of-2027-mls-sprint-season"
+    },
+    "torontoRoster": {
+      "url": "https://www.torontofc.ca/news/toronto-fc-announce-roster-decisions-ahead-of-2027"
+    },
+    "austinSlots": {
+      "url": "https://www.austinfc.com/news/austin-fc-acquires-two-international-slots-in-trade-with-new-england"
+    },
+    "baez": {
+      "url": "https://www.atlutd.com/news/atlanta-united-acquires-1-5-million-cash-inter-miami-cf-elias-baez-december-2026",
+      "published": "2026-12-30"
+    }
+  },
+  "cba2027Reference": {
+    "usableForDeal": false,
+    "agreementTermEnd": "2028-01-31",
+    "salaryBudgetUsd": 7068000,
+    "maximumBudgetChargeUsd": 883438,
+    "gamUsd": 3921000,
+    "tamUsd": 2025000,
+    "seniorMinimumUsd": 125875,
+    "reserveMinimumUsd": 97700,
+    "reportedAvailableSpendUsd": 13013000,
+    "componentSumUsd": 13014000,
+    "scope": "2021 CBA 2027 league-year schedule, not verified Sprint/full-season allocation"
+  },
+  "seasons": {
+    "sprint-2027": {
+      "registrationRule": null,
+      "usFederationRegistrationWindows": null,
+      "canadianFederationRegistrationWindows": null,
+      "salaryBudgetUsd": null,
+      "maximumBudgetChargeUsd": null,
+      "gamAllocationUsd": null,
+      "tamAllocationUsd": null,
+      "rosterModels": null,
+      "internationalSlots": null,
+      "rosterComplianceDate": null,
+      "rosterFreezeDate": null,
+      "transitionContractRules": null,
+      "gamConversionRules": null,
+      "competitionStart": "2027-02-19",
+      "regularSeasonEnd": "2027-05-08",
+      "competitionEnd": "Memorial Day weekend",
+      "matchesPerClub": 14,
+      "allocationPeriod": "sprint-2027"
+    },
+    "full-2027-28": {
+      "registrationRule": null,
+      "usFederationRegistrationWindows": null,
+      "canadianFederationRegistrationWindows": null,
+      "salaryBudgetUsd": null,
+      "maximumBudgetChargeUsd": null,
+      "gamAllocationUsd": null,
+      "tamAllocationUsd": null,
+      "rosterModels": null,
+      "internationalSlots": null,
+      "rosterComplianceDate": null,
+      "rosterFreezeDate": null,
+      "transitionContractRules": null,
+      "gamConversionRules": null,
+      "competitionStart": "July 2027",
+      "competitionEnd": "late May 2028",
+      "matchesPerClub": 34,
+      "allocationPeriod": "full-2027-28",
+      "format": "five divisions of six, single league table, five division winners plus 11 others, 16-team fixed playoff bracket; two-leg first round and quarterfinal, single-leg semifinal/final"
+    }
+  },
+  "offseason2026ToSprint": {
+    "verified": true,
+    "source": "calendar",
+    "timezone": "America/New_York",
+    "tradeOpens": "2026-12-20T13:00:00-05:00",
+    "superDraft": "2026-12-21T15:00:00-05:00",
+    "freeAgencyOpens": "2026-12-22T13:00:00-05:00",
+    "reentryStage1": "2026-12-23T17:00:00-05:00",
+    "waiversClose": "2026-12-23T17:00:00-05:00",
+    "reentryStage2": "2026-12-30T17:00:00-05:00",
+    "optionsDeadlineNonPlayoff": "2026-11-25T13:00:00-05:00",
+    "playoffClubsDeadline": "day after final postseason match",
+    "tradeCloses": null,
+    "inboundRegistrationWindows": null,
+    "freeAgency": {
+      "minAge": 24,
+      "minServiceYears": 4,
+      "status": "out of contract or option declined; league eligibility not proof of current release"
+    },
+    "reentry": {
+      "minAge": 22,
+      "minServiceYears": 1,
+      "excludesFreeAgencyEligible": true,
+      "bonaFideOfferExceptionForOutOfContract": true,
+      "stage2OfferWithinDays": 7,
+      "unresolvedRightOfFirstRefusalPossible": true
+    },
+    "waivers": {
+      "requiresDistinctMechanism": true,
+      "unselectedMaySignSubjectToRules": true
+    }
+  },
+  "confirmedTransactionExamples": [
+    {
+      "player": "Yannick Bright",
+      "fromClub": "Inter Miami CF",
+      "toClub": "Atlanta United FC",
+      "mechanism": "trade",
+      "source": "bright",
+      "sprintGamUsd": 2250000,
+      "fullSeasonGamUsd": 750000,
+      "guaranteedGamUsd": 3000000,
+      "conditionalGamUsd": null,
+      "transferCashUsd": null,
+      "sourceRosterStillAtOrigin": true,
+      "destinationRosterDoesNotList": true
+    },
+    {
+      "player": "Obinna Nwobodo",
+      "fromClub": "FC Cincinnati",
+      "toClub": "Austin FC",
+      "mechanism": "trade",
+      "source": "nwobodo",
+      "sprintGamUsd": 250000,
+      "fullSeasonGamUsd": 150000,
+      "guaranteedGamUsd": 400000,
+      "conditionalGamUsd": 500000,
+      "transferCashUsd": null,
+      "sourceRosterStillAtOrigin": true,
+      "destinationRosterDoesNotList": true
+    }
+  ],
+  "espnSeasonAudit": {
+    "observedOn": "2026-12-31",
+    "cohort": "MLS",
+    "rows": [
+      {
+        "club": "Atlanta United FC",
+        "espnId": "18418",
+        "observations": {
+          "2026": {
+            "reportedSeason": 2026,
+            "seasonName": "MLS Cup",
+            "seasonType": 13830,
+            "teamMatch": true,
+            "count": 30,
+            "uniqueIds": 30,
+            "withDOB": 25
+          },
+          "2027": {
+            "reportedSeason": 2027,
+            "seasonName": "Sprint Season",
+            "seasonType": 14628,
+            "teamMatch": true,
+            "count": 29,
+            "uniqueIds": 29,
+            "withDOB": 25
+          }
+        },
+        "added": 0,
+        "removed": 1
+      },
+      {
+        "club": "Austin FC",
+        "espnId": "20906",
+        "observations": {
+          "2026": {
+            "reportedSeason": 2026,
+            "seasonName": "MLS Cup",
+            "seasonType": 13830,
+            "teamMatch": true,
+            "count": 28,
+            "uniqueIds": 28,
+            "withDOB": 24
+          },
+          "2027": {
+            "reportedSeason": 2027,
+            "seasonName": "Sprint Season",
+            "seasonType": 14628,
+            "teamMatch": true,
+            "count": 24,
+            "uniqueIds": 24,
+            "withDOB": 21
+          }
+        },
+        "added": 0,
+        "removed": 4
+      },
+      {
+        "club": "CF Montréal",
+        "espnId": "9720",
+        "observations": {
+          "2026": {
+            "reportedSeason": 2026,
+            "seasonName": "MLS Cup",
+            "seasonType": 13830,
+            "teamMatch": true,
+            "count": 29,
+            "uniqueIds": 29,
+            "withDOB": 29
+          },
+          "2027": {
+            "reportedSeason": 2027,
+            "seasonName": "Sprint Season",
+            "seasonType": 14628,
+            "teamMatch": true,
+            "count": 29,
+            "uniqueIds": 29,
+            "withDOB": 29
+          }
+        },
+        "added": 0,
+        "removed": 0
+      },
+      {
+        "club": "Charlotte FC",
+        "espnId": "21300",
+        "observations": {
+          "2026": {
+            "reportedSeason": 2026,
+            "seasonName": "MLS Cup",
+            "seasonType": 13830,
+            "teamMatch": true,
+            "count": 23,
+            "uniqueIds": 23,
+            "withDOB": 23
+          },
+          "2027": {
+            "reportedSeason": 2027,
+            "seasonName": "Sprint Season",
+            "seasonType": 14628,
+            "teamMatch": true,
+            "count": 23,
+            "uniqueIds": 23,
+            "withDOB": 23
+          }
+        },
+        "added": 0,
+        "removed": 0
+      },
+      {
+        "club": "Chicago Fire FC",
+        "espnId": "182",
+        "observations": {
+          "2026": {
+            "reportedSeason": 2026,
+            "seasonName": "MLS Cup",
+            "seasonType": 13830,
+            "teamMatch": true,
+            "count": 30,
+            "uniqueIds": 30,
+            "withDOB": 29
+          },
+          "2027": {
+            "reportedSeason": 2027,
+            "seasonName": "Sprint Season",
+            "seasonType": 14628,
+            "teamMatch": true,
+            "count": 28,
+            "uniqueIds": 28,
+            "withDOB": 27
+          }
+        },
+        "added": 0,
+        "removed": 2
+      },
+      {
+        "club": "Colorado Rapids",
+        "espnId": "184",
+        "observations": {
+          "2026": {
+            "reportedSeason": 2026,
+            "seasonName": "MLS Cup",
+            "seasonType": 13830,
+            "teamMatch": true,
+            "count": 33,
+            "uniqueIds": 33,
+            "withDOB": 32
+          },
+          "2027": {
+            "reportedSeason": 2027,
+            "seasonName": "Sprint Season",
+            "seasonType": 14628,
+            "teamMatch": true,
+            "count": 33,
+            "uniqueIds": 33,
+            "withDOB": 32
+          }
+        },
+        "added": 0,
+        "removed": 0
+      },
+      {
+        "club": "Columbus Crew",
+        "espnId": "183",
+        "observations": {
+          "2026": {
+            "reportedSeason": 2026,
+            "seasonName": "MLS Cup",
+            "seasonType": 13830,
+            "teamMatch": true,
+            "count": 32,
+            "uniqueIds": 32,
+            "withDOB": 31
+          },
+          "2027": {
+            "reportedSeason": 2027,
+            "seasonName": "Sprint Season",
+            "seasonType": 14628,
+            "teamMatch": true,
+            "count": 29,
+            "uniqueIds": 29,
+            "withDOB": 28
+          }
+        },
+        "added": 0,
+        "removed": 3
+      },
+      {
+        "club": "D.C. United",
+        "espnId": "193",
+        "observations": {
+          "2026": {
+            "reportedSeason": 2026,
+            "seasonName": "MLS Cup",
+            "seasonType": 13830,
+            "teamMatch": true,
+            "count": 27,
+            "uniqueIds": 27,
+            "withDOB": 26
+          },
+          "2027": {
+            "reportedSeason": 2027,
+            "seasonName": "Sprint Season",
+            "seasonType": 14628,
+            "teamMatch": true,
+            "count": 21,
+            "uniqueIds": 21,
+            "withDOB": 20
+          }
+        },
+        "added": 0,
+        "removed": 6
+      },
+      {
+        "club": "FC Cincinnati",
+        "espnId": "18267",
+        "observations": {
+          "2026": {
+            "reportedSeason": 2026,
+            "seasonName": "MLS Cup",
+            "seasonType": 13830,
+            "teamMatch": true,
+            "count": 31,
+            "uniqueIds": 31,
+            "withDOB": 30
+          },
+          "2027": {
+            "reportedSeason": 2027,
+            "seasonName": "Sprint Season",
+            "seasonType": 14628,
+            "teamMatch": true,
+            "count": 26,
+            "uniqueIds": 26,
+            "withDOB": 25
+          }
+        },
+        "added": 0,
+        "removed": 5
+      },
+      {
+        "club": "FC Dallas",
+        "espnId": "185",
+        "observations": {
+          "2026": {
+            "reportedSeason": 2026,
+            "seasonName": "MLS Cup",
+            "seasonType": 13830,
+            "teamMatch": true,
+            "count": 35,
+            "uniqueIds": 35,
+            "withDOB": 34
+          },
+          "2027": {
+            "reportedSeason": 2027,
+            "seasonName": "Sprint Season",
+            "seasonType": 14628,
+            "teamMatch": true,
+            "count": 29,
+            "uniqueIds": 29,
+            "withDOB": 28
+          }
+        },
+        "added": 0,
+        "removed": 6
+      },
+      {
+        "club": "Houston Dynamo FC",
+        "espnId": "6077",
+        "observations": {
+          "2026": {
+            "reportedSeason": 2026,
+            "seasonName": "MLS Cup",
+            "seasonType": 13830,
+            "teamMatch": true,
+            "count": 23,
+            "uniqueIds": 23,
+            "withDOB": 23
+          },
+          "2027": {
+            "reportedSeason": 2027,
+            "seasonName": "Sprint Season",
+            "seasonType": 14628,
+            "teamMatch": true,
+            "count": 23,
+            "uniqueIds": 23,
+            "withDOB": 23
+          }
+        },
+        "added": 0,
+        "removed": 0
+      },
+      {
+        "club": "Inter Miami CF",
+        "espnId": "20232",
+        "observations": {
+          "2026": {
+            "reportedSeason": 2026,
+            "seasonName": "MLS Cup",
+            "seasonType": 13830,
+            "teamMatch": true,
+            "count": 34,
+            "uniqueIds": 34,
+            "withDOB": 34
+          },
+          "2027": {
+            "reportedSeason": 2027,
+            "seasonName": "Sprint Season",
+            "seasonType": 14628,
+            "teamMatch": true,
+            "count": 31,
+            "uniqueIds": 31,
+            "withDOB": 31
+          }
+        },
+        "added": 0,
+        "removed": 3
+      },
+      {
+        "club": "LA Galaxy",
+        "espnId": "187",
+        "observations": {
+          "2026": {
+            "reportedSeason": 2026,
+            "seasonName": "MLS Cup",
+            "seasonType": 13830,
+            "teamMatch": true,
+            "count": 32,
+            "uniqueIds": 32,
+            "withDOB": 32
+          },
+          "2027": {
+            "reportedSeason": 2027,
+            "seasonName": "Sprint Season",
+            "seasonType": 14628,
+            "teamMatch": true,
+            "count": 23,
+            "uniqueIds": 23,
+            "withDOB": 23
+          }
+        },
+        "added": 0,
+        "removed": 9
+      },
+      {
+        "club": "LAFC",
+        "espnId": "18966",
+        "observations": {
+          "2026": {
+            "reportedSeason": 2026,
+            "seasonName": "MLS Cup",
+            "seasonType": 13830,
+            "teamMatch": true,
+            "count": 32,
+            "uniqueIds": 32,
+            "withDOB": 32
+          },
+          "2027": {
+            "reportedSeason": 2027,
+            "seasonName": "Sprint Season",
+            "seasonType": 14628,
+            "teamMatch": true,
+            "count": 26,
+            "uniqueIds": 26,
+            "withDOB": 26
+          }
+        },
+        "added": 0,
+        "removed": 6
+      },
+      {
+        "club": "Minnesota United FC",
+        "espnId": "17362",
+        "observations": {
+          "2026": {
+            "reportedSeason": 2026,
+            "seasonName": "MLS Cup",
+            "seasonType": 13830,
+            "teamMatch": true,
+            "count": 30,
+            "uniqueIds": 30,
+            "withDOB": 30
+          },
+          "2027": {
+            "reportedSeason": 2027,
+            "seasonName": "Sprint Season",
+            "seasonType": 14628,
+            "teamMatch": true,
+            "count": 26,
+            "uniqueIds": 26,
+            "withDOB": 26
+          }
+        },
+        "added": 0,
+        "removed": 4
+      },
+      {
+        "club": "Nashville SC",
+        "espnId": "18986",
+        "observations": {
+          "2026": {
+            "reportedSeason": 2026,
+            "seasonName": "MLS Cup",
+            "seasonType": 13830,
+            "teamMatch": true,
+            "count": 29,
+            "uniqueIds": 29,
+            "withDOB": 28
+          },
+          "2027": {
+            "reportedSeason": 2027,
+            "seasonName": "Sprint Season",
+            "seasonType": 14628,
+            "teamMatch": true,
+            "count": 25,
+            "uniqueIds": 25,
+            "withDOB": 24
+          }
+        },
+        "added": 0,
+        "removed": 4
+      },
+      {
+        "club": "New England Revolution",
+        "espnId": "189",
+        "observations": {
+          "2026": {
+            "reportedSeason": 2026,
+            "seasonName": "MLS Cup",
+            "seasonType": 13830,
+            "teamMatch": true,
+            "count": 39,
+            "uniqueIds": 39,
+            "withDOB": 38
+          },
+          "2027": {
+            "reportedSeason": 2027,
+            "seasonName": "Sprint Season",
+            "seasonType": 14628,
+            "teamMatch": true,
+            "count": 32,
+            "uniqueIds": 32,
+            "withDOB": 31
+          }
+        },
+        "added": 0,
+        "removed": 7
+      },
+      {
+        "club": "New York City FC",
+        "espnId": "17606",
+        "observations": {
+          "2026": {
+            "reportedSeason": 2026,
+            "seasonName": "MLS Cup",
+            "seasonType": 13830,
+            "teamMatch": true,
+            "count": 36,
+            "uniqueIds": 36,
+            "withDOB": 35
+          },
+          "2027": {
+            "reportedSeason": 2027,
+            "seasonName": "Sprint Season",
+            "seasonType": 14628,
+            "teamMatch": true,
+            "count": 27,
+            "uniqueIds": 27,
+            "withDOB": 26
+          }
+        },
+        "added": 0,
+        "removed": 9
+      },
+      {
+        "club": "Orlando City SC",
+        "espnId": "12011",
+        "observations": {
+          "2026": {
+            "reportedSeason": 2026,
+            "seasonName": "MLS Cup",
+            "seasonType": 13830,
+            "teamMatch": true,
+            "count": 31,
+            "uniqueIds": 31,
+            "withDOB": 30
+          },
+          "2027": {
+            "reportedSeason": 2027,
+            "seasonName": "Sprint Season",
+            "seasonType": 14628,
+            "teamMatch": true,
+            "count": 27,
+            "uniqueIds": 27,
+            "withDOB": 26
+          }
+        },
+        "added": 0,
+        "removed": 4
+      },
+      {
+        "club": "Philadelphia Union",
+        "espnId": "10739",
+        "observations": {
+          "2026": {
+            "reportedSeason": 2026,
+            "seasonName": "MLS Cup",
+            "seasonType": 13830,
+            "teamMatch": true,
+            "count": 31,
+            "uniqueIds": 31,
+            "withDOB": 31
+          },
+          "2027": {
+            "reportedSeason": 2027,
+            "seasonName": "Sprint Season",
+            "seasonType": 14628,
+            "teamMatch": true,
+            "count": 31,
+            "uniqueIds": 31,
+            "withDOB": 31
+          }
+        },
+        "added": 0,
+        "removed": 0
+      },
+      {
+        "club": "Portland Timbers",
+        "espnId": "9723",
+        "observations": {
+          "2026": {
+            "reportedSeason": 2026,
+            "seasonName": "MLS Cup",
+            "seasonType": 13830,
+            "teamMatch": true,
+            "count": 29,
+            "uniqueIds": 29,
+            "withDOB": 29
+          },
+          "2027": {
+            "reportedSeason": 2027,
+            "seasonName": "Sprint Season",
+            "seasonType": 14628,
+            "teamMatch": true,
+            "count": 29,
+            "uniqueIds": 29,
+            "withDOB": 29
+          }
+        },
+        "added": 0,
+        "removed": 0
+      },
+      {
+        "club": "Real Salt Lake",
+        "espnId": "4771",
+        "observations": {
+          "2026": {
+            "reportedSeason": 2026,
+            "seasonName": "MLS Cup",
+            "seasonType": 13830,
+            "teamMatch": true,
+            "count": 42,
+            "uniqueIds": 42,
+            "withDOB": 40
+          },
+          "2027": {
+            "reportedSeason": 2027,
+            "seasonName": "Sprint Season",
+            "seasonType": 14628,
+            "teamMatch": true,
+            "count": 42,
+            "uniqueIds": 42,
+            "withDOB": 40
+          }
+        },
+        "added": 0,
+        "removed": 0
+      },
+      {
+        "club": "Red Bull New York",
+        "espnId": "190",
+        "observations": {
+          "2026": {
+            "reportedSeason": 2026,
+            "seasonName": "MLS Cup",
+            "seasonType": 13830,
+            "teamMatch": true,
+            "count": 33,
+            "uniqueIds": 33,
+            "withDOB": 29
+          },
+          "2027": {
+            "reportedSeason": 2027,
+            "seasonName": "Sprint Season",
+            "seasonType": 14628,
+            "teamMatch": true,
+            "count": 33,
+            "uniqueIds": 33,
+            "withDOB": 29
+          }
+        },
+        "added": 0,
+        "removed": 0
+      },
+      {
+        "club": "San Diego FC",
+        "espnId": "22529",
+        "observations": {
+          "2026": {
+            "reportedSeason": 2026,
+            "seasonName": "MLS Cup",
+            "seasonType": 13830,
+            "teamMatch": true,
+            "count": 31,
+            "uniqueIds": 31,
+            "withDOB": 29
+          },
+          "2027": {
+            "reportedSeason": 2027,
+            "seasonName": "Sprint Season",
+            "seasonType": 14628,
+            "teamMatch": true,
+            "count": 23,
+            "uniqueIds": 23,
+            "withDOB": 22
+          }
+        },
+        "added": 0,
+        "removed": 8
+      },
+      {
+        "club": "San Jose Earthquakes",
+        "espnId": "191",
+        "observations": {
+          "2026": {
+            "reportedSeason": 2026,
+            "seasonName": "MLS Cup",
+            "seasonType": 13830,
+            "teamMatch": true,
+            "count": 34,
+            "uniqueIds": 34,
+            "withDOB": 34
+          },
+          "2027": {
+            "reportedSeason": 2027,
+            "seasonName": "Sprint Season",
+            "seasonType": 14628,
+            "teamMatch": true,
+            "count": 27,
+            "uniqueIds": 27,
+            "withDOB": 27
+          }
+        },
+        "added": 0,
+        "removed": 7
+      },
+      {
+        "club": "Seattle Sounders FC",
+        "espnId": "9726",
+        "observations": {
+          "2026": {
+            "reportedSeason": 2026,
+            "seasonName": "MLS Cup",
+            "seasonType": 13830,
+            "teamMatch": true,
+            "count": 33,
+            "uniqueIds": 33,
+            "withDOB": 33
+          },
+          "2027": {
+            "reportedSeason": 2027,
+            "seasonName": "Sprint Season",
+            "seasonType": 14628,
+            "teamMatch": true,
+            "count": 33,
+            "uniqueIds": 33,
+            "withDOB": 33
+          }
+        },
+        "added": 0,
+        "removed": 0
+      },
+      {
+        "club": "Sporting Kansas City",
+        "espnId": "186",
+        "observations": {
+          "2026": {
+            "reportedSeason": 2026,
+            "seasonName": "MLS Cup",
+            "seasonType": 13830,
+            "teamMatch": true,
+            "count": 32,
+            "uniqueIds": 32,
+            "withDOB": 32
+          },
+          "2027": {
+            "reportedSeason": 2027,
+            "seasonName": "Sprint Season",
+            "seasonType": 14628,
+            "teamMatch": true,
+            "count": 27,
+            "uniqueIds": 27,
+            "withDOB": 27
+          }
+        },
+        "added": 0,
+        "removed": 5
+      },
+      {
+        "club": "St. Louis CITY SC",
+        "espnId": "21812",
+        "observations": {
+          "2026": {
+            "reportedSeason": 2026,
+            "seasonName": "MLS Cup",
+            "seasonType": 13830,
+            "teamMatch": true,
+            "count": 35,
+            "uniqueIds": 35,
+            "withDOB": 35
+          },
+          "2027": {
+            "reportedSeason": 2027,
+            "seasonName": "Sprint Season",
+            "seasonType": 14628,
+            "teamMatch": true,
+            "count": 27,
+            "uniqueIds": 27,
+            "withDOB": 27
+          }
+        },
+        "added": 0,
+        "removed": 8
+      },
+      {
+        "club": "Toronto FC",
+        "espnId": "7318",
+        "observations": {
+          "2026": {
+            "reportedSeason": 2026,
+            "seasonName": "MLS Cup",
+            "seasonType": 13830,
+            "teamMatch": true,
+            "count": 37,
+            "uniqueIds": 37,
+            "withDOB": 37
+          },
+          "2027": {
+            "reportedSeason": 2027,
+            "seasonName": "Sprint Season",
+            "seasonType": 14628,
+            "teamMatch": true,
+            "count": 28,
+            "uniqueIds": 28,
+            "withDOB": 28
+          }
+        },
+        "added": 0,
+        "removed": 9
+      },
+      {
+        "club": "Vancouver Whitecaps",
+        "espnId": "9727",
+        "observations": {
+          "2026": {
+            "reportedSeason": 2026,
+            "seasonName": "MLS Cup",
+            "seasonType": 13830,
+            "teamMatch": true,
+            "count": 33,
+            "uniqueIds": 33,
+            "withDOB": 30
+          },
+          "2027": {
+            "reportedSeason": 2027,
+            "seasonName": "Sprint Season",
+            "seasonType": 14628,
+            "teamMatch": true,
+            "count": 29,
+            "uniqueIds": 29,
+            "withDOB": 26
+          }
+        },
+        "added": 0,
+        "removed": 4
+      }
+    ],
+    "use": "review-only; 2027 season is labeled Sprint Season, but confirmed trades not yet reflected and absence not proof of departure",
+    "autoApprove": false
+  },
+  "gates": {
+    "currentClubCapRoomVerified": false,
+    "currentClubCashVerified": false,
+    "seasonSpecificBudgetVerified": false,
+    "mlsIncomingEnabled": false,
+    "mlsIntraEnabled": false,
+    "actualMlsLedgerEventsEnabled": false,
+    "fixtureActivation": false
+  },
+  "otherMechanismExamples": [
+    {
+      "source": "baez",
+      "player": "Elías Báez",
+      "mechanism": "cash trade",
+      "cashUsd": 1500000,
+      "gamUsd": null,
+      "sellOnPercentage": null,
+      "sellOnClauseReported": true,
+      "usableForDeal": false
+    },
+    {
+      "source": "austinSlots",
+      "fromClub": "New England Revolution",
+      "toClub": "Austin FC",
+      "mechanism": "international slot trade",
+      "slots": 2,
+      "applicablePeriod": "sprint-2027",
+      "reportedTotalSlotsAtAnnouncement": 10,
+      "gamUsd": 600000,
+      "currentVacancies": null,
+      "usableForDeal": false
+    }
+  ],
+  "contractExamples": [
+    {
+      "source": "austinRoster",
+      "player": "Jorge Alastuey",
+      "guaranteedThroughMonth": "2028-06",
+      "exactExpiry": null,
+      "periods": [
+        "sprint-2027",
+        "full-2027-28"
+      ]
+    },
+    {
+      "source": "torontoRoster",
+      "player": "Alejandro Piedrahita",
+      "loanThroughMonth": "2027-06",
+      "exactExpiry": null,
+      "purchaseOptionReported": true
+    },
+    {
+      "source": "torontoRoster",
+      "player": "Richie Laryea",
+      "guaranteedThroughCalendarYear": 2027,
+      "exactExpiry": null
+    }
+  ]
+}

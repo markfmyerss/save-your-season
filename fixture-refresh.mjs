@@ -1,11 +1,10 @@
 // A secondary scoreboard can confirm a final even when the primary feed has
 // neither a score nor a finished flag. Match by competition, local date, exact
 // ESPN club IDs and home/away orientation; never infer a score from standings.
-const leagues = {
-  "premier-league":["eng.1","Europe/London"], championship:["eng.2","Europe/London"],
-  "la-liga":["esp.1","Europe/Madrid"], "segunda-division":["esp.2","Europe/Madrid"],
-  bundesliga:["ger.1","Europe/Berlin"], "serie-a":["ita.1","Europe/Rome"], "ligue-1":["fra.1","Europe/Paris"],
-};
+import {readFileSync} from "node:fs";
+import {runInNewContext} from "node:vm";
+const leagues=runInNewContext(readFileSync(new URL("./league-world.js",import.meta.url),"utf8")+
+  "\nObject.fromEntries(worldActiveLeagues.map(id=>[id,[worldLeagueDefinition(id).espnCode,worldLeagueDefinition(id).timeZone]]))");
 export const pairKey = ([,home,away]) => JSON.stringify([home,away]);
 export const resultKey = ([date,home,away]) => JSON.stringify([date,home,away]);
 export const validScore = score => Number.isSafeInteger(score) && score>=0 && score<=255;

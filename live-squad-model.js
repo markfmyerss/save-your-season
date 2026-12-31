@@ -51,5 +51,64 @@ const liveSquadModel=(()=>{
   // A moved external identity must not be resurrected by its previous projection.
   return {clubs,outside,externalKeys,edits,fees};
  }
- return {project,date};
+ // Expansion events are scoped to one immutable catalogue, never added to
+ // the published seven-league ledger. Compare the full financial effect before
+ // collapsing a shared event; conflicting evidence must be reviewed.
+ const order=(a,b)=>a.effective.localeCompare(b.effective)||a.id.localeCompare(b.id);
+ const routeKey=e=>JSON.stringify([e.key,e.from,e.to,e.effective]);
+ const sameMove=(a,b)=>routeKey(a)===routeKey(b)&&a.kind===b.kind&&(a.feeEur??null)===(b.feeEur??null)&&!a.expiry&&!b.expiry&&!a.newPlayer&&!b.newPlayer;
+ function expansionEventId(e){return "expansion:"+[e.expansionProfile,e.key,e.effective,e.from,e.to].map(encodeURIComponent).join(":");}
+ function expansionPrefix({profile,primary,external,cohorts,primaryEvents,events,through,canonical=x=>x}){
+  if(typeof profile!=="string"||!profile||!date(through)||!Array.isArray(primaryEvents)||!Array.isArray(events))throw Error("Invalid expansion prefix");
+  const scope=new Map(Object.entries(cohorts).flatMap(([league,clubs])=>clubs.map(c=>[canonical(c),league])));
+  const primaryClubs=new Set(Object.keys(primary.clubs).map(canonical));
+  const stable=new Map(Object.entries(primary.clubs).flatMap(([club,rows])=>rows.map(row=>[row[0],{club:canonical(club),row}])));
+  for(const [club,rows] of Object.entries(external.clubs))if(scope.has(canonical(club)))for(const e of rows){
+   if(stable.has(e.key))throw Error("Duplicate expansion stable key "+e.key);
+   stable.set(e.key,{club:canonical(club),entry:e});
+  }
+  const validClub=c=>primaryClubs.has(c)||scope.has(c);
+  const european=e=>validClub(e.from)&&validClub(e.to)&&(scope.has(e.from)||scope.has(e.to))&&scope.get(e.from)!=="mls"&&scope.get(e.to)!=="mls";
+  const restricted=person=>{
+   const x=person?.entry?.expansion;
+   return !person||!Number.isInteger(person.row?.[6]??person.entry?.overall)||x?.loanRestricted||x?.activeLoan===true||
+    x?.rightsClub&&canonical(x.rightsClub)!==person.club||
+    person.row&&primary.reviewedLoans.some(l=>l.activeLoan&&(l.tmId!=null&&person.row[4]!=null&&String(l.tmId)===String(person.row[4])||l.name===person.row[1]&&l.birth===person.row[3]));
+  };
+  const byRoute=new Map(),ids=new Set(),combined=[];
+  for(const e of primaryEvents){
+   if(e.expansionProfile!==undefined)throw Error("Expansion event in primary prefix");
+   if(e.effective>through)continue;
+   if((scope.has(e.from)||scope.has(e.to))&&(!european(e)||restricted(stable.get(e.key))||!["permanent","free"].includes(e.kind)||e.newPlayer))throw Error("Primary/expansion route needs separate review "+e.id);
+   if(ids.has(e.id))throw Error("Duplicate primary event ID "+e.id);
+   ids.add(e.id);combined.push(e);byRoute.set(routeKey(e),e);
+  }
+  const expansionRoutes=new Set();
+  for(const e of events){
+   const person=stable.get(e.key);
+   if(e.expansionProfile!==profile||e.id!==expansionEventId(e)||!person||!european(e)||e.from===e.to||
+      !["permanent","free"].includes(e.kind)||e.newPlayer||e.parent||e.expiry||e.confirmedParent||
+      !date(e.effective)||e.effective<"2027-01-01"||!date(e.sourceDate)||e.sourceDate<"2026-12-31"||
+      e.effective!==(e.sourceDate<"2027-01-01"?"2027-01-01":e.sourceDate)||
+      e.source!=="https://www.api-football.com/"||!Array.isArray(e.registrationSources)||e.registrationSources.length!==2||
+      e.registrationSources.some(u=>typeof u!=="string"||!u.startsWith("https://site.api.espn.com/"))||
+      e.registrationSources[0]===e.registrationSources[1]||!/^\d+$/.test(String(e.espnId))||
+      !Number.isSafeInteger(e.sourcePlayerId)||e.sourcePlayerId<=0||
+      (e.feeEur!==null&&(!Number.isFinite(e.feeEur)||e.feeEur<0||e.feeEur>1e9))||e.kind==="free"&&e.feeEur!==0||
+      restricted(person))throw Error("Ineligible expansion event "+e.id);
+   const route=routeKey(e);
+   if(expansionRoutes.has(route)||ids.has(e.id))throw Error("Duplicate expansion event "+e.id);
+   expansionRoutes.add(route);
+   if(e.effective>through)continue;
+   const shared=byRoute.get(route);
+   if(shared){if(!sameMove(shared,e))throw Error("Conflicting shared transfer "+e.id);continue;}
+   ids.add(e.id);combined.push(e);
+  }
+  return combined.sort(order);
+ }
+ function projectExpansion(args){
+  const events=expansionPrefix(args);
+  return {events,...project(args.primary,args.external,events,args.canonical)};
+ }
+ return {project,date,expansionEventId,expansionPrefix,projectExpansion};
 })();

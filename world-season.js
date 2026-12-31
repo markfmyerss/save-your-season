@@ -74,7 +74,7 @@ function worldRestoreV3(save,primary){
   }else{
     for(let archive=save.archive;archive;archive=archive.prior){
       const id=archive.leagueId??careerLeagueCatalog.leagueFor(save.managedClub??originalManagedClub)?.id;
-      if(!worldLeagueDefinition(id)?.enabled||archive.year>=year||seen.has(id+":"+archive.year))throw Error("Duplicate or invalid managed archive");
+      if(!worldLeagueIsPlayable(id)||archive.year>=year||seen.has(id+":"+archive.year))throw Error("Duplicate or invalid managed archive");
       seen.add(id+":"+archive.year);
     }
   }
@@ -223,7 +223,7 @@ const worldAdvanceAll=(records,date)=>records.reduce((n,r)=>n+worldAdvanceRecord
 const worldPending=records=>records.some(r=>r.ledger.scores.some(s=>s===null));
 function worldNextSeason(world,opening,movement){
   const year=opening.year,history=world.history.slice(),primary=movement.primary;
-  if(!worldLeagueDefinition(primary)?.enabled)throw Error("Managed division outside tracked world");
+  if(!worldLeagueIsPlayable(primary))throw Error("Managed division outside tracked world");
   for(const previous of world.current){
     if(previous.ledger.scores.some(s=>s===null))throw Error("Background season incomplete");
     history.push(previous);

@@ -129,9 +129,9 @@ function advanceGenerationSummer(){
   for(const p of snapshot.players.filter(p=>p.currentClubId===freeAgentClub.id))if(generationRetirementCheck(p,managedClub,year,shares))recordRetirement(p,managedClub,year);
   const clubs=new Set([...careerWorldMembership.keys(),...standings.keys(),...(seasonOpening.relegated??[]),...historicalPromotionClubs,
     ...europeanKeys.flatMap(key=>seasonOpening[key]?.clubs??[]),...Object.keys(leagueRosters),...marketArchiveClubs.keys(),
-    ...Object.keys(transferMarketState.externalRosters),...Object.values(seasonOpening.cups??{}).flatMap(c=>c.clubs??[])].map(marketCanonicalClub));
+    ...Object.keys(transferMarketState.externalRosters),...Object.values(seasonOpening.cups??{}).flatMap(c=>c.clubs??[]),...careerMarketLeagueCatalog.clubs()].map(marketCanonicalClub));
   for(const club of clubs){
-    if(club===managedClub)continue;
+    if(club===managedClub||!expansionGenerationAllowed(club))continue;
     const marketRoster=marketCpuRoster(club);
     // Match-only anonymous slots must never be persisted as academy players.
     if(p2ExternalEnabled&&!p2HasPrimaryClub(club)&&!marketRoster.length)continue;

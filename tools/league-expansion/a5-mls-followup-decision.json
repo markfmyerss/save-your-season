@@ -1,0 +1,469 @@
+{
+  "schema": 1,
+  "decidedOn": "2026-12-31",
+  "ownerStatement": "Approved",
+  "decision": "Owner approved all 46 remaining rating and valuation proposals shown in the preceding table. Independent registration/rights checks and release gates remain.",
+  "proposalSha256": "8f2f188c232bef870a36d7ef629a110e4edb3d2c0764b65af6f25a8e34cfb3ec",
+  "approved": [
+    {
+      "personKey": "exp:tm:1190006",
+      "candidateId": "mls-opta:315197246",
+      "name": "Dominik Chong Qui",
+      "club": "Atlanta United FC",
+      "position": "DEF",
+      "overall": 64,
+      "potential": 70,
+      "valueEur": 175000
+    },
+    {
+      "personKey": "exp:tm:1356044",
+      "candidateId": "mls-opta:315200282",
+      "name": "Dean Boltz",
+      "club": "Chicago Fire FC",
+      "position": "FWD",
+      "overall": 64,
+      "potential": 70,
+      "valueEur": 100000
+    },
+    {
+      "personKey": "exp:tm:1495908",
+      "candidateId": "mls-opta:315206312",
+      "name": "Donavan Phillip",
+      "club": "Colorado Rapids",
+      "position": "FWD",
+      "overall": 67,
+      "potential": 72,
+      "valueEur": 700000
+    },
+    {
+      "personKey": "exp:tm:1163430",
+      "candidateId": "mls-opta:315197256",
+      "name": "Chase Adams",
+      "club": "Columbus Crew",
+      "position": "FWD",
+      "overall": 67,
+      "potential": 75,
+      "valueEur": 275000
+    },
+    {
+      "personKey": "exp:tm:465819",
+      "candidateId": "mls-opta:474842",
+      "name": "Santiago Rodriguez",
+      "club": "Columbus Crew",
+      "position": "MID",
+      "overall": 76,
+      "potential": 77,
+      "valueEur": 6250000
+    },
+    {
+      "personKey": "exp:tm:1499041",
+      "candidateId": "mls-opta:315206172",
+      "name": "Slade Starnes",
+      "club": "FC Dallas",
+      "position": "DEF",
+      "overall": 64,
+      "potential": 67,
+      "valueEur": 350000
+    },
+    {
+      "personKey": "exp:tm:917594",
+      "candidateId": "mls-opta:546643",
+      "name": "Diego García",
+      "club": "FC Dallas",
+      "position": "MID",
+      "overall": 65,
+      "potential": 71,
+      "valueEur": 100000
+    },
+    {
+      "personKey": "exp:espn:420366",
+      "candidateId": "mls-opta:315206773",
+      "name": "Gilberto Rivera",
+      "club": "Houston Dynamo FC",
+      "position": "MID",
+      "overall": 64,
+      "potential": 68,
+      "valueEur": 600000
+    },
+    {
+      "personKey": "exp:mls-opta:315205404",
+      "candidateId": "mls-opta:315205404",
+      "name": "Matthew Arana",
+      "club": "Houston Dynamo FC",
+      "position": "MID",
+      "overall": 59,
+      "potential": 68,
+      "valueEur": 250000
+    },
+    {
+      "personKey": "exp:tm:642759",
+      "candidateId": "mls-opta:473948",
+      "name": "Facundo Mura",
+      "club": "Inter Miami CF",
+      "position": "DEF",
+      "overall": 72,
+      "potential": 73,
+      "valueEur": 1800000
+    },
+    {
+      "personKey": "exp:mls-opta:315200286",
+      "candidateId": "mls-opta:315200286",
+      "name": "Gonzalo Luján",
+      "club": "Inter Miami CF",
+      "position": "DEF",
+      "overall": 73,
+      "potential": 75,
+      "valueEur": 1600000
+    },
+    {
+      "personKey": "exp:tm:1096186",
+      "candidateId": "mls-opta:315198570",
+      "name": "Dániel Pintér",
+      "club": "Inter Miami CF",
+      "position": "FWD",
+      "overall": 65,
+      "potential": 72,
+      "valueEur": 250000
+    },
+    {
+      "personKey": "exp:mls-opta:540952",
+      "candidateId": "mls-opta:540952",
+      "name": "Santiago Morales",
+      "club": "Inter Miami CF",
+      "position": "MID",
+      "overall": 64,
+      "potential": 70,
+      "valueEur": 300000
+    },
+    {
+      "personKey": "exp:tm:994254",
+      "candidateId": "mls-opta:499422",
+      "name": "Tyler Hall",
+      "club": "Inter Miami CF",
+      "position": "DEF",
+      "overall": 64,
+      "potential": 70,
+      "valueEur": 125000
+    },
+    {
+      "personKey": "exp:tm:994253",
+      "candidateId": "mls-opta:499403",
+      "name": "Riley Dalgado",
+      "club": "LA Galaxy",
+      "position": "DEF",
+      "overall": 64,
+      "potential": 70,
+      "valueEur": 375000
+    },
+    {
+      "personKey": "exp:tm:1046464",
+      "candidateId": "mls-opta:315197229",
+      "name": "Jude Terry",
+      "club": "LAFC",
+      "position": "MID",
+      "overall": 65,
+      "potential": 73,
+      "valueEur": 100000
+    },
+    {
+      "personKey": "exp:tm:1008508",
+      "candidateId": "mls-opta:541626",
+      "name": "Christian Diaz",
+      "club": "LAFC",
+      "position": "DEF",
+      "overall": 64,
+      "potential": 70,
+      "valueEur": 375000
+    },
+    {
+      "personKey": "exp:espn:3101442",
+      "candidateId": "mls-opta:315209635",
+      "name": "Famara Camara",
+      "club": "Nashville SC",
+      "position": "MID",
+      "overall": 68,
+      "potential": 73,
+      "valueEur": 700000
+    },
+    {
+      "personKey": "exp:mls-opta:459212",
+      "candidateId": "mls-opta:459212",
+      "name": "Alhassan Yusuf",
+      "club": "New England Revolution",
+      "position": "MID",
+      "overall": 74,
+      "potential": 75,
+      "valueEur": 1900000
+    },
+    {
+      "personKey": "exp:tm:1158466",
+      "candidateId": "mls-opta:540876",
+      "name": "Jacob Arroyave",
+      "club": "New York City FC",
+      "position": "MID",
+      "overall": 62,
+      "potential": 69,
+      "valueEur": 375000
+    },
+    {
+      "personKey": "exp:espn:403752",
+      "candidateId": "mls-opta:315200719",
+      "name": "Clovis Archange",
+      "club": "Orlando City SC",
+      "position": "DEF",
+      "overall": 60,
+      "potential": 68,
+      "valueEur": 125000
+    },
+    {
+      "personKey": "exp:tm:1056807",
+      "candidateId": "mls-opta:315199795",
+      "name": "Gustavo Caraballo",
+      "club": "Orlando City SC",
+      "position": "MID",
+      "overall": 65,
+      "potential": 73,
+      "valueEur": 275000
+    },
+    {
+      "personKey": "exp:tm:1159253",
+      "candidateId": "mls-opta:612879",
+      "name": "Sal Olivas",
+      "club": "Philadelphia Union",
+      "position": "FWD",
+      "overall": 63,
+      "potential": 69,
+      "valueEur": 125000
+    },
+    {
+      "personKey": "exp:tm:1046965",
+      "candidateId": "mls-opta:541639",
+      "name": "Sawyer Jura",
+      "club": "Portland Timbers",
+      "position": "DEF",
+      "overall": 64,
+      "potential": 70,
+      "valueEur": 375000
+    },
+    {
+      "personKey": "exp:tm:662451",
+      "candidateId": "mls-opta:479846",
+      "name": "José Caicedo",
+      "club": "Portland Timbers",
+      "position": "MID",
+      "overall": 73,
+      "potential": 76,
+      "valueEur": 3000000
+    },
+    {
+      "personKey": "exp:tm:999057",
+      "candidateId": "mls-opta:315209962",
+      "name": "Dušan Žagar",
+      "club": "Real Salt Lake",
+      "position": "MID",
+      "overall": 67,
+      "potential": 73,
+      "valueEur": 425000
+    },
+    {
+      "personKey": "exp:tm:1368117",
+      "candidateId": "mls-opta:315200182",
+      "name": "Antonio Riquelme",
+      "club": "Real Salt Lake",
+      "position": "MID",
+      "overall": 64,
+      "potential": 71,
+      "valueEur": 300000
+    },
+    {
+      "personKey": "exp:tm:1002551",
+      "candidateId": "mls-opta:315197168",
+      "name": "Gio Villa",
+      "club": "Real Salt Lake",
+      "position": "DEF",
+      "overall": 63,
+      "potential": 71,
+      "valueEur": 275000
+    },
+    {
+      "personKey": "exp:tm:1011269",
+      "candidateId": "mls-opta:315196630",
+      "name": "Chance Cowell",
+      "club": "Real Salt Lake",
+      "position": "FWD",
+      "overall": 62,
+      "potential": 69,
+      "valueEur": 275000
+    },
+    {
+      "personKey": "exp:tm:1007389",
+      "candidateId": "mls-opta:541797",
+      "name": "Owen Anderson",
+      "club": "Real Salt Lake",
+      "position": "MID",
+      "overall": 65,
+      "potential": 71,
+      "valueEur": 400000
+    },
+    {
+      "personKey": "exp:mls-opta:315206571",
+      "candidateId": "mls-opta:315206571",
+      "name": "Sekou Kone",
+      "club": "Red Bull New York",
+      "position": "MID",
+      "overall": 67,
+      "potential": 73,
+      "valueEur": 600000
+    },
+    {
+      "personKey": "exp:mls-opta:315203888",
+      "candidateId": "mls-opta:315203888",
+      "name": "Mijahir Jiménez",
+      "club": "Red Bull New York",
+      "position": "FWD",
+      "overall": 67,
+      "potential": 73,
+      "valueEur": 800000
+    },
+    {
+      "personKey": "exp:espn:3135793",
+      "candidateId": "mls-opta:315200621",
+      "name": "Dennis Nelich",
+      "club": "Red Bull New York",
+      "position": "FWD",
+      "overall": 66,
+      "potential": 74,
+      "valueEur": 1100000
+    },
+    {
+      "personKey": "exp:tm:699461",
+      "candidateId": "mls-opta:427231",
+      "name": "Cameron Harper",
+      "club": "Red Bull New York",
+      "position": "FWD",
+      "overall": 69,
+      "potential": 71,
+      "valueEur": 700000
+    },
+    {
+      "personKey": "exp:tm:1193846",
+      "candidateId": "mls-opta:315199839",
+      "name": "Kaedren Spivey",
+      "club": "San Jose Earthquakes",
+      "position": "MID",
+      "overall": 65,
+      "potential": 73,
+      "valueEur": 400000
+    },
+    {
+      "personKey": "exp:tm:1007386",
+      "candidateId": "mls-opta:541835",
+      "name": "Rohan Rajagopal",
+      "club": "San Jose Earthquakes",
+      "position": "MID",
+      "overall": 64,
+      "potential": 71,
+      "valueEur": 300000
+    },
+    {
+      "personKey": "exp:tm:994264",
+      "candidateId": "mls-opta:541727",
+      "name": "Edwyn Mendoza",
+      "club": "San Jose Earthquakes",
+      "position": "MID",
+      "overall": 65,
+      "potential": 71,
+      "valueEur": 375000
+    },
+    {
+      "personKey": "exp:tm:618984",
+      "candidateId": "mls-opta:465479",
+      "name": "Pedro de la Vega",
+      "club": "Seattle Sounders FC",
+      "position": "FWD",
+      "overall": 73,
+      "potential": 75,
+      "valueEur": 1800000
+    },
+    {
+      "personKey": "exp:mls-opta:514153",
+      "candidateId": "mls-opta:514153",
+      "name": "Moisés Mosquera",
+      "club": "Sporting Kansas City",
+      "position": "DEF",
+      "overall": 69,
+      "potential": 71,
+      "valueEur": 1100000
+    },
+    {
+      "personKey": "exp:tm:1094202",
+      "candidateId": "mls-opta:560731",
+      "name": "Tyson Pearce",
+      "club": "St. Louis CITY SC",
+      "position": "MID",
+      "overall": 63,
+      "potential": 69,
+      "valueEur": 125000
+    },
+    {
+      "personKey": "exp:tm:1007384",
+      "candidateId": "mls-opta:554813",
+      "name": "Caden Glover",
+      "club": "St. Louis CITY SC",
+      "position": "FWD",
+      "overall": 64,
+      "potential": 71,
+      "valueEur": 200000
+    },
+    {
+      "personKey": "exp:tm:998204",
+      "candidateId": "mls-opta:540871",
+      "name": "Tahir Reid-Brown",
+      "club": "St. Louis CITY SC",
+      "position": "DEF",
+      "overall": 63,
+      "potential": 69,
+      "valueEur": 225000
+    },
+    {
+      "personKey": "exp:tm:1164963",
+      "candidateId": "mls-opta:315200163",
+      "name": "Stefan Kapor",
+      "club": "Toronto FC",
+      "position": "DEF",
+      "overall": 62,
+      "potential": 71,
+      "valueEur": 225000
+    },
+    {
+      "personKey": "exp:espn:371470",
+      "candidateId": "mls-opta:559587",
+      "name": "Richard Chukwu",
+      "club": "Toronto FC",
+      "position": "DEF",
+      "overall": 64,
+      "potential": 71,
+      "valueEur": 350000
+    },
+    {
+      "personKey": "exp:mls-opta:315198933",
+      "candidateId": "mls-opta:315198933",
+      "name": "Johnny Selemani",
+      "club": "Vancouver Whitecaps",
+      "position": "FWD",
+      "overall": 64,
+      "potential": 72,
+      "valueEur": 500000
+    },
+    {
+      "personKey": "exp:tm:741044",
+      "candidateId": "mls-opta:315196774",
+      "name": "Belal Halbouni",
+      "club": "Vancouver Whitecaps",
+      "position": "DEF",
+      "overall": 68,
+      "potential": 69,
+      "valueEur": 400000
+    }
+  ]
+}

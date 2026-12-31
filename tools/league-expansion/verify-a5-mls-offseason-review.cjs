@@ -1,0 +1,26 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const {build,candidate}=require('./build-a5-mls-offseason-review.cjs');
+const source=require('../../data/league-expansion/mls-offseason-decisions-a5.json');
+const result=build();
+assert.equal(fs.readFileSync(path.join(__dirname,'../../data/league-expansion/mls-offseason-review-a5.json'),'utf8'),JSON.stringify(result,null,2)+'\n');
+assert.equal(source.active,false);assert.equal(result.active,false);assert.equal(result.autoApprove,false);
+assert.deepEqual(source.clubs.map(c=>c.club).sort(),candidate.additionalMarketClubs.mls.slice().sort());
+assert.equal(new Set(source.clubs.map(c=>c.club)).size,30);
+assert.equal(result.rows.length,530);assert.equal(new Set(result.rows.map(r=>r.personKey)).size,530);
+const candidateRows=candidate.additionalMarketClubs.mls.flatMap(k=>candidate.externalPatch.clubs[k]);
+assert.deepEqual(result.rows.map(r=>r.personKey),candidateRows.map(r=>r.key));
+assert(candidateRows.every(p=>!p.recruit&&!p.expansion.releaseApproved));
+assert.equal(result.summary.observations,result.summary.linkedObservations+result.summary.unlinkedObservations);
+assert.equal(result.summary.priorityReview+result.summary.termReferenceOnly+result.summary.noObservation,530);
+for(const c of source.clubs){assert(c.url.startsWith('https://'));for(const o of c.observations){assert(o.name&&o.status);assert((o.url??c.url).startsWith('https://'));}}
+assert.equal(result.rows.filter(r=>r.openingLoan).length,17);
+assert(result.rows.filter(r=>r.openingLoan).every(r=>r.review==='priority-review'));
+for(const name of ['Yannick Bright','Obinna Nwobodo','Cody Baker','Cherrion Valerius'])assert.equal(result.rows.find(r=>r.name===name).review,'priority-review');
+assert(result.unlinked.some(r=>r.name==='AZ Jackson'&&r.reason==='no-exact-name'));
+assert(result.unlinked.some(r=>r.name==='Alejandro Piedrahita'));
+assert(result.rows.filter(r=>r.review==='no-observation').every(r=>!r.observations.length&&!r.openingLoan));
+const synthetic=structuredClone(candidate),row=synthetic.externalPatch.clubs['Inter Miami CF'].find(r=>r.name==='Yannick Bright');
+synthetic.externalPatch.clubs['Inter Miami CF'].push({...row,key:'synthetic-duplicate'});
+assert(build(source,synthetic).unlinked.some(r=>r.name==='Yannick Bright'&&r.reason==='ambiguous-name'));
+console.log('PASS A5.8 offseason review:',result.summary,'all rows inactive; no inferred identity or return clock');

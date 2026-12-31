@@ -152,6 +152,8 @@ function playerWeeklyWage(player, waiting = false) {
 }
 function sourcePlayerWeeklyWage(player, waiting = false) {
   if (player.careerContract) return {pounds:player.careerContract.weeklyGbp, source:null, agreed:true};
+  const expansion=typeof expansionPlayerRecord==="function"?expansionPlayerRecord(player):null;
+  if(expansion)return {pounds:expansion.expansion.weeklyGbpReference,source:null,expansionReference:expansion.expansion.wageReferenceKind};
   const published = laLigaCapology(player);
   if (published?.weekly != null) return {pounds:published.weekly * poundsPerEuro, source:"https://capology.com/es/la-liga/salaries",
     verification:published.verification};
@@ -196,6 +198,20 @@ function contractDateText(period) {
     .format(new Date(date + "T00:00:00Z"));
 }
 
+// Opening references are display-only: do not return them from
+// sourcePlayerContractEnd/playerContractEnd, or invent an expiry day.
+function expansionContractMonthLabel(player){
+  if(!player||typeof expansionPlayerRecord!=="function")return null;
+  const row=expansionPlayerRecord(player),ref=row?.expansion.contractMonthDisplay;
+  if(!ref||row.expansion.loanRestricted||liveSquadEdit(player)?.registrationChanged)return null;
+  const club=player.marketId?currentMarketClub(player):player.club??managedClub;
+  if(worldCanonicalClub(club)!==row.club||activeCareerLoanForMarketPlayer(player)||realWorldLoanInfo(player,club))return null;
+  return contractDateText(ref.month)+(ref.kind==="estimated-month-archive"?" (estimated archive month)":" (published month only)");
+}
+function contractDisplayText(player,contract=playerContractEnd(player)){
+  return contract?contractDateText(contract[0]):expansionContractMonthLabel(player);
+}
+
 function contractExpiryForOffers(contract) {
   if (!contract) return null;
   const [period, source] = contract;
@@ -215,8 +231,11 @@ function renderContractFacts(player) {
   const waiting = player && !player.promoted && !player.transfermarktId && (marketValueState === "idle" || marketValueState === "loading");
   const contract = playerContractEnd(player);
   const wage = player && playerWeeklyWage(player, waiting);
+  const profileUsd=wage&&typeof expansionLocalUsd==="function"?expansionLocalUsd(player,wage.pounds):null;
   document.querySelector("#profile-weekly-wage").textContent = !wage ? "Unavailable" : wage.pounds === null ? "Loading…"
-    : weeklyWageText(wage.pounds) + " / week";
+    : profileUsd!==null
+      ? new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",maximumFractionDigits:0}).format(profileUsd)+" / week"
+      : weeklyWageText(wage.pounds) + " / week";
   const wageSource = document.querySelector("#profile-wage-source");
   const wageFallback = document.querySelector("#profile-wage-fallback");
   wageSource.hidden = !wage?.source;
@@ -225,15 +244,18 @@ function renderContractFacts(player) {
     wageSource.textContent = wage.verification === "verified" ? "Capology · verified estimate" : "Capology estimate";
   }
   wageFallback.hidden = !wage || wage.pounds === null || Boolean(wage.source) || Boolean(wage.agreed);
+  wageFallback.textContent=wage?.expansionReference==="mlspa-historical-base-reference"?"Historical MLS base compensation reference":wage?.expansionReference==="third-party-estimate-blend"?"Modelled from reported estimate":"Game estimate";
   document.querySelector("#profile-wage-agreed").hidden = !wage?.agreed;
-  document.querySelector("#profile-contract-end").textContent = waiting && contract?.[1]!=="career" ? "Loading…"
-    : contract ? contractDateText(contract[0]) : "Contract end unavailable";
+  const monthLabel=contract?null:expansionContractMonthLabel(player);
+  document.querySelector("#profile-contract-end").textContent = monthLabel ?? (waiting && contract?.[1]!=="career" ? "Loading…"
+    : contract ? contractDateText(contract[0]) : "Contract end unavailable");
   const careerLoan=player&&activeCareerLoanForMarketPlayer(player);
   const loanInfo=careerLoan?{parent:careerLoan.parentClub,expiry:careerLoan.expiry}:player&&realWorldLoanInfo(player,player.club??managedClub);
   const loan=loanInfo?.expiry;
   const loanNote = document.querySelector("#profile-loan-expiry");
-  loanNote.hidden = !loan;
-  if (loan) loanNote.textContent = (loanInfo.parent?"On loan from "+loanInfo.parent+" · ":"")+"Loan ends "+contractDateText(loan)+(loanInfo.estimatedExpiry?" (season-end assumption)":"");
+  loanNote.hidden = !loanInfo;
+  if(loanInfo&&!loan)loanNote.textContent=(loanInfo.parent?"On loan from "+loanInfo.parent+" · ":"On loan · ")+"Return date unverified";
+  if (loan) loanNote.textContent = (loanInfo.parent?"On loan from "+loanInfo.parent+" · ":"")+"Loan ends "+contractDateText(loan)+(loanInfo.estimatedExpiry?(loan.endsWith("-06-30")?" (season-end assumption)":" (estimated day)"):"");
   const sourceLink = document.querySelector("#profile-contract-source");
   document.querySelector("#profile-contract-agreed").hidden = contract?.[1] !== "career";
   sourceLink.hidden = !contract || contract[1] === "career" || (!player?.transfermarktId && contract[1] !== "capology");
@@ -259,6 +281,8 @@ function marketValueText(player) {
   if (!dynamicValuationEur(player,player.club) && !numericMarketValue(player.valueEur) && !player.promoted && !player.transfermarktId && (marketValueState === "idle" || marketValueState === "loading")) return "Loading market value…";
   const eur = playerMarketValueEur(player);
   if (!eur) return "Market value unavailable";
+  const dollars=typeof expansionLocalUsd==="function"?expansionLocalUsd(player,eur*poundsPerEuro):null;
+  if(dollars!==null)return new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",notation:"compact",maximumFractionDigits:0}).format(dollars)+(player.modeledValue?" (estimate)":"");
   return new Intl.NumberFormat("en-GB", {
     style:"currency", currency:careerCurrency, notation:"compact", maximumFractionDigits:0,
   }).format(careerMoney(eur * poundsPerEuro))+(player.modeledValue?" (estimate)":"");

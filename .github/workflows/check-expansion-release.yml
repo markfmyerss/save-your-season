@@ -1,0 +1,40 @@
+name: Check expansion release candidate
+on:
+  push:
+    branches: [codex/league-expansion]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  acceptance:
+    if: github.ref == 'refs/heads/codex/league-expansion'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify the actual release and prior catalogue isolation
+        run: |
+          git fetch origin main
+          git worktree add --detach "$RUNNER_TEMP/main-baseline" origin/main
+          node tools/league-expansion/verify-release.cjs "$RUNNER_TEMP/main-baseline"
+      - name: Build Pages without deploying
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
+      - name: Verify the real built artifact
+        run: node tools/league-expansion/verify-expansion-publication.cjs _site
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Chromium for browser acceptance
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Browser acceptance of the built artifact
+        run: python tools/league-expansion/verify-release-browser.py "$RUNNER_TEMP/main-baseline" _site

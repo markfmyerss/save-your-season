@@ -25,7 +25,7 @@ function shortlistKey(id, club) {
 const originalManagedClub = "Manchester United";
 const premierCareerClubs = startingTable.map(([club]) => club);
 const careerLeagueCatalog = createWorldOpeningCatalog({...Object.fromEntries(Object.entries(secondTierLeagueData).map(([id,d])=>[id,d.table.map(r=>r[0])])),"premier-league":premierCareerClubs,"la-liga":[...laLigaClubNames],...Object.fromEntries(europeanScouting.filter(l=>worldContinentalLeague(l.key)).map(l=>[l.key,l.clubs.map(c=>c.name)]))});
-const careerClubs = careerLeagueCatalog.clubs();
+const careerClubs = careerLeagueCatalog.playableClubs();
 
 const seasonSaveVersion = 7;
 
@@ -109,7 +109,7 @@ function parseSeasonSave(raw) {
   const {opening, clock, league, transfers, teamSheet} = save;
   const originalLeague=careerLeagueCatalog.leagueFor(save.managedClub ?? originalManagedClub);
   const leagueDefinition=save.version>=5?worldLeagueDefinition(save.world?.primaryLeagueId):originalLeague;
-  if(!leagueDefinition?.enabled||!originalLeague||leagueDefinition.country!==originalLeague.country||save.version<6&&leagueDefinition.id!==originalLeague.id)throw Error("Invalid managed league identity");
+  if(!worldLeagueIsPlayable(leagueDefinition?.id)||!originalLeague||leagueDefinition.country!==originalLeague.country||save.version<6&&leagueDefinition.id!==originalLeague.id)throw Error("Invalid managed league identity");
   if (![1,2,3,4,5,6,seasonSaveVersion].includes(save.version) || (save.version<3&&worldContinentalLeague(leagueDefinition?.id)) || (save.version<5&&worldSecondTier(leagueDefinition?.id)) || !seasonDate(opening.startDate) || !seasonDate(clock.date)
     || !leagueDefinition || !careerClubs.includes(save.managedClub ?? originalManagedClub)
     || !opening.table?.some(([club]) => club === (save.managedClub ?? originalManagedClub))

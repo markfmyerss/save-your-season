@@ -1,27 +1,60 @@
-// Domestic competition identities are independent of display names, roster providers
-// and the managed club. Only the two current opening providers are enabled in 6A.
-// Planned formats are configuration slots, not loaded leagues or verified 2026/27 data.
-const worldLeagueDefinitions = Object.freeze(Object.fromEntries([
-  ["premier-league","Premier League","ENG",1,20,"GBP","£","Europe/London","championship","premier"],
-  ["la-liga","La Liga","ESP",1,20,"EUR","€","Europe/Madrid","segunda-division","laliga"],
-  ["bundesliga","Bundesliga","GER",1,18,"EUR","€","Europe/Berlin",null,"bundesliga"],
-  ["serie-a","Serie A","ITA",1,20,"EUR","€","Europe/Rome",null,"serie-a"],
-  ["ligue-1","Ligue 1","FRA",1,18,"EUR","€","Europe/Paris",null,"ligue-1"],
-  ["championship","Championship","ENG",2,24,"GBP","£","Europe/London",null,"championship"],
-  ["segunda-division","Segunda División","ESP",2,22,"EUR","€","Europe/Madrid",null,"segunda-division"],
-].map(([id,name,country,tier,clubCount,currency,currencySymbol,timeZone,secondTier,selectionKey])=>
-  [id,Object.freeze({id,name,country,tier,clubCount,currency,currencySymbol,timeZone,secondTier,selectionKey,
-    enabled:selectionKey!==null,fixtureCount:clubCount*(clubCount-1)})])));
-const worldActiveLeagues=Object.values(worldLeagueDefinitions).filter(d=>d.enabled).map(d=>d.id);
+// League identity, audited recruitment coverage and simulation scope are
+// intentionally independent. Registering a league does not activate its data.
+// Integration levels: market (recruitment only), background (score simulation),
+// playable (managed career). A new catalogue must explicitly opt into any
+// audited market clubs; pending clubs never reach either runtime catalogue.
+const leagueIntegrationLevels=Object.freeze({market:1,background:2,playable:3});
+const leagueCanRecruit=definition=>Boolean(definition?.marketReady&&Object.hasOwn(leagueIntegrationLevels,definition.integrationLevel));
+const leagueCanSimulate=definition=>leagueCanRecruit(definition)&&leagueIntegrationLevels[definition.integrationLevel]>=leagueIntegrationLevels.background;
+const leagueCanManage=definition=>leagueCanSimulate(definition)&&definition.integrationLevel==="playable";
+
+function createLeagueDefinition({id,name,country,tier,clubCount,currency,currencySymbol,timeZone,secondTier=null,selectionKey=null,
+  confederation="UEFA",integrationLevel,marketReady,fixtureFormat="double-round-robin",
+  seasonCalendar="split-year",espnCode,continentalAdapter=false}){
+  if(!Object.hasOwn(leagueIntegrationLevels,integrationLevel)||typeof marketReady!=="boolean"||!Number.isInteger(clubCount)||clubCount<2)throw Error("Invalid league integration definition: "+id);
+  const definition={id,name,country,tier,clubCount,currency,currencySymbol,timeZone,secondTier,selectionKey,
+    confederation,integrationLevel,marketReady,fixtureFormat,seasonCalendar,espnCode,continentalAdapter};
+  // No MLS-style format may use the current pair-index ledger by accident.
+  if(leagueCanSimulate(definition)&&fixtureFormat!=="double-round-robin")throw Error("Missing league fixture format adapter: "+id);
+  if(leagueCanManage(definition)!==Boolean(selectionKey))throw Error("Invalid league selection eligibility: "+id);
+  return Object.freeze({...definition,enabled:leagueCanSimulate(definition),
+    fixtureCount:fixtureFormat==="double-round-robin"?clubCount*(clubCount-1):null});
+}
+const leagueRegistry=Object.freeze(Object.fromEntries([
+  ["premier-league","Premier League","ENG",1,20,"GBP","£","Europe/London","championship","premier","eng.1","playable",true],
+  ["la-liga","La Liga","ESP",1,20,"EUR","€","Europe/Madrid","segunda-division","laliga","esp.1","playable",true],
+  ["bundesliga","Bundesliga","GER",1,18,"EUR","€","Europe/Berlin",null,"bundesliga","ger.1","playable",true],
+  ["serie-a","Serie A","ITA",1,20,"EUR","€","Europe/Rome",null,"serie-a","ita.1","playable",true],
+  ["ligue-1","Ligue 1","FRA",1,18,"EUR","€","Europe/Paris",null,"ligue-1","fra.1","playable",true],
+  ["championship","Championship","ENG",2,24,"GBP","£","Europe/London",null,"championship","eng.2","playable",true],
+  ["segunda-division","Segunda División","ESP",2,22,"EUR","€","Europe/Madrid",null,"segunda-division","esp.2","playable",true],
+  // A1: registration metadata only. No club names, player data, providers or
+  // live feed activation until the relevant audit/adapter phases are complete.
+  ["liga-portugal","Liga Portugal","POR",1,18,"EUR","€","Europe/Lisbon",null,null,"por.1","market",true],
+  ["eredivisie","Eredivisie","NED",1,18,"EUR","€","Europe/Amsterdam",null,null,"ned.1","market",true],
+  ["mls","MLS","USA/CAN",1,30,"USD","$",null,null,null,"usa.1","market",true],
+].map(([id,name,country,tier,clubCount,currency,currencySymbol,timeZone,secondTier,selectionKey,espnCode,integrationLevel,marketReady])=>
+  [id,createLeagueDefinition({id,name,country,tier,clubCount,currency,currencySymbol,timeZone,secondTier,selectionKey,espnCode,
+    integrationLevel,marketReady,
+    ...(id==="mls"?{confederation:"CONCACAF",fixtureFormat:"mls-transition",seasonCalendar:"mls-2027-transition"}:{}),
+    continentalAdapter:["bundesliga","serie-a","ligue-1"].includes(id)})])));
+function leagueDefinition(id){
+  return Object.hasOwn(leagueRegistry,id)?leagueRegistry[id]:null;
+}
+const worldLeagueDefinitions=Object.freeze(Object.fromEntries(Object.entries(leagueRegistry).filter(([,d])=>leagueCanSimulate(d))));
+const worldActiveLeagues=Object.freeze(Object.keys(worldLeagueDefinitions));
+const worldPlayableLeagues=Object.freeze(worldActiveLeagues.filter(id=>leagueCanManage(worldLeagueDefinitions[id])));
 const worldSecondTier=id=>worldLeagueDefinitions[id]?.tier===2;
-const worldTopLeagues=worldActiveLeagues.filter(id=>!worldSecondTier(id));
-const worldTopFlight=id=>id==="championship"?"premier-league":id==="segunda-division"?"la-liga":id;
+const worldTopLeagues=Object.freeze(worldActiveLeagues.filter(id=>!worldSecondTier(id)));
+const worldUefaTopLeagues=Object.freeze(worldTopLeagues.filter(id=>worldLeagueDefinitions[id].confederation==="UEFA"));
+const worldTopFlight=id=>Object.values(worldLeagueDefinitions).find(d=>d.secondTier===id&&id!=null)?.id??id;
 const worldReserveClub=club=>["RC Celta Fortuna","Real Sociedad II"].includes(club);
 const worldBackgroundLeagues=primary=>worldActiveLeagues.filter(id=>id!==primary);
-const worldContinentalLeague=id=>["bundesliga","serie-a","ligue-1"].includes(id);
+const worldContinentalLeague=id=>Boolean(worldLeagueDefinitions[id]?.continentalAdapter);
 function worldLeagueDefinition(id){
   return Object.hasOwn(worldLeagueDefinitions,id)?worldLeagueDefinitions[id]:null;
 }
+const worldLeagueIsPlayable=id=>leagueCanManage(worldLeagueDefinition(id));
 // Preserve the existing market canonical names and all source/player IDs.
 const worldClubAliases=Object.freeze({
   "Juventus":"Juventus FC","Atalanta":"Atalanta BC","Bayer Leverkusen":"Bayer 04 Leverkusen",
@@ -38,10 +71,10 @@ function worldClubList(clubs){
 // Membership comes from each season's actual opening clubs (not a current public
 // roster refresh). No rosters, cash, contracts or player IDs are copied here.
 // A club may be in several cups but exactly one domestic league per season.
-function buildWorldMembership(seasons){
+function buildLeagueMembership(seasons,accept){
   const membership=new Map(),leagues=new Set();
   for(const {leagueId,clubs} of seasons){
-    if(!worldLeagueDefinition(leagueId)||leagues.has(leagueId))throw Error("Invalid domestic league membership");
+    if(!accept(leagueId)||leagues.has(leagueId))throw Error("Invalid domestic league membership");
     leagues.add(leagueId);
     for(const club of worldClubList(clubs)){
       if(membership.has(club))throw Error("Club in multiple domestic leagues: "+club);
@@ -50,6 +83,7 @@ function buildWorldMembership(seasons){
   }
   return membership;
 }
+function buildWorldMembership(seasons){return buildLeagueMembership(seasons,worldLeagueDefinition);}
 function createWorldOpeningCatalog(providers){
   const seasons=Object.entries(providers).map(([leagueId,clubs])=>{
     const def=worldLeagueDefinition(leagueId);
@@ -59,9 +93,28 @@ function createWorldOpeningCatalog(providers){
   const membership=buildWorldMembership(seasons);
   return Object.freeze({
     clubs:()=>[...membership.keys()].sort((a,b)=>a.localeCompare(b,"en-GB")),
+    playableClubs:()=>[...membership].filter(([,id])=>worldLeagueIsPlayable(id)).map(([club])=>club).sort((a,b)=>a.localeCompare(b,"en-GB")),
     leagueFor:club=>worldLeagueDefinition(membership.get(worldCanonicalClub(club))),
     clubsFor:id=>[...membership].filter(([,leagueId])=>leagueId===id).map(([club])=>club).sort((a,b)=>a.localeCompare(b,"en-GB")),
-    bySelection:key=>seasons.map(s=>worldLeagueDefinition(s.leagueId)).find(d=>d.selectionKey===key)??null,
+    bySelection:key=>seasons.map(s=>worldLeagueDefinition(s.leagueId)).find(d=>worldLeagueIsPlayable(d.id)&&d.selectionKey===key)??null,
+  });
+}
+// Additional market membership is supplied by the save-pinned opening catalogue,
+// never derived from the current registry, UEFA opponent data or live feeds.
+// Existing primary club membership takes precedence and cannot be duplicated.
+function createMarketOpeningCatalog(providers,primaryCatalog){
+  const seasons=Object.entries(providers).map(([leagueId,clubs])=>{
+    const def=leagueDefinition(leagueId);
+    if(!leagueCanRecruit(def)||!Array.isArray(clubs)||clubs.length!==def.clubCount)throw Error("Unaudited market opening provider: "+leagueId);
+    return {leagueId,clubs:worldClubList(clubs)};
+  });
+  const membership=buildLeagueMembership(seasons,id=>leagueCanRecruit(leagueDefinition(id)));
+  for(const club of membership.keys())if(primaryCatalog?.leagueFor(club))throw Error("Market club duplicates world membership: "+club);
+  return Object.freeze({
+    leagueIds:()=>seasons.map(s=>s.leagueId),
+    clubs:()=>[...membership.keys()].sort((a,b)=>a.localeCompare(b,"en-GB")),
+    leagueFor:club=>leagueDefinition(membership.get(worldCanonicalClub(club))),
+    clubsFor:id=>[...membership].filter(([,leagueId])=>leagueId===id).map(([club])=>club).sort((a,b)=>a.localeCompare(b,"en-GB")),
   });
 }
 function worldSeasonYear(year){
@@ -77,8 +130,7 @@ function worldFixtureKey(leagueId,year,home,away){
 // Version 1 deliberately stores only the primary-league identity. The detailed
 // primary competition remains authoritative in opening/league and clock.
 function careerWorldMetadata(leagueId,opening){
-  const definition=worldLeagueDefinition(leagueId);
-  if(!definition?.enabled)throw Error("Unsupported managed league");
+  if(!worldLeagueIsPlayable(leagueId))throw Error("Unsupported managed league");
   return {version:1,primaryLeagueId:leagueId,year:worldSeasonYear(opening.year??2026)};
 }
 function restoreCareerWorld(save,catalog){

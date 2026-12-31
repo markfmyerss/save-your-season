@@ -69,6 +69,8 @@ python3 -m http.server 8000
 
 Before pulling, report any dirty work or unpushed commits and obtain direction. Use a separate fresh checkout if needed, not reset/clean/force push. Scheduled Actions and other assistants can commit to main while you work. Fetch again before publishing and preserve their changes.
 
+**Unpublished league expansion:** the owner requires the shared branch `codex/league-expansion`, not main. For that work follow the session-start fetch/ff-only pull, staged secret scan, incremental commit/push and handoff rules in [HANDOFF.md](HANDOFF.md). Never force-push or merge to main without explicit approval.
+
 Tests are standalone Node scripts (modern Node supporting fetch, node:vm, etc.), not npm tests. Choose the relevant verification suite and run affected regression tests, e.g.:
 
 ```sh

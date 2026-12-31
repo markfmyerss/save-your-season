@@ -1,0 +1,196 @@
+{
+ "schema": 1,
+ "decidedOn": "2026-12-31",
+ "decision": "Owner approved adding six rechecked players and then 15 previously unrated players to the inactive draft (A5-MLS-RIGHTS-38-RECHECK.md).",
+ "approved": [
+  {
+   "personKey": "exp:tm:417348",
+   "name": "Richie Laryea",
+   "club": "Toronto FC",
+   "overall": 73,
+   "potential": 73,
+   "valueEur": 1000000,
+   "source": "https://www.torontofc.ca/news/toronto-fc-announce-roster-decisions-ahead-of-2027"
+  },
+  {
+   "personKey": "exp:tm:984053",
+   "name": "Julian Fernandez",
+   "club": "New York City FC",
+   "overall": 70,
+   "potential": 75,
+   "valueEur": 3250000,
+   "source": "https://www.newyorkcityfc.com/news/new-york-city-fc-announces-roster-moves-for-2027"
+  },
+  {
+   "personKey": "exp:tm:1064191",
+   "name": "Tomas Aviles",
+   "club": "Inter Miami CF",
+   "overall": 68,
+   "potential": 72,
+   "valueEur": 1900000,
+   "source": "https://www.intermiamicf.com/news/inter-miami-cf-announces-2026-roster-decisions"
+  },
+  {
+   "personKey": "exp:mls-opta:315200414",
+   "name": "Nicolás Rodríguez",
+   "club": "Orlando City SC",
+   "overall": 65,
+   "potential": 69,
+   "valueEur": 400000,
+   "source": "https://www.orlandocitysc.com/news/orlando-city-sc-announces-end-of-season-roster-statuses"
+  },
+  {
+   "personKey": "exp:tm:1382108",
+   "name": "Stas Korzeniowski",
+   "club": "Philadelphia Union",
+   "overall": 62,
+   "potential": 66,
+   "valueEur": 275000,
+   "source": "https://www.philadelphiaunion.com/news/philadelphia-union-announce-2027-roster-decisions"
+  },
+  {
+   "personKey": "exp:mls-opta:315203832",
+   "name": "Emrick Fotsing",
+   "club": "Vancouver Whitecaps",
+   "overall": 58,
+   "potential": 64,
+   "valueEur": 150000,
+   "source": "https://www.whitecapsfc.com/news/vwfc-roster-update-2027"
+  },
+  {
+   "personKey": "exp:tm:1065039",
+   "name": "Kenyel Michel",
+   "club": "Minnesota United FC",
+   "overall": 65,
+   "potential": 69,
+   "valueEur": 700000,
+   "source": "https://www.mnufc.com/news/minnesota-united-announces-2026-end-of-season-roster-decisions"
+  },
+  {
+   "personKey": "exp:tm:905485",
+   "name": "Sam Williams",
+   "club": "Chicago Fire FC",
+   "overall": 63,
+   "potential": 68,
+   "valueEur": 300000,
+   "source": "https://www.chicagofirefc.com/news/chicago-fire-fc-announces-2026-roster-decisions"
+  },
+  {
+   "personKey": "exp:tm:817115",
+   "name": "Serge Ngoma",
+   "club": "Red Bull New York",
+   "overall": 63,
+   "potential": 68,
+   "valueEur": 275000,
+   "source": "https://www.newyorkredbulls.com/news/red-bull-new-york-announces-2026-end-of-year-roster-decisions"
+  },
+  {
+   "personKey": "exp:mls-opta:555476",
+   "name": "Adam Pearlman",
+   "club": "Toronto FC",
+   "overall": 63,
+   "potential": 68,
+   "valueEur": 300000,
+   "source": "https://www.torontofc.ca/news/toronto-fc-announce-roster-decisions-ahead-of-2027"
+  },
+  {
+   "personKey": "exp:tm:1162205",
+   "name": "Dylan Borso",
+   "club": "Chicago Fire FC",
+   "overall": 62,
+   "potential": 68,
+   "valueEur": 225000,
+   "source": "https://www.chicagofirefc.com/news/chicago-fire-fc-announces-2026-roster-decisions"
+  },
+  {
+   "personKey": "exp:tm:1129767",
+   "name": "Richie Aman",
+   "club": "D.C. United",
+   "overall": 62,
+   "potential": 66,
+   "valueEur": 300000,
+   "source": "https://www.dcunited.com/news/d-c-united-announces-roster-decisions-ahead-of-the-2027-mls-sprint-season"
+  },
+  {
+   "personKey": "exp:tm:1046963",
+   "name": "Bryce Jamison",
+   "club": "Colorado Rapids",
+   "overall": 61,
+   "potential": 67,
+   "valueEur": 400000,
+   "source": "https://www.coloradorapids.com/news/colorado-rapids-announce-2026-year-end-roster-updates"
+  },
+  {
+   "personKey": "exp:tm:1128650",
+   "name": "Hakim Karamoko",
+   "club": "D.C. United",
+   "overall": 60,
+   "potential": 65,
+   "valueEur": 60000,
+   "source": "https://www.dcunited.com/news/d-c-united-announces-roster-decisions-ahead-of-the-2027-mls-sprint-season"
+  },
+  {
+   "personKey": "exp:tm:1135016",
+   "name": "Cielo Tschantret",
+   "club": "Sporting Kansas City",
+   "overall": 60,
+   "potential": 66,
+   "valueEur": 70000,
+   "source": "https://www.sportingkc.com/news/sporting-kc-announces-roster-decisions-ahead-of-2027"
+  },
+  {
+   "personKey": "exp:tm:1067266",
+   "name": "Liam MacKenzie",
+   "club": "Vancouver Whitecaps",
+   "overall": 60,
+   "potential": 67,
+   "valueEur": 200000,
+   "source": "https://www.whitecapsfc.com/news/vwfc-roster-update-2027"
+  },
+  {
+   "personKey": "exp:tm:1054471",
+   "name": "Christopher Cupps",
+   "club": "Chicago Fire FC",
+   "overall": 60,
+   "potential": 68,
+   "valueEur": 100000,
+   "source": "https://www.chicagofirefc.com/news/chicago-fire-fc-announces-2026-roster-decisions"
+  },
+  {
+   "personKey": "exp:tm:1168008",
+   "name": "Isaiah Jones",
+   "club": "Nashville SC",
+   "overall": 60,
+   "potential": 66,
+   "valueEur": 175000,
+   "source": "https://www.nashvillesc.com/news/nashville-soccer-club-announces-2027-roster-decisions"
+  },
+  {
+   "personKey": "exp:tm:1050888",
+   "name": "Damario Mcintosh",
+   "club": "New England Revolution",
+   "overall": 59,
+   "potential": 66,
+   "valueEur": 150000,
+   "source": "https://www.revolutionsoccer.net/news/revolution-announce-year-end-roster-decisions-dec-21-2026"
+  },
+  {
+   "personKey": "exp:tm:1135160",
+   "name": "Sydney Wathuta",
+   "club": "Colorado Rapids",
+   "overall": 59,
+   "potential": 64,
+   "valueEur": 150000,
+   "source": "https://www.coloradorapids.com/news/colorado-rapids-announce-2026-year-end-roster-updates"
+  },
+  {
+   "personKey": "exp:tm:1019928",
+   "name": "Aiden Jarvis",
+   "club": "Red Bull New York",
+   "overall": 58,
+   "potential": 64,
+   "valueEur": 150000,
+   "source": "https://www.newyorkredbulls.com/news/red-bull-new-york-announces-2026-end-of-year-roster-decisions"
+  }
+ ]
+}

@@ -1,0 +1,4751 @@
+{
+  "schema": 1,
+  "active": false,
+  "releaseApproved": false,
+  "asOf": "2026-12-31",
+  "status": "POSITION-REVIEW-PROPOSALS-NOT-ADMITTED",
+  "inputs": {
+    "mls-depth-followup-a5.json": "8f2f188c232bef870a36d7ef629a110e4edb3d2c0764b65af6f25a8e34cfb3ec",
+    "mls-depth-approved-a5.json": "6ba4029356f95a9e38a96940c46bc23a7dcb4c2717fbab7425dc1ca46c5cd127",
+    "mls-a2c.json": "f0bc1553b21d9e40e5826f35dad3533adae3bb5f55c4f62cce5bab8265023bb3",
+    "identity-reconciliation-a2d.json": "8025446b5fa3a6425992718f4934b5796612535d104b519c8cea1e8612135bfb",
+    "expansion-a5-candidate.json": "b921a32b2db77df2b645d35f879099cc7dcd388742196d90a3ab59558a114cda",
+    "a5-mls-position-evidence.json": "972b28f7abfcc7a4f46ebf2a1ee672a08b5643a7e0d2421fabd284c1f2f6a7b6"
+  },
+  "summary": {
+    "reviewed": 54,
+    "positionAndRatingProposals": 49,
+    "positionStillHeld": 5,
+    "additionalCompetitiveEvidence": 3,
+    "priorPendingProposals": 46,
+    "totalPendingProposals": 95,
+    "otherOutstandingHolds": 47,
+    "totalOutstandingHolds": 52,
+    "approvedInactiveRawRated": 561,
+    "possibleRawRatedIfApprovedAndAdmitted": 656
+  },
+  "rows": [
+    {
+      "candidateId": "mls-opta:533266",
+      "personKey": "exp:tm:943910",
+      "name": "Luke Brennan",
+      "position": "FWD",
+      "flags": [
+        "position-disagreement"
+      ],
+      "ownershipState": "registration-corroborated-rights-unverified",
+      "source": "https://www.atlutd.com/news/atlanta-united-announces-year-end-roster-moves-november-2026",
+      "status": "proposed-position-rating-not-applied",
+      "club": "Atlanta United FC",
+      "birthDate": "2005-02-24",
+      "tmId": "943910",
+      "identitySource": "https://www.mlssoccer.com/players/luke-brennan/",
+      "canonicalClub": "Atlanta United FC",
+      "identityState": "exact-source-identity",
+      "priorLoan": null,
+      "positionSources": {
+        "officialRoster": "FWD",
+        "officialProfile": "FWD",
+        "espn": "MID",
+        "historical": "MID"
+      },
+      "positionFollowup": null,
+      "espnEvidence": {
+        "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/18418/roster?season=2026",
+        "espnId": "308892",
+        "season": 2026,
+        "appearances": 20,
+        "subIns": 16,
+        "goals": 0,
+        "assists": 1,
+        "kind": "archived-ESPN-roster-appearance-field-not-verified-regular-season-total"
+      },
+      "newPerformanceEvidence": null,
+      "extraHold": null,
+      "preliminaryOverall": 66,
+      "proposedRatings": {
+        "overall": 66,
+        "potential": 71,
+        "valuation": {
+          "eur": 450000,
+          "lowEur": 325000,
+          "highEur": 1700000,
+          "confidence": "dated-anchor-estimate",
+          "asOf": "2026-12-30",
+          "datedAnchorWeight": 0.78,
+          "datedValueAgeMonths": 6.9,
+          "baselineModelMedianEur": 700000,
+          "modelMedianEur": 600000,
+          "marketFactor": 0.69,
+          "comparatorCount": 45,
+          "comparatorKeys": [
+            "almeria:thalys",
+            "burgos:irianribas",
+            "burnley:enockagyei",
+            "castellon:rodrigorego",
+            "cdsabadell:quimutges"
+          ],
+          "observedCurrentQuote": false,
+          "localMarketCalibration": 0.913,
+          "localCalibrationPeers": 55,
+          "localCalibrationKeys": [
+            "exp:tm:1056759",
+            "exp:tm:1356045",
+            "exp:tm:1503054",
+            "exp:tm:892175",
+            "exp:tm:1109953"
+          ]
+        },
+        "datedValue": {
+          "date": "2026-06-02",
+          "eur": 400000
+        },
+        "confidence": "editorial-review-required"
+      },
+      "statusNote": "Provisional broad role and editorial estimates; owner approval and independent current registration/rights evidence still required.",
+      "currentRegistrationVerified": false,
+      "contractExpiry": null,
+      "recruit": false,
+      "originalStatus": "position-review",
+      "positionResolution": {
+        "proposedPosition": "FWD",
+        "source": "https://www.fotmob.com/players/1305664/luke-brennan",
+        "note": "Right winger; recent MLS starts on right."
+      },
+      "additionalPerformance": null,
+      "rightsClub": null,
+      "releaseApproved": false
+    },
+    {
+      "candidateId": "mls-opta:179018",
+      "personKey": "exp:tm:272999",
+      "name": "Miguel Almirón",
+      "position": "MID",
+      "flags": [
+        "position-disagreement"
+      ],
+      "ownershipState": "registration-corroborated-rights-unverified",
+      "source": "https://www.atlutd.com/news/atlanta-united-announces-year-end-roster-moves-november-2026",
+      "status": "proposed-position-rating-not-applied",
+      "club": "Atlanta United FC",
+      "birthDate": "1994-02-10",
+      "tmId": "272999",
+      "identitySource": "https://www.mlssoccer.com/players/miguel-almiron/",
+      "canonicalClub": "Atlanta United FC",
+      "identityState": "exact-source-identity",
+      "priorLoan": null,
+      "positionSources": {
+        "officialRoster": "MID",
+        "officialProfile": "MID",
+        "espn": "FWD",
+        "historical": "FWD"
+      },
+      "positionFollowup": {
+        "proposedPosition": "FWD",
+        "note": "Multiple 2026 recent MLS starts at LW/RW; official labels MID, user's broad position still needs review.",
+        "source": "https://www.fotmob.com/players/442277/miguel-almiron",
+        "preliminaryOverall": 78
+      },
+      "espnEvidence": {
+        "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/18418/roster?season=2026",
+        "espnId": "48128",
+        "season": 2026,
+        "appearances": 27,
+        "subIns": 1,
+        "goals": 7,
+        "assists": 8,
+        "kind": "archived-ESPN-roster-appearance-field-not-verified-regular-season-total"
+      },
+      "newPerformanceEvidence": null,
+      "extraHold": null,
+      "preliminaryOverall": 78,
+      "proposedRatings": {
+        "overall": 78,
+        "potential": 78,
+        "valuation": {
+          "eur": 7000000,
+          "lowEur": 4250000,
+          "highEur": 10500000,
+          "confidence": "dated-anchor-estimate",
+          "asOf": "2026-12-30",
+          "datedAnchorWeight": 0.78,
+          "datedValueAgeMonths": 6.9,
+          "baselineModelMedianEur": 5250000,
+          "modelMedianEur": 6500000,
+          "marketFactor": 0.69,
+          "comparatorCount": 45,
+          "comparatorKeys": [
+            "leganes:alvaromorata",
+            "westhamunited:valentincastellanos",
+            "newcastleunited:jacobmurphy",
+            "ussassuolo:domenicoberardi",
+            "asmonaco:takumiminamino"
+          ],
+          "observedCurrentQuote": false,
+          "localMarketCalibration": 1.273,
+          "localCalibrationPeers": 55,
+          "localCalibrationKeys": [
+            "exp:tm:236045",
+            "exp:tm:271098",
+            "exp:tm:387110",
+            "exp:tm:237662",
+            "exp:tm:272642"
+          ]
+        },
+        "datedValue": {
+          "date": "2026-06-02",
+          "eur": 7000000
+        },
+        "confidence": "editorial-review-required"
+      },
+      "statusNote": "Provisional broad role and editorial estimates; owner approval and independent current registration/rights evidence still required.",
+      "currentRegistrationVerified": false,
+      "contractExpiry": null,
+      "recruit": false,
+      "originalStatus": "position-review",
+      "positionResolution": {
+        "proposedPosition": "FWD",
+        "source": "https://www.fotmob.com/players/442277/miguel-almiron",
+        "note": "Repeated left and right wing starts; club season production supports senior rating."
+      },
+      "additionalPerformance": null,
+      "rightsClub": null,
+      "releaseApproved": false
+    },
+    {
+      "candidateId": "mls-opta:315206613",
+      "personKey": "exp:tm:688614",
+      "name": "Noah Streit",
+      "position": "FWD",
+      "flags": [
+        "position-disagreement"
+      ],
+      "ownershipState": "reported-club-rights",
+      "source": "https://en.cfmontreal.com/news/cf-montreal-exercises-options-for-five-players-for-the-2027-sprint-season",
+      "status": "proposed-position-rating-not-applied",
+      "club": "CF Montréal",
+      "birthDate": "2005-10-11",
+      "tmId": "688614",
+      "identitySource": "https://www.mlssoccer.com/players/noah-streit/",
+      "canonicalClub": "CF Montréal",
+      "identityState": "exact-source-identity",
+      "priorLoan": null,
+      "positionSources": {
+        "officialRoster": "FWD",
+        "officialProfile": "FWD",
+        "espn": "MID",
+        "historical": "FWD"
+      },
+      "positionFollowup": null,
+      "espnEvidence": {
+        "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/9720/roster?season=2026",
+        "espnId": "362775",
+        "season": 2026,
+        "appearances": 26,
+        "subIns": 12,
+        "goals": 1,
+        "assists": 3,
+        "kind": "archived-ESPN-roster-appearance-field-not-verified-regular-season-total"
+      },
+      "newPerformanceEvidence": null,
+      "extraHold": null,
+      "preliminaryOverall": 68,
+      "proposedRatings": {
+        "overall": 68,
+        "potential": 73,
+        "valuation": {
+          "eur": 450000,
+          "lowEur": 325000,
+          "highEur": 1800000,
+          "confidence": "dated-anchor-estimate",
+          "asOf": "2026-12-30",
+          "datedAnchorWeight": 0.78,
+          "datedValueAgeMonths": 6.9,
+          "baselineModelMedianEur": 700000,
+          "modelMedianEur": 700000,
+          "marketFactor": 0.69,
+          "comparatorCount": 45,
+          "comparatorKeys": [
+            "almeria:stefandzodic",
+            "boltonwanderers:davidwatson",
+            "burgos:santiagolencina",
+            "derbycounty:bobbyclark",
+            "derbycounty:davidozoh"
+          ],
+          "observedCurrentQuote": false,
+          "localMarketCalibration": 1.023,
+          "localCalibrationPeers": 55,
+          "localCalibrationKeys": [
+            "exp:tm:1010300",
+            "exp:tm:1010912",
+            "exp:tm:830604",
+            "exp:tm:944536",
+            "exp:tm:982582"
+          ]
+        },
+        "datedValue": {
+          "date": "2026-06-02",
+          "eur": 400000
+        },
+        "confidence": "editorial-review-required"
+      },
+      "statusNote": "Provisional broad role and editorial estimates; owner approval and independent current registration/rights evidence still required.",
+      "currentRegistrationVerified": false,
+      "contractExpiry": null,
+      "recruit": false,
+      "originalStatus": "position-review",
+      "positionResolution": {
+        "proposedPosition": "MID",
+        "source": "https://fbref.com/en/players/70ece0eb/Noah-Streit",
+        "note": "Recent attacking midfield starts; Opta identifies midfielder."
+      },
+      "additionalPerformance": null,
+      "rightsClub": null,
+      "releaseApproved": false
+    },
+    {
+      "candidateId": "mls-opta:315206154",
+      "personKey": "exp:espn:413750",
+      "name": "Josh-Duc Nteziryayo",
+      "position": "DEF",
+      "flags": [
+        "mls-unclassified-roster-slot",
+        "no-confirmed-senior-appearance",
+        "position-disagreement"
+      ],
+      "ownershipState": "registration-corroborated-rights-unverified",
+      "source": "https://en.cfmontreal.com/news/cf-montreal-exercises-options-for-five-players-for-the-2027-sprint-season",
+      "status": "position-still-held",
+      "club": "CF Montréal",
+      "birthDate": "2008-11-15",
+      "tmId": null,
+      "identitySource": "https://www.mlssoccer.com/players/josh-duc-nteziryayo/",
+      "canonicalClub": "CF Montréal",
+      "identityState": "exact-source-identity",
+      "priorLoan": null,
+      "positionSources": {
+        "officialRoster": "DEF",
+        "officialProfile": "DEF",
+        "espn": "MID",
+        "historical": null
+      },
+      "positionFollowup": null,
+      "espnEvidence": null,
+      "newPerformanceEvidence": null,
+      "extraHold": null,
+      "preliminaryOverall": null,
+      "proposedRatings": null,
+      "statusNote": "Conflicting role or missing participation; no rating proposed.",
+      "currentRegistrationVerified": false,
+      "contractExpiry": null,
+      "recruit": false,
+      "originalStatus": "position-review",
+      "positionResolution": {
+        "proposedPosition": null,
+        "source": "https://www.fotmob.com/players/1904302/josh-duc-nteziryayo",
+        "note": "Generic midfield label conflicts with club defender; competitive professional evidence still lacking."
+      },
+      "additionalPerformance": null,
+      "rightsClub": null,
+      "releaseApproved": false
+    },
+    {
+      "candidateId": "mls-opta:499511",
+      "personKey": "exp:tm:1039953",
+      "name": "Olger Escobar",
+      "position": "MID",
+      "flags": [
+        "position-disagreement"
+      ],
+      "ownershipState": "registration-corroborated-rights-unverified",
+      "source": "https://en.cfmontreal.com/news/cf-montreal-exercises-options-for-five-players-for-the-2027-sprint-season",
+      "status": "proposed-position-rating-not-applied",
+      "club": "CF Montréal",
+      "birthDate": "2006-09-11",
+      "tmId": "1039953",
+      "identitySource": "https://www.mlssoccer.com/players/olger-escobar/",
+      "canonicalClub": "CF Montréal",
+      "identityState": "exact-source-identity",
+      "priorLoan": null,
+      "positionSources": {
+        "officialRoster": "MID",
+        "officialProfile": "MID",
+        "espn": "FWD",
+        "historical": "MID"
+      },
+      "positionFollowup": null,
+      "espnEvidence": {
+        "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/9720/roster?season=2026",
+        "espnId": "377044",
+        "season": 2026,
+        "appearances": 25,
+        "subIns": 18,
+        "goals": 0,
+        "assists": 0,
+        "kind": "archived-ESPN-roster-appearance-field-not-verified-regular-season-total"
+      },
+      "newPerformanceEvidence": null,
+      "extraHold": null,
+      "preliminaryOverall": 65,
+      "proposedRatings": {
+        "overall": 65,
+        "potential": 71,
+        "valuation": {
+          "eur": 475000,
+          "lowEur": 225000,
+          "highEur": 1100000,
+          "confidence": "dated-anchor-estimate",
+          "asOf": "2026-12-30",
+          "datedAnchorWeight": 0.78,
+          "datedValueAgeMonths": 6.9,
+          "baselineModelMedianEur": 500000,
+          "modelMedianEur": 375000,
+          "marketFactor": 0.69,
+          "comparatorCount": 45,
+          "comparatorKeys": [
+            "cdsabadell:yussifowusu",
+            "realsociedadii:joanoleaga",
+            "almeria:quimjunyent",
+            "cadiz:dilanzarate",
+            "portsmouth:eoinkenny"
+          ],
+          "observedCurrentQuote": false,
+          "localMarketCalibration": 0.702,
+          "localCalibrationPeers": 55,
+          "localCalibrationKeys": [
+            "exp:tm:1202094",
+            "exp:tm:1132631",
+            "exp:tm:1492798",
+            "exp:tm:994266",
+            "exp:tm:994268"
+          ]
+        },
+        "datedValue": {
+          "date": "2026-06-02",
+          "eur": 500000
+        },
+        "confidence": "editorial-review-required"
+      },
+      "statusNote": "Provisional broad role and editorial estimates; owner approval and independent current registration/rights evidence still required.",
+      "currentRegistrationVerified": false,
+      "contractExpiry": null,
+      "recruit": false,
+      "originalStatus": "position-review",
+      "positionResolution": {
+        "proposedPosition": "MID",
+        "source": "https://www.fotmob.com/players/1650206/olger-escobar",
+        "note": "Attacking midfield with central and right wing alternatives."
+      },
+      "additionalPerformance": null,
+      "rightsClub": null,
+      "releaseApproved": false
+    },
+    {
+      "candidateId": "mls-opta:437110",
+      "personKey": "exp:tm:568179",
+      "name": "Dante Sealy",
+      "position": "MID",
+      "flags": [
+        "position-disagreement"
+      ],
+      "ownershipState": "reported-club-rights",
+      "source": "https://en.cfmontreal.com/news/cf-montreal-exercises-options-for-five-players-for-the-2027-sprint-season",
+      "status": "proposed-position-rating-not-applied",
+      "club": "CF Montréal",
+      "birthDate": "2003-04-17",
+      "tmId": "568179",
+      "identitySource": "https://www.mlssoccer.com/players/dante-sealy/",
+      "canonicalClub": "CF Montréal",
+      "identityState": "exact-source-identity",
+      "priorLoan": null,
+      "positionSources": {
+        "officialRoster": "MID",
+        "officialProfile": "MID",
+        "espn": "FWD",
+        "historical": "FWD"
+      },
+      "positionFollowup": null,
+      "espnEvidence": {
+        "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/9720/roster?season=2026",
+        "espnId": "307221",
+        "season": 2026,
+        "appearances": 6,
+        "subIns": 3,
+        "goals": 0,
+        "assists": 0,
+        "kind": "archived-ESPN-roster-appearance-field-not-verified-regular-season-total"
+      },
+      "newPerformanceEvidence": null,
+      "extraHold": null,
+      "preliminaryOverall": 68,
+      "proposedRatings": {
+        "overall": 68,
+        "potential": 71,
+        "valuation": {
+          "eur": 1400000,
+          "lowEur": 600000,
+          "highEur": 1900000,
+          "confidence": "dated-anchor-estimate",
+          "asOf": "2026-12-30",
+          "datedAnchorWeight": 0.78,
+          "datedValueAgeMonths": 6.9,
+          "baselineModelMedianEur": 1000000,
+          "modelMedianEur": 1100000,
+          "marketFactor": 0.69,
+          "comparatorCount": 45,
+          "comparatorKeys": [
+            "burgos:fermingarcia",
+            "castellon:david",
+            "charltonathletic:tyreececampbell",
+            "cordoba:ibaisanz",
+            "middlesbrough:micahhamilton"
+          ],
+          "observedCurrentQuote": false,
+          "localMarketCalibration": 1.023,
+          "localCalibrationPeers": 55,
+          "localCalibrationKeys": [
+            "exp:tm:569033",
+            "exp:tm:865641",
+            "exp:tm:1073177",
+            "exp:tm:1143504",
+            "exp:tm:1151605"
+          ]
+        },
+        "datedValue": {
+          "date": "2026-06-02",
+          "eur": 1500000
+        },
+        "confidence": "editorial-review-required"
+      },
+      "statusNote": "Provisional broad role and editorial estimates; owner approval and independent current registration/rights evidence still required.",
+      "currentRegistrationVerified": false,
+      "contractExpiry": null,
+      "recruit": false,
+      "originalStatus": "position-review",
+      "positionResolution": {
+        "proposedPosition": "FWD",
+        "source": "https://www.fotmob.com/players/1026050/dante-sealy",
+        "note": "Recent right and left wing starts."
+      },
+      "additionalPerformance": null,
+      "rightsClub": null,
+      "releaseApproved": false
+    },
+    {
+      "candidateId": "mls-opta:315209957",
+      "personKey": "exp:espn:364592",
+      "name": "Johan Gómez",
+      "position": "MID",
+      "flags": [
+        "position-disagreement"
+      ],
+      "ownershipState": "reported-club-rights",
+      "source": "https://www.chicagofirefc.com/news/chicago-fire-fc-announces-2026-roster-decisions",
+      "status": "position-still-held",
+      "club": "Chicago Fire FC",
+      "birthDate": "2001-07-23",
+      "tmId": null,
+      "identitySource": "https://www.mlssoccer.com/players/johan-gomez/",
+      "canonicalClub": "Chicago Fire FC",
+      "identityState": "exact-source-identity",
+      "priorLoan": null,
+      "positionSources": {
+        "officialRoster": "MID",
+        "officialProfile": "MID",
+        "espn": "FWD",
+        "historical": null
+      },
+      "positionFollowup": null,
+      "espnEvidence": {
+        "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/182/roster?season=2026",
+        "espnId": "364592",
+        "season": 2026,
+        "appearances": 12,
+        "subIns": 7,
+        "goals": 0,
+        "assists": 1,
+        "kind": "archived-ESPN-roster-appearance-field-not-verified-regular-season-total"
+      },
+      "newPerformanceEvidence": null,
+      "extraHold": null,
+      "preliminaryOverall": null,
+      "proposedRatings": null,
+      "statusNote": "Conflicting role or missing participation; no rating proposed.",
+      "currentRegistrationVerified": false,
+      "contractExpiry": null,
+      "recruit": false,
+      "originalStatus": "position-review",
+      "positionResolution": {
+        "proposedPosition": null,
+        "source": "https://www.fotmob.com/players/1057432/johan-gomez",
+        "note": "Right wingback profile conflicts with midfielder club label and forward match evidence."
+      },
+      "additionalPerformance": null,
+      "rightsClub": null,
+      "releaseApproved": false
+    },
+    {
+      "candidateId": "mls-opta:315200283",
+      "personKey": "exp:tm:1193854",
+      "name": "Robert Turdean",
+      "position": "MID",
+      "flags": [
+        "mls-unclassified-roster-slot",
+        "no-confirmed-senior-appearance",
+        "position-disagreement"
+      ],
+      "ownershipState": "registration-corroborated-rights-unverified",
+      "source": "https://www.chicagofirefc.com/news/chicago-fire-fc-announces-2026-roster-decisions",
+      "status": "proposed-position-rating-not-applied",
+      "club": "Chicago Fire FC",
+      "birthDate": "2010-01-14",
+      "tmId": "1193854",
+      "identitySource": "https://www.mlssoccer.com/players/robert-turdean/",
+      "canonicalClub": "Chicago Fire FC",
+      "identityState": "exact-source-identity",
+      "priorLoan": null,
+      "positionSources": {
+        "officialRoster": "MID",
+        "officialProfile": "MID",
+        "espn": "FWD",
+        "historical": "MID"
+      },
+      "positionFollowup": null,
+      "espnEvidence": null,
+      "newPerformanceEvidence": {
+        "competition": "MLS NEXT Pro",
+        "playedFor": "Chicago Fire II",
+        "season": "2026",
+        "appearances": 24,
+        "minutes": 1684,
+        "source": "https://theanalyst.com/players/13042/robert-turdean/career",
+        "proposedOverall": null
+      },
+      "extraHold": null,
+      "preliminaryOverall": 64,
+      "proposedRatings": {
+        "overall": 64,
+        "potential": 74,
+        "valuation": {
+          "eur": 300000,
+          "lowEur": 150000,
+          "highEur": 800000,
+          "confidence": "model-only-review-required",
+          "asOf": "2026-12-30",
+          "datedAnchorWeight": 0,
+          "datedValueAgeMonths": null,
+          "baselineModelMedianEur": 500000,
+          "modelMedianEur": 300000,
+          "marketFactor": 0.69,
+          "comparatorCount": 45,
+          "comparatorKeys": [
+            "castellon:matiasorozco",
+            "granada:mariojimenezgambin",
+            "sportinggijon:mata",
+            "chelsea:mahdinicolljazuli",
+            "tenerife:danielfernandez"
+          ],
+          "observedCurrentQuote": false,
+          "localMarketCalibration": 0.582,
+          "localCalibrationPeers": 55,
+          "localCalibrationKeys": [
+            "exp:tm:1335512",
+            "exp:tm:989968",
+            "exp:tm:1132631",
+            "exp:tm:994268",
+            "exp:tm:1356836"
+          ]
+        },
+        "datedValue": null,
+        "confidence": "editorial-review-required"
+      },
+      "statusNote": "Provisional broad role and editorial estimates; owner approval and independent current registration/rights evidence still required.",
+      "currentRegistrationVerified": false,
+      "contractExpiry": null,
+      "recruit": false,
+      "originalStatus": "position-review",
+      "positionResolution": {
+        "proposedPosition": "MID",
+        "source": "https://www.fotmob.com/players/1715443/robert-turdean",
+        "note": "Attacking midfield; club midfield label and reserve participation."
+      },
+      "additionalPerformance": null,
+      "rightsClub": null,
+      "releaseApproved": false
+    },
+    {
+      "candidateId": "mls-opta:430906",
+      "personKey": "exp:tm:421807",
+      "name": "Maren Haile-Selassie",
+      "position": "FWD",
+      "flags": [
+        "position-disagreement"
+      ],
+      "ownershipState": "registration-corroborated-rights-unverified",
+      "source": "https://www.chicagofirefc.com/news/chicago-fire-fc-announces-2026-roster-decisions",
+      "status": "proposed-position-rating-not-applied",
+      "club": "Chicago Fire FC",
+      "birthDate": "1999-03-13",
+      "tmId": "421807",
+      "identitySource": "https://www.mlssoccer.com/players/maren-haile-selassie/",
+      "canonicalClub": "Chicago Fire FC",
+      "identityState": "exact-source-identity",
+      "priorLoan": null,
+      "positionSources": {
+        "officialRoster": "FWD",
+        "officialProfile": "FWD",
+        "espn": "MID",
+        "historical": "MID"
+      },
+      "positionFollowup": null,
+      "espnEvidence": {
+        "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/182/roster?season=2026",
+        "espnId": "259951",
+        "season": 2026,
+        "appearances": 36,
+        "subIns": 6,
+        "goals": 14,
+        "assists": 9,
+        "kind": "archived-ESPN-roster-appearance-field-not-verified-regular-season-total"
+      },
+      "newPerformanceEvidence": null,
+      "extraHold": null,
+      "preliminaryOverall": 75,
+      "proposedRatings": {
+        "overall": 75,
+        "potential": 76,
+        "valuation": {
+          "eur": 2250000,
+          "lowEur": 1500000,
+          "highEur": 8000000,
+          "confidence": "dated-anchor-estimate",
+          "asOf": "2026-12-30",
+          "datedAnchorWeight": 0.78,
+          "datedValueAgeMonths": 6.9,
+          "baselineModelMedianEur": 3500000,
+          "modelMedianEur": 5000000,
+          "marketFactor": 0.69,
+          "comparatorCount": 45,
+          "comparatorKeys": [
+            "westhamunited:manorsolomon",
+            "burnley:marcusedwards",
+            "burnley:zekiamdouni",
+            "norwichcity:anthonymusaba",
+            "watford:stephymavididi"
+          ],
+          "observedCurrentQuote": false,
+          "localMarketCalibration": 1.433,
+          "localCalibrationPeers": 55,
+          "localCalibrationKeys": [
+            "exp:tm:637271",
+            "exp:tm:855145",
+            "exp:tm:465822",
+            "exp:tm:499859",
+            "exp:tm:846899"
+          ]
+        },
+        "datedValue": {
+          "date": "2026-06-02",
+          "eur": 1800000
+        },
+        "confidence": "editorial-review-required"
+      },
+      "statusNote": "Provisional broad role and editorial estimates; owner approval and independent current registration/rights evidence still required.",
+      "currentRegistrationVerified": false,
+      "contractExpiry": null,
+      "recruit": false,
+      "originalStatus": "position-review",
+      "positionResolution": {
+        "proposedPosition": "FWD",
+        "source": "https://www.fotmob.com/players/861753/maren-haile-selassie",
+        "note": "Primary striker and club forward; versatile midfield and wing alternatives."
+      },
+      "additionalPerformance": null,
+      "rightsClub": null,
+      "releaseApproved": false
+    },
+    {
+      "candidateId": "mls-opta:244766",
+      "personKey": "exp:tm:345621",
+      "name": "Mauricio Pineda",
+      "position": "MID",
+      "flags": [
+        "position-disagreement"
+      ],
+      "ownershipState": "registration-corroborated-rights-unverified",
+      "source": "https://www.chicagofirefc.com/news/chicago-fire-fc-announces-2026-roster-decisions",
+      "status": "proposed-position-rating-not-applied",
+      "club": "Chicago Fire FC",
+      "birthDate": "1997-10-17",
+      "tmId": "345621",
+      "identitySource": "https://www.mlssoccer.com/players/mauricio-pineda/",
+      "canonicalClub": "Chicago Fire FC",
+      "identityState": "exact-source-identity",
+      "priorLoan": null,
+      "positionSources": {
+        "officialRoster": "MID",
+        "officialProfile": "MID",
+        "espn": "DEF",
+        "historical": "DEF"
+      },
+      "positionFollowup": null,
+      "espnEvidence": {
+        "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/182/roster?season=2026",
+        "espnId": "160971",
+        "season": 2026,
+        "appearances": 21,
+        "subIns": 14,
+        "goals": 0,
+        "assists": 0,
+        "kind": "archived-ESPN-roster-appearance-field-not-verified-regular-season-total"
+      },
+      "newPerformanceEvidence": null,
+      "extraHold": null,
+      "preliminaryOverall": 70,
+      "proposedRatings": {
+        "overall": 70,
+        "potential": 70,
+        "valuation": {
+          "eur": 1200000,
+          "lowEur": 700000,
+          "highEur": 1900000,
+          "confidence": "dated-anchor-estimate",
+          "asOf": "2026-12-30",
+          "datedAnchorWeight": 0.78,
+          "datedValueAgeMonths": 6.9,
+          "baselineModelMedianEur": 800000,
+          "modelMedianEur": 1000000,
+          "marketFactor": 0.69,
+          "comparatorCount": 45,
+          "comparatorKeys": [
+            "laspalmas:manufuster",
+            "laspalmas:viti",
+            "prestonnorthend:jordanthompson",
+            "ceuta:kennethmamah",
+            "laspalmas:kirianrodriguez"
+          ],
+          "observedCurrentQuote": false,
+          "localMarketCalibration": 1.374,
+          "localCalibrationPeers": 55,
+          "localCalibrationKeys": [
+            "exp:tm:476237",
+            "exp:tm:493758",
+            "exp:tm:349707",
+            "exp:tm:271183",
+            "exp:tm:567249"
+          ]
+        },
+        "datedValue": {
+          "date": "2026-06-02",
+          "eur": 1200000
+        },
+        "confidence": "editorial-review-required"
+      },
+      "statusNote": "Provisional broad role and editorial estimates; owner approval and independent current registration/rights evidence still required.",
+      "currentRegistrationVerified": false,
+      "contractExpiry": null,
+      "recruit": false,
+      "originalStatus": "position-review",
+      "positionResolution": {
+        "proposedPosition": "MID",
+        "source": "https://www.fotmob.com/players/1136089/mauricio-pineda",
+        "note": "Central and defensive midfield; club also identifies midfielder."
+      },
+      "additionalPerformance": null,
+      "rightsClub": null,
+      "releaseApproved": false
+    },
+    {
+      "candidateId": "mls-opta:438251",
+      "personKey": "exp:tm:543501",
+      "name": "Ibrahim Sadiq",
+      "position": "MID",
+      "flags": [
+        "position-disagreement"
+      ],
+      "ownershipState": "documented-club-rights",
+      "source": "https://www.coloradorapids.com/news/colorado-rapids-announce-2026-year-end-roster-updates",
+      "status": "proposed-position-rating-not-applied",
+      "club": "Colorado Rapids",
+      "birthDate": "2000-05-07",
+      "tmId": "543501",
+      "identitySource": "https://www.mlssoccer.com/players/ibrahim-sadiq/",
+      "canonicalClub": "Colorado Rapids",
+      "identityState": "exact-source-identity",
+      "priorLoan": null,
+      "positionSources": {
+        "officialRoster": "MID",
+        "officialProfile": "MID",
+        "espn": "FWD",
+        "historical": "FWD"
+      },
+      "positionFollowup": null,
+      "espnEvidence": {
+        "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/184/roster?season=2026",
+        "espnId": "266593",
+        "season": 2026,
+        "appearances": 3,
+        "subIns": 3,
+        "goals": 0,
+        "assists": 0,
+        "kind": "archived-ESPN-roster-appearance-field-not-verified-regular-season-total"
+      },
+      "newPerformanceEvidence": null,
+      "extraHold": null,
+      "preliminaryOverall": 71,
+      "proposedRatings": {
+        "overall": 71,
+        "potential": 72,
+        "valuation": {
+          "eur": 2000000,
+          "lowEur": 800000,
+          "highEur": 3000000,
+          "confidence": "dated-anchor-estimate",
+          "asOf": "2026-12-30",
+          "datedAnchorWeight": 0.78,
+          "datedValueAgeMonths": 7.1,
+          "baselineModelMedianEur": 1200000,
+          "modelMedianEur": 2000000,
+          "marketFactor": 0.69,
+          "comparatorCount": 45,
+          "comparatorKeys": [
+            "blackburnrovers:mathiasjorgensen",
+            "sportinggijon:antoniocasas",
+            "swanseacity:elijahjust",
+            "birminghamcity:luisvazquez",
+            "blackburnrovers:augustuskargbo"
+          ],
+          "observedCurrentQuote": false,
+          "localMarketCalibration": 1.576,
+          "localCalibrationPeers": 55,
+          "localCalibrationKeys": [
+            "exp:tm:467623",
+            "exp:tm:422929",
+            "exp:tm:474249",
+            "exp:tm:654766",
+            "exp:tm:669202"
+          ]
+        },
+        "datedValue": {
+          "date": "2026-05-28",
+          "eur": 2000000
+        },
+        "confidence": "editorial-review-required"
+      },
+      "statusNote": "Provisional broad role and editorial estimates; owner approval and independent current registration/rights evidence still required.",
+      "currentRegistrationVerified": false,
+      "contractExpiry": null,
+      "recruit": false,
+      "originalStatus": "position-review",
+      "positionResolution": {
+        "proposedPosition": "FWD",
+        "source": "https://www.fotmob.com/players/887137/ibrahim-sadiq",
+        "note": "Right winger, with prior AZ experience."
+      },
+      "additionalPerformance": null,
+      "rightsClub": null,
+      "releaseApproved": false
+    },
+    {
+      "candidateId": "mls-opta:499685",
+      "personKey": "exp:tm:1182320",
+      "name": "Tristan Brown",
+      "position": "MID",
+      "flags": [
+        "no-confirmed-senior-appearance",
+        "position-disagreement"
+      ],
+      "ownershipState": "registration-corroborated-rights-unverified",
+      "source": "https://www.columbuscrew.com/news/columbus-crew-announce-end-of-2026-roster-decisions",
+      "status": "proposed-position-rating-not-applied",
+      "club": "Columbus Crew",
+      "birthDate": "2007-10-17",
+      "tmId": "1182320",
+      "identitySource": "https://www.mlssoccer.com/players/tristan-brown/",
+      "canonicalClub": "Columbus Crew",
+      "identityState": "exact-source-identity",
+      "priorLoan": null,
+      "positionSources": {
+        "officialRoster": "MID",
+        "officialProfile": "MID",
+        "espn": "DEF",
+        "historical": "DEF"
+      },
+      "positionFollowup": null,
+      "espnEvidence": null,
+      "newPerformanceEvidence": {
+        "competition": "MLS NEXT Pro",
+        "playedFor": "Columbus Crew 2",
+        "season": "2026",
+        "appearances": 20,
+        "minutes": 1313,
+        "source": "https://theanalyst.com/players/13118/tristan-brown/stats",
+        "proposedOverall": null
+      },
+      "extraHold": null,
+      "preliminaryOverall": 64,
+      "proposedRatings": {
+        "overall": 64,
+        "potential": 71,
+        "valuation": {
+          "eur": 175000,
+          "lowEur": 125000,
+          "highEur": 800000,
+          "confidence": "dated-anchor-estimate",
+          "asOf": "2026-12-30",
+          "datedAnchorWeight": 0.78,
+          "datedValueAgeMonths": 6.9,
+          "baselineModelMedianEur": 500000,
+          "modelMedianEur": 300000,
+          "marketFactor": 0.69,
+          "comparatorCount": 45,
+          "comparatorKeys": [
+            "albacete:danielbernabeu",
+            "cardiffcity:ronankpakio",
+            "westhamunited:airidasgolambeckis",
+            "albacete:joaquindomingo",
+            "almeria:andrejpopovic"
+          ],
+          "observedCurrentQuote": false,
+          "localMarketCalibration": 0.592,
+          "localCalibrationPeers": 55,
+          "localCalibrationKeys": [
+            "exp:tm:1009730",
+            "exp:tm:1010899",
+            "exp:tm:1384705",
+            "exp:tm:1377910",
+            "exp:tm:1073380"
+          ]
+        },
+        "datedValue": {
+          "date": "2026-06-02",
+          "eur": 150000
+        },
+        "confidence": "editorial-review-required"
+      },
+      "statusNote": "Provisional broad role and editorial estimates; owner approval and independent current registration/rights evidence still required.",
+      "currentRegistrationVerified": false,
+      "contractExpiry": null,
+      "recruit": false,
+      "originalStatus": "position-review",
+      "positionResolution": {
+        "proposedPosition": "DEF",
+        "source": "https://www.fotmob.com/players/1720648/tristan-brown",
+        "note": "Left wingback and left back, consistent with club defender announcement."
+      },
+      "additionalPerformance": null,
+      "rightsClub": null,
+      "releaseApproved": false
+    },
+    {
+      "candidateId": "mls-opta:315206024",
+      "personKey": "exp:espn:412984",
+      "name": "Oscar Avilez",
+      "position": "MID",
+      "flags": [
+        "position-disagreement"
+      ],
+      "ownershipState": "registration-corroborated-rights-unverified",
+      "source": "https://www.dcunited.com/news/d-c-united-announces-roster-decisions-ahead-of-the-2027-mls-sprint-season",
+      "status": "position-still-held",
+      "club": "D.C. United",
+      "birthDate": "2010-03-16",
+      "tmId": null,
+      "identitySource": "https://www.mlssoccer.com/players/oscar-avilez/",
+      "canonicalClub": "D.C. United",
+      "identityState": "exact-source-identity",
+      "priorLoan": null,
+      "positionSources": {
+        "officialRoster": "MID",
+        "officialProfile": "MID",
+        "espn": "FWD",
+        "historical": null
+      },
+      "positionFollowup": null,
+      "espnEvidence": {
+        "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/193/roster?season=2026",
+        "espnId": "412984",
+        "season": 2026,
+        "appearances": 6,
+        "subIns": 4,
+        "goals": 0,
+        "assists": 0,
+        "kind": "archived-ESPN-roster-appearance-field-not-verified-regular-season-total"
+      },
+      "newPerformanceEvidence": null,
+      "extraHold": null,
+      "preliminaryOverall": null,
+      "proposedRatings": null,
+      "statusNote": "Conflicting role or missing participation; no rating proposed.",
+      "currentRegistrationVerified": false,
+      "contractExpiry": null,
+      "recruit": false,
+      "originalStatus": "position-review",
+      "positionResolution": {
+        "proposedPosition": null,
+        "source": "https://theanalyst.com/players/12773/oscar-avilez",
+        "note": "Generic attacker label conflicts with club midfield; specific match role unconfirmed."
+      },
+      "additionalPerformance": null,
+      "rightsClub": null,
+      "releaseApproved": false
+    },
+    {
+      "candidateId": "mls-opta:541435",
+      "personKey": "exp:tm:994277",
+      "name": "Gavin Turner",
+      "position": "FWD",
+      "flags": [
+        "position-disagreement"
+      ],
+      "ownershipState": "registration-corroborated-rights-unverified",
+      "source": "https://www.dcunited.com/news/d-c-united-announces-roster-decisions-ahead-of-the-2027-mls-sprint-season",
+      "status": "proposed-position-rating-not-applied",
+      "club": "D.C. United",
+      "birthDate": "2007-01-05",
+      "tmId": "994277",
+      "identitySource": "https://www.mlssoccer.com/players/gavin-turner/",
+      "canonicalClub": "D.C. United",
+      "identityState": "exact-source-identity",
+      "priorLoan": null,
+      "positionSources": {
+        "officialRoster": "FWD",
+        "officialProfile": "FWD",
+        "espn": "MID",
+        "historical": "MID"
+      },
+      "positionFollowup": null,
+      "espnEvidence": {
+        "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/193/roster?season=2026",
+        "espnId": "336970",
+        "season": 2026,
+        "appearances": 3,
+        "subIns": 3,
+        "goals": 0,
+        "assists": 0,
+        "kind": "archived-ESPN-roster-appearance-field-not-verified-regular-season-total"
+      },
+      "newPerformanceEvidence": null,
+      "extraHold": null,
+      "preliminaryOverall": 62,
+      "proposedRatings": {
+        "overall": 62,
+        "potential": 68,
+        "valuation": {
+          "eur": 125000,
+          "lowEur": 80000,
+          "highEur": 600000,
+          "confidence": "price-model-conflict-review-required",
+          "asOf": "2026-12-30",
+          "datedAnchorWeight": 0.78,
+          "datedValueAgeMonths": 6.9,
+          "baselineModelMedianEur": 700000,
+          "modelMedianEur": 375000,
+          "marketFactor": 0.69,
+          "comparatorCount": 45,
+          "comparatorKeys": [
+            "blackburnrovers:frankvare",
+            "burnley:ellisclark",
+            "cardiffcity:jakedavies",
+            "norwichcity:elliotmyles",
+            "prestonnorthend:cathalosullivan"
+          ],
+          "observedCurrentQuote": false,
+          "localMarketCalibration": 0.539,
+          "localCalibrationPeers": 55,
+          "localCalibrationKeys": [
+            "exp:tm:1150821",
+            "exp:tm:1356836",
+            "exp:tm:1140229",
+            "exp:tm:1132631",
+            "exp:tm:1335512"
+          ]
+        },
+        "datedValue": {
+          "date": "2026-06-02",
+          "eur": 100000
+        },
+        "confidence": "editorial-review-required"
+      },
+      "statusNote": "Provisional broad role and editorial estimates; owner approval and independent current registration/rights evidence still required.",
+      "currentRegistrationVerified": false,
+      "contractExpiry": null,
+      "recruit": false,
+      "originalStatus": "position-review",
+      "positionResolution": {
+        "proposedPosition": "MID",
+        "source": "https://www.fotmob.com/players/1347570/gavin-turner",
+        "note": "Midfield profile agrees with historical and ESPN positions."
+      },
+      "additionalPerformance": null,
+      "rightsClub": null,
+      "releaseApproved": false
+    },
+    {
+      "candidateId": "mls-opta:315206006",
+      "personKey": "exp:tm:989271",
+      "name": "Bryan Ramirez",
+      "position": "FWD",
+      "flags": [
+        "position-disagreement"
+      ],
+      "ownershipState": "reported-club-rights",
+      "source": "https://www.fccincinnati.com/news/fc-cincinnati-announce-roster-decisions-ahead-of-the-2027-mls-sprint-season",
+      "status": "proposed-position-rating-not-applied",
+      "club": "FC Cincinnati",
+      "birthDate": "2000-08-11",
+      "tmId": "989271",
+      "identitySource": "https://www.mlssoccer.com/players/bryan-ramirez/",
+      "canonicalClub": "FC Cincinnati",
+      "identityState": "exact-source-identity",
+      "priorLoan": null,
+      "positionSources": {
+        "officialRoster": "FWD",
+        "officialProfile": "FWD",
+        "espn": "DEF",
+        "historical": "FWD"
+      },
+      "positionFollowup": null,
+      "espnEvidence": {
+        "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/18267/roster?season=2026",
+        "espnId": "236049",
+        "season": 2026,
+        "appearances": 33,
+        "subIns": 11,
+        "goals": 2,
+        "assists": 3,
+        "kind": "archived-ESPN-roster-appearance-field-not-verified-regular-season-total"
+      },
+      "newPerformanceEvidence": null,
+      "extraHold": null,
+      "preliminaryOverall": 72,
+      "proposedRatings": {
+        "overall": 72,
+        "potential": 73,
+        "valuation": {
+          "eur": 2500000,
+          "lowEur": 600000,
+          "highEur": 3500000,
+          "confidence": "dated-anchor-estimate",
+          "asOf": "2026-12-30",
+          "datedAnchorWeight": 0.78,
+          "datedValueAgeMonths": 6.9,
+          "baselineModelMedianEur": 1000000,
+          "modelMedianEur": 1400000,
+          "marketFactor": 0.69,
+          "comparatorCount": 45,
+          "comparatorKeys": [
+            "birminghamcity:maxbird",
+            "bristolcity:briandekeersmaecker",
+            "cadiz:marcoliverdoue",
+            "cdsabadell:enekoaguilar",
+            "boltonwanderers:ethanerhahon"
+          ],
+          "observedCurrentQuote": false,
+          "localMarketCalibration": 1.448,
+          "localCalibrationPeers": 55,
+          "localCalibrationKeys": [
+            "exp:tm:491536",
+            "exp:tm:368942",
+            "exp:tm:663424",
+            "exp:tm:670119",
+            "exp:tm:491596"
+          ]
+        },
+        "datedValue": {
+          "date": "2026-06-02",
+          "eur": 3000000
+        },
+        "confidence": "editorial-review-required"
+      },
+      "statusNote": "Provisional broad role and editorial estimates; owner approval and independent current registration/rights evidence still required.",
+      "currentRegistrationVerified": false,
+      "contractExpiry": null,
+      "recruit": false,
+      "originalStatus": "position-review",
+      "positionResolution": {
+        "proposedPosition": "MID",
+        "source": "https://www.fotmob.com/players/1458513/bryan-ramirez",
+        "note": "Primary left midfield; match starts at left and defensive midfield, also flexible fullback."
+      },
+      "additionalPerformance": null,
+      "rightsClub": null,
+      "releaseApproved": false
+    },
+    {
+      "candidateId": "mls-opta:315200554",
+      "personKey": "exp:tm:1186346",
+      "name": "Ademar Chavez",
+      "position": "FWD",
+      "flags": [
+        "mls-unclassified-roster-slot",
+        "no-confirmed-senior-appearance",
+        "position-disagreement"
+      ],
+      "ownershipState": "registration-corroborated-rights-unverified",
+      "source": "https://www.fccincinnati.com/news/fc-cincinnati-announce-roster-decisions-ahead-of-the-2027-mls-sprint-season",
+      "status": "proposed-position-rating-not-applied",
+      "club": "FC Cincinnati",
+      "birthDate": "2009-01-12",
+      "tmId": "1186346",
+      "identitySource": "https://www.mlssoccer.com/players/ademar-chavez/",
+      "canonicalClub": "FC Cincinnati",
+      "identityState": "exact-source-identity",
+      "priorLoan": null,
+      "positionSources": {
+        "officialRoster": "FWD",
+        "officialProfile": "FWD",
+        "espn": "MID",
+        "historical": "MID"
+      },
+      "positionFollowup": null,
+      "espnEvidence": null,
+      "newPerformanceEvidence": null,
+      "extraHold": null,
+      "preliminaryOverall": 63,
+      "proposedRatings": {
+        "overall": 63,
+        "potential": 72,
+        "valuation": {
+          "eur": 70000,
+          "lowEur": 40000,
+          "highEur": 450000,
+          "confidence": "price-model-conflict-review-required",
+          "asOf": "2026-12-30",
+          "datedAnchorWeight": 0.78,
+          "datedValueAgeMonths": 6.9,
+          "baselineModelMedianEur": 475000,
+          "modelMedianEur": 275000,
+          "marketFactor": 0.69,
+          "comparatorCount": 45,
+          "comparatorKeys": [
+            "boltonwanderers:maxlott",
+            "realsociedadii:sydneyosazuwa",
+            "fcandorra:enessali",
+            "portsmouth:ryankavumamcqueen",
+            "charltonathletic:robertjuniornkeng"
+          ],
+          "observedCurrentQuote": false,
+          "localMarketCalibration": 0.582,
+          "localCalibrationPeers": 55,
+          "localCalibrationKeys": [
+            "exp:tm:1299718",
+            "exp:tm:1315993",
+            "exp:tm:1105464",
+            "exp:tm:1516901",
+            "exp:tm:1381205"
+          ]
+        },
+        "datedValue": {
+          "date": "2026-06-02",
+          "eur": 50000
+        },
+        "confidence": "editorial-review-required"
+      },
+      "statusNote": "Provisional broad role and editorial estimates; owner approval and independent current registration/rights evidence still required.",
+      "currentRegistrationVerified": false,
+      "contractExpiry": null,
+      "recruit": false,
+      "originalStatus": "position-review",
+      "positionResolution": {
+        "proposedPosition": "FWD",
+        "source": "https://www.fotmob.com/players/1731903/ademar-chavez",
+        "note": "Primary striker; reserve starts on both wings."
+      },
+      "additionalPerformance": {
+        "competition": "Concacaf Champions Cup",
+        "season": "2026",
+        "appearances": 1,
+        "minutes": 45,
+        "source": "https://theanalyst.com/players/12788/ademar-chavez/stats"
+      },
+      "rightsClub": null,
+      "releaseApproved": false
+    },
+    {
+      "candidateId": "mls-opta:315197332",
+      "personKey": "exp:tm:1246471",
+      "name": "Stefan Chirila",
+      "position": "FWD",
+      "flags": [
+        "no-confirmed-senior-appearance",
+        "position-disagreement"
+      ],
+      "ownershipState": "registration-corroborated-rights-unverified",
+      "source": "https://www.fccincinnati.com/news/fc-cincinnati-announce-roster-decisions-ahead-of-the-2027-mls-sprint-season",
+      "status": "proposed-position-rating-not-applied",
+      "club": "FC Cincinnati",
+      "birthDate": "2007-01-15",
+      "tmId": "1246471",
+      "identitySource": "https://www.mlssoccer.com/players/stefan-chirilla/",
+      "canonicalClub": "FC Cincinnati",
+      "identityState": "exact-source-identity",
+      "priorLoan": null,
+      "positionSources": {
+        "officialRoster": "FWD",
+        "officialProfile": "FWD",
+        "espn": "MID",
+        "historical": "FWD"
+      },
+      "positionFollowup": null,
+      "espnEvidence": null,
+      "newPerformanceEvidence": null,
+      "extraHold": null,
+      "preliminaryOverall": 67,
+      "proposedRatings": {
+        "overall": 67,
+        "potential": 74,
+        "valuation": {
+          "eur": 225000,
+          "lowEur": 125000,
+          "highEur": 2000000,
+          "confidence": "price-model-conflict-review-required",
+          "asOf": "2026-12-30",
+          "datedAnchorWeight": 0.78,
+          "datedValueAgeMonths": 6.9,
+          "baselineModelMedianEur": 900000,
+          "modelMedianEur": 800000,
+          "marketFactor": 0.69,
+          "comparatorCount": 45,
+          "comparatorKeys": [
+            "cadiz:antoniocordero",
+            "sportinggijon:alejosarco",
+            "watford:mamadoudoumbia",
+            "westbromwichalbion:jimmymorgan",
+            "fcandorra:stefangolubovic"
+          ],
+          "observedCurrentQuote": false,
+          "localMarketCalibration": 0.955,
+          "localCalibrationPeers": 55,
+          "localCalibrationKeys": [
+            "exp:tm:1111922",
+            "exp:tm:1008429",
+            "exp:tm:1242126",
+            "exp:tm:1273985",
+            "exp:tm:1038441"
+          ]
+        },
+        "datedValue": {
+          "date": "2026-06-02",
+          "eur": 150000
+        },
+        "confidence": "editorial-review-required"
+      },
+      "statusNote": "Provisional broad role and editorial estimates; owner approval and independent current registration/rights evidence still required.",
+      "currentRegistrationVerified": false,
+      "contractExpiry": null,
+      "recruit": false,
+      "originalStatus": "position-review",
+      "positionResolution": {
+        "proposedPosition": "FWD",
+        "source": "https://www.fotmob.com/players/1642605/stefan-chirila",
+        "note": "Primary striker and reserve striker starts."
+      },
+      "additionalPerformance": {
+        "competition": "MLS NEXT Pro",
+        "season": "2026",
+        "appearances": 23,
+        "minutes": 1957,
+        "source": "https://www.fccincinnati.com/fccincinnati2/stats/"
+      },
+      "rightsClub": null,
+      "releaseApproved": false
+    },
+    {
+      "candidateId": "mls-opta:497040",
+      "personKey": "exp:tm:999302",
+      "name": "Gerardo Valenzuela",
+      "position": "FWD",
+      "flags": [
+        "position-disagreement"
+      ],
+      "ownershipState": "registration-corroborated-rights-unverified",
+      "source": "https://www.fccincinnati.com/news/fc-cincinnati-announce-roster-decisions-ahead-of-the-2027-mls-sprint-season",
+      "status": "proposed-position-rating-not-applied",
+      "club": "FC Cincinnati",
+      "birthDate": "2004-09-28",
+      "tmId": "999302",
+      "identitySource": "https://www.mlssoccer.com/players/gerardo-valenzuela/",
+      "canonicalClub": "FC Cincinnati",
+      "identityState": "exact-source-identity",
+      "priorLoan": null,
+      "positionSources": {
+        "officialRoster": "FWD",
+        "officialProfile": "FWD",
+        "espn": "MID",
+        "historical": "MID"
+      },
+      "positionFollowup": null,
+      "espnEvidence": {
+        "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/18267/roster?season=2026",
+        "espnId": "362895",
+        "season": 2026,
+        "appearances": 28,
+        "subIns": 8,
+        "goals": 1,
+        "assists": 7,
+        "kind": "archived-ESPN-roster-appearance-field-not-verified-regular-season-total"
+      },
+      "newPerformanceEvidence": null,
+      "extraHold": null,
+      "preliminaryOverall": 71,
+      "proposedRatings": {
+        "overall": 71,
+        "potential": 75,
+        "valuation": {
+          "eur": 1700000,
+          "lowEur": 1100000,
+          "highEur": 3000000,
+          "confidence": "dated-anchor-estimate",
+          "asOf": "2026-12-30",
+          "datedAnchorWeight": 0.78,
+          "datedValueAgeMonths": 6.9,
+          "baselineModelMedianEur": 1000000,
+          "modelMedianEur": 1500000,
+          "marketFactor": 0.69,
+          "comparatorCount": 45,
+          "comparatorKeys": [
+            "boltonwanderers:xaviersimons",
+            "burnley:ugoraghouber",
+            "cadiz:damianrodriguez",
+            "cardiffcity:alexrobertson",
+            "derbycounty:oscarfraulo"
+          ],
+          "observedCurrentQuote": false,
+          "localMarketCalibration": 1.404,
+          "localCalibrationPeers": 55,
+          "localCalibrationKeys": [
+            "exp:tm:1019470",
+            "exp:tm:912098",
+            "exp:tm:984971",
+            "exp:tm:1220232",
+            "exp:tm:718312"
+          ]
+        },
+        "datedValue": {
+          "date": "2026-06-02",
+          "eur": 1800000
+        },
+        "confidence": "editorial-review-required"
+      },
+      "statusNote": "Provisional broad role and editorial estimates; owner approval and independent current registration/rights evidence still required.",
+      "currentRegistrationVerified": false,
+      "contractExpiry": null,
+      "recruit": false,
+      "originalStatus": "position-review",
+      "positionResolution": {
+        "proposedPosition": "MID",
+        "source": "https://www.fccincinnati.com/players/gerardo-valenzuela/",
+        "note": "Club signing midfield role agrees with ESPN and historical midfield classifications."
+      },
+      "additionalPerformance": null,
+      "rightsClub": null,
+      "releaseApproved": false
+    },
+    {
+      "candidateId": "mls-opta:315206164",
+      "personKey": "exp:tm:744853",
+      "name": "Herman Johansson",
+      "position": "DEF",
+      "flags": [
+        "position-disagreement"
+      ],
+      "ownershipState": "reported-club-rights",
+      "source": "https://www.fcdallas.com/news/fc-dallas-announces-year-end-roster-decisions-ahead-of-2027-mls-sprint-season",
+      "status": "proposed-position-rating-not-applied",
+      "club": "FC Dallas",
+      "birthDate": "1997-10-16",
+      "tmId": "744853",
+      "identitySource": "https://www.mlssoccer.com/players/herman-johansson/",
+      "canonicalClub": "FC Dallas",
+      "identityState": "exact-source-identity",
+      "priorLoan": null,
+      "positionSources": {
+        "officialRoster": "DEF",
+        "officialProfile": "DEF",
+        "espn": "MID",
+        "historical": "MID"
+      },
+      "positionFollowup": null,
+      "espnEvidence": {
+        "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/185/roster?season=2026",
+        "espnId": "312876",
+        "season": 2026,
+        "appearances": 34,
+        "subIns": 8,
+        "goals": 1,
+        "assists": 3,
+        "kind": "archived-ESPN-roster-appearance-field-not-verified-regular-season-total"
+      },
+      "newPerformanceEvidence": null,
+      "extraHold": null,
+      "preliminaryOverall": 73,
+      "proposedRatings": {
+        "overall": 73,
+        "potential": 73,
+        "valuation": {
+          "eur": 1700000,
+          "lowEur": 600000,
+          "highEur": 2500000,
+          "confidence": "dated-anchor-estimate",
+          "asOf": "2026-12-30",
+          "datedAnchorWeight": 0.78,
+          "datedValueAgeMonths": 6.9,
+          "baselineModelMedianEur": 1300000,
+          "modelMedianEur": 1600000,
+          "marketFactor": 0.69,
+          "comparatorCount": 45,
+          "comparatorKeys": [
+            "albacete:jesusvallejo",
+            "albacete:lluislopez",
+            "birminghamcity:philneumann",
+            "burgos:oierluengo",
+            "burgos:sergiogonzalez"
+          ],
+          "observedCurrentQuote": false,
+          "localMarketCalibration": 1.22,
+          "localCalibrationPeers": 55,
+          "localCalibrationKeys": [
+            "exp:tm:321155",
+            "exp:tm:468022",
+            "exp:tm:378260",
+            "exp:tm:399990",
+            "exp:tm:507901"
+          ]
+        },
+        "datedValue": {
+          "date": "2026-06-02",
+          "eur": 1800000
+        },
+        "confidence": "editorial-review-required"
+      },
+      "statusNote": "Provisional broad role and editorial estimates; owner approval and independent current registration/rights evidence still required.",
+      "currentRegistrationVerified": false,
+      "contractExpiry": null,
+      "recruit": false,
+      "originalStatus": "position-review",
+      "positionResolution": {
+        "proposedPosition": "DEF",
+        "source": "https://www.fcdallas.com/news/how-herman-johansson-can-make-immediate-impact-for-fc-dallas",
+        "note": "Club describes natural right wingback; also right midfield and right back."
+      },
+      "additionalPerformance": null,
+      "rightsClub": null,
+      "releaseApproved": false
+    },
+    {
+      "candidateId": "mls-opta:537185",
+      "personKey": "exp:tm:876809",
+      "name": "Bernard Kamungo",
+      "position": "MID",
+      "flags": [
+        "position-disagreement"
+      ],
+      "ownershipState": "registration-corroborated-rights-unverified",
+      "source": "https://www.fcdallas.com/news/fc-dallas-announces-year-end-roster-decisions-ahead-of-2027-mls-sprint-season",
+      "status": "proposed-position-rating-not-applied",
+      "club": "FC Dallas",
+      "birthDate": "2002-01-01",
+      "tmId": "876809",
+      "identitySource": "https://www.mlssoccer.com/players/bernard-kamungo/",
+      "canonicalClub": "FC Dallas",
+      "identityState": "exact-source-identity",
+      "priorLoan": null,
+      "positionSources": {
+        "officialRoster": "MID",
+        "officialProfile": "MID",
+        "espn": "FWD",
+        "historical": "FWD"
+      },
+      "positionFollowup": null,
+      "espnEvidence": {
+        "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/185/roster?season=2026",
+        "espnId": "318373",
+        "season": 2026,
+        "appearances": 27,
+        "subIns": 8,
+        "goals": 0,
+        "assists": 5,
+        "kind": "archived-ESPN-roster-appearance-field-not-verified-regular-season-total"
+      },
+      "newPerformanceEvidence": null,
+      "extraHold": null,
+      "preliminaryOverall": 70,
+      "proposedRatings": {
+        "overall": 70,
+        "potential": 73,
+        "valuation": {
+          "eur": 1100000,
+          "lowEur": 700000,
+          "highEur": 2500000,
+          "confidence": "dated-anchor-estimate",
+          "asOf": "2026-12-30",
+          "datedAnchorWeight": 0.78,
+          "datedValueAgeMonths": 6.9,
+          "baselineModelMedianEur": 1000000,
+          "modelMedianEur": 1400000,
+          "marketFactor": 0.69,
+          "comparatorCount": 45,
+          "comparatorKeys": [
+            "almeria:guilhermeborgesguedes",
+            "bristolcity:samgreenwood",
+            "cardiffcity:rubincolwill",
+            "cordoba:theozidane",
+            "prestonnorthend:liamgibbs"
+          ],
+          "observedCurrentQuote": false,
+          "localMarketCalibration": 1.404,
+          "localCalibrationPeers": 55,
+          "localCalibrationKeys": [
+            "exp:tm:666929",
+            "exp:tm:813107",
+            "exp:tm:609381",
+            "exp:tm:659802",
+            "exp:tm:661147"
+          ]
+        },
+        "datedValue": {
+          "date": "2026-06-02",
+          "eur": 1000000
+        },
+        "confidence": "editorial-review-required"
+      },
+      "statusNote": "Provisional broad role and editorial estimates; owner approval and independent current registration/rights evidence still required.",
+      "currentRegistrationVerified": false,
+      "contractExpiry": null,
+      "recruit": false,
+      "originalStatus": "position-review",
+      "positionResolution": {
+        "proposedPosition": "MID",
+        "source": "https://www.fotmob.com/players/1251200",
+        "note": "Primary left midfield; left back and wingback alternatives."
+      },
+      "additionalPerformance": null,
+      "rightsClub": null,
+      "releaseApproved": false
+    },
+    {
+      "candidateId": "mls-opta:179028",
+      "personKey": "exp:tm:156779",
+      "name": "Erik Thommy",
+      "position": "FWD",
+      "flags": [
+        "position-disagreement"
+      ],
+      "ownershipState": "registration-corroborated-rights-unverified",
+      "source": "https://www.lagalaxy.com/news/la-galaxy-announce-2026-roster-decisions",
+      "status": "proposed-position-rating-not-applied",
+      "club": "LA Galaxy",
+      "birthDate": "1994-08-20",
+      "tmId": "156779",
+      "identitySource": "https://www.mlssoccer.com/players/erik-thommy/",
+      "canonicalClub": "LA Galaxy",
+      "identityState": "exact-source-identity",
+      "priorLoan": null,
+      "positionSources": {
+        "officialRoster": "FWD",
+        "officialProfile": "FWD",
+        "espn": "MID",
+        "historical": "MID"
+      },
+      "positionFollowup": null,
+      "espnEvidence": {
+        "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/187/roster?season=2026",
+        "espnId": "199926",
+        "season": 2026,
+        "appearances": 23,
+        "subIns": 10,
+        "goals": 2,
+        "assists": 1,
+        "kind": "archived-ESPN-roster-appearance-field-not-verified-regular-season-total"
+      },
+      "newPerformanceEvidence": null,
+      "extraHold": null,
+      "preliminaryOverall": 71,
+      "proposedRatings": {
+        "overall": 71,
+        "potential": 71,
+        "valuation": {
+          "eur": 1200000,
+          "lowEur": 600000,
+          "highEur": 2500000,
+          "confidence": "dated-anchor-estimate",
+          "asOf": "2026-12-30",
+          "datedAnchorWeight": 0.78,
+          "datedValueAgeMonths": 6.9,
+          "baselineModelMedianEur": 1000000,
+          "modelMedianEur": 1300000,
+          "marketFactor": 0.69,
+          "comparatorCount": 45,
+          "comparatorKeys": [
+            "charltonathletic:nathanielchalobah",
+            "prestonnorthend:bradpotts",
+            "wrexham:joshwindass",
+            "portsmouth:joshmurphy",
+            "laspalmas:sergioruiz"
+          ],
+          "observedCurrentQuote": false,
+          "localMarketCalibration": 1.331,
+          "localCalibrationPeers": 55,
+          "localCalibrationKeys": [
+            "exp:tm:314853",
+            "exp:tm:413690",
+            "exp:tm:189019",
+            "exp:tm:422699",
+            "exp:tm:249030"
+          ]
+        },
+        "datedValue": {
+          "date": "2026-06-02",
+          "eur": 1200000
+        },
+        "confidence": "editorial-review-required"
+      },
+      "statusNote": "Provisional broad role and editorial estimates; owner approval and independent current registration/rights evidence still required.",
+      "currentRegistrationVerified": false,
+      "contractExpiry": null,
+      "recruit": false,
+      "originalStatus": "position-review",
+      "positionResolution": {
+        "proposedPosition": "MID",
+        "source": "https://fbref.com/en/players/df8e7b62/Erik-Thommy",
+        "note": "Recent attacking midfield starts; original signing midfielder."
+      },
+      "additionalPerformance": null,
+      "rightsClub": null,
+      "releaseApproved": false
+    },
+    {
+      "candidateId": "mls-opta:543959",
+      "personKey": "exp:tm:978037",
+      "name": "Igor Jesus",
+      "position": "DEF",
+      "flags": [
+        "position-disagreement"
+      ],
+      "ownershipState": "registration-corroborated-rights-unverified",
+      "source": "https://www.lafc.com/news/lafc-announces-roster-moves-ahead-of-2027-mls-sprint-season",
+      "status": "proposed-position-rating-not-applied",
+      "club": "LAFC",
+      "birthDate": "2003-03-07",
+      "tmId": "978037",
+      "identitySource": "https://www.mlssoccer.com/players/igor-jesus/",
+      "canonicalClub": "LAFC",
+      "identityState": "exact-source-identity",
+      "priorLoan": null,
+      "positionSources": {
+        "officialRoster": "DEF",
+        "officialProfile": "DEF",
+        "espn": "MID",
+        "historical": "MID"
+      },
+      "positionFollowup": null,
+      "espnEvidence": {
+        "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/18966/roster?season=2026",
+        "espnId": "322658",
+        "season": 2026,
+        "appearances": 11,
+        "subIns": 4,
+        "goals": 0,
+        "assists": 0,
+        "kind": "archived-ESPN-roster-appearance-field-not-verified-regular-season-total"
+      },
+      "newPerformanceEvidence": null,
+      "extraHold": null,
+      "preliminaryOverall": 72,
+      "proposedRatings": {
+        "overall": 72,
+        "potential": 75,
+        "valuation": {
+          "eur": 2750000,
+          "lowEur": 800000,
+          "highEur": 3750000,
+          "confidence": "dated-anchor-estimate",
+          "asOf": "2026-12-30",
+          "datedAnchorWeight": 0.78,
+          "datedValueAgeMonths": 6.9,
+          "baselineModelMedianEur": 1300000,
+          "modelMedianEur": 1900000,
+          "marketFactor": 0.69,
+          "comparatorCount": 45,
+          "comparatorKeys": [
+            "portsmouth:terrydevlin",
+            "albacete:antoniopachecoruiz",
+            "burgos:davidgonzalez",
+            "cdsabadell:quadriliameed",
+            "eibar:andermadariaga"
+          ],
+          "observedCurrentQuote": false,
+          "localMarketCalibration": 1.471,
+          "localCalibrationPeers": 55,
+          "localCalibrationKeys": [
+            "exp:tm:880626",
+            "exp:tm:890368",
+            "exp:tm:1018754",
+            "exp:tm:1135739",
+            "exp:tm:504205"
+          ]
+        },
+        "datedValue": {
+          "date": "2026-06-02",
+          "eur": 3000000
+        },
+        "confidence": "editorial-review-required"
+      },
+      "statusNote": "Provisional broad role and editorial estimates; owner approval and independent current registration/rights evidence still required.",
+      "currentRegistrationVerified": false,
+      "contractExpiry": null,
+      "recruit": false,
+      "originalStatus": "position-review",
+      "positionResolution": {
+        "proposedPosition": "MID",
+        "source": "https://www.fotmob.com/players/1380816/igor-jesus",
+        "note": "Repeated defensive midfield starts."
+      },
+      "additionalPerformance": null,
+      "rightsClub": null,
+      "releaseApproved": false
+    },
+    {
+      "candidateId": "mls-opta:315200123",
+      "personKey": "exp:tm:424043",
+      "name": "Joaquín Pereyra",
+      "position": "MID",
+      "flags": [
+        "position-disagreement"
+      ],
+      "ownershipState": "registration-corroborated-rights-unverified",
+      "source": "https://www.mnufc.com/news/minnesota-united-announces-2026-end-of-season-roster-decisions",
+      "status": "proposed-position-rating-not-applied",
+      "club": "Minnesota United FC",
+      "birthDate": "1998-12-01",
+      "tmId": "424043",
+      "identitySource": "https://www.mlssoccer.com/players/joaquin-pereyra/",
+      "canonicalClub": "Minnesota United FC",
+      "identityState": "exact-source-identity",
+      "priorLoan": null,
+      "positionSources": {
+        "officialRoster": "MID",
+        "officialProfile": "MID",
+        "espn": "DEF",
+        "historical": "MID"
+      },
+      "positionFollowup": null,
+      "espnEvidence": {
+        "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/17362/roster?season=2026",
+        "espnId": "233943",
+        "season": 2026,
+        "appearances": 32,
+        "subIns": 5,
+        "goals": 5,
+        "assists": 16,
+        "kind": "archived-ESPN-roster-appearance-field-not-verified-regular-season-total"
+      },
+      "newPerformanceEvidence": null,
+      "extraHold": null,
+      "preliminaryOverall": 76,
+      "proposedRatings": {
+        "overall": 76,
+        "potential": 76,
+        "valuation": {
+          "eur": 5000000,
+          "lowEur": 2750000,
+          "highEur": 7750000,
+          "confidence": "dated-anchor-estimate",
+          "asOf": "2026-12-30",
+          "datedAnchorWeight": 0.78,
+          "datedValueAgeMonths": 6.9,
+          "baselineModelMedianEur": 4000000,
+          "modelMedianEur": 5500000,
+          "marketFactor": 0.69,
+          "comparatorCount": 45,
+          "comparatorKeys": [
+            "southampton:leoscienza",
+            "realvalladolid:ryotaroito",
+            "swanseacity:stepheneustaquio",
+            "burnley:reohatate",
+            "southampton:flynndownes"
+          ],
+          "observedCurrentQuote": false,
+          "localMarketCalibration": 1.383,
+          "localCalibrationPeers": 55,
+          "localCalibrationKeys": [
+            "exp:tm:440988",
+            "exp:tm:331511",
+            "exp:tm:563033",
+            "exp:tm:309110",
+            "exp:tm:263804"
+          ]
+        },
+        "datedValue": {
+          "date": "2026-06-02",
+          "eur": 5000000
+        },
+        "confidence": "editorial-review-required"
+      },
+      "statusNote": "Provisional broad role and editorial estimates; owner approval and independent current registration/rights evidence still required.",
+      "currentRegistrationVerified": false,
+      "contractExpiry": null,
+      "recruit": false,
+      "originalStatus": "position-review",
+      "positionResolution": {
+        "proposedPosition": "MID",
+        "source": "https://www.fotmob.com/players/831541/joaquin-pereyra",
+        "note": "Primary attacking midfield and club midfielder; some striker appearances."
+      },
+      "additionalPerformance": null,
+      "rightsClub": null,
+      "releaseApproved": false
+    },
+    {
+      "candidateId": "mls-opta:459639",
+      "personKey": "exp:tm:628806",
+      "name": "Carlos Harvey",
+      "position": "DEF",
+      "flags": [
+        "position-disagreement"
+      ],
+      "ownershipState": "registration-corroborated-rights-unverified",
+      "source": "https://www.mnufc.com/news/minnesota-united-announces-2026-end-of-season-roster-decisions",
+      "status": "proposed-position-rating-not-applied",
+      "club": "Minnesota United FC",
+      "birthDate": "2000-02-03",
+      "tmId": "628806",
+      "identitySource": "https://www.mlssoccer.com/players/carlos-harvey/",
+      "canonicalClub": "Minnesota United FC",
+      "identityState": "exact-source-identity",
+      "priorLoan": null,
+      "positionSources": {
+        "officialRoster": "DEF",
+        "officialProfile": "DEF",
+        "espn": "MID",
+        "historical": "MID"
+      },
+      "positionFollowup": null,
+      "espnEvidence": {
+        "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/17362/roster?season=2026",
+        "espnId": "285452",
+        "season": 2026,
+        "appearances": 14,
+        "subIns": 11,
+        "goals": 0,
+        "assists": 1,
+        "kind": "archived-ESPN-roster-appearance-field-not-verified-regular-season-total"
+      },
+      "newPerformanceEvidence": null,
+      "extraHold": null,
+      "preliminaryOverall": 68,
+      "proposedRatings": {
+        "overall": 68,
+        "potential": 69,
+        "valuation": {
+          "eur": 600000,
+          "lowEur": 450000,
+          "highEur": 1700000,
+          "confidence": "dated-anchor-estimate",
+          "asOf": "2026-12-30",
+          "datedAnchorWeight": 0.78,
+          "datedValueAgeMonths": 6.9,
+          "baselineModelMedianEur": 1000000,
+          "modelMedianEur": 900000,
+          "marketFactor": 0.69,
+          "comparatorCount": 45,
+          "comparatorKeys": [
+            "blackburnrovers:lewismiller",
+            "realsociedadii:jonbalda",
+            "realvalladolid:ramonmartinez",
+            "boltonwanderers:eointoal",
+            "burnley:shurandysambo"
+          ],
+          "observedCurrentQuote": false,
+          "localMarketCalibration": 0.885,
+          "localCalibrationPeers": 55,
+          "localCalibrationKeys": [
+            "exp:tm:468540",
+            "exp:tm:763768",
+            "exp:tm:1381733",
+            "exp:tm:650863",
+            "exp:tm:830108"
+          ]
+        },
+        "datedValue": {
+          "date": "2026-06-02",
+          "eur": 600000
+        },
+        "confidence": "editorial-review-required"
+      },
+      "statusNote": "Provisional broad role and editorial estimates; owner approval and independent current registration/rights evidence still required.",
+      "currentRegistrationVerified": false,
+      "contractExpiry": null,
+      "recruit": false,
+      "originalStatus": "position-review",
+      "positionResolution": {
+        "proposedPosition": "DEF",
+        "source": "https://www.fotmob.com/players/1017520/carlos-harvey",
+        "note": "Primary centre back and club defender; can also play midfield."
+      },
+      "additionalPerformance": null,
+      "rightsClub": null,
+      "releaseApproved": false
+    },
+    {
+      "candidateId": "mls-opta:537288",
+      "personKey": "exp:tm:1000301",
+      "name": "Ethan Kohler",
+      "position": "MID",
+      "flags": [
+        "position-disagreement"
+      ],
+      "ownershipState": "reported-club-rights",
+      "source": "https://www.revolutionsoccer.net/news/revolution-announce-year-end-roster-decisions-dec-21-2026",
+      "status": "proposed-position-rating-not-applied",
+      "club": "New England Revolution",
+      "birthDate": "2005-05-20",
+      "tmId": "1000301",
+      "identitySource": "https://www.mlssoccer.com/players/ethan-kohler/",
+      "canonicalClub": "New England Revolution",
+      "identityState": "exact-source-identity",
+      "priorLoan": null,
+      "positionSources": {
+        "officialRoster": "MID",
+        "officialProfile": "MID",
+        "espn": "DEF",
+        "historical": "DEF"
+      },
+      "positionFollowup": null,
+      "espnEvidence": {
+        "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/189/roster?season=2026",
+        "espnId": "360133",
+        "season": 2026,
+        "appearances": 36,
+        "subIns": 1,
+        "goals": 0,
+        "assists": 0,
+        "kind": "archived-ESPN-roster-appearance-field-not-verified-regular-season-total"
+      },
+      "newPerformanceEvidence": null,
+      "extraHold": null,
+      "preliminaryOverall": 73,
+      "proposedRatings": {
+        "overall": 73,
+        "potential": 78,
+        "valuation": {
+          "eur": 800000,
+          "lowEur": 400000,
+          "highEur": 4500000,
+          "confidence": "price-model-conflict-review-required",
+          "asOf": "2026-12-30",
+          "datedAnchorWeight": 0.78,
+          "datedValueAgeMonths": 6.9,
+          "baselineModelMedianEur": 3000000,
+          "modelMedianEur": 3750000,
+          "marketFactor": 0.69,
+          "comparatorCount": 45,
+          "comparatorKeys": [
+            "burnley:maxalleyne",
+            "middlesbrough:ashleyphillips",
+            "queensparkrangers:ronnieedwards",
+            "birminghamcity:kristofferlund",
+            "southampton:nathanwood"
+          ],
+          "observedCurrentQuote": false,
+          "localMarketCalibration": 1.214,
+          "localCalibrationPeers": 55,
+          "localCalibrationKeys": [
+            "exp:tm:1005510",
+            "exp:tm:999299",
+            "exp:tm:1365590",
+            "exp:tm:950131",
+            "exp:tm:1378320"
+          ]
+        },
+        "datedValue": {
+          "date": "2026-06-02",
+          "eur": 500000
+        },
+        "confidence": "editorial-review-required"
+      },
+      "statusNote": "Provisional broad role and editorial estimates; owner approval and independent current registration/rights evidence still required.",
+      "currentRegistrationVerified": false,
+      "contractExpiry": null,
+      "recruit": false,
+      "originalStatus": "position-review",
+      "positionResolution": {
+        "proposedPosition": "DEF",
+        "source": "https://www.fotmob.com/players/1448104/ethan-kohler",
+        "note": "Repeated centre back and right back starts."
+      },
+      "additionalPerformance": null,
+      "rightsClub": null,
+      "releaseApproved": false
+    },
+    {
+      "candidateId": "mls-opta:221399",
+      "personKey": "exp:tm:417346",
+      "name": "Jack Harrison",
+      "position": "MID",
+      "flags": [
+        "position-disagreement"
+      ],
+      "ownershipState": "reported-club-rights",
+      "source": "https://www.revolutionsoccer.net/news/revolution-announce-year-end-roster-decisions-dec-21-2026",
+      "status": "proposed-position-rating-not-applied",
+      "club": "New England Revolution",
+      "birthDate": "1996-11-20",
+      "tmId": "417346",
+      "identitySource": "https://www.mlssoccer.com/players/jack-harrison/",
+      "canonicalClub": "New England Revolution",
+      "identityState": "exact-source-identity",
+      "priorLoan": null,
+      "positionSources": {
+        "officialRoster": "MID",
+        "officialProfile": "MID",
+        "espn": "FWD",
+        "historical": "FWD"
+      },
+      "positionFollowup": null,
+      "espnEvidence": {
+        "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/189/roster?season=2026",
+        "espnId": "199850",
+        "season": 2026,
+        "appearances": 13,
+        "subIns": 3,
+        "goals": 2,
+        "assists": 8,
+        "kind": "archived-ESPN-roster-appearance-field-not-verified-regular-season-total"
+      },
+      "newPerformanceEvidence": null,
+      "extraHold": null,
+      "preliminaryOverall": 77,
+      "proposedRatings": {
+        "overall": 77,
+        "potential": 77,
+        "valuation": {
+          "eur": 6500000,
+          "lowEur": 4750000,
+          "highEur": 9500000,
+          "confidence": "dated-anchor-estimate",
+          "asOf": "2026-12-30",
+          "datedAnchorWeight": 0.78,
+          "datedValueAgeMonths": 7.1,
+          "baselineModelMedianEur": 4750000,
+          "modelMedianEur": 6750000,
+          "marketFactor": 0.69,
+          "comparatorCount": 45,
+          "comparatorKeys": [
+            "westhamunited:valentincastellanos",
+            "leganes:alvaromorata",
+            "borussiamonchengladbach:timkleindienst",
+            "parisfc:mosessimon",
+            "rayovallecano:jorgedefrutos"
+          ],
+          "observedCurrentQuote": false,
+          "localMarketCalibration": 1.374,
+          "localCalibrationPeers": 55,
+          "localCalibrationKeys": [
+            "exp:tm:237662",
+            "exp:tm:272642",
+            "exp:tm:562555",
+            "exp:tm:401572",
+            "exp:tm:387110"
+          ]
+        },
+        "datedValue": {
+          "date": "2026-05-29",
+          "eur": 6500000
+        },
+        "confidence": "editorial-review-required"
+      },
+      "statusNote": "Provisional broad role and editorial estimates; owner approval and independent current registration/rights evidence still required.",
+      "currentRegistrationVerified": false,
+      "contractExpiry": null,
+      "recruit": false,
+      "originalStatus": "position-review",
+      "positionResolution": {
+        "proposedPosition": "FWD",
+        "source": "https://www.fotmob.com/players/751649/jack-harrison",
+        "note": "Repeated right winger starts."
+      },
+      "additionalPerformance": null,
+      "rightsClub": null,
+      "releaseApproved": false
+    },
+    {
+      "candidateId": "mls-opta:197428",
+      "personKey": "exp:tm:354613",
+      "name": "Matt Polster",
+      "position": "DEF",
+      "flags": [
+        "position-disagreement"
+      ],
+      "ownershipState": "registration-corroborated-rights-unverified",
+      "source": "https://www.revolutionsoccer.net/news/revolution-announce-year-end-roster-decisions-dec-21-2026",
+      "status": "proposed-position-rating-not-applied",
+      "club": "New England Revolution",
+      "birthDate": "1993-06-08",
+      "tmId": "354613",
+      "identitySource": "https://www.mlssoccer.com/players/matt-polster/",
+      "canonicalClub": "New England Revolution",
+      "identityState": "exact-source-identity",
+      "priorLoan": null,
+      "positionSources": {
+        "officialRoster": "DEF",
+        "officialProfile": "DEF",
+        "espn": "MID",
+        "historical": "MID"
+      },
+      "positionFollowup": {
+        "proposedPosition": "MID",
+        "note": "Recent 2026 MLS starts at CM/DM despite source primary right-back; review role not automatic.",
+        "source": "https://www.fotmob.com/en/players/621511/matt-polster",
+        "preliminaryOverall": 71
+      },
+      "espnEvidence": {
+        "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/189/roster?season=2026",
+        "espnId": "216609",
+        "season": 2026,
+        "appearances": 33,
+        "subIns": 4,
+        "goals": 2,
+        "assists": 3,
+        "kind": "archived-ESPN-roster-appearance-field-not-verified-regular-season-total"
+      },
+      "newPerformanceEvidence": null,
+      "extraHold": null,
+      "preliminaryOverall": 71,
+      "proposedRatings": {
+        "overall": 71,
+        "potential": 71,
+        "valuation": {
+          "eur": 600000,
+          "lowEur": 400000,
+          "highEur": 2000000,
+          "confidence": "dated-anchor-estimate",
+          "asOf": "2026-12-30",
+          "datedAnchorWeight": 0.78,
+          "datedValueAgeMonths": 6.9,
+          "baselineModelMedianEur": 1000000,
+          "modelMedianEur": 1200000,
+          "marketFactor": 0.69,
+          "comparatorCount": 45,
+          "comparatorKeys": [
+            "charltonathletic:nathanielchalobah",
+            "prestonnorthend:bradpotts",
+            "wrexham:joshwindass",
+            "almeria:mikelvesga",
+            "cdsabadell:perepons"
+          ],
+          "observedCurrentQuote": false,
+          "localMarketCalibration": 1.273,
+          "localCalibrationPeers": 55,
+          "localCalibrationKeys": [
+            "exp:tm:314853",
+            "exp:tm:173573",
+            "exp:tm:221025",
+            "exp:tm:257324",
+            "exp:tm:413690"
+          ]
+        },
+        "datedValue": {
+          "date": "2026-06-02",
+          "eur": 500000
+        },
+        "confidence": "editorial-review-required"
+      },
+      "statusNote": "Provisional broad role and editorial estimates; owner approval and independent current registration/rights evidence still required.",
+      "currentRegistrationVerified": false,
+      "contractExpiry": null,
+      "recruit": false,
+      "originalStatus": "position-review",
+      "positionResolution": {
+        "proposedPosition": "MID",
+        "source": "https://www.fotmob.com/players/621511/matt-polster",
+        "note": "Recent central and defensive midfield starts despite right back profile."
+      },
+      "additionalPerformance": null,
+      "rightsClub": null,
+      "releaseApproved": false
+    },
+    {
+      "candidateId": "mls-opta:315203699",
+      "personKey": "exp:tm:385918",
+      "name": "Aiden O'Neill",
+      "position": "DEF",
+      "flags": [
+        "position-disagreement"
+      ],
+      "ownershipState": "registration-corroborated-rights-unverified",
+      "source": "https://www.newyorkcityfc.com/news/new-york-city-fc-announces-roster-moves-for-2027",
+      "status": "proposed-position-rating-not-applied",
+      "club": "New York City FC",
+      "birthDate": "1998-07-04",
+      "tmId": "385918",
+      "identitySource": "https://www.mlssoccer.com/players/aiden-o-neill/",
+      "canonicalClub": "New York City FC",
+      "identityState": "exact-source-identity",
+      "priorLoan": null,
+      "positionSources": {
+        "officialRoster": "DEF",
+        "officialProfile": "DEF",
+        "espn": "MID",
+        "historical": "MID"
+      },
+      "positionFollowup": {
+        "proposedPosition": "MID",
+        "note": "FotMob primary defensive midfielder; official source labels DEF.",
+        "source": "https://www.fotmob.com/players/785377/aiden-oneill",
+        "preliminaryOverall": 73
+      },
+      "espnEvidence": {
+        "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/17606/roster?season=2026",
+        "espnId": "241031",
+        "season": 2026,
+        "appearances": 20,
+        "subIns": 2,
+        "goals": 0,
+        "assists": 2,
+        "kind": "archived-ESPN-roster-appearance-field-not-verified-regular-season-total"
+      },
+      "newPerformanceEvidence": null,
+      "extraHold": null,
+      "preliminaryOverall": 73,
+      "proposedRatings": {
+        "overall": 73,
+        "potential": 73,
+        "valuation": {
+          "eur": 2750000,
+          "lowEur": 900000,
+          "highEur": 3750000,
+          "confidence": "dated-anchor-estimate",
+          "asOf": "2026-12-30",
+          "datedAnchorWeight": 0.78,
+          "datedValueAgeMonths": 6.9,
+          "baselineModelMedianEur": 1100000,
+          "modelMedianEur": 1700000,
+          "marketFactor": 0.69,
+          "comparatorCount": 45,
+          "comparatorKeys": [
+            "blackburnrovers:toddcantwell",
+            "cardiffcity:chriswillock",
+            "ceuta:kukizalazar",
+            "lincolncity:reccohackettfairchild",
+            "middlesbrough:rileymcgree"
+          ],
+          "observedCurrentQuote": false,
+          "localMarketCalibration": 1.551,
+          "localCalibrationPeers": 55,
+          "localCalibrationKeys": [
+            "exp:tm:434676",
+            "exp:tm:1001938",
+            "exp:tm:469135",
+            "exp:tm:544931",
+            "exp:tm:589006"
+          ]
+        },
+        "datedValue": {
+          "date": "2026-06-02",
+          "eur": 3000000
+        },
+        "confidence": "editorial-review-required"
+      },
+      "statusNote": "Provisional broad role and editorial estimates; owner approval and independent current registration/rights evidence still required.",
+      "currentRegistrationVerified": false,
+      "contractExpiry": null,
+      "recruit": false,
+      "originalStatus": "position-review",
+      "positionResolution": {
+        "proposedPosition": "MID",
+        "source": "https://fbref.com/en/players/c7aee75b/",
+        "note": "Midfielder; central and defensive midfield starts."
+      },
+      "additionalPerformance": null,
+      "rightsClub": null,
+      "releaseApproved": false
+    },
+    {
+      "candidateId": "mls-opta:315200473",
+      "personKey": "exp:tm:1249896",
+      "name": "Max Murray",
+      "position": "FWD",
+      "flags": [
+        "position-disagreement"
+      ],
+      "ownershipState": "registration-corroborated-rights-unverified",
+      "source": "https://www.newyorkcityfc.com/news/new-york-city-fc-announces-roster-moves-for-2027",
+      "status": "proposed-position-rating-not-applied",
+      "club": "New York City FC",
+      "birthDate": "2002-04-08",
+      "tmId": "1249896",
+      "identitySource": "https://www.mlssoccer.com/players/max-murray/",
+      "canonicalClub": "New York City FC",
+      "identityState": "exact-source-identity",
+      "priorLoan": null,
+      "positionSources": {
+        "officialRoster": "FWD",
+        "officialProfile": "FWD",
+        "espn": "DEF",
+        "historical": "DEF"
+      },
+      "positionFollowup": null,
+      "espnEvidence": {
+        "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/17606/roster?season=2026",
+        "espnId": "328865",
+        "season": 2026,
+        "appearances": 3,
+        "subIns": 1,
+        "goals": 0,
+        "assists": 0,
+        "kind": "archived-ESPN-roster-appearance-field-not-verified-regular-season-total"
+      },
+      "newPerformanceEvidence": null,
+      "extraHold": null,
+      "preliminaryOverall": 64,
+      "proposedRatings": {
+        "overall": 64,
+        "potential": 67,
+        "valuation": {
+          "eur": 325000,
+          "lowEur": 200000,
+          "highEur": 600000,
+          "confidence": "model-only-review-required",
+          "asOf": "2026-12-30",
+          "datedAnchorWeight": 0,
+          "datedValueAgeMonths": null,
+          "baselineModelMedianEur": 475000,
+          "modelMedianEur": 325000,
+          "marketFactor": 0.69,
+          "comparatorCount": 45,
+          "comparatorKeys": [
+            "castellon:iliaskostis",
+            "granada:diegohormigo",
+            "albacete:joaquindomingo",
+            "almeria:andrejpopovic",
+            "bristolcity:elijahmorrison"
+          ],
+          "observedCurrentQuote": false,
+          "localMarketCalibration": 0.673,
+          "localCalibrationPeers": 55,
+          "localCalibrationKeys": [
+            "exp:tm:1377910",
+            "exp:tm:1010899",
+            "exp:tm:1095789",
+            "exp:tm:1009730",
+            "exp:tm:740102"
+          ]
+        },
+        "datedValue": null,
+        "confidence": "editorial-review-required"
+      },
+      "statusNote": "Provisional broad role and editorial estimates; owner approval and independent current registration/rights evidence still required.",
+      "currentRegistrationVerified": false,
+      "contractExpiry": null,
+      "recruit": false,
+      "originalStatus": "position-review",
+      "positionResolution": {
+        "proposedPosition": "DEF",
+        "source": "https://www.fotmob.com/players/1755977/max-murray",
+        "note": "Centre back, consistent with FBref defender."
+      },
+      "additionalPerformance": null,
+      "rightsClub": null,
+      "releaseApproved": false
+    },
+    {
+      "candidateId": "mls-opta:315197265",
+      "personKey": "exp:tm:1238722",
+      "name": "Peter Molinari",
+      "position": "FWD",
+      "flags": [
+        "mls-unclassified-roster-slot",
+        "no-confirmed-senior-appearance",
+        "position-disagreement"
+      ],
+      "ownershipState": "registration-corroborated-rights-unverified",
+      "source": "https://www.newyorkcityfc.com/news/new-york-city-fc-announces-roster-moves-for-2027",
+      "status": "proposed-position-rating-not-applied",
+      "club": "New York City FC",
+      "birthDate": "2009-01-28",
+      "tmId": "1238722",
+      "identitySource": "https://www.mlssoccer.com/players/peter-molinari/",
+      "canonicalClub": "New York City FC",
+      "identityState": "exact-source-identity",
+      "priorLoan": null,
+      "positionSources": {
+        "officialRoster": "FWD",
+        "officialProfile": "FWD",
+        "espn": "MID",
+        "historical": "MID"
+      },
+      "positionFollowup": null,
+      "espnEvidence": null,
+      "newPerformanceEvidence": null,
+      "extraHold": null,
+      "preliminaryOverall": 64,
+      "proposedRatings": {
+        "overall": 64,
+        "potential": 73,
+        "valuation": {
+          "eur": 300000,
+          "lowEur": 150000,
+          "highEur": 800000,
+          "confidence": "model-only-review-required",
+          "asOf": "2026-12-30",
+          "datedAnchorWeight": 0,
+          "datedValueAgeMonths": null,
+          "baselineModelMedianEur": 500000,
+          "modelMedianEur": 300000,
+          "marketFactor": 0.69,
+          "comparatorCount": 45,
+          "comparatorKeys": [
+            "castellon:matiasorozco",
+            "granada:mariojimenezgambin",
+            "sportinggijon:mata",
+            "tenerife:danielfernandez",
+            "albacete:capi"
+          ],
+          "observedCurrentQuote": false,
+          "localMarketCalibration": 0.582,
+          "localCalibrationPeers": 55,
+          "localCalibrationKeys": [
+            "exp:tm:1335512",
+            "exp:tm:989968",
+            "exp:tm:1132631",
+            "exp:tm:994268",
+            "exp:tm:1356836"
+          ]
+        },
+        "datedValue": null,
+        "confidence": "editorial-review-required"
+      },
+      "statusNote": "Provisional broad role and editorial estimates; owner approval and independent current registration/rights evidence still required.",
+      "currentRegistrationVerified": false,
+      "contractExpiry": null,
+      "recruit": false,
+      "originalStatus": "position-review",
+      "positionResolution": {
+        "proposedPosition": "MID",
+        "source": "https://www.fotmob.com/players/1729724",
+        "note": "Repeated defensive midfield appearances."
+      },
+      "additionalPerformance": {
+        "competition": "MLS NEXT Pro",
+        "season": "2026",
+        "appearances": 21,
+        "minutes": 1673,
+        "source": "https://www.fotmob.com/leagues/10282/stats/season/1000000329/players/mins_played/team/1348108/new-york-city-fc-ii"
+      },
+      "rightsClub": null,
+      "releaseApproved": false
+    },
+    {
+      "candidateId": "mls-opta:223586",
+      "personKey": "exp:tm:321070",
+      "name": "Hannes Wolf",
+      "position": "MID",
+      "flags": [
+        "position-disagreement"
+      ],
+      "ownershipState": "registration-corroborated-rights-unverified",
+      "source": "https://www.newyorkcityfc.com/news/new-york-city-fc-announces-roster-moves-for-2027",
+      "status": "proposed-position-rating-not-applied",
+      "club": "New York City FC",
+      "birthDate": "1999-04-16",
+      "tmId": "321070",
+      "identitySource": "https://www.mlssoccer.com/players/hannes-wolf/",
+      "canonicalClub": "New York City FC",
+      "identityState": "exact-source-identity",
+      "priorLoan": null,
+      "positionSources": {
+        "officialRoster": "MID",
+        "officialProfile": "MID",
+        "espn": "FWD",
+        "historical": "FWD"
+      },
+      "positionFollowup": null,
+      "espnEvidence": {
+        "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/17606/roster?season=2026",
+        "espnId": "250852",
+        "season": 2026,
+        "appearances": 28,
+        "subIns": 8,
+        "goals": 6,
+        "assists": 3,
+        "kind": "archived-ESPN-roster-appearance-field-not-verified-regular-season-total"
+      },
+      "newPerformanceEvidence": null,
+      "extraHold": null,
+      "preliminaryOverall": 74,
+      "proposedRatings": {
+        "overall": 74,
+        "potential": 75,
+        "valuation": {
+          "eur": 4500000,
+          "lowEur": 1400000,
+          "highEur": 6000000,
+          "confidence": "dated-anchor-estimate",
+          "asOf": "2026-12-30",
+          "datedAnchorWeight": 0.78,
+          "datedValueAgeMonths": 6.9,
+          "baselineModelMedianEur": 2250000,
+          "modelMedianEur": 3250000,
+          "marketFactor": 0.69,
+          "comparatorCount": 45,
+          "comparatorKeys": [
+            "sheffieldunited:benbreretondiaz",
+            "queensparkrangers:rumarnburrell",
+            "wolverhamptonwanderers:rafikisaid",
+            "birminghamcity:liammillar",
+            "castellon:adamjakobsen"
+          ],
+          "observedCurrentQuote": false,
+          "localMarketCalibration": 1.487,
+          "localCalibrationPeers": 55,
+          "localCalibrationKeys": [
+            "exp:tm:846899",
+            "exp:tm:492252",
+            "exp:tm:534435",
+            "exp:tm:691786",
+            "exp:tm:972453"
+          ]
+        },
+        "datedValue": {
+          "date": "2026-06-02",
+          "eur": 5000000
+        },
+        "confidence": "editorial-review-required"
+      },
+      "statusNote": "Provisional broad role and editorial estimates; owner approval and independent current registration/rights evidence still required.",
+      "currentRegistrationVerified": false,
+      "contractExpiry": null,
+      "recruit": false,
+      "originalStatus": "position-review",
+      "positionResolution": {
+        "proposedPosition": "FWD",
+        "source": "https://www.fotmob.com/players/727165/hannes-wolf",
+        "note": "Left and right winger."
+      },
+      "additionalPerformance": null,
+      "rightsClub": null,
+      "releaseApproved": false
+    },
+    {
+      "candidateId": "mls-opta:315206157",
+      "personKey": "exp:tm:1083095",
+      "name": "Tiago",
+      "position": "MID",
+      "flags": [
+        "position-disagreement"
+      ],
+      "ownershipState": "reported-club-rights",
+      "source": "https://www.orlandocitysc.com/news/orlando-city-sc-announces-end-of-season-roster-statuses",
+      "status": "position-still-held",
+      "club": "Orlando City SC",
+      "birthDate": "2005-04-08",
+      "tmId": "1083095",
+      "identitySource": "https://www.mlssoccer.com/players/tiago/",
+      "canonicalClub": "Orlando City SC",
+      "identityState": "exact-source-identity",
+      "priorLoan": null,
+      "positionSources": {
+        "officialRoster": "MID",
+        "officialProfile": "MID",
+        "espn": "FWD",
+        "historical": "FWD"
+      },
+      "positionFollowup": null,
+      "espnEvidence": {
+        "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/12011/roster?season=2026",
+        "espnId": "387395",
+        "season": 2026,
+        "appearances": 20,
+        "subIns": 8,
+        "goals": 1,
+        "assists": 2,
+        "kind": "archived-ESPN-roster-appearance-field-not-verified-regular-season-total"
+      },
+      "newPerformanceEvidence": null,
+      "extraHold": null,
+      "preliminaryOverall": null,
+      "proposedRatings": null,
+      "statusNote": "Conflicting role or missing participation; no rating proposed.",
+      "currentRegistrationVerified": false,
+      "contractExpiry": null,
+      "recruit": false,
+      "originalStatus": "position-review",
+      "positionResolution": {
+        "proposedPosition": null,
+        "source": "https://www.fotmob.com/players/1660393/tiago",
+        "note": "Primary central midfield profile conflicts with club winger signing and FBref forward classification."
+      },
+      "additionalPerformance": null,
+      "rightsClub": null,
+      "releaseApproved": false
+    },
+    {
+      "candidateId": "mls-opta:543825",
+      "personKey": "exp:tm:395928",
+      "name": "Marco Pasalic",
+      "position": "MID",
+      "flags": [
+        "position-disagreement"
+      ],
+      "ownershipState": "registration-corroborated-rights-unverified",
+      "source": "https://www.orlandocitysc.com/news/orlando-city-sc-announces-end-of-season-roster-statuses",
+      "status": "proposed-position-rating-not-applied",
+      "club": "Orlando City SC",
+      "birthDate": "2000-09-14",
+      "tmId": "395928",
+      "identitySource": "https://www.mlssoccer.com/players/marco-pasalic/",
+      "canonicalClub": "Orlando City SC",
+      "identityState": "exact-source-identity",
+      "priorLoan": null,
+      "positionSources": {
+        "officialRoster": "MID",
+        "officialProfile": "MID",
+        "espn": "FWD",
+        "historical": "FWD"
+      },
+      "positionFollowup": {
+        "proposedPosition": "FWD",
+        "note": "Attacking role includes right wing, attacking midfielder and striker; position review stays pending.",
+        "source": "https://www.fotmob.com/players/1199714/marco-pasalic",
+        "preliminaryOverall": 75
+      },
+      "espnEvidence": {
+        "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/12011/roster?season=2026",
+        "espnId": "324270",
+        "season": 2026,
+        "appearances": 25,
+        "subIns": 10,
+        "goals": 3,
+        "assists": 1,
+        "kind": "archived-ESPN-roster-appearance-field-not-verified-regular-season-total"
+      },
+      "newPerformanceEvidence": null,
+      "extraHold": null,
+      "preliminaryOverall": 75,
+      "proposedRatings": {
+        "overall": 75,
+        "potential": 76,
+        "valuation": {
+          "eur": 5250000,
+          "lowEur": 1000000,
+          "highEur": 7750000,
+          "confidence": "dated-anchor-estimate",
+          "asOf": "2026-12-30",
+          "datedAnchorWeight": 0.78,
+          "datedValueAgeMonths": 6.9,
+          "baselineModelMedianEur": 2000000,
+          "modelMedianEur": 2750000,
+          "marketFactor": 0.69,
+          "comparatorCount": 45,
+          "comparatorKeys": [
+            "charltonathletic:oliverskipp",
+            "bristolcity:jasonknight",
+            "watford:krepindiatta",
+            "wolverhamptonwanderers:tommydoyle",
+            "realvalladolid:ryotaroito"
+          ],
+          "observedCurrentQuote": false,
+          "localMarketCalibration": 1.316,
+          "localCalibrationPeers": 55,
+          "localCalibrationKeys": [
+            "exp:tm:431475",
+            "exp:tm:719442",
+            "exp:tm:343334",
+            "exp:tm:367423",
+            "exp:tm:504189"
+          ]
+        },
+        "datedValue": {
+          "date": "2026-06-02",
+          "eur": 6500000
+        },
+        "confidence": "editorial-review-required"
+      },
+      "statusNote": "Provisional broad role and editorial estimates; owner approval and independent current registration/rights evidence still required.",
+      "currentRegistrationVerified": false,
+      "contractExpiry": null,
+      "recruit": false,
+      "originalStatus": "position-review",
+      "positionResolution": {
+        "proposedPosition": "MID",
+        "source": "https://www.fotmob.com/players/1199714/marco-pasalic",
+        "note": "Primary right midfield, FBref midfield; winger alternative."
+      },
+      "additionalPerformance": null,
+      "rightsClub": null,
+      "releaseApproved": false
+    },
+    {
+      "candidateId": "mls-opta:615400",
+      "personKey": "exp:tm:1214898",
+      "name": "Tyrese Spicer",
+      "position": "MID",
+      "flags": [
+        "position-disagreement"
+      ],
+      "ownershipState": "registration-corroborated-rights-unverified",
+      "source": "https://www.orlandocitysc.com/news/orlando-city-sc-announces-end-of-season-roster-statuses",
+      "status": "proposed-position-rating-not-applied",
+      "club": "Orlando City SC",
+      "birthDate": "2000-12-04",
+      "tmId": "1214898",
+      "identitySource": "https://www.mlssoccer.com/players/tyrese-spicer/",
+      "canonicalClub": "Orlando City SC",
+      "identityState": "exact-source-identity",
+      "priorLoan": null,
+      "positionSources": {
+        "officialRoster": "MID",
+        "officialProfile": "MID",
+        "espn": "FWD",
+        "historical": "FWD"
+      },
+      "positionFollowup": null,
+      "espnEvidence": {
+        "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/12011/roster?season=2026",
+        "espnId": "329273",
+        "season": 2026,
+        "appearances": 22,
+        "subIns": 14,
+        "goals": 6,
+        "assists": 2,
+        "kind": "archived-ESPN-roster-appearance-field-not-verified-regular-season-total"
+      },
+      "newPerformanceEvidence": null,
+      "extraHold": null,
+      "preliminaryOverall": 70,
+      "proposedRatings": {
+        "overall": 70,
+        "potential": 71,
+        "valuation": {
+          "eur": 600000,
+          "lowEur": 400000,
+          "highEur": 2250000,
+          "confidence": "price-model-conflict-review-required",
+          "asOf": "2026-12-30",
+          "datedAnchorWeight": 0.78,
+          "datedValueAgeMonths": 6.9,
+          "baselineModelMedianEur": 1000000,
+          "modelMedianEur": 1600000,
+          "marketFactor": 0.69,
+          "comparatorCount": 45,
+          "comparatorKeys": [
+            "cdsabadell:angelbaena",
+            "girona:abelruiz",
+            "laspalmas:taiseimiyashiro",
+            "almeria:alexsola",
+            "almeria:ibrahimakone"
+          ],
+          "observedCurrentQuote": false,
+          "localMarketCalibration": 1.534,
+          "localCalibrationPeers": 55,
+          "localCalibrationKeys": [
+            "exp:tm:669202",
+            "exp:tm:794116",
+            "exp:tm:1089572",
+            "exp:tm:637632",
+            "exp:tm:872184"
+          ]
+        },
+        "datedValue": {
+          "date": "2026-06-02",
+          "eur": 500000
+        },
+        "confidence": "editorial-review-required"
+      },
+      "statusNote": "Provisional broad role and editorial estimates; owner approval and independent current registration/rights evidence still required.",
+      "currentRegistrationVerified": false,
+      "contractExpiry": null,
+      "recruit": false,
+      "originalStatus": "position-review",
+      "positionResolution": {
+        "proposedPosition": "FWD",
+        "source": "https://www.fotmob.com/players/1600850/tyrese-spicer",
+        "note": "Primary left winger with left midfield alternative."
+      },
+      "additionalPerformance": null,
+      "rightsClub": null,
+      "releaseApproved": false
+    },
+    {
+      "candidateId": "mls-opta:501836",
+      "personKey": "exp:tm:659838",
+      "name": "Jimer Fory",
+      "position": "DEF",
+      "flags": [
+        "position-disagreement"
+      ],
+      "ownershipState": "registration-corroborated-rights-unverified",
+      "source": "https://www.timbers.com/news/timbers-announce-end-of-season-roster-status",
+      "status": "proposed-position-rating-not-applied",
+      "club": "Portland Timbers",
+      "birthDate": "2002-05-24",
+      "tmId": "659838",
+      "identitySource": "https://www.mlssoccer.com/players/jimer-fory/",
+      "canonicalClub": "Portland Timbers",
+      "identityState": "exact-source-identity",
+      "priorLoan": null,
+      "positionSources": {
+        "officialRoster": "DEF",
+        "officialProfile": "DEF",
+        "espn": "MID",
+        "historical": "DEF"
+      },
+      "positionFollowup": null,
+      "espnEvidence": {
+        "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/9723/roster?season=2026",
+        "espnId": "301463",
+        "season": 2026,
+        "appearances": 34,
+        "subIns": 1,
+        "goals": 0,
+        "assists": 6,
+        "kind": "archived-ESPN-roster-appearance-field-not-verified-regular-season-total"
+      },
+      "newPerformanceEvidence": null,
+      "extraHold": null,
+      "preliminaryOverall": 73,
+      "proposedRatings": {
+        "overall": 73,
+        "potential": 76,
+        "valuation": {
+          "eur": 1700000,
+          "lowEur": 475000,
+          "highEur": 2500000,
+          "confidence": "dated-anchor-estimate",
+          "asOf": "2026-12-30",
+          "datedAnchorWeight": 0.78,
+          "datedValueAgeMonths": 6.9,
+          "baselineModelMedianEur": 1200000,
+          "modelMedianEur": 1400000,
+          "marketFactor": 0.69,
+          "comparatorCount": 45,
+          "comparatorKeys": [
+            "birminghamcity:kristofferlund",
+            "southampton:nathanwood",
+            "queensparkrangers:ronnieedwards",
+            "southampton:welington",
+            "albacete:lorenzoaguado"
+          ],
+          "observedCurrentQuote": false,
+          "localMarketCalibration": 1.151,
+          "localCalibrationPeers": 55,
+          "localCalibrationKeys": [
+            "exp:tm:744586",
+            "exp:tm:1365590",
+            "exp:tm:1501088",
+            "exp:tm:592379",
+            "exp:tm:627200"
+          ]
+        },
+        "datedValue": {
+          "date": "2026-06-02",
+          "eur": 1800000
+        },
+        "confidence": "editorial-review-required"
+      },
+      "statusNote": "Provisional broad role and editorial estimates; owner approval and independent current registration/rights evidence still required.",
+      "currentRegistrationVerified": false,
+      "contractExpiry": null,
+      "recruit": false,
+      "originalStatus": "position-review",
+      "positionResolution": {
+        "proposedPosition": "DEF",
+        "source": "https://www.fotmob.com/players/1200658/jimer-fory",
+        "note": "Left back profile and match starts."
+      },
+      "additionalPerformance": null,
+      "rightsClub": null,
+      "releaseApproved": false
+    },
+    {
+      "candidateId": "mls-opta:315200121",
+      "personKey": "exp:tm:699488",
+      "name": "Dominik Marczuk",
+      "position": "MID",
+      "flags": [
+        "position-disagreement"
+      ],
+      "ownershipState": "registration-corroborated-rights-unverified",
+      "source": "https://www.rsl.com/news/real-salt-lake-announces-2027-roster-decisions?lt_utm_source=lt_admin_share_link",
+      "status": "proposed-position-rating-not-applied",
+      "club": "Real Salt Lake",
+      "birthDate": "2003-11-01",
+      "tmId": "699488",
+      "identitySource": "https://www.mlssoccer.com/players/dominik-marczuk/",
+      "canonicalClub": "Real Salt Lake",
+      "identityState": "exact-source-identity",
+      "priorLoan": null,
+      "positionSources": {
+        "officialRoster": "MID",
+        "officialProfile": "MID",
+        "espn": "FWD",
+        "historical": "FWD"
+      },
+      "positionFollowup": null,
+      "espnEvidence": {
+        "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/4771/roster?season=2026",
+        "espnId": "364658",
+        "season": 2026,
+        "appearances": 22,
+        "subIns": 10,
+        "goals": 2,
+        "assists": 1,
+        "kind": "archived-ESPN-roster-appearance-field-not-verified-regular-season-total"
+      },
+      "newPerformanceEvidence": null,
+      "extraHold": null,
+      "preliminaryOverall": 70,
+      "proposedRatings": {
+        "overall": 70,
+        "potential": 73,
+        "valuation": {
+          "eur": 1200000,
+          "lowEur": 700000,
+          "highEur": 3000000,
+          "confidence": "dated-anchor-estimate",
+          "asOf": "2026-12-30",
+          "datedAnchorWeight": 0.78,
+          "datedValueAgeMonths": 6.9,
+          "baselineModelMedianEur": 1000000,
+          "modelMedianEur": 1400000,
+          "marketFactor": 0.69,
+          "comparatorCount": 45,
+          "comparatorKeys": [
+            "eldense:guillermomacho",
+            "portsmouth:roccorobertshein",
+            "southampton:kuryumatsuki",
+            "southampton:tomfellows",
+            "almeria:guilhermeborgesguedes"
+          ],
+          "observedCurrentQuote": false,
+          "localMarketCalibration": 1.331,
+          "localCalibrationPeers": 55,
+          "localCalibrationKeys": [
+            "exp:tm:659802",
+            "exp:tm:661147",
+            "exp:tm:666929",
+            "exp:tm:795232",
+            "exp:tm:813107"
+          ]
+        },
+        "datedValue": {
+          "date": "2026-06-02",
+          "eur": 1200000
+        },
+        "confidence": "editorial-review-required"
+      },
+      "statusNote": "Provisional broad role and editorial estimates; owner approval and independent current registration/rights evidence still required.",
+      "currentRegistrationVerified": false,
+      "contractExpiry": null,
+      "recruit": false,
+      "originalStatus": "position-review",
+      "positionResolution": {
+        "proposedPosition": "MID",
+        "source": "https://www.fotmob.com/players/1206970/dominik-marczuk",
+        "note": "Primary right midfield with right wingback alternative."
+      },
+      "additionalPerformance": null,
+      "rightsClub": null,
+      "releaseApproved": false
+    },
+    {
+      "candidateId": "mls-opta:315197167",
+      "personKey": "exp:tm:1054495",
+      "name": "Omar Marquez",
+      "position": "MID",
+      "flags": [
+        "mls-unclassified-roster-slot",
+        "no-confirmed-senior-appearance",
+        "position-disagreement"
+      ],
+      "ownershipState": "registration-corroborated-rights-unverified",
+      "source": "https://www.rsl.com/news/real-salt-lake-announces-2027-roster-decisions?lt_utm_source=lt_admin_share_link",
+      "status": "proposed-position-rating-not-applied",
+      "club": "Real Salt Lake",
+      "birthDate": "2008-02-21",
+      "tmId": "1054495",
+      "identitySource": "https://www.mlssoccer.com/players/omar-marquez/",
+      "canonicalClub": "Real Salt Lake",
+      "identityState": "exact-source-identity",
+      "priorLoan": null,
+      "positionSources": {
+        "officialRoster": "MID",
+        "officialProfile": "MID",
+        "espn": "FWD",
+        "historical": "FWD"
+      },
+      "positionFollowup": null,
+      "espnEvidence": null,
+      "newPerformanceEvidence": {
+        "competition": "MLS NEXT Pro",
+        "playedFor": "Real Monarchs",
+        "season": "career",
+        "appearances": 37,
+        "minutes": null,
+        "source": "https://www.rsl.com/players/omar-marquez/",
+        "proposedOverall": null
+      },
+      "extraHold": null,
+      "preliminaryOverall": 64,
+      "proposedRatings": {
+        "overall": 64,
+        "potential": 71,
+        "valuation": {
+          "eur": 300000,
+          "lowEur": 175000,
+          "highEur": 800000,
+          "confidence": "model-only-review-required",
+          "asOf": "2026-12-30",
+          "datedAnchorWeight": 0,
+          "datedValueAgeMonths": null,
+          "baselineModelMedianEur": 500000,
+          "modelMedianEur": 300000,
+          "marketFactor": 0.69,
+          "comparatorCount": 45,
+          "comparatorKeys": [
+            "castellon:matiasorozco",
+            "granada:mariojimenezgambin",
+            "sportinggijon:mata",
+            "tenerife:danielfernandez",
+            "albacete:capi"
+          ],
+          "observedCurrentQuote": false,
+          "localMarketCalibration": 0.592,
+          "localCalibrationPeers": 55,
+          "localCalibrationKeys": [
+            "exp:tm:1335512",
+            "exp:tm:989968",
+            "exp:tm:1132631",
+            "exp:tm:994268",
+            "exp:tm:1356836"
+          ]
+        },
+        "datedValue": null,
+        "confidence": "editorial-review-required"
+      },
+      "statusNote": "Provisional broad role and editorial estimates; owner approval and independent current registration/rights evidence still required.",
+      "currentRegistrationVerified": false,
+      "contractExpiry": null,
+      "recruit": false,
+      "originalStatus": "position-review",
+      "positionResolution": {
+        "proposedPosition": "MID",
+        "source": "https://www.fotmob.com/players/1683701/omar-marquez",
+        "note": "Recent central and defensive midfield reserve starts."
+      },
+      "additionalPerformance": null,
+      "rightsClub": null,
+      "releaseApproved": false
+    },
+    {
+      "candidateId": "mls-opta:559159",
+      "personKey": "exp:tm:1054541",
+      "name": "Luca Moisa",
+      "position": "DEF",
+      "flags": [
+        "position-disagreement"
+      ],
+      "ownershipState": "registration-corroborated-rights-unverified",
+      "source": "https://www.rsl.com/news/real-salt-lake-announces-2027-roster-decisions?lt_utm_source=lt_admin_share_link",
+      "status": "proposed-position-rating-not-applied",
+      "club": "Real Salt Lake",
+      "birthDate": "2008-04-20",
+      "tmId": "1054541",
+      "identitySource": "https://www.mlssoccer.com/players/luca-moisa/",
+      "canonicalClub": "Real Salt Lake",
+      "identityState": "exact-source-identity",
+      "priorLoan": null,
+      "positionSources": {
+        "officialRoster": "DEF",
+        "officialProfile": "DEF",
+        "espn": "MID",
+        "historical": "MID"
+      },
+      "positionFollowup": null,
+      "espnEvidence": {
+        "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/4771/roster?season=2026",
+        "espnId": "380794",
+        "season": 2026,
+        "appearances": 7,
+        "subIns": 0,
+        "goals": 0,
+        "assists": 1,
+        "kind": "archived-ESPN-roster-appearance-field-not-verified-regular-season-total"
+      },
+      "newPerformanceEvidence": null,
+      "extraHold": null,
+      "preliminaryOverall": 66,
+      "proposedRatings": {
+        "overall": 66,
+        "potential": 74,
+        "valuation": {
+          "eur": 600000,
+          "lowEur": 275000,
+          "highEur": 1200000,
+          "confidence": "dated-anchor-estimate",
+          "asOf": "2026-12-30",
+          "datedAnchorWeight": 0.78,
+          "datedValueAgeMonths": 6.9,
+          "baselineModelMedianEur": 500000,
+          "modelMedianEur": 450000,
+          "marketFactor": 0.69,
+          "comparatorCount": 45,
+          "comparatorKeys": [
+            "mallorca:guillefernandez",
+            "ceuta:gabrielokoro",
+            "almeria:quimjunyent",
+            "cadiz:dilanzarate",
+            "realvalladolid:victorfernandez"
+          ],
+          "observedCurrentQuote": false,
+          "localMarketCalibration": 0.846,
+          "localCalibrationPeers": 55,
+          "localCalibrationKeys": [
+            "exp:tm:1010296",
+            "exp:tm:1042945",
+            "exp:tm:1492798",
+            "exp:tm:994266",
+            "exp:tm:1335512"
+          ]
+        },
+        "datedValue": {
+          "date": "2026-06-02",
+          "eur": 600000
+        },
+        "confidence": "editorial-review-required"
+      },
+      "statusNote": "Provisional broad role and editorial estimates; owner approval and independent current registration/rights evidence still required.",
+      "currentRegistrationVerified": false,
+      "contractExpiry": null,
+      "recruit": false,
+      "originalStatus": "position-review",
+      "positionResolution": {
+        "proposedPosition": "MID",
+        "source": "https://www.fotmob.com/players/1663013/luca-moisa",
+        "note": "Central and attacking midfield recent starts."
+      },
+      "additionalPerformance": null,
+      "rightsClub": null,
+      "releaseApproved": false
+    },
+    {
+      "candidateId": "mls-opta:425710",
+      "personKey": "exp:tm:446106",
+      "name": "Juan Manuel Sanabria",
+      "position": "DEF",
+      "flags": [
+        "position-disagreement"
+      ],
+      "ownershipState": "reported-club-rights",
+      "source": "https://www.rsl.com/news/real-salt-lake-announces-2027-roster-decisions?lt_utm_source=lt_admin_share_link",
+      "status": "proposed-position-rating-not-applied",
+      "club": "Real Salt Lake",
+      "birthDate": "2000-03-29",
+      "tmId": "446106",
+      "identitySource": "https://www.mlssoccer.com/players/juan-manuel-sanabria/",
+      "canonicalClub": "Real Salt Lake",
+      "identityState": "exact-source-identity",
+      "priorLoan": null,
+      "positionSources": {
+        "officialRoster": "DEF",
+        "officialProfile": "DEF",
+        "espn": "MID",
+        "historical": "DEF"
+      },
+      "positionFollowup": null,
+      "espnEvidence": {
+        "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/4771/roster?season=2026",
+        "espnId": "287497",
+        "season": 2026,
+        "appearances": 32,
+        "subIns": 4,
+        "goals": 2,
+        "assists": 8,
+        "kind": "archived-ESPN-roster-appearance-field-not-verified-regular-season-total"
+      },
+      "newPerformanceEvidence": null,
+      "extraHold": null,
+      "preliminaryOverall": 75,
+      "proposedRatings": {
+        "overall": 75,
+        "potential": 76,
+        "valuation": {
+          "eur": 4000000,
+          "lowEur": 1700000,
+          "highEur": 5250000,
+          "confidence": "dated-anchor-estimate",
+          "asOf": "2026-12-30",
+          "datedAnchorWeight": 0.78,
+          "datedValueAgeMonths": 6.9,
+          "baselineModelMedianEur": 3500000,
+          "modelMedianEur": 3750000,
+          "marketFactor": 0.69,
+          "comparatorCount": 45,
+          "comparatorKeys": [
+            "almeria:leonardolelo",
+            "stokecity:benjohnson",
+            "burnley:oliversonne",
+            "norwichcity:darlinyongwa",
+            "swanseacity:bencabango"
+          ],
+          "observedCurrentQuote": false,
+          "localMarketCalibration": 1.056,
+          "localCalibrationPeers": 55,
+          "localCalibrationKeys": [
+            "exp:tm:393327",
+            "exp:tm:491738",
+            "exp:tm:638416",
+            "exp:tm:682933",
+            "exp:tm:867873"
+          ]
+        },
+        "datedValue": {
+          "date": "2026-06-02",
+          "eur": 4000000
+        },
+        "confidence": "editorial-review-required"
+      },
+      "statusNote": "Provisional broad role and editorial estimates; owner approval and independent current registration/rights evidence still required.",
+      "currentRegistrationVerified": false,
+      "contractExpiry": null,
+      "recruit": false,
+      "originalStatus": "position-review",
+      "positionResolution": {
+        "proposedPosition": "DEF",
+        "source": "https://www.fotmob.com/players/1053963/juan-sanabria",
+        "note": "Primary left wingback with occasional attacking midfield."
+      },
+      "additionalPerformance": null,
+      "rightsClub": null,
+      "releaseApproved": false
+    },
+    {
+      "candidateId": "mls-opta:593691",
+      "personKey": "exp:tm:1132396",
+      "name": "Tanner Rosborough",
+      "position": "FWD",
+      "flags": [
+        "mls-unclassified-roster-slot",
+        "position-disagreement"
+      ],
+      "ownershipState": "registration-corroborated-rights-unverified",
+      "source": "https://www.newyorkredbulls.com/news/red-bull-new-york-announces-2026-end-of-year-roster-decisions",
+      "status": "proposed-position-rating-not-applied",
+      "club": "Red Bull New York",
+      "birthDate": "2008-03-21",
+      "tmId": "1132396",
+      "identitySource": "https://www.mlssoccer.com/players/tanner-rosborough/",
+      "canonicalClub": "Red Bull New York",
+      "identityState": "exact-source-identity",
+      "priorLoan": null,
+      "positionSources": {
+        "officialRoster": "FWD",
+        "officialProfile": "FWD",
+        "espn": "MID",
+        "historical": "FWD"
+      },
+      "positionFollowup": null,
+      "espnEvidence": {
+        "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/190/roster?season=2026",
+        "espnId": "381248",
+        "season": 2026,
+        "appearances": 5,
+        "subIns": 5,
+        "goals": 0,
+        "assists": 0,
+        "kind": "archived-ESPN-roster-appearance-field-not-verified-regular-season-total"
+      },
+      "newPerformanceEvidence": null,
+      "extraHold": null,
+      "preliminaryOverall": 64,
+      "proposedRatings": {
+        "overall": 64,
+        "potential": 71,
+        "valuation": {
+          "eur": 250000,
+          "lowEur": 175000,
+          "highEur": 1400000,
+          "confidence": "dated-anchor-estimate",
+          "asOf": "2026-12-30",
+          "datedAnchorWeight": 0.78,
+          "datedValueAgeMonths": 6.9,
+          "baselineModelMedianEur": 800000,
+          "modelMedianEur": 500000,
+          "marketFactor": 0.69,
+          "comparatorCount": 45,
+          "comparatorKeys": [
+            "wolverhamptonwanderers:seanneave",
+            "burnley:lluccastell",
+            "castellon:miguelon",
+            "cdsabadell:patricknuamah",
+            "eibar:elijahgift"
+          ],
+          "observedCurrentQuote": false,
+          "localMarketCalibration": 0.673,
+          "localCalibrationPeers": 55,
+          "localCalibrationKeys": [
+            "exp:tm:1315993",
+            "exp:tm:1299718",
+            "exp:tm:1516901",
+            "exp:tm:1105464",
+            "exp:tm:1124298"
+          ]
+        },
+        "datedValue": {
+          "date": "2026-06-02",
+          "eur": 200000
+        },
+        "confidence": "editorial-review-required"
+      },
+      "statusNote": "Provisional broad role and editorial estimates; owner approval and independent current registration/rights evidence still required.",
+      "currentRegistrationVerified": false,
+      "contractExpiry": null,
+      "recruit": false,
+      "originalStatus": "position-review",
+      "positionResolution": {
+        "proposedPosition": "FWD",
+        "source": "https://www.fotmob.com/players/1656933/tanner-rosborough",
+        "note": "Left winger and striker."
+      },
+      "additionalPerformance": null,
+      "rightsClub": null,
+      "releaseApproved": false
+    },
+    {
+      "candidateId": "mls-opta:315200426",
+      "personKey": "exp:tm:763798",
+      "name": "Alejandro Alvarado Jr.",
+      "position": "MID",
+      "flags": [
+        "position-disagreement"
+      ],
+      "ownershipState": "registration-corroborated-rights-unverified",
+      "source": "https://www.sandiegofc.com/news/san-diego-fc-announces-roster-decisions-to-conclude-2026-season",
+      "status": "proposed-position-rating-not-applied",
+      "club": "San Diego FC",
+      "birthDate": "2003-07-29",
+      "tmId": "763798",
+      "identitySource": "https://www.mlssoccer.com/players/alejandro-alvarado/",
+      "canonicalClub": "San Diego FC",
+      "identityState": "exact-source-identity",
+      "priorLoan": null,
+      "positionSources": {
+        "officialRoster": "MID",
+        "officialProfile": "MID",
+        "espn": "FWD",
+        "historical": "MID"
+      },
+      "positionFollowup": null,
+      "espnEvidence": {
+        "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/22529/roster?season=2026",
+        "espnId": "303619",
+        "season": 2026,
+        "appearances": 25,
+        "subIns": 15,
+        "goals": 1,
+        "assists": 1,
+        "kind": "archived-ESPN-roster-appearance-field-not-verified-regular-season-total"
+      },
+      "newPerformanceEvidence": null,
+      "extraHold": null,
+      "preliminaryOverall": 68,
+      "proposedRatings": {
+        "overall": 68,
+        "potential": 72,
+        "valuation": {
+          "eur": 300000,
+          "lowEur": 175000,
+          "highEur": 1800000,
+          "confidence": "price-model-conflict-review-required",
+          "asOf": "2026-12-30",
+          "datedAnchorWeight": 0.78,
+          "datedValueAgeMonths": 6.9,
+          "baselineModelMedianEur": 1000000,
+          "modelMedianEur": 1100000,
+          "marketFactor": 0.69,
+          "comparatorCount": 45,
+          "comparatorKeys": [
+            "boltonwanderers:lucastephenson",
+            "bristolcity:gibsonyah",
+            "charltonathletic:robertapter",
+            "eldense:carlosguirao",
+            "fcandorra:hugosolozabal"
+          ],
+          "observedCurrentQuote": false,
+          "localMarketCalibration": 1.023,
+          "localCalibrationPeers": 55,
+          "localCalibrationKeys": [
+            "exp:tm:1010912",
+            "exp:tm:1214955",
+            "exp:tm:504208",
+            "exp:tm:1214906",
+            "exp:tm:667157"
+          ]
+        },
+        "datedValue": {
+          "date": "2026-06-02",
+          "eur": 200000
+        },
+        "confidence": "editorial-review-required"
+      },
+      "statusNote": "Provisional broad role and editorial estimates; owner approval and independent current registration/rights evidence still required.",
+      "currentRegistrationVerified": false,
+      "contractExpiry": null,
+      "recruit": false,
+      "originalStatus": "position-review",
+      "positionResolution": {
+        "proposedPosition": "MID",
+        "source": "https://fbref.com/en/players/14c93be3/",
+        "note": "Midfielder in match database and club roster."
+      },
+      "additionalPerformance": null,
+      "rightsClub": null,
+      "releaseApproved": false
+    },
+    {
+      "candidateId": "mls-opta:315200428",
+      "personKey": "exp:tm:1355954",
+      "name": "Manu Duah",
+      "position": "DEF",
+      "flags": [
+        "position-disagreement"
+      ],
+      "ownershipState": "registration-corroborated-rights-unverified",
+      "source": "https://www.sandiegofc.com/news/san-diego-fc-announces-roster-decisions-to-conclude-2026-season",
+      "status": "proposed-position-rating-not-applied",
+      "club": "San Diego FC",
+      "birthDate": "2005-06-05",
+      "tmId": "1355954",
+      "identitySource": "https://www.mlssoccer.com/players/manu-duah/",
+      "canonicalClub": "San Diego FC",
+      "identityState": "exact-source-identity",
+      "priorLoan": null,
+      "positionSources": {
+        "officialRoster": "DEF",
+        "officialProfile": "DEF",
+        "espn": "MID",
+        "historical": "DEF"
+      },
+      "positionFollowup": null,
+      "espnEvidence": {
+        "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/22529/roster?season=2026",
+        "espnId": "400713",
+        "season": 2026,
+        "appearances": 33,
+        "subIns": 1,
+        "goals": 0,
+        "assists": 1,
+        "kind": "archived-ESPN-roster-appearance-field-not-verified-regular-season-total"
+      },
+      "newPerformanceEvidence": null,
+      "extraHold": null,
+      "preliminaryOverall": 74,
+      "proposedRatings": {
+        "overall": 74,
+        "potential": 80,
+        "valuation": {
+          "eur": 3750000,
+          "lowEur": 2750000,
+          "highEur": 5500000,
+          "confidence": "dated-anchor-estimate",
+          "asOf": "2026-12-30",
+          "datedAnchorWeight": 0.78,
+          "datedValueAgeMonths": 6.9,
+          "baselineModelMedianEur": 4250000,
+          "modelMedianEur": 4750000,
+          "marketFactor": 0.69,
+          "comparatorCount": 45,
+          "comparatorKeys": [
+            "burnley:maxalleyne",
+            "middlesbrough:ashleyphillips",
+            "westhamunited:oliverscarles",
+            "swanseacity:jensonseelt",
+            "watford:soumailacoulibaly"
+          ],
+          "observedCurrentQuote": false,
+          "localMarketCalibration": 1.146,
+          "localCalibrationPeers": 55,
+          "localCalibrationKeys": [
+            "exp:tm:958473",
+            "exp:tm:1005510",
+            "exp:tm:999299",
+            "exp:tm:627200",
+            "exp:tm:1365590"
+          ]
+        },
+        "datedValue": {
+          "date": "2026-06-02",
+          "eur": 3500000
+        },
+        "confidence": "editorial-review-required"
+      },
+      "statusNote": "Provisional broad role and editorial estimates; owner approval and independent current registration/rights evidence still required.",
+      "currentRegistrationVerified": false,
+      "contractExpiry": null,
+      "recruit": false,
+      "originalStatus": "position-review",
+      "positionResolution": {
+        "proposedPosition": "DEF",
+        "source": "https://www.fotmob.com/players/1729741/manu-duah",
+        "note": "Repeated centre back starts."
+      },
+      "additionalPerformance": null,
+      "rightsClub": null,
+      "releaseApproved": false
+    },
+    {
+      "candidateId": "mls-opta:315196959",
+      "personKey": "exp:tm:1214952",
+      "name": "Jamar Ricketts",
+      "position": "MID",
+      "flags": [
+        "position-disagreement"
+      ],
+      "ownershipState": "registration-corroborated-rights-unverified",
+      "source": "https://www.sjearthquakes.com/news/news-earthquakes-announce-roster-moves-ahead-of-2027-mls-sprint-season",
+      "status": "proposed-position-rating-not-applied",
+      "club": "San Jose Earthquakes",
+      "birthDate": "2001-10-24",
+      "tmId": "1214952",
+      "identitySource": "https://www.mlssoccer.com/players/jamar-ricketts/",
+      "canonicalClub": "San Jose Earthquakes",
+      "identityState": "exact-source-identity",
+      "priorLoan": null,
+      "positionSources": {
+        "officialRoster": "MID",
+        "officialProfile": "MID",
+        "espn": "DEF",
+        "historical": "DEF"
+      },
+      "positionFollowup": null,
+      "espnEvidence": {
+        "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/191/roster?season=2026",
+        "espnId": "380800",
+        "season": 2026,
+        "appearances": 35,
+        "subIns": 8,
+        "goals": 0,
+        "assists": 3,
+        "kind": "archived-ESPN-roster-appearance-field-not-verified-regular-season-total"
+      },
+      "newPerformanceEvidence": null,
+      "extraHold": null,
+      "preliminaryOverall": 71,
+      "proposedRatings": {
+        "overall": 71,
+        "potential": 73,
+        "valuation": {
+          "eur": 900000,
+          "lowEur": 500000,
+          "highEur": 2250000,
+          "confidence": "dated-anchor-estimate",
+          "asOf": "2026-12-30",
+          "datedAnchorWeight": 0.78,
+          "datedValueAgeMonths": 6.9,
+          "baselineModelMedianEur": 1000000,
+          "modelMedianEur": 1100000,
+          "marketFactor": 0.69,
+          "comparatorCount": 45,
+          "comparatorKeys": [
+            "birminghamcity:ethanlaird",
+            "cadiz:giorgigocholeishvili",
+            "realoviedo:carlosdominguez",
+            "westbromwichalbion:georgecampbell",
+            "albacete:javiermoreno"
+          ],
+          "observedCurrentQuote": false,
+          "localMarketCalibration": 1.151,
+          "localCalibrationPeers": 55,
+          "localCalibrationKeys": [
+            "exp:tm:1377781",
+            "exp:tm:691326",
+            "exp:tm:927635",
+            "exp:tm:1145045",
+            "exp:tm:403690"
+          ]
+        },
+        "datedValue": {
+          "date": "2026-06-02",
+          "eur": 800000
+        },
+        "confidence": "editorial-review-required"
+      },
+      "statusNote": "Provisional broad role and editorial estimates; owner approval and independent current registration/rights evidence still required.",
+      "currentRegistrationVerified": false,
+      "contractExpiry": null,
+      "recruit": false,
+      "originalStatus": "position-review",
+      "positionResolution": {
+        "proposedPosition": "DEF",
+        "source": "https://www.fotmob.com/players/1610331/jamar-ricketts",
+        "note": "Left back and wingback."
+      },
+      "additionalPerformance": null,
+      "rightsClub": null,
+      "releaseApproved": false
+    },
+    {
+      "candidateId": "mls-opta:617007",
+      "personKey": "exp:tm:1129770",
+      "name": "Kalani Kossa-Rienzi",
+      "position": "DEF",
+      "flags": [
+        "position-disagreement"
+      ],
+      "ownershipState": "registration-corroborated-rights-unverified",
+      "source": "https://www.soundersfc.com/news/sounders-fc-announces-roster-decisions-to-conclude-2026-season",
+      "status": "proposed-position-rating-not-applied",
+      "club": "Seattle Sounders FC",
+      "birthDate": "2002-06-27",
+      "tmId": "1129770",
+      "identitySource": "https://www.mlssoccer.com/players/kalani-kossa-rienzi/",
+      "canonicalClub": "Seattle Sounders FC",
+      "identityState": "exact-source-identity",
+      "priorLoan": null,
+      "positionSources": {
+        "officialRoster": "DEF",
+        "officialProfile": "DEF",
+        "espn": "MID",
+        "historical": "DEF"
+      },
+      "positionFollowup": null,
+      "espnEvidence": {
+        "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/9726/roster?season=2026",
+        "espnId": "319045",
+        "season": 2026,
+        "appearances": 33,
+        "subIns": 10,
+        "goals": 3,
+        "assists": 1,
+        "kind": "archived-ESPN-roster-appearance-field-not-verified-regular-season-total"
+      },
+      "newPerformanceEvidence": null,
+      "extraHold": null,
+      "preliminaryOverall": 72,
+      "proposedRatings": {
+        "overall": 72,
+        "potential": 75,
+        "valuation": {
+          "eur": 1100000,
+          "lowEur": 500000,
+          "highEur": 2250000,
+          "confidence": "dated-anchor-estimate",
+          "asOf": "2026-12-30",
+          "datedAnchorWeight": 0.78,
+          "datedValueAgeMonths": 6.9,
+          "baselineModelMedianEur": 1100000,
+          "modelMedianEur": 1300000,
+          "marketFactor": 0.69,
+          "comparatorCount": 45,
+          "comparatorKeys": [
+            "albacete:lorenzoaguado",
+            "almeria:daijirochirino",
+            "burgos:albertodadie",
+            "cdsabadell:miquelcodina",
+            "cordoba:diegobri"
+          ],
+          "observedCurrentQuote": false,
+          "localMarketCalibration": 1.214,
+          "localCalibrationPeers": 55,
+          "localCalibrationKeys": [
+            "exp:tm:1501088",
+            "exp:tm:592379",
+            "exp:tm:884070",
+            "exp:tm:724809",
+            "exp:tm:1145045"
+          ]
+        },
+        "datedValue": {
+          "date": "2026-06-02",
+          "eur": 1000000
+        },
+        "confidence": "editorial-review-required"
+      },
+      "statusNote": "Provisional broad role and editorial estimates; owner approval and independent current registration/rights evidence still required.",
+      "currentRegistrationVerified": false,
+      "contractExpiry": null,
+      "recruit": false,
+      "originalStatus": "position-review",
+      "positionResolution": {
+        "proposedPosition": "DEF",
+        "source": "https://fbref.com/en/players/a7f6b9c4/matchlogs/2026/c22/summary/Kalani-Rienzi-Match-Logs",
+        "note": "Numerous right back starts; alternate surname presentation corroborated by date of birth."
+      },
+      "additionalPerformance": null,
+      "rightsClub": null,
+      "releaseApproved": false
+    },
+    {
+      "candidateId": "mls-opta:542543",
+      "personKey": "exp:tm:1123280",
+      "name": "Sebastian Gomez",
+      "position": "FWD",
+      "flags": [
+        "mls-unclassified-roster-slot",
+        "position-disagreement"
+      ],
+      "ownershipState": "registration-corroborated-rights-unverified",
+      "source": "https://www.soundersfc.com/news/sounders-fc-announces-roster-decisions-to-conclude-2026-season",
+      "status": "proposed-position-rating-not-applied",
+      "club": "Seattle Sounders FC",
+      "birthDate": "2006-05-21",
+      "tmId": "1123280",
+      "identitySource": "https://www.mlssoccer.com/players/sebastian-gomez/",
+      "canonicalClub": "Seattle Sounders FC",
+      "identityState": "exact-source-identity",
+      "priorLoan": null,
+      "positionSources": {
+        "officialRoster": "FWD",
+        "officialProfile": "FWD",
+        "espn": "MID",
+        "historical": "MID"
+      },
+      "positionFollowup": null,
+      "espnEvidence": {
+        "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/9726/roster?season=2026",
+        "espnId": "399948",
+        "season": 2026,
+        "appearances": 22,
+        "subIns": 13,
+        "goals": 4,
+        "assists": 3,
+        "kind": "archived-ESPN-roster-appearance-field-not-verified-regular-season-total"
+      },
+      "newPerformanceEvidence": null,
+      "extraHold": null,
+      "preliminaryOverall": 69,
+      "proposedRatings": {
+        "overall": 69,
+        "potential": 75,
+        "valuation": {
+          "eur": 150000,
+          "lowEur": 60000,
+          "highEur": 2750000,
+          "confidence": "price-model-conflict-review-required",
+          "asOf": "2026-12-30",
+          "datedAnchorWeight": 0.78,
+          "datedValueAgeMonths": 6.9,
+          "baselineModelMedianEur": 1000000,
+          "modelMedianEur": 1200000,
+          "marketFactor": 0.69,
+          "comparatorCount": 45,
+          "comparatorKeys": [
+            "lincolncity:yunuskonak",
+            "sheffieldunited:romelledonovan",
+            "norwichcity:jacobwright",
+            "castellon:antoniogala",
+            "girona:unaihernandez"
+          ],
+          "observedCurrentQuote": false,
+          "localMarketCalibration": 1.196,
+          "localCalibrationPeers": 55,
+          "localCalibrationKeys": [
+            "exp:tm:1067259",
+            "exp:tm:944536",
+            "exp:tm:1010300",
+            "exp:tm:886747",
+            "exp:tm:1054467"
+          ]
+        },
+        "datedValue": {
+          "date": "2026-06-02",
+          "eur": 75000
+        },
+        "confidence": "editorial-review-required"
+      },
+      "statusNote": "Provisional broad role and editorial estimates; owner approval and independent current registration/rights evidence still required.",
+      "currentRegistrationVerified": false,
+      "contractExpiry": null,
+      "recruit": false,
+      "originalStatus": "position-review",
+      "positionResolution": {
+        "proposedPosition": "MID",
+        "source": "https://fbref.com/en/players/fb5ae5a2/Sebastian-Gomez",
+        "note": "Attacking midfield starts; Opta midfielder."
+      },
+      "additionalPerformance": null,
+      "rightsClub": null,
+      "releaseApproved": false
+    },
+    {
+      "candidateId": "mls-opta:250711",
+      "personKey": "exp:tm:503092",
+      "name": "Paul Rothrock",
+      "position": "MID",
+      "flags": [
+        "position-disagreement"
+      ],
+      "ownershipState": "registration-corroborated-rights-unverified",
+      "source": "https://www.soundersfc.com/news/sounders-fc-announces-roster-decisions-to-conclude-2026-season",
+      "status": "proposed-position-rating-not-applied",
+      "club": "Seattle Sounders FC",
+      "birthDate": "1999-01-09",
+      "tmId": "503092",
+      "identitySource": "https://www.mlssoccer.com/players/paul-rothrock/",
+      "canonicalClub": "Seattle Sounders FC",
+      "identityState": "exact-source-identity",
+      "priorLoan": null,
+      "positionSources": {
+        "officialRoster": "MID",
+        "officialProfile": "MID",
+        "espn": "FWD",
+        "historical": "FWD"
+      },
+      "positionFollowup": null,
+      "espnEvidence": {
+        "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/9726/roster?season=2026",
+        "espnId": "254382",
+        "season": 2026,
+        "appearances": 24,
+        "subIns": 5,
+        "goals": 5,
+        "assists": 1,
+        "kind": "archived-ESPN-roster-appearance-field-not-verified-regular-season-total"
+      },
+      "newPerformanceEvidence": null,
+      "extraHold": null,
+      "preliminaryOverall": 73,
+      "proposedRatings": {
+        "overall": 73,
+        "potential": 74,
+        "valuation": {
+          "eur": 2500000,
+          "lowEur": 800000,
+          "highEur": 3500000,
+          "confidence": "dated-anchor-estimate",
+          "asOf": "2026-12-30",
+          "datedAnchorWeight": 0.78,
+          "datedValueAgeMonths": 6.9,
+          "baselineModelMedianEur": 1200000,
+          "modelMedianEur": 2000000,
+          "marketFactor": 0.69,
+          "comparatorCount": 45,
+          "comparatorKeys": [
+            "birminghamcity:liammillar",
+            "castellon:adamjakobsen",
+            "cdsabadell:joelpriego",
+            "lincolncity:benhouse",
+            "sheffieldunited:tahithchong"
+          ],
+          "observedCurrentQuote": false,
+          "localMarketCalibration": 1.65,
+          "localCalibrationPeers": 55,
+          "localCalibrationKeys": [
+            "exp:tm:533565",
+            "exp:tm:371267",
+            "exp:tm:627141",
+            "exp:tm:336382",
+            "exp:tm:568696"
+          ]
+        },
+        "datedValue": {
+          "date": "2026-06-02",
+          "eur": 2800000
+        },
+        "confidence": "editorial-review-required"
+      },
+      "statusNote": "Provisional broad role and editorial estimates; owner approval and independent current registration/rights evidence still required.",
+      "currentRegistrationVerified": false,
+      "contractExpiry": null,
+      "recruit": false,
+      "originalStatus": "position-review",
+      "positionResolution": {
+        "proposedPosition": "FWD",
+        "source": "https://www.fotmob.com/players/861186/paul-rothrock",
+        "note": "Repeated left winger starts."
+      },
+      "additionalPerformance": null,
+      "rightsClub": null,
+      "releaseApproved": false
+    },
+    {
+      "candidateId": "mls-opta:474163",
+      "personKey": "exp:tm:636081",
+      "name": "Hassani Dotson",
+      "position": "DEF",
+      "flags": [
+        "position-disagreement"
+      ],
+      "ownershipState": "registration-corroborated-rights-unverified",
+      "source": "https://www.soundersfc.com/news/sounders-fc-announces-roster-decisions-to-conclude-2026-season",
+      "status": "position-still-held",
+      "club": "Seattle Sounders FC",
+      "birthDate": "1997-08-06",
+      "tmId": "636081",
+      "identitySource": "https://www.mlssoccer.com/players/hassani-dotson/",
+      "canonicalClub": "Seattle Sounders FC",
+      "identityState": "exact-source-identity",
+      "priorLoan": null,
+      "positionSources": {
+        "officialRoster": "DEF",
+        "officialProfile": "DEF",
+        "espn": "MID",
+        "historical": "MID"
+      },
+      "positionFollowup": null,
+      "espnEvidence": {
+        "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/9726/roster?season=2026",
+        "espnId": "245570",
+        "season": 2026,
+        "appearances": 27,
+        "subIns": 8,
+        "goals": 3,
+        "assists": 2,
+        "kind": "archived-ESPN-roster-appearance-field-not-verified-regular-season-total"
+      },
+      "newPerformanceEvidence": null,
+      "extraHold": null,
+      "preliminaryOverall": null,
+      "proposedRatings": null,
+      "statusNote": "Conflicting role or missing participation; no rating proposed.",
+      "currentRegistrationVerified": false,
+      "contractExpiry": null,
+      "recruit": false,
+      "originalStatus": "position-review",
+      "positionResolution": {
+        "proposedPosition": null,
+        "source": "https://www.soundersfc.com/players/hassani-dotson/match-log/",
+        "note": "Club defender versus archived midfielder; no tactical match roles in club log."
+      },
+      "additionalPerformance": null,
+      "rightsClub": null,
+      "releaseApproved": false
+    },
+    {
+      "candidateId": "mls-opta:166921",
+      "personKey": "exp:tm:189876",
+      "name": "Paul Arriola",
+      "position": "MID",
+      "flags": [
+        "position-disagreement"
+      ],
+      "ownershipState": "registration-corroborated-rights-unverified",
+      "source": "https://www.soundersfc.com/news/sounders-fc-announces-roster-decisions-to-conclude-2026-season",
+      "status": "proposed-position-rating-not-applied",
+      "club": "Seattle Sounders FC",
+      "birthDate": "1995-02-05",
+      "tmId": "189876",
+      "identitySource": "https://www.mlssoccer.com/players/paul-arriola/",
+      "canonicalClub": "Seattle Sounders FC",
+      "identityState": "exact-source-identity",
+      "priorLoan": null,
+      "positionSources": {
+        "officialRoster": "MID",
+        "officialProfile": "MID",
+        "espn": "FWD",
+        "historical": "FWD"
+      },
+      "positionFollowup": null,
+      "espnEvidence": {
+        "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/9726/roster?season=2026",
+        "espnId": "159491",
+        "season": 2026,
+        "appearances": 26,
+        "subIns": 18,
+        "goals": 3,
+        "assists": 3,
+        "kind": "archived-ESPN-roster-appearance-field-not-verified-regular-season-total"
+      },
+      "newPerformanceEvidence": null,
+      "extraHold": null,
+      "preliminaryOverall": 70,
+      "proposedRatings": {
+        "overall": 70,
+        "potential": 70,
+        "valuation": {
+          "eur": 1900000,
+          "lowEur": 1000000,
+          "highEur": 2750000,
+          "confidence": "dated-anchor-estimate",
+          "asOf": "2026-12-30",
+          "datedAnchorWeight": 0.78,
+          "datedValueAgeMonths": 6.9,
+          "baselineModelMedianEur": 1000000,
+          "modelMedianEur": 1600000,
+          "marketFactor": 0.69,
+          "comparatorCount": 45,
+          "comparatorKeys": [
+            "millwall:lyndondykes",
+            "albacete:munirelhaddadi",
+            "cardiffcity:callumrobinson",
+            "eldense:waldorubio",
+            "laspalmas:sandro"
+          ],
+          "observedCurrentQuote": false,
+          "localMarketCalibration": 1.534,
+          "localCalibrationPeers": 55,
+          "localCalibrationKeys": [
+            "exp:tm:325603",
+            "exp:tm:562494",
+            "exp:tm:489463",
+            "exp:tm:460529",
+            "exp:tm:207015"
+          ]
+        },
+        "datedValue": {
+          "date": "2026-06-02",
+          "eur": 2000000
+        },
+        "confidence": "editorial-review-required"
+      },
+      "statusNote": "Provisional broad role and editorial estimates; owner approval and independent current registration/rights evidence still required.",
+      "currentRegistrationVerified": false,
+      "contractExpiry": null,
+      "recruit": false,
+      "originalStatus": "position-review",
+      "positionResolution": {
+        "proposedPosition": "FWD",
+        "source": "https://www.fotmob.com/players/462244/paul-arriola",
+        "note": "Left and right winger."
+      },
+      "additionalPerformance": null,
+      "rightsClub": null,
+      "releaseApproved": false
+    },
+    {
+      "candidateId": "mls-opta:502061",
+      "personKey": "exp:tm:1130945",
+      "name": "Jacob Bartlett",
+      "position": "MID",
+      "flags": [
+        "position-disagreement"
+      ],
+      "ownershipState": "registration-corroborated-rights-unverified",
+      "source": "https://www.sportingkc.com/news/sporting-kc-announces-roster-decisions-ahead-of-2027",
+      "status": "proposed-position-rating-not-applied",
+      "club": "Sporting Kansas City",
+      "birthDate": "2005-10-07",
+      "tmId": "1130945",
+      "identitySource": "https://www.mlssoccer.com/players/jacob-bartlett/",
+      "canonicalClub": "Sporting Kansas City",
+      "identityState": "exact-source-identity",
+      "priorLoan": null,
+      "positionSources": {
+        "officialRoster": "MID",
+        "officialProfile": "MID",
+        "espn": "DEF",
+        "historical": "MID"
+      },
+      "positionFollowup": null,
+      "espnEvidence": {
+        "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/186/roster?season=2026",
+        "espnId": "395357",
+        "season": 2026,
+        "appearances": 28,
+        "subIns": 15,
+        "goals": 2,
+        "assists": 0,
+        "kind": "archived-ESPN-roster-appearance-field-not-verified-regular-season-total"
+      },
+      "newPerformanceEvidence": null,
+      "extraHold": null,
+      "preliminaryOverall": 70,
+      "proposedRatings": {
+        "overall": 70,
+        "potential": 75,
+        "valuation": {
+          "eur": 1000000,
+          "lowEur": 600000,
+          "highEur": 3000000,
+          "confidence": "dated-anchor-estimate",
+          "asOf": "2026-12-30",
+          "datedAnchorWeight": 0.78,
+          "datedValueAgeMonths": 6.9,
+          "baselineModelMedianEur": 1000000,
+          "modelMedianEur": 1200000,
+          "marketFactor": 0.69,
+          "comparatorCount": 45,
+          "comparatorKeys": [
+            "blackburnrovers:kristimontgomery",
+            "cadiz:ibonsanchez",
+            "cordoba:edergarcia",
+            "eibar:aleixgarrido",
+            "girona:izangonzalez"
+          ],
+          "observedCurrentQuote": false,
+          "localMarketCalibration": 1.233,
+          "localCalibrationPeers": 55,
+          "localCalibrationKeys": [
+            "exp:tm:795232",
+            "exp:tm:886747",
+            "exp:tm:944536",
+            "exp:tm:659802",
+            "exp:tm:661147"
+          ]
+        },
+        "datedValue": {
+          "date": "2026-06-02",
+          "eur": 1000000
+        },
+        "confidence": "editorial-review-required"
+      },
+      "statusNote": "Provisional broad role and editorial estimates; owner approval and independent current registration/rights evidence still required.",
+      "currentRegistrationVerified": false,
+      "contractExpiry": null,
+      "recruit": false,
+      "originalStatus": "position-review",
+      "positionResolution": {
+        "proposedPosition": "MID",
+        "source": "https://www.fotmob.com/players/1710542/jacob-bartlett",
+        "note": "Central and defensive midfield."
+      },
+      "additionalPerformance": null,
+      "rightsClub": null,
+      "releaseApproved": false
+    },
+    {
+      "candidateId": "mls-opta:477554",
+      "personKey": "exp:tm:531835",
+      "name": "Zorhan Bassong",
+      "position": "MID",
+      "flags": [
+        "position-disagreement"
+      ],
+      "ownershipState": "registration-corroborated-rights-unverified",
+      "source": "https://www.sportingkc.com/news/sporting-kc-announces-roster-decisions-ahead-of-2027",
+      "status": "proposed-position-rating-not-applied",
+      "club": "Sporting Kansas City",
+      "birthDate": "1999-05-07",
+      "tmId": "531835",
+      "identitySource": "https://www.mlssoccer.com/players/zorhan-bassong/",
+      "canonicalClub": "Sporting Kansas City",
+      "identityState": "exact-source-identity",
+      "priorLoan": null,
+      "positionSources": {
+        "officialRoster": "MID",
+        "officialProfile": "MID",
+        "espn": "DEF",
+        "historical": "MID"
+      },
+      "positionFollowup": null,
+      "espnEvidence": {
+        "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/186/roster?season=2026",
+        "espnId": "286194",
+        "season": 2026,
+        "appearances": 19,
+        "subIns": 5,
+        "goals": 0,
+        "assists": 1,
+        "kind": "archived-ESPN-roster-appearance-field-not-verified-regular-season-total"
+      },
+      "newPerformanceEvidence": null,
+      "extraHold": null,
+      "preliminaryOverall": 69,
+      "proposedRatings": {
+        "overall": 69,
+        "potential": 70,
+        "valuation": {
+          "eur": 1000000,
+          "lowEur": 700000,
+          "highEur": 2000000,
+          "confidence": "dated-anchor-estimate",
+          "asOf": "2026-12-30",
+          "datedAnchorWeight": 0.78,
+          "datedValueAgeMonths": 6.9,
+          "baselineModelMedianEur": 900000,
+          "modelMedianEur": 1200000,
+          "marketFactor": 0.69,
+          "comparatorCount": 45,
+          "comparatorKeys": [
+            "sportinggijon:hugoguillamon",
+            "birminghamcity:taylorgardnerhickman",
+            "bristolcity:yuhirakawa",
+            "ceuta:cedricteguia",
+            "ceuta:edgarsevikyan"
+          ],
+          "observedCurrentQuote": false,
+          "localMarketCalibration": 1.347,
+          "localCalibrationPeers": 55,
+          "localCalibrationKeys": [
+            "exp:tm:638798",
+            "exp:tm:670168",
+            "exp:tm:448470",
+            "exp:tm:481116",
+            "exp:tm:567249"
+          ]
+        },
+        "datedValue": {
+          "date": "2026-06-02",
+          "eur": 1000000
+        },
+        "confidence": "editorial-review-required"
+      },
+      "statusNote": "Provisional broad role and editorial estimates; owner approval and independent current registration/rights evidence still required.",
+      "currentRegistrationVerified": false,
+      "contractExpiry": null,
+      "recruit": false,
+      "originalStatus": "position-review",
+      "positionResolution": {
+        "proposedPosition": "MID",
+        "source": "https://gioscore.com/football/player/zorhan-bassong/784790",
+        "note": "Recent central midfield roles; club also describes left back."
+      },
+      "additionalPerformance": null,
+      "rightsClub": null,
+      "releaseApproved": false
+    },
+    {
+      "candidateId": "mls-opta:315209643",
+      "personKey": "exp:tm:345577",
+      "name": "Carlo Holse",
+      "position": "MID",
+      "flags": [
+        "position-disagreement"
+      ],
+      "ownershipState": "reported-club-rights",
+      "source": "https://www.stlcitysc.com/news/st-louis-city-sc-announces-roster-decisions-ahead-of-2027-mls-sprint-season",
+      "status": "proposed-position-rating-not-applied",
+      "club": "St. Louis CITY SC",
+      "birthDate": "1999-06-02",
+      "tmId": "345577",
+      "identitySource": "https://www.mlssoccer.com/players/carlo-holse/",
+      "canonicalClub": "St. Louis CITY SC",
+      "identityState": "exact-source-identity",
+      "priorLoan": null,
+      "positionSources": {
+        "officialRoster": "MID",
+        "officialProfile": "MID",
+        "espn": "FWD",
+        "historical": "MID"
+      },
+      "positionFollowup": null,
+      "espnEvidence": {
+        "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/21812/roster?season=2026",
+        "espnId": "255313",
+        "season": 2026,
+        "appearances": 13,
+        "subIns": 5,
+        "goals": 6,
+        "assists": 2,
+        "kind": "archived-ESPN-roster-appearance-field-not-verified-regular-season-total"
+      },
+      "newPerformanceEvidence": null,
+      "extraHold": null,
+      "preliminaryOverall": 76,
+      "proposedRatings": {
+        "overall": 76,
+        "potential": 77,
+        "valuation": {
+          "eur": 7000000,
+          "lowEur": 2750000,
+          "highEur": 9250000,
+          "confidence": "dated-anchor-estimate",
+          "asOf": "2026-12-30",
+          "datedAnchorWeight": 0.78,
+          "datedValueAgeMonths": 7.3,
+          "baselineModelMedianEur": 4750000,
+          "modelMedianEur": 6500000,
+          "marketFactor": 0.69,
+          "comparatorCount": 45,
+          "comparatorKeys": [
+            "southampton:leoscienza",
+            "southampton:flynndownes",
+            "watford:krepindiatta",
+            "almeria:sergioarribas",
+            "middlesbrough:aidanmorris"
+          ],
+          "observedCurrentQuote": false,
+          "localMarketCalibration": 1.37,
+          "localCalibrationPeers": 55,
+          "localCalibrationKeys": [
+            "exp:tm:331511",
+            "exp:tm:440988",
+            "exp:tm:563033",
+            "exp:tm:407663",
+            "exp:tm:309110"
+          ]
+        },
+        "datedValue": {
+          "date": "2026-05-21",
+          "eur": 7000000
+        },
+        "confidence": "editorial-review-required"
+      },
+      "statusNote": "Provisional broad role and editorial estimates; owner approval and independent current registration/rights evidence still required.",
+      "currentRegistrationVerified": false,
+      "contractExpiry": null,
+      "recruit": false,
+      "originalStatus": "position-review",
+      "positionResolution": {
+        "proposedPosition": "MID",
+        "source": "https://www.fotmob.com/players/862716/carlo-holse",
+        "note": "Attacking midfield."
+      },
+      "additionalPerformance": null,
+      "rightsClub": null,
+      "releaseApproved": false
+    },
+    {
+      "candidateId": "mls-opta:562388",
+      "personKey": "exp:espn:337005",
+      "name": "Palmer Ault",
+      "position": "MID",
+      "flags": [
+        "position-disagreement"
+      ],
+      "ownershipState": "registration-corroborated-rights-unverified",
+      "source": "https://www.stlcitysc.com/news/st-louis-city-sc-announces-roster-decisions-ahead-of-2027-mls-sprint-season",
+      "status": "proposed-position-rating-not-applied",
+      "club": "St. Louis CITY SC",
+      "birthDate": "2004-04-19",
+      "tmId": null,
+      "identitySource": "https://www.mlssoccer.com/players/palmer-ault/",
+      "canonicalClub": "St. Louis CITY SC",
+      "identityState": "exact-source-identity",
+      "priorLoan": null,
+      "positionSources": {
+        "officialRoster": "MID",
+        "officialProfile": "MID",
+        "espn": "FWD",
+        "historical": null
+      },
+      "positionFollowup": null,
+      "espnEvidence": {
+        "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/21812/roster?season=2026",
+        "espnId": "337005",
+        "season": 2026,
+        "appearances": 7,
+        "subIns": 7,
+        "goals": 0,
+        "assists": 0,
+        "kind": "archived-ESPN-roster-appearance-field-not-verified-regular-season-total"
+      },
+      "newPerformanceEvidence": null,
+      "extraHold": null,
+      "preliminaryOverall": 64,
+      "proposedRatings": {
+        "overall": 64,
+        "potential": 68,
+        "valuation": {
+          "eur": 375000,
+          "lowEur": 250000,
+          "highEur": 1700000,
+          "confidence": "model-only-review-required",
+          "asOf": "2026-12-30",
+          "datedAnchorWeight": 0,
+          "datedValueAgeMonths": null,
+          "baselineModelMedianEur": 600000,
+          "modelMedianEur": 375000,
+          "marketFactor": 0.69,
+          "comparatorCount": 45,
+          "comparatorKeys": [
+            "eldense:paucabanes",
+            "realsociedadii:arkaitzmariezkurrena",
+            "tenerife:grantleonranos",
+            "burnley:lluccastell",
+            "castellon:miguelon"
+          ],
+          "observedCurrentQuote": false,
+          "localMarketCalibration": 0.673,
+          "localCalibrationPeers": 55,
+          "localCalibrationKeys": [
+            "exp:tm:1492796",
+            "exp:tm:893664",
+            "exp:tm:967000",
+            "exp:tm:1109953",
+            "exp:tm:1105464"
+          ]
+        },
+        "datedValue": null,
+        "confidence": "editorial-review-required"
+      },
+      "statusNote": "Provisional broad role and editorial estimates; owner approval and independent current registration/rights evidence still required.",
+      "currentRegistrationVerified": false,
+      "contractExpiry": null,
+      "recruit": false,
+      "originalStatus": "position-review",
+      "positionResolution": {
+        "proposedPosition": "FWD",
+        "source": "https://www.fotmob.com/players/1343445/palmer-ault",
+        "note": "Primary striker with attacking midfield and wing alternatives."
+      },
+      "additionalPerformance": null,
+      "rightsClub": null,
+      "releaseApproved": false
+    },
+    {
+      "candidateId": "mls-opta:554855",
+      "personKey": "exp:tm:1039275",
+      "name": "Mykhi Joyner",
+      "position": "FWD",
+      "flags": [
+        "position-disagreement"
+      ],
+      "ownershipState": "registration-corroborated-rights-unverified",
+      "source": "https://www.stlcitysc.com/news/st-louis-city-sc-announces-roster-decisions-ahead-of-2027-mls-sprint-season",
+      "status": "proposed-position-rating-not-applied",
+      "club": "St. Louis CITY SC",
+      "birthDate": "2006-08-30",
+      "tmId": "1039275",
+      "identitySource": "https://www.mlssoccer.com/players/mykhi-joyner/",
+      "canonicalClub": "St. Louis CITY SC",
+      "identityState": "exact-source-identity",
+      "priorLoan": null,
+      "positionSources": {
+        "officialRoster": "FWD",
+        "officialProfile": "FWD",
+        "espn": "MID",
+        "historical": "MID"
+      },
+      "positionFollowup": null,
+      "espnEvidence": {
+        "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/21812/roster?season=2026",
+        "espnId": "346651",
+        "season": 2026,
+        "appearances": 7,
+        "subIns": 5,
+        "goals": 0,
+        "assists": 0,
+        "kind": "archived-ESPN-roster-appearance-field-not-verified-regular-season-total"
+      },
+      "newPerformanceEvidence": null,
+      "extraHold": null,
+      "preliminaryOverall": 65,
+      "proposedRatings": {
+        "overall": 65,
+        "potential": 71,
+        "valuation": {
+          "eur": 250000,
+          "lowEur": 175000,
+          "highEur": 1500000,
+          "confidence": "price-model-conflict-review-required",
+          "asOf": "2026-12-30",
+          "datedAnchorWeight": 0.78,
+          "datedValueAgeMonths": 6.9,
+          "baselineModelMedianEur": 800000,
+          "modelMedianEur": 600000,
+          "marketFactor": 0.69,
+          "comparatorCount": 45,
+          "comparatorKeys": [
+            "cadiz:gonzalopetit",
+            "charltonathletic:micahmbick",
+            "leganes:suleimanelhaddadimohamed",
+            "millwall:zaklovelace",
+            "realvalladolid:robinvanduiven"
+          ],
+          "observedCurrentQuote": false,
+          "localMarketCalibration": 0.811,
+          "localCalibrationPeers": 55,
+          "localCalibrationKeys": [
+            "exp:tm:1124298",
+            "exp:tm:893664",
+            "exp:tm:967000",
+            "exp:tm:1492796",
+            "exp:tm:1516901"
+          ]
+        },
+        "datedValue": {
+          "date": "2026-06-02",
+          "eur": 200000
+        },
+        "confidence": "editorial-review-required"
+      },
+      "statusNote": "Provisional broad role and editorial estimates; owner approval and independent current registration/rights evidence still required.",
+      "currentRegistrationVerified": false,
+      "contractExpiry": null,
+      "recruit": false,
+      "originalStatus": "position-review",
+      "positionResolution": {
+        "proposedPosition": "FWD",
+        "source": "https://www.fotmob.com/players/1455596/mykhi-joyner",
+        "note": "Primary right winger; wingback and left midfield alternatives."
+      },
+      "additionalPerformance": null,
+      "rightsClub": null,
+      "releaseApproved": false
+    },
+    {
+      "candidateId": "mls-opta:519809",
+      "personKey": "exp:tm:671799",
+      "name": "Rui Modesto",
+      "position": "DEF",
+      "flags": [
+        "position-disagreement"
+      ],
+      "ownershipState": "reported-club-rights",
+      "source": "https://www.whitecapsfc.com/news/vwfc-roster-update-2027",
+      "status": "proposed-position-rating-not-applied",
+      "club": "Vancouver Whitecaps",
+      "birthDate": "1999-10-07",
+      "tmId": "671799",
+      "identitySource": "https://www.mlssoccer.com/players/rui-modesto/",
+      "canonicalClub": "Vancouver Whitecaps",
+      "identityState": "exact-source-identity",
+      "priorLoan": null,
+      "positionSources": {
+        "officialRoster": "DEF",
+        "officialProfile": "DEF",
+        "espn": "MID",
+        "historical": "FWD"
+      },
+      "positionFollowup": null,
+      "espnEvidence": {
+        "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/9727/roster?season=2026",
+        "espnId": "322100",
+        "season": 2026,
+        "appearances": 4,
+        "subIns": 1,
+        "goals": 0,
+        "assists": 0,
+        "kind": "archived-ESPN-roster-appearance-field-not-verified-regular-season-total"
+      },
+      "newPerformanceEvidence": null,
+      "extraHold": null,
+      "preliminaryOverall": 71,
+      "proposedRatings": {
+        "overall": 71,
+        "potential": 72,
+        "valuation": {
+          "eur": 1500000,
+          "lowEur": 600000,
+          "highEur": 2250000,
+          "confidence": "dated-anchor-estimate",
+          "asOf": "2026-12-30",
+          "datedAnchorWeight": 0.55,
+          "datedValueAgeMonths": 12.2,
+          "baselineModelMedianEur": 1000000,
+          "modelMedianEur": 1200000,
+          "marketFactor": 0.69,
+          "comparatorCount": 45,
+          "comparatorKeys": [
+            "eibar:sergiocubero",
+            "laspalmas:enriqueclemente",
+            "sheffieldunited:jamieshackleton",
+            "albacete:javiermoreno",
+            "albacete:pepesanchez"
+          ],
+          "observedCurrentQuote": false,
+          "localMarketCalibration": 1.22,
+          "localCalibrationPeers": 55,
+          "localCalibrationKeys": [
+            "exp:tm:403690",
+            "exp:tm:621369",
+            "exp:tm:739438",
+            "exp:tm:339340",
+            "exp:tm:405187"
+          ]
+        },
+        "datedValue": {
+          "date": "2025-12-23",
+          "eur": 1800000
+        },
+        "confidence": "editorial-review-required"
+      },
+      "statusNote": "Provisional broad role and editorial estimates; owner approval and independent current registration/rights evidence still required.",
+      "currentRegistrationVerified": false,
+      "contractExpiry": null,
+      "recruit": false,
+      "originalStatus": "position-review",
+      "positionResolution": {
+        "proposedPosition": "DEF",
+        "source": "https://www.fotmob.com/players/1188665/rui-modesto",
+        "note": "Right back, centre back and right wingback; club announces permanent transfer."
+      },
+      "additionalPerformance": null,
+      "rightsClub": null,
+      "releaseApproved": false
+    }
+  ]
+}

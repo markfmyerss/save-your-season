@@ -1,0 +1,405 @@
+{
+  "reviewedOn": "2026-12-31",
+  "scope": "Manual role reconciliation and editorial overall proposals; not verified 2027 registration.",
+  "rows": [
+    {
+      "name": "Luke Brennan",
+      "position": "FWD",
+      "overall": 66,
+      "source": "https://www.fotmob.com/players/1305664/luke-brennan",
+      "note": "Right winger; recent MLS starts on right."
+    },
+    {
+      "name": "Miguel Almirón",
+      "position": "FWD",
+      "overall": 78,
+      "source": "https://www.fotmob.com/players/442277/miguel-almiron",
+      "note": "Repeated left and right wing starts; club season production supports senior rating."
+    },
+    {
+      "name": "Noah Streit",
+      "position": "MID",
+      "overall": 68,
+      "source": "https://fbref.com/en/players/70ece0eb/Noah-Streit",
+      "note": "Recent attacking midfield starts; Opta identifies midfielder."
+    },
+    {
+      "name": "Josh-Duc Nteziryayo",
+      "position": null,
+      "overall": null,
+      "source": "https://www.fotmob.com/players/1904302/josh-duc-nteziryayo",
+      "note": "Generic midfield label conflicts with club defender; competitive professional evidence still lacking."
+    },
+    {
+      "name": "Olger Escobar",
+      "position": "MID",
+      "overall": 65,
+      "source": "https://www.fotmob.com/players/1650206/olger-escobar",
+      "note": "Attacking midfield with central and right wing alternatives."
+    },
+    {
+      "name": "Dante Sealy",
+      "position": "FWD",
+      "overall": 68,
+      "source": "https://www.fotmob.com/players/1026050/dante-sealy",
+      "note": "Recent right and left wing starts."
+    },
+    {
+      "name": "Johan Gómez",
+      "position": null,
+      "overall": null,
+      "source": "https://www.fotmob.com/players/1057432/johan-gomez",
+      "note": "Right wingback profile conflicts with midfielder club label and forward match evidence."
+    },
+    {
+      "name": "Robert Turdean",
+      "position": "MID",
+      "overall": 64,
+      "source": "https://www.fotmob.com/players/1715443/robert-turdean",
+      "note": "Attacking midfield; club midfield label and reserve participation."
+    },
+    {
+      "name": "Maren Haile-Selassie",
+      "position": "FWD",
+      "overall": 75,
+      "source": "https://www.fotmob.com/players/861753/maren-haile-selassie",
+      "note": "Primary striker and club forward; versatile midfield and wing alternatives."
+    },
+    {
+      "name": "Mauricio Pineda",
+      "position": "MID",
+      "overall": 70,
+      "source": "https://www.fotmob.com/players/1136089/mauricio-pineda",
+      "note": "Central and defensive midfield; club also identifies midfielder."
+    },
+    {
+      "name": "Ibrahim Sadiq",
+      "position": "FWD",
+      "overall": 71,
+      "source": "https://www.fotmob.com/players/887137/ibrahim-sadiq",
+      "note": "Right winger, with prior AZ experience."
+    },
+    {
+      "name": "Tristan Brown",
+      "position": "DEF",
+      "overall": 64,
+      "source": "https://www.fotmob.com/players/1720648/tristan-brown",
+      "note": "Left wingback and left back, consistent with club defender announcement."
+    },
+    {
+      "name": "Oscar Avilez",
+      "position": null,
+      "overall": null,
+      "source": "https://theanalyst.com/players/12773/oscar-avilez",
+      "note": "Generic attacker label conflicts with club midfield; specific match role unconfirmed."
+    },
+    {
+      "name": "Gavin Turner",
+      "position": "MID",
+      "overall": 62,
+      "source": "https://www.fotmob.com/players/1347570/gavin-turner",
+      "note": "Midfield profile agrees with historical and ESPN positions."
+    },
+    {
+      "name": "Bryan Ramirez",
+      "position": "MID",
+      "overall": 72,
+      "source": "https://www.fotmob.com/players/1458513/bryan-ramirez",
+      "note": "Primary left midfield; match starts at left and defensive midfield, also flexible fullback."
+    },
+    {
+      "name": "Ademar Chavez",
+      "position": "FWD",
+      "overall": 63,
+      "source": "https://www.fotmob.com/players/1731903/ademar-chavez",
+      "note": "Primary striker; reserve starts on both wings.",
+      "additionalPerformance": {
+        "competition": "Concacaf Champions Cup",
+        "season": "2026",
+        "appearances": 1,
+        "minutes": 45,
+        "source": "https://theanalyst.com/players/12788/ademar-chavez/stats"
+      }
+    },
+    {
+      "name": "Stefan Chirila",
+      "position": "FWD",
+      "overall": 67,
+      "source": "https://www.fotmob.com/players/1642605/stefan-chirila",
+      "note": "Primary striker and reserve striker starts.",
+      "additionalPerformance": {
+        "competition": "MLS NEXT Pro",
+        "season": "2026",
+        "appearances": 23,
+        "minutes": 1957,
+        "source": "https://www.fccincinnati.com/fccincinnati2/stats/"
+      }
+    },
+    {
+      "name": "Gerardo Valenzuela",
+      "position": "MID",
+      "overall": 71,
+      "source": "https://www.fccincinnati.com/players/gerardo-valenzuela/",
+      "note": "Club signing midfield role agrees with ESPN and historical midfield classifications."
+    },
+    {
+      "name": "Herman Johansson",
+      "position": "DEF",
+      "overall": 73,
+      "source": "https://www.fcdallas.com/news/how-herman-johansson-can-make-immediate-impact-for-fc-dallas",
+      "note": "Club describes natural right wingback; also right midfield and right back."
+    },
+    {
+      "name": "Bernard Kamungo",
+      "position": "MID",
+      "overall": 70,
+      "source": "https://www.fotmob.com/players/1251200",
+      "note": "Primary left midfield; left back and wingback alternatives."
+    },
+    {
+      "name": "Erik Thommy",
+      "position": "MID",
+      "overall": 71,
+      "source": "https://fbref.com/en/players/df8e7b62/Erik-Thommy",
+      "note": "Recent attacking midfield starts; original signing midfielder."
+    },
+    {
+      "name": "Igor Jesus",
+      "position": "MID",
+      "overall": 72,
+      "source": "https://www.fotmob.com/players/1380816/igor-jesus",
+      "note": "Repeated defensive midfield starts."
+    },
+    {
+      "name": "Joaquín Pereyra",
+      "position": "MID",
+      "overall": 76,
+      "source": "https://www.fotmob.com/players/831541/joaquin-pereyra",
+      "note": "Primary attacking midfield and club midfielder; some striker appearances."
+    },
+    {
+      "name": "Carlos Harvey",
+      "position": "DEF",
+      "overall": 68,
+      "source": "https://www.fotmob.com/players/1017520/carlos-harvey",
+      "note": "Primary centre back and club defender; can also play midfield."
+    },
+    {
+      "name": "Ethan Kohler",
+      "position": "DEF",
+      "overall": 73,
+      "source": "https://www.fotmob.com/players/1448104/ethan-kohler",
+      "note": "Repeated centre back and right back starts."
+    },
+    {
+      "name": "Jack Harrison",
+      "position": "FWD",
+      "overall": 77,
+      "source": "https://www.fotmob.com/players/751649/jack-harrison",
+      "note": "Repeated right winger starts."
+    },
+    {
+      "name": "Matt Polster",
+      "position": "MID",
+      "overall": 71,
+      "source": "https://www.fotmob.com/players/621511/matt-polster",
+      "note": "Recent central and defensive midfield starts despite right back profile."
+    },
+    {
+      "name": "Aiden O'Neill",
+      "position": "MID",
+      "overall": 73,
+      "source": "https://fbref.com/en/players/c7aee75b/",
+      "note": "Midfielder; central and defensive midfield starts."
+    },
+    {
+      "name": "Max Murray",
+      "position": "DEF",
+      "overall": 64,
+      "source": "https://www.fotmob.com/players/1755977/max-murray",
+      "note": "Centre back, consistent with FBref defender."
+    },
+    {
+      "name": "Peter Molinari",
+      "position": "MID",
+      "overall": 64,
+      "source": "https://www.fotmob.com/players/1729724",
+      "note": "Repeated defensive midfield appearances.",
+      "additionalPerformance": {
+        "competition": "MLS NEXT Pro",
+        "season": "2026",
+        "appearances": 21,
+        "minutes": 1673,
+        "source": "https://www.fotmob.com/leagues/10282/stats/season/1000000329/players/mins_played/team/1348108/new-york-city-fc-ii"
+      }
+    },
+    {
+      "name": "Hannes Wolf",
+      "position": "FWD",
+      "overall": 74,
+      "source": "https://www.fotmob.com/players/727165/hannes-wolf",
+      "note": "Left and right winger."
+    },
+    {
+      "name": "Tiago",
+      "position": null,
+      "overall": null,
+      "source": "https://www.fotmob.com/players/1660393/tiago",
+      "note": "Primary central midfield profile conflicts with club winger signing and FBref forward classification."
+    },
+    {
+      "name": "Marco Pasalic",
+      "position": "MID",
+      "overall": 75,
+      "source": "https://www.fotmob.com/players/1199714/marco-pasalic",
+      "note": "Primary right midfield, FBref midfield; winger alternative."
+    },
+    {
+      "name": "Tyrese Spicer",
+      "position": "FWD",
+      "overall": 70,
+      "source": "https://www.fotmob.com/players/1600850/tyrese-spicer",
+      "note": "Primary left winger with left midfield alternative."
+    },
+    {
+      "name": "Jimer Fory",
+      "position": "DEF",
+      "overall": 73,
+      "source": "https://www.fotmob.com/players/1200658/jimer-fory",
+      "note": "Left back profile and match starts."
+    },
+    {
+      "name": "Dominik Marczuk",
+      "position": "MID",
+      "overall": 70,
+      "source": "https://www.fotmob.com/players/1206970/dominik-marczuk",
+      "note": "Primary right midfield with right wingback alternative."
+    },
+    {
+      "name": "Omar Marquez",
+      "position": "MID",
+      "overall": 64,
+      "source": "https://www.fotmob.com/players/1683701/omar-marquez",
+      "note": "Recent central and defensive midfield reserve starts."
+    },
+    {
+      "name": "Luca Moisa",
+      "position": "MID",
+      "overall": 66,
+      "source": "https://www.fotmob.com/players/1663013/luca-moisa",
+      "note": "Central and attacking midfield recent starts."
+    },
+    {
+      "name": "Juan Manuel Sanabria",
+      "position": "DEF",
+      "overall": 75,
+      "source": "https://www.fotmob.com/players/1053963/juan-sanabria",
+      "note": "Primary left wingback with occasional attacking midfield."
+    },
+    {
+      "name": "Tanner Rosborough",
+      "position": "FWD",
+      "overall": 64,
+      "source": "https://www.fotmob.com/players/1656933/tanner-rosborough",
+      "note": "Left winger and striker."
+    },
+    {
+      "name": "Alejandro Alvarado Jr.",
+      "position": "MID",
+      "overall": 68,
+      "source": "https://fbref.com/en/players/14c93be3/",
+      "note": "Midfielder in match database and club roster."
+    },
+    {
+      "name": "Manu Duah",
+      "position": "DEF",
+      "overall": 74,
+      "source": "https://www.fotmob.com/players/1729741/manu-duah",
+      "note": "Repeated centre back starts."
+    },
+    {
+      "name": "Jamar Ricketts",
+      "position": "DEF",
+      "overall": 71,
+      "source": "https://www.fotmob.com/players/1610331/jamar-ricketts",
+      "note": "Left back and wingback."
+    },
+    {
+      "name": "Kalani Kossa-Rienzi",
+      "position": "DEF",
+      "overall": 72,
+      "source": "https://fbref.com/en/players/a7f6b9c4/matchlogs/2026/c22/summary/Kalani-Rienzi-Match-Logs",
+      "note": "Numerous right back starts; alternate surname presentation corroborated by date of birth."
+    },
+    {
+      "name": "Sebastian Gomez",
+      "position": "MID",
+      "overall": 69,
+      "source": "https://fbref.com/en/players/fb5ae5a2/Sebastian-Gomez",
+      "note": "Attacking midfield starts; Opta midfielder."
+    },
+    {
+      "name": "Paul Rothrock",
+      "position": "FWD",
+      "overall": 73,
+      "source": "https://www.fotmob.com/players/861186/paul-rothrock",
+      "note": "Repeated left winger starts."
+    },
+    {
+      "name": "Hassani Dotson",
+      "position": null,
+      "overall": null,
+      "source": "https://www.soundersfc.com/players/hassani-dotson/match-log/",
+      "note": "Club defender versus archived midfielder; no tactical match roles in club log."
+    },
+    {
+      "name": "Paul Arriola",
+      "position": "FWD",
+      "overall": 70,
+      "source": "https://www.fotmob.com/players/462244/paul-arriola",
+      "note": "Left and right winger."
+    },
+    {
+      "name": "Jacob Bartlett",
+      "position": "MID",
+      "overall": 70,
+      "source": "https://www.fotmob.com/players/1710542/jacob-bartlett",
+      "note": "Central and defensive midfield."
+    },
+    {
+      "name": "Zorhan Bassong",
+      "position": "MID",
+      "overall": 69,
+      "source": "https://gioscore.com/football/player/zorhan-bassong/784790",
+      "note": "Recent central midfield roles; club also describes left back."
+    },
+    {
+      "name": "Carlo Holse",
+      "position": "MID",
+      "overall": 76,
+      "source": "https://www.fotmob.com/players/862716/carlo-holse",
+      "note": "Attacking midfield."
+    },
+    {
+      "name": "Palmer Ault",
+      "position": "FWD",
+      "overall": 64,
+      "source": "https://www.fotmob.com/players/1343445/palmer-ault",
+      "note": "Primary striker with attacking midfield and wing alternatives."
+    },
+    {
+      "name": "Mykhi Joyner",
+      "position": "FWD",
+      "overall": 65,
+      "source": "https://www.fotmob.com/players/1455596/mykhi-joyner",
+      "note": "Primary right winger; wingback and left midfield alternatives."
+    },
+    {
+      "name": "Rui Modesto",
+      "position": "DEF",
+      "overall": 71,
+      "source": "https://www.fotmob.com/players/1188665/rui-modesto",
+      "note": "Right back, centre back and right wingback; club announces permanent transfer."
+    }
+  ]
+}

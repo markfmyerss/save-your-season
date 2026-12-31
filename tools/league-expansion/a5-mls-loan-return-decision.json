@@ -1,0 +1,25 @@
+{
+ "schema": 1,
+ "decidedOn": "2026-12-31",
+ "decision": "Owner approved adding both loan-return goalkeepers to the inactive draft.",
+ "approved": [
+  {
+   "personKey": "exp:tm:1013475",
+   "name": "Stanislav Lapkes",
+   "club": "Columbus Crew",
+   "overall": 63,
+   "potential": 71,
+   "valueEur": 250000,
+   "source": "https://www.columbuscrew.com/news/columbus-crew-announce-end-of-2026-roster-decisions"
+  },
+  {
+   "personKey": "exp:tm:1001936",
+   "name": "Paul Walters",
+   "club": "FC Cincinnati",
+   "overall": 67,
+   "potential": 73,
+   "valueEur": 500000,
+   "source": "https://www.fccincinnati.com/news/fc-cincinnati-announce-roster-decisions-ahead-of-the-2027-mls-sprint-season"
+  }
+ ]
+}

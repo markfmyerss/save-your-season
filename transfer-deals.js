@@ -45,7 +45,7 @@ function transferDealRows(ownedOnly=false){
   }
   for(const r of seasonOpening.loanReturns??[]){
     if(!r.realLoanBorrower)continue;
-    add({windowKey:"2026:summer",date:r.loanReturnDate??"2027-07-01"},{name:r.name,from:r.realLoanBorrower,to:r.club,
+    add({windowKey:r.loanReturnWindow??"2026:summer",date:r.loanReturnDate??"2027-07-01"},{name:r.name,from:r.realLoanBorrower,to:r.club,
       fee:0,kind:"loan-return",own:r.club===managedClub||r.realLoanBorrower===managedClub,side:"opening-loan-return"});
   }
   return rows;

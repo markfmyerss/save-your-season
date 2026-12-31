@@ -13,7 +13,7 @@ assert.match(go([mv("2027-01-09","Transfer"),mv("2027-01-10","Loan")]).hold,/con
 assert.match(go([mv("2027-01-09","Loan"),mv("2027-01-09","Loan",{playerId:2})]).hold,/More than one/);assert.match(go([mv("2027-01-09","Loan")],{others:[["Enrique Martínez"]]}).hold,/another player/);
 assert.match(go([mv("2027-01-09","Loan",{to:50})]).hold,/no matching move/);
 const {p2:primary}=runInNewContext(readFileSync(join(root,"p2-opening-data.js"),"utf8")+"\n({p2:p2OpeningData})"),ids=JSON.parse(readFileSync(join(root,"api-football-clubs.json"))).clubs;
-assert.equal(new Set(Object.values(ids).map(v=>v[0])).size,142);for(const c of Object.keys(primary.clubs))assert(ids[c],"No source ID for "+c);
+assert.equal(new Set(Object.values(ids).map(v=>v[0])).size,208);for(const c of Object.keys(primary.clubs))assert(ids[c],"No source ID for "+c);
 const pick=(club,n)=>primary.clubs[club].filter(r=>r[3]&&Number.isInteger(r[6])&&r[2]!=="GK"&&r[1].split(" ").length===2&&primary.clubs[club].filter(x=>x[1].split(" ").at(-1)===r[1].split(" ").at(-1)).length===1)[n];
 // [player, from, to, source type, what should happen]
 const plan=[["Sevilla FC","Villarreal CF","Transfer","permanent"],["FC Augsburg","SC Freiburg","Loan","loan"],["Udinese Calcio","Genoa CFC","Transfer",/Origin roster still lists/,"stays"],["LOSC Lille","OGC Nice",null,/no matching move/],["Torino FC","Bologna FC 1909","Return from loan",/confirm the owner/],["Getafe CF","Villarreal CF","Transfer",/not yet corroborated/,"absent"]].map(([from,to,type,want,mode])=>({row:pick(from,3),from,to,type,want,mode}));

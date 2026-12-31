@@ -78,14 +78,60 @@ function marketRosterPlayerIndex(roster,player,buyback=null){
   const matches=roster.flatMap((p,i)=>sameLoanPlayer(p,player)?[i]:[]);
   return matches.length===1?matches[0]:-1;
 }
+// Index only identity candidates; sameLoanPlayer and the caller's club
+// predicate still decide matches. Preserve array order (including ambiguous
+// legacy name matches), and rebuild when returns are appended or restored.
+function buildRealLoanIndex(rows){
+  const byId=new Map(),byName=new Map(),byFitness=new Map(),byExpansionKey=new Map();
+  const add=(map,key,index)=>{if(key!=null){const bucket=map.get(key);if(bucket)bucket.push(index);else map.set(key,[index]);}};
+  rows.forEach((row,index)=>{
+    if(row?.expansionLoanKey&&!byExpansionKey.has(row.expansionLoanKey))byExpansionKey.set(row.expansionLoanKey,row);
+    if(!row?.name)return;
+    add(byId,transfermarktIdentity(row),index);
+    add(byName,transferNameKey(row.name),index);
+    if(row.fitnessIdentityKey)add(byFitness,row.fitnessIdentityKey,index);
+  });
+  return {rows,length:rows.length,byId,byName,byFitness,byExpansionKey};
+}
+function indexedRealLoanMatch(index,player,predicate){
+  if(!player?.name)return null;
+  const candidates=new Set();
+  for(const bucket of [index.byId.get(transfermarktIdentity(player)),index.byName.get(transferNameKey(player.name)),index.byFitness.get(player.fitnessIdentityKey)])
+    if(bucket)for(const i of bucket)candidates.add(i);
+  let first=Infinity;
+  for(const i of candidates)if(i<first&&sameLoanPlayer(player,index.rows[i])&&predicate(index.rows[i]))first=i;
+  return first===Infinity?null:index.rows[first];
+}
+let realLoanReturnIndexCache,startingLoanIndexCache,expansionLoanByKeyCache;
+function realLoanReturnIndex(){
+  const rows=seasonOpening.loanReturns??[];
+  if(realLoanReturnIndexCache?.rows!==rows||realLoanReturnIndexCache.length!==rows.length)realLoanReturnIndexCache=buildRealLoanIndex(rows);
+  return realLoanReturnIndexCache;
+}
+function realLoanReturnForExpansionKey(key){return realLoanReturnIndex().byExpansionKey.get(key)??null;}
 function realLoanReturnForPlayer(player,club=player?.club){
-  const returns=seasonOpening.loanReturns??[];
   const id=player?.transfermarktId??(String(player?.id??"").startsWith("tm-")?String(player.id).slice(3):null);
-  return returns.find(r=>sameLoanPlayer(player,r)&&(id&&r.transfermarktId||!club||[r.club,r.realLoanBorrower].some(c=>c&&moveClub(c)===moveClub(club))))??null;
+  return indexedRealLoanMatch(realLoanReturnIndex(),player,r=>id&&r.transfermarktId||!club||[r.club,r.realLoanBorrower].some(c=>c&&moveClub(c)===moveClub(club)));
+}
+function startingRealLoanForPlayer(player,club){
+  const rows=startingLoanRegistry();
+  if(startingLoanIndexCache?.rows!==rows||startingLoanIndexCache.length!==rows.length)startingLoanIndexCache=buildRealLoanIndex(rows);
+  return indexedRealLoanMatch(startingLoanIndexCache,player,l=>moveClub(l.borrower)===moveClub(club));
+}
+function expansionRealLoanForKey(key){
+  const rows=expansionLoanCommitments();
+  if(expansionLoanByKeyCache?.rows!==rows)expansionLoanByKeyCache={rows,byKey:new Map(rows.map(l=>[l.key,l]))};
+  return expansionLoanByKeyCache.byKey.get(key);
 }
 function realWorldLoanInfo(player,club=player?.club??managedClub){
   if(!player||realLoanReturnForPlayer(player,club))return null;
-  const known=startingLoanRegistry().find(l=>sameLoanPlayer(player,l)&&moveClub(l.borrower)===moveClub(club));
+  const expanded=typeof expansionPlayerRecord==="function"?expansionPlayerRecord(player):null;
+  if(expanded&&expanded.club===worldCanonicalClub(club)&&expanded.expansion.loanRestricted){
+   const reviewed=expansionRealLoanForKey(expanded.key);
+   if(reviewed)return {name:player.name,borrower:club,parent:reviewed.parent,expiry:reviewed.expiry,estimatedExpiry:reviewed.estimatedExpiry};
+   return {name:player.name,borrower:club,parent:expanded.expansion.loan?.owner??expanded.expansion.rightsClub,expiry:expanded.expansion.loan?.endExact??null,estimatedExpiry:false};
+  }
+  const known=startingRealLoanForPlayer(player,club);
   if(known)return known;
   if(liveSquadEdit(player)?.registrationChanged)return null;
   const reviewed=p2ReviewedLoanMatch(player);
@@ -96,7 +142,7 @@ function realWorldLoanInfo(player,club=player?.club??managedClub){
 function realLoanClubChanged(club){return (seasonOpening.loanReturns??[]).some(r=>r.club===club||r.realLoanBorrower===club);}
 function realLoanReturnLeague(player){
   const club=player.club;
-  const league=worldClubLeagueName(club);if(league)return league;
+  const league=worldClubLeagueName(club)??additionalMarketClubLeague(club);if(league)return league;
   if(worldBoundaryCandidates.includes(club)||worldReserveClub(club)&&seasonYear>2026)return "Primera Federación (untracked)";
   if(relegatedClubs.includes(club))return careerSecondTier;
   if(Object.hasOwn(careerRosters,club))return careerLeagueName;
@@ -118,6 +164,41 @@ function syncRealLoanMarketRecords(){
   }
   // Shortlist remapping is persisted atomically with the next career save.
 }
+// New-cohort opening loans end on their own reviewed dates. This is separate
+// from settleStartingLoans(), which runs once in summer 2027 for all careers.
+// The saved return record is the only marker, so a loan can settle just once.
+function settleExpansionLoans(through){
+  if(typeof expansionLoanCommitments!=="function")return false;
+  const due=expansionLoanCommitments().filter(l=>l.expiry<=through&&!realLoanReturnForExpansionKey(l.key));
+  if(!due.length)return false;
+  const returns=seasonOpening.loanReturns??=[];
+  for(const loan of due){
+    const {borrower,parent}=loan,roster=marketExternalRoster(borrower,true)??[];
+    const mine=p=>p.p2ExternalKey===loan.key,original=roster.find(mine)??p2ExternalPlayer(loan.row);
+    const valueEur=careerValuationEur(original,borrower),day=new Date(loan.expiry+"T00:00:00Z");day.setUTCDate(day.getUTCDate()+1);
+    const loanReturnDate=iso(day),returned={...original,p2ExternalMatchOnly:!loan.tracked,club:parent,originalClub:borrower,realLoanBorrower:borrower,realLoanReturned:true,
+      expansionLoanKey:loan.key,...(loan.tracked?{}:{untrackedOwner:true}),contractLoanExpiry:loan.expiry,estimatedLoanExpiry:loan.estimatedExpiry,loanReturnDate,
+      loanReturnWindow:loanReturnDate.slice(5,7)==="01"?(+loanReturnDate.slice(0,4)-1)+":january":(+loanReturnDate.slice(0,4)-1)+":summer",
+      ...(valueEur?{valueEur}:{}),primaryPosition:primaryPosition(original,borrower)};
+    delete returned.currentClubId;
+    recordForcedReplacementDepartures(borrower,roster.filter(mine),"Loan expiry");
+    for(let i=roster.length-1;i>=0;i--)if(mine(roster[i]))roster.splice(i,1);
+    // An owner outside the modelled clubs never gets an invented squad.
+    if(loan.tracked){
+      const home=careerRosters[parent]??marketExternalRoster(parent,true);
+      if(home&&!home.some(p=>sameLoanPlayer(p,returned)))home.push(returned);
+      if(managedClub===parent&&!managedPlayers().some(p=>sameLoanPlayer(p,returned)))
+        snapshot.players.push({...returned,id:"career-"+valuationKey(returned.name),currentClubId:managedClubId});
+    }
+    returns.push(returned);
+  }
+  reconcileSavedLineupForRosterChange();
+  syncRealLoanMarketRecords();
+  renderManagedDealSummaries();
+  return true;
+}
+// Everything ending before today, or by 30 June once the season is over.
+function expansionLoansThrough(){return atEnd?(seasonYear+1)+"-06-30":marketDatePlus(iso(simulationDate),-1);}
 function openingLoanReturnDate(expiry){
   // Season-long June 30 loans end on summer-market opening day in the career.
   return expiry?.endsWith("-06-30")?expiry.slice(0,4)+"-07-01":expiry;

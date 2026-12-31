@@ -401,6 +401,8 @@ function realPotentialEvidence(player,club){
 }
 function openingPotentialAbility(player,club,ability,age,identity){
   if(player.fictional&&Number.isFinite(player.academyPotential))return Math.max(ability,player.academyPotential);
+  const row=typeof expansionPlayerRecord==="function"?expansionPlayerRecord(player):null;
+  if(row)return Math.max(ability,developmentRound(careerSkillModel.interpolateCurve(row.expansion.potential,trialDevelopmentCurve(player.position),true)));
   return trialPotentialAbility(ability,age,player.position,identity,realPotentialEvidence(player,club));
 }
 // Keep the benefit of a corrected opening estimate on earlier saves without

@@ -2,7 +2,7 @@
  "schema": 1,
  "source": "https://v3.football.api-sports.io/teams (2024 league lists and name searches)",
  "checkedOn": "2026-12-30",
- "note": "Provider club IDs by game club name.",
+ "note": "Provider club IDs by game club name. A5.7a confirmed all 66 expansion IDs via visual inspection of the provider crest endpoint https://media.api-sports.io/football/teams/{id}.png (including San Diego FC 25484); no authenticated requests used.",
  "clubs": {
   "1.FC Köln": [
    192,
@@ -28,6 +28,10 @@
    502,
    "Fiorentina"
   ],
+  "ADO Den Haag": [
+   198,
+   "ADO Den Haag"
+  ],
   "AFC Bournemouth": [
    35,
    "Bournemouth"
@@ -44,6 +48,18 @@
    497,
    "AS Roma"
   ],
+  "AZ Alkmaar": [
+   201,
+   "AZ Alkmaar"
+  ],
+  "Académico de Viseu": [
+   238,
+   "Academico Viseu"
+  ],
+  "Ajax Amsterdam": [
+   194,
+   "Ajax"
+  ],
   "Albacete": [
    722,
    "Albacete"
@@ -52,9 +68,17 @@
    723,
    "Almeria"
   ],
+  "Alverca": [
+   4724,
+   "Alverca"
+  ],
   "Angers SCO": [
    77,
    "Angers"
+  ],
+  "Arouca": [
+   240,
+   "Arouca"
   ],
   "Arsenal": [
    42,
@@ -72,13 +96,25 @@
    531,
    "Athletic Club"
   ],
+  "Atlanta United FC": [
+   1608,
+   "Atlanta United FC"
+  ],
   "Atlético de Madrid": [
    530,
    "Atletico Madrid"
   ],
+  "Austin FC": [
+   16489,
+   "Austin"
+  ],
   "Bayer 04 Leverkusen": [
    168,
    "Bayer Leverkusen"
+  ],
+  "Benfica": [
+   211,
+   "Benfica"
   ],
   "Birmingham City": [
    54,
@@ -104,6 +140,10 @@
    163,
    "Borussia Mönchengladbach"
   ],
+  "Braga": [
+   217,
+   "SC Braga"
+  ],
   "Brentford": [
    55,
    "Brentford"
@@ -128,9 +168,17 @@
    727,
    "Osasuna"
   ],
+  "CD Nacional": [
+   225,
+   "Nacional"
+  ],
   "CD Sabadell": [
    9593,
    "Sabadell"
+  ],
+  "CF Montréal": [
+   1614,
+   "CF Montreal"
   ],
   "Cagliari Calcio": [
    490,
@@ -139,6 +187,10 @@
   "Cardiff City": [
    43,
    "Cardiff"
+  ],
+  "Casa Pia": [
+   4716,
+   "Casa Pia"
   ],
   "Castellón": [
    5254,
@@ -152,6 +204,10 @@
    10139,
    "AD Ceuta FC"
   ],
+  "Charlotte FC": [
+   18310,
+   "Charlotte"
+  ],
   "Charlton Athletic": [
    1335,
    "Charlton"
@@ -159,6 +215,18 @@
   "Chelsea": [
    49,
    "Chelsea"
+  ],
+  "Chicago Fire FC": [
+   1607,
+   "Chicago Fire"
+  ],
+  "Colorado Rapids": [
+   1610,
+   "Colorado Rapids"
+  ],
+  "Columbus Crew": [
+   1613,
+   "Columbus Crew"
   ],
   "Como 1907": [
    895,
@@ -179,6 +247,10 @@
   "Córdoba": [
    713,
    "Cordoba"
+  ],
+  "D.C. United": [
+   1615,
+   "DC United"
   ],
   "Deportivo A Coruña": [
    544,
@@ -212,9 +284,21 @@
    9692,
    "Eldense"
   ],
+  "Estoril": [
+   230,
+   "Estoril"
+  ],
+  "Estrela Amadora": [
+   15130,
+   "Estrela"
+  ],
   "Everton": [
    45,
    "Everton"
+  ],
+  "Excelsior": [
+   196,
+   "Excelsior"
   ],
   "FC Andorra": [
    8157,
@@ -232,9 +316,29 @@
    157,
    "Bayern München"
   ],
+  "FC Cincinnati": [
+   2242,
+   "FC Cincinnati"
+  ],
+  "FC Dallas": [
+   1597,
+   "FC Dallas"
+  ],
+  "FC Famalicão": [
+   242,
+   "Famalicao"
+  ],
+  "FC Groningen": [
+   202,
+   "Groningen"
+  ],
   "FC Lorient": [
    97,
    "Lorient"
+  ],
+  "FC Porto": [
+   212,
+   "FC Porto"
   ],
   "FC Schalke 04": [
    174,
@@ -243,6 +347,22 @@
   "FC Toulouse": [
    96,
    "Toulouse"
+  ],
+  "FC Twente": [
+   415,
+   "Twente"
+  ],
+  "FC Utrecht": [
+   207,
+   "Utrecht"
+  ],
+  "Feyenoord Rotterdam": [
+   209,
+   "Feyenoord"
+  ],
+  "Fortuna Sittard": [
+   205,
+   "Fortuna Sittard"
   ],
   "Frosinone Calcio": [
    512,
@@ -260,9 +380,17 @@
    546,
    "Getafe"
   ],
+  "Gil Vicente": [
+   762,
+   "GIL Vicente"
+  ],
   "Girona": [
    547,
    "Girona"
+  ],
+  "Go Ahead Eagles": [
+   410,
+   "GO Ahead Eagles"
   ],
   "Granada": [
    715,
@@ -272,9 +400,21 @@
    175,
    "Hamburger SV"
   ],
+  "Heerenveen": [
+   210,
+   "Heerenveen"
+  ],
+  "Houston Dynamo FC": [
+   1600,
+   "Houston Dynamo"
+  ],
   "Hull City": [
    64,
    "Hull City"
+  ],
+  "Inter Miami CF": [
+   9568,
+   "Inter Miami"
   ],
   "Inter Milan": [
    505,
@@ -287,6 +427,14 @@
   "Juventus FC": [
    496,
    "Juventus"
+  ],
+  "LA Galaxy": [
+   1605,
+   "Los Angeles Galaxy"
+  ],
+  "LAFC": [
+   1616,
+   "Los Angeles FC"
   ],
   "LOSC Lille": [
    79,
@@ -336,6 +484,10 @@
    33,
    "Manchester United"
   ],
+  "Marítimo": [
+   214,
+   "Maritimo"
+  ],
   "Middlesbrough": [
    70,
    "Middlesbrough"
@@ -344,9 +496,33 @@
    58,
    "Millwall"
   ],
+  "Minnesota United FC": [
+   1612,
+   "Minnesota United FC"
+  ],
+  "Moreirense": [
+   215,
+   "Moreirense"
+  ],
   "Málaga CF": [
    535,
    "Malaga"
+  ],
+  "NEC Nijmegen": [
+   413,
+   "NEC Nijmegen"
+  ],
+  "Nashville SC": [
+   9569,
+   "Nashville SC"
+  ],
+  "New England Revolution": [
+   1609,
+   "New England Revolution"
+  ],
+  "New York City FC": [
+   1604,
+   "New York City FC"
   ],
   "Newcastle United": [
    34,
@@ -372,6 +548,18 @@
    81,
    "Marseille"
   ],
+  "Orlando City SC": [
+   1598,
+   "Orlando City SC"
+  ],
+  "PEC Zwolle": [
+   193,
+   "PEC Zwolle"
+  ],
+  "PSV Eindhoven": [
+   197,
+   "PSV Eindhoven"
+  ],
   "Paris FC": [
    114,
    "Paris FC"
@@ -383,6 +571,14 @@
   "Parma Calcio 1913": [
    523,
    "Parma"
+  ],
+  "Philadelphia Union": [
+   1599,
+   "Philadelphia Union"
+  ],
+  "Portland Timbers": [
+   1617,
+   "Portland Timbers"
   ],
   "Portsmouth": [
    1355,
@@ -436,6 +632,10 @@
    718,
    "Oviedo"
   ],
+  "Real Salt Lake": [
+   1606,
+   "Real Salt Lake"
+  ],
   "Real Sociedad": [
    548,
    "Real Sociedad"
@@ -447,6 +647,18 @@
   "Real Valladolid": [
    720,
    "Valladolid"
+  ],
+  "Red Bull New York": [
+   1602,
+   "New York Red Bulls"
+  ],
+  "Rio Ave": [
+   226,
+   "Rio Ave"
+  ],
+  "SC Cambuur": [
+   420,
+   "Cambuur"
   ],
   "SC Freiburg": [
    160,
@@ -472,6 +684,22 @@
    162,
    "Werder Bremen"
   ],
+  "San Diego FC": [
+   25484,
+   "San Diego"
+  ],
+  "San Jose Earthquakes": [
+   1596,
+   "San Jose Earthquakes"
+  ],
+  "Santa Clara": [
+   227,
+   "Santa Clara"
+  ],
+  "Seattle Sounders FC": [
+   1595,
+   "Seattle Sounders"
+  ],
   "Sevilla FC": [
    536,
    "Sevilla"
@@ -484,9 +712,25 @@
    41,
    "Southampton"
   ],
+  "Sparta Rotterdam": [
+   426,
+   "Sparta Rotterdam"
+  ],
+  "Sporting CP": [
+   228,
+   "Sporting CP"
+  ],
   "Sporting Gijón": [
    731,
    "Sporting Gijon"
+  ],
+  "Sporting Kansas City": [
+   1611,
+   "Sporting Kansas City"
+  ],
+  "St. Louis CITY SC": [
+   20787,
+   "St. Louis City"
   ],
   "Stade Brestois 29": [
    106,
@@ -512,6 +756,10 @@
    167,
    "1899 Hoffenheim"
   ],
+  "Telstar": [
+   427,
+   "Telstar"
+  ],
   "Tenerife": [
    719,
    "Tenerife"
@@ -519,6 +767,10 @@
   "Torino FC": [
    503,
    "Torino"
+  ],
+  "Toronto FC": [
+   1601,
+   "Toronto FC"
   ],
   "Tottenham Hotspur": [
    47,
@@ -540,6 +792,10 @@
    532,
    "Valencia"
   ],
+  "Vancouver Whitecaps": [
+   1603,
+   "Vancouver Whitecaps"
+  ],
   "Venezia FC": [
    517,
    "Venezia"
@@ -552,6 +808,10 @@
    533,
    "Villarreal"
   ],
+  "Vitória Guimarães": [
+   224,
+   "Vitória SC"
+  ],
   "Watford": [
    38,
    "Watford"
@@ -563,6 +823,10 @@
   "West Ham United": [
    48,
    "West Ham"
+  ],
+  "Willem II": [
+   195,
+   "Willem II"
   ],
   "Wolverhampton Wanderers": [
    39,

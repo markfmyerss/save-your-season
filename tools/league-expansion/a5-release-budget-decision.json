@@ -1,0 +1,75 @@
+{
+ "schema": 1,
+ "decidedOn": "2026-12-31",
+ "decision": "Owner set these release transfer budgets (GBP millions, [January, summer]). Gameplay figures, not verified historical window averages. Other clubs keep the draft references; wage limits unchanged.",
+ "budgetsGbpMillions": {
+  "Benfica": [
+   15,
+   55
+  ],
+  "Sporting CP": [
+   12,
+   43
+  ],
+  "FC Porto": [
+   12,
+   43
+  ],
+  "Ajax Amsterdam": [
+   11,
+   39
+  ],
+  "PSV Eindhoven": [
+   9,
+   31
+  ],
+  "Feyenoord Rotterdam": [
+   7,
+   25
+  ],
+  "Marítimo": [
+   0.25,
+   0.75
+  ],
+  "CD Nacional": [
+   0.25,
+   0.75
+  ],
+  "Casa Pia": [
+   0.25,
+   0.75
+  ],
+  "Estrela Amadora": [
+   0.25,
+   0.75
+  ],
+  "Rio Ave": [
+   0.25,
+   0.75
+  ],
+  "Moreirense": [
+   0.25,
+   0.75
+  ],
+  "Willem II": [
+   0.25,
+   0.75
+  ],
+  "Telstar": [
+   0.25,
+   0.75
+  ],
+  "ADO Den Haag": [
+   0.25,
+   0.75
+  ],
+  "Sparta Rotterdam": [
+   0.25,
+   0.75
+  ],
+  "PEC Zwolle": [
+   0.25,
+   0.75
+  ]
+ }
+}

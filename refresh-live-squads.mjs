@@ -1,18 +1,21 @@
 import {readFile,writeFile} from "node:fs/promises";
-import {runInNewContext} from "node:vm";
+import {read,loadLiveSquadInputs,primaryRosterRegistry} from "./live-squad-rosters.mjs";
 import {gunzipSync} from "node:zlib";
-import {classifyMove,movesFrom,sameName} from "./transfer-source.mjs";
-const read=f=>readFile(new URL(f,import.meta.url),"utf8");
-const vm=Object.create(null);vm.europeanScouting=[];vm.normalize=s=>String(s??"").normalize("NFD").replace(/\p{M}/gu,"").toLowerCase();
-const base=await Promise.all(["p2-opening-data.js","p2-external-data.js","live-squad-model.js","live-squad-data.js","league-world.js","market-values.js","transfer-history.js","club-branding.js","second-tier-data.js","scouting/la-liga.js","scouting/bundesliga.js","scouting/serie-a.js","scouting/ligue-1.js"].map(read));
-const api=runInNewContext(base.join("\n")+"\n({p2OpeningData,p2ExternalData,liveSquadModel,liveSquadData,worldCanonicalClub,marketCsvRows,moveClub,valuationKey,clubCrestUrls,secondTierLeagueData,secondTierClubBranding,europeanScouting})",vm);
+import {classifyMove,sameName} from "./transfer-source.mjs";
+import {primaryTransferQuery,sharedSourceRunMode,apiFootballTransport,createTransferRequestSession,createCachedTransferSession} from "./transfer-request-budget.mjs";
+const api=await loadLiveSquadInputs();
 const {p2OpeningData:primary,p2ExternalData:external,liveSquadData:ledger,liveSquadModel:model,worldCanonicalClub:canon,moveClub,marketCsvRows,valuationKey}=api;
 const archiveURL="https://pub-e682421888d945d684bcae8890b0ec20.r2.dev/data/transfers.csv.gz";
 const typedURL="https://raw.githubusercontent.com/oladeeayo/pl-catalogue/main/data/2026-27/transfers.csv";
 const date=new Date().toISOString().slice(0,10);
 const cache=process.argv[2];
+const expansionRehearsal=process.argv[3]==="--expansion-rehearsal";
+if(expansionRehearsal&&(!cache||cache==="-"))throw Error("Expansion rehearsal requires an explicit offline cache");
 const now=process.env.LIVE_SQUAD_DATE??date;
 if(!model.date(now))throw Error("Invalid review date");
+if(expansionRehearsal&&(now<"2027-01-01"||now>"2027-02-08"))throw Error("Outside expansion rehearsal range");
+const rehearsalTools=expansionRehearsal?await import("./tools/league-expansion/rehearse-january-review.mjs"):null;
+if(rehearsalTools)await rehearsalTools.validateRehearsalCache(cache);
 const get=async(file,url)=>{if(cache)return readFile(cache+"/"+file);const r=await fetch(url,{signal:AbortSignal.timeout(45000)});if(!r.ok)throw Error(url+" HTTP "+r.status);return Buffer.from(await r.arrayBuffer());};
 const approved=JSON.parse(await read("live-squad-reviewed.json"));
 const existing=new Map(ledger.events.map(e=>[e.id,e]));
@@ -24,14 +27,7 @@ const primaryClubs=new Set(Object.keys(primary.clubs).map(canon));
 const knownClubs=new Map();
 for(const c of [...primaryClubs,...Object.keys(external.clubs).map(canon),"Free agents"]){const k=moveClub(c);if(knownClubs.has(k)&&knownClubs.get(k)!==c)knownClubs.set(k,null);else knownClubs.set(k,c);}
 const resolve=c=>knownClubs.get(moveClub(c))??null;
-const espn=new Map();
-for(const [club,url] of Object.entries(api.clubCrestUrls))espn.set(canon(club),["eng.1",/\/(\d+)\.png$/.exec(url)?.[1]]);
-for(const [id,data] of Object.entries(api.secondTierLeagueData))for(const [club] of data.table)espn.set(canon(club),[id==="championship"?"eng.2":"esp.2",api.secondTierClubBranding[club]?.[3]]);
-for(const l of api.europeanScouting)for(const c of l.clubs)espn.set(canon(c.name),[({"la-liga":"esp.1","serie-a":"ita.1","bundesliga":"ger.1","ligue-1":"fra.1"})[l.key],c.crestId]);
-// These reserve sides show the parent's crest, so the crest ID is not their team.
-const reserveSides=new Map([["RC Celta Fortuna",["131858","Celta de Vigo"]],["Real Sociedad II",["20983","Real Sociedad"]]]);
-for(const [club,[id]] of reserveSides)espn.set(canon(club),["esp.2",id]);
-const sameClubSides=(a,b)=>[...reserveSides].some(([side,[,parent]])=>[canon(side),canon(parent)].every(c=>c===a||c===b)&&a!==b);
+const {espn,sameClubSides}=primaryRosterRegistry(api);
 const rosterCache=new Map();
 async function roster(club){
  if(!rosterCache.has(club))rosterCache.set(club,(async()=>{const [league,id]=espn.get(club)??[];if(!league||!id)return null;const url="https://site.api.espn.com/apis/site/v2/sports/soccer/"+league+"/teams/"+id+"/roster?season=2026";try{const d=JSON.parse(await get("roster-"+id+".json",url));if(String(d.team?.id)!==String(id)||!Array.isArray(d.athletes)||d.athletes.length<11)return null;return {url,players:d.athletes};}catch(e){console.warn("Roster unavailable",club,e.message);return null;}})());
@@ -97,29 +93,16 @@ if(now>="2027-01-01"&&now<="2027-02-08"){
 // Second source: API-Football supplies the date and type for a move that both
 // ESPN rosters already show. Optional: without the key nothing changes. It
 // never confirms a deal alone, and its weekly refresh can lag the rosters.
-const sourceKey=process.env.API_FOOTBALL_KEY,windowOpens="2027-01-01";
-if(now>=windowOpens&&now<="2027-02-08"&&(sourceKey||cache)){
+const sourceKey=process.env.API_FOOTBALL_KEY,windowOpens="2027-01-01",sourceMode=sharedSourceRunMode();
+if(now>=windowOpens&&now<="2027-02-08"&&(cache||sourceKey&&sourceMode)){
  const ids=JSON.parse(await read("api-football-clubs.json")).clubs,idOf=new Map(Object.entries(ids).map(([c,[id]])=>[canon(c),id])),clubOf=new Map([...idOf].map(([c,id])=>[id,c]));
- // Free plan: 100 requests a day over four runs. Clubs with a roster change
- // come first; the rest sweep through every club about every four days.
- const flagged=[...new Set(rosterMoves.map(m=>m.to))].filter(c=>idOf.has(c)).sort(),slot=Math.floor(Date.parse(process.env.LIVE_SQUAD_DATE?now+"T12:00:00Z":new Date())/216e5);
- const turn=(list,n,step)=>list.length<=n?list:Array.from({length:n},(_,i)=>list[(step*n+i)%list.length]);
- const sweep=[...primaryClubs].filter(c=>idOf.has(c)).sort(),query=[...new Set([...turn(flagged,14,slot),...turn(sweep,8,slot)])],fetched=new Map();
- for(const club of query){
-  const file="api-"+idOf.get(club)+".json";
-  try{
-   let d;
-   if(cache)d=JSON.parse(await readFile(cache+"/"+file));
-   else{
-    if(sourceRequests++)await new Promise(r=>setTimeout(r,6500));
-    const res=await fetch("https://v3.football.api-sports.io/transfers?team="+idOf.get(club),{headers:{"x-apisports-key":sourceKey},signal:AbortSignal.timeout(45000)});
-    d=await res.json();
-    if(!res.ok||d.errors&&Object.keys(d.errors).length){console.warn("Transfer source refused a request; stopping. HTTP "+res.status);break;}
-   }
-   if(!Array.isArray(d.response))throw Error("unexpected response");
-   fetched.set(club,movesFrom(d.response,"2026-12-30"));
-  }catch(e){if(!cache)console.warn("Transfer source unavailable for",club,e.name);}
- }
+ const slot=Math.floor(Date.parse(process.env.LIVE_SQUAD_DATE?now+"T12:00:00Z":new Date())/216e5);
+ const query=primaryTransferQuery({rosterMoves,primaryClubs,idOf,slot});
+ const session=cache?createCachedTransferSession(async id=>JSON.parse(await readFile(cache+"/api-"+id+".json"))):
+  createTransferRequestSession({mode:sourceMode,transport:apiFootballTransport({key:sourceKey})});
+ const replies=await session.runPrimary(query.map(c=>idOf.get(c))),fetched=new Map([...replies].map(([id,moves])=>[clubOf.get(id),moves]));
+ const usage=session.summary();sourceRequests=usage.requests;
+ if(usage.stopped)console.warn(usage.stopped);
  const people=club=>(state.clubs.get(club)??[]).map(p=>p.row);
  // Roster changes first, then moves the source lists before ESPN flags them.
  const wanted=rosterMoves.map(m=>({...m,flagged:true}));
@@ -155,11 +138,23 @@ if(now>=windowOpens&&now<="2027-02-08"&&(sourceKey||cache)){
   if([...existing.values()].some(x=>x.key===e.key&&x.from===e.from&&x.to===e.to))continue;
   try{const next=sort([...events,e]);state=project(next);events=next;existing.set(e.id,e);if(entry)review.splice(review.indexOf(entry),1);}catch(error){hold(error.message);}
  }
+ // Explicit, offline-only rehearsal. This runs after primary confirmations,
+ // reuses that same completed broker and the original primary roster promises.
+ if(expansionRehearsal){
+  const result=await rehearsalTools.rehearseJanuaryReview({cache,primaryEvents:events,now,slot,session,typedRows:typed,
+   loadRoster:async c=>{
+    if(c.expansion)return JSON.parse(await get("roster-"+c.espnId+".json",c.url));
+    const d=await roster(c.club);
+    return d?{team:{id:c.espnId},athletes:d.players}:null;
+   }});
+  console.log("Inactive expansion rehearsal: "+result.staged+" staged, "+result.held+" held, "+result.ledgerHolds+" ledger holds, "+result.previews+" non-deliverable preview candidates.");
+  if(result.blocked)process.exitCode=2;
+ }
  console.log("Transfer source: "+fetched.size+" clubs read, "+sourceRequests+" requests used.");
 }
 // Machine-readable review lines allow the notification watcher to inspect Actions logs without downloading ZIP files.
-for(const item of review)console.log("LIVE_SQUAD_REVIEW "+JSON.stringify(item));
+if(!expansionRehearsal)for(const item of review)console.log("LIVE_SQUAD_REVIEW "+JSON.stringify(item));
 // Existing events must be retained byte-for-byte, including when an upstream feed drops a row.
-await writeFile("live-squad-review.json",JSON.stringify({date:now,primaryClubCount:primaryClubs.size,checkedRosters,datedCandidates:candidates.length,review},null,2)+"\n");
-if(JSON.stringify(events)!==JSON.stringify(ledger.events))await writeFile("live-squad-data.js","// Append-only confirmed transfer ledger. A save embeds only its effective prefix.\nconst liveSquadData="+JSON.stringify({schema:1,events})+";\n");
-console.log( "Covered "+primaryClubs.size+" clubs across seven leagues ("+checkedRosters+" roster responses); "+candidates.length+" dated candidates, "+review.length+" held, "+events.length+" confirmed cumulative.");
+if(!expansionRehearsal)await writeFile("live-squad-review.json",JSON.stringify({date:now,primaryClubCount:primaryClubs.size,checkedRosters,datedCandidates:candidates.length,review},null,2)+"\n");
+if(!expansionRehearsal&&JSON.stringify(events)!==JSON.stringify(ledger.events))await writeFile("live-squad-data.js","// Append-only confirmed transfer ledger. A save embeds only its effective prefix.\nconst liveSquadData="+JSON.stringify({schema:1,events})+";\n");
+console.log( "Covered "+primaryClubs.size+" clubs across "+api.worldActiveLeagues.length+" leagues ("+checkedRosters+" roster responses); "+candidates.length+" dated candidates, "+review.length+" held, "+events.length+" confirmed cumulative.");

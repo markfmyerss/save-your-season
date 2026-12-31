@@ -555,10 +555,48 @@ const p2PositionReview=new Map([
  ["caosasuna:sergioherrera",["GK",76,78]], // Sergio Herrera
  ["westhamunited:madshermansen",["GK",76,78]], // Mads Hermansen
 ]);
-const p2ExternalEnabled=restoredSeason?[p2ExternalData.version,p2ForwardReviewVersion,p2PositionReviewVersion].includes(p2PriorVersion):canStartCareer&&p2RequestedOpening!=="p2e1"&&p2RequestedOpening!=="legacy";
-const p2PositionReviewEnabled=p2ExternalEnabled&&(restoredSeason?p2PriorVersion===p2PositionReviewVersion:true);
-const p2ForwardReviewEnabled=p2ExternalEnabled&&(restoredSeason?[p2ForwardReviewVersion,p2PositionReviewVersion].includes(p2PriorVersion):true);
-const p2OpeningVersion=p2ExternalEnabled?(p2PositionReviewEnabled?p2PositionReviewVersion:p2ForwardReviewEnabled?p2ForwardReviewVersion:p2ExternalData.version):p2OpeningData.version;
+// Each published version pins its own data sources, rating reviews, live-event
+// eligibility and additional market membership. Extend with a new profile;
+// never overwrite a prior version or silently opt a restored career into it.
+function makeP2CatalogueProfile({version,external=false,forwards=false,positional=false,liveSquads=false,
+ primaryData=p2OpeningData,externalData=p2ExternalData,additionalMarketClubs={},selectable=true,marketExpansion=null,expansionLiveLedger=null}){
+ if(!external&&Object.keys(additionalMarketClubs).length)throw Error("Market expansion needs an external catalogue");
+ const scope=Object.freeze(Object.fromEntries(Object.entries(additionalMarketClubs).map(([id,clubs])=>[id,Object.freeze(clubs.slice())])));
+ return Object.freeze({version,external,forwards,positional,liveSquads,primaryData,externalData,additionalMarketClubs:scope,selectable,marketExpansion,expansionLiveLedger});
+}
+// A4C's marker is deliberately rejected by the live selector. A later
+// owner-approved immutable release must register a different version here.
+function makeP2ExpansionProfile(manifest,ledger=null){
+ const marketExpansion=marketExpansionPolicy.prepareRelease(p2ExternalData,manifest);
+ // Separate approval and an exact version pin are mandatory. The inactive
+ // candidate ledger can never be consumed directly, including in a restored save.
+ if(ledger!==null||manifest.liveSquads===true){
+  if(manifest.liveSquads!==true||ledger?.schema!==1||ledger.active!==true||ledger.profile!==manifest.version||
+     manifest.version.endsWith("-candidate")||!Array.isArray(ledger.events))throw Error("Expansion live ledger not approved for this version");
+ }
+ return makeP2CatalogueProfile({version:marketExpansion.version,external:true,forwards:true,positional:true,
+  liveSquads:ledger!==null,expansionLiveLedger:ledger,externalData:marketExpansion.externalData,additionalMarketClubs:marketExpansion.additionalMarketClubs,marketExpansion});
+}
+const p2CatalogueProfiles=Object.freeze(Object.fromEntries([
+ makeP2CatalogueProfile({version:p2OpeningData.version}),
+ makeP2CatalogueProfile({version:p2ExternalData.version,external:true}),
+ makeP2CatalogueProfile({version:p2ForwardReviewVersion,external:true,forwards:true}),
+ makeP2CatalogueProfile({version:p2PositionReviewVersion,external:true,forwards:true,positional:true,liveSquads:true}),
+ makeP2CatalogueProfile({version:marketExpansionPolicy.candidateVersion,selectable:false}),
+ ...(typeof expansionRelease==="undefined"?[]:[makeP2ExpansionProfile(expansionRelease,expansionReleaseLedger)]),
+].map(profile=>[profile.version,profile])));
+const p2DefaultOpeningVersion=typeof expansionRelease==="undefined"?p2PositionReviewVersion:expansionRelease.version;
+const p2KnownPrior=typeof p2PriorVersion==="string"&&Object.hasOwn(p2CatalogueProfiles,p2PriorVersion)&&p2CatalogueProfiles[p2PriorVersion].selectable;
+if(!restoredSeason&&p2RequestedOpening===marketExpansionPolicy.candidateVersion)throw Error('Expansion candidate is not released');
+const p2OpeningVersion=restoredSeason?(p2KnownPrior?p2PriorVersion:p2OpeningData.version):
+ canStartCareer&&p2RequestedOpening!=="p2e1"&&p2RequestedOpening!=="legacy"?p2DefaultOpeningVersion:p2OpeningData.version;
+const p2OpeningProfile=p2CatalogueProfiles[p2OpeningVersion];
+const p2OpeningEnabled=restoredSeason?p2KnownPrior:canStartCareer&&p2RequestedOpening!=="legacy";
+if(restoredSeason?.opening?.p2OpeningCatalogue&&!p2OpeningEnabled)throw Error("This save needs its original opening catalogue version");
+const p2ExternalEnabled=p2OpeningEnabled&&p2OpeningProfile.external;
+const activeMarketExpansion=p2OpeningEnabled?p2OpeningProfile.marketExpansion:null;
+const p2PositionReviewEnabled=p2OpeningEnabled&&p2OpeningProfile.positional;
+const p2ForwardReviewEnabled=p2OpeningEnabled&&p2OpeningProfile.forwards;
 function p2HasEditorialReview(key){
  return (p2ForwardReviewEnabled&&p2ForwardReview.has(key))||(p2PositionReviewEnabled&&p2PositionReview.has(key));
 }
@@ -573,16 +611,32 @@ function p2ReviewedOverall(key,position,overall){
  if(position!=="FWD"||overall!==expected)throw Error("Forward review does not match frozen identity/rating: "+key);
  return revised;
 }
-const p2OpeningEnabled=restoredSeason?p2PriorVersion===p2OpeningVersion:canStartCareer&&(p2ExternalEnabled||p2RequestedOpening==="p2e1");
-if(restoredSeason?.opening?.p2OpeningCatalogue&&!p2OpeningEnabled)throw Error("This save needs its original opening catalogue version");
-// Use the same coherent date as calendar.js (all seven fixture feeds).
+// Use the same coherent date as calendar.js (all active world fixture feeds).
 // Old saves without the embedded prefix intentionally stay on their original catalogue.
 const liveSquadStartDate=typeof liveSquadData==="undefined"?null:restoredSeason?null:coherentLiveStart(
  new Intl.DateTimeFormat("en-CA",{timeZone:careerLeagueCatalog.leagueFor(managedClub)?.timeZone??"Europe/London",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date()),
  [{fixtures:leagueFixtures},laLigaData,...Object.values(continentalLeagueData),...Object.values(secondTierLeagueData)]);
-const liveSquadEvents=p2PositionReviewEnabled&&typeof liveSquadData!=="undefined"?(restoredSeason?
- (restoredSeason.opening.liveSquadEvents??[]):liveSquadData.events.filter(e=>e.effective<=liveSquadStartDate)):[];
-const liveSquadProjection=liveSquadEvents.length?liveSquadModel.project(p2OpeningData,p2ExternalData,liveSquadEvents,worldCanonicalClub):null;
+function pinnedOpeningEvents(){
+ if(!p2OpeningEnabled||!p2OpeningProfile.liveSquads||typeof liveSquadData==="undefined")return [];
+ const saved=restoredSeason?.opening?.liveSquadEvents??[];
+ const scoped=p2OpeningProfile.expansionLiveLedger;
+ if(!scoped){
+  if(saved.some(e=>e.expansionProfile!==undefined))throw Error("Expansion event in older opening profile");
+  return restoredSeason?saved:liveSquadData.events.filter(e=>e.effective<=liveSquadStartDate);
+ }
+ const through=restoredSeason?restoredSeason.opening.startDate:liveSquadStartDate;
+ if(restoredSeason){
+  const allowed=new Map(scoped.events.map(e=>[e.id,JSON.stringify(e)]));
+  if(saved.some(e=>e.expansionProfile!==undefined&&allowed.get(e.id)!==JSON.stringify(e)||e.effective>through))
+   throw Error("Save expansion prefix does not match approved ledger/date");
+ }
+ return liveSquadModel.expansionPrefix({profile:p2OpeningProfile.version,primary:p2OpeningProfile.primaryData,
+  external:p2OpeningProfile.externalData,cohorts:p2OpeningProfile.additionalMarketClubs,
+  primaryEvents:restoredSeason?saved.filter(e=>e.expansionProfile===undefined):liveSquadData.events,
+  events:restoredSeason?saved.filter(e=>e.expansionProfile!==undefined):scoped.events,through,canonical:worldCanonicalClub});
+}
+const liveSquadEvents=pinnedOpeningEvents();
+const liveSquadProjection=liveSquadEvents.length?liveSquadModel.project(p2OpeningProfile.primaryData,p2OpeningProfile.externalData,liveSquadEvents,worldCanonicalClub):null;
 const liveSquadMovedOutside=new Map();
 function liveSquadEdit(player){return liveSquadProjection?.edits.get(player?.p2OpeningKey??player?.p2ExternalKey)??null;}
 function liveSquadBudgetDelta(club){return (liveSquadProjection?.fees.get(worldCanonicalClub(club))??0)*poundsPerEuro/1e6;}
@@ -593,23 +647,30 @@ function p2IndexName(name,entry){
 }
 function p2RegisterEntry(club,row,denied=false){
  const [key,name,position,birthDate,tm,aliases,overall,valueEur,priceSource,confidence,reserveAffiliation]=row;
- const e={club,key,name,position,birthDate,tm:tm==null?null:String(tm),aliases,overall:denied?overall:p2ReviewedOverall(key,position,overall),valueEur,priceSource,confidence:!denied&&p2HasEditorialReview(key)?"editorial-review":confidence,reserveAffiliation,denied};
+ const expanded=!denied?activeMarketExpansion?.records.get(key):null;
+ if(expanded&&p2HasEditorialReview(key)){
+  const old=(p2ExternalData.clubs[expanded.club]??[]).find(r=>r.key===key);
+  if(!old||p2ReviewedOverall(old.key,old.position,old.overall)!==overall)throw Error("Expansion changed approved OVR: "+key);
+ }
+ const e={club,key,name,position,birthDate,tm:tm==null?null:String(tm),aliases,overall:denied||expanded?overall:p2ReviewedOverall(key,position,overall),valueEur,priceSource,confidence:!denied&&p2HasEditorialReview(key)?"editorial-review":confidence,reserveAffiliation,denied};
  if(p2KeyIndex.has(key))throw Error("Duplicate P2 opening identity");
  p2KeyIndex.set(key,e);if(e.tm){const values=p2TmIndex.get(e.tm)??[];values.push(e);p2TmIndex.set(e.tm,values);}
  for(const n of [name,...aliases])p2IndexName(n,e);
  return e;
 }
-for(const [club,rows] of (liveSquadProjection?[...liveSquadProjection.clubs].map(([club,players])=>[club,players.map(p=>p.row)]):Object.entries(p2OpeningData.clubs))){
+for(const [club,rows] of (liveSquadProjection?[...liveSquadProjection.clubs].map(([club,players])=>[club,players.map(p=>p.row)]):Object.entries(p2OpeningProfile.primaryData.clubs))){
  const entries=rows.map(r=>p2RegisterEntry(club,r));if(entries.length<11||entries.filter(e=>e.position==="GK").length<2)throw Error("Incomplete P2 club "+club);
  p2ClubIndex.set(worldCanonicalClub(club),entries);
 }
 if(liveSquadProjection)for(const [club,players] of liveSquadProjection.outside)liveSquadMovedOutside.set(club,players.map(p=>p2RegisterEntry(club,p.row)));
-for(const [club,...row] of p2OpeningData.denied)p2RegisterEntry(club,row,true);
+for(const [club,...row] of p2OpeningProfile.primaryData.denied)p2RegisterEntry(club,row,true);
 function p2HasPrimaryClub(club){return p2OpeningEnabled&&p2ClubIndex.has(worldCanonicalClub(club));}
 function p2OpeningPlayer(e){
+ const expanded=activeMarketExpansion?.records.get(e.key);
  return {id:e.tm?"tm-"+e.tm:"p2-"+e.key,name:e.name,position:e.position,birthDate:e.birthDate??null,
- ...(e.tm?{transfermarktId:e.tm}:{}),...(Number.isFinite(e.valueEur)&&e.valueEur>0?{valueEur:e.valueEur,p2PriceSource:e.priceSource}:{}),
+ ...(e.tm?{transfermarktId:e.tm}:{}),...(Number.isFinite(e.valueEur)&&e.valueEur>0?{valueEur:e.valueEur,p2PriceSource:expanded?"expansion-estimate":e.priceSource}:{}),
  p2OpeningKey:e.key,p2Aliases:e.aliases,p2OpeningOverall:e.overall,p2RatingConfidence:e.confidence,verifiedSenior:true,
+ ...(expanded?{expansionProfileVersion:activeMarketExpansion.version,expansionKey:e.key,primaryPosition:expanded.expansion.role,modeledValue:true}:{}),
  ...(e.reserveAffiliation?{reserveAffiliation:e.reserveAffiliation}:{}),originalClub:liveSquadProjection?.edits.get(e.key)?.originalClub??e.club};
 }
 function p2PrimaryRoster(club){
@@ -624,7 +685,7 @@ function p2PrimaryLeagueRosters(original){
 }
 function p2PrimaryMarketPlayers(leagueFor){
  if(!p2OpeningEnabled)return [];
- return [...p2ClubIndex,...liveSquadMovedOutside].flatMap(([club,entries])=>entries.map(e=>({...p2OpeningPlayer(e),club,league:leagueFor(club),marketId:"p2-"+e.key})));
+ return [...p2ClubIndex,...liveSquadMovedOutside].flatMap(([club,entries])=>entries.filter(e=>!activeMarketExpansion?.records.has(e.key)||expansionPlayerRecord(p2OpeningPlayer(e))?.recruit).map(e=>({...p2OpeningPlayer(e),club,league:leagueFor(club),marketId:"p2-"+e.key})));
 }
 function p2IdentityTm(p){const id=p?.transfermarktId??(String(p?.id??"").startsWith("tm-")?String(p.id).slice(3):null);return id==null?null:String(id);}
 function p2EntryMatches(p,e,allowUnknownBirth=false){
@@ -634,7 +695,7 @@ function p2EntryMatches(p,e,allowUnknownBirth=false){
  if(p.birthDate&&e.birthDate)return p.birthDate===e.birthDate;
  return allowUnknownBirth;
 }
-const p2LoanRows=p2OpeningData.reviewedLoans.map(r=>({...r,tm:r.tmId==null?null:String(r.tmId),birthDate:r.birth}));
+const p2LoanRows=p2OpeningProfile.primaryData.reviewedLoans.map(r=>({...r,tm:r.tmId==null?null:String(r.tmId),birthDate:r.birth}));
 function p2ReviewedLoanMatch(p){if(liveSquadEdit(p)?.registrationChanged)return null;return p2OpeningEnabled?p2LoanRows.find(r=>p2EntryMatches(p,r,true)):null;}
 function p2ReviewedLoanPlayer(r){
  return {id:r.tm?"tm-"+r.tm:"p2-"+r.personId,name:r.name,position:r.position,birthDate:r.birth,
@@ -690,7 +751,7 @@ function p2LoanCommitments(){
 
 function p2TransferProvenance(player){
  if(!p2OpeningEnabled||!player||!(player.p2OpeningKey||player.p2ReviewedPersonId||player.p2ExternalKey))return {};
- return Object.fromEntries(["p2OpeningKey","p2ExternalKey","p2ExternalMatchOnly","p2Aliases","p2ReviewedPersonId","p2OpeningOverall","p2RatingConfidence","p2PriceSource","verifiedSenior","reserveAffiliation","birthDate","transfermarktId","originalClub"].filter(k=>Object.hasOwn(player,k)).map(k=>[k,player[k]]));
+ return Object.fromEntries([...(player.expansionProfileVersion?["primaryPosition","modeledValue"]:[]),"p2OpeningKey","p2ExternalKey","p2ExternalMatchOnly","p2Aliases","p2ReviewedPersonId","p2OpeningOverall","p2RatingConfidence","p2PriceSource","verifiedSenior","reserveAffiliation","birthDate","transfermarktId","originalClub","expansionProfileVersion","expansionKey"].filter(k=>Object.hasOwn(player,k)).map(k=>[k,player[k]]));
 }
 // Before any runtime code can seed development from the old hand-built United snapshot.
 if(p2OpeningEnabled&&!restoredSeason){
@@ -703,20 +764,36 @@ if(p2OpeningEnabled&&!restoredSeason){
 // still simulate opponents in this *trial*, but cannot introduce unreviewed
 // real players to a managed squad or the transfer market.
 function p2TransferCandidate(p){
+ if(p?.expansionProfileVersion){
+  const row=expansionPlayerRecord(p);
+  if(!row)return false; // no forged draft/foreign-version provenance
+  // Once actually signed in the career, current ownership is resolved at
+  // the transaction boundary rather than from the old opening registration.
+  if(!row.recruit&&!p.careerContract&&!expansionLoanResolved(p))return false;
+ }
  if(!p2OpeningEnabled)return true;
  if(!p)return false;
  if(p.p2Anonymous||p.p2ExternalMatchOnly)return false;
  if(p.fictional)return !String(p.id??"").startsWith("cup-only-");
- if(p2ExternalEnabled&&p.p2ExternalKey){const e=p2ExternalRecord(p);return Boolean(e?.recruit&&Number.isInteger(e.overall));}
+ if(p2ExternalEnabled&&p.p2ExternalKey){const e=p2ExternalRecord(p);return Boolean((e?.recruit||expansionLoanResolved(p))&&Number.isInteger(e?.overall));}
  if(!Number.isInteger(p2InitialOverall(p)))return false;
  return !p.p2ReviewedPersonId||Boolean(p.realLoanReturned);
 }
 
 // Separate evidence indexes, never merged into the authoritative primary index.
 const p2ExternalClubIndex=new Map(),p2ExternalKeyIndex=new Map();
-for(const [raw,baseRows] of Object.entries(p2ExternalData.clubs)){
+for(const [raw,baseRows] of Object.entries(p2OpeningProfile.externalData.clubs)){
  const retained=baseRows.filter(e=>!liveSquadProjection?.externalKeys.has(e.key));
  const rows=p2ForwardReviewEnabled?retained.map(e=>{
+  // Expansion release rows are already reviewed, not raw v1 ratings.
+  if(e.kind==="expansion"){
+   if(!activeMarketExpansion?.records.has(e.key))throw Error("Unscoped expansion registration");
+   if(p2HasEditorialReview(e.key)){
+    const old=(p2ExternalData.clubs[raw]??[]).find(r=>r.key===e.key);
+    if(!old||p2ReviewedOverall(old.key,old.position,old.overall)!==e.overall)throw Error("Expansion changed approved OVR: "+e.key);
+   }
+   return e;
+  }
   const overall=p2ReviewedOverall(e.key,e.position,e.overall);
   return overall===e.overall?e:{...e,overall,confidence:"editorial-review"};
  }):retained;
@@ -729,6 +806,74 @@ function p2ExternalRecord(p){
  const e=p2ExternalKeyIndex.get(p?.p2ExternalKey);
  return e&&p.name===e.name&&p.birthDate===e.birth&&p.position===e.position&&p2IdentityTm(p)===(e.tm??null)?e:null;
 }
+// All helpers are scoped to the save-pinned profile. An old career has no
+// expansion clubs even if a future registry knows them.
+function expansionClubPolicy(club){return marketExpansionPolicy.clubPolicy(activeMarketExpansion,worldCanonicalClub(club));}
+function expansionPlayerRecord(player){
+ const row=marketExpansionPolicy.rowPolicy(activeMarketExpansion,player),edit=liveSquadEdit(player);
+ if(!row||!edit?.registrationChanged)return row;
+ // The original approved evidence remains in records. A confirmed registration
+ // is not evidence of a new contract term, wage or independently verified title.
+ const current={...row,club:worldCanonicalClub(edit.event.to),contractExpiry:edit.expiry??null,contractSource:edit.expiry?edit.event.source:null,
+  expansion:{...row.expansion,rightsClub:null,currentRightsVerified:false,currentContractVerified:Boolean(edit.expiry)}};
+ current.recruit=row.recruit&&marketExpansionPolicy.saleReady(current,activeMarketExpansion.admissionStandard);
+ return current;
+}
+function expansionRouteStatus(player,seller,buyer,kind="sale"){
+ seller=worldCanonicalClub(seller);buyer=worldCanonicalClub(buyer);
+ if(!expansionClubPolicy(seller)&&!expansionClubPolicy(buyer))return {allowed:true,reason:null};
+ const roster=typeof marketCpuRoster==="function"&&expansionClubPolicy(seller)?marketCpuRoster(seller):[];
+ const index=player&&roster.length?marketRosterPlayerIndex(roster,player):-1;
+ const current=index>=0?roster[index]:null;
+ const date=marketToday();
+ // Academy players and others who joined during the career have no opening row.
+ const joinedInCareer=expansionUsesEstimates()&&Boolean(current)&&!current.expansionProfileVersion;
+ const careerOwned=Boolean(current&&(joinedInCareer||expansionLoanResolved(current)||marketExpansionPolicy.isoDate(current.careerContract?.expiry)&&
+  current.careerContract.expiry>=date)&&!realWorldLoanInfo(current,seller)&&!activeCareerLoanForMarketPlayer({...current,club:seller}));
+ const buyerLeagueId=careerWorldMembership.get(buyer)??careerLeagueCatalog.leagueFor(buyer)?.id??expansionClubPolicy(buyer)?.leagueId??null;
+ return marketExpansionPolicy.route(activeMarketExpansion,{player,seller,buyer,kind,date,careerOwned,buyerLeagueId,effectiveRow:expansionPlayerRecord(player)});
+}
+function expansionRouteAllowed(player,seller,buyer,kind="sale"){return expansionRouteStatus(player,seller,buyer,kind).allowed;}
+function expansionBudget(club,window){
+ const c=worldCanonicalClub(club),base=marketExpansionPolicy.budget(activeMarketExpansion,c,window);
+ return base!==undefined&&expansionClubPolicy(c)?.cpuRecruit===true&&window==="january"&&seasonYear===2026?Math.max(0,base+liveSquadBudgetDelta(c)):base;
+}
+function expansionWageScreen(club){return marketExpansionPolicy.wageScreen(activeMarketExpansion,worldCanonicalClub(club));}
+// Reviewed opening loans of the new cohorts, or an empty list for every
+// published or verified-only profile. Owners are exact reviewed names.
+let expansionLoanCommitmentCache;
+function expansionLoanCommitments(){
+ return expansionLoanCommitmentCache??=!expansionUsesEstimates()?[]:[...activeMarketExpansion.records.values()].filter(r=>r.expansion.loanRestricted).map(row=>{
+  const clock=marketExpansionPolicy.loanClock(row),tracked=p2HasPrimaryClub(clock.owner)||Boolean(expansionClubPolicy(clock.owner));
+  if(tracked!==clock.ownerTracked)throw Error("Loan owner is not a reviewed club: "+clock.owner);
+  return {key:row.key,name:row.name,row,borrower:worldCanonicalClub(row.club),parent:worldCanonicalClub(clock.owner),tracked,expiry:clock.end,estimatedExpiry:clock.estimated};
+ });
+}
+function expansionLoanReturn(player){
+ const key=player?.p2ExternalKey;if(!key||!activeMarketExpansion)return null;
+ return (seasonOpening.loanReturns??[]).find(r=>r.expansionLoanKey===key)??null;
+}
+// Back at a modelled owner, so the opening loan no longer blocks him.
+function expansionLoanResolved(player){const r=expansionLoanReturn(player);return Boolean(r&&!r.untrackedOwner&&expansionPlayerRecord(player));}
+function expansionUsesEstimates(){return marketExpansionPolicy.usesEstimates(activeMarketExpansion);}
+// Ageing, retirement and academy replacement only. MLS contract renewals,
+// releases and incoming signings still need their own roster rules.
+function expansionGenerationAllowed(club){return expansionLifecycleAllowed(club)||expansionUsesEstimates();}
+function expansionLifecycleAllowed(club){
+ const c=expansionClubPolicy(club);
+ return !c||c.leagueId!=="mls"&&c.cpuRecruit===true;
+}
+function expansionClubCanReceive(club){
+ const c=expansionClubPolicy(club);return !c||c.leagueId!=="mls"&&c.cpuRecruit===true||expansionMlsBuyer(club);
+}
+function expansionPathwaysActive(){return activeMarketExpansion?.transferPathways===true;}
+function expansionMlsBuyer(club){return expansionPathwaysActive()&&expansionClubPolicy(club)?.leagueId==="mls";}
+function expansionLocalUsd(player,pounds){
+ if(!activeMarketExpansion||!player)return null;
+ const club=player.marketId?currentMarketClub(player):player.club??managedClub;
+ if(expansionClubPolicy(club)?.leagueId!=="mls")return null;
+ return marketExpansionPolicy.usdDisplay(pounds,activeMarketExpansion);
+}
 function p2ExternalImpact(club){
  const tier=domesticCupClubMap.get(club)?.tier??4;
  return ({1:.92,2:.84,3:.76,4:.70,5:.65})[tier]??.65;
@@ -736,14 +881,15 @@ function p2ExternalImpact(club){
 function p2ExternalPlayer(e){
  const club=worldCanonicalClub(e.club);
  return {id:e.tm?"tm-"+e.tm:"p2ext-"+e.key,name:e.name,position:e.position,birthDate:e.birth,
-  ...(e.tm?{transfermarktId:e.tm}:{}),...(e.valueEur?{valueEur:e.valueEur,p2PriceSource:"dated-proxy"}:{}),
+  ...(e.tm?{transfermarktId:e.tm}:{}),...(e.valueEur?{valueEur:e.valueEur,p2PriceSource:e.kind==="expansion"?"expansion-estimate":"dated-proxy"}:{}),
   ...(Number.isInteger(e.overall)?{p2OpeningOverall:e.overall}:{}),...(e.kind==="domestic"?{impact:p2ExternalImpact(club),impactVersion:goalModelVersion}:{}),
   p2ExternalKey:e.key,p2ExternalMatchOnly:!e.recruit,p2Aliases:e.aliases,p2RatingConfidence:e.confidence,
+  ...(e.kind==="expansion"?{expansionProfileVersion:activeMarketExpansion.version,expansionKey:e.key,primaryPosition:e.expansion.role,modeledValue:true}:{}),
   verifiedSenior:true,originalClub:club};
 }
-function p2ExternalMarketPlayers(){
+function p2ExternalMarketPlayers(leagueFor=()=>null){
  if(!p2ExternalEnabled)return [];
- return [...p2ExternalClubIndex].flatMap(([club,rows])=>rows.filter(e=>e.recruit).map(e=>({...p2ExternalPlayer(e),club,league:"Other clubs",marketId:"p2ext-"+e.key})));
+ return [...p2ExternalClubIndex].flatMap(([club,rows])=>rows.filter(e=>e.recruit).map(e=>({...p2ExternalPlayer(e),club,league:leagueFor(club)??"Other clubs",marketId:"p2ext-"+e.key})));
 }
 function p2ExternalRoster(club){
  if(!p2ExternalEnabled)return null;

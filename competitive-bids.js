@@ -52,17 +52,23 @@ function chooseCompetitiveBid(bids){
  return viable.filter(b=>b.fee>=best*.93).sort((a,b)=>(.75*b.fee/best+.25*b.preference)-(.75*a.fee/best+.25*a.preference)||b.fee-a.fee||a.club.localeCompare(b.club))[0];
 }
 function cpuBidRecruitment(fit){return {type:fit.strategy,ovr:fit.ovr,standard:Math.round(fit.standard),targetRole:fit.targetRole,targetQuality:fit.targetQuality,targetFloor:fit.targetFloor,...(fit.replacementId?{replacementId:fit.replacementId,replacementStage:fit.replacementStage}:{} )};}
-function cpuBidCandidate(player,record,seller,buyer,date,global){
+function cpuBidCandidate(player,record,seller,buyer,date,global,scouted=false){
  if(!p2TransferCandidate(player))return null;
  if(buyer.club===seller.club||global&&(standings.has(seller.club)&&standings.has(buyer.club))||buyer.budget<1||buyer.roster.length+(buyer.pendingBidCount??pendingCpuBidsForClub(buyer.club))>=31||(buyer.pendingBidCount??pendingCpuBidsForClub(buyer.club))>=2)return null;
  const rivalry=transferRivalry(seller.club,buyer.club),key=marketPlayerKey(player,seller.club);
- if(marketRandom(date+key+buyer.club)>(record.established?.11:.21)*rivalryOfferMultiplier(rivalry))return null;
- const establishedPremium=cpuEstablishedPremium(record,seller,buyer,rivalry);if(establishedPremium===null)return null;
- const fit=formationRecruitmentFit(player,seller.club,buyer,record);if(!fit||fit.score<.48)return null;
+ // A pathway target has already passed its own interest check.
+ if(!scouted&&marketRandom(date+key+buyer.club)>(record.established?.11:.21)*rivalryOfferMultiplier(rivalry))return null;
+ let establishedPremium=cpuEstablishedPremium(record,seller,buyer,rivalry);
+ // Moving to a top-five league is itself a step up for an established player.
+ if(establishedPremium===null&&scouted==="step"&&rivalry!=="major"&&buyer.standard>=seller.standard-2)establishedPremium=.25;
+ if(establishedPremium===null)return null;
+ let fit=formationRecruitmentFit(player,seller.club,buyer,record);
+ if(scouted==="step"&&!(fit?.score>=.48))fit=stepUpRecruitmentFit(player,seller.club,buyer);
+ if(!fit||fit.score<.48)return null;
  const premium=sellerTerms({marketValue:fit.value*1e6,age:fit.age,playingShare:cpuPlayerProfile(player,seller.club)?.[0]??null,rivalry}).premium;
  const fee=roundTransferFee(fit.value*(.9+fit.need*.25+establishedPremium)*(1+premium));if(fee>buyer.budget||!replacementBudgetAllows(buyer,fit,fee))return null;
   const decision=assessCareerTransferPreference(player,seller,buyer,fit);if(!decision.willing)return null;
-  if(record.replacementAssessment&&!record.replacementAssessment.allowed){noteReplacementInterest(seller,player,record.replacementAssessment);return null;}
+  if(record.replacementAssessment&&!record.replacementAssessment.allowed&&!expansionStepSale(player,seller,buyer)){noteReplacementInterest(seller,player,record.replacementAssessment);return null;}
   return {buyer,seller,player,record,fit,fee,decision};
 }
 function createCpuBidGroup(primary,buyers,date,global){
@@ -86,12 +92,13 @@ function createCpuBidGroup(primary,buyers,date,global){
  return group;
 }
 function commitCpuBid(group,bid,player,fit,date){
+ if(typeof expansionRouteAllowed==="function"&&!expansionRouteAllowed(player,group.from,bid.club,"sale"))return false;
  if(!p2TransferCandidate(player)||group.status!=='pending'||bid.status!=='pending'||group.windowKey!==marketWindowKey()||cpuPlayerMovedThisWindow({...player,club:group.from})||bid.fee>unreservedRecruitBudget(bid.club,group.id)+1e-6)return false;
  const sellerRoster=careerRosters[group.from]??marketExternalRoster(group.from,true),buyerRoster=careerRosters[bid.club]??marketExternalRoster(bid.club,true);
  const index=sellerRoster?.findIndex(p=>marketPlayerKey(p,group.from)===group.key&&fitnessIdentity(p,group.from)===group.identity)??-1;
  if(index<0||!p2TransferCandidate(sellerRoster[index])||!buyerRoster||sellerRoster.length<=20||buyerRoster.length>=31||buyerRoster.some(p=>sameLoanPlayer(p,player))||realWorldLoanInfo(sellerRoster[index],group.from))return false;
  const sellerContext=recruitmentContext(group.from),departure=replacementAssessment(sellerContext,sellerRoster[index],group.id);
- if(!departure.allowed){noteReplacementInterest(sellerContext,sellerRoster[index],departure);return false;}
+ if(!departure.allowed&&!expansionStepSale(sellerRoster[index],sellerContext,recruitmentContext(bid.club))){noteReplacementInterest(sellerContext,sellerRoster[index],departure);return false;}
  const moved=sellerRoster[index],receipt={...moved,id:moved.id??'cpu-'+group.key,originalClub:moved.originalClub??group.from,valueEur:moved.valueEur??fit.value*1e6/poundsPerEuro,primaryPosition:primaryPosition(moved,group.from),fitnessIdentityKey:fitnessIdentity(moved,group.from),marketImpact:marketBasedImpact(moved,group.from),impact:playerImpact(moved,group.from),impactVersion:goalModelVersion};
  const requirements=recordReplacementDeparture(sellerContext,moved,departure);
  receipt.careerContract=cpuNewContract(moved,group.from,bid.club,date);
@@ -107,7 +114,7 @@ function settleCpuBidGroups(date){
  for(const group of pendingCpuBidGroups().filter(g=>g.dueDate<=date)){
   const seller=recruitmentContext(group.from),player=seller.roster.find(p=>marketPlayerKey(p,group.from)===group.key&&fitnessIdentity(p,group.from)===group.identity);
   if(!player||seller.roster.length<=20||realWorldLoanInfo(player,group.from)||cpuPlayerMovedThisWindow({...player,club:group.from})){closeCpuBidGroup(group,'withdrawn');continue;}
-  const record=formationSellerOptions(seller,group.global,group.id).find(r=>r.player===player);if(!record||record.replacementAssessment&&!record.replacementAssessment.allowed){if(record)noteReplacementInterest(seller,player,record.replacementAssessment);closeCpuBidGroup(group,'withdrawn');continue;}
+  const record=formationSellerOptions(seller,group.global,group.id).find(r=>r.player===player);if(!record||record.replacementAssessment&&!record.replacementAssessment.allowed&&!group.bids.some(b=>b.status==='pending'&&expansionStepSale(player,seller,recruitmentContext(b.club)))){if(record)noteReplacementInterest(seller,player,record.replacementAssessment);closeCpuBidGroup(group,'withdrawn');continue;}
   const eligible=[];
   for(const bid of group.bids){if(bid.status!=='pending')continue;const buyer=recruitmentContext(bid.club);buyer.budget=unreservedRecruitBudget(bid.club,group.id);
    if(buyer.roster.length>=31||bid.fee>buyer.budget+1e-6||cpuEstablishedPremium(record,seller,buyer,transferRivalry(group.from,bid.club))===null){bid.status='withdrawn';continue;}

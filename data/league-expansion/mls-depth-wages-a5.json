@@ -1,0 +1,257 @@
+{
+  "schema": 1,
+  "source": "https://www.mlsplayers.org/salary-guide",
+  "asOf": "2026-10-09",
+  "active": false,
+  "scope": "Exact normalized name, canonical club and broad position matches in published annual salary snapshot, not current wage or cap charge, no inferred contracts.",
+  "matches": [
+    {
+      "candidateId": "mls-opta:613951",
+      "reportedName": "Isaac Walker",
+      "reportedClub": "Charlotte FC",
+      "reportedPosition": "Goalkeeper",
+      "baseAnnualUsd": 113400,
+      "guaranteedAnnualUsd": 123474
+    },
+    {
+      "candidateId": "mls-opta:315200547",
+      "reportedName": "Luke Pruter",
+      "reportedClub": "Columbus Crew",
+      "reportedPosition": "Goalkeeper",
+      "baseAnnualUsd": 113400,
+      "guaranteedAnnualUsd": 113400
+    },
+    {
+      "candidateId": "mls-opta:483018",
+      "reportedName": "Logan Erb",
+      "reportedClub": "Houston Dynamo",
+      "reportedPosition": "Goalkeeper",
+      "baseAnnualUsd": 88025,
+      "guaranteedAnnualUsd": 100980
+    },
+    {
+      "candidateId": "mls-opta:495730",
+      "reportedName": "Xavier Valdez",
+      "reportedClub": "Nashville SC",
+      "reportedPosition": "Goalkeeper",
+      "baseAnnualUsd": 88025,
+      "guaranteedAnnualUsd": 98025
+    },
+    {
+      "candidateId": "mls-opta:315200210",
+      "reportedName": "Donovan Parisian",
+      "reportedClub": "New England Revolution",
+      "reportedPosition": "Goalkeeper",
+      "baseAnnualUsd": 88025,
+      "guaranteedAnnualUsd": 88025
+    },
+    {
+      "candidateId": "mls-opta:250963",
+      "reportedName": "George Marks",
+      "reportedClub": "Philadelphia Union",
+      "reportedPosition": "Goalkeeper",
+      "baseAnnualUsd": 125000,
+      "guaranteedAnnualUsd": 140938
+    },
+    {
+      "candidateId": "mls-opta:315194077",
+      "reportedName": "Max Kerkvliet",
+      "reportedClub": "Real Salt Lake",
+      "reportedPosition": "Goalkeeper",
+      "baseAnnualUsd": 88025,
+      "guaranteedAnnualUsd": 88025
+    },
+    {
+      "candidateId": "mls-opta:495812",
+      "reportedName": "Max Anchor",
+      "reportedClub": "Seattle Sounders FC",
+      "reportedPosition": "Goalkeeper",
+      "baseAnnualUsd": 113400,
+      "guaranteedAnnualUsd": 113400
+    },
+    {
+      "candidateId": "mls-opta:564721",
+      "reportedName": "Adisa De Rosario",
+      "reportedClub": "Toronto FC",
+      "reportedPosition": "Goalkeeper",
+      "baseAnnualUsd": 88025,
+      "guaranteedAnnualUsd": 104638
+    },
+    {
+      "candidateId": "mls-opta:213875",
+      "reportedName": "Adrián Zendejas",
+      "reportedClub": "Vancouver Whitecaps",
+      "reportedPosition": "Goalkeeper",
+      "baseAnnualUsd": 113400,
+      "guaranteedAnnualUsd": 113400
+    },
+    {
+      "candidateId": "mls-opta:214552",
+      "reportedName": "Nicholas Hagen",
+      "reportedClub": "Columbus Crew",
+      "reportedPosition": "Goalkeeper",
+      "baseAnnualUsd": 165000,
+      "guaranteedAnnualUsd": 183600
+    },
+    {
+      "candidateId": "mls-opta:60238",
+      "reportedName": "Stefan Frei",
+      "reportedClub": "Seattle Sounders FC",
+      "reportedPosition": "Goalkeeper",
+      "baseAnnualUsd": 365000,
+      "guaranteedAnnualUsd": 390750
+    },
+    {
+      "candidateId": "mls-opta:436988",
+      "reportedName": "Hunter Sulte",
+      "reportedClub": "Portland Timbers",
+      "reportedPosition": "Goalkeeper",
+      "baseAnnualUsd": 135000,
+      "guaranteedAnnualUsd": 153250
+    },
+    {
+      "candidateId": "mls-opta:234311",
+      "reportedName": "Luis Barraza",
+      "reportedClub": "Inter Miami",
+      "reportedPosition": "Goalkeeper",
+      "baseAnnualUsd": 113400,
+      "guaranteedAnnualUsd": 120900
+    },
+    {
+      "candidateId": "mls-opta:315200626",
+      "reportedName": "Tristan Himes",
+      "reportedClub": "Orlando City SC",
+      "reportedPosition": "Goalkeeper",
+      "baseAnnualUsd": 113400,
+      "guaranteedAnnualUsd": 122547
+    },
+    {
+      "candidateId": "mls-opta:315200585",
+      "reportedName": "Cabral Carter",
+      "reportedClub": "LAFC",
+      "reportedPosition": "Goalkeeper",
+      "baseAnnualUsd": 88025,
+      "guaranteedAnnualUsd": 91775
+    },
+    {
+      "candidateId": "mls-opta:315206985",
+      "reportedName": "Connor Dale",
+      "reportedClub": "FC Cincinnati",
+      "reportedPosition": "Goalkeeper",
+      "baseAnnualUsd": 88025,
+      "guaranteedAnnualUsd": 115283
+    },
+    {
+      "candidateId": "mls-opta:315194489",
+      "reportedName": "Tobias Szewczyk",
+      "reportedClub": "New York Red Bulls",
+      "reportedPosition": "Goalkeeper",
+      "baseAnnualUsd": 88025,
+      "guaranteedAnnualUsd": 110640
+    },
+    {
+      "candidateId": "mls-opta:539969",
+      "reportedName": "Stanislav Lapkes",
+      "reportedClub": "Columbus Crew",
+      "reportedPosition": "Goalkeeper",
+      "baseAnnualUsd": 88025,
+      "guaranteedAnnualUsd": 107115
+    },
+    {
+      "candidateId": "mls-opta:211539",
+      "reportedName": "Greg Ranjitsingh",
+      "reportedClub": "New York City FC",
+      "reportedPosition": "Goalkeeper",
+      "baseAnnualUsd": 113400,
+      "guaranteedAnnualUsd": 113400
+    },
+    {
+      "candidateId": "mls-opta:315198652",
+      "reportedName": "Jack Kortkamp",
+      "reportedClub": "Sporting Kansas City",
+      "reportedPosition": "Goalkeeper",
+      "baseAnnualUsd": 88025,
+      "guaranteedAnnualUsd": 90025
+    },
+    {
+      "candidateId": "mls-opta:315200494",
+      "reportedName": "Santiago Pita",
+      "reportedClub": "Atlanta United",
+      "reportedPosition": "Attacking Midfield",
+      "baseAnnualUsd": 88025,
+      "guaranteedAnnualUsd": 88025
+    },
+    {
+      "candidateId": "mls-opta:559455",
+      "reportedName": "Nimfasha Berchimas",
+      "reportedClub": "Charlotte FC",
+      "reportedPosition": "Left Wing",
+      "baseAnnualUsd": 150000,
+      "guaranteedAnnualUsd": 164934
+    },
+    {
+      "candidateId": "mls-opta:315204115",
+      "reportedName": "Daniel Sumalla",
+      "reportedClub": "Inter Miami",
+      "reportedPosition": "Center-back",
+      "baseAnnualUsd": 88025,
+      "guaranteedAnnualUsd": 88025
+    },
+    {
+      "candidateId": "mls-opta:495767",
+      "reportedName": "Thomas Williams",
+      "reportedClub": "Nashville SC",
+      "reportedPosition": "Center-back",
+      "baseAnnualUsd": 150000,
+      "guaranteedAnnualUsd": 163875
+    },
+    {
+      "candidateId": "mls-opta:315197330",
+      "reportedName": "Kayne Rizvanovich",
+      "reportedClub": "Minnesota United",
+      "reportedPosition": "Goalkeeper",
+      "baseAnnualUsd": 88025,
+      "guaranteedAnnualUsd": 93493
+    },
+    {
+      "candidateId": "mls-opta:501668",
+      "reportedName": "Paul Walters",
+      "reportedClub": "FC Cincinnati",
+      "reportedPosition": "Goalkeeper",
+      "baseAnnualUsd": 113400,
+      "guaranteedAnnualUsd": 121367
+    },
+    {
+      "candidateId": "mls-opta:315200214",
+      "reportedName": "Andrew Johnson",
+      "reportedClub": "Charlotte FC",
+      "reportedPosition": "Center-back",
+      "baseAnnualUsd": 88025,
+      "guaranteedAnnualUsd": 89309
+    },
+    {
+      "candidateId": "mls-opta:534584",
+      "reportedName": "Nolan Miller",
+      "reportedClub": "Orlando City SC",
+      "reportedPosition": "Center-back",
+      "baseAnnualUsd": 88025,
+      "guaranteedAnnualUsd": 88025
+    },
+    {
+      "candidateId": "mls-opta:315200419",
+      "reportedName": "Wyatt Meyer",
+      "reportedClub": "Sporting Kansas City",
+      "reportedPosition": "Center-back",
+      "baseAnnualUsd": 113400,
+      "guaranteedAnnualUsd": 116550
+    },
+    {
+      "candidateId": "mls-opta:227733",
+      "reportedName": "Kyle Smith",
+      "reportedClub": "FC Cincinnati",
+      "reportedPosition": "Right-back",
+      "baseAnnualUsd": 113400,
+      "guaranteedAnnualUsd": 118400
+    }
+  ]
+}

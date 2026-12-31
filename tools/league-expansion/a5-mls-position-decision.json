@@ -1,0 +1,499 @@
+{
+  "schema": 1,
+  "decidedOn": "2026-12-31",
+  "ownerStatement": "49 all verified.",
+  "decision": "Owner approved the 49 position and rating proposals from the preceding review. This is not current registration or rights verification, or approval of the separate 46 proposals.",
+  "proposalSha256": "e078f533ac0728078e00f83505aa4d0e44a2ff6d0b0b8cd02882e59c5e72d27f",
+  "approved": [
+    {
+      "personKey": "exp:tm:943910",
+      "candidateId": "mls-opta:533266",
+      "name": "Luke Brennan",
+      "club": "Atlanta United FC",
+      "position": "FWD",
+      "overall": 66,
+      "potential": 71,
+      "valueEur": 450000
+    },
+    {
+      "personKey": "exp:tm:272999",
+      "candidateId": "mls-opta:179018",
+      "name": "Miguel Almirón",
+      "club": "Atlanta United FC",
+      "position": "FWD",
+      "overall": 78,
+      "potential": 78,
+      "valueEur": 7000000
+    },
+    {
+      "personKey": "exp:tm:688614",
+      "candidateId": "mls-opta:315206613",
+      "name": "Noah Streit",
+      "club": "CF Montréal",
+      "position": "MID",
+      "overall": 68,
+      "potential": 73,
+      "valueEur": 450000
+    },
+    {
+      "personKey": "exp:tm:1039953",
+      "candidateId": "mls-opta:499511",
+      "name": "Olger Escobar",
+      "club": "CF Montréal",
+      "position": "MID",
+      "overall": 65,
+      "potential": 71,
+      "valueEur": 475000
+    },
+    {
+      "personKey": "exp:tm:568179",
+      "candidateId": "mls-opta:437110",
+      "name": "Dante Sealy",
+      "club": "CF Montréal",
+      "position": "FWD",
+      "overall": 68,
+      "potential": 71,
+      "valueEur": 1400000
+    },
+    {
+      "personKey": "exp:tm:1193854",
+      "candidateId": "mls-opta:315200283",
+      "name": "Robert Turdean",
+      "club": "Chicago Fire FC",
+      "position": "MID",
+      "overall": 64,
+      "potential": 74,
+      "valueEur": 300000
+    },
+    {
+      "personKey": "exp:tm:421807",
+      "candidateId": "mls-opta:430906",
+      "name": "Maren Haile-Selassie",
+      "club": "Chicago Fire FC",
+      "position": "FWD",
+      "overall": 75,
+      "potential": 76,
+      "valueEur": 2250000
+    },
+    {
+      "personKey": "exp:tm:345621",
+      "candidateId": "mls-opta:244766",
+      "name": "Mauricio Pineda",
+      "club": "Chicago Fire FC",
+      "position": "MID",
+      "overall": 70,
+      "potential": 70,
+      "valueEur": 1200000
+    },
+    {
+      "personKey": "exp:tm:543501",
+      "candidateId": "mls-opta:438251",
+      "name": "Ibrahim Sadiq",
+      "club": "Colorado Rapids",
+      "position": "FWD",
+      "overall": 71,
+      "potential": 72,
+      "valueEur": 2000000
+    },
+    {
+      "personKey": "exp:tm:1182320",
+      "candidateId": "mls-opta:499685",
+      "name": "Tristan Brown",
+      "club": "Columbus Crew",
+      "position": "DEF",
+      "overall": 64,
+      "potential": 71,
+      "valueEur": 175000
+    },
+    {
+      "personKey": "exp:tm:994277",
+      "candidateId": "mls-opta:541435",
+      "name": "Gavin Turner",
+      "club": "D.C. United",
+      "position": "MID",
+      "overall": 62,
+      "potential": 68,
+      "valueEur": 125000
+    },
+    {
+      "personKey": "exp:tm:989271",
+      "candidateId": "mls-opta:315206006",
+      "name": "Bryan Ramirez",
+      "club": "FC Cincinnati",
+      "position": "MID",
+      "overall": 72,
+      "potential": 73,
+      "valueEur": 2500000
+    },
+    {
+      "personKey": "exp:tm:1186346",
+      "candidateId": "mls-opta:315200554",
+      "name": "Ademar Chavez",
+      "club": "FC Cincinnati",
+      "position": "FWD",
+      "overall": 63,
+      "potential": 72,
+      "valueEur": 70000
+    },
+    {
+      "personKey": "exp:tm:1246471",
+      "candidateId": "mls-opta:315197332",
+      "name": "Stefan Chirila",
+      "club": "FC Cincinnati",
+      "position": "FWD",
+      "overall": 67,
+      "potential": 74,
+      "valueEur": 225000
+    },
+    {
+      "personKey": "exp:tm:999302",
+      "candidateId": "mls-opta:497040",
+      "name": "Gerardo Valenzuela",
+      "club": "FC Cincinnati",
+      "position": "MID",
+      "overall": 71,
+      "potential": 75,
+      "valueEur": 1700000
+    },
+    {
+      "personKey": "exp:tm:744853",
+      "candidateId": "mls-opta:315206164",
+      "name": "Herman Johansson",
+      "club": "FC Dallas",
+      "position": "DEF",
+      "overall": 73,
+      "potential": 73,
+      "valueEur": 1700000
+    },
+    {
+      "personKey": "exp:tm:876809",
+      "candidateId": "mls-opta:537185",
+      "name": "Bernard Kamungo",
+      "club": "FC Dallas",
+      "position": "MID",
+      "overall": 70,
+      "potential": 73,
+      "valueEur": 1100000
+    },
+    {
+      "personKey": "exp:tm:156779",
+      "candidateId": "mls-opta:179028",
+      "name": "Erik Thommy",
+      "club": "LA Galaxy",
+      "position": "MID",
+      "overall": 71,
+      "potential": 71,
+      "valueEur": 1200000
+    },
+    {
+      "personKey": "exp:tm:978037",
+      "candidateId": "mls-opta:543959",
+      "name": "Igor Jesus",
+      "club": "LAFC",
+      "position": "MID",
+      "overall": 72,
+      "potential": 75,
+      "valueEur": 2750000
+    },
+    {
+      "personKey": "exp:tm:424043",
+      "candidateId": "mls-opta:315200123",
+      "name": "Joaquín Pereyra",
+      "club": "Minnesota United FC",
+      "position": "MID",
+      "overall": 76,
+      "potential": 76,
+      "valueEur": 5000000
+    },
+    {
+      "personKey": "exp:tm:628806",
+      "candidateId": "mls-opta:459639",
+      "name": "Carlos Harvey",
+      "club": "Minnesota United FC",
+      "position": "DEF",
+      "overall": 68,
+      "potential": 69,
+      "valueEur": 600000
+    },
+    {
+      "personKey": "exp:tm:1000301",
+      "candidateId": "mls-opta:537288",
+      "name": "Ethan Kohler",
+      "club": "New England Revolution",
+      "position": "DEF",
+      "overall": 73,
+      "potential": 78,
+      "valueEur": 800000
+    },
+    {
+      "personKey": "exp:tm:417346",
+      "candidateId": "mls-opta:221399",
+      "name": "Jack Harrison",
+      "club": "New England Revolution",
+      "position": "FWD",
+      "overall": 77,
+      "potential": 77,
+      "valueEur": 6500000
+    },
+    {
+      "personKey": "exp:tm:354613",
+      "candidateId": "mls-opta:197428",
+      "name": "Matt Polster",
+      "club": "New England Revolution",
+      "position": "MID",
+      "overall": 71,
+      "potential": 71,
+      "valueEur": 600000
+    },
+    {
+      "personKey": "exp:tm:385918",
+      "candidateId": "mls-opta:315203699",
+      "name": "Aiden O'Neill",
+      "club": "New York City FC",
+      "position": "MID",
+      "overall": 73,
+      "potential": 73,
+      "valueEur": 2750000
+    },
+    {
+      "personKey": "exp:tm:1249896",
+      "candidateId": "mls-opta:315200473",
+      "name": "Max Murray",
+      "club": "New York City FC",
+      "position": "DEF",
+      "overall": 64,
+      "potential": 67,
+      "valueEur": 325000
+    },
+    {
+      "personKey": "exp:tm:1238722",
+      "candidateId": "mls-opta:315197265",
+      "name": "Peter Molinari",
+      "club": "New York City FC",
+      "position": "MID",
+      "overall": 64,
+      "potential": 73,
+      "valueEur": 300000
+    },
+    {
+      "personKey": "exp:tm:321070",
+      "candidateId": "mls-opta:223586",
+      "name": "Hannes Wolf",
+      "club": "New York City FC",
+      "position": "FWD",
+      "overall": 74,
+      "potential": 75,
+      "valueEur": 4500000
+    },
+    {
+      "personKey": "exp:tm:395928",
+      "candidateId": "mls-opta:543825",
+      "name": "Marco Pasalic",
+      "club": "Orlando City SC",
+      "position": "MID",
+      "overall": 75,
+      "potential": 76,
+      "valueEur": 5250000
+    },
+    {
+      "personKey": "exp:tm:1214898",
+      "candidateId": "mls-opta:615400",
+      "name": "Tyrese Spicer",
+      "club": "Orlando City SC",
+      "position": "FWD",
+      "overall": 70,
+      "potential": 71,
+      "valueEur": 600000
+    },
+    {
+      "personKey": "exp:tm:659838",
+      "candidateId": "mls-opta:501836",
+      "name": "Jimer Fory",
+      "club": "Portland Timbers",
+      "position": "DEF",
+      "overall": 73,
+      "potential": 76,
+      "valueEur": 1700000
+    },
+    {
+      "personKey": "exp:tm:699488",
+      "candidateId": "mls-opta:315200121",
+      "name": "Dominik Marczuk",
+      "club": "Real Salt Lake",
+      "position": "MID",
+      "overall": 70,
+      "potential": 73,
+      "valueEur": 1200000
+    },
+    {
+      "personKey": "exp:tm:1054495",
+      "candidateId": "mls-opta:315197167",
+      "name": "Omar Marquez",
+      "club": "Real Salt Lake",
+      "position": "MID",
+      "overall": 64,
+      "potential": 71,
+      "valueEur": 300000
+    },
+    {
+      "personKey": "exp:tm:1054541",
+      "candidateId": "mls-opta:559159",
+      "name": "Luca Moisa",
+      "club": "Real Salt Lake",
+      "position": "MID",
+      "overall": 66,
+      "potential": 74,
+      "valueEur": 600000
+    },
+    {
+      "personKey": "exp:tm:446106",
+      "candidateId": "mls-opta:425710",
+      "name": "Juan Manuel Sanabria",
+      "club": "Real Salt Lake",
+      "position": "DEF",
+      "overall": 75,
+      "potential": 76,
+      "valueEur": 4000000
+    },
+    {
+      "personKey": "exp:tm:1132396",
+      "candidateId": "mls-opta:593691",
+      "name": "Tanner Rosborough",
+      "club": "Red Bull New York",
+      "position": "FWD",
+      "overall": 64,
+      "potential": 71,
+      "valueEur": 250000
+    },
+    {
+      "personKey": "exp:tm:763798",
+      "candidateId": "mls-opta:315200426",
+      "name": "Alejandro Alvarado Jr.",
+      "club": "San Diego FC",
+      "position": "MID",
+      "overall": 68,
+      "potential": 72,
+      "valueEur": 300000
+    },
+    {
+      "personKey": "exp:tm:1355954",
+      "candidateId": "mls-opta:315200428",
+      "name": "Manu Duah",
+      "club": "San Diego FC",
+      "position": "DEF",
+      "overall": 74,
+      "potential": 80,
+      "valueEur": 3750000
+    },
+    {
+      "personKey": "exp:tm:1214952",
+      "candidateId": "mls-opta:315196959",
+      "name": "Jamar Ricketts",
+      "club": "San Jose Earthquakes",
+      "position": "DEF",
+      "overall": 71,
+      "potential": 73,
+      "valueEur": 900000
+    },
+    {
+      "personKey": "exp:tm:1129770",
+      "candidateId": "mls-opta:617007",
+      "name": "Kalani Kossa-Rienzi",
+      "club": "Seattle Sounders FC",
+      "position": "DEF",
+      "overall": 72,
+      "potential": 75,
+      "valueEur": 1100000
+    },
+    {
+      "personKey": "exp:tm:1123280",
+      "candidateId": "mls-opta:542543",
+      "name": "Sebastian Gomez",
+      "club": "Seattle Sounders FC",
+      "position": "MID",
+      "overall": 69,
+      "potential": 75,
+      "valueEur": 150000
+    },
+    {
+      "personKey": "exp:tm:503092",
+      "candidateId": "mls-opta:250711",
+      "name": "Paul Rothrock",
+      "club": "Seattle Sounders FC",
+      "position": "FWD",
+      "overall": 73,
+      "potential": 74,
+      "valueEur": 2500000
+    },
+    {
+      "personKey": "exp:tm:189876",
+      "candidateId": "mls-opta:166921",
+      "name": "Paul Arriola",
+      "club": "Seattle Sounders FC",
+      "position": "FWD",
+      "overall": 70,
+      "potential": 70,
+      "valueEur": 1900000
+    },
+    {
+      "personKey": "exp:tm:1130945",
+      "candidateId": "mls-opta:502061",
+      "name": "Jacob Bartlett",
+      "club": "Sporting Kansas City",
+      "position": "MID",
+      "overall": 70,
+      "potential": 75,
+      "valueEur": 1000000
+    },
+    {
+      "personKey": "exp:tm:531835",
+      "candidateId": "mls-opta:477554",
+      "name": "Zorhan Bassong",
+      "club": "Sporting Kansas City",
+      "position": "MID",
+      "overall": 69,
+      "potential": 70,
+      "valueEur": 1000000
+    },
+    {
+      "personKey": "exp:tm:345577",
+      "candidateId": "mls-opta:315209643",
+      "name": "Carlo Holse",
+      "club": "St. Louis CITY SC",
+      "position": "MID",
+      "overall": 76,
+      "potential": 77,
+      "valueEur": 7000000
+    },
+    {
+      "personKey": "exp:espn:337005",
+      "candidateId": "mls-opta:562388",
+      "name": "Palmer Ault",
+      "club": "St. Louis CITY SC",
+      "position": "FWD",
+      "overall": 64,
+      "potential": 68,
+      "valueEur": 375000
+    },
+    {
+      "personKey": "exp:tm:1039275",
+      "candidateId": "mls-opta:554855",
+      "name": "Mykhi Joyner",
+      "club": "St. Louis CITY SC",
+      "position": "FWD",
+      "overall": 65,
+      "potential": 71,
+      "valueEur": 250000
+    },
+    {
+      "personKey": "exp:tm:671799",
+      "candidateId": "mls-opta:519809",
+      "name": "Rui Modesto",
+      "club": "Vancouver Whitecaps",
+      "position": "DEF",
+      "overall": 71,
+      "potential": 72,
+      "valueEur": 1500000
+    }
+  ]
+}

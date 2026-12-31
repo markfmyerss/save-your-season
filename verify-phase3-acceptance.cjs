@@ -2,7 +2,7 @@ const assert=require('node:assert/strict');
 const {make}=require('./verify-career-runtime.cjs');
 const plain=x=>JSON.parse(JSON.stringify(x));
 (async()=>{
-const {run:r,c}=make('Arsenal');
+const {run:r,c}=make('Arsenal',null,12345,'2026-12-29T18:00:00Z');
 r('initializeManagedSquad();initializeBudgets();queueMatchday(iso(simulationDate));');
 r(`renderCalendar=()=>{};renderMatchdays=()=>{};showFixture=()=>{};updateLiveFixture=()=>{};selectFixture=f=>{selectedFixture=f};
 renderStandings=(sorted=rankedStandings())=>sorted.findIndex(x=>x.club===managedClub)+1;addReportToView=()=>{};

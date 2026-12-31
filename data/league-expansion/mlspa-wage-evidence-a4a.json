@@ -1,0 +1,3468 @@
+{
+  "schema": 1,
+  "phase": "A4A",
+  "active": false,
+  "source": {
+    "url": "https://www.mlsplayers.org/salary-guide",
+    "asOf": "2026-10-09",
+    "definition": "Published annual base salary and annualized guaranteed compensation, not current contract or cap charge",
+    "htmlSha256": "5518eddd01e7631f8f4bfa1d80cee93f03c86a05d48f3ebcac1fdecc8356abb3",
+    "normalizedTableSha256": "f520013055f7ad12c3b959f89fdd44c4466f883ad03d50eacb5cfe3b08d3b195"
+  },
+  "inputHashes": {
+    "ratings-values-a3.json": "2f53a100c969ac1be03309fd4243081493896845118f4b551f5f8b2ae7ada84f",
+    "mls-a2c.json": "f0bc1553b21d9e40e5826f35dad3533adae3bb5f55c4f62cce5bab8265023bb3"
+  },
+  "sourceRows": 970,
+  "matchedPlayers": 470,
+  "unmatchedA3Players": 60,
+  "sourceRowsNotMatched": {
+    "broad-position-disagreement": 18,
+    "no-unique-exact-current-club-name": 475,
+    "not-a-club": 7
+  },
+  "clubSnapshotTotals": {
+    "Atlanta United FC": {
+      "rowCount": 28,
+      "baseAnnualUsd": 31968321,
+      "guaranteedAnnualUsd": 38351663
+    },
+    "Austin FC": {
+      "rowCount": 25,
+      "baseAnnualUsd": 15657100,
+      "guaranteedAnnualUsd": 18010601
+    },
+    "CF Montréal": {
+      "rowCount": 32,
+      "baseAnnualUsd": 13772250,
+      "guaranteedAnnualUsd": 15015578
+    },
+    "Charlotte FC": {
+      "rowCount": 34,
+      "baseAnnualUsd": 23366361,
+      "guaranteedAnnualUsd": 26539230
+    },
+    "Chicago Fire FC": {
+      "rowCount": 31,
+      "baseAnnualUsd": 35034786,
+      "guaranteedAnnualUsd": 41284567
+    },
+    "Colorado Rapids": {
+      "rowCount": 30,
+      "baseAnnualUsd": 15317750,
+      "guaranteedAnnualUsd": 16596864
+    },
+    "Columbus Crew": {
+      "rowCount": 34,
+      "baseAnnualUsd": 23135975,
+      "guaranteedAnnualUsd": 28141566
+    },
+    "D.C. United": {
+      "rowCount": 29,
+      "baseAnnualUsd": 12533250,
+      "guaranteedAnnualUsd": 14551126
+    },
+    "FC Cincinnati": {
+      "rowCount": 34,
+      "baseAnnualUsd": 21014617,
+      "guaranteedAnnualUsd": 24816753
+    },
+    "FC Dallas": {
+      "rowCount": 36,
+      "baseAnnualUsd": 13284000,
+      "guaranteedAnnualUsd": 15485758
+    },
+    "Houston Dynamo FC": {
+      "rowCount": 26,
+      "baseAnnualUsd": 15333101,
+      "guaranteedAnnualUsd": 17497005
+    },
+    "Inter Miami CF": {
+      "rowCount": 32,
+      "baseAnnualUsd": 48491792,
+      "guaranteedAnnualUsd": 59374083
+    },
+    "LA Galaxy": {
+      "rowCount": 30,
+      "baseAnnualUsd": 27304583,
+      "guaranteedAnnualUsd": 34905056
+    },
+    "LAFC": {
+      "rowCount": 31,
+      "baseAnnualUsd": 30042175,
+      "guaranteedAnnualUsd": 32910187
+    },
+    "Minnesota United FC": {
+      "rowCount": 34,
+      "baseAnnualUsd": 14643555,
+      "guaranteedAnnualUsd": 16251167
+    },
+    "Nashville SC": {
+      "rowCount": 31,
+      "baseAnnualUsd": 21320083,
+      "guaranteedAnnualUsd": 24966257
+    },
+    "New England Revolution": {
+      "rowCount": 36,
+      "baseAnnualUsd": 22709969,
+      "guaranteedAnnualUsd": 24911916
+    },
+    "New York City FC": {
+      "rowCount": 37,
+      "baseAnnualUsd": 23890575,
+      "guaranteedAnnualUsd": 25880688
+    },
+    "Orlando City SC": {
+      "rowCount": 30,
+      "baseAnnualUsd": 23312118,
+      "guaranteedAnnualUsd": 28130180
+    },
+    "Philadelphia Union": {
+      "rowCount": 31,
+      "baseAnnualUsd": 10605900,
+      "guaranteedAnnualUsd": 12639486
+    },
+    "Portland Timbers": {
+      "rowCount": 28,
+      "baseAnnualUsd": 16408583,
+      "guaranteedAnnualUsd": 18977494
+    },
+    "Real Salt Lake": {
+      "rowCount": 42,
+      "baseAnnualUsd": 15493550,
+      "guaranteedAnnualUsd": 17027285
+    },
+    "Red Bull New York": {
+      "rowCount": 36,
+      "baseAnnualUsd": 18222123,
+      "guaranteedAnnualUsd": 21082078
+    },
+    "San Diego FC": {
+      "rowCount": 32,
+      "baseAnnualUsd": 16855139,
+      "guaranteedAnnualUsd": 18659802
+    },
+    "San Jose Earthquakes": {
+      "rowCount": 35,
+      "baseAnnualUsd": 19466081,
+      "guaranteedAnnualUsd": 21317528
+    },
+    "Seattle Sounders FC": {
+      "rowCount": 29,
+      "baseAnnualUsd": 20809490,
+      "guaranteedAnnualUsd": 22681592
+    },
+    "Sporting Kansas City": {
+      "rowCount": 29,
+      "baseAnnualUsd": 12186125,
+      "guaranteedAnnualUsd": 13299801
+    },
+    "St. Louis CITY SC": {
+      "rowCount": 34,
+      "baseAnnualUsd": 19804700,
+      "guaranteedAnnualUsd": 22823946
+    },
+    "Toronto FC": {
+      "rowCount": 33,
+      "baseAnnualUsd": 18718299,
+      "guaranteedAnnualUsd": 23968502
+    },
+    "Vancouver Whitecaps": {
+      "rowCount": 34,
+      "baseAnnualUsd": 22755116,
+      "guaranteedAnnualUsd": 24731144
+    }
+  },
+  "exactMatches": {
+    "exp:espn:202501": {
+      "sourceName": "Andrés Cubas",
+      "sourceClub": "Vancouver Whitecaps",
+      "sourcePosition": "Defensive Midfield",
+      "baseAnnualUsd": 1000000,
+      "guaranteedAnnualUsd": 1153333
+    },
+    "exp:espn:261317": {
+      "sourceName": "Kai Wagner",
+      "sourceClub": "Philadelphia Union",
+      "sourcePosition": "Left-back",
+      "baseAnnualUsd": 1300000,
+      "guaranteedAnnualUsd": 1642486
+    },
+    "exp:espn:290024": {
+      "sourceName": "Will Reilly",
+      "sourceClub": "Atlanta United",
+      "sourcePosition": "Central Midfield",
+      "baseAnnualUsd": 88025,
+      "guaranteedAnnualUsd": 88025
+    },
+    "exp:espn:292002": {
+      "sourceName": "Morgan Whittaker",
+      "sourceClub": "Colorado Rapids",
+      "sourcePosition": "Right Wing",
+      "baseAnnualUsd": 1800000,
+      "guaranteedAnnualUsd": 2018000
+    },
+    "exp:espn:294211": {
+      "sourceName": "Daryl Dike",
+      "sourceClub": "Orlando City SC",
+      "sourcePosition": "Center Forward",
+      "baseAnnualUsd": 800004,
+      "guaranteedAnnualUsd": 830004
+    },
+    "exp:espn:29447": {
+      "sourceName": "Ian Smith",
+      "sourceClub": "Portland Timbers",
+      "sourcePosition": "Left-back",
+      "baseAnnualUsd": 88025,
+      "guaranteedAnnualUsd": 88025
+    },
+    "exp:espn:303894": {
+      "sourceName": "Jayden Reid",
+      "sourceClub": "Sporting Kansas City",
+      "sourcePosition": "Left-back",
+      "baseAnnualUsd": 113400,
+      "guaranteedAnnualUsd": 116655
+    },
+    "exp:espn:3106012": {
+      "sourceName": "Tarun Karumanchi",
+      "sourceClub": "Columbus Crew",
+      "sourcePosition": "Defensive Midfield",
+      "baseAnnualUsd": 88025,
+      "guaranteedAnnualUsd": 88025
+    },
+    "exp:espn:318520": {
+      "sourceName": "Cody Baker",
+      "sourceClub": "New England Revolution",
+      "sourcePosition": "Right-back",
+      "baseAnnualUsd": 113400,
+      "guaranteedAnnualUsd": 119104
+    },
+    "exp:espn:324001": {
+      "sourceName": "Loïc Williams",
+      "sourceClub": "Colorado Rapids",
+      "sourcePosition": "Center-back",
+      "baseAnnualUsd": 853529,
+      "guaranteedAnnualUsd": 973529
+    },
+    "exp:espn:328734": {
+      "sourceName": "Kwasi Poku",
+      "sourceClub": "Vancouver Whitecaps",
+      "sourcePosition": "Center Forward",
+      "baseAnnualUsd": 113400,
+      "guaranteedAnnualUsd": 135151
+    },
+    "exp:espn:359716": {
+      "sourceName": "Sergio Vásquez",
+      "sourceClub": "LAFC",
+      "sourcePosition": "Defensive Midfield",
+      "baseAnnualUsd": 730000,
+      "guaranteedAnnualUsd": 762813
+    },
+    "exp:espn:359927": {
+      "sourceName": "Mauricio Amaro",
+      "sourceClub": "Atlanta United",
+      "sourcePosition": "Central Midfield",
+      "baseAnnualUsd": 650279,
+      "guaranteedAnnualUsd": 713329
+    },
+    "exp:espn:359953": {
+      "sourceName": "Lovend's Delinois",
+      "sourceClub": "Inter Miami",
+      "sourcePosition": "Right Wing",
+      "baseAnnualUsd": 88025,
+      "guaranteedAnnualUsd": 97466
+    },
+    "exp:espn:374611": {
+      "sourceName": "Jorge Alastuey",
+      "sourceClub": "Austin FC",
+      "sourcePosition": "Central Midfield",
+      "baseAnnualUsd": 88025,
+      "guaranteedAnnualUsd": 88025
+    },
+    "exp:espn:384356": {
+      "sourceName": "Snyder Brunell",
+      "sourceClub": "Seattle Sounders FC",
+      "sourcePosition": "Defensive Midfield",
+      "baseAnnualUsd": 88025,
+      "guaranteedAnnualUsd": 100568
+    },
+    "exp:espn:386932": {
+      "sourceName": "Eric Izoita",
+      "sourceClub": "Portland Timbers",
+      "sourcePosition": "Central Midfield",
+      "baseAnnualUsd": 88025,
+      "guaranteedAnnualUsd": 88025
+    },
+    "exp:espn:402696": {
+      "sourceName": "Fricio Caicedo",
+      "sourceClub": "Inter Miami",
+      "sourcePosition": "Center-back",
+      "baseAnnualUsd": 350000,
+      "guaranteedAnnualUsd": 355833
+    },
+    "exp:espn:403375": {
+      "sourceName": "Kevin Gbamblé",
+      "sourceClub": "Columbus Crew",
+      "sourcePosition": "Right Wing",
+      "baseAnnualUsd": 88025,
+      "guaranteedAnnualUsd": 101472
+    },
+    "exp:espn:403775": {
+      "sourceName": "Antone Bossenberry",
+      "sourceClub": "Toronto FC",
+      "sourcePosition": "Central Midfield",
+      "baseAnnualUsd": 88025,
+      "guaranteedAnnualUsd": 102938
+    },
+    "exp:tm:1001938": {
+      "sourceName": "Alonso Coello",
+      "sourceClub": "Toronto FC",
+      "sourcePosition": "Central Midfield",
+      "baseAnnualUsd": 300000,
+      "guaranteedAnnualUsd": 335000
+    },
+    "exp:tm:1002223": {
+      "sourceName": "Omar Valencia",
+      "sourceClub": "New York Red Bulls",
+      "sourcePosition": "Left-back",
+      "baseAnnualUsd": 130000,
+      "guaranteedAnnualUsd": 142375
+    },
+    "exp:tm:1004299": {
+      "sourceName": "Marcus Caldeira",
+      "sourceClub": "Minnesota United",
+      "sourcePosition": "Center Forward",
+      "baseAnnualUsd": 88025,
+      "guaranteedAnnualUsd": 88025
+    },
+    "exp:tm:1005510": {
+      "sourceName": "Tate Johnson",
+      "sourceClub": "Vancouver Whitecaps",
+      "sourcePosition": "Left-back",
+      "baseAnnualUsd": 88025,
+      "guaranteedAnnualUsd": 89025
+    },
+    "exp:tm:1006612": {
+      "sourceName": "Andrew Rick",
+      "sourceClub": "Philadelphia Union",
+      "sourcePosition": "Goalkeeper",
+      "baseAnnualUsd": 113400,
+      "guaranteedAnnualUsd": 123315
+    },
+    "exp:tm:1007391": {
+      "sourceName": "Neil Pierre",
+      "sourceClub": "Philadelphia Union",
+      "sourcePosition": "Center-back",
+      "baseAnnualUsd": 113400,
+      "guaranteedAnnualUsd": 217850
+    },
+    "exp:tm:1008429": {
+      "sourceName": "Justin Ellis",
+      "sourceClub": "Orlando City SC",
+      "sourcePosition": "Center Forward",
+      "baseAnnualUsd": 88025,
+      "guaranteedAnnualUsd": 112424
+    },
+    "exp:tm:1009730": {
+      "sourceName": "Drew Baiera",
+      "sourceClub": "New York City FC",
+      "sourcePosition": "Right-back",
+      "baseAnnualUsd": 113400,
+      "guaranteedAnnualUsd": 119336
+    },
+    "exp:tm:1009732": {
+      "sourceName": "Cavan Sullivan",
+      "sourceClub": "Philadelphia Union",
+      "sourcePosition": "Right Midfield",
+      "baseAnnualUsd": 450000,
+      "guaranteedAnnualUsd": 614000
+    },
+    "exp:tm:1010296": {
+      "sourceName": "Ervin Torres",
+      "sourceClub": "Austin FC",
+      "sourcePosition": "Central Midfield",
+      "baseAnnualUsd": 88025,
+      "guaranteedAnnualUsd": 90025
+    },
+    "exp:tm:1010300": {
+      "sourceName": "David Vazquez",
+      "sourceClub": "San Diego FC",
+      "sourcePosition": "Right Midfield",
+      "baseAnnualUsd": 140000,
+      "guaranteedAnnualUsd": 155880
+    },
+    "exp:tm:1010899": {
+      "sourceName": "Lazar Stefanović",
+      "sourceClub": "Toronto FC",
+      "sourcePosition": "Center-back",
+      "baseAnnualUsd": 113400,
+      "guaranteedAnnualUsd": 125306
+    },
+    "exp:tm:1010906": {
+      "sourceName": "Harbor Miller",
+      "sourceClub": "LA Galaxy",
+      "sourcePosition": "Right-back",
+      "baseAnnualUsd": 88025,
+      "guaranteedAnnualUsd": 88025
+    },
+    "exp:tm:1010912": {
+      "sourceName": "Markus Cimermancic",
+      "sourceClub": "Toronto FC",
+      "sourcePosition": "Central Midfield",
+      "baseAnnualUsd": 88025,
+      "guaranteedAnnualUsd": 101881
+    },
+    "exp:tm:1012174": {
+      "sourceName": "Iago Teodoro da Silva Nogueira",
+      "sourceClub": "Orlando City SC",
+      "sourcePosition": "Center-back",
+      "baseAnnualUsd": 500000,
+      "guaranteedAnnualUsd": 575500
+    },
+    "exp:tm:1013240": {
+      "sourceName": "Alex Bonetig",
+      "sourceClub": "Portland Timbers",
+      "sourcePosition": "Center-back",
+      "baseAnnualUsd": 240000,
+      "guaranteedAnnualUsd": 267000
+    },
+    "exp:tm:1015639": {
+      "sourceName": "Nick Fernández",
+      "sourceClub": "San Jose Earthquakes",
+      "sourcePosition": "Defensive Midfield",
+      "baseAnnualUsd": 113400,
+      "guaranteedAnnualUsd": 115304
+    },
+    "exp:tm:1016918": {
+      "sourceName": "Peyton Miller",
+      "sourceClub": "New England Revolution",
+      "sourcePosition": "Left-back",
+      "baseAnnualUsd": 226800,
+      "guaranteedAnnualUsd": 292425
+    },
+    "exp:tm:1018754": {
+      "sourceName": "Samuel Gidi",
+      "sourceClub": "FC Cincinnati",
+      "sourcePosition": "Central Midfield",
+      "baseAnnualUsd": 600000,
+      "guaranteedAnnualUsd": 671050
+    },
+    "exp:tm:1019470": {
+      "sourceName": "Wayne Frederick",
+      "sourceClub": "Colorado Rapids",
+      "sourcePosition": "Central Midfield",
+      "baseAnnualUsd": 300000,
+      "guaranteedAnnualUsd": 338100
+    },
+    "exp:tm:1022383": {
+      "sourceName": "Luca Langoni",
+      "sourceClub": "New England Revolution",
+      "sourcePosition": "Right Wing",
+      "baseAnnualUsd": 715000,
+      "guaranteedAnnualUsd": 787283
+    },
+    "exp:tm:1034052": {
+      "sourceName": "Mihail Gherasimencov",
+      "sourceClub": "Vancouver Whitecaps",
+      "sourcePosition": "Left-back",
+      "baseAnnualUsd": 88025,
+      "guaranteedAnnualUsd": 100895
+    },
+    "exp:tm:1038441": {
+      "sourceName": "Luka Jovanović",
+      "sourceClub": "San Jose Earthquakes",
+      "sourcePosition": "Center Forward",
+      "baseAnnualUsd": 600000,
+      "guaranteedAnnualUsd": 670278
+    },
+    "exp:tm:1038821": {
+      "sourceName": "Fallou Fall",
+      "sourceClub": "St. Louis City SC",
+      "sourcePosition": "Center-back",
+      "baseAnnualUsd": 645500,
+      "guaranteedAnnualUsd": 743919
+    },
+    "exp:tm:1042945": {
+      "sourceName": "Jonathan Shore",
+      "sourceClub": "New York City FC",
+      "sourcePosition": "Central Midfield",
+      "baseAnnualUsd": 113400,
+      "guaranteedAnnualUsd": 125900
+    },
+    "exp:tm:1054467": {
+      "sourceName": "Cooper Sanchez",
+      "sourceClub": "Atlanta United",
+      "sourcePosition": "Central Midfield",
+      "baseAnnualUsd": 88025,
+      "guaranteedAnnualUsd": 88025
+    },
+    "exp:tm:1054470": {
+      "sourceName": "Julian Hall",
+      "sourceClub": "New York Red Bulls",
+      "sourcePosition": "Center Forward",
+      "baseAnnualUsd": 746664,
+      "guaranteedAnnualUsd": 975756
+    },
+    "exp:tm:1056759": {
+      "sourceName": "Andy Rojas",
+      "sourceClub": "New York Red Bulls",
+      "sourcePosition": "Left Wing",
+      "baseAnnualUsd": 185000,
+      "guaranteedAnnualUsd": 213131
+    },
+    "exp:tm:1067259": {
+      "sourceName": "Jeevan Badwal",
+      "sourceClub": "Vancouver Whitecaps",
+      "sourcePosition": "Central Midfield",
+      "baseAnnualUsd": 113400,
+      "guaranteedAnnualUsd": 113400
+    },
+    "exp:tm:1073177": {
+      "sourceName": "Mauricio González",
+      "sourceClub": "Minnesota United",
+      "sourcePosition": "Left Wing",
+      "baseAnnualUsd": 240000,
+      "guaranteedAnnualUsd": 240000
+    },
+    "exp:tm:1073380": {
+      "sourceName": "Andrei Chirilă",
+      "sourceClub": "FC Cincinnati",
+      "sourcePosition": "Center-back",
+      "baseAnnualUsd": 88025,
+      "guaranteedAnnualUsd": 102844
+    },
+    "exp:tm:1089572": {
+      "sourceName": "Duncan McGuire",
+      "sourceClub": "Houston Dynamo",
+      "sourcePosition": "Center Forward",
+      "baseAnnualUsd": 600000,
+      "guaranteedAnnualUsd": 921000
+    },
+    "exp:tm:1090787": {
+      "sourceName": "Sergi Solans",
+      "sourceClub": "Real Salt Lake",
+      "sourcePosition": "Center Forward",
+      "baseAnnualUsd": 113400,
+      "guaranteedAnnualUsd": 226400
+    },
+    "exp:tm:1093277": {
+      "sourceName": "Taha Habroune",
+      "sourceClub": "Columbus Crew",
+      "sourcePosition": "Central Midfield",
+      "baseAnnualUsd": 140000,
+      "guaranteedAnnualUsd": 152000
+    },
+    "exp:tm:1097930": {
+      "sourceName": "Julián Bazán",
+      "sourceClub": "New York Red Bulls",
+      "sourcePosition": "Center-back",
+      "baseAnnualUsd": 274992,
+      "guaranteedAnnualUsd": 312825
+    },
+    "exp:tm:1105464": {
+      "sourceName": "Nicholas Simmonds",
+      "sourceClub": "FC Dallas",
+      "sourcePosition": "Center Forward",
+      "baseAnnualUsd": 88025,
+      "guaranteedAnnualUsd": 102704
+    },
+    "exp:tm:1109953": {
+      "sourceName": "Ariath Piol",
+      "sourceClub": "Real Salt Lake",
+      "sourcePosition": "Center Forward",
+      "baseAnnualUsd": 294000,
+      "guaranteedAnnualUsd": 348859
+    },
+    "exp:tm:1110258": {
+      "sourceName": "Vinícius Nogueira",
+      "sourceClub": "Orlando City SC",
+      "sourcePosition": "Left-back",
+      "baseAnnualUsd": 400000,
+      "guaranteedAnnualUsd": 444236
+    },
+    "exp:tm:1110360": {
+      "sourceName": "Bruno Damiani",
+      "sourceClub": "Philadelphia Union",
+      "sourcePosition": "Center Forward",
+      "baseAnnualUsd": 720000,
+      "guaranteedAnnualUsd": 847600
+    },
+    "exp:tm:1111922": {
+      "sourceName": "Rodolfo Aloko",
+      "sourceClub": "Charlotte FC",
+      "sourcePosition": "Right Wing",
+      "baseAnnualUsd": 220000,
+      "guaranteedAnnualUsd": 251667
+    },
+    "exp:tm:1117720": {
+      "sourceName": "Philippe Ndinga",
+      "sourceClub": "Philadelphia Union",
+      "sourcePosition": "Left-back",
+      "baseAnnualUsd": 300000,
+      "guaranteedAnnualUsd": 340250
+    },
+    "exp:tm:1132631": {
+      "sourceName": "Baye Coulibaly",
+      "sourceClub": "Charlotte FC",
+      "sourcePosition": "Central Midfield",
+      "baseAnnualUsd": 300000,
+      "guaranteedAnnualUsd": 329500
+    },
+    "exp:tm:1135739": {
+      "sourceName": "Ronald Donkor",
+      "sourceClub": "New York Red Bulls",
+      "sourcePosition": "Central Midfield",
+      "baseAnnualUsd": 150000,
+      "guaranteedAnnualUsd": 175400
+    },
+    "exp:tm:1140229": {
+      "sourceName": "Aron John",
+      "sourceClub": "Charlotte FC",
+      "sourcePosition": "Central Midfield",
+      "baseAnnualUsd": 88025,
+      "guaranteedAnnualUsd": 88025
+    },
+    "exp:tm:1143504": {
+      "sourceName": "Mohammed Sofo",
+      "sourceClub": "New York Red Bulls",
+      "sourcePosition": "Left Wing",
+      "baseAnnualUsd": 150000,
+      "guaranteedAnnualUsd": 197000
+    },
+    "exp:tm:1145045": {
+      "sourceName": "Kimito Nono",
+      "sourceClub": "DC United",
+      "sourcePosition": "Right-back",
+      "baseAnnualUsd": 550000,
+      "guaranteedAnnualUsd": 681875
+    },
+    "exp:tm:1150821": {
+      "sourceName": "Cristiano Oliveira",
+      "sourceClub": "New England Revolution",
+      "sourcePosition": "Attacking Midfield",
+      "baseAnnualUsd": 88025,
+      "guaranteedAnnualUsd": 99025
+    },
+    "exp:tm:1151605": {
+      "sourceName": "Puso Dithejane",
+      "sourceClub": "Chicago Fire",
+      "sourcePosition": "Right Wing",
+      "baseAnnualUsd": 250000,
+      "guaranteedAnnualUsd": 283252
+    },
+    "exp:tm:1193844": {
+      "sourceName": "Adri Mehmeti",
+      "sourceClub": "New York Red Bulls",
+      "sourcePosition": "Defensive Midfield",
+      "baseAnnualUsd": 113400,
+      "guaranteedAnnualUsd": 158980
+    },
+    "exp:tm:1202094": {
+      "sourceName": "Nehuén Benedetti",
+      "sourceClub": "New York Red Bulls",
+      "sourcePosition": "Central Midfield",
+      "baseAnnualUsd": 160000,
+      "guaranteedAnnualUsd": 194800
+    },
+    "exp:tm:121276": {
+      "sourceName": "Nathan Byrne",
+      "sourceClub": "Charlotte FC",
+      "sourcePosition": "Right-back",
+      "baseAnnualUsd": 475000,
+      "guaranteedAnnualUsd": 498750
+    },
+    "exp:tm:1213080": {
+      "sourceName": "Mateo Silvetti",
+      "sourceClub": "Inter Miami",
+      "sourcePosition": "Left Wing",
+      "baseAnnualUsd": 550000,
+      "guaranteedAnnualUsd": 607078
+    },
+    "exp:tm:1214806": {
+      "sourceName": "Logan Farrington",
+      "sourceClub": "FC Dallas",
+      "sourcePosition": "Center Forward",
+      "baseAnnualUsd": 350000,
+      "guaranteedAnnualUsd": 417000
+    },
+    "exp:tm:1214849": {
+      "sourceName": "Jason Shokalook",
+      "sourceClub": "Real Salt Lake",
+      "sourcePosition": "Center Forward",
+      "baseAnnualUsd": 88025,
+      "guaranteedAnnualUsd": 88025
+    },
+    "exp:tm:1214955": {
+      "sourceName": "Hosei Kijima",
+      "sourceClub": "DC United",
+      "sourcePosition": "Central Midfield",
+      "baseAnnualUsd": 113400,
+      "guaranteedAnnualUsd": 113400
+    },
+    "exp:tm:1220232": {
+      "sourceName": "Lucas Sanabria",
+      "sourceClub": "LA Galaxy",
+      "sourcePosition": "Defensive Midfield",
+      "baseAnnualUsd": 640000,
+      "guaranteedAnnualUsd": 807600
+    },
+    "exp:tm:1223311": {
+      "sourceName": "Jayden Hibbert",
+      "sourceClub": "Atlanta United",
+      "sourcePosition": "Goalkeeper",
+      "baseAnnualUsd": 113400,
+      "guaranteedAnnualUsd": 113400
+    },
+    "exp:tm:1234055": {
+      "sourceName": "Mamadou Dieng",
+      "sourceClub": "Minnesota United",
+      "sourcePosition": "Center Forward",
+      "baseAnnualUsd": 88025,
+      "guaranteedAnnualUsd": 94319
+    },
+    "exp:tm:1234665": {
+      "sourceName": "Kieran Sargeant",
+      "sourceClub": "San Diego FC",
+      "sourcePosition": "Left-back",
+      "baseAnnualUsd": 113400,
+      "guaranteedAnnualUsd": 127180
+    },
+    "exp:tm:1241373": {
+      "sourceName": "Bruno Caicedo",
+      "sourceClub": "Vancouver Whitecaps",
+      "sourcePosition": "Left Wing",
+      "baseAnnualUsd": 390000,
+      "guaranteedAnnualUsd": 430150
+    },
+    "exp:tm:1242126": {
+      "sourceName": "Aiden Hezarkhani",
+      "sourceClub": "Real Salt Lake",
+      "sourcePosition": "Right Wing",
+      "baseAnnualUsd": 88025,
+      "guaranteedAnnualUsd": 99418
+    },
+    "exp:tm:1245665": {
+      "sourceName": "Ian James",
+      "sourceClub": "Sporting Kansas City",
+      "sourcePosition": "Center-back",
+      "baseAnnualUsd": 113400,
+      "guaranteedAnnualUsd": 122194
+    },
+    "exp:tm:1245678": {
+      "sourceName": "Beau Leroux",
+      "sourceClub": "San Jose Earthquakes",
+      "sourcePosition": "Central Midfield",
+      "baseAnnualUsd": 249996,
+      "guaranteedAnnualUsd": 249996
+    },
+    "exp:tm:1246384": {
+      "sourceName": "Taylor Calheira",
+      "sourceClub": "Sporting Kansas City",
+      "sourcePosition": "Center Forward",
+      "baseAnnualUsd": 88025,
+      "guaranteedAnnualUsd": 103342
+    },
+    "exp:tm:1246704": {
+      "sourceName": "Morrison Agyemang",
+      "sourceClub": "Charlotte FC",
+      "sourcePosition": "Center-back",
+      "baseAnnualUsd": 240000,
+      "guaranteedAnnualUsd": 268080
+    },
+    "exp:tm:1257409": {
+      "sourceName": "Kenji Mboma Dem",
+      "sourceClub": "FC Cincinnati",
+      "sourcePosition": "Center Forward",
+      "baseAnnualUsd": 88025,
+      "guaranteedAnnualUsd": 88025
+    },
+    "exp:tm:125781": {
+      "sourceName": "Antoine Griezmann",
+      "sourceClub": "Orlando City SC",
+      "sourcePosition": "Center Forward",
+      "baseAnnualUsd": 10443243,
+      "guaranteedAnnualUsd": 13938354
+    },
+    "exp:tm:126630": {
+      "sourceName": "Sean Johnson",
+      "sourceClub": "DC United",
+      "sourcePosition": "Goalkeeper",
+      "baseAnnualUsd": 883475,
+      "guaranteedAnnualUsd": 883475
+    },
+    "exp:tm:1273983": {
+      "sourceName": "Matthew Dos Santos",
+      "sourceClub": "New York Red Bulls",
+      "sourcePosition": "Left-back",
+      "baseAnnualUsd": 88025,
+      "guaranteedAnnualUsd": 104756
+    },
+    "exp:tm:1273985": {
+      "sourceName": "Rayan Elloumi",
+      "sourceClub": "Vancouver Whitecaps",
+      "sourcePosition": "Center Forward",
+      "baseAnnualUsd": 88025,
+      "guaranteedAnnualUsd": 103671
+    },
+    "exp:tm:1279774": {
+      "sourceName": "Finn Sundstrom",
+      "sourceClub": "Philadelphia Union",
+      "sourcePosition": "Center-back",
+      "baseAnnualUsd": 88025,
+      "guaranteedAnnualUsd": 102285
+    },
+    "exp:tm:127987": {
+      "sourceName": "Carles Gil",
+      "sourceClub": "New England Revolution",
+      "sourcePosition": "Attacking Midfield",
+      "baseAnnualUsd": 4500000,
+      "guaranteedAnnualUsd": 4952083
+    },
+    "exp:tm:1280147": {
+      "sourceName": "Geiner Martínez",
+      "sourceClub": "Philadelphia Union",
+      "sourcePosition": "Center-back",
+      "baseAnnualUsd": 200000,
+      "guaranteedAnnualUsd": 303622
+    },
+    "exp:tm:1299718": {
+      "sourceName": "Seymour Reid",
+      "sourceClub": "Sporting Kansas City",
+      "sourcePosition": "Center Forward",
+      "baseAnnualUsd": 88025,
+      "guaranteedAnnualUsd": 104938
+    },
+    "exp:tm:130768": {
+      "sourceName": "Jonathan Bond",
+      "sourceClub": "Houston Dynamo",
+      "sourcePosition": "Goalkeeper",
+      "baseAnnualUsd": 750000,
+      "guaranteedAnnualUsd": 809704
+    },
+    "exp:tm:1309585": {
+      "sourceName": "Ezekiel Alladoh",
+      "sourceClub": "Philadelphia Union",
+      "sourcePosition": "Center Forward",
+      "baseAnnualUsd": 450000,
+      "guaranteedAnnualUsd": 540000
+    },
+    "exp:tm:1315993": {
+      "sourceName": "Malik Jakupović",
+      "sourceClub": "Philadelphia Union",
+      "sourcePosition": "Center Forward",
+      "baseAnnualUsd": 88025,
+      "guaranteedAnnualUsd": 104543
+    },
+    "exp:tm:1335512": {
+      "sourceName": "Alexander Shaw",
+      "sourceClub": "Inter Miami",
+      "sourcePosition": "Central Midfield",
+      "baseAnnualUsd": 88025,
+      "guaranteedAnnualUsd": 88025
+    },
+    "exp:tm:133831": {
+      "sourceName": "Kristijan Kahlina",
+      "sourceClub": "Charlotte FC",
+      "sourcePosition": "Goalkeeper",
+      "baseAnnualUsd": 775000,
+      "guaranteedAnnualUsd": 813750
+    },
+    "exp:tm:1346952": {
+      "sourceName": "Gage Guerra",
+      "sourceClub": "Portland Timbers",
+      "sourcePosition": "Center Forward",
+      "baseAnnualUsd": 88025,
+      "guaranteedAnnualUsd": 88025
+    },
+    "exp:tm:1356043": {
+      "sourceName": "Max Floriani",
+      "sourceClub": "San Jose Earthquakes",
+      "sourcePosition": "Center-back",
+      "baseAnnualUsd": 88025,
+      "guaranteedAnnualUsd": 90525
+    },
+    "exp:tm:1356836": {
+      "sourceName": "Caleb Swann",
+      "sourceClub": "FC Dallas",
+      "sourcePosition": "Central Midfield",
+      "baseAnnualUsd": 88025,
+      "guaranteedAnnualUsd": 88025
+    },
+    "exp:tm:1357578": {
+      "sourceName": "Lineker Rodrigues",
+      "sourceClub": "Real Salt Lake",
+      "sourcePosition": "Center Forward",
+      "baseAnnualUsd": 88025,
+      "guaranteedAnnualUsd": 88025
+    },
+    "exp:tm:1365590": {
+      "sourceName": "Reid Roberts",
+      "sourceClub": "San Jose Earthquakes",
+      "sourcePosition": "Center-back",
+      "baseAnnualUsd": 88025,
+      "guaranteedAnnualUsd": 153025
+    },
+    "exp:tm:1371974": {
+      "sourceName": "Ian Pilcher",
+      "sourceClub": "San Diego FC",
+      "sourcePosition": "Center-back",
+      "baseAnnualUsd": 88025,
+      "guaranteedAnnualUsd": 88025
+    },
+    "exp:tm:1376943": {
+      "sourceName": "Blake Gillingham",
+      "sourceClub": "Houston Dynamo",
+      "sourcePosition": "Goalkeeper",
+      "baseAnnualUsd": 88025,
+      "guaranteedAnnualUsd": 88025
+    },
+    "exp:tm:1377781": {
+      "sourceName": "Nico Cavallo",
+      "sourceClub": "New York City FC",
+      "sourcePosition": "Left-back",
+      "baseAnnualUsd": 113400,
+      "guaranteedAnnualUsd": 115248
+    },
+    "exp:tm:1377910": {
+      "sourceName": "Kieran Chandler",
+      "sourceClub": "Minnesota United",
+      "sourcePosition": "Left-back",
+      "baseAnnualUsd": 88025,
+      "guaranteedAnnualUsd": 88025
+    },
+    "exp:tm:1378320": {
+      "sourceName": "Mbekezeli Mbokazi",
+      "sourceClub": "Chicago Fire",
+      "sourcePosition": "Center-back",
+      "baseAnnualUsd": 593000,
+      "guaranteedAnnualUsd": 655620
+    },
+    "exp:tm:1381205": {
+      "sourceName": "Mamadou Billo Diop",
+      "sourceClub": "Colorado Rapids",
+      "sourcePosition": "Center Forward",
+      "baseAnnualUsd": 88025,
+      "guaranteedAnnualUsd": 88025
+    },
+    "exp:tm:1381733": {
+      "sourceName": "Cesar Ruvalcaba",
+      "sourceClub": "Columbus Crew",
+      "sourcePosition": "Center-back",
+      "baseAnnualUsd": 113400,
+      "guaranteedAnnualUsd": 113400
+    },
+    "exp:tm:1382553": {
+      "sourceName": "Preston Plambeck",
+      "sourceClub": "Inter Miami",
+      "sourcePosition": "Left Midfield",
+      "baseAnnualUsd": 88025,
+      "guaranteedAnnualUsd": 88025
+    },
+    "exp:tm:1384705": {
+      "sourceName": "Joshua Torquato",
+      "sourceClub": "FC Dallas",
+      "sourcePosition": "Left-back",
+      "baseAnnualUsd": 88025,
+      "guaranteedAnnualUsd": 96025
+    },
+    "exp:tm:1407420": {
+      "sourceName": "Samsy Keita",
+      "sourceClub": "CF Montreal",
+      "sourcePosition": "Goalkeeper",
+      "baseAnnualUsd": 88025,
+      "guaranteedAnnualUsd": 103500
+    },
+    "exp:tm:145838": {
+      "sourceName": "Andy Nájar",
+      "sourceClub": "Nashville SC",
+      "sourcePosition": "Right-back",
+      "baseAnnualUsd": 550000,
+      "guaranteedAnnualUsd": 603333
+    },
+    "exp:tm:146155": {
+      "sourceName": "Hany Mukhtar",
+      "sourceClub": "Nashville SC",
+      "sourcePosition": "Attacking Midfield",
+      "baseAnnualUsd": 4000000,
+      "guaranteedAnnualUsd": 5411667
+    },
+    "exp:tm:1492790": {
+      "sourceName": "Nikola Marković",
+      "sourceClub": "DC United",
+      "sourcePosition": "Center-back",
+      "baseAnnualUsd": 88025,
+      "guaranteedAnnualUsd": 93858
+    },
+    "exp:tm:1492796": {
+      "sourceName": "Ricky Louis",
+      "sourceClub": "FC Dallas",
+      "sourcePosition": "Center Forward",
+      "baseAnnualUsd": 88025,
+      "guaranteedAnnualUsd": 88858
+    },
+    "exp:tm:1492798": {
+      "sourceName": "Kwaku Agyabeng",
+      "sourceClub": "Sporting Kansas City",
+      "sourcePosition": "Central Midfield",
+      "baseAnnualUsd": 88025,
+      "guaranteedAnnualUsd": 88858
+    },
+    "exp:tm:1501088": {
+      "sourceName": "Agustin Resch",
+      "sourceClub": "Houston Dynamo",
+      "sourcePosition": "Center-back",
+      "baseAnnualUsd": 88025,
+      "guaranteedAnnualUsd": 88025
+    },
+    "exp:tm:1503054": {
+      "sourceName": "Harvey Sarajian",
+      "sourceClub": "Orlando City SC",
+      "sourcePosition": "Left Wing",
+      "baseAnnualUsd": 88025,
+      "guaranteedAnnualUsd": 88025
+    },
+    "exp:tm:1516900": {
+      "sourceName": "Will Cleary",
+      "sourceClub": "Charlotte FC",
+      "sourcePosition": "Right-back",
+      "baseAnnualUsd": 88025,
+      "guaranteedAnnualUsd": 89309
+    },
+    "exp:tm:1516901": {
+      "sourceName": "Bryan Zamblé",
+      "sourceClub": "San Diego FC",
+      "sourcePosition": "Left Wing",
+      "baseAnnualUsd": 88025,
+      "guaranteedAnnualUsd": 88025
+    },
+    "exp:tm:161671": {
+      "sourceName": "Aníbal Godoy",
+      "sourceClub": "San Diego FC",
+      "sourcePosition": "Defensive Midfield",
+      "baseAnnualUsd": 325000,
+      "guaranteedAnnualUsd": 358333
+    },
+    "exp:tm:162569": {
+      "sourceName": "Josef Martínez",
+      "sourceClub": "Columbus Crew",
+      "sourcePosition": "Center Forward",
+      "baseAnnualUsd": 600000,
+      "guaranteedAnnualUsd": 678167
+    },
+    "exp:tm:170527": {
+      "sourceName": "Timo Werner",
+      "sourceClub": "San Jose Earthquakes",
+      "sourcePosition": "Center Forward",
+      "baseAnnualUsd": 3738872,
+      "guaranteedAnnualUsd": 4268039
+    },
+    "exp:tm:170904": {
+      "sourceName": "Rudy Camacho",
+      "sourceClub": "Columbus Crew",
+      "sourcePosition": "Center-back",
+      "baseAnnualUsd": 350000,
+      "guaranteedAnnualUsd": 415000
+    },
+    "exp:tm:173573": {
+      "sourceName": "Robin Lod",
+      "sourceClub": "Chicago Fire",
+      "sourcePosition": "Central Midfield",
+      "baseAnnualUsd": 800000,
+      "guaranteedAnnualUsd": 866667
+    },
+    "exp:tm:185636": {
+      "sourceName": "Jakob Glesnes",
+      "sourceClub": "LA Galaxy",
+      "sourcePosition": "Center-back",
+      "baseAnnualUsd": 826087,
+      "guaranteedAnnualUsd": 1262253
+    },
+    "exp:tm:187491": {
+      "sourceName": "Timo Baumgartl",
+      "sourceClub": "St. Louis City SC",
+      "sourcePosition": "Center-back",
+      "baseAnnualUsd": 600000,
+      "guaranteedAnnualUsd": 693333
+    },
+    "exp:tm:189014": {
+      "sourceName": "Maxime Crépeau",
+      "sourceClub": "Orlando City SC",
+      "sourcePosition": "Goalkeeper",
+      "baseAnnualUsd": 600000,
+      "guaranteedAnnualUsd": 600000
+    },
+    "exp:tm:189019": {
+      "sourceName": "Samuel Piette",
+      "sourceClub": "CF Montreal",
+      "sourcePosition": "Defensive Midfield",
+      "baseAnnualUsd": 535250,
+      "guaranteedAnnualUsd": 621016
+    },
+    "exp:tm:193081": {
+      "sourceName": "Ryan Gauld",
+      "sourceClub": "Vancouver Whitecaps",
+      "sourcePosition": "Attacking Midfield",
+      "baseAnnualUsd": 3500000,
+      "guaranteedAnnualUsd": 3695000
+    },
+    "exp:tm:198516": {
+      "sourceName": "Harry Toffolo",
+      "sourceClub": "Charlotte FC",
+      "sourcePosition": "Left-back",
+      "baseAnnualUsd": 900000,
+      "guaranteedAnnualUsd": 1020000
+    },
+    "exp:tm:201574": {
+      "sourceName": "Angus Gunn",
+      "sourceClub": "San Jose Earthquakes",
+      "sourcePosition": "Goalkeeper",
+      "baseAnnualUsd": 1454545,
+      "guaranteedAnnualUsd": 1619000
+    },
+    "exp:tm:207015": {
+      "sourceName": "Vincent Janssen",
+      "sourceClub": "Portland Timbers",
+      "sourcePosition": "Center Forward",
+      "baseAnnualUsd": 1575000,
+      "guaranteedAnnualUsd": 1747344
+    },
+    "exp:tm:207593": {
+      "sourceName": "Prince Owusu",
+      "sourceClub": "CF Montreal",
+      "sourcePosition": "Center Forward",
+      "baseAnnualUsd": 1300000,
+      "guaranteedAnnualUsd": 1329000
+    },
+    "exp:tm:215473": {
+      "sourceName": "William Yarbrough",
+      "sourceClub": "Toronto FC",
+      "sourcePosition": "Goalkeeper",
+      "baseAnnualUsd": 135000,
+      "guaranteedAnnualUsd": 150000
+    },
+    "exp:tm:221025": {
+      "sourceName": "André Gomes",
+      "sourceClub": "Columbus Crew",
+      "sourcePosition": "Central Midfield",
+      "baseAnnualUsd": 875000,
+      "guaranteedAnnualUsd": 971944
+    },
+    "exp:tm:221873": {
+      "sourceName": "Mikkel Desler",
+      "sourceClub": "Austin FC",
+      "sourcePosition": "Right-back",
+      "baseAnnualUsd": 550000,
+      "guaranteedAnnualUsd": 550000
+    },
+    "exp:tm:222565": {
+      "sourceName": "Mark Delgado",
+      "sourceClub": "LAFC",
+      "sourcePosition": "Central Midfield",
+      "baseAnnualUsd": 1055000,
+      "guaranteedAnnualUsd": 1055000
+    },
+    "exp:tm:236045": {
+      "sourceName": "Denis Bouanga",
+      "sourceClub": "LAFC",
+      "sourcePosition": "Left Wing",
+      "baseAnnualUsd": 4000000,
+      "guaranteedAnnualUsd": 4939217
+    },
+    "exp:tm:236590": {
+      "sourceName": "Christian Ramirez",
+      "sourceClub": "Austin FC",
+      "sourcePosition": "Center Forward",
+      "baseAnnualUsd": 525000,
+      "guaranteedAnnualUsd": 575000
+    },
+    "exp:tm:236792": {
+      "sourceName": "Ben Lundt",
+      "sourceClub": "St. Louis City SC",
+      "sourcePosition": "Goalkeeper",
+      "baseAnnualUsd": 225000,
+      "guaranteedAnnualUsd": 225000
+    },
+    "exp:tm:237662": {
+      "sourceName": "Breel Embolo",
+      "sourceClub": "Atlanta United",
+      "sourcePosition": "Center Forward",
+      "baseAnnualUsd": 9740000,
+      "guaranteedAnnualUsd": 10811400
+    },
+    "exp:tm:237666": {
+      "sourceName": "Silvan Hefti",
+      "sourceClub": "DC United",
+      "sourcePosition": "Right-back",
+      "baseAnnualUsd": 370000,
+      "guaranteedAnnualUsd": 434833
+    },
+    "exp:tm:241501": {
+      "sourceName": "Stijn Spierings",
+      "sourceClub": "Real Salt Lake",
+      "sourcePosition": "Central Midfield",
+      "baseAnnualUsd": 750000,
+      "guaranteedAnnualUsd": 783333
+    },
+    "exp:tm:242284": {
+      "sourceName": "Ethan Horvath",
+      "sourceClub": "New York Red Bulls",
+      "sourcePosition": "Goalkeeper",
+      "baseAnnualUsd": 424992,
+      "guaranteedAnnualUsd": 546159
+    },
+    "exp:tm:244149": {
+      "sourceName": "Andre Blake",
+      "sourceClub": "Philadelphia Union",
+      "sourcePosition": "Goalkeeper",
+      "baseAnnualUsd": 1000000,
+      "guaranteedAnnualUsd": 1181250
+    },
+    "exp:tm:244271": {
+      "sourceName": "Oleksandr Svatok",
+      "sourceClub": "Austin FC",
+      "sourcePosition": "Center-back",
+      "baseAnnualUsd": 575000,
+      "guaranteedAnnualUsd": 580000
+    },
+    "exp:tm:245315": {
+      "sourceName": "Eric Miller",
+      "sourceClub": "Portland Timbers",
+      "sourcePosition": "Right-back",
+      "baseAnnualUsd": 113400,
+      "guaranteedAnnualUsd": 113400
+    },
+    "exp:tm:245337": {
+      "sourceName": "Walker Zimmerman",
+      "sourceClub": "Toronto FC",
+      "sourcePosition": "Center-back",
+      "baseAnnualUsd": 1140000,
+      "guaranteedAnnualUsd": 1708037
+    },
+    "exp:tm:249030": {
+      "sourceName": "Dániel Gazdag",
+      "sourceClub": "New England Revolution",
+      "sourcePosition": "Attacking Midfield",
+      "baseAnnualUsd": 1020000,
+      "guaranteedAnnualUsd": 1153522
+    },
+    "exp:tm:249102": {
+      "sourceName": "Anton Salétros",
+      "sourceClub": "Chicago Fire",
+      "sourcePosition": "Central Midfield",
+      "baseAnnualUsd": 700000,
+      "guaranteedAnnualUsd": 750000
+    },
+    "exp:tm:251302": {
+      "sourceName": "Niklas Dorsch",
+      "sourceClub": "Toronto FC",
+      "sourcePosition": "Defensive Midfield",
+      "baseAnnualUsd": 890004,
+      "guaranteedAnnualUsd": 1103893
+    },
+    "exp:tm:255901": {
+      "sourceName": "Rodrigo De Paul",
+      "sourceClub": "Inter Miami",
+      "sourcePosition": "Central Midfield",
+      "baseAnnualUsd": 7569000,
+      "guaranteedAnnualUsd": 9688320
+    },
+    "exp:tm:255916": {
+      "sourceName": "DeAndre Yedlin",
+      "sourceClub": "Real Salt Lake",
+      "sourcePosition": "Right-back",
+      "baseAnnualUsd": 650000,
+      "guaranteedAnnualUsd": 726667
+    },
+    "exp:tm:256354": {
+      "sourceName": "Ryan Hollingshead",
+      "sourceClub": "LAFC",
+      "sourcePosition": "Left-back",
+      "baseAnnualUsd": 550000,
+      "guaranteedAnnualUsd": 550000
+    },
+    "exp:tm:257324": {
+      "sourceName": "Jeppe Tverskov",
+      "sourceClub": "San Diego FC",
+      "sourcePosition": "Defensive Midfield",
+      "baseAnnualUsd": 1000000,
+      "guaranteedAnnualUsd": 1096667
+    },
+    "exp:tm:260655": {
+      "sourceName": "Eduard Löwen",
+      "sourceClub": "San Jose Earthquakes",
+      "sourcePosition": "Central Midfield",
+      "baseAnnualUsd": 3489558,
+      "guaranteedAnnualUsd": 3671605
+    },
+    "exp:tm:263804": {
+      "sourceName": "Pep Biel",
+      "sourceClub": "Charlotte FC",
+      "sourcePosition": "Attacking Midfield",
+      "baseAnnualUsd": 2775000,
+      "guaranteedAnnualUsd": 3015563
+    },
+    "exp:tm:268176": {
+      "sourceName": "Sergi Palencia",
+      "sourceClub": "LAFC",
+      "sourcePosition": "Right-back",
+      "baseAnnualUsd": 725000,
+      "guaranteedAnnualUsd": 745000
+    },
+    "exp:tm:268302": {
+      "sourceName": "Keegan Rosenberry",
+      "sourceClub": "Colorado Rapids",
+      "sourcePosition": "Right-back",
+      "baseAnnualUsd": 300000,
+      "guaranteedAnnualUsd": 300000
+    },
+    "exp:tm:269878": {
+      "sourceName": "Marcus Ingvartsen",
+      "sourceClub": "San Diego FC",
+      "sourcePosition": "Center Forward",
+      "baseAnnualUsd": 1800000,
+      "guaranteedAnnualUsd": 1800000
+    },
+    "exp:tm:271072": {
+      "sourceName": "Aaron Long",
+      "sourceClub": "LAFC",
+      "sourcePosition": "Center-back",
+      "baseAnnualUsd": 445000,
+      "guaranteedAnnualUsd": 1050000
+    },
+    "exp:tm:271098": {
+      "sourceName": "Philip Zinckernagel",
+      "sourceClub": "Chicago Fire",
+      "sourcePosition": "Right Wing",
+      "baseAnnualUsd": 3200000,
+      "guaranteedAnnualUsd": 3812788
+    },
+    "exp:tm:271183": {
+      "sourceName": "Brandt Bronico",
+      "sourceClub": "Charlotte FC",
+      "sourcePosition": "Central Midfield",
+      "baseAnnualUsd": 500000,
+      "guaranteedAnnualUsd": 551667
+    },
+    "exp:tm:271198": {
+      "sourceName": "Daniel Lovitz",
+      "sourceClub": "Nashville SC",
+      "sourcePosition": "Left-back",
+      "baseAnnualUsd": 410000,
+      "guaranteedAnnualUsd": 427500
+    },
+    "exp:tm:271478": {
+      "sourceName": "Paulo Díaz",
+      "sourceClub": "Atlanta United",
+      "sourcePosition": "Center-back",
+      "baseAnnualUsd": 1000000,
+      "guaranteedAnnualUsd": 1320000
+    },
+    "exp:tm:272642": {
+      "sourceName": "Allan Saint-Maximin",
+      "sourceClub": "Charlotte FC",
+      "sourcePosition": "Left Wing",
+      "baseAnnualUsd": 5679200,
+      "guaranteedAnnualUsd": 7199000
+    },
+    "exp:tm:273000": {
+      "sourceName": "Júnior Alonso",
+      "sourceClub": "Atlanta United",
+      "sourcePosition": "Center-back",
+      "baseAnnualUsd": 1320000,
+      "guaranteedAnnualUsd": 1693333
+    },
+    "exp:tm:278992": {
+      "sourceName": "Cristian Espinoza",
+      "sourceClub": "Nashville SC",
+      "sourcePosition": "Right Wing",
+      "baseAnnualUsd": 1958333,
+      "guaranteedAnnualUsd": 2343567
+    },
+    "exp:tm:28003": {
+      "sourceName": "Lionel Messi",
+      "sourceClub": "Inter Miami",
+      "sourcePosition": "Right Wing",
+      "baseAnnualUsd": 25000000,
+      "guaranteedAnnualUsd": 28333333
+    },
+    "exp:tm:286384": {
+      "sourceName": "Eric Bailly",
+      "sourceClub": "Columbus Crew",
+      "sourcePosition": "Center-back",
+      "baseAnnualUsd": 850000,
+      "guaranteedAnnualUsd": 942625
+    },
+    "exp:tm:286596": {
+      "sourceName": "Emir Karić",
+      "sourceClub": "Sporting Kansas City",
+      "sourcePosition": "Left-back",
+      "baseAnnualUsd": 550000,
+      "guaranteedAnnualUsd": 628333
+    },
+    "exp:tm:292818": {
+      "sourceName": "Jonathan Bamba",
+      "sourceClub": "Chicago Fire",
+      "sourcePosition": "Left Wing",
+      "baseAnnualUsd": 5000000,
+      "guaranteedAnnualUsd": 5581806
+    },
+    "exp:tm:300600": {
+      "sourceName": "Brad Stuver",
+      "sourceClub": "Austin FC",
+      "sourcePosition": "Goalkeeper",
+      "baseAnnualUsd": 600000,
+      "guaranteedAnnualUsd": 631667
+    },
+    "exp:tm:307890": {
+      "sourceName": "Nick Hagglund",
+      "sourceClub": "FC Cincinnati",
+      "sourcePosition": "Center-back",
+      "baseAnnualUsd": 113400,
+      "guaranteedAnnualUsd": 130067
+    },
+    "exp:tm:309110": {
+      "sourceName": "Brais Méndez",
+      "sourceClub": "Columbus Crew",
+      "sourcePosition": "Attacking Midfield",
+      "baseAnnualUsd": 4000000,
+      "guaranteedAnnualUsd": 5200000
+    },
+    "exp:tm:309196": {
+      "sourceName": "Yohei Takaoka",
+      "sourceClub": "Vancouver Whitecaps",
+      "sourcePosition": "Goalkeeper",
+      "baseAnnualUsd": 772727,
+      "guaranteedAnnualUsd": 841818
+    },
+    "exp:tm:310662": {
+      "sourceName": "Timothy Tillman",
+      "sourceClub": "LAFC",
+      "sourcePosition": "Central Midfield",
+      "baseAnnualUsd": 825000,
+      "guaranteedAnnualUsd": 881400
+    },
+    "exp:tm:314853": {
+      "sourceName": "Bryan Acosta",
+      "sourceClub": "Nashville SC",
+      "sourcePosition": "Central Midfield",
+      "baseAnnualUsd": 185000,
+      "guaranteedAnnualUsd": 200500
+    },
+    "exp:tm:315289": {
+      "sourceName": "Myrto Uzuni",
+      "sourceClub": "Austin FC",
+      "sourcePosition": "Left Wing",
+      "baseAnnualUsd": 1600000,
+      "guaranteedAnnualUsd": 2305000
+    },
+    "exp:tm:315762": {
+      "sourceName": "Luca de la Torre",
+      "sourceClub": "Charlotte FC",
+      "sourcePosition": "Central Midfield",
+      "baseAnnualUsd": 1457386,
+      "guaranteedAnnualUsd": 1611827
+    },
+    "exp:tm:318521": {
+      "sourceName": "Tristan Muyumba",
+      "sourceClub": "Atlanta United",
+      "sourcePosition": "Defensive Midfield",
+      "baseAnnualUsd": 600000,
+      "guaranteedAnnualUsd": 641600
+    },
+    "exp:tm:321155": {
+      "sourceName": "Christopher McVey",
+      "sourceClub": "San Diego FC",
+      "sourcePosition": "Center-back",
+      "baseAnnualUsd": 525000,
+      "guaranteedAnnualUsd": 576813
+    },
+    "exp:tm:321946": {
+      "sourceName": "Dániel Sallói",
+      "sourceClub": "Toronto FC",
+      "sourcePosition": "Left Wing",
+      "baseAnnualUsd": 1300000,
+      "guaranteedAnnualUsd": 1413333
+    },
+    "exp:tm:322077": {
+      "sourceName": "Besard Šabović",
+      "sourceClub": "Austin FC",
+      "sourcePosition": "Central Midfield",
+      "baseAnnualUsd": 650000,
+      "guaranteedAnnualUsd": 650000
+    },
+    "exp:tm:323874": {
+      "sourceName": "Evander da Silva Ferreira",
+      "sourceClub": "FC Cincinnati",
+      "sourcePosition": "Attacking Midfield",
+      "baseAnnualUsd": 3200000,
+      "guaranteedAnnualUsd": 4736411
+    },
+    "exp:tm:325603": {
+      "sourceName": "Daniel Ríos",
+      "sourceClub": "CF Montreal",
+      "sourcePosition": "Center Forward",
+      "baseAnnualUsd": 225000,
+      "guaranteedAnnualUsd": 237066
+    },
+    "exp:tm:329713": {
+      "sourceName": "Ariel Lassiter",
+      "sourceClub": "Portland Timbers",
+      "sourcePosition": "Left Wing",
+      "baseAnnualUsd": 325000,
+      "guaranteedAnnualUsd": 358000
+    },
+    "exp:tm:334597": {
+      "sourceName": "Justen Glad",
+      "sourceClub": "Real Salt Lake",
+      "sourcePosition": "Center-back",
+      "baseAnnualUsd": 1150000,
+      "guaranteedAnnualUsd": 1330000
+    },
+    "exp:tm:336163": {
+      "sourceName": "JT Marcinkowski",
+      "sourceClub": "LA Galaxy",
+      "sourcePosition": "Goalkeeper",
+      "baseAnnualUsd": 302000,
+      "guaranteedAnnualUsd": 302000
+    },
+    "exp:tm:336168": {
+      "sourceName": "Shaq Moore",
+      "sourceClub": "FC Dallas",
+      "sourcePosition": "Right-back",
+      "baseAnnualUsd": 800000,
+      "guaranteedAnnualUsd": 880000
+    },
+    "exp:tm:336382": {
+      "sourceName": "Dejan Joveljić",
+      "sourceClub": "Seattle Sounders FC",
+      "sourcePosition": "Center Forward",
+      "baseAnnualUsd": 3214286,
+      "guaranteedAnnualUsd": 3694886
+    },
+    "exp:tm:337807": {
+      "sourceName": "Jordan Morris",
+      "sourceClub": "Seattle Sounders FC",
+      "sourcePosition": "Center Forward",
+      "baseAnnualUsd": 2362500,
+      "guaranteedAnnualUsd": 2372500
+    },
+    "exp:tm:339340": {
+      "sourceName": "Tyrell Malacia",
+      "sourceClub": "FC Cincinnati",
+      "sourcePosition": "Left-back",
+      "baseAnnualUsd": 900000,
+      "guaranteedAnnualUsd": 1041625
+    },
+    "exp:tm:342389": {
+      "sourceName": "Anders Dreyer",
+      "sourceClub": "San Diego FC",
+      "sourcePosition": "Right Wing",
+      "baseAnnualUsd": 2979168,
+      "guaranteedAnnualUsd": 3561251
+    },
+    "exp:tm:343334": {
+      "sourceName": "Noel Caliskan",
+      "sourceClub": "Real Salt Lake",
+      "sourcePosition": "Central Midfield",
+      "baseAnnualUsd": 400000,
+      "guaranteedAnnualUsd": 455050
+    },
+    "exp:tm:345627": {
+      "sourceName": "Brooks Lennon",
+      "sourceClub": "Columbus Crew",
+      "sourcePosition": "Right-back",
+      "baseAnnualUsd": 350000,
+      "guaranteedAnnualUsd": 390486
+    },
+    "exp:tm:346467": {
+      "sourceName": "Andre Dozzell",
+      "sourceClub": "DC United",
+      "sourcePosition": "Central Midfield",
+      "baseAnnualUsd": 800000,
+      "guaranteedAnnualUsd": 928250
+    },
+    "exp:tm:348630": {
+      "sourceName": "Joao Ortiz",
+      "sourceClub": "Portland Timbers",
+      "sourcePosition": "Defensive Midfield",
+      "baseAnnualUsd": 550000,
+      "guaranteedAnnualUsd": 600625
+    },
+    "exp:tm:349707": {
+      "sourceName": "Jackson Yueill",
+      "sourceClub": "New England Revolution",
+      "sourcePosition": "Central Midfield",
+      "baseAnnualUsd": 1141087,
+      "guaranteedAnnualUsd": 1141087
+    },
+    "exp:tm:351477": {
+      "sourceName": "Pablo Sisniega",
+      "sourceClub": "San Diego FC",
+      "sourcePosition": "Goalkeeper",
+      "baseAnnualUsd": 215000,
+      "guaranteedAnnualUsd": 234487
+    },
+    "exp:tm:351504": {
+      "sourceName": "John Nelson",
+      "sourceClub": "LA Galaxy",
+      "sourcePosition": "Left-back",
+      "baseAnnualUsd": 350000,
+      "guaranteedAnnualUsd": 350000
+    },
+    "exp:tm:35207": {
+      "sourceName": "Marco Reus",
+      "sourceClub": "LA Galaxy",
+      "sourcePosition": "Attacking Midfield",
+      "baseAnnualUsd": 604364,
+      "guaranteedAnnualUsd": 902364
+    },
+    "exp:tm:353479": {
+      "sourceName": "Tyler Miller",
+      "sourceClub": "Charlotte FC",
+      "sourcePosition": "Goalkeeper",
+      "baseAnnualUsd": 226800,
+      "guaranteedAnnualUsd": 250925
+    },
+    "exp:tm:354792": {
+      "sourceName": "Cristian Roldán",
+      "sourceClub": "Seattle Sounders FC",
+      "sourcePosition": "Central Midfield",
+      "baseAnnualUsd": 1645000,
+      "guaranteedAnnualUsd": 1766000
+    },
+    "exp:tm:354886": {
+      "sourceName": "Earl Edwards Jr.",
+      "sourceClub": "San Jose Earthquakes",
+      "sourcePosition": "Goalkeeper",
+      "baseAnnualUsd": 210000,
+      "guaranteedAnnualUsd": 220250
+    },
+    "exp:tm:363466": {
+      "sourceName": "Malte Amundsen",
+      "sourceClub": "Columbus Crew",
+      "sourcePosition": "Left-back",
+      "baseAnnualUsd": 675000,
+      "guaranteedAnnualUsd": 747500
+    },
+    "exp:tm:364299": {
+      "sourceName": "Obinna Nwobodo",
+      "sourceClub": "FC Cincinnati",
+      "sourcePosition": "Defensive Midfield",
+      "baseAnnualUsd": 1500000,
+      "guaranteedAnnualUsd": 1849724
+    },
+    "exp:tm:367423": {
+      "sourceName": "Chris Durkin",
+      "sourceClub": "St. Louis City SC",
+      "sourcePosition": "Defensive Midfield",
+      "baseAnnualUsd": 600000,
+      "guaranteedAnnualUsd": 668500
+    },
+    "exp:tm:367552": {
+      "sourceName": "Dave Romney",
+      "sourceClub": "San Jose Earthquakes",
+      "sourcePosition": "Center-back",
+      "baseAnnualUsd": 882875,
+      "guaranteedAnnualUsd": 962375
+    },
+    "exp:tm:368942": {
+      "sourceName": "Alexandru Matan",
+      "sourceClub": "St. Louis City SC",
+      "sourcePosition": "Attacking Midfield",
+      "baseAnnualUsd": 1000000,
+      "guaranteedAnnualUsd": 1125000
+    },
+    "exp:tm:370683": {
+      "sourceName": "Andreas Hanche-Olsen",
+      "sourceClub": "Chicago Fire",
+      "sourcePosition": "Center-back",
+      "baseAnnualUsd": 870000,
+      "guaranteedAnnualUsd": 930000
+    },
+    "exp:tm:371864": {
+      "sourceName": "David Brekalo",
+      "sourceClub": "Orlando City SC",
+      "sourcePosition": "Center-back",
+      "baseAnnualUsd": 600000,
+      "guaranteedAnnualUsd": 683000
+    },
+    "exp:tm:373916": {
+      "sourceName": "Marcelo Saracchi",
+      "sourceClub": "Houston Dynamo",
+      "sourcePosition": "Left-back",
+      "baseAnnualUsd": 849996,
+      "guaranteedAnnualUsd": 948438
+    },
+    "exp:tm:375564": {
+      "sourceName": "Evan Louro",
+      "sourceClub": "FC Cincinnati",
+      "sourcePosition": "Goalkeeper",
+      "baseAnnualUsd": 237500,
+      "guaranteedAnnualUsd": 259635
+    },
+    "exp:tm:378260": {
+      "sourceName": "David Schnegg",
+      "sourceClub": "Charlotte FC",
+      "sourcePosition": "Left-back",
+      "baseAnnualUsd": 650000,
+      "guaranteedAnnualUsd": 756250
+    },
+    "exp:tm:381187": {
+      "sourceName": "Emmanuel Sabbi",
+      "sourceClub": "Vancouver Whitecaps",
+      "sourcePosition": "Right Wing",
+      "baseAnnualUsd": 1080000,
+      "guaranteedAnnualUsd": 1167750
+    },
+    "exp:tm:38253": {
+      "sourceName": "Robert Lewandowski",
+      "sourceClub": "Chicago Fire",
+      "sourcePosition": "Center Forward",
+      "baseAnnualUsd": 16000000,
+      "guaranteedAnnualUsd": 19510000
+    },
+    "exp:tm:387110": {
+      "sourceName": "Petar Musa",
+      "sourceClub": "FC Dallas",
+      "sourcePosition": "Center Forward",
+      "baseAnnualUsd": 2450000,
+      "guaranteedAnnualUsd": 2880000
+    },
+    "exp:tm:389255": {
+      "sourceName": "Brandon Vazquez",
+      "sourceClub": "Austin FC",
+      "sourcePosition": "Center Forward",
+      "baseAnnualUsd": 3350000,
+      "guaranteedAnnualUsd": 3701778
+    },
+    "exp:tm:393325": {
+      "sourceName": "Josh Sargent",
+      "sourceClub": "Toronto FC",
+      "sourcePosition": "Center Forward",
+      "baseAnnualUsd": 3210000,
+      "guaranteedAnnualUsd": 5265667
+    },
+    "exp:tm:393327": {
+      "sourceName": "Will Sands",
+      "sourceClub": "New England Revolution",
+      "sourcePosition": "Left-back",
+      "baseAnnualUsd": 325000,
+      "guaranteedAnnualUsd": 333333
+    },
+    "exp:tm:398015": {
+      "sourceName": "Josh Cohen",
+      "sourceClub": "Chicago Fire",
+      "sourcePosition": "Goalkeeper",
+      "baseAnnualUsd": 165000,
+      "guaranteedAnnualUsd": 181250
+    },
+    "exp:tm:398402": {
+      "sourceName": "Sam Surridge",
+      "sourceClub": "Nashville SC",
+      "sourcePosition": "Center Forward",
+      "baseAnnualUsd": 5280000,
+      "guaranteedAnnualUsd": 5933000
+    },
+    "exp:tm:399990": {
+      "sourceName": "Kye Rowles",
+      "sourceClub": "DC United",
+      "sourcePosition": "Center-back",
+      "baseAnnualUsd": 550000,
+      "guaranteedAnnualUsd": 751667
+    },
+    "exp:tm:401572": {
+      "sourceName": "Germán Berterame",
+      "sourceClub": "Inter Miami",
+      "sourcePosition": "Center Forward",
+      "baseAnnualUsd": 2800000,
+      "guaranteedAnnualUsd": 3824200
+    },
+    "exp:tm:402004": {
+      "sourceName": "Mamadou Fofana",
+      "sourceClub": "New England Revolution",
+      "sourcePosition": "Center-back",
+      "baseAnnualUsd": 800000,
+      "guaranteedAnnualUsd": 916250
+    },
+    "exp:tm:403690": {
+      "sourceName": "Japhet Sery Larsen",
+      "sourceClub": "Philadelphia Union",
+      "sourcePosition": "Center-back",
+      "baseAnnualUsd": 600000,
+      "guaranteedAnnualUsd": 672300
+    },
+    "exp:tm:40433": {
+      "sourceName": "Alexis Sánchez",
+      "sourceClub": "CF Montreal",
+      "sourcePosition": "Center Forward",
+      "baseAnnualUsd": 2640000,
+      "guaranteedAnnualUsd": 2965000
+    },
+    "exp:tm:405187": {
+      "sourceName": "Griffin Dorsey",
+      "sourceClub": "Orlando City SC",
+      "sourcePosition": "Right-back",
+      "baseAnnualUsd": 700000,
+      "guaranteedAnnualUsd": 767891
+    },
+    "exp:tm:405568": {
+      "sourceName": "Maurice Malone",
+      "sourceClub": "Minnesota United",
+      "sourcePosition": "Center Forward",
+      "baseAnnualUsd": 1000000,
+      "guaranteedAnnualUsd": 1057200
+    },
+    "exp:tm:407663": {
+      "sourceName": "Onni Valakari",
+      "sourceClub": "San Diego FC",
+      "sourcePosition": "Attacking Midfield",
+      "baseAnnualUsd": 705000,
+      "guaranteedAnnualUsd": 781800
+    },
+    "exp:tm:415666": {
+      "sourceName": "José Martínez",
+      "sourceClub": "FC Cincinnati",
+      "sourcePosition": "Defensive Midfield",
+      "baseAnnualUsd": 150000,
+      "guaranteedAnnualUsd": 233458
+    },
+    "exp:tm:422699": {
+      "sourceName": "Agustín Bouzat",
+      "sourceClub": "Houston Dynamo",
+      "sourcePosition": "Defensive Midfield",
+      "baseAnnualUsd": 624996,
+      "guaranteedAnnualUsd": 705621
+    },
+    "exp:tm:422929": {
+      "sourceName": "Wessam Abou Ali",
+      "sourceClub": "Columbus Crew",
+      "sourcePosition": "Center Forward",
+      "baseAnnualUsd": 2775000,
+      "guaranteedAnnualUsd": 3611750
+    },
+    "exp:tm:425306": {
+      "sourceName": "Matt Turner",
+      "sourceClub": "New England Revolution",
+      "sourcePosition": "Goalkeeper",
+      "baseAnnualUsd": 1341190,
+      "guaranteedAnnualUsd": 1523190
+    },
+    "exp:tm:428745": {
+      "sourceName": "Ronald Hernández",
+      "sourceClub": "Portland Timbers",
+      "sourcePosition": "Right-back",
+      "baseAnnualUsd": 210000,
+      "guaranteedAnnualUsd": 230750
+    },
+    "exp:tm:429217": {
+      "sourceName": "James Pantemis",
+      "sourceClub": "Portland Timbers",
+      "sourcePosition": "Goalkeeper",
+      "baseAnnualUsd": 300000,
+      "guaranteedAnnualUsd": 320833
+    },
+    "exp:tm:431475": {
+      "sourceName": "Mateusz Bogusz",
+      "sourceClub": "Houston Dynamo",
+      "sourcePosition": "Attacking Midfield",
+      "baseAnnualUsd": 2349996,
+      "guaranteedAnnualUsd": 2521048
+    },
+    "exp:tm:43228": {
+      "sourceName": "Albert Rusnák",
+      "sourceClub": "Seattle Sounders FC",
+      "sourcePosition": "Attacking Midfield",
+      "baseAnnualUsd": 2200000,
+      "guaranteedAnnualUsd": 2257481
+    },
+    "exp:tm:432700": {
+      "sourceName": "Edvard Tagseth",
+      "sourceClub": "Nashville SC",
+      "sourcePosition": "Central Midfield",
+      "baseAnnualUsd": 720000,
+      "guaranteedAnnualUsd": 736667
+    },
+    "exp:tm:434676": {
+      "sourceName": "Ronaldo Vieira",
+      "sourceClub": "San Jose Earthquakes",
+      "sourcePosition": "Central Midfield",
+      "baseAnnualUsd": 800000,
+      "guaranteedAnnualUsd": 853854
+    },
+    "exp:tm:436332": {
+      "sourceName": "Nouhou Tolo",
+      "sourceClub": "Seattle Sounders FC",
+      "sourcePosition": "Left-back",
+      "baseAnnualUsd": 800000,
+      "guaranteedAnnualUsd": 835000
+    },
+    "exp:tm:437874": {
+      "sourceName": "Kevin O'Toole",
+      "sourceClub": "New York City FC",
+      "sourcePosition": "Left-back",
+      "baseAnnualUsd": 300000,
+      "guaranteedAnnualUsd": 338000
+    },
+    "exp:tm:437993": {
+      "sourceName": "Maximiliano Falcón",
+      "sourceClub": "Inter Miami",
+      "sourcePosition": "Center-back",
+      "baseAnnualUsd": 600000,
+      "guaranteedAnnualUsd": 674250
+    },
+    "exp:tm:439750": {
+      "sourceName": "Dayne St. Clair",
+      "sourceClub": "Inter Miami",
+      "sourcePosition": "Goalkeeper",
+      "baseAnnualUsd": 745313,
+      "guaranteedAnnualUsd": 808730
+    },
+    "exp:tm:440988": {
+      "sourceName": "Martín Ojeda",
+      "sourceClub": "Orlando City SC",
+      "sourcePosition": "Attacking Midfield",
+      "baseAnnualUsd": 1600000,
+      "guaranteedAnnualUsd": 1775800
+    },
+    "exp:tm:441738": {
+      "sourceName": "Joel Waterman",
+      "sourceClub": "Portland Timbers",
+      "sourcePosition": "Center-back",
+      "baseAnnualUsd": 517000,
+      "guaranteedAnnualUsd": 651550
+    },
+    "exp:tm:442470": {
+      "sourceName": "Tomas Totland",
+      "sourceClub": "St. Louis City SC",
+      "sourcePosition": "Right-back",
+      "baseAnnualUsd": 350000,
+      "guaranteedAnnualUsd": 391763
+    },
+    "exp:tm:446093": {
+      "sourceName": "Ryan Porteous",
+      "sourceClub": "LAFC",
+      "sourcePosition": "Center-back",
+      "baseAnnualUsd": 725000,
+      "guaranteedAnnualUsd": 760260
+    },
+    "exp:tm:448470": {
+      "sourceName": "André Franco",
+      "sourceClub": "Chicago Fire",
+      "sourcePosition": "Attacking Midfield",
+      "baseAnnualUsd": 1200000,
+      "guaranteedAnnualUsd": 1306771
+    },
+    "exp:tm:448920": {
+      "sourceName": "Enea Mihaj",
+      "sourceClub": "Atlanta United",
+      "sourcePosition": "Center-back",
+      "baseAnnualUsd": 1215000,
+      "guaranteedAnnualUsd": 1557000
+    },
+    "exp:tm:452392": {
+      "sourceName": "Robert Voloder",
+      "sourceClub": "New York Red Bulls",
+      "sourcePosition": "Center-back",
+      "baseAnnualUsd": 575000,
+      "guaranteedAnnualUsd": 685250
+    },
+    "exp:tm:459242": {
+      "sourceName": "Franco Negri",
+      "sourceClub": "Houston Dynamo",
+      "sourcePosition": "Left-back",
+      "baseAnnualUsd": 113400,
+      "guaranteedAnnualUsd": 115605
+    },
+    "exp:tm:459466": {
+      "sourceName": "Eddie Segura",
+      "sourceClub": "LAFC",
+      "sourcePosition": "Center-back",
+      "baseAnnualUsd": 722500,
+      "guaranteedAnnualUsd": 722500
+    },
+    "exp:tm:459842": {
+      "sourceName": "Sébastian Breza",
+      "sourceClub": "CF Montreal",
+      "sourcePosition": "Goalkeeper",
+      "baseAnnualUsd": 113400,
+      "guaranteedAnnualUsd": 123400
+    },
+    "exp:tm:460529": {
+      "sourceName": "Jeremy Ebobisse",
+      "sourceClub": "LAFC",
+      "sourcePosition": "Center Forward",
+      "baseAnnualUsd": 722500,
+      "guaranteedAnnualUsd": 769375
+    },
+    "exp:tm:465105": {
+      "sourceName": "Tomás Romero",
+      "sourceClub": "New York City FC",
+      "sourcePosition": "Goalkeeper",
+      "baseAnnualUsd": 150000,
+      "guaranteedAnnualUsd": 163669
+    },
+    "exp:tm:465822": {
+      "sourceName": "Facundo Torres",
+      "sourceClub": "Austin FC",
+      "sourcePosition": "Right Wing",
+      "baseAnnualUsd": 3360000,
+      "guaranteedAnnualUsd": 4405000
+    },
+    "exp:tm:467623": {
+      "sourceName": "Lyle Foster",
+      "sourceClub": "Houston Dynamo",
+      "sourcePosition": "Center Forward",
+      "baseAnnualUsd": 1560000,
+      "guaranteedAnnualUsd": 1789200
+    },
+    "exp:tm:468022": {
+      "sourceName": "Miles Robinson",
+      "sourceClub": "FC Cincinnati",
+      "sourcePosition": "Center-back",
+      "baseAnnualUsd": 3500000,
+      "guaranteedAnnualUsd": 3950000
+    },
+    "exp:tm:468302": {
+      "sourceName": "Lucas Halter",
+      "sourceClub": "Houston Dynamo",
+      "sourcePosition": "Center-back",
+      "baseAnnualUsd": 1265004,
+      "guaranteedAnnualUsd": 1416921
+    },
+    "exp:tm:468540": {
+      "sourceName": "Or Blorian",
+      "sourceClub": "Sporting Kansas City",
+      "sourcePosition": "Center-back",
+      "baseAnnualUsd": 660000,
+      "guaranteedAnnualUsd": 753624
+    },
+    "exp:tm:469135": {
+      "sourceName": "Eduard Atuesta",
+      "sourceClub": "Orlando City SC",
+      "sourcePosition": "Central Midfield",
+      "baseAnnualUsd": 687500,
+      "guaranteedAnnualUsd": 825250
+    },
+    "exp:tm:474249": {
+      "sourceName": "Jesús Ferreira",
+      "sourceClub": "Seattle Sounders FC",
+      "sourcePosition": "Center Forward",
+      "baseAnnualUsd": 1639204,
+      "guaranteedAnnualUsd": 1882937
+    },
+    "exp:tm:476237": {
+      "sourceName": "Steven Alzate",
+      "sourceClub": "Atlanta United",
+      "sourcePosition": "Central Midfield",
+      "baseAnnualUsd": 1062186,
+      "guaranteedAnnualUsd": 1377087
+    },
+    "exp:tm:478940": {
+      "sourceName": "Reggie Cannon",
+      "sourceClub": "Colorado Rapids",
+      "sourcePosition": "Right-back",
+      "baseAnnualUsd": 750000,
+      "guaranteedAnnualUsd": 841500
+    },
+    "exp:tm:479870": {
+      "sourceName": "Alonso Martínez",
+      "sourceClub": "New York City FC",
+      "sourcePosition": "Center Forward",
+      "baseAnnualUsd": 750000,
+      "guaranteedAnnualUsd": 850333
+    },
+    "exp:tm:481116": {
+      "sourceName": "Youssef Maziz",
+      "sourceClub": "Colorado Rapids",
+      "sourcePosition": "Attacking Midfield",
+      "baseAnnualUsd": 949992,
+      "guaranteedAnnualUsd": 1050686
+    },
+    "exp:tm:482072": {
+      "sourceName": "Kévin Denkey",
+      "sourceClub": "FC Cincinnati",
+      "sourcePosition": "Center Forward",
+      "baseAnnualUsd": 3800000,
+      "guaranteedAnnualUsd": 3810000
+    },
+    "exp:tm:482647": {
+      "sourceName": "Stefan Cleveland",
+      "sourceClub": "Sporting Kansas City",
+      "sourcePosition": "Goalkeeper",
+      "baseAnnualUsd": 215000,
+      "guaranteedAnnualUsd": 237000
+    },
+    "exp:tm:484756": {
+      "sourceName": "Djordje Mihailovic",
+      "sourceClub": "Toronto FC",
+      "sourcePosition": "Attacking Midfield",
+      "baseAnnualUsd": 2279170,
+      "guaranteedAnnualUsd": 2828204
+    },
+    "exp:tm:489463": {
+      "sourceName": "Kyogo Furuhashi",
+      "sourceClub": "LA Galaxy",
+      "sourcePosition": "Center Forward",
+      "baseAnnualUsd": 921687,
+      "guaranteedAnnualUsd": 1106412
+    },
+    "exp:tm:491536": {
+      "sourceName": "Andrés Perea",
+      "sourceClub": "New York City FC",
+      "sourcePosition": "Defensive Midfield",
+      "baseAnnualUsd": 695000,
+      "guaranteedAnnualUsd": 776625
+    },
+    "exp:tm:491596": {
+      "sourceName": "Braian Ojeda",
+      "sourceClub": "Orlando City SC",
+      "sourcePosition": "Defensive Midfield",
+      "baseAnnualUsd": 725000,
+      "guaranteedAnnualUsd": 907600
+    },
+    "exp:tm:491738": {
+      "sourceName": "Osaze Urhoghide",
+      "sourceClub": "FC Dallas",
+      "sourcePosition": "Center-back",
+      "baseAnnualUsd": 580000,
+      "guaranteedAnnualUsd": 643982
+    },
+    "exp:tm:492252": {
+      "sourceName": "Tai Baribo",
+      "sourceClub": "DC United",
+      "sourcePosition": "Center Forward",
+      "baseAnnualUsd": 2100000,
+      "guaranteedAnnualUsd": 2301000
+    },
+    "exp:tm:493758": {
+      "sourceName": "David Doudera",
+      "sourceClub": "FC Cincinnati",
+      "sourcePosition": "Right Midfield",
+      "baseAnnualUsd": 600000,
+      "guaranteedAnnualUsd": 698417
+    },
+    "exp:tm:494826": {
+      "sourceName": "Luca Petrasso",
+      "sourceClub": "CF Montreal",
+      "sourcePosition": "Left-back",
+      "baseAnnualUsd": 113400,
+      "guaranteedAnnualUsd": 146625
+    },
+    "exp:tm:497574": {
+      "sourceName": "Sam Rogers",
+      "sourceClub": "Chicago Fire",
+      "sourcePosition": "Center-back",
+      "baseAnnualUsd": 200000,
+      "guaranteedAnnualUsd": 244364
+    },
+    "exp:tm:499859": {
+      "sourceName": "Kristoffer Velde",
+      "sourceClub": "Portland Timbers",
+      "sourcePosition": "Left Wing",
+      "baseAnnualUsd": 2280000,
+      "guaranteedAnnualUsd": 3027000
+    },
+    "exp:tm:500309": {
+      "sourceName": "Matt Freese",
+      "sourceClub": "New York City FC",
+      "sourcePosition": "Goalkeeper",
+      "baseAnnualUsd": 675000,
+      "guaranteedAnnualUsd": 795833
+    },
+    "exp:tm:502671": {
+      "sourceName": "Anzor Mekvabishvili",
+      "sourceClub": "Chicago Fire",
+      "sourcePosition": "Defensive Midfield",
+      "baseAnnualUsd": 195000,
+      "guaranteedAnnualUsd": 285541
+    },
+    "exp:tm:504143": {
+      "sourceName": "Damian Las",
+      "sourceClub": "Austin FC",
+      "sourcePosition": "Goalkeeper",
+      "baseAnnualUsd": 175000,
+      "guaranteedAnnualUsd": 175000
+    },
+    "exp:tm:504152": {
+      "sourceName": "Kenny Nielsen",
+      "sourceClub": "LAFC",
+      "sourcePosition": "Center-back",
+      "baseAnnualUsd": 88025,
+      "guaranteedAnnualUsd": 88025
+    },
+    "exp:tm:504189": {
+      "sourceName": "Conrad Wallem",
+      "sourceClub": "St. Louis City SC",
+      "sourcePosition": "Right Midfield",
+      "baseAnnualUsd": 600000,
+      "guaranteedAnnualUsd": 657188
+    },
+    "exp:tm:504205": {
+      "sourceName": "Josh Atencio",
+      "sourceClub": "Colorado Rapids",
+      "sourcePosition": "Defensive Midfield",
+      "baseAnnualUsd": 462500,
+      "guaranteedAnnualUsd": 462500
+    },
+    "exp:tm:504208": {
+      "sourceName": "Peter Stroud",
+      "sourceClub": "Minnesota United",
+      "sourcePosition": "Central Midfield",
+      "baseAnnualUsd": 185000,
+      "guaranteedAnnualUsd": 223083
+    },
+    "exp:tm:507901": {
+      "sourceName": "Jackson Ragen",
+      "sourceClub": "Seattle Sounders FC",
+      "sourcePosition": "Center-back",
+      "baseAnnualUsd": 625000,
+      "guaranteedAnnualUsd": 635000
+    },
+    "exp:tm:508941": {
+      "sourceName": "Dylan Chambost",
+      "sourceClub": "Columbus Crew",
+      "sourcePosition": "Central Midfield",
+      "baseAnnualUsd": 600000,
+      "guaranteedAnnualUsd": 691500
+    },
+    "exp:tm:509916": {
+      "sourceName": "Tom Barlow",
+      "sourceClub": "FC Cincinnati",
+      "sourcePosition": "Center Forward",
+      "baseAnnualUsd": 113400,
+      "guaranteedAnnualUsd": 121733
+    },
+    "exp:tm:511534": {
+      "sourceName": "Lukas Engel",
+      "sourceClub": "Real Salt Lake",
+      "sourcePosition": "Left-back",
+      "baseAnnualUsd": 750000,
+      "guaranteedAnnualUsd": 830260
+    },
+    "exp:tm:526466": {
+      "sourceName": "Elias Saad",
+      "sourceClub": "Nashville SC",
+      "sourcePosition": "Left Wing",
+      "baseAnnualUsd": 1575000,
+      "guaranteedAnnualUsd": 1727250
+    },
+    "exp:tm:530421": {
+      "sourceName": "Daniel de Sousa Britto",
+      "sourceClub": "FC Dallas",
+      "sourcePosition": "Goalkeeper",
+      "baseAnnualUsd": 700000,
+      "guaranteedAnnualUsd": 770000
+    },
+    "exp:tm:532096": {
+      "sourceName": "CJ dos Santos",
+      "sourceClub": "San Diego FC",
+      "sourcePosition": "Goalkeeper",
+      "baseAnnualUsd": 350000,
+      "guaranteedAnnualUsd": 390875
+    },
+    "exp:tm:533565": {
+      "sourceName": "Tomás Chancalay",
+      "sourceClub": "Minnesota United",
+      "sourcePosition": "Left Wing",
+      "baseAnnualUsd": 1150000,
+      "guaranteedAnnualUsd": 1271875
+    },
+    "exp:tm:534435": {
+      "sourceName": "Joseph Paintsil",
+      "sourceClub": "LA Galaxy",
+      "sourcePosition": "Left Wing",
+      "baseAnnualUsd": 3456000,
+      "guaranteedAnnualUsd": 4502000
+    },
+    "exp:tm:544931": {
+      "sourceName": "Christian Cappis",
+      "sourceClub": "FC Dallas",
+      "sourcePosition": "Central Midfield",
+      "baseAnnualUsd": 352000,
+      "guaranteedAnnualUsd": 352000
+    },
+    "exp:tm:547786": {
+      "sourceName": "Louis Munteanu",
+      "sourceClub": "DC United",
+      "sourcePosition": "Center Forward",
+      "baseAnnualUsd": 1190000,
+      "guaranteedAnnualUsd": 1570100
+    },
+    "exp:tm:562383": {
+      "sourceName": "Tristan Blackmon",
+      "sourceClub": "Vancouver Whitecaps",
+      "sourcePosition": "Center-back",
+      "baseAnnualUsd": 975000,
+      "guaranteedAnnualUsd": 975000
+    },
+    "exp:tm:562389": {
+      "sourceName": "Brandon Bye",
+      "sourceClub": "Portland Timbers",
+      "sourcePosition": "Right-back",
+      "baseAnnualUsd": 400000,
+      "guaranteedAnnualUsd": 442500
+    },
+    "exp:tm:562494": {
+      "sourceName": "Danny Musovski",
+      "sourceClub": "Seattle Sounders FC",
+      "sourcePosition": "Center Forward",
+      "baseAnnualUsd": 650000,
+      "guaranteedAnnualUsd": 732924
+    },
+    "exp:tm:562553": {
+      "sourceName": "Jon Gallagher",
+      "sourceClub": "Austin FC",
+      "sourcePosition": "Right-back",
+      "baseAnnualUsd": 400000,
+      "guaranteedAnnualUsd": 400000
+    },
+    "exp:tm:562555": {
+      "sourceName": "Brian White",
+      "sourceClub": "Vancouver Whitecaps",
+      "sourcePosition": "Center Forward",
+      "baseAnnualUsd": 1065000,
+      "guaranteedAnnualUsd": 1065000
+    },
+    "exp:tm:562560": {
+      "sourceName": "Álex Roldán",
+      "sourceClub": "Seattle Sounders FC",
+      "sourcePosition": "Right-back",
+      "baseAnnualUsd": 625000,
+      "guaranteedAnnualUsd": 658050
+    },
+    "exp:tm:563033": {
+      "sourceName": "Pavel Bucha",
+      "sourceClub": "FC Cincinnati",
+      "sourcePosition": "Central Midfield",
+      "baseAnnualUsd": 499992,
+      "guaranteedAnnualUsd": 548774
+    },
+    "exp:tm:565000": {
+      "sourceName": "Jesús Bueno",
+      "sourceClub": "Philadelphia Union",
+      "sourcePosition": "Defensive Midfield",
+      "baseAnnualUsd": 325000,
+      "guaranteedAnnualUsd": 359125
+    },
+    "exp:tm:567249": {
+      "sourceName": "Giuliano Galoppo",
+      "sourceClub": "Atlanta United",
+      "sourcePosition": "Central Midfield",
+      "baseAnnualUsd": 720000,
+      "guaranteedAnnualUsd": 720000
+    },
+    "exp:tm:568535": {
+      "sourceName": "Theo Corbeanu",
+      "sourceClub": "Toronto FC",
+      "sourcePosition": "Right Wing",
+      "baseAnnualUsd": 450000,
+      "guaranteedAnnualUsd": 496625
+    },
+    "exp:tm:568696": {
+      "sourceName": "Cheikh Sabaly",
+      "sourceClub": "Vancouver Whitecaps",
+      "sourcePosition": "Left Wing",
+      "baseAnnualUsd": 1109091,
+      "guaranteedAnnualUsd": 1414727
+    },
+    "exp:tm:569033": {
+      "sourceName": "Armindo Sieb",
+      "sourceClub": "LAFC",
+      "sourcePosition": "Center Forward",
+      "baseAnnualUsd": 650000,
+      "guaranteedAnnualUsd": 665000
+    },
+    "exp:tm:589006": {
+      "sourceName": "Mathieu Choinière",
+      "sourceClub": "LAFC",
+      "sourcePosition": "Central Midfield",
+      "baseAnnualUsd": 725000,
+      "guaranteedAnnualUsd": 725000
+    },
+    "exp:tm:589737": {
+      "sourceName": "Kelvin Yeboah",
+      "sourceClub": "Minnesota United",
+      "sourcePosition": "Center Forward",
+      "baseAnnualUsd": 1360000,
+      "guaranteedAnnualUsd": 1562700
+    },
+    "exp:tm:59027": {
+      "sourceName": "Roman Bürki",
+      "sourceClub": "St. Louis City SC",
+      "sourcePosition": "Goalkeeper",
+      "baseAnnualUsd": 2500000,
+      "guaranteedAnnualUsd": 2750000
+    },
+    "exp:tm:604069": {
+      "sourceName": "Lawrence Ennali",
+      "sourceClub": "Houston Dynamo",
+      "sourcePosition": "Left Wing",
+      "baseAnnualUsd": 500000,
+      "guaranteedAnnualUsd": 574250
+    },
+    "exp:tm:605144": {
+      "sourceName": "Cole Bassett",
+      "sourceClub": "Portland Timbers",
+      "sourcePosition": "Attacking Midfield",
+      "baseAnnualUsd": 850000,
+      "guaranteedAnnualUsd": 850000
+    },
+    "exp:tm:606872": {
+      "sourceName": "Leonardo Campana",
+      "sourceClub": "New England Revolution",
+      "sourcePosition": "Center Forward",
+      "baseAnnualUsd": 1494992,
+      "guaranteedAnnualUsd": 1617325
+    },
+    "exp:tm:609381": {
+      "sourceName": "Peter Kingston",
+      "sourceClub": "Seattle Sounders FC",
+      "sourcePosition": "Defensive Midfield",
+      "baseAnnualUsd": 113400,
+      "guaranteedAnnualUsd": 113400
+    },
+    "exp:tm:610627": {
+      "sourceName": "Nathan Harriel",
+      "sourceClub": "Philadelphia Union",
+      "sourcePosition": "Right-back",
+      "baseAnnualUsd": 325000,
+      "guaranteedAnnualUsd": 437300
+    },
+    "exp:tm:621369": {
+      "sourceName": "Andrés Herrera",
+      "sourceClub": "Columbus Crew",
+      "sourcePosition": "Right-back",
+      "baseAnnualUsd": 660000,
+      "guaranteedAnnualUsd": 719250
+    },
+    "exp:tm:627141": {
+      "sourceName": "Calvin Harris",
+      "sourceClub": "Sporting Kansas City",
+      "sourcePosition": "Right Wing",
+      "baseAnnualUsd": 375000,
+      "guaranteedAnnualUsd": 375000
+    },
+    "exp:tm:627200": {
+      "sourceName": "Tayvon Gray",
+      "sourceClub": "New York City FC",
+      "sourcePosition": "Right-back",
+      "baseAnnualUsd": 550000,
+      "guaranteedAnnualUsd": 660438
+    },
+    "exp:tm:627205": {
+      "sourceName": "Griffin Yow",
+      "sourceClub": "New England Revolution",
+      "sourcePosition": "Right Wing",
+      "baseAnnualUsd": 675000,
+      "guaranteedAnnualUsd": 810875
+    },
+    "exp:tm:628834": {
+      "sourceName": "Danley Jean Jacques",
+      "sourceClub": "Philadelphia Union",
+      "sourcePosition": "Defensive Midfield",
+      "baseAnnualUsd": 650000,
+      "guaranteedAnnualUsd": 702500
+    },
+    "exp:tm:634692": {
+      "sourceName": "Yannick Bright",
+      "sourceClub": "Inter Miami",
+      "sourcePosition": "Defensive Midfield",
+      "baseAnnualUsd": 385000,
+      "guaranteedAnnualUsd": 464192
+    },
+    "exp:tm:635673": {
+      "sourceName": "Andrew Thomas",
+      "sourceClub": "Seattle Sounders FC",
+      "sourcePosition": "Goalkeeper",
+      "baseAnnualUsd": 252500,
+      "guaranteedAnnualUsd": 252500
+    },
+    "exp:tm:635864": {
+      "sourceName": "Jonathan Dean",
+      "sourceClub": "Chicago Fire",
+      "sourcePosition": "Right-back",
+      "baseAnnualUsd": 175000,
+      "guaranteedAnnualUsd": 210700
+    },
+    "exp:tm:636207": {
+      "sourceName": "Ryan Sailor",
+      "sourceClub": "Seattle Sounders FC",
+      "sourcePosition": "Center-back",
+      "baseAnnualUsd": 113400,
+      "guaranteedAnnualUsd": 113400
+    },
+    "exp:tm:637146": {
+      "sourceName": "DeJuan Jones",
+      "sourceClub": "San Jose Earthquakes",
+      "sourcePosition": "Left-back",
+      "baseAnnualUsd": 891996,
+      "guaranteedAnnualUsd": 898246
+    },
+    "exp:tm:637271": {
+      "sourceName": "Milan Iloski",
+      "sourceClub": "Philadelphia Union",
+      "sourcePosition": "Center Forward",
+      "baseAnnualUsd": 575000,
+      "guaranteedAnnualUsd": 628194
+    },
+    "exp:tm:637632": {
+      "sourceName": "Jacob Shaffelburg",
+      "sourceClub": "LAFC",
+      "sourcePosition": "Left Wing",
+      "baseAnnualUsd": 475000,
+      "guaranteedAnnualUsd": 520000
+    },
+    "exp:tm:638385": {
+      "sourceName": "Dylan Nealis",
+      "sourceClub": "New York Red Bulls",
+      "sourcePosition": "Right-back",
+      "baseAnnualUsd": 412500,
+      "guaranteedAnnualUsd": 412500
+    },
+    "exp:tm:638408": {
+      "sourceName": "Andrew Gutman",
+      "sourceClub": "Chicago Fire",
+      "sourcePosition": "Left-back",
+      "baseAnnualUsd": 625000,
+      "guaranteedAnnualUsd": 625000
+    },
+    "exp:tm:638416": {
+      "sourceName": "Daniel Munie",
+      "sourceClub": "San Jose Earthquakes",
+      "sourcePosition": "Center-back",
+      "baseAnnualUsd": 500000,
+      "guaranteedAnnualUsd": 574000
+    },
+    "exp:tm:638732": {
+      "sourceName": "Henry Kessler",
+      "sourceClub": "Charlotte FC",
+      "sourcePosition": "Center-back",
+      "baseAnnualUsd": 850000,
+      "guaranteedAnnualUsd": 1023287
+    },
+    "exp:tm:638798": {
+      "sourceName": "Ryan Raposo",
+      "sourceClub": "LAFC",
+      "sourcePosition": "Left Midfield",
+      "baseAnnualUsd": 220000,
+      "guaranteedAnnualUsd": 220000
+    },
+    "exp:tm:640852": {
+      "sourceName": "Jahkeele Marshall-Rutty",
+      "sourceClub": "New York Red Bulls",
+      "sourcePosition": "Right-back",
+      "baseAnnualUsd": 425000,
+      "guaranteedAnnualUsd": 473750
+    },
+    "exp:tm:641029": {
+      "sourceName": "Keisuke Kurokawa",
+      "sourceClub": "DC United",
+      "sourcePosition": "Left-back",
+      "baseAnnualUsd": 550000,
+      "guaranteedAnnualUsd": 613800
+    },
+    "exp:tm:642967": {
+      "sourceName": "Brayan Vera",
+      "sourceClub": "CF Montreal",
+      "sourcePosition": "Center-back",
+      "baseAnnualUsd": 650000,
+      "guaranteedAnnualUsd": 748000
+    },
+    "exp:tm:644781": {
+      "sourceName": "Sam Junqua",
+      "sourceClub": "Real Salt Lake",
+      "sourcePosition": "Left-back",
+      "baseAnnualUsd": 450000,
+      "guaranteedAnnualUsd": 482813
+    },
+    "exp:tm:644798": {
+      "sourceName": "Sean Nealis",
+      "sourceClub": "DC United",
+      "sourcePosition": "Center-back",
+      "baseAnnualUsd": 650000,
+      "guaranteedAnnualUsd": 723750
+    },
+    "exp:tm:647958": {
+      "sourceName": "Ibrahim Aliyu",
+      "sourceClub": "Houston Dynamo",
+      "sourcePosition": "Center Forward",
+      "baseAnnualUsd": 525000,
+      "guaranteedAnnualUsd": 576379
+    },
+    "exp:tm:649397": {
+      "sourceName": "Patrick Schulte",
+      "sourceClub": "Columbus Crew",
+      "sourcePosition": "Goalkeeper",
+      "baseAnnualUsd": 900000,
+      "guaranteedAnnualUsd": 1032083
+    },
+    "exp:tm:649400": {
+      "sourceName": "Jansen Miller",
+      "sourceClub": "Sporting Kansas City",
+      "sourcePosition": "Center-back",
+      "baseAnnualUsd": 88025,
+      "guaranteedAnnualUsd": 89705
+    },
+    "exp:tm:650863": {
+      "sourceName": "Brayan Ceballos",
+      "sourceClub": "CF Montreal",
+      "sourcePosition": "Center-back",
+      "baseAnnualUsd": 775000,
+      "guaranteedAnnualUsd": 855625
+    },
+    "exp:tm:654766": {
+      "sourceName": "Santiago Moreno",
+      "sourceClub": "FC Dallas",
+      "sourcePosition": "Right Wing",
+      "baseAnnualUsd": 803125,
+      "guaranteedAnnualUsd": 938387
+    },
+    "exp:tm:657940": {
+      "sourceName": "Lukas MacNaughton",
+      "sourceClub": "St. Louis City SC",
+      "sourcePosition": "Center-back",
+      "baseAnnualUsd": 200000,
+      "guaranteedAnnualUsd": 219306
+    },
+    "exp:tm:658529": {
+      "sourceName": "Maxwell Woledzi",
+      "sourceClub": "Nashville SC",
+      "sourcePosition": "Center-back",
+      "baseAnnualUsd": 650000,
+      "guaranteedAnnualUsd": 667500
+    },
+    "exp:tm:659802": {
+      "sourceName": "Patrickson Delgado",
+      "sourceClub": "FC Dallas",
+      "sourcePosition": "Defensive Midfield",
+      "baseAnnualUsd": 260000,
+      "guaranteedAnnualUsd": 286280
+    },
+    "exp:tm:659826": {
+      "sourceName": "Juan Mosquera",
+      "sourceClub": "Portland Timbers",
+      "sourcePosition": "Right-back",
+      "baseAnnualUsd": 475000,
+      "guaranteedAnnualUsd": 541650
+    },
+    "exp:tm:661126": {
+      "sourceName": "Rocco Ríos Novo",
+      "sourceClub": "Inter Miami",
+      "sourcePosition": "Goalkeeper",
+      "baseAnnualUsd": 200000,
+      "guaranteedAnnualUsd": 224100
+    },
+    "exp:tm:661128": {
+      "sourceName": "Julián Aude",
+      "sourceClub": "LA Galaxy",
+      "sourcePosition": "Left-back",
+      "baseAnnualUsd": 375000,
+      "guaranteedAnnualUsd": 385000
+    },
+    "exp:tm:661147": {
+      "sourceName": "Wikelman Carmona",
+      "sourceClub": "CF Montreal",
+      "sourcePosition": "Attacking Midfield",
+      "baseAnnualUsd": 550000,
+      "guaranteedAnnualUsd": 555000
+    },
+    "exp:tm:662739": {
+      "sourceName": "Gonzalo Tapia",
+      "sourceClub": "Columbus Crew",
+      "sourcePosition": "Center Forward",
+      "baseAnnualUsd": 1000000,
+      "guaranteedAnnualUsd": 1149333
+    },
+    "exp:tm:663424": {
+      "sourceName": "Lasse Berg Johnsen",
+      "sourceClub": "Sporting Kansas City",
+      "sourcePosition": "Central Midfield",
+      "baseAnnualUsd": 1100000,
+      "guaranteedAnnualUsd": 1191250
+    },
+    "exp:tm:666929": {
+      "sourceName": "Sekou Bangoura",
+      "sourceClub": "Columbus Crew",
+      "sourcePosition": "Central Midfield",
+      "baseAnnualUsd": 450000,
+      "guaranteedAnnualUsd": 542167
+    },
+    "exp:tm:667157": {
+      "sourceName": "Elijah Wynder",
+      "sourceClub": "LA Galaxy",
+      "sourcePosition": "Central Midfield",
+      "baseAnnualUsd": 325000,
+      "guaranteedAnnualUsd": 360958
+    },
+    "exp:tm:669202": {
+      "sourceName": "Bongokuhle Hlongwane",
+      "sourceClub": "Minnesota United",
+      "sourcePosition": "Right Wing",
+      "baseAnnualUsd": 1000000,
+      "guaranteedAnnualUsd": 1142500
+    },
+    "exp:tm:670119": {
+      "sourceName": "Victor Loturi",
+      "sourceClub": "CF Montreal",
+      "sourcePosition": "Central Midfield",
+      "baseAnnualUsd": 135000,
+      "guaranteedAnnualUsd": 146500
+    },
+    "exp:tm:670168": {
+      "sourceName": "Emeka Eneli",
+      "sourceClub": "Real Salt Lake",
+      "sourcePosition": "Defensive Midfield",
+      "baseAnnualUsd": 400000,
+      "guaranteedAnnualUsd": 441000
+    },
+    "exp:tm:672100": {
+      "sourceName": "Darius Johnson",
+      "sourceClub": "San Jose Earthquakes",
+      "sourcePosition": "Left Wing",
+      "baseAnnualUsd": 113400,
+      "guaranteedAnnualUsd": 113400
+    },
+    "exp:tm:682933": {
+      "sourceName": "Morris Duggan",
+      "sourceClub": "Minnesota United",
+      "sourcePosition": "Center-back",
+      "baseAnnualUsd": 113400,
+      "guaranteedAnnualUsd": 191516
+    },
+    "exp:tm:691786": {
+      "sourceName": "Morgan Guilavogui",
+      "sourceClub": "Real Salt Lake",
+      "sourcePosition": "Right Wing",
+      "baseAnnualUsd": 2200000,
+      "guaranteedAnnualUsd": 2225500
+    },
+    "exp:tm:699208": {
+      "sourceName": "Jovan Lukić",
+      "sourceClub": "Philadelphia Union",
+      "sourcePosition": "Central Midfield",
+      "baseAnnualUsd": 395000,
+      "guaranteedAnnualUsd": 504500
+    },
+    "exp:tm:702692": {
+      "sourceName": "Dawid Bugaj",
+      "sourceClub": "CF Montreal",
+      "sourcePosition": "Right-back",
+      "baseAnnualUsd": 240000,
+      "guaranteedAnnualUsd": 267600
+    },
+    "exp:tm:703460": {
+      "sourceName": "Dor Turgeman",
+      "sourceClub": "New England Revolution",
+      "sourcePosition": "Center Forward",
+      "baseAnnualUsd": 800000,
+      "guaranteedAnnualUsd": 800000
+    },
+    "exp:tm:704499": {
+      "sourceName": "Nicksoen Gomis",
+      "sourceClub": "Toronto FC",
+      "sourcePosition": "Center-back",
+      "baseAnnualUsd": 113400,
+      "guaranteedAnnualUsd": 113400
+    },
+    "exp:tm:718312": {
+      "sourceName": "Hamzat Ojediran",
+      "sourceClub": "Colorado Rapids",
+      "sourcePosition": "Defensive Midfield",
+      "baseAnnualUsd": 800000,
+      "guaranteedAnnualUsd": 897500
+    },
+    "exp:tm:719442": {
+      "sourceName": "David Da Costa",
+      "sourceClub": "Portland Timbers",
+      "sourcePosition": "Attacking Midfield",
+      "baseAnnualUsd": 2725000,
+      "guaranteedAnnualUsd": 3425000
+    },
+    "exp:tm:723561": {
+      "sourceName": "Drake Callender",
+      "sourceClub": "Minnesota United",
+      "sourcePosition": "Goalkeeper",
+      "baseAnnualUsd": 450000,
+      "guaranteedAnnualUsd": 505917
+    },
+    "exp:tm:724413": {
+      "sourceName": "Daniel Edelman",
+      "sourceClub": "St. Louis City SC",
+      "sourcePosition": "Defensive Midfield",
+      "baseAnnualUsd": 600000,
+      "guaranteedAnnualUsd": 676350
+    },
+    "exp:tm:724439": {
+      "sourceName": "Jalen Neal",
+      "sourceClub": "CF Montreal",
+      "sourcePosition": "Center-back",
+      "baseAnnualUsd": 675000,
+      "guaranteedAnnualUsd": 756250
+    },
+    "exp:tm:724809": {
+      "sourceName": "Finn Surman",
+      "sourceClub": "Portland Timbers",
+      "sourcePosition": "Center-back",
+      "baseAnnualUsd": 275000,
+      "guaranteedAnnualUsd": 303233
+    },
+    "exp:tm:728312": {
+      "sourceName": "Oliver Larraz",
+      "sourceClub": "Vancouver Whitecaps",
+      "sourcePosition": "Central Midfield",
+      "baseAnnualUsd": 450000,
+      "guaranteedAnnualUsd": 496667
+    },
+    "exp:tm:735811": {
+      "sourceName": "Jon Bell",
+      "sourceClub": "Austin FC",
+      "sourcePosition": "Center-back",
+      "baseAnnualUsd": 225000,
+      "guaranteedAnnualUsd": 225000
+    },
+    "exp:tm:740102": {
+      "sourceName": "Mateja Djordjević",
+      "sourceClub": "Austin FC",
+      "sourcePosition": "Center-back",
+      "baseAnnualUsd": 325000,
+      "guaranteedAnnualUsd": 335000
+    },
+    "exp:tm:741501": {
+      "sourceName": "Leonardo Barroso",
+      "sourceClub": "Chicago Fire",
+      "sourcePosition": "Right-back",
+      "baseAnnualUsd": 350000,
+      "guaranteedAnnualUsd": 395500
+    },
+    "exp:tm:744586": {
+      "sourceName": "Ian Fray",
+      "sourceClub": "Inter Miami",
+      "sourcePosition": "Center-back",
+      "baseAnnualUsd": 375000,
+      "guaranteedAnnualUsd": 439000
+    },
+    "exp:tm:745451": {
+      "sourceName": "Brandan Craig",
+      "sourceClub": "CF Montreal",
+      "sourcePosition": "Center-back",
+      "baseAnnualUsd": 88025,
+      "guaranteedAnnualUsd": 97830
+    },
+    "exp:tm:746830": {
+      "sourceName": "Kobi Henry",
+      "sourceClub": "Real Salt Lake",
+      "sourcePosition": "Center-back",
+      "baseAnnualUsd": 113400,
+      "guaranteedAnnualUsd": 125572
+    },
+    "exp:tm:746832": {
+      "sourceName": "Efraín Morales",
+      "sourceClub": "CF Montreal",
+      "sourcePosition": "Center-back",
+      "baseAnnualUsd": 400000,
+      "guaranteedAnnualUsd": 451250
+    },
+    "exp:tm:746837": {
+      "sourceName": "Darren Yapi",
+      "sourceClub": "Colorado Rapids",
+      "sourcePosition": "Center Forward",
+      "baseAnnualUsd": 795000,
+      "guaranteedAnnualUsd": 820000
+    },
+    "exp:tm:747967": {
+      "sourceName": "Brian Schwake",
+      "sourceClub": "Nashville SC",
+      "sourcePosition": "Goalkeeper",
+      "baseAnnualUsd": 150000,
+      "guaranteedAnnualUsd": 166800
+    },
+    "exp:tm:749407": {
+      "sourceName": "Jonathan Sirois",
+      "sourceClub": "FC Dallas",
+      "sourcePosition": "Goalkeeper",
+      "baseAnnualUsd": 250000,
+      "guaranteedAnnualUsd": 267625
+    },
+    "exp:tm:750807": {
+      "sourceName": "Javier Otero",
+      "sourceClub": "Orlando City SC",
+      "sourcePosition": "Goalkeeper",
+      "baseAnnualUsd": 160000,
+      "guaranteedAnnualUsd": 163750
+    },
+    "exp:tm:75462": {
+      "sourceName": "Lucas Hoyos",
+      "sourceClub": "Atlanta United",
+      "sourcePosition": "Goalkeeper",
+      "baseAnnualUsd": 315000,
+      "guaranteedAnnualUsd": 342667
+    },
+    "exp:tm:763768": {
+      "sourceName": "Bode Hidalgo",
+      "sourceClub": "CF Montreal",
+      "sourcePosition": "Right-back",
+      "baseAnnualUsd": 290000,
+      "guaranteedAnnualUsd": 320800
+    },
+    "exp:tm:765504": {
+      "sourceName": "Chris Brady",
+      "sourceClub": "Chicago Fire",
+      "sourcePosition": "Goalkeeper",
+      "baseAnnualUsd": 250000,
+      "guaranteedAnnualUsd": 348333
+    },
+    "exp:tm:77163": {
+      "sourceName": "Diego Chará",
+      "sourceClub": "Portland Timbers",
+      "sourcePosition": "Central Midfield",
+      "baseAnnualUsd": 388044,
+      "guaranteedAnnualUsd": 388044
+    },
+    "exp:tm:793359": {
+      "sourceName": "Matthew Edwards",
+      "sourceClub": "Atlanta United",
+      "sourcePosition": "Center-back",
+      "baseAnnualUsd": 113400,
+      "guaranteedAnnualUsd": 113400
+    },
+    "exp:tm:793957": {
+      "sourceName": "Reed Baker-Whiting",
+      "sourceClub": "Nashville SC",
+      "sourcePosition": "Left-back",
+      "baseAnnualUsd": 275000,
+      "guaranteedAnnualUsd": 283000
+    },
+    "exp:tm:794116": {
+      "sourceName": "Ayoub Jabbari",
+      "sourceClub": "FC Cincinnati",
+      "sourcePosition": "Center Forward",
+      "baseAnnualUsd": 420000,
+      "guaranteedAnnualUsd": 474800
+    },
+    "exp:tm:795230": {
+      "sourceName": "Jack Jasinski",
+      "sourceClub": "San Jose Earthquakes",
+      "sourcePosition": "Right-back",
+      "baseAnnualUsd": 88025,
+      "guaranteedAnnualUsd": 90287
+    },
+    "exp:tm:795232": {
+      "sourceName": "Quinn Sullivan",
+      "sourceClub": "Philadelphia Union",
+      "sourcePosition": "Central Midfield",
+      "baseAnnualUsd": 500000,
+      "guaranteedAnnualUsd": 568000
+    },
+    "exp:tm:795738": {
+      "sourceName": "Paxten Aaronson",
+      "sourceClub": "Colorado Rapids",
+      "sourcePosition": "Attacking Midfield",
+      "baseAnnualUsd": 2000000,
+      "guaranteedAnnualUsd": 2228063
+    },
+    "exp:tm:796429": {
+      "sourceName": "Justin Che",
+      "sourceClub": "New York Red Bulls",
+      "sourcePosition": "Right-back",
+      "baseAnnualUsd": 440000,
+      "guaranteedAnnualUsd": 486250
+    },
+    "exp:tm:797414": {
+      "sourceName": "Owen Wolff",
+      "sourceClub": "Sporting Kansas City",
+      "sourcePosition": "Central Midfield",
+      "baseAnnualUsd": 803125,
+      "guaranteedAnnualUsd": 803125
+    },
+    "exp:tm:798687": {
+      "sourceName": "Antony Alves Santos",
+      "sourceClub": "Portland Timbers",
+      "sourcePosition": "Left Wing",
+      "baseAnnualUsd": 560000,
+      "guaranteedAnnualUsd": 666042
+    },
+    "exp:tm:799682": {
+      "sourceName": "Warren Madrigal",
+      "sourceClub": "Nashville SC",
+      "sourcePosition": "Left Wing",
+      "baseAnnualUsd": 350000,
+      "guaranteedAnnualUsd": 403500
+    },
+    "exp:tm:802143": {
+      "sourceName": "Isaac Boehmer",
+      "sourceClub": "Vancouver Whitecaps",
+      "sourcePosition": "Goalkeeper",
+      "baseAnnualUsd": 165000,
+      "guaranteedAnnualUsd": 173750
+    },
+    "exp:tm:803018": {
+      "sourceName": "Joaquín Valiente",
+      "sourceClub": "FC Dallas",
+      "sourcePosition": "Attacking Midfield",
+      "baseAnnualUsd": 400000,
+      "guaranteedAnnualUsd": 442022
+    },
+    "exp:tm:806496": {
+      "sourceName": "Yadaly Diaby",
+      "sourceClub": "Vancouver Whitecaps",
+      "sourcePosition": "Center Forward",
+      "baseAnnualUsd": 300000,
+      "guaranteedAnnualUsd": 375367
+    },
+    "exp:tm:813063": {
+      "sourceName": "Joran Gerbet",
+      "sourceClub": "Orlando City SC",
+      "sourcePosition": "Defensive Midfield",
+      "baseAnnualUsd": 113400,
+      "guaranteedAnnualUsd": 113400
+    },
+    "exp:tm:819603": {
+      "sourceName": "Noah Allen",
+      "sourceClub": "Chicago Fire",
+      "sourcePosition": "Left-back",
+      "baseAnnualUsd": 600000,
+      "guaranteedAnnualUsd": 708055
+    },
+    "exp:tm:820241": {
+      "sourceName": "Damion Downs",
+      "sourceClub": "St. Louis City SC",
+      "sourcePosition": "Center Forward",
+      "baseAnnualUsd": 1560000,
+      "guaranteedAnnualUsd": 1644000
+    },
+    "exp:tm:821032": {
+      "sourceName": "Jaziel Orozco",
+      "sourceClub": "St. Louis City SC",
+      "sourcePosition": "Right-back",
+      "baseAnnualUsd": 180000,
+      "guaranteedAnnualUsd": 195375
+    },
+    "exp:tm:830108": {
+      "sourceName": "Julián Malatini",
+      "sourceClub": "FC Cincinnati",
+      "sourcePosition": "Center-back",
+      "baseAnnualUsd": 700000,
+      "guaranteedAnnualUsd": 797667
+    },
+    "exp:tm:830602": {
+      "sourceName": "Nolan Norris",
+      "sourceClub": "FC Dallas",
+      "sourcePosition": "Left-back",
+      "baseAnnualUsd": 200000,
+      "guaranteedAnnualUsd": 231100
+    },
+    "exp:tm:830604": {
+      "sourceName": "Sergio Oregel",
+      "sourceClub": "Chicago Fire",
+      "sourcePosition": "Central Midfield",
+      "baseAnnualUsd": 350000,
+      "guaranteedAnnualUsd": 392500
+    },
+    "exp:tm:833817": {
+      "sourceName": "Ahmed Qasem",
+      "sourceClub": "Nashville SC",
+      "sourcePosition": "Left Wing",
+      "baseAnnualUsd": 650000,
+      "guaranteedAnnualUsd": 650000
+    },
+    "exp:tm:846899": {
+      "sourceName": "Simon Becher",
+      "sourceClub": "St. Louis City SC",
+      "sourcePosition": "Center Forward",
+      "baseAnnualUsd": 400000,
+      "guaranteedAnnualUsd": 444375
+    },
+    "exp:tm:852024": {
+      "sourceName": "Bénie Traoré",
+      "sourceClub": "New York City FC",
+      "sourcePosition": "Left Wing",
+      "baseAnnualUsd": 2400000,
+      "guaranteedAnnualUsd": 2509001
+    },
+    "exp:tm:85370": {
+      "sourceName": "Sergi Roberto",
+      "sourceClub": "LA Galaxy",
+      "sourcePosition": "Central Midfield",
+      "baseAnnualUsd": 1000000,
+      "guaranteedAnnualUsd": 1160833
+    },
+    "exp:tm:855145": {
+      "sourceName": "Preston Judd",
+      "sourceClub": "San Jose Earthquakes",
+      "sourcePosition": "Center Forward",
+      "baseAnnualUsd": 250000,
+      "guaranteedAnnualUsd": 379375
+    },
+    "exp:tm:856791": {
+      "sourceName": "Ender Echenique",
+      "sourceClub": "FC Cincinnati",
+      "sourcePosition": "Right Wing",
+      "baseAnnualUsd": 356400,
+      "guaranteedAnnualUsd": 446580
+    },
+    "exp:tm:858719": {
+      "sourceName": "Telasco Segovia",
+      "sourceClub": "Inter Miami",
+      "sourcePosition": "Central Midfield",
+      "baseAnnualUsd": 700000,
+      "guaranteedAnnualUsd": 781068
+    },
+    "exp:tm:863144": {
+      "sourceName": "Nicolás Romero",
+      "sourceClub": "Minnesota United",
+      "sourcePosition": "Center-back",
+      "baseAnnualUsd": 455000,
+      "guaranteedAnnualUsd": 492500
+    },
+    "exp:tm:865590": {
+      "sourceName": "Archie Goodwin",
+      "sourceClub": "Charlotte FC",
+      "sourcePosition": "Center Forward",
+      "baseAnnualUsd": 325000,
+      "guaranteedAnnualUsd": 366187
+    },
+    "exp:tm:865641": {
+      "sourceName": "Kenji Cabrera",
+      "sourceClub": "Vancouver Whitecaps",
+      "sourcePosition": "Left Wing",
+      "baseAnnualUsd": 400000,
+      "guaranteedAnnualUsd": 440053
+    },
+    "exp:tm:866086": {
+      "sourceName": "Joshua Wynder",
+      "sourceClub": "New England Revolution",
+      "sourcePosition": "Center-back",
+      "baseAnnualUsd": 800000,
+      "guaranteedAnnualUsd": 866444
+    },
+    "exp:tm:867762": {
+      "sourceName": "Patrick Yazbek",
+      "sourceClub": "Nashville SC",
+      "sourcePosition": "Central Midfield",
+      "baseAnnualUsd": 500000,
+      "guaranteedAnnualUsd": 615100
+    },
+    "exp:tm:867873": {
+      "sourceName": "Jefferson Díaz",
+      "sourceClub": "Minnesota United",
+      "sourcePosition": "Center-back",
+      "baseAnnualUsd": 435000,
+      "guaranteedAnnualUsd": 507083
+    },
+    "exp:tm:872184": {
+      "sourceName": "Tadeo Allende",
+      "sourceClub": "Inter Miami",
+      "sourcePosition": "Right Wing",
+      "baseAnnualUsd": 625000,
+      "guaranteedAnnualUsd": 1000000
+    },
+    "exp:tm:880626": {
+      "sourceName": "Diego Luna",
+      "sourceClub": "Real Salt Lake",
+      "sourcePosition": "Left Midfield",
+      "baseAnnualUsd": 450000,
+      "guaranteedAnnualUsd": 500833
+    },
+    "exp:tm:887792": {
+      "sourceName": "Justin Reynolds",
+      "sourceClub": "Sporting Kansas City",
+      "sourcePosition": "Right-back",
+      "baseAnnualUsd": 123400,
+      "guaranteedAnnualUsd": 123400
+    },
+    "exp:tm:890368": {
+      "sourceName": "Djé D'Avilla",
+      "sourceClub": "Chicago Fire",
+      "sourcePosition": "Defensive Midfield",
+      "baseAnnualUsd": 573000,
+      "guaranteedAnnualUsd": 685486
+    },
+    "exp:tm:892004": {
+      "sourceName": "Griffin Dillon",
+      "sourceClub": "Real Salt Lake",
+      "sourcePosition": "Central Midfield",
+      "baseAnnualUsd": 88025,
+      "guaranteedAnnualUsd": 98962
+    },
+    "exp:tm:892175": {
+      "sourceName": "Rafael Mosquera",
+      "sourceClub": "New York Red Bulls",
+      "sourcePosition": "Left Wing",
+      "baseAnnualUsd": 88025,
+      "guaranteedAnnualUsd": 99925
+    },
+    "exp:tm:893664": {
+      "sourceName": "Marcos Zambrano",
+      "sourceClub": "New England Revolution",
+      "sourcePosition": "Center Forward",
+      "baseAnnualUsd": 113400,
+      "guaranteedAnnualUsd": 135659
+    },
+    "exp:tm:895884": {
+      "sourceName": "Noah Cobb",
+      "sourceClub": "Colorado Rapids",
+      "sourcePosition": "Center-back",
+      "baseAnnualUsd": 125000,
+      "guaranteedAnnualUsd": 125000
+    },
+    "exp:tm:907131": {
+      "sourceName": "Agustín Ojeda",
+      "sourceClub": "New York City FC",
+      "sourcePosition": "Left Wing",
+      "baseAnnualUsd": 540000,
+      "guaranteedAnnualUsd": 607833
+    },
+    "exp:tm:912098": {
+      "sourceName": "Jackson Hopkins",
+      "sourceClub": "DC United",
+      "sourcePosition": "Attacking Midfield",
+      "baseAnnualUsd": 550000,
+      "guaranteedAnnualUsd": 699797
+    },
+    "exp:tm:91317": {
+      "sourceName": "Ashley Westwood",
+      "sourceClub": "Charlotte FC",
+      "sourcePosition": "Defensive Midfield",
+      "baseAnnualUsd": 800000,
+      "guaranteedAnnualUsd": 833333
+    },
+    "exp:tm:927635": {
+      "sourceName": "Carlos Garcés",
+      "sourceClub": "LA Galaxy",
+      "sourcePosition": "Center-back",
+      "baseAnnualUsd": 480000,
+      "guaranteedAnnualUsd": 568400
+    },
+    "exp:tm:936581": {
+      "sourceName": "Cherrion Valerius",
+      "sourceClub": "Minnesota United",
+      "sourcePosition": "Right-back",
+      "baseAnnualUsd": 350000,
+      "guaranteedAnnualUsd": 402414
+    },
+    "exp:tm:938155": {
+      "sourceName": "Adrian Gill",
+      "sourceClub": "Atlanta United",
+      "sourcePosition": "Central Midfield",
+      "baseAnnualUsd": 88025,
+      "guaranteedAnnualUsd": 88025
+    },
+    "exp:tm:940016": {
+      "sourceName": "Brooklyn Raines",
+      "sourceClub": "New England Revolution",
+      "sourcePosition": "Central Midfield",
+      "baseAnnualUsd": 400000,
+      "guaranteedAnnualUsd": 443300
+    },
+    "exp:tm:944536": {
+      "sourceName": "Aleksa Cvetkovic",
+      "sourceClub": "Vancouver Whitecaps",
+      "sourcePosition": "Defensive Midfield",
+      "baseAnnualUsd": 420000,
+      "guaranteedAnnualUsd": 493100
+    },
+    "exp:tm:945017": {
+      "sourceName": "Ilay Feingold",
+      "sourceClub": "New England Revolution",
+      "sourcePosition": "Right-back",
+      "baseAnnualUsd": 575000,
+      "guaranteedAnnualUsd": 575000
+    },
+    "exp:tm:947362": {
+      "sourceName": "Owen Gene",
+      "sourceClub": "Minnesota United",
+      "sourcePosition": "Central Midfield",
+      "baseAnnualUsd": 420000,
+      "guaranteedAnnualUsd": 450100
+    },
+    "exp:tm:950131": {
+      "sourceName": "Tomás Jacob",
+      "sourceClub": "Atlanta United",
+      "sourcePosition": "Center-back",
+      "baseAnnualUsd": 525000,
+      "guaranteedAnnualUsd": 642500
+    },
+    "exp:tm:950443": {
+      "sourceName": "Idan Toklomati",
+      "sourceClub": "Charlotte FC",
+      "sourcePosition": "Center Forward",
+      "baseAnnualUsd": 700000,
+      "guaranteedAnnualUsd": 781500
+    },
+    "exp:tm:950873": {
+      "sourceName": "Jorge Ruvalcaba",
+      "sourceClub": "New York Red Bulls",
+      "sourcePosition": "Left Wing",
+      "baseAnnualUsd": 720000,
+      "guaranteedAnnualUsd": 788528
+    },
+    "exp:tm:951659": {
+      "sourceName": "Osvald Søe",
+      "sourceClub": "San Diego FC",
+      "sourcePosition": "Center-back",
+      "baseAnnualUsd": 234996,
+      "guaranteedAnnualUsd": 234996
+    },
+    "exp:tm:958473": {
+      "sourceName": "Édier Ocampo",
+      "sourceClub": "Vancouver Whitecaps",
+      "sourcePosition": "Right-back",
+      "baseAnnualUsd": 400000,
+      "guaranteedAnnualUsd": 453799
+    },
+    "exp:tm:967000": {
+      "sourceName": "Kristian Fletcher",
+      "sourceClub": "FC Cincinnati",
+      "sourcePosition": "Center Forward",
+      "baseAnnualUsd": 113400,
+      "guaranteedAnnualUsd": 133400
+    },
+    "exp:tm:972143": {
+      "sourceName": "Ben Bender",
+      "sourceClub": "Philadelphia Union",
+      "sourcePosition": "Central Midfield",
+      "baseAnnualUsd": 140000,
+      "guaranteedAnnualUsd": 149667
+    },
+    "exp:tm:972453": {
+      "sourceName": "Ousseni Bouda",
+      "sourceClub": "San Jose Earthquakes",
+      "sourcePosition": "Right Wing",
+      "baseAnnualUsd": 350000,
+      "guaranteedAnnualUsd": 350000
+    },
+    "exp:tm:972454": {
+      "sourceName": "Roman Celentano",
+      "sourceClub": "FC Cincinnati",
+      "sourcePosition": "Goalkeeper",
+      "baseAnnualUsd": 525000,
+      "guaranteedAnnualUsd": 574000
+    },
+    "exp:tm:972456": {
+      "sourceName": "Lucas Bartlett",
+      "sourceClub": "DC United",
+      "sourcePosition": "Center-back",
+      "baseAnnualUsd": 525000,
+      "guaranteedAnnualUsd": 585625
+    },
+    "exp:tm:972875": {
+      "sourceName": "Luka Gavran",
+      "sourceClub": "Toronto FC",
+      "sourcePosition": "Goalkeeper",
+      "baseAnnualUsd": 225000,
+      "guaranteedAnnualUsd": 249475
+    },
+    "exp:tm:973420": {
+      "sourceName": "Niko Tsakiris",
+      "sourceClub": "San Jose Earthquakes",
+      "sourcePosition": "Central Midfield",
+      "baseAnnualUsd": 685714,
+      "guaranteedAnnualUsd": 755214
+    },
+    "exp:tm:978562": {
+      "sourceName": "Duran Ferree",
+      "sourceClub": "San Diego FC",
+      "sourcePosition": "Goalkeeper",
+      "baseAnnualUsd": 113400,
+      "guaranteedAnnualUsd": 113400
+    },
+    "exp:tm:982582": {
+      "sourceName": "Miguel Perez",
+      "sourceClub": "St. Louis City SC",
+      "sourcePosition": "Central Midfield",
+      "baseAnnualUsd": 113400,
+      "guaranteedAnnualUsd": 113400
+    },
+    "exp:tm:984971": {
+      "sourceName": "Ran Binyamin",
+      "sourceClub": "FC Dallas",
+      "sourcePosition": "Central Midfield",
+      "baseAnnualUsd": 275000,
+      "guaranteedAnnualUsd": 341250
+    },
+    "exp:tm:989937": {
+      "sourceName": "Juan Jose Arias",
+      "sourceClub": "Real Salt Lake",
+      "sourcePosition": "Center-back",
+      "baseAnnualUsd": 500000,
+      "guaranteedAnnualUsd": 552111
+    },
+    "exp:tm:989968": {
+      "sourceName": "Máximo Carrizo",
+      "sourceClub": "New York City FC",
+      "sourcePosition": "Central Midfield",
+      "baseAnnualUsd": 150000,
+      "guaranteedAnnualUsd": 194237
+    },
+    "exp:tm:990810": {
+      "sourceName": "Jackson Travis",
+      "sourceClub": "Colorado Rapids",
+      "sourcePosition": "Left-back",
+      "baseAnnualUsd": 125000,
+      "guaranteedAnnualUsd": 127500
+    },
+    "exp:tm:994256": {
+      "sourceName": "Stuart Hawkins",
+      "sourceClub": "Seattle Sounders FC",
+      "sourcePosition": "Center-back",
+      "baseAnnualUsd": 113400,
+      "guaranteedAnnualUsd": 125421
+    },
+    "exp:tm:994258": {
+      "sourceName": "Oscar Verhoeven",
+      "sourceClub": "San Diego FC",
+      "sourcePosition": "Right-back",
+      "baseAnnualUsd": 175000,
+      "guaranteedAnnualUsd": 188395
+    },
+    "exp:tm:994266": {
+      "sourceName": "Pedro Soma",
+      "sourceClub": "San Diego FC",
+      "sourcePosition": "Defensive Midfield",
+      "baseAnnualUsd": 275000,
+      "guaranteedAnnualUsd": 325453
+    },
+    "exp:tm:994268": {
+      "sourceName": "Micah Burton",
+      "sourceClub": "Austin FC",
+      "sourcePosition": "Attacking Midfield",
+      "baseAnnualUsd": 125000,
+      "guaranteedAnnualUsd": 136000
+    },
+    "exp:tm:994598": {
+      "sourceName": "Nathan Ordaz",
+      "sourceClub": "DC United",
+      "sourcePosition": "Center Forward",
+      "baseAnnualUsd": 500000,
+      "guaranteedAnnualUsd": 545000
+    },
+    "exp:tm:996140": {
+      "sourceName": "Georgi Minoungou",
+      "sourceClub": "Colorado Rapids",
+      "sourcePosition": "Right Wing",
+      "baseAnnualUsd": 113400,
+      "guaranteedAnnualUsd": 113400
+    },
+    "exp:tm:998664": {
+      "sourceName": "Adam Beaudry",
+      "sourceClub": "Colorado Rapids",
+      "sourcePosition": "Goalkeeper",
+      "baseAnnualUsd": 113400,
+      "guaranteedAnnualUsd": 115900
+    },
+    "exp:tm:999298": {
+      "sourceName": "Jackson Gilman",
+      "sourceClub": "Toronto FC",
+      "sourcePosition": "Center-back",
+      "baseAnnualUsd": 88025,
+      "guaranteedAnnualUsd": 88025
+    },
+    "exp:tm:999299": {
+      "sourceName": "Frankie Westfield",
+      "sourceClub": "Philadelphia Union",
+      "sourcePosition": "Right-back",
+      "baseAnnualUsd": 113400,
+      "guaranteedAnnualUsd": 125285
+    }
+  }
+}

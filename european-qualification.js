@@ -83,22 +83,22 @@ function allocateEuropeanPlaces({rankings,cupWinners,titleholders,template,assoc
 }
 function currentEuropeanAssociations(){
   const association={};
-  for(const [club,id] of careerWorldMembership)association[worldCanonicalClub(club)]=worldTopFlight(id);
-  for(const id of worldTopLeagues){
+  for(const [club,id] of careerWorldMembership)if(worldUefaTopLeagues.includes(worldTopFlight(id)))association[worldCanonicalClub(club)]=worldTopFlight(id);
+  for(const id of worldUefaTopLeagues){
     for(const row of runtimeLeagueProviders[id].openingData().table)association[worldCanonicalClub(row[0])]=id;
     for(const key of worldCupLeagueKeys[id])for(const club of domesticCupData[key].pool.map(cupName))association[worldCanonicalClub(club)]=id;
   }
   return association;
 }
 function currentEuropeanQualification(ranked){
-  const rankings=isSecondTierCareer?{}:{[careerLeagueId]:ranked.map(r=>r.club)},association=currentEuropeanAssociations(),cupWinners={};
-  for(const id of worldTopLeagues){
+  const rankings=worldUefaTopLeagues.includes(careerLeagueId)?{[careerLeagueId]:ranked.map(r=>r.club)}:{},association=currentEuropeanAssociations(),cupWinners={};
+  for(const id of worldUefaTopLeagues){
     const state=seasonOpening.cups?.[worldCupLeagueKeys[id][0]];cupWinners[id]=state?.winner??null;
   }
   cupWinners.carabao=seasonOpening.cups?.carabao?.winner??null;
   for(const rec of careerWorld.current){
     if(rec.ledger.scores.some(s=>s===null))throw Error("Background qualification before season completion");
-    if(!worldSecondTier(rec.ledger.leagueId))rankings[rec.ledger.leagueId]=worldRank(rec.ledger,rec.deciders).map(r=>r.club);
+    if(worldUefaTopLeagues.includes(rec.ledger.leagueId))rankings[rec.ledger.leagueId]=worldRank(rec.ledger,rec.deciders).map(r=>r.club);
   }
   for(const [id,clubs] of Object.entries(rankings))for(const club of clubs)association[club]=id;
   // An already-completed pre-6D save cannot retroactively play a decider.

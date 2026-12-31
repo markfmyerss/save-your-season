@@ -1,0 +1,2007 @@
+{
+  "schema": 1,
+  "active": false,
+  "observedOn": "2026-12-31",
+  "sourceIndex": "https://www.mlssoccer.com/news/every-mls-club-roster-updates-2027-season-transfer-decisions",
+  "scope": "Dated year-end announcements only; not comprehensive roster or current transfer evidence. Listed option or term decisions, not exact dates, rights or consent. Where source counts disagree with explicit named rows, preserve named rows and do not infer anything from counts. 27 MLS recaps and 3 club announcements (Colorado, San Jose, Toronto).",
+  "clubs": [
+    {
+      "club": "Atlanta United FC",
+      "url": "https://www.mlssoccer.com/news/atlanta-united-roster-update-cooper-sanchez-tristan-muyumba-options-exercised",
+      "observations": [
+        {
+          "name": "Matthew Edwards",
+          "position": "D",
+          "status": "option-exercised"
+        },
+        {
+          "name": "Jayden Hibbert",
+          "position": "GK",
+          "status": "option-exercised"
+        },
+        {
+          "name": "Lucas Hoyos",
+          "position": "GK",
+          "status": "option-exercised"
+        },
+        {
+          "name": "Tristan Muyumba",
+          "position": "M",
+          "status": "option-exercised"
+        },
+        {
+          "name": "Santiago Pita",
+          "position": "M",
+          "status": "option-exercised"
+        },
+        {
+          "name": "Will Reilly",
+          "position": "M",
+          "status": "option-exercised"
+        },
+        {
+          "name": "Cooper Sanchez",
+          "position": "M",
+          "status": "option-exercised"
+        },
+        {
+          "name": "Ashton Gordon",
+          "position": "F",
+          "status": "option-declined"
+        },
+        {
+          "name": "Fafà Picault",
+          "position": "F",
+          "status": "option-declined"
+        },
+        {
+          "name": "Sergio Santos",
+          "position": "F",
+          "status": "option-declined"
+        },
+        {
+          "name": "Cayman Togashi",
+          "position": "F",
+          "status": "out-of-contract"
+        },
+        {
+          "name": "Elías Báez",
+          "position": null,
+          "status": "transfer-announced",
+          "destination": "Inter Miami CF",
+          "url": "https://www.atlutd.com/news/atlanta-united-acquires-1-5-million-cash-inter-miami-cf-elias-baez-december-2026"
+        }
+      ]
+    },
+    {
+      "club": "Austin FC",
+      "url": "https://www.mlssoccer.com/news/austin-fc-roster-update-ilie-sanchez-departs-zan-kolmanic-in-talks",
+      "observations": [
+        {
+          "name": "Ilie Sánchez",
+          "position": "M",
+          "status": "option-declined"
+        },
+        {
+          "name": "Riley Thomas",
+          "position": "D",
+          "status": "option-declined"
+        },
+        {
+          "name": "Brendan Hines-Ike",
+          "position": "D",
+          "status": "out-of-contract"
+        },
+        {
+          "name": "Jorge Alastuey",
+          "position": "M",
+          "status": "option-exercised"
+        },
+        {
+          "name": "Žan Kolmanič",
+          "position": "D",
+          "status": "in-discussions"
+        },
+        {
+          "name": "Jorge Alastuey",
+          "position": "M",
+          "status": "contract-announced",
+          "termThroughMonth": "2028-06",
+          "url": "https://www.austinfc.com/news/austin-fc-announces-roster-decisions-ahead-of-2027-mls-sprint-season"
+        }
+      ]
+    },
+    {
+      "club": "CF Montréal",
+      "url": "https://www.mlssoccer.com/news/cf-montreal-roster-update-matty-longstaff-in-talks-thomas-gillier-loan-expires",
+      "observations": [
+        {
+          "name": "Dawid Bugaj",
+          "position": "D",
+          "status": "option-exercised"
+        },
+        {
+          "name": "Brandan Craig",
+          "position": "D",
+          "status": "option-exercised"
+        },
+        {
+          "name": "Olger Escobar",
+          "position": "M",
+          "status": "option-exercised"
+        },
+        {
+          "name": "Victor Loturi",
+          "position": "M",
+          "status": "option-exercised"
+        },
+        {
+          "name": "Dante Sealy",
+          "position": "M",
+          "status": "option-exercised"
+        },
+        {
+          "name": "Fabian Herbers",
+          "position": "M",
+          "status": "out-of-contract"
+        },
+        {
+          "name": "Frankie Amaya",
+          "position": "M",
+          "status": "loan-ending"
+        },
+        {
+          "name": "Thomas Gillier",
+          "position": "GK",
+          "status": "loan-ending"
+        },
+        {
+          "name": "Emil Gazdov",
+          "position": "GK",
+          "status": "in-discussions"
+        },
+        {
+          "name": "Matty Longstaff",
+          "position": "M",
+          "status": "in-discussions"
+        },
+        {
+          "name": "Viktor Radojević",
+          "position": "D",
+          "status": "decision-pending"
+        },
+        {
+          "name": "Ivan Losenko",
+          "position": "M",
+          "status": "decision-pending"
+        }
+      ]
+    },
+    {
+      "club": "Charlotte FC",
+      "url": "https://www.mlssoccer.com/news/charlotte-fc-roster-update-liel-abada-in-discussions-option-declined",
+      "observations": [
+        {
+          "name": "Nimfasha Berchimas",
+          "position": "F",
+          "status": "option-exercised"
+        },
+        {
+          "name": "Nathan Byrne",
+          "position": "D",
+          "status": "option-exercised"
+        },
+        {
+          "name": "Will Cleary",
+          "position": "D",
+          "status": "option-exercised"
+        },
+        {
+          "name": "Andrew Johnson",
+          "position": "D",
+          "status": "option-exercised"
+        },
+        {
+          "name": "Kristijan Kahlina",
+          "position": "GK",
+          "status": "option-exercised"
+        },
+        {
+          "name": "Henry Kessler",
+          "position": "D",
+          "status": "option-exercised"
+        },
+        {
+          "name": "David Schnegg",
+          "position": "D",
+          "status": "option-exercised"
+        },
+        {
+          "name": "Isaac Walker",
+          "position": "GK",
+          "status": "option-exercised"
+        },
+        {
+          "name": "Ashley Westwood",
+          "position": "M",
+          "status": "option-exercised"
+        },
+        {
+          "name": "Jack Neeley",
+          "position": "D",
+          "status": "option-declined"
+        },
+        {
+          "name": "Nikola Petković",
+          "position": "M",
+          "status": "option-declined"
+        },
+        {
+          "name": "Brian Romero",
+          "position": "M",
+          "status": "option-declined"
+        },
+        {
+          "name": "Tyger Smalls",
+          "position": "F",
+          "status": "option-declined"
+        },
+        {
+          "name": "Mikah Thomas",
+          "position": "D",
+          "status": "option-declined"
+        },
+        {
+          "name": "Djibril Diani",
+          "position": "M",
+          "status": "out-of-contract"
+        },
+        {
+          "name": "Abdoulaye Doucouré",
+          "position": "M",
+          "status": "out-of-contract"
+        },
+        {
+          "name": "Liel Abada",
+          "position": "F",
+          "status": "in-discussions"
+        },
+        {
+          "name": "Tim Ream",
+          "position": "D",
+          "status": "retired"
+        }
+      ]
+    },
+    {
+      "club": "Chicago Fire FC",
+      "url": "https://www.mlssoccer.com/news/chicago-fire-roster-update-allen-decision-pending-rogers-reaches-new-deal",
+      "observations": [
+        {
+          "name": "Sam Williams",
+          "position": "M",
+          "status": "option-exercised"
+        },
+        {
+          "name": "Omari Glasgow",
+          "position": "F",
+          "status": "option-declined"
+        },
+        {
+          "name": "David Poreba",
+          "position": "M",
+          "status": "option-declined"
+        },
+        {
+          "name": "Jeff Gal",
+          "position": "GK",
+          "status": "in-discussions"
+        },
+        {
+          "name": "Sam Rogers",
+          "position": "D",
+          "status": "contract-announced"
+        },
+        {
+          "name": "Noah Allen",
+          "position": "D",
+          "status": "decision-pending"
+        }
+      ]
+    },
+    {
+      "club": "Colorado Rapids",
+      "url": "https://www.coloradorapids.com/news/colorado-rapids-announce-2026-year-end-roster-updates",
+      "observations": [
+        {
+          "name": "Noah Cobb",
+          "position": null,
+          "status": "option-exercised"
+        },
+        {
+          "name": "Jackson Travis",
+          "position": null,
+          "status": "option-exercised"
+        },
+        {
+          "name": "Ali Fadal",
+          "position": null,
+          "status": "option-declined"
+        },
+        {
+          "name": "Bryan Dowd",
+          "position": null,
+          "status": "option-declined"
+        },
+        {
+          "name": "Zack Steffen",
+          "position": null,
+          "status": "option-declined"
+        },
+        {
+          "name": "Kimani Stewart-Baynes",
+          "position": null,
+          "status": "option-declined"
+        },
+        {
+          "name": "Rob Holding",
+          "position": null,
+          "status": "out-of-contract"
+        },
+        {
+          "name": "Kosi Thompson",
+          "position": null,
+          "status": "out-of-contract"
+        },
+        {
+          "name": "Rob Holding",
+          "position": null,
+          "status": "in-discussions"
+        },
+        {
+          "name": "Zack Steffen",
+          "position": null,
+          "status": "in-discussions"
+        },
+        {
+          "name": "Kosi Thompson",
+          "position": null,
+          "status": "in-discussions"
+        },
+        {
+          "name": "Miguel Navarro",
+          "position": null,
+          "status": "decision-pending"
+        }
+      ]
+    },
+    {
+      "club": "Columbus Crew",
+      "url": "https://www.mlssoccer.com/news/columbus-crew-roster-update-steven-moreira-in-talks-to-return",
+      "observations": [
+        {
+          "name": "Nicolas Hagen",
+          "position": "GK",
+          "status": "option-exercised"
+        },
+        {
+          "name": "Josef Martínez",
+          "position": "F",
+          "status": "option-exercised"
+        },
+        {
+          "name": "Luke Pruter",
+          "position": "GK",
+          "status": "option-exercised"
+        },
+        {
+          "name": "Cesar Ruvalcaba",
+          "position": "D",
+          "status": "option-exercised"
+        },
+        {
+          "name": "Quinton Elliot",
+          "position": "M",
+          "status": "option-declined"
+        },
+        {
+          "name": "Steven Moreira",
+          "position": "D",
+          "status": "in-discussions"
+        },
+        {
+          "name": "Amar Sejdić",
+          "position": "M",
+          "status": "out-of-contract"
+        },
+        {
+          "name": "Jamal Thiaré",
+          "position": "F",
+          "status": "out-of-contract"
+        },
+        {
+          "name": "Evan Bush",
+          "position": "GK",
+          "status": "retired"
+        }
+      ]
+    },
+    {
+      "club": "D.C. United",
+      "url": "https://www.mlssoccer.com/news/dc-united-roster-update-bono-servania-stroud-free-agents",
+      "observations": [
+        {
+          "name": "Hosei Kijima",
+          "position": "M",
+          "status": "option-exercised"
+        },
+        {
+          "name": "Kye Rowles",
+          "position": "D",
+          "status": "option-exercised"
+        },
+        {
+          "name": "Jordan Farr",
+          "position": "GK",
+          "status": "option-declined"
+        },
+        {
+          "name": "Brandon Servania",
+          "position": "M",
+          "status": "option-declined"
+        },
+        {
+          "name": "Jared Stroud",
+          "position": "M",
+          "status": "option-declined"
+        },
+        {
+          "name": "Garrison Tubbs",
+          "position": "D",
+          "status": "option-declined"
+        },
+        {
+          "name": "Conner Antley",
+          "position": "D",
+          "status": "out-of-contract"
+        },
+        {
+          "name": "Alex Bono",
+          "position": "GK",
+          "status": "out-of-contract"
+        }
+      ]
+    },
+    {
+      "club": "FC Cincinnati",
+      "url": "https://www.mlssoccer.com/news/fc-cincinnati-roster-update-pavel-bucha-jose-martinez-options-exercised",
+      "observations": [
+        {
+          "name": "Pavel Bucha",
+          "position": "M",
+          "status": "option-exercised"
+        },
+        {
+          "name": "Kristian Fletcher",
+          "position": "F",
+          "status": "option-exercised"
+        },
+        {
+          "name": "José Martínez",
+          "position": "M",
+          "status": "option-exercised"
+        },
+        {
+          "name": "Kenji Mboma Dem",
+          "position": "F",
+          "status": "option-exercised"
+        },
+        {
+          "name": "Kyle Smith",
+          "position": "D",
+          "status": "option-exercised"
+        },
+        {
+          "name": "Gerardo Valenzuela",
+          "position": "M",
+          "status": "option-exercised"
+        },
+        {
+          "name": "Paul Walters",
+          "position": "GK",
+          "status": "option-exercised"
+        },
+        {
+          "name": "Ayoub Lajhar",
+          "position": "D",
+          "status": "option-declined"
+        },
+        {
+          "name": "Alvas Powell",
+          "position": "D",
+          "status": "option-declined"
+        },
+        {
+          "name": "Brian Schaefer",
+          "position": "D",
+          "status": "option-declined"
+        },
+        {
+          "name": "Tah Brian Anunga",
+          "position": "M",
+          "status": "out-of-contract"
+        },
+        {
+          "name": "Teenage Hadebe",
+          "position": "D",
+          "status": "out-of-contract"
+        },
+        {
+          "name": "Fabian Mrozek",
+          "position": "GK",
+          "status": "loan-ending"
+        },
+        {
+          "name": "Félix Samson",
+          "position": "D",
+          "status": "in-discussions"
+        },
+        {
+          "name": "Obinna Nwobodo",
+          "position": null,
+          "status": "transfer-announced",
+          "destination": "Austin FC",
+          "url": "https://www.austinfc.com/news/austin-fc-trades-for-midfielder-obinna-nwobodo"
+        }
+      ]
+    },
+    {
+      "club": "FC Dallas",
+      "url": "https://www.mlssoccer.com/news/fc-dallas-roster-update-santiago-moreno-s-loan-extended",
+      "observations": [
+        {
+          "name": "Santiago Moreno",
+          "position": "F",
+          "status": "option-exercised"
+        },
+        {
+          "name": "Ramiro",
+          "position": "M",
+          "status": "option-exercised"
+        },
+        {
+          "name": "Jonathan Sirois",
+          "position": "GK",
+          "status": "option-exercised"
+        },
+        {
+          "name": "Daniel Baran",
+          "position": "F",
+          "status": "option-declined"
+        },
+        {
+          "name": "Michael Collodi",
+          "position": "GK",
+          "status": "option-declined"
+        },
+        {
+          "name": "Clay Holstad",
+          "position": "M",
+          "status": "option-declined"
+        },
+        {
+          "name": "Malachi Molina",
+          "position": "D",
+          "status": "option-declined"
+        },
+        {
+          "name": "Enzo Newman",
+          "position": "D",
+          "status": "option-declined"
+        },
+        {
+          "name": "Lalas Abubakar",
+          "position": "D",
+          "status": "in-discussions"
+        },
+        {
+          "name": "Sebastien Ibeagha",
+          "position": "D",
+          "status": "in-discussions"
+        },
+        {
+          "name": "Anderson Julio",
+          "position": "F",
+          "status": "out-of-contract"
+        }
+      ]
+    },
+    {
+      "club": "Houston Dynamo FC",
+      "url": "https://www.mlssoccer.com/news/houston-dynamo-fc-roster-update-hector-herrera-in-talks-to-return",
+      "observations": [
+        {
+          "name": "Artur",
+          "position": "M",
+          "status": "option-exercised"
+        },
+        {
+          "name": "Jonathan Bond",
+          "position": "GK",
+          "status": "option-exercised"
+        },
+        {
+          "name": "Lawrence Ennali",
+          "position": "M",
+          "status": "option-exercised"
+        },
+        {
+          "name": "Logan Erb",
+          "position": "GK",
+          "status": "option-exercised"
+        },
+        {
+          "name": "Blake Gillingham",
+          "position": "GK",
+          "status": "option-exercised"
+        },
+        {
+          "name": "Aliyu Ibrahim",
+          "position": "M",
+          "status": "option-exercised"
+        },
+        {
+          "name": "Sebastian Rodriguez",
+          "position": "M",
+          "status": "option-exercised"
+        },
+        {
+          "name": "Antônio Carlos",
+          "position": "D",
+          "status": "option-declined"
+        },
+        {
+          "name": "Duane Holmes",
+          "position": "M",
+          "status": "option-declined"
+        },
+        {
+          "name": "Diadie Samassékou",
+          "position": "M",
+          "status": "option-declined"
+        },
+        {
+          "name": "Héctor Herrera",
+          "position": "M",
+          "status": "in-discussions"
+        },
+        {
+          "name": "Reese Miller",
+          "position": "D",
+          "status": "in-discussions"
+        },
+        {
+          "name": "Franco Negri",
+          "position": "D",
+          "status": "contract-announced"
+        },
+        {
+          "name": "Agustin Resch",
+          "position": "D",
+          "status": "contract-announced"
+        },
+        {
+          "name": "Nick Markanich",
+          "position": "F",
+          "status": "out-of-contract"
+        },
+        {
+          "name": "Jimmy Maurer",
+          "position": "GK",
+          "status": "out-of-contract"
+        }
+      ]
+    },
+    {
+      "club": "Inter Miami CF",
+      "url": "https://www.mlssoccer.com/news/inter-miami-roster-update-luis-suarez-micael-in-negotations",
+      "observations": [
+        {
+          "name": "David Ayala",
+          "position": "M",
+          "status": "in-discussions"
+        },
+        {
+          "name": "Micael dos Santos",
+          "position": "D",
+          "status": "in-discussions"
+        },
+        {
+          "name": "Matías Galarza",
+          "position": "M",
+          "status": "in-discussions"
+        },
+        {
+          "name": "Sergio Reguilón",
+          "position": "D",
+          "status": "in-discussions"
+        },
+        {
+          "name": "Luis Suárez",
+          "position": "F",
+          "status": "in-discussions"
+        },
+        {
+          "name": "Cesar Abadia",
+          "position": "D",
+          "status": "option-exercised"
+        },
+        {
+          "name": "Tomás Avilés",
+          "position": "D",
+          "status": "option-exercised"
+        },
+        {
+          "name": "Preston Plambeck",
+          "position": "M",
+          "status": "option-exercised"
+        },
+        {
+          "name": "Alexander Shaw",
+          "position": "M",
+          "status": "option-exercised"
+        },
+        {
+          "name": "Dayne St. Clair",
+          "position": "GK",
+          "status": "option-exercised"
+        },
+        {
+          "name": "Daniel Sumalla",
+          "position": "D",
+          "status": "option-exercised"
+        },
+        {
+          "name": "Israel Boatwright",
+          "position": "D",
+          "status": "out-of-contract"
+        },
+        {
+          "name": "Yannick Bright",
+          "position": null,
+          "status": "transfer-announced",
+          "destination": "Atlanta United FC",
+          "url": "https://bracket.mlssoccer.com/news/atlanta-united-acquire-yannick-bright-from-inter-miami"
+        }
+      ]
+    },
+    {
+      "club": "LA Galaxy",
+      "url": "https://www.mlssoccer.com/news/la-galaxy-roster-update-chucky-lozano-loan-ends-maya-yoshida-departs",
+      "observations": [
+        {
+          "name": "Troy Elgersma",
+          "position": "M",
+          "status": "option-exercised"
+        },
+        {
+          "name": "Justin Haak",
+          "position": "D/M",
+          "status": "option-exercised"
+        },
+        {
+          "name": "Ascel Essengue",
+          "position": "D",
+          "status": "option-declined"
+        },
+        {
+          "name": "Tucker Lepley",
+          "position": "M",
+          "status": "option-declined"
+        },
+        {
+          "name": "Novak Mićović",
+          "position": "GK",
+          "status": "option-declined"
+        },
+        {
+          "name": "Chris Rindov",
+          "position": "D",
+          "status": "option-declined"
+        },
+        {
+          "name": "Pablo Ruiz",
+          "position": "M",
+          "status": "option-declined"
+        },
+        {
+          "name": "Brady Scott",
+          "position": "GK",
+          "status": "option-declined"
+        },
+        {
+          "name": "Isaiah Parente",
+          "position": "M",
+          "status": "out-of-contract"
+        },
+        {
+          "name": "Gino Vivi",
+          "position": "F",
+          "status": "out-of-contract"
+        },
+        {
+          "name": "Maya Yoshida",
+          "position": "D",
+          "status": "out-of-contract"
+        },
+        {
+          "name": "João Klauss",
+          "position": "F",
+          "status": "in-discussions"
+        },
+        {
+          "name": "Robert Taylor",
+          "position": "F",
+          "status": "in-discussions"
+        },
+        {
+          "name": "Hirving Lozano",
+          "position": "F",
+          "status": "loan-ending"
+        }
+      ]
+    },
+    {
+      "club": "LAFC",
+      "url": "https://www.mlssoccer.com/news/lafc-roster-update-hugo-lloris-leo-walta-in-talks-for-return",
+      "observations": [
+        {
+          "name": "Kenny Nielsen",
+          "position": "D",
+          "status": "option-exercised"
+        },
+        {
+          "name": "Jacob Shaffelburg",
+          "position": "F",
+          "status": "option-exercised"
+        },
+        {
+          "name": "Tyler Boyd",
+          "position": "F",
+          "status": "option-declined"
+        },
+        {
+          "name": "Tommy Mihalić",
+          "position": "F",
+          "status": "option-declined"
+        },
+        {
+          "name": "Adrian Wibowo",
+          "position": "F",
+          "status": "option-declined"
+        },
+        {
+          "name": "Thomas Hasal",
+          "position": "GK",
+          "status": "out-of-contract"
+        },
+        {
+          "name": "Nkosi Tafari",
+          "position": "D",
+          "status": "out-of-contract"
+        },
+        {
+          "name": "Hugo Lloris",
+          "position": "GK",
+          "status": "in-discussions"
+        },
+        {
+          "name": "Leo Walta",
+          "position": "M",
+          "status": "in-discussions"
+        },
+        {
+          "name": "Yevhen Cheberko",
+          "position": null,
+          "status": "contract-announced"
+        }
+      ]
+    },
+    {
+      "club": "Minnesota United FC",
+      "url": "https://www.mlssoccer.com/news/minnesota-united-roster-update-michael-boxall-wil-trapp-in-talks-to-return",
+      "observations": [
+        {
+          "name": "Marcus Caldeira",
+          "position": "F",
+          "status": "option-exercised"
+        },
+        {
+          "name": "Kieran Chandler",
+          "position": "D",
+          "status": "option-exercised"
+        },
+        {
+          "name": "Mamadou Dieng",
+          "position": "F",
+          "status": "option-exercised"
+        },
+        {
+          "name": "Britton Fischer",
+          "position": "D",
+          "status": "option-exercised"
+        },
+        {
+          "name": "Darius Randell",
+          "position": "F",
+          "status": "option-exercised"
+        },
+        {
+          "name": "Jordan Adebayo-Smith",
+          "position": "F",
+          "status": "option-declined"
+        },
+        {
+          "name": "Julian Gressel",
+          "position": "M",
+          "status": "option-declined"
+        },
+        {
+          "name": "Michael Boxall",
+          "position": "D",
+          "status": "in-discussions"
+        },
+        {
+          "name": "Kyle Duncan",
+          "position": "D",
+          "status": "in-discussions"
+        },
+        {
+          "name": "Alec Smir",
+          "position": "GK",
+          "status": "in-discussions"
+        },
+        {
+          "name": "Wil Trapp",
+          "position": "M",
+          "status": "in-discussions"
+        },
+        {
+          "name": "D.J. Taylor",
+          "position": "D",
+          "status": "out-of-contract"
+        },
+        {
+          "name": "AZ Jackson",
+          "position": "M",
+          "status": "purchase-option-exercised"
+        },
+        {
+          "name": "Cherrion Valerius",
+          "position": "D",
+          "status": "purchase-option-exercised"
+        },
+        {
+          "name": "Drake Callender",
+          "position": "GK",
+          "status": "contract-announced"
+        }
+      ]
+    },
+    {
+      "club": "Nashville SC",
+      "url": "https://www.mlssoccer.com/news/nashville-sc-roster-update-daniel-lovitz-alex-muyl-sign-new-deals",
+      "observations": [
+        {
+          "name": "Dan Lovitz",
+          "position": "D",
+          "status": "contract-announced"
+        },
+        {
+          "name": "Alex Muyl",
+          "position": "M",
+          "status": "contract-announced"
+        },
+        {
+          "name": "Bryan Acosta",
+          "position": "M",
+          "status": "option-exercised"
+        },
+        {
+          "name": "Shak Mohammed",
+          "position": "M",
+          "status": "option-exercised"
+        },
+        {
+          "name": "Xavier Valdez",
+          "position": "GK",
+          "status": "option-exercised"
+        },
+        {
+          "name": "Thomas Williams",
+          "position": "D",
+          "status": "option-exercised"
+        },
+        {
+          "name": "Josh Bauer",
+          "position": "D",
+          "status": "option-declined"
+        },
+        {
+          "name": "Jordan Knight",
+          "position": "D",
+          "status": "option-declined"
+        },
+        {
+          "name": "Isaiah LeFlore",
+          "position": "D",
+          "status": "option-declined"
+        },
+        {
+          "name": "Joe Willis",
+          "position": "GK",
+          "status": "retired"
+        }
+      ]
+    },
+    {
+      "club": "New England Revolution",
+      "url": "https://www.mlssoccer.com/news/new-england-revolution-roster-update-matt-turner-loan-extended",
+      "observations": [
+        {
+          "name": "Cody Baker",
+          "position": "D",
+          "status": "option-exercised"
+        },
+        {
+          "name": "Donovan Parisian",
+          "position": "GK",
+          "status": "option-exercised"
+        },
+        {
+          "name": "Matt Turner",
+          "position": "GK",
+          "status": "option-exercised"
+        },
+        {
+          "name": "Marcos Zambrano",
+          "position": "F",
+          "status": "option-exercised"
+        },
+        {
+          "name": "Tanner Beason",
+          "position": "D",
+          "status": "option-declined"
+        },
+        {
+          "name": "Diego Fagúndez",
+          "position": "M",
+          "status": "option-declined"
+        },
+        {
+          "name": "Malcolm Fry",
+          "position": "F",
+          "status": "option-declined"
+        },
+        {
+          "name": "Eric Klein",
+          "position": "M",
+          "status": "option-declined"
+        },
+        {
+          "name": "JD Gunn",
+          "position": "GK",
+          "status": "option-declined"
+        },
+        {
+          "name": "Wilson Harris",
+          "position": "F",
+          "status": "option-declined"
+        },
+        {
+          "name": "Jack Panayotou",
+          "position": "M",
+          "status": "option-declined"
+        },
+        {
+          "name": "Santiago Suárez",
+          "position": "D",
+          "status": "option-declined"
+        },
+        {
+          "name": "Andrew Farrell",
+          "position": "D",
+          "status": "retired"
+        },
+        {
+          "name": "Cody Baker",
+          "position": "D",
+          "status": "purchase-option-exercised",
+          "note": "Trade option exercised; distinct from a contract extension."
+        }
+      ]
+    },
+    {
+      "club": "New York City FC",
+      "url": "https://www.mlssoccer.com/news/thiago-martins-keaton-parks-depart-new-york-city-fc-roster-update",
+      "observations": [
+        {
+          "name": "Nico Cavallo",
+          "position": "D",
+          "status": "option-exercised"
+        },
+        {
+          "name": "Malachi Jones",
+          "position": "F",
+          "status": "option-exercised"
+        },
+        {
+          "name": "Max Murray",
+          "position": "D",
+          "status": "option-exercised"
+        },
+        {
+          "name": "Kam Acito",
+          "position": "D",
+          "status": "option-declined"
+        },
+        {
+          "name": "Arnau Farnós",
+          "position": "F",
+          "status": "option-declined"
+        },
+        {
+          "name": "Cooper Flax",
+          "position": "M",
+          "status": "option-declined"
+        },
+        {
+          "name": "Mitja Ilenič",
+          "position": "D",
+          "status": "option-declined"
+        },
+        {
+          "name": "Kevin Pierre",
+          "position": "M",
+          "status": "option-declined"
+        },
+        {
+          "name": "Thiago Martins",
+          "position": "D",
+          "status": "out-of-contract"
+        },
+        {
+          "name": "Matt Miazga",
+          "position": "D",
+          "status": "out-of-contract"
+        },
+        {
+          "name": "Keaton Parks",
+          "position": "M",
+          "status": "out-of-contract"
+        },
+        {
+          "name": "Mac Learned",
+          "position": "GK",
+          "status": "in-discussions"
+        },
+        {
+          "name": "Maxi Moralez",
+          "position": "M",
+          "status": "in-discussions"
+        },
+        {
+          "name": "Luighi",
+          "position": "F",
+          "status": "in-discussions"
+        }
+      ]
+    },
+    {
+      "club": "Orlando City SC",
+      "url": "https://www.mlssoccer.com/news/orlando-city-roster-update-ivan-angulo-in-talks-to-return",
+      "observations": [
+        {
+          "name": "Joran Gerbet",
+          "position": "M",
+          "status": "option-exercised"
+        },
+        {
+          "name": "Nolan Miller",
+          "position": "D",
+          "status": "option-exercised"
+        },
+        {
+          "name": "Javier Otero",
+          "position": "GK",
+          "status": "option-exercised"
+        },
+        {
+          "name": "Zakaria Taifi",
+          "position": "D",
+          "status": "option-exercised"
+        },
+        {
+          "name": "Adrián Marín",
+          "position": "D",
+          "status": "option-declined"
+        },
+        {
+          "name": "Yutaro Tsukada",
+          "position": "F",
+          "status": "option-declined"
+        },
+        {
+          "name": "Iván Angulo",
+          "position": "D",
+          "status": "in-discussions"
+        },
+        {
+          "name": "Wilder Cartagena",
+          "position": "M",
+          "status": "in-discussions"
+        },
+        {
+          "name": "Robin Jansson",
+          "position": "D",
+          "status": "retired"
+        }
+      ]
+    },
+    {
+      "club": "Philadelphia Union",
+      "url": "https://www.mlssoccer.com/news/philadelphia-union-roster-update-andre-blake-danley-jean-jacques-options-exercised",
+      "observations": [
+        {
+          "name": "Andre Blake",
+          "position": "GK",
+          "status": "option-exercised"
+        },
+        {
+          "name": "Danley Jean Jacques",
+          "position": "M",
+          "status": "option-exercised"
+        },
+        {
+          "name": "Stas Korzeniowski",
+          "position": "F",
+          "status": "option-exercised"
+        },
+        {
+          "name": "George Marks",
+          "position": "GK",
+          "status": "option-exercised"
+        },
+        {
+          "name": "Markus Anderson",
+          "position": "F",
+          "status": "option-declined"
+        },
+        {
+          "name": "Jeremy Rafanello",
+          "position": "M",
+          "status": "option-declined"
+        },
+        {
+          "name": "Alejandro Bedoya",
+          "position": "M",
+          "status": "retired"
+        }
+      ]
+    },
+    {
+      "club": "Portland Timbers",
+      "url": "https://www.mlssoccer.com/news/portland-timbers-roster-update-pantemis-in-talks-miller-option-declined",
+      "observations": [
+        {
+          "name": "Antony",
+          "position": "F",
+          "status": "option-exercised"
+        },
+        {
+          "name": "Gage Guerra",
+          "position": "F",
+          "status": "option-exercised"
+        },
+        {
+          "name": "Ariel Lassiter",
+          "position": "F",
+          "status": "option-exercised"
+        },
+        {
+          "name": "Ian Smith",
+          "position": "D",
+          "status": "option-exercised"
+        },
+        {
+          "name": "Finn Surman",
+          "position": "D",
+          "status": "option-exercised"
+        },
+        {
+          "name": "Alexander Aravena",
+          "position": "F",
+          "status": "option-declined"
+        },
+        {
+          "name": "Omir Fernández",
+          "position": "M",
+          "status": "option-declined"
+        },
+        {
+          "name": "Zac McGraw",
+          "position": "D",
+          "status": "option-declined"
+        },
+        {
+          "name": "Kamal Miller",
+          "position": "D",
+          "status": "option-declined"
+        },
+        {
+          "name": "Trey Muse",
+          "position": "GK",
+          "status": "out-of-contract"
+        },
+        {
+          "name": "Eric Miller",
+          "position": "D",
+          "status": "in-discussions"
+        },
+        {
+          "name": "James Pantemis",
+          "position": "GK",
+          "status": "in-discussions"
+        }
+      ]
+    },
+    {
+      "club": "Real Salt Lake",
+      "url": "https://www.mlssoccer.com/news/real-salt-lake-roster-update-de-fougerolles-in-talks-lobjanidze-departs",
+      "observations": [
+        {
+          "name": "Griffin Dillon",
+          "position": "M",
+          "status": "option-exercised"
+        },
+        {
+          "name": "Justen Glad",
+          "position": "D",
+          "status": "option-exercised"
+        },
+        {
+          "name": "Max Kerkvliet",
+          "position": "GK",
+          "status": "option-exercised"
+        },
+        {
+          "name": "Diego Luna",
+          "position": "M",
+          "status": "option-exercised"
+        },
+        {
+          "name": "Jason Shokalook",
+          "position": "F",
+          "status": "option-exercised"
+        },
+        {
+          "name": "Jesus Barea",
+          "position": "F",
+          "status": "option-declined"
+        },
+        {
+          "name": "Alex Katranis",
+          "position": "D",
+          "status": "option-declined"
+        },
+        {
+          "name": "Luis Rivera",
+          "position": "D",
+          "status": "option-declined"
+        },
+        {
+          "name": "Tyler Wolff",
+          "position": "M",
+          "status": "option-declined"
+        },
+        {
+          "name": "Saba Lobjanidze",
+          "position": "M",
+          "status": "out-of-contract"
+        },
+        {
+          "name": "Zach Booth",
+          "position": "M",
+          "status": "in-discussions"
+        },
+        {
+          "name": "Luc de Fougerolles",
+          "position": "D",
+          "status": "in-discussions"
+        },
+        {
+          "name": "Colin Guske",
+          "position": "M",
+          "status": "in-discussions"
+        },
+        {
+          "name": "Philip Quinton",
+          "position": "D",
+          "status": "in-discussions"
+        },
+        {
+          "name": "Mason Stajduhar",
+          "position": "GK",
+          "status": "in-discussions"
+        }
+      ]
+    },
+    {
+      "club": "Red Bull New York",
+      "url": "https://www.mlssoccer.com/news/red-bull-new-york-roster-update-forsberg-in-talks-choupo-moting-departs",
+      "observations": [
+        {
+          "name": "Mohammed Sofo",
+          "position": "M",
+          "status": "option-exercised"
+        },
+        {
+          "name": "Eric Maxim Choupo-Moting",
+          "position": "F",
+          "status": "option-declined"
+        },
+        {
+          "name": "John McCarthy",
+          "position": "GK",
+          "status": "option-declined"
+        },
+        {
+          "name": "Juan Jose Mina",
+          "position": "D",
+          "status": "option-declined"
+        },
+        {
+          "name": "Emil Forsberg",
+          "position": "M",
+          "status": "in-discussions"
+        },
+        {
+          "name": "Cade Cowell",
+          "position": "F",
+          "status": "loan-ending"
+        },
+        {
+          "name": "Devin Padelford",
+          "position": "D",
+          "status": "loan-ending"
+        },
+        {
+          "name": "David Ruíz",
+          "position": "M",
+          "status": "loan-ending"
+        },
+        {
+          "name": "Marcelo Morales",
+          "position": "D",
+          "status": "transfer-announced"
+        },
+        {
+          "name": "Tim Parker",
+          "position": "D",
+          "status": "retired"
+        }
+      ]
+    },
+    {
+      "club": "San Diego FC",
+      "url": "https://www.mlssoccer.com/news/san-diego-fc-roster-update-anibal-godoy-in-talks-cedric-bakambu-departs",
+      "observations": [
+        {
+          "name": "Alejandro Alvarado Jr.",
+          "position": "M",
+          "status": "option-exercised"
+        },
+        {
+          "name": "Ian Pilcher",
+          "position": "D",
+          "status": "option-exercised"
+        },
+        {
+          "name": "Gabriel Pirani",
+          "position": "M",
+          "status": "option-exercised"
+        },
+        {
+          "name": "Kieran Sargeant",
+          "position": "D",
+          "status": "option-exercised"
+        },
+        {
+          "name": "Oscar Verhoeven",
+          "position": "D",
+          "status": "option-exercised"
+        },
+        {
+          "name": "Bryan Zamblé",
+          "position": "F",
+          "status": "option-exercised"
+        },
+        {
+          "name": "Marcus Alstrup",
+          "position": "GK",
+          "status": "option-declined"
+        },
+        {
+          "name": "Cédric Bakambu",
+          "position": "F",
+          "status": "option-declined"
+        },
+        {
+          "name": "Ema Boateng",
+          "position": "F",
+          "status": "option-declined"
+        },
+        {
+          "name": "Wilson Eisner",
+          "position": "D",
+          "status": "option-declined"
+        },
+        {
+          "name": "Jacob Jackson",
+          "position": "GK",
+          "status": "option-declined"
+        },
+        {
+          "name": "Willy Kumado",
+          "position": "D",
+          "status": "option-declined"
+        },
+        {
+          "name": "Alex Mighten",
+          "position": "M",
+          "status": "option-declined"
+        },
+        {
+          "name": "Amahl Pellegrino",
+          "position": "F",
+          "status": "option-declined"
+        },
+        {
+          "name": "Sam Vines",
+          "position": "D",
+          "status": "option-declined"
+        },
+        {
+          "name": "Aníbal Godoy",
+          "position": "M",
+          "status": "in-discussions"
+        },
+        {
+          "name": "Ian Murphy",
+          "position": "D",
+          "status": "in-discussions"
+        }
+      ]
+    },
+    {
+      "club": "San Jose Earthquakes",
+      "url": "https://www.sjearthquakes.com/news/news-earthquakes-announce-roster-moves-ahead-of-2027-mls-sprint-season",
+      "observations": [
+        {
+          "name": "Earl Edwards Jr.",
+          "position": null,
+          "status": "contract-announced"
+        },
+        {
+          "name": "Dave Romney",
+          "position": null,
+          "status": "contract-announced"
+        },
+        {
+          "name": "Max Floriani",
+          "position": null,
+          "status": "option-exercised"
+        },
+        {
+          "name": "Jack Jasinski",
+          "position": null,
+          "status": "option-exercised"
+        },
+        {
+          "name": "Nick Fernandez",
+          "position": null,
+          "status": "option-exercised"
+        },
+        {
+          "name": "Ronaldo Vieira",
+          "position": null,
+          "status": "option-exercised"
+        },
+        {
+          "name": "Darius Johnson",
+          "position": null,
+          "status": "option-exercised"
+        },
+        {
+          "name": "Nate Crockford",
+          "position": null,
+          "status": "option-declined"
+        },
+        {
+          "name": "Francesco Montali",
+          "position": null,
+          "status": "option-declined"
+        },
+        {
+          "name": "Jonathan González",
+          "position": null,
+          "status": "option-declined"
+        },
+        {
+          "name": "Ian Harkes",
+          "position": null,
+          "status": "option-declined"
+        },
+        {
+          "name": "Cruz Medina",
+          "position": null,
+          "status": "option-declined"
+        },
+        {
+          "name": "Nonso Adimabua",
+          "position": null,
+          "status": "option-declined"
+        },
+        {
+          "name": "Vítor Costa",
+          "position": null,
+          "status": "out-of-contract"
+        },
+        {
+          "name": "Noel Buck",
+          "position": null,
+          "status": "out-of-contract"
+        },
+        {
+          "name": "Paul Marie",
+          "position": null,
+          "status": "out-of-contract"
+        },
+        {
+          "name": "Ian Harkes",
+          "position": null,
+          "status": "in-discussions"
+        },
+        {
+          "name": "Paul Marie",
+          "position": null,
+          "status": "in-discussions"
+        },
+        {
+          "name": "Jack Skahan",
+          "position": null,
+          "status": "retired"
+        }
+      ]
+    },
+    {
+      "club": "Seattle Sounders FC",
+      "url": "https://www.mlssoccer.com/news/seattle-sounders-roster-update-yeimar-gomez-andrade-out-of-contract",
+      "observations": [
+        {
+          "name": "Max Anchor",
+          "position": "GK",
+          "status": "option-exercised"
+        },
+        {
+          "name": "Stuart Hawkins",
+          "position": "D",
+          "status": "option-exercised"
+        },
+        {
+          "name": "Peter Kingston",
+          "position": "M",
+          "status": "option-exercised"
+        },
+        {
+          "name": "Ryan Sailor",
+          "position": "D",
+          "status": "option-exercised"
+        },
+        {
+          "name": "Caden Clark",
+          "position": "M",
+          "status": "option-declined"
+        },
+        {
+          "name": "Antino Lopez",
+          "position": "D",
+          "status": "option-declined"
+        },
+        {
+          "name": "Yu Tsukanome",
+          "position": "F",
+          "status": "option-declined"
+        },
+        {
+          "name": "Yeimar Gómez Andrade",
+          "position": "D",
+          "status": "out-of-contract"
+        },
+        {
+          "name": "Kim Kee-hee",
+          "position": "D",
+          "status": "out-of-contract"
+        },
+        {
+          "name": "Nikola Petković",
+          "position": "M",
+          "status": "loan-ending"
+        }
+      ]
+    },
+    {
+      "club": "Sporting Kansas City",
+      "url": "https://www.mlssoccer.com/news/sporting-kansas-city-roster-update-john-pulskamp-out-of-contract",
+      "observations": [
+        {
+          "name": "Wyatt Meyer",
+          "position": "D",
+          "status": "option-exercised"
+        },
+        {
+          "name": "Jansen Miller",
+          "position": "D",
+          "status": "option-exercised"
+        },
+        {
+          "name": "Jayden Reid",
+          "position": "D",
+          "status": "option-exercised"
+        },
+        {
+          "name": "Justin Reynolds",
+          "position": "D",
+          "status": "option-exercised"
+        },
+        {
+          "name": "Ethan Bartlow",
+          "position": "D",
+          "status": "option-declined"
+        },
+        {
+          "name": "Shapi Suleymanov",
+          "position": "F",
+          "status": "option-declined"
+        },
+        {
+          "name": "Stephen Afrifa",
+          "position": "F",
+          "status": "out-of-contract"
+        },
+        {
+          "name": "John Pulskamp",
+          "position": "GK",
+          "status": "out-of-contract"
+        },
+        {
+          "name": "Ryan Schewe",
+          "position": "GK",
+          "status": "decision-pending"
+        }
+      ]
+    },
+    {
+      "club": "St. Louis CITY SC",
+      "url": "https://www.mlssoccer.com/news/st-louis-city-roster-update-sangbin-jeong-in-talks-to-return",
+      "observations": [
+        {
+          "name": "Miguel Perez",
+          "position": "M",
+          "status": "option-exercised"
+        },
+        {
+          "name": "Zach Zengue",
+          "position": "M",
+          "status": "option-exercised"
+        },
+        {
+          "name": "Brendan McSorley",
+          "position": "F",
+          "status": "option-declined"
+        },
+        {
+          "name": "Célio Pompeu",
+          "position": "M",
+          "status": "option-declined"
+        },
+        {
+          "name": "Tomáš Ostrák",
+          "position": "M",
+          "status": "option-declined"
+        },
+        {
+          "name": "Kyle Hiebert",
+          "position": "D",
+          "status": "option-declined"
+        },
+        {
+          "name": "Christian Olivares",
+          "position": "GK",
+          "status": "option-declined"
+        },
+        {
+          "name": "Josh Yaro",
+          "position": "D",
+          "status": "option-declined"
+        },
+        {
+          "name": "Sangbin Jeong",
+          "position": "F",
+          "status": "in-discussions"
+        },
+        {
+          "name": "Charles-Emile Brunet",
+          "position": "M",
+          "status": "loan-ending"
+        },
+        {
+          "name": "Zack Campagnolo",
+          "position": "GK",
+          "status": "loan-ending"
+        }
+      ]
+    },
+    {
+      "club": "Toronto FC",
+      "url": "https://www.torontofc.ca/news/toronto-fc-announce-roster-decisions-ahead-of-2027",
+      "observations": [
+        {
+          "name": "William Yarborough",
+          "position": null,
+          "status": "option-exercised"
+        },
+        {
+          "name": "Jackson Gilman",
+          "position": null,
+          "status": "option-exercised"
+        },
+        {
+          "name": "Adisa De Rosario",
+          "position": null,
+          "status": "option-exercised"
+        },
+        {
+          "name": "Nicksoen Gomis",
+          "position": null,
+          "status": "option-exercised"
+        },
+        {
+          "name": "Richie Laryea",
+          "position": null,
+          "status": "option-exercised"
+        },
+        {
+          "name": "Markus Cimermancic",
+          "position": null,
+          "status": "option-exercised"
+        },
+        {
+          "name": "Nelson Palacio",
+          "position": null,
+          "status": "option-exercised"
+        },
+        {
+          "name": "Raheem Edwards",
+          "position": null,
+          "status": "option-declined"
+        },
+        {
+          "name": "Zane Monlouis",
+          "position": null,
+          "status": "option-declined"
+        },
+        {
+          "name": "Derrick Etienne Jr.",
+          "position": null,
+          "status": "option-declined"
+        },
+        {
+          "name": "Malik Henry",
+          "position": null,
+          "status": "option-declined"
+        },
+        {
+          "name": "Lewis Morgan",
+          "position": null,
+          "status": "option-declined"
+        },
+        {
+          "name": "Benjamín Kuscevic",
+          "position": null,
+          "status": "loan-ending"
+        },
+        {
+          "name": "Emilio Aristizábal",
+          "position": null,
+          "status": "loan-ending"
+        },
+        {
+          "name": "Adam Pearlman",
+          "position": null,
+          "status": "loan-ending"
+        },
+        {
+          "name": "Kobe Franklin",
+          "position": null,
+          "status": "out-of-contract"
+        },
+        {
+          "name": "Jules-Anthony Vilsaint",
+          "position": null,
+          "status": "out-of-contract"
+        },
+        {
+          "name": "Jonathan Osorio",
+          "position": null,
+          "status": "in-discussions"
+        },
+        {
+          "name": "Alejandro Piedrahita",
+          "position": null,
+          "status": "loan-term-announced",
+          "termThroughMonth": "2027-06",
+          "url": "https://www.torontofc.ca/news/toronto-fc-announce-roster-decisions-ahead-of-2027"
+        },
+        {
+          "name": "Richie Laryea",
+          "position": null,
+          "status": "contract-announced",
+          "termThroughCalendarYear": 2027,
+          "url": "https://www.torontofc.ca/news/toronto-fc-announce-roster-decisions-ahead-of-2027"
+        }
+      ]
+    },
+    {
+      "club": "Vancouver Whitecaps",
+      "url": "https://www.mlssoccer.com/news/vancouver-whitecaps-roster-update-mathias-laborda-out-of-contract",
+      "observations": [
+        {
+          "name": "Sam Adekugbe",
+          "position": "D",
+          "status": "option-declined"
+        },
+        {
+          "name": "Giuseppe Bovalina",
+          "position": "D",
+          "status": "option-declined"
+        },
+        {
+          "name": "Nikola Djordjevic",
+          "position": "D",
+          "status": "option-declined"
+        },
+        {
+          "name": "Ranko Veselinović",
+          "position": "D",
+          "status": "option-declined"
+        },
+        {
+          "name": "Nelson Pierre",
+          "position": "F",
+          "status": "option-declined"
+        },
+        {
+          "name": "Mathías Laborda",
+          "position": "D",
+          "status": "out-of-contract"
+        },
+        {
+          "name": " Adrián Zendejas",
+          "position": "GK",
+          "status": "contract-announced"
+        }
+      ]
+    }
+  ]
+}

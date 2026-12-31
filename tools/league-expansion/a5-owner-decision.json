@@ -1,0 +1,72 @@
+{
+ "schema": 1,
+ "decidedOn": "2026-12-30",
+ "decision": "Owner approved the confident corrections and asked to leave the eight uncertain ones unchanged. Draft ratings only; not a release or publication approval.",
+ "approvedCount": 77,
+ "held": [
+  {
+   "personKey": "exp:tm:745625",
+   "name": "Jan Plug",
+   "club": "Excelsior",
+   "keptOverall": 76,
+   "proposedOverall": 74,
+   "reason": "Started every match at 21"
+  },
+  {
+   "personKey": "feyenoordrotterdam:tjarkernst",
+   "name": "Tjark Ernst",
+   "club": "Feyenoord Rotterdam",
+   "keptOverall": 77,
+   "proposedOverall": 76,
+   "reason": "First-choice keeper at a big club; only price is from 2023"
+  },
+  {
+   "personKey": "exp:espn:323989",
+   "name": "Ilyes Hamache",
+   "club": "SC Cambuur",
+   "keptOverall": 77,
+   "proposedOverall": 75,
+   "reason": "7 goals and 4 assists at 23; possible breakout"
+  },
+  {
+   "personKey": "exp:espn:364402",
+   "name": "Ismaël Baouf",
+   "club": "SC Cambuur",
+   "keptOverall": 75,
+   "proposedOverall": 73,
+   "reason": "Regular starter at 20"
+  },
+  {
+   "personKey": "exp:tm:1119911",
+   "name": "Morgan Costarelli",
+   "club": "SC Cambuur",
+   "keptOverall": 76,
+   "proposedOverall": 74,
+   "reason": "Regular starter at 21"
+  },
+  {
+   "personKey": "exp:tm:1010120",
+   "name": "Manuel Mendonça",
+   "club": "Moreirense",
+   "keptOverall": 76,
+   "proposedOverall": 74,
+   "reason": "Regular starter at 21"
+  },
+  {
+   "personKey": "sportingcp:issadoumbia",
+   "name": "Issa Doumbia",
+   "club": "Sporting CP",
+   "keptOverall": 78,
+   "proposedOverall": 76,
+   "reason": "Regular at a top club; an average pull may undersell him"
+  },
+  {
+   "personKey": "exp:espn:108107",
+   "name": "Nicolás Fernández",
+   "club": "New York City FC",
+   "keptOverall": 78,
+   "proposedOverall": 77,
+   "reason": "16 goals, 11 assists and a real EUR 8.5m price"
+  }
+ ]
+}
