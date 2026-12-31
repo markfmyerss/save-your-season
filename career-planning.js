@@ -86,9 +86,9 @@ function p3CompareEntry(key){
   return {key,player,record:marketAbilityRecord(player,club),club,href:"#player/"+player.marketId};
 }
 function p3CompareMetrics(entry){
-  const {player,record,club}=entry,facts=marketRatingFacts(player,club,new Map()),expiry=playerContractEnd(player)?.[0],wage=playerWeeklyWage(player).pounds;
+  const {player,record,club}=entry,facts=marketRatingFacts(player,club,new Map()),expiry=contractDisplayText(player),wage=playerWeeklyWage(player).pounds;
   const age=calculatePlayerAge(valuationBirthDate(record,club),p3Today());
-  return [club,marketPositionLabel({...record,club}),secondaryPosition(record,club)??"—",p3Dash(age),p3Dash(facts.overall),p3Dash(facts.potential),marketValueText(player),Number.isFinite(wage)?weeklyWageText(wage):"—",expiry?contractDateText(expiry):"—"];
+  return [club,marketPositionLabel({...record,club}),secondaryPosition(record,club)??"—",p3Dash(age),p3Dash(facts.overall),p3Dash(facts.potential),marketValueText(player),Number.isFinite(wage)?weeklyWageText(wage):"—",expiry??"—"];
 }
 function p3SearchEntries(query,shortlisted=false,limit=20){
   const q=valuationKey(String(query??"")),results=[],seen=new Set();

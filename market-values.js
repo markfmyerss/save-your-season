@@ -198,6 +198,20 @@ function contractDateText(period) {
     .format(new Date(date + "T00:00:00Z"));
 }
 
+// Opening references are display-only: do not return them from
+// sourcePlayerContractEnd/playerContractEnd, or invent an expiry day.
+function expansionContractMonthLabel(player){
+  if(!player||typeof expansionPlayerRecord!=="function")return null;
+  const row=expansionPlayerRecord(player),ref=row?.expansion.contractMonthDisplay;
+  if(!ref||row.expansion.loanRestricted||liveSquadEdit(player)?.registrationChanged)return null;
+  const club=player.marketId?currentMarketClub(player):player.club??managedClub;
+  if(worldCanonicalClub(club)!==row.club||activeCareerLoanForMarketPlayer(player)||realWorldLoanInfo(player,club))return null;
+  return contractDateText(ref.month)+(ref.kind==="estimated-month-archive"?" (estimated archive month)":" (published month only)");
+}
+function contractDisplayText(player,contract=playerContractEnd(player)){
+  return contract?contractDateText(contract[0]):expansionContractMonthLabel(player);
+}
+
 function contractExpiryForOffers(contract) {
   if (!contract) return null;
   const [period, source] = contract;
@@ -232,8 +246,9 @@ function renderContractFacts(player) {
   wageFallback.hidden = !wage || wage.pounds === null || Boolean(wage.source) || Boolean(wage.agreed);
   wageFallback.textContent=wage?.expansionReference==="mlspa-historical-base-reference"?"Historical MLS base compensation reference":wage?.expansionReference==="third-party-estimate-blend"?"Modelled from reported estimate":"Game estimate";
   document.querySelector("#profile-wage-agreed").hidden = !wage?.agreed;
-  document.querySelector("#profile-contract-end").textContent = waiting && contract?.[1]!=="career" ? "Loading…"
-    : contract ? contractDateText(contract[0]) : "Contract end unavailable";
+  const monthLabel=contract?null:expansionContractMonthLabel(player);
+  document.querySelector("#profile-contract-end").textContent = monthLabel ?? (waiting && contract?.[1]!=="career" ? "Loading…"
+    : contract ? contractDateText(contract[0]) : "Contract end unavailable");
   const careerLoan=player&&activeCareerLoanForMarketPlayer(player);
   const loanInfo=careerLoan?{parent:careerLoan.parentClub,expiry:careerLoan.expiry}:player&&realWorldLoanInfo(player,player.club??managedClub);
   const loan=loanInfo?.expiry;

@@ -127,6 +127,11 @@ function prepareRelease(baseExternal,manifest){
     if(admissionStandard==='labeled-estimate'&&x.loanRestricted&&!loanClock(row))fail('loan without a reviewed return clock '+row.key);
     if(row.recruit&&!saleReady(row,admissionStandard))fail('unverified sale rights '+row.key);
     if(row.contractExpiry!=null&&(!isoDate(row.contractExpiry)||x.currentContractVerified!==true||typeof row.contractSource!=='string'||!row.contractSource.startsWith('https://')))fail('unverified exact contract expiry '+row.key);
+    const month=x.contractMonthDisplay;
+    if(month!=null&&(x.loanRestricted||x.currentContractVerified===true||row.contractExpiry!=null||
+      !['estimated-month-archive','published-month-proxy','published-term-month'].includes(month.kind)||
+      month.kind!==x.contractStatus||month.month!==x.contractExpiryMonthReference||
+      typeof month.month!=='string'||!/^\d{4}-(0[1-9]|1[0-2])$/.test(month.month)))fail('invalid display-only contract month '+row.key);
     records.set(row.key,row);
    }
    clubs.set(club,f);merged[club]=rows;

@@ -18,6 +18,9 @@ const ratedKeys=new Set(a3.players.map(p=>p.personKey)),fByKey=new Map(a4a.playe
  idByKey=new Map(a2d.people.map(p=>[p.personKey,p])),mlsByKey=new Map(a4b.players.map(p=>[p.personKey,p]));
 // A5 only: owner-reviewed loan return clock. Absent for the historical A4C build.
 const loanTerms=process.env.EXPANSION_LOANS?new Map(JSON.parse(read(process.env.EXPANSION_LOANS,__dirname)).rows.map(r=>[r.personKey,r])):null;
+// Owner-approved display only. Never turn a month reference into an exact date.
+const showContractMonths=process.env.EXPANSION_CONTRACT_MONTHS==='approved';
+const displayMonthKinds=new Set(['estimated-month-archive','published-month-proxy','published-term-month']);
 const holdProfiles=[],holdIndexes=new Map();
 function holdProfile(reasons){const k=JSON.stringify([...new Set(reasons)].sort());if(!holdIndexes.has(k)){holdIndexes.set(k,holdProfiles.length);holdProfiles.push(JSON.parse(k));}return holdIndexes.get(k);}
 const clubs={},clubFinance={},cohorts={'liga-portugal':[],eredivisie:[],mls:[]};
@@ -51,6 +54,7 @@ for(const p of a3.players){
     rightsClub:f.rightsClub,ownershipState:f.ownershipState,contractStatus:f.contract.status,
     contractExpiryExactReference:f.contract.expiryExact,contractExpiryMonthReference:f.contract.expiryMonth,
     contractTermReference:f.contract.announcedTerm,loan,loanRestricted:f.loanRestricted,
+    ...(showContractMonths&&!f.loanRestricted&&displayMonthKinds.has(f.contract.status)&&/^\d{4}-(0[1-9]|1[0-2])$/.test(f.contract.expiryMonth??'')?{contractMonthDisplay:{month:f.contract.expiryMonth,kind:f.contract.status}}:{}),
     releaseApproved:false,
     holdProfile:holdProfile([...f.marketHoldReasons,'A4C-candidate-not-approved']),
     ...(m?{observedRosterCategory:m.observedRosterCategory,observedDesignations:m.observedDesignations}:{}),
