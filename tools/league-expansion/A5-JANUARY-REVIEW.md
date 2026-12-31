@@ -44,3 +44,7 @@ After a specific real monitoring/release decision, add expansion routing to that
 4. Keep reviewer alerts independent of admission. The owner independently verifies uncertain identity, type, date, registration, rights/loan/MLS mechanism and fee. No automatic approval, write or publication on their behalf.
 
 A5.7e still needs the full combined regression/dry-run acceptance. Actual Pages build exclusion, published staged-path denial, and live authenticated source/notification activation are separate release gates.
+
+## A5.8 MLS season guard (inactive)
+
+January 1–February 8 rehearsal defaults to ESPN 2027 Sprint Season. MLS envelopes, including cache hits, must match verified year, competition type and name; historical 2026 data is comparison only, never typed January evidence. Missing-only MLS listings prompt a rights review but no transfer-source quota request. All MLS transactions remain held. The separate 30-club inactive offseason decision audit is review material only; it is not a runtime/queue admission source. See A5-MLS-TRANSITION.md. No scheduled monitoring or notifications have been enabled.

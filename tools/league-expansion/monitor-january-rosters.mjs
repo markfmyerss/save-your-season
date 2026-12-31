@@ -9,7 +9,20 @@ const json=async f=>JSON.parse(await read(f));
 const codes={"liga-portugal":"por.1",eredivisie:"ned.1",mls:"usa.1"};
 const counts={"liga-portugal":18,eredivisie:18,mls:30};
 
-export async function monitorInputs(now,mlsSeason="2026",rehearsal=null){
+// Verified ESPN year/competition labels from the Dec 31 season probe.
+// A new season parameter is not proof of fresh registration or an official
+// transfer window. Do not guess the provider's 2027-28 identifier.
+const mlsRosterSeasons=Object.freeze({
+ "2026":{year:2026,type:13830,name:"MLS Cup"},
+ "2027":{year:2027,type:14628,name:"Sprint Season"}
+});
+export function defaultMlsRosterSeason(now){
+ if(typeof now!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(now))throw Error("Invalid roster observation date");
+ if(now>="2027-01-01"&&now<="2027-02-08")return "2027";
+ if(now>="2026-01-01"&&now<="2026-12-31")return "2026";
+ throw Error("MLS roster season outside verified January rehearsal; specify a reviewed comparison season");
+}
+export async function monitorInputs(now,mlsSeason=defaultMlsRosterSeason(now),rehearsal=null){
  const api=await loadLiveSquadInputs(),canon=api.worldCanonicalClub;
  if(!api.liveSquadModel.date(now)||!["2026","2027"].includes(mlsSeason))throw Error("Invalid date or MLS season");
  const [candidate,ratings,provider,reviewed,...cohorts]=await Promise.all([
@@ -79,14 +92,26 @@ export async function monitorInputs(now,mlsSeason="2026",rehearsal=null){
  return {clubs,people,version:candidate.version,fold:api.valuationKey,sameClubSides,resolveClub};
 }
 
+// External roster envelopes must identify the requested MLS competition,
+// including cached responses. Primary roster paths retain existing behavior.
 export function parseRoster(data,club){
- if(String(data?.team?.id)!==club.espnId||!Array.isArray(data.athletes)||data.athletes.length<11)throw Error("Incomplete or mismatched roster");
+ if(String(data?.team?.id)!==club.espnId)throw Error("Incomplete or mismatched roster");
+ if(club.code==="usa.1"){
+  const expected=mlsRosterSeasons[club.season];
+  if(!expected||Object.entries(expected).some(([k,v])=>data.season?.[k]!==v))throw Error("MLS roster season or competition mismatch");
+ }
+ return validateRosterAthletes(data.athletes);
+}
+// In-memory arrays have already passed the external envelope checks in
+// collectMonitor. This helper rechecks completeness/unique IDs, not provenance.
+export function validateRosterAthletes(athletes){
+ if(!Array.isArray(athletes)||athletes.length<11)throw Error("Incomplete or mismatched roster");
  const ids=new Set();
- for(const a of data.athletes){
+ for(const a of athletes){
   if(!/^\d+$/.test(String(a?.id))||ids.has(String(a.id)))throw Error("Missing or duplicate athlete ID");
   ids.add(String(a.id));
  }
- return data.athletes;
+ return athletes;
 }
 export function detectRegistrationChanges({clubs,people,version,fold},rosters,{previous=null,now}={}){
  const nameKey=(n,b)=>fold(n)+"|"+b;
@@ -136,10 +161,10 @@ export function detectRegistrationChanges({clubs,people,version,fold},rosters,{p
   else if(dest.length&& (present||originListed))reason="Origin still lists player";
   else if(dest.length)reason="Registration change; verify transfer date and type";
   else if(originListed)reason="Origin lists provider ID without exact identity corroboration";
-  else reason="Not listed at origin; destination and status unknown";
+  else reason=origin?.code==="usa.1"?"MLS listing absent; destination and status unknown; offseason rights require official review":"Not listed at origin; destination and status unknown";
   review.push({id:"registration:"+p.key+":"+(dest.length===1?dest[0]:"unknown"),key:p.key,player:p.name,from:p.club,to:dest.length===1?dest[0]:null,possibleDestinations:dest,date:null,reason,source:dest.length===1?clubs.get(dest[0]).url:origin?.url??null,
    // A5.7b may request only clubs implicated by observable differences, not outages.
-   changedClubs:reason==="Registration change; verify transfer date and type"?[p.club,dest[0]]:reason==="Not listed at origin; destination and status unknown"&&p.espnId&&rosters.size===clubs.size?[p.club]:[]});
+   changedClubs:reason==="Registration change; verify transfer date and type"?[p.club,dest[0]]:origin?.code!=="usa.1"&&reason==="Not listed at origin; destination and status unknown"&&p.espnId&&rosters.size===clubs.size?[p.club]:[]});
  }
  return {schema:1,profile:version,active:false,date:now,clubCount:clubs.size,checkedRosters:rosters.size,failedClubs:[...clubs.keys()].filter(c=>!rosters.has(c)),review:review.sort((a,b)=>a.id.localeCompare(b.id)),unknown:unknown.sort((a,b)=>a.club.localeCompare(b.club)||a.espnId.localeCompare(b.espnId)),rosterSeasons:Object.fromEntries([...clubs.values()].map(c=>[c.club,c.season])),snapshot:Object.fromEntries(Object.entries(snapshot).sort(([a],[b])=>a.localeCompare(b)))};
 }

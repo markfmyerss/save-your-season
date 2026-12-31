@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import {monitorInputs,parseRoster,detectRegistrationChanges} from "./monitor-january-rosters.mjs";
+import {monitorInputs,parseRoster,detectRegistrationChanges,collectMonitor,defaultMlsRosterSeason} from "./monitor-january-rosters.mjs";
 const now="2027-01-10",input=await monitorInputs(now);
 const {clubs,people}=input;
 assert.equal(clubs.size,208);assert.equal(people.size,5535);
@@ -8,7 +8,11 @@ assert.equal(clubs.get("San Diego FC").providerId,25484);
 assert.equal(clubs.get("San Diego FC").espnId,"22529");
 assert.equal(clubs.get("RC Celta Fortuna").espnId,"131858");
 assert.equal(clubs.get("Real Sociedad II").espnId,"20983");
-assert.equal((await monitorInputs(now,"2027")).clubs.get("San Diego FC").season,"2027");
+assert.equal(clubs.get("San Diego FC").season,"2027");
+assert.equal(defaultMlsRosterSeason("2026-12-31"),"2026");
+assert.equal(defaultMlsRosterSeason("2027-01-01"),"2027");
+assert.throws(()=>defaultMlsRosterSeason("2027-07-01"),/outside verified/);
+assert.equal((await monitorInputs(now,"2026")).clubs.get("San Diego FC").season,"2026");
 const rosters=new Map([...clubs.keys()].map(c=>[c,[]]));
 let seq=90000000;
 const athlete=p=>({id:p.espnId??String(++seq),fullName:p.name,dateOfBirth:p.birth+"T00:00Z"});
@@ -16,7 +20,16 @@ const byKey=new Map();
 for(const p of people.values())if(rosters.has(p.club)&&p.birth){
  const a=athlete(p);rosters.get(p.club).push(a);byKey.set(p.key,a);
 }
-for(const [c,a] of rosters)assert.equal(parseRoster({team:{id:clubs.get(c).espnId},athletes:a},clubs.get(c)),a);
+const envelope=(c,a)=>({team:{id:c.espnId},...(c.code==="usa.1"?{season:{year:2027,type:14628,name:"Sprint Season"}}:{}),athletes:a});
+for(const [c,a] of rosters)assert.equal(parseRoster(envelope(clubs.get(c),a),clubs.get(c)),a);
+const sd=clubs.get("San Diego FC"),sdData=envelope(sd,rosters.get(sd.club));
+assert.throws(()=>parseRoster({...sdData,season:{year:2026,type:13830,name:"MLS Cup"}},sd),/season or competition mismatch/);
+assert.throws(()=>parseRoster({...sdData,season:{year:2027,type:13830,name:"MLS Cup"}},sd),/season or competition mismatch/);
+assert.throws(()=>parseRoster({...sdData,season:null},sd),/season or competition mismatch/);
+// A mislabeled cached MLS roster is unavailable, never fresh corroboration.
+const wrong=await collectMonitor({now,loadRoster:async c=>c.club===sd.club?{...sdData,season:{year:2026,type:13830,name:"MLS Cup"}}:envelope(c,rosters.get(c.club))});
+assert.equal(wrong.report.checkedRosters,207);assert(wrong.report.failedClubs.includes(sd.club));
+assert(!wrong.report.freshSnapshotClubs.includes(sd.club));
 assert.throws(()=>parseRoster({team:{id:"wrong"},athletes:rosters.get("Benfica")},clubs.get("Benfica")),/mismatched/);
 assert.throws(()=>parseRoster({team:{id:clubs.get("Benfica").espnId},athletes:[]},clubs.get("Benfica")),/Incomplete/);
 assert.throws(()=>parseRoster({team:{id:clubs.get("Benfica").espnId},athletes:[...rosters.get("Benfica"),rosters.get("Benfica")[0]]},clubs.get("Benfica")),/duplicate/);
@@ -52,7 +65,7 @@ for(const [p,to] of [[primaryToExpansion,"Benfica"],[expansionToPrimary,"Arsenal
  assert.equal(review(p).to,to);assert.match(review(p).reason,/Registration change/);assert.equal(review(p).date,null);assert.deepEqual(review(p).changedClubs,[p.club,to]);
 }
 assert.match(review(both).reason,/Origin still/);assert.deepEqual(review(both).changedClubs,[]);
-assert.match(review(missing).reason,/destination and status unknown/);assert.equal(review(missing).to,null);
+assert.match(review(missing).reason,/destination and status unknown/);assert.equal(review(missing).to,null);assert.deepEqual(review(missing).changedClubs,[]);
 assert.match(review(multi).reason,/multiple possible/);
 assert.match(review(mismatch).reason,/Identity conflict/);
 assert.match(review(former).reason,/former-club/);assert.deepEqual(review(former).changedClubs,[]);

@@ -15,6 +15,7 @@ import {draftProjectionInputs,emptyLedger,appendEvidence} from "./january-transf
 
 const now="2027-01-10",slot=0,input=await monitorInputs(now);
 const {clubs,people}=input,cp=c=>clubs.get(c).providerId;
+const rosterEnvelope=(c,athletes)=>({team:{id:c.espnId},...(c.code==="usa.1"?{season:{year:2027,type:14628,name:"Sprint Season"}}:{}),athletes});
 const ledgerBefore=await readFile(new URL("../../live-squad-data.js",import.meta.url),"utf8");
 function fixture(){
  const rosters=new Map([...clubs.keys()].map(c=>[c,[]])),byKey=new Map(),moved=new Set(),responses=new Map();
@@ -61,7 +62,7 @@ const eligible=(r,x)=>r.eligibleEvidence.find(e=>e.key===x.p.key),held=(r,x)=>r.
  // Same actual path, complete cached roster data from all 208 teams.
  const tmp=await mkdtemp(join(tmpdir(),"sys-expansion-evidence-"));
  try{
-  await Promise.all([...clubs.values()].map(c=>writeFile(join(tmp,"roster-"+c.espnId+".json"),JSON.stringify({team:{id:c.espnId},athletes:f.rosters.get(c.club)}))));
+  await Promise.all([...clubs.values()].map(c=>writeFile(join(tmp,"roster-"+c.espnId+".json"),JSON.stringify(rosterEnvelope(c,f.rosters.get(c.club))))));
   for(const [id,response] of f.responses)await writeFile(join(tmp,"api-"+id+".json"),JSON.stringify({response}));
   const scanned=await collectMonitor({now,cache:tmp});
   const session=createCachedTransferSession(async id=>JSON.parse(await readFile(join(tmp,"api-"+id+".json"),"utf8")));
@@ -114,6 +115,18 @@ for(const date of ["2026-12-30","2027-02-09"]){
   const r=await f.run({primary:["Arsenal"]});
   assert(!eligible(r,x));assert.match(held(r,x).reason,/rights club/);
  }finally{x.p.rightsClub=old;}
+}
+
+// A historical season can be scanned for comparison, but cannot take
+// part in a January typed-evidence session, even with a synthetic ledger.
+{
+ const f=fixture(),historical=await monitorInputs(now,"2026");
+ const session=createCachedTransferSession(async()=>({response:[]}));
+ await session.runPrimary([]);
+ await assert.rejects(()=>verifyExpansionEvidence({input:historical,rosters:f.rosters,session,typedRows:[],now,slot}),/requires the MLS Sprint Season/);
+ const absence=f.transfer("LAFC",null,{pick:{linked:true},sourceAt:"LAFC"});
+ const r=await f.run();assert.match(held(r,absence).reason,/offseason rights/);
+ assert.deepEqual(r.plannedExpansionClubIds,[]);
 }
 
 // Cross-scope priority, use the changed expansion side if primary source
@@ -217,7 +230,7 @@ for(const mode of ["missing-origin","missing-dob","bad-dob","bad-id","bad-date",
  const a=f.transfer("Arsenal","Benfica",{sourceAt:"Benfica"}),b=f.transfer("FC Porto","PSV Eindhoven",{sourceAt:"PSV Eindhoven"});
  const tmp=await mkdtemp(join(tmpdir(),"sys-expansion-runner-"));
  try{
-  await Promise.all([...clubs.values()].map(c=>writeFile(join(tmp,"roster-"+c.espnId+".json"),JSON.stringify({team:{id:c.espnId},athletes:f.rosters.get(c.club)}))));
+  await Promise.all([...clubs.values()].map(c=>writeFile(join(tmp,"roster-"+c.espnId+".json"),JSON.stringify(rosterEnvelope(c,f.rosters.get(c.club))))));
   for(const c of clubs.values())await writeFile(join(tmp,"api-"+c.providerId+".json"),JSON.stringify({response:f.responses.get(c.providerId)??[]}));
   const archive="player_id,transfer_date,from_club_name,to_club_name,transfer_fee,player_name\n"+"1,2020-01-01,A,B,0,Old\n".repeat(10001)+
    [shared.p.tm,"2027-01-08",shared.from,shared.to,1000000,shared.p.name].join(",")+"\n";

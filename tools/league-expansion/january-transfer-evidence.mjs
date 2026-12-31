@@ -3,7 +3,7 @@
 // browser imports, automatic player admission or review notification.
 import {classifyMove,sameName} from "../../transfer-source.mjs";
 import {EXPANSION_PER_RUN} from "../../transfer-request-budget.mjs";
-import {detectRegistrationChanges,parseRoster} from "./monitor-january-rosters.mjs";
+import {detectRegistrationChanges,validateRosterAthletes} from "./monitor-january-rosters.mjs";
 const opens="2027-01-01",early="2026-12-31",reviewThrough="2027-02-08";
 const apiSource="https://www.api-football.com/",typedSource="https://raw.githubusercontent.com/oladeeayo/pl-catalogue/main/data/2026-27/transfers.csv";
 const validDate=d=>typeof d==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&Number.isFinite(Date.parse(d))&&new Date(d+"T00:00:00Z").toISOString().slice(0,10)===d;
@@ -118,12 +118,12 @@ function classifyEvidence(row,p,input,rosters,replies,typedRows,now){
 export async function verifyExpansionEvidence({input,rosters,session,typedRows,now,slot,previous=null}){
  if(!validDate(now)||now<opens||now>reviewThrough)throw Error("Outside January/deadline-week rehearsal range");
  if(!Array.isArray(typedRows)||typeof input.resolveClub!=="function")throw Error("Typed feed or club resolution unavailable");
+ if([...input.clubs.values()].some(c=>c.code==="usa.1"&&c.season!=="2027"))throw Error("January typed evidence requires the MLS Sprint Season roster; historical comparison is read-only");
  // Even callers sharing the primary roster cache must meet the expansion
  // completeness/unique-ID guard. The monitor's fetch parser checks team ID.
  const valid=new Map();
  for(const [club,athletes] of rosters)if(input.clubs.has(club)){
-  const c=input.clubs.get(club);
-  try{valid.set(club,parseRoster({team:{id:c.espnId},athletes},c));}catch{/* incomplete roster */}
+   try{valid.set(club,validateRosterAthletes(athletes));}catch{/* incomplete roster */}
  }
  rosters=valid;
  const report=detectRegistrationChanges(input,rosters,{now,previous});
