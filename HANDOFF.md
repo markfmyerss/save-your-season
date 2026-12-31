@@ -511,3 +511,11 @@ Merged into `codex/league-expansion` on 2026-12-31 along with main's data refres
   European club budgets/wage caps (currently the unapproved references); owner go-ahead. After
   --apply, rerun the verifiers: some assume the leagues are off and may need updating.
 
+## Release budgets (2026-12-31)
+
+- DONE: owner set budgets for Benfica, Sporting, Porto, Ajax, PSV, Feyenoord and the smallest clubs
+  (`tools/league-expansion/a5-release-budget-decision.json`), applied by the rehearsal and release
+  switch. Smallest clubs use GBP 0.25m January / 0.75m summer. Other clubs and wage limits unchanged.
+  Sales add to a club's budget within the same window; owner kept these figures knowing that.
+- NEXT: check early-January real transfers, then owner go-ahead.
+

@@ -18,6 +18,11 @@ function rehearsal(standard,sourceDraft=draft){
   f.cpuRecruit=true;f.wageCapGbp=f.unapprovedWageCapReferenceGbp;f.wageRoomGbp=f.unapprovedWageRoomReferenceGbp;
   f.approvedBudgetGbpMillions={january:f.unapprovedBudgetReference.januaryGbpMillions,summer:f.unapprovedBudgetReference.summerGbpMillions};
  }
+ // Owner's release budgets replace the draft references for the listed clubs.
+ for(const [club,[january,summer]] of Object.entries(JSON.parse(read('tools/league-expansion/a5-release-budget-decision.json')).budgetsGbpMillions)){
+  const f=m.clubFinance[club];assert(f&&f.leagueId!=='mls','Unknown budget club '+club);
+  f.approvedBudgetGbpMillions={january,summer};
+ }
  for(const row of Object.values(m.externalPatch.clubs).flat()){
   Object.assign(row.expansion,{releaseApproved:true,registrationVerified:true,priceProposalPending:false});
   row.recruit=policy.saleReady(row,standard);
