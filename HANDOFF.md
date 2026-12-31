@@ -9,7 +9,9 @@ views retain the existing disclosure. The asynchronous valuation refresh respect
 the same compact flag. Both career script cache keys bumped; no valuations or
 gameplay altered. Targeted runtime tests cover GBP/USD, non-modelled amounts and
 async refresh; branch browser acceptance covers the actual search-to-profile flow.
-Await branch CI and explicit approval to publish to main.
+CI run 53027734520 passed the full legacy-save, Pages build and Chromium checks,
+including GBP/USD search-to-profile estimate visibility. Await explicit approval
+to publish to main.
 
 ## Expansion player-card branding — 2026-12-31 (published and live verified)
 
