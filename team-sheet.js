@@ -245,10 +245,11 @@ function renderTeamSheet() {
   name.className = "sheet-player-name";
   name.textContent = player.name;
   const primary = primaryPosition(player, managedClub);
-  const secondary = secondaryRoleForPlayer(player,primary);
+  const review=reviewedNaturalRoles(player);
+  const secondary = review?review.secondary.join(" / "):secondaryRoleForPlayer(player,primary);
   const fit = role ? playerRoleFit(player, managedClub, role) : 0;
   details.replaceChildren(name, document.createTextNode(
-    " · " + (primary ?? positions[player.position] ?? "Position unavailable")
+    " · " + (review?review.primary.join(" / "):primary ?? positions[player.position] ?? "Position unavailable")
     + (secondary ? " / " + secondary : "") + " · " + pool
     + " · Ability " + developmentDisplay(playerImpact(player,managedClub),player.position)
     + (fit === 1 ? " · Can cover " + role : fit === 2 ? " · Out of position at " + role : "")
@@ -283,7 +284,12 @@ function cpuPlayerProfile(player, club) {
 }
 
 const naturalSecondaryRoles = {LW:"RW", RW:"LW", CM:"DM", DM:"CM"};
+function reviewedNaturalRoles(player){
+ return typeof p2ExpansionPositionReview==="function"?p2ExpansionPositionReview(player):null;
+}
 function secondaryRoleForPlayer(player,primary){
+ const review=reviewedNaturalRoles(player);
+ if(review)return review.secondary[0];
   if(player&&!player.fictional&&valuationKey(player.name)==="lenyyoro")return "RB";
   return naturalSecondaryRoles[primary];
 }
@@ -321,7 +327,8 @@ function playerRoleFit(player, club, role) {
 
 function roleFit(player, role, primary, profile) {
   if (role === "GK" || player.position === "GK") return role === "GK" && player.position === "GK" ? 0 : 2;
-  if (primary === role || secondaryRoleForPlayer(player,primary) === role) return 0;
+  const review=reviewedNaturalRoles(player);
+  if (primary === role || secondaryRoleForPlayer(player,primary) === role || review?.primary.includes(role) || review?.secondary.includes(role)) return 0;
   if (compatibleRoles[role]?.includes(primary) || compatibleRoles[primary]?.includes(role)) return 1;
   if (!primary && (player.position === slotPosition[role] || profile?.[1].includes(slotPosition[role]))) return 1;
   return 2;
@@ -329,11 +336,11 @@ function roleFit(player, role, primary, profile) {
 
 function rolePreference(fit, role, primary, secondary=naturalSecondaryRoles[primary]) {
   // Team selection prefers the primary role; both natural roles are equal in the match model.
-  return fit === 0 ? Number(primary!==role&&secondary===role) : fit + 1;
+  return fit === 0 ? Number(primary!==role&&(Array.isArray(secondary)?secondary.includes(role):secondary===role)) : fit + 1;
 }
 
 function playerRolePreference(player, club, role) {
-  return rolePreference(playerRoleFit(player, club, role), role, primaryPosition(player, club),secondaryPosition(player,club));
+  return rolePreference(playerRoleFit(player, club, role), role, primaryPosition(player, club),reviewedNaturalRoles(player)?.secondary??secondaryPosition(player,club));
 }
 
 function evaluateLineup(club, formation, lineup, bench, fit = (player, role) => playerRoleFit(player, club, role), fitness = () => 1) {
@@ -413,7 +420,7 @@ function cpuMatchPlan(club, roster = simulationSquad(club), context={}) {
       [role, roleFit(player, role, primary, profiles.get(player))]))];
   }));
   const fit = (player, role) => roleFits.get(player)?.[role] ?? 2;
-  const preference = (player, role) => rolePreference(fit(player, role), role, primaryByPlayer.get(player),secondaryRoleForPlayer(player,primaryByPlayer.get(player)));
+  const preference = (player, role) => rolePreference(fit(player, role), role, primaryByPlayer.get(player),reviewedNaturalRoles(player)?.secondary??secondaryRoleForPlayer(player,primaryByPlayer.get(player)));
   const habits = seasonOpening.cpuSelection?.clubs[valuationClub(club)] ?? {};
   const plans = Object.entries(formations).map(([formation, shape]) => {
     const {lineup, bench} = pickCpuLineup(squad, shape.lines.flat(), preference);

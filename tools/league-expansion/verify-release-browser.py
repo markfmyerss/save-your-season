@@ -73,7 +73,7 @@ with sync_playwright() as pw:
  newurl=start('save-your-season','Arsenal','GBP')
  fresh=snapshot()
  print('expanded new career:',{k:v for k,v in fresh.items() if k!='raw'},flush=True)
- assert fresh['version']=='p2-market-expansion-v1' and fresh['market']==66 and fresh['world']==7 and fresh['expanded']
+ assert fresh['version']=='p2-market-expansion-v2-positions' and fresh['market']==66 and fresh['world']==7 and fresh['expanded']
  # market filter is real rendered DOM; observe all three recruitment leagues.
  p.evaluate("location.hash='#transfers'")
  p.wait_for_function("document.querySelectorAll('#market-league option').length>7")
@@ -116,6 +116,14 @@ with sync_playwright() as pw:
   assert detail.inner_text()==value+' (estimate)', (player_name,value,detail.inner_text())
   p.locator('#player-back').click()
   p.wait_for_function("location.hash==='#transfers'")
+ p.locator('#market-query').fill('Cavan Sullivan')
+ card=p.locator('#market-results .target-card').filter(has_text='Cavan Sullivan')
+ card.locator('.market-player-link').click()
+ assert 'Right midfielder / Right winger' in p.locator('#player-profile-description').inner_text()
+ assert 'Left midfielder / Left winger' in p.locator('#profile-secondary-position').inner_text()
+ p.locator('#player-back').click()
+ p.wait_for_function("location.hash==='#transfers'")
+ print('PASS Sullivan primary and secondary positions in browser profile',flush=True)
  p.locator('#market-query').fill('')
  print('PASS GBP estimates absent from search cards, retained on player profiles',flush=True)
 

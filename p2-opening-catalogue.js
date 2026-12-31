@@ -577,15 +577,25 @@ function makeP2ExpansionProfile(manifest,ledger=null){
  return makeP2CatalogueProfile({version:marketExpansion.version,external:true,forwards:true,positional:true,
   liveSquads:ledger!==null,expansionLiveLedger:ledger,externalData:marketExpansion.externalData,additionalMarketClubs:marketExpansion.additionalMarketClubs,marketExpansion});
 }
+// Owner position correction; retain the original released catalogue for saved careers.
+const p2ExpansionPositionVersion="p2-market-expansion-v2-positions";
+function p2ExpansionPositionManifest(manifest){
+ const club="Philadelphia Union",key="exp:tm:1009732";
+ const rows=manifest.externalPatch.clubs[club];
+ const original=rows.find(row=>row.key===key);
+ if(!original||original.name!=="Cavan Sullivan"||original.position!=="MID"||original.expansion.role!=="AM")throw Error("Sullivan position review anchor mismatch");
+ return {...manifest,version:p2ExpansionPositionVersion,externalPatch:{...manifest.externalPatch,clubs:{...manifest.externalPatch.clubs,
+  [club]:rows.map(row=>row===original?{...row,expansion:{...row.expansion,role:"RM",positionReview:{primary:["RM","RW"],secondary:["LM","LW"]}}}:row)}}};
+}
 const p2CatalogueProfiles=Object.freeze(Object.fromEntries([
  makeP2CatalogueProfile({version:p2OpeningData.version}),
  makeP2CatalogueProfile({version:p2ExternalData.version,external:true}),
  makeP2CatalogueProfile({version:p2ForwardReviewVersion,external:true,forwards:true}),
  makeP2CatalogueProfile({version:p2PositionReviewVersion,external:true,forwards:true,positional:true,liveSquads:true}),
  makeP2CatalogueProfile({version:marketExpansionPolicy.candidateVersion,selectable:false}),
- ...(typeof expansionRelease==="undefined"?[]:[makeP2ExpansionProfile(expansionRelease,expansionReleaseLedger)]),
+ ...(typeof expansionRelease==="undefined"?[]:[makeP2ExpansionProfile(expansionRelease,expansionReleaseLedger),makeP2ExpansionProfile(p2ExpansionPositionManifest(expansionRelease),{...expansionReleaseLedger,profile:p2ExpansionPositionVersion})]),
 ].map(profile=>[profile.version,profile])));
-const p2DefaultOpeningVersion=typeof expansionRelease==="undefined"?p2PositionReviewVersion:expansionRelease.version;
+const p2DefaultOpeningVersion=typeof expansionRelease==="undefined"?p2PositionReviewVersion:p2ExpansionPositionVersion;
 const p2KnownPrior=typeof p2PriorVersion==="string"&&Object.hasOwn(p2CatalogueProfiles,p2PriorVersion)&&p2CatalogueProfiles[p2PriorVersion].selectable;
 if(!restoredSeason&&p2RequestedOpening===marketExpansionPolicy.candidateVersion)throw Error('Expansion candidate is not released');
 const p2OpeningVersion=restoredSeason?(p2KnownPrior?p2PriorVersion:p2OpeningData.version):
@@ -595,6 +605,10 @@ const p2OpeningEnabled=restoredSeason?p2KnownPrior:canStartCareer&&p2RequestedOp
 if(restoredSeason?.opening?.p2OpeningCatalogue&&!p2OpeningEnabled)throw Error("This save needs its original opening catalogue version");
 const p2ExternalEnabled=p2OpeningEnabled&&p2OpeningProfile.external;
 const activeMarketExpansion=p2OpeningEnabled?p2OpeningProfile.marketExpansion:null;
+function p2ExpansionPositionReview(player){
+ if(!player||player.expansionProfileVersion!==activeMarketExpansion?.version)return null;
+ return activeMarketExpansion?.records.get(player.p2ExternalKey??player.expansionKey)?.expansion.positionReview??null;
+}
 const p2PositionReviewEnabled=p2OpeningEnabled&&p2OpeningProfile.positional;
 const p2ForwardReviewEnabled=p2OpeningEnabled&&p2OpeningProfile.forwards;
 function p2HasEditorialReview(key){

@@ -1,5 +1,18 @@
 # Save Your Season — league expansion handoff
 
+## Cavan Sullivan position correction — 2026-12-31 (unpublished)
+
+Owner specified primary RM/RW and secondary LM/LW, not AM. Added an exact-key
+position review (exp:tm:1009732, Philadelphia Union) in the new immutable
+p2-market-expansion-v2-positions profile. Previous expansion v1 retains its original
+AM data for existing careers. Both primary and secondary role pairs have natural
+match fit, with RM/RW preferred for lineup selection. Search matches RM/RW and
+player details list both pairs; the squad and signing provenance retain the role
+review through the catalogue identity. Rating 77, potential 89, €25m and all other
+release data are unchanged. Tests cover new and prior profiles, position fit,
+search, signing provenance, save/reload and full release browser acceptance.
+Await branch CI and explicit owner approval before publication.
+
 ## Career display currency — 2026-12-31 (published and verified)
 
 Owner requested a per-career USD/GBP/EUR display choice at launch. Added the

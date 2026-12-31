@@ -38,12 +38,15 @@ const specificPositions = {
 };
 
 function marketPositionLabel(player) {
+  const review=reviewedNaturalRoles(player);
+  if(review)return review.primary.map(role=>specificPositions[role][0]).join(" / ");
   return specificPositions[primaryPosition(player)]?.[0] ?? positions[player.position] ?? "Position unavailable";
 }
 
 function matchesMarketPosition(player, filter) {
   const primary = primaryPosition(player);
-  return !filter || player.position === filter || primary === filter || specificPositions[primary]?.[1] === filter;
+  const review=reviewedNaturalRoles(player);
+  return !filter || player.position === filter || primary === filter || specificPositions[primary]?.[1] === filter || Boolean(review?.primary.some(role=>role===filter||specificPositions[role]?.[1]===filter));
 }
 
 const legacyOpeningMarket=[...premierMarketPlayers,...promotedMarketPlayers];
@@ -604,7 +607,8 @@ function renderMarketProfile() {
     ? club + (club===freeAgentClub.name||club===retiredClub.name ? "" : " · " + currentMarketLeague(player, club)) + " · " + marketPositionLabel(player)+(player.fictional?" · Fictional academy graduate":"") : "";
   tlProfile(club);
   renderProfileAge(player);
-  const secondary = player && specificPositions[secondaryPosition(player)]?.[0];
+  const review=reviewedNaturalRoles(player);
+  const secondary = player && (review?review.secondary.map(role=>specificPositions[role][0]).join(" / "):specificPositions[secondaryPosition(player)]?.[0]);
   const secondaryDetails = document.querySelector("#profile-secondary-position");
   secondaryDetails.hidden = !secondary;
   secondaryDetails.textContent = secondary ? "Secondary position · " + secondary : "";

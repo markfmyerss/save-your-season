@@ -86,7 +86,7 @@ function renderOtherSquads(requested,origin=null){
     const name=document.createElement("th");name.scope="row";
     if(profile){const link=document.createElement("a");link.href="#player/"+profile.marketId+"/clubs/"+encodeURIComponent(club)+(worldReturnPath(origin)?"/"+encodeURIComponent(origin):"");link.textContent=player.name;name.append(link);}else name.textContent=player.name;
     row.append(name);
-    for(const text of [specificPositions[primaryPosition(player,club)]?.[0]??positions[player.position]??"—",age??"—",ovr,value?number.format(careerMoney(value*poundsPerEuro)):"—"]){
+    for(const text of [(reviewedNaturalRoles(player)?marketPositionLabel({...player,club}):specificPositions[primaryPosition(player,club)]?.[0]??positions[player.position]??"—"),age??"—",ovr,value?number.format(careerMoney(value*poundsPerEuro)):"—"]){
       const cell=row.insertCell();cell.textContent=text;
     }
     nodes.push(row);
