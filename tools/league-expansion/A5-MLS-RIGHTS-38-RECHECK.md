@@ -1,9 +1,9 @@
 # 38 MLS registration/rights holds: announcement re-check (2026-12-31)
 
-PROPOSAL ONLY. Nothing here is applied to any draft. Owner approval needed.
+The six below were owner-approved and added to the inactive MLS draft on 2026-12-31. Nothing else is applied.
 Scope (owner approved): settle what club announcements and reported loan dates can settle quickly.
 
-## Proposed to add (6)
+## Added (6)
 
 Editorial overall estimates from senior playing evidence. Potential from a5-model, value from the
 depth valuation formula, wage from the model-only estimate in the A4A calibration.

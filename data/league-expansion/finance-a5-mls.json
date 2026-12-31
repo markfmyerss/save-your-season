@@ -5,7 +5,7 @@
   "asOf": "2026-12-30",
   "methodVersion": "a4a-finance-draft-v1",
   "inputs": {
-    "ratings-values-a5-mls.json": "ce1843ee18fe190c9ac6e4129cc4ee0e119bf8204d1752512e5914db33d8442e",
+    "ratings-values-a5-mls.json": "f33829e487bd8b2c8cb45ee7697d437af054386de19dbe0164366db273c8046e",
     "identity-reconciliation-a2d.json": "8025446b5fa3a6425992718f4934b5796612535d104b519c8cea1e8612135bfb",
     "mlspa-wage-evidence-a4a.json": "e98596b65ef60e1b78127f678f223eda2c4586e0d9a775a18ac8c54a414cfd76",
     "european-wage-evidence-a4a.json": "1bbdd3fcc7bc10d36d5106ea049d542b9bfb52fa8cb7223953b19ff2519aa150"
@@ -10830,17 +10830,17 @@
       "clubEspnId": "20232",
       "season": "2026",
       "top11Overall": 75.09,
-      "ratedRegisteredCount": 24,
+      "ratedRegisteredCount": 25,
       "coverageHolds": [
         "DEF"
       ],
       "loanRestrictedCount": 1,
-      "rightsUnverifiedCount": 24,
+      "rightsUnverifiedCount": 25,
       "valuation": {
-        "originalA3RatedRegistrationSumEur": 74950000,
-        "proposedRatedRegistrationSumEur": 74950000,
-        "nonLoanRatedRegistrationReferenceGbpMillions": 61.991325,
-        "nonLoanRatedRegistrationReferenceDisplayMillions": 80.88795,
+        "originalA3RatedRegistrationSumEur": 76850000,
+        "proposedRatedRegistrationSumEur": 76850000,
+        "nonLoanRatedRegistrationReferenceGbpMillions": 63.577635,
+        "nonLoanRatedRegistrationReferenceDisplayMillions": 82.95781,
         "ownedSquadAssetValue": null,
         "fullSquadCovered": false
       },
@@ -10849,19 +10849,19 @@
         "observedSummerBalance": null,
         "actualCash": null,
         "genericTopFlightReference": {
-          "januaryGbpMillions": 4.649,
-          "summerGbpMillions": 11.158
+          "januaryGbpMillions": 4.768,
+          "summerGbpMillions": 11.444
         },
         "proposedCpuBudget": null,
         "openingWallet": null,
         "releaseReady": false
       },
       "wages": {
-        "ratedRosterGrossWeeklyReferenceGbp": 639260,
-        "nonLoanRatedWeeklyReferenceGbp": 634102,
-        "nonLoanRatedAnnualReferenceDisplay": 43024455,
+        "ratedRosterGrossWeeklyReferenceGbp": 643760,
+        "nonLoanRatedWeeklyReferenceGbp": 638602,
+        "nonLoanRatedAnnualReferenceDisplay": 43329784,
         "sourceMatches": 14,
-        "modelFallbacks": 10,
+        "modelFallbacks": 11,
         "wageConflictHolds": 0,
         "actualClubPayroll": null,
         "mlspaOctoberSnapshot": {
@@ -11194,17 +11194,17 @@
       "clubEspnId": "17606",
       "season": "2026",
       "top11Overall": 72.82,
-      "ratedRegisteredCount": 23,
+      "ratedRegisteredCount": 24,
       "coverageHolds": [
         "MID"
       ],
       "loanRestrictedCount": 0,
-      "rightsUnverifiedCount": 23,
+      "rightsUnverifiedCount": 24,
       "valuation": {
-        "originalA3RatedRegistrationSumEur": 56030000,
-        "proposedRatedRegistrationSumEur": 56030000,
-        "nonLoanRatedRegistrationReferenceGbpMillions": 46.779447,
-        "nonLoanRatedRegistrationReferenceDisplayMillions": 61.039082,
+        "originalA3RatedRegistrationSumEur": 59280000,
+        "proposedRatedRegistrationSumEur": 59280000,
+        "nonLoanRatedRegistrationReferenceGbpMillions": 49.492872,
+        "nonLoanRatedRegistrationReferenceDisplayMillions": 64.579632,
         "ownedSquadAssetValue": null,
         "fullSquadCovered": false
       },
@@ -11213,19 +11213,19 @@
         "observedSummerBalance": null,
         "actualCash": null,
         "genericTopFlightReference": {
-          "januaryGbpMillions": 3.508,
-          "summerGbpMillions": 8.42
+          "januaryGbpMillions": 3.712,
+          "summerGbpMillions": 8.909
         },
         "proposedCpuBudget": null,
         "openingWallet": null,
         "releaseReady": false
       },
       "wages": {
-        "ratedRosterGrossWeeklyReferenceGbp": 190538,
-        "nonLoanRatedWeeklyReferenceGbp": 190538,
-        "nonLoanRatedAnnualReferenceDisplay": 12928194,
+        "ratedRosterGrossWeeklyReferenceGbp": 196038,
+        "nonLoanRatedWeeklyReferenceGbp": 196038,
+        "nonLoanRatedAnnualReferenceDisplay": 13301374,
         "sourceMatches": 12,
-        "modelFallbacks": 11,
+        "modelFallbacks": 12,
         "wageConflictHolds": 0,
         "actualClubPayroll": null,
         "mlspaOctoberSnapshot": {
@@ -11254,17 +11254,17 @@
       "clubEspnId": "12011",
       "season": "2026",
       "top11Overall": 73.18,
-      "ratedRegisteredCount": 21,
+      "ratedRegisteredCount": 22,
       "coverageHolds": [
         "DEF"
       ],
       "loanRestrictedCount": 1,
-      "rightsUnverifiedCount": 21,
+      "rightsUnverifiedCount": 22,
       "valuation": {
-        "originalA3RatedRegistrationSumEur": 43925000,
-        "proposedRatedRegistrationSumEur": 43925000,
-        "nonLoanRatedRegistrationReferenceGbpMillions": 35.754593,
-        "nonLoanRatedRegistrationReferenceDisplayMillions": 46.653555,
+        "originalA3RatedRegistrationSumEur": 44325000,
+        "proposedRatedRegistrationSumEur": 44325000,
+        "nonLoanRatedRegistrationReferenceGbpMillions": 36.088552,
+        "nonLoanRatedRegistrationReferenceDisplayMillions": 47.089315,
         "ownedSquadAssetValue": null,
         "fullSquadCovered": false
       },
@@ -11273,19 +11273,19 @@
         "observedSummerBalance": null,
         "actualCash": null,
         "genericTopFlightReference": {
-          "januaryGbpMillions": 2.682,
-          "summerGbpMillions": 6.436
+          "januaryGbpMillions": 2.707,
+          "summerGbpMillions": 6.496
         },
         "proposedCpuBudget": null,
         "openingWallet": null,
         "releaseReady": false
       },
       "wages": {
-        "ratedRosterGrossWeeklyReferenceGbp": 291993,
-        "nonLoanRatedWeeklyReferenceGbp": 286098,
-        "nonLoanRatedAnnualReferenceDisplay": 19412035,
+        "ratedRosterGrossWeeklyReferenceGbp": 294993,
+        "nonLoanRatedWeeklyReferenceGbp": 289098,
+        "nonLoanRatedAnnualReferenceDisplay": 19615588,
         "sourceMatches": 14,
-        "modelFallbacks": 7,
+        "modelFallbacks": 8,
         "wageConflictHolds": 0,
         "actualClubPayroll": null,
         "mlspaOctoberSnapshot": {
@@ -11314,15 +11314,15 @@
       "clubEspnId": "10739",
       "season": "2026",
       "top11Overall": 73.64,
-      "ratedRegisteredCount": 24,
+      "ratedRegisteredCount": 25,
       "coverageHolds": [],
       "loanRestrictedCount": 0,
-      "rightsUnverifiedCount": 24,
+      "rightsUnverifiedCount": 25,
       "valuation": {
-        "originalA3RatedRegistrationSumEur": 38400000,
-        "proposedRatedRegistrationSumEur": 57150000,
-        "nonLoanRatedRegistrationReferenceGbpMillions": 47.714535,
-        "nonLoanRatedRegistrationReferenceDisplayMillions": 62.25921,
+        "originalA3RatedRegistrationSumEur": 38675000,
+        "proposedRatedRegistrationSumEur": 57425000,
+        "nonLoanRatedRegistrationReferenceGbpMillions": 47.944133,
+        "nonLoanRatedRegistrationReferenceDisplayMillions": 62.558795,
         "ownedSquadAssetValue": null,
         "fullSquadCovered": false
       },
@@ -11331,19 +11331,19 @@
         "observedSummerBalance": null,
         "actualCash": null,
         "genericTopFlightReference": {
-          "januaryGbpMillions": 3.579,
-          "summerGbpMillions": 8.589
+          "januaryGbpMillions": 3.596,
+          "summerGbpMillions": 8.63
         },
         "proposedCpuBudget": null,
         "openingWallet": null,
         "releaseReady": false
       },
       "wages": {
-        "ratedRosterGrossWeeklyReferenceGbp": 143980,
-        "nonLoanRatedWeeklyReferenceGbp": 143980,
-        "nonLoanRatedAnnualReferenceDisplay": 9769187,
+        "ratedRosterGrossWeeklyReferenceGbp": 146980,
+        "nonLoanRatedWeeklyReferenceGbp": 146980,
+        "nonLoanRatedAnnualReferenceDisplay": 9972740,
         "sourceMatches": 20,
-        "modelFallbacks": 4,
+        "modelFallbacks": 5,
         "wageConflictHolds": 0,
         "actualClubPayroll": null,
         "mlspaOctoberSnapshot": {
@@ -11851,17 +11851,17 @@
       "clubEspnId": "7318",
       "season": "2026",
       "top11Overall": 71.91,
-      "ratedRegisteredCount": 18,
+      "ratedRegisteredCount": 19,
       "coverageHolds": [
         "FWD"
       ],
       "loanRestrictedCount": 0,
-      "rightsUnverifiedCount": 18,
+      "rightsUnverifiedCount": 19,
       "valuation": {
-        "originalA3RatedRegistrationSumEur": 32530000,
-        "proposedRatedRegistrationSumEur": 32530000,
-        "nonLoanRatedRegistrationReferenceGbpMillions": 27.159297,
-        "nonLoanRatedRegistrationReferenceDisplayMillions": 35.438182,
+        "originalA3RatedRegistrationSumEur": 33530000,
+        "proposedRatedRegistrationSumEur": 33530000,
+        "nonLoanRatedRegistrationReferenceGbpMillions": 27.994197,
+        "nonLoanRatedRegistrationReferenceDisplayMillions": 36.527582,
         "ownedSquadAssetValue": null,
         "fullSquadCovered": false
       },
@@ -11870,19 +11870,19 @@
         "observedSummerBalance": null,
         "actualCash": null,
         "genericTopFlightReference": {
-          "januaryGbpMillions": 2.037,
-          "summerGbpMillions": 5
+          "januaryGbpMillions": 2.1,
+          "summerGbpMillions": 5.039
         },
         "proposedCpuBudget": null,
         "openingWallet": null,
         "releaseReady": false
       },
       "wages": {
-        "ratedRosterGrossWeeklyReferenceGbp": 166572,
-        "nonLoanRatedWeeklyReferenceGbp": 166572,
-        "nonLoanRatedAnnualReferenceDisplay": 11302077,
+        "ratedRosterGrossWeeklyReferenceGbp": 173072,
+        "nonLoanRatedWeeklyReferenceGbp": 173072,
+        "nonLoanRatedAnnualReferenceDisplay": 11743108,
         "sourceMatches": 14,
-        "modelFallbacks": 4,
+        "modelFallbacks": 5,
         "wageConflictHolds": 0,
         "actualClubPayroll": null,
         "mlspaOctoberSnapshot": {
@@ -11911,17 +11911,17 @@
       "clubEspnId": "9727",
       "season": "2026",
       "top11Overall": 74.45,
-      "ratedRegisteredCount": 24,
+      "ratedRegisteredCount": 25,
       "coverageHolds": [
         "DEF"
       ],
       "loanRestrictedCount": 0,
-      "rightsUnverifiedCount": 24,
+      "rightsUnverifiedCount": 25,
       "valuation": {
-        "originalA3RatedRegistrationSumEur": 47225000,
-        "proposedRatedRegistrationSumEur": 47225000,
-        "nonLoanRatedRegistrationReferenceGbpMillions": 39.428153,
-        "nonLoanRatedRegistrationReferenceDisplayMillions": 51.446915,
+        "originalA3RatedRegistrationSumEur": 47375000,
+        "proposedRatedRegistrationSumEur": 47375000,
+        "nonLoanRatedRegistrationReferenceGbpMillions": 39.553387,
+        "nonLoanRatedRegistrationReferenceDisplayMillions": 51.610325,
         "ownedSquadAssetValue": null,
         "fullSquadCovered": false
       },
@@ -11930,19 +11930,19 @@
         "observedSummerBalance": null,
         "actualCash": null,
         "genericTopFlightReference": {
-          "januaryGbpMillions": 2.957,
-          "summerGbpMillions": 7.097
+          "januaryGbpMillions": 2.967,
+          "summerGbpMillions": 7.12
         },
         "proposedCpuBudget": null,
         "openingWallet": null,
         "releaseReady": false
       },
       "wages": {
-        "ratedRosterGrossWeeklyReferenceGbp": 220986,
-        "nonLoanRatedWeeklyReferenceGbp": 220986,
-        "nonLoanRatedAnnualReferenceDisplay": 14994121,
+        "ratedRosterGrossWeeklyReferenceGbp": 222986,
+        "nonLoanRatedWeeklyReferenceGbp": 222986,
+        "nonLoanRatedAnnualReferenceDisplay": 15129823,
         "sourceMatches": 19,
-        "modelFallbacks": 5,
+        "modelFallbacks": 6,
         "wageConflictHolds": 0,
         "actualClubPayroll": null,
         "mlspaOctoberSnapshot": {
@@ -85975,10 +85975,274 @@
         "A4A-model-only-wage",
         "A4B-mls-roster-rights-finance-policy"
       ]
+    },
+    {
+      "personKey": "exp:tm:417348",
+      "existingKey": null,
+      "leagueId": "mls",
+      "club": "Toronto FC",
+      "age": 31,
+      "position": "DEF",
+      "overall": 73,
+      "potential": 73,
+      "a3ValueEur": 1000000,
+      "proposedValueEur": null,
+      "gameValueEur": 1000000,
+      "gameValueGbp": 834900,
+      "neutralNonLoanFeeReferenceGbp": 751000,
+      "wage": {
+        "weeklyGbpReference": 6500,
+        "modelWeeklyGbp": 6500,
+        "modelFactor": 0.561559,
+        "kind": "model-only-game-wage",
+        "sourceEvidenceKey": null,
+        "sourceAsOf": null,
+        "reportedWeeklyGbp": null,
+        "currentWageVerified": false,
+        "capChargeGbp": null,
+        "wagePayer": null
+      },
+      "loanRestricted": false,
+      "rightsClub": null,
+      "ownershipState": "registration-corroborated-rights-unverified",
+      "contract": {
+        "status": "unverified",
+        "expiryExact": null,
+        "expiryMonth": null,
+        "announcedTerm": null
+      },
+      "ordinarySaleEligible": false,
+      "recruit": false,
+      "marketHoldReasons": [
+        "not-activated",
+        "contract-not-established",
+        "A4A-model-only-wage",
+        "A4B-mls-roster-rights-finance-policy"
+      ]
+    },
+    {
+      "personKey": "exp:tm:984053",
+      "existingKey": null,
+      "leagueId": "mls",
+      "club": "New York City FC",
+      "age": 22,
+      "position": "FWD",
+      "overall": 70,
+      "potential": 75,
+      "a3ValueEur": 3250000,
+      "proposedValueEur": null,
+      "gameValueEur": 3250000,
+      "gameValueGbp": 2713425,
+      "neutralNonLoanFeeReferenceGbp": 2659000,
+      "wage": {
+        "weeklyGbpReference": 5500,
+        "modelWeeklyGbp": 5500,
+        "modelFactor": 0.318832,
+        "kind": "model-only-game-wage",
+        "sourceEvidenceKey": null,
+        "sourceAsOf": null,
+        "reportedWeeklyGbp": null,
+        "currentWageVerified": false,
+        "capChargeGbp": null,
+        "wagePayer": null
+      },
+      "loanRestricted": false,
+      "rightsClub": null,
+      "ownershipState": "registration-corroborated-rights-unverified",
+      "contract": {
+        "status": "unverified",
+        "expiryExact": null,
+        "expiryMonth": null,
+        "announcedTerm": null
+      },
+      "ordinarySaleEligible": false,
+      "recruit": false,
+      "marketHoldReasons": [
+        "not-activated",
+        "contract-not-established",
+        "A4A-model-only-wage",
+        "A4B-mls-roster-rights-finance-policy"
+      ]
+    },
+    {
+      "personKey": "exp:tm:1064191",
+      "existingKey": null,
+      "leagueId": "mls",
+      "club": "Inter Miami CF",
+      "age": 22,
+      "position": "DEF",
+      "overall": 68,
+      "potential": 72,
+      "a3ValueEur": 1900000,
+      "proposedValueEur": null,
+      "gameValueEur": 1900000,
+      "gameValueGbp": 1586310,
+      "neutralNonLoanFeeReferenceGbp": 1555000,
+      "wage": {
+        "weeklyGbpReference": 4500,
+        "modelWeeklyGbp": 4500,
+        "modelFactor": 0.323666,
+        "kind": "model-only-game-wage",
+        "sourceEvidenceKey": null,
+        "sourceAsOf": null,
+        "reportedWeeklyGbp": null,
+        "currentWageVerified": false,
+        "capChargeGbp": null,
+        "wagePayer": null
+      },
+      "loanRestricted": false,
+      "rightsClub": null,
+      "ownershipState": "registration-corroborated-rights-unverified",
+      "contract": {
+        "status": "unverified",
+        "expiryExact": null,
+        "expiryMonth": null,
+        "announcedTerm": null
+      },
+      "ordinarySaleEligible": false,
+      "recruit": false,
+      "marketHoldReasons": [
+        "not-activated",
+        "contract-not-established",
+        "A4A-model-only-wage",
+        "A4B-mls-roster-rights-finance-policy"
+      ]
+    },
+    {
+      "personKey": "exp:mls-opta:315200414",
+      "existingKey": null,
+      "leagueId": "mls",
+      "club": "Orlando City SC",
+      "age": 22,
+      "position": "MID",
+      "overall": 65,
+      "potential": 69,
+      "a3ValueEur": 400000,
+      "proposedValueEur": null,
+      "gameValueEur": 400000,
+      "gameValueGbp": 333960,
+      "neutralNonLoanFeeReferenceGbp": 327000,
+      "wage": {
+        "weeklyGbpReference": 3000,
+        "modelWeeklyGbp": 3000,
+        "modelFactor": 0.318325,
+        "kind": "model-only-game-wage",
+        "sourceEvidenceKey": null,
+        "sourceAsOf": null,
+        "reportedWeeklyGbp": null,
+        "currentWageVerified": false,
+        "capChargeGbp": null,
+        "wagePayer": null
+      },
+      "loanRestricted": false,
+      "rightsClub": null,
+      "ownershipState": "registration-corroborated-rights-unverified",
+      "contract": {
+        "status": "unverified",
+        "expiryExact": null,
+        "expiryMonth": null,
+        "announcedTerm": null
+      },
+      "ordinarySaleEligible": false,
+      "recruit": false,
+      "marketHoldReasons": [
+        "not-activated",
+        "contract-not-established",
+        "A4A-model-only-wage",
+        "A4B-mls-roster-rights-finance-policy"
+      ]
+    },
+    {
+      "personKey": "exp:tm:1382108",
+      "existingKey": null,
+      "leagueId": "mls",
+      "club": "Philadelphia Union",
+      "age": 23,
+      "position": "FWD",
+      "overall": 62,
+      "potential": 66,
+      "a3ValueEur": 275000,
+      "proposedValueEur": null,
+      "gameValueEur": 275000,
+      "gameValueGbp": 229598,
+      "neutralNonLoanFeeReferenceGbp": 225000,
+      "wage": {
+        "weeklyGbpReference": 3000,
+        "modelWeeklyGbp": 3000,
+        "modelFactor": 0.29782,
+        "kind": "model-only-game-wage",
+        "sourceEvidenceKey": null,
+        "sourceAsOf": null,
+        "reportedWeeklyGbp": null,
+        "currentWageVerified": false,
+        "capChargeGbp": null,
+        "wagePayer": null
+      },
+      "loanRestricted": false,
+      "rightsClub": null,
+      "ownershipState": "registration-corroborated-rights-unverified",
+      "contract": {
+        "status": "unverified",
+        "expiryExact": null,
+        "expiryMonth": null,
+        "announcedTerm": null
+      },
+      "ordinarySaleEligible": false,
+      "recruit": false,
+      "marketHoldReasons": [
+        "not-activated",
+        "contract-not-established",
+        "A4A-model-only-wage",
+        "A4B-mls-roster-rights-finance-policy"
+      ]
+    },
+    {
+      "personKey": "exp:mls-opta:315203832",
+      "existingKey": null,
+      "leagueId": "mls",
+      "club": "Vancouver Whitecaps",
+      "age": 19,
+      "position": "MID",
+      "overall": 58,
+      "potential": 64,
+      "a3ValueEur": 150000,
+      "proposedValueEur": null,
+      "gameValueEur": 150000,
+      "gameValueGbp": 125235,
+      "neutralNonLoanFeeReferenceGbp": 123000,
+      "wage": {
+        "weeklyGbpReference": 2000,
+        "modelWeeklyGbp": 2000,
+        "modelFactor": 0.208081,
+        "kind": "model-only-game-wage",
+        "sourceEvidenceKey": null,
+        "sourceAsOf": null,
+        "reportedWeeklyGbp": null,
+        "currentWageVerified": false,
+        "capChargeGbp": null,
+        "wagePayer": null
+      },
+      "loanRestricted": false,
+      "rightsClub": null,
+      "ownershipState": "registration-corroborated-rights-unverified",
+      "contract": {
+        "status": "unverified",
+        "expiryExact": null,
+        "expiryMonth": null,
+        "announcedTerm": null
+      },
+      "ordinarySaleEligible": false,
+      "recruit": false,
+      "marketHoldReasons": [
+        "not-activated",
+        "contract-not-established",
+        "A4A-model-only-wage",
+        "A4B-mls-roster-rights-finance-policy"
+      ]
     }
   ],
   "summary": {
-    "players": 1593,
+    "players": 1599,
     "clubs": 66,
     "highPotentialAudited": 29,
     "proposedPriceCorrections": 9,
@@ -86015,10 +86279,10 @@
       },
       "mls": {
         "clubs": 30,
-        "ratedPlayers": 658,
+        "ratedPlayers": 664,
         "priceCorrections": 1,
-        "valueEur": 1223095000,
-        "nonLoanRatedAnnualWageReferenceDisplay": 452812264,
+        "valueEur": 1230070000,
+        "nonLoanRatedAnnualWageReferenceDisplay": 454474612,
         "displayCurrency": "USD",
         "medianProposedJanuaryGbpMillions": null,
         "medianProposedSummerGbpMillions": null,

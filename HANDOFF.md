@@ -32,12 +32,18 @@ Base: public main `053a519be60e89b77a1d9a4bcc71a01b00ee7e67` (December 30, 2026)
 
 **Next steps, in order:**
 
-0l. **38 rights holds re-checked (2026-12-31), NOT applied.**
-   - DONE: `tools/league-expansion/A5-MLS-RIGHTS-38-RECHECK.md`. 6 proposed with ratings/values/
-     wages, 17 back with their club but unrated (no senior evidence), 15 stay held.
-   - NEXT: owner approves or edits the 6; only then add them to the MLS candidate draft.
+0l. **Six re-checked players added to the inactive draft (2026-12-31, owner approved).**
+   - DONE: Laryea, Julian Fernandez, Aviles, Nicolas Rodriguez, Korzeniowski, Fotsing, with the
+     ratings/values/wages in `A5-MLS-RIGHTS-38-RECHECK.md`. MLS draft now 1,599 rows.
+   - PARTIAL: 17 of the 38 are back with their club but unrated; 15 stay held (same file).
+   - NEXT: check the earlier 128 MLS additions for players borrowed by the listed club (club lists
+     do not always say so), then show any proposed change to the owner.
+   - Changed: `a5-mls-recheck-decision.json` (new), `apply-a5-mls-additions.cjs`,
+     `verify-a5-mls-additions.cjs`, `verify-a5-admission.cjs`, `build-a5-candidate.sh`, MLS
+     ratings/finance/candidate files.
+   - Checks: full draft rebuild; all A3/A4/A5 verifiers, league-expansion A1 and live-squads pass.
+     No new browser season on the 1,599 draft.
    - Known issue: Owen Presthus is filed under Nashville but is on Columbus's 2027 list.
-   - Checks: documentation only; no code or draft data changed, no verifiers run.
 
 0k. **Phone Compare-button fix is LIVE** (main `2f6e027`, owner approved 2026-12-31). Checked on
    saveyourseason.com: new Arsenal career and a long-named profile at 500px, buttons on their own

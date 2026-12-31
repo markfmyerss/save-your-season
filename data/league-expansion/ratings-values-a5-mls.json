@@ -52,7 +52,9 @@
     "a5Additions.outfield": "231c2f22b43e7dbffafb55859ab76adb1e6450d4c623c0d41a7a0ce33b7ada48",
     "a5Additions.cohort": "f0bc1553b21d9e40e5826f35dad3533adae3bb5f55c4f62cce5bab8265023bb3",
     "a5Additions.review": "4d8a428a049786978262e87ccc464d7a1225ca7002975d542429a039c4a0f68b",
-    "a5Additions.returns": "de68e4d7704445b73ad5afbb8f6990fcb779d3a676eaa14f9a300f30b9f1f306"
+    "a5Additions.returns": "de68e4d7704445b73ad5afbb8f6990fcb779d3a676eaa14f9a300f30b9f1f306",
+    "a5Additions.ledger": "8f2f188c232bef870a36d7ef629a110e4edb3d2c0764b65af6f25a8e34cfb3ec",
+    "a5Additions.recheck": "b297cf49d034760e879e759e3366dc62fd92e1f37017f38e7dd4c0222c246364"
   },
   "assumptions": {
     "valuation": "game estimate, not live quotes or transfer fees; ownership and contracts unchanged",
@@ -186451,6 +186453,458 @@
         "observedDesignations": [
           "Loaned Out"
         ]
+      }
+    },
+    {
+      "personKey": "exp:tm:417348",
+      "candidateId": "mls-opta:221403",
+      "name": "Richie Laryea",
+      "birthDate": "1995-01-07",
+      "tmId": "417348",
+      "leagueId": "mls",
+      "club": "Toronto FC",
+      "position": "DEF",
+      "role": "DEF",
+      "existingKey": null,
+      "sourceIdentityState": "exact-source-identity",
+      "age": 31,
+      "overall": 73,
+      "overallConfidence": "owner-approved-editorial-estimate",
+      "potential": 73,
+      "valuation": {
+        "eur": 1000000,
+        "lowEur": 600000,
+        "highEur": 2000000,
+        "confidence": "dated-anchor-estimate",
+        "asOf": "2026-12-30",
+        "datedAnchorWeight": 0.78,
+        "datedValueAgeMonths": 6.9,
+        "baselineModelMedianEur": 900000,
+        "modelMedianEur": 1100000,
+        "marketFactor": 0.69,
+        "comparatorCount": 45,
+        "comparatorKeys": [
+          "boltonwanderers:bendavies",
+          "ceuta:matos",
+          "charltonathletic:lloydjones",
+          "millwall:jakecooper",
+          "prestonnorthend:liamlindsay"
+        ],
+        "observedCurrentQuote": false,
+        "localMarketCalibration": 1.273,
+        "localCalibrationPeers": 55,
+        "localCalibrationKeys": [
+          "exp:tm:562560",
+          "exp:tm:638408",
+          "exp:tm:198516",
+          "exp:tm:562389",
+          "exp:tm:657940"
+        ]
+      },
+      "evidence": {
+        "old": null,
+        "a5Addition": true
+      },
+      "loan": null,
+      "ownershipState": "registration-corroborated-rights-unverified",
+      "rightsClub": null,
+      "contract": {
+        "status": "unverified",
+        "expiryExact": null,
+        "expiryMonth": null,
+        "announcedTerm": null
+      },
+      "recruit": false,
+      "marketHoldReasons": [
+        "not-activated",
+        "contract-not-established"
+      ],
+      "reviewFlags": [],
+      "clubAnnouncement": {
+        "source": "https://www.torontofc.ca/news/toronto-fc-announce-roster-decisions-ahead-of-2027",
+        "checkedOn": "2026-12-31"
+      },
+      "mlsRoster": {
+        "observedRosterCategory": "Senior",
+        "observedDesignations": []
+      }
+    },
+    {
+      "personKey": "exp:tm:984053",
+      "candidateId": "mls-opta:568181",
+      "name": "Julian Fernandez",
+      "birthDate": "2004-01-30",
+      "tmId": "984053",
+      "leagueId": "mls",
+      "club": "New York City FC",
+      "position": "FWD",
+      "role": "FWD",
+      "existingKey": null,
+      "sourceIdentityState": "exact-source-identity",
+      "age": 22,
+      "overall": 70,
+      "overallConfidence": "owner-approved-editorial-estimate",
+      "potential": 75,
+      "valuation": {
+        "eur": 3250000,
+        "lowEur": 700000,
+        "highEur": 4500000,
+        "confidence": "dated-anchor-estimate",
+        "asOf": "2026-12-30",
+        "datedAnchorWeight": 0.78,
+        "datedValueAgeMonths": 7.3,
+        "baselineModelMedianEur": 1300000,
+        "modelMedianEur": 1700000,
+        "marketFactor": 0.69,
+        "comparatorCount": 45,
+        "comparatorKeys": [
+          "birminghamcity:augustpriske",
+          "cardiffcity:cianashford",
+          "granada:sergiorodelas",
+          "lincolncity:freddiedraper",
+          "realvalladolid:taiabed"
+        ],
+        "observedCurrentQuote": false,
+        "localMarketCalibration": 1.273,
+        "localCalibrationPeers": 55,
+        "localCalibrationKeys": [
+          "exp:tm:746837",
+          "exp:tm:799682",
+          "exp:tm:856791",
+          "exp:tm:1241373",
+          "exp:tm:833817"
+        ]
+      },
+      "evidence": {
+        "old": null,
+        "a5Addition": true
+      },
+      "loan": null,
+      "ownershipState": "registration-corroborated-rights-unverified",
+      "rightsClub": null,
+      "contract": {
+        "status": "unverified",
+        "expiryExact": null,
+        "expiryMonth": null,
+        "announcedTerm": null
+      },
+      "recruit": false,
+      "marketHoldReasons": [
+        "not-activated",
+        "contract-not-established"
+      ],
+      "reviewFlags": [],
+      "clubAnnouncement": {
+        "source": "https://www.newyorkcityfc.com/news/new-york-city-fc-announces-roster-moves-for-2027",
+        "checkedOn": "2026-12-31"
+      },
+      "mlsRoster": {
+        "observedRosterCategory": "Senior",
+        "observedDesignations": [
+          "Loaned Out"
+        ]
+      }
+    },
+    {
+      "personKey": "exp:tm:1064191",
+      "candidateId": "mls-opta:596302",
+      "name": "Tomas Aviles",
+      "birthDate": "2004-02-03",
+      "tmId": "1064191",
+      "leagueId": "mls",
+      "club": "Inter Miami CF",
+      "position": "DEF",
+      "role": "DEF",
+      "existingKey": null,
+      "sourceIdentityState": "exact-source-identity",
+      "age": 22,
+      "overall": 68,
+      "overallConfidence": "owner-approved-editorial-estimate",
+      "potential": 72,
+      "valuation": {
+        "eur": 1900000,
+        "lowEur": 400000,
+        "highEur": 3000000,
+        "confidence": "price-model-conflict-review-required",
+        "asOf": "2026-12-30",
+        "datedAnchorWeight": 0.78,
+        "datedValueAgeMonths": 6.9,
+        "baselineModelMedianEur": 900000,
+        "modelMedianEur": 700000,
+        "marketFactor": 0.69,
+        "comparatorCount": 45,
+        "comparatorKeys": [
+          "sportinggijon:ikermartinez",
+          "blackburnrovers:gadybeyuku",
+          "bristolcity:lisaveissat",
+          "cardiffcity:calumscanlon",
+          "castellon:martinconde"
+        ],
+        "observedCurrentQuote": false,
+        "localMarketCalibration": 0.811,
+        "localCalibrationPeers": 55,
+        "localCalibrationKeys": [
+          "exp:tm:746830",
+          "exp:tm:887792",
+          "exp:tm:989937",
+          "exp:tm:999298",
+          "exp:tm:1034052"
+        ]
+      },
+      "evidence": {
+        "old": null,
+        "a5Addition": true
+      },
+      "loan": null,
+      "ownershipState": "registration-corroborated-rights-unverified",
+      "rightsClub": null,
+      "contract": {
+        "status": "unverified",
+        "expiryExact": null,
+        "expiryMonth": null,
+        "announcedTerm": null
+      },
+      "recruit": false,
+      "marketHoldReasons": [
+        "not-activated",
+        "contract-not-established"
+      ],
+      "reviewFlags": [],
+      "clubAnnouncement": {
+        "source": "https://www.intermiamicf.com/news/inter-miami-cf-announces-2026-roster-decisions",
+        "checkedOn": "2026-12-31"
+      },
+      "mlsRoster": {
+        "observedRosterCategory": "Senior",
+        "observedDesignations": [
+          "Loaned Out"
+        ]
+      }
+    },
+    {
+      "personKey": "exp:mls-opta:315200414",
+      "candidateId": "mls-opta:315200414",
+      "name": "Nicolás Rodríguez",
+      "birthDate": "2004-04-24",
+      "tmId": null,
+      "leagueId": "mls",
+      "club": "Orlando City SC",
+      "position": "MID",
+      "role": "MID",
+      "existingKey": null,
+      "sourceIdentityState": "exact-source-identity",
+      "age": 22,
+      "overall": 65,
+      "overallConfidence": "owner-approved-editorial-estimate",
+      "potential": 69,
+      "valuation": {
+        "eur": 400000,
+        "lowEur": 225000,
+        "highEur": 1000000,
+        "confidence": "model-only-review-required",
+        "asOf": "2026-12-30",
+        "datedAnchorWeight": 0,
+        "datedValueAgeMonths": null,
+        "baselineModelMedianEur": 600000,
+        "modelMedianEur": 400000,
+        "marketFactor": 0.69,
+        "comparatorCount": 45,
+        "comparatorKeys": [
+          "portsmouth:eoinkenny",
+          "westhamunited:mohamadoukante",
+          "charltonathletic:timothyouma",
+          "cdsabadell:yussifowusu",
+          "realsociedadii:joanoleaga"
+        ],
+        "observedCurrentQuote": false,
+        "localMarketCalibration": 0.641,
+        "localCalibrationPeers": 55,
+        "localCalibrationKeys": [
+          "exp:tm:1202094",
+          "exp:tm:1523289",
+          "exp:tm:1382553",
+          "exp:tm:797414",
+          "exp:tm:1132631"
+        ]
+      },
+      "evidence": {
+        "old": null,
+        "a5Addition": true
+      },
+      "loan": null,
+      "ownershipState": "registration-corroborated-rights-unverified",
+      "rightsClub": null,
+      "contract": {
+        "status": "unverified",
+        "expiryExact": null,
+        "expiryMonth": null,
+        "announcedTerm": null
+      },
+      "recruit": false,
+      "marketHoldReasons": [
+        "not-activated",
+        "contract-not-established"
+      ],
+      "reviewFlags": [],
+      "clubAnnouncement": {
+        "source": "https://www.orlandocitysc.com/news/orlando-city-sc-announces-end-of-season-roster-statuses",
+        "checkedOn": "2026-12-31"
+      },
+      "mlsRoster": {
+        "observedRosterCategory": "Senior",
+        "observedDesignations": [
+          "Loaned Out"
+        ]
+      }
+    },
+    {
+      "personKey": "exp:tm:1382108",
+      "candidateId": "mls-opta:315198150",
+      "name": "Stas Korzeniowski",
+      "birthDate": "2003-01-30",
+      "tmId": "1382108",
+      "leagueId": "mls",
+      "club": "Philadelphia Union",
+      "position": "FWD",
+      "role": "FWD",
+      "existingKey": null,
+      "sourceIdentityState": "exact-source-identity",
+      "age": 23,
+      "overall": 62,
+      "overallConfidence": "owner-approved-editorial-estimate",
+      "potential": 66,
+      "valuation": {
+        "eur": 275000,
+        "lowEur": 150000,
+        "highEur": 375000,
+        "confidence": "dated-anchor-estimate",
+        "asOf": "2026-12-30",
+        "datedAnchorWeight": 0.78,
+        "datedValueAgeMonths": 6.9,
+        "baselineModelMedianEur": 375000,
+        "modelMedianEur": 225000,
+        "marketFactor": 0.69,
+        "comparatorCount": 45,
+        "comparatorKeys": [
+          "wolverhamptonwanderers:tawandachirewa",
+          "cdsabadell:xavimoreno",
+          "atalantabc:tommasodenipoti",
+          "castellon:hamzabellari",
+          "tenerife:grantleonranos"
+        ],
+        "observedCurrentQuote": false,
+        "localMarketCalibration": 0.582,
+        "localCalibrationPeers": 55,
+        "localCalibrationKeys": [
+          "exp:tm:1381205",
+          "exp:tm:1105464",
+          "exp:tm:1492796",
+          "exp:tm:893664",
+          "exp:tm:967000"
+        ]
+      },
+      "evidence": {
+        "old": null,
+        "a5Addition": true
+      },
+      "loan": null,
+      "ownershipState": "registration-corroborated-rights-unverified",
+      "rightsClub": null,
+      "contract": {
+        "status": "unverified",
+        "expiryExact": null,
+        "expiryMonth": null,
+        "announcedTerm": null
+      },
+      "recruit": false,
+      "marketHoldReasons": [
+        "not-activated",
+        "contract-not-established"
+      ],
+      "reviewFlags": [],
+      "clubAnnouncement": {
+        "source": "https://www.philadelphiaunion.com/news/philadelphia-union-announce-2027-roster-decisions",
+        "checkedOn": "2026-12-31"
+      },
+      "mlsRoster": {
+        "observedRosterCategory": "Supplemental Slots 25-28",
+        "observedDesignations": [
+          "Loaned Out"
+        ]
+      }
+    },
+    {
+      "personKey": "exp:mls-opta:315203832",
+      "candidateId": "mls-opta:315203832",
+      "name": "Emrick Fotsing",
+      "birthDate": "2007-09-27",
+      "tmId": null,
+      "leagueId": "mls",
+      "club": "Vancouver Whitecaps",
+      "position": "MID",
+      "role": "MID",
+      "existingKey": null,
+      "sourceIdentityState": "exact-source-identity",
+      "age": 19,
+      "overall": 58,
+      "overallConfidence": "owner-approved-editorial-estimate",
+      "potential": 64,
+      "valuation": {
+        "eur": 150000,
+        "lowEur": 100000,
+        "highEur": 425000,
+        "confidence": "model-only-review-required",
+        "asOf": "2026-12-30",
+        "datedAnchorWeight": 0,
+        "datedValueAgeMonths": null,
+        "baselineModelMedianEur": 275000,
+        "modelMedianEur": 150000,
+        "marketFactor": 0.69,
+        "comparatorCount": 45,
+        "comparatorKeys": [
+          "cardiffcity:robtankiewicz",
+          "realsociedadii:oihantelletxea",
+          "wolverhamptonwanderers:jeromeabbey",
+          "southampton:romeoakachukwu",
+          "ajauxerre:lamfiadioubate"
+        ],
+        "observedCurrentQuote": false,
+        "localMarketCalibration": 0.539,
+        "localCalibrationPeers": 55,
+        "localCalibrationKeys": [
+          "exp:tm:1150821",
+          "exp:tm:1356836",
+          "exp:tm:1140229",
+          "exp:tm:1132631",
+          "exp:tm:1335512"
+        ]
+      },
+      "evidence": {
+        "old": null,
+        "a5Addition": true
+      },
+      "loan": null,
+      "ownershipState": "registration-corroborated-rights-unverified",
+      "rightsClub": null,
+      "contract": {
+        "status": "unverified",
+        "expiryExact": null,
+        "expiryMonth": null,
+        "announcedTerm": null
+      },
+      "recruit": false,
+      "marketHoldReasons": [
+        "not-activated",
+        "contract-not-established"
+      ],
+      "reviewFlags": [],
+      "clubAnnouncement": {
+        "source": "https://www.whitecapsfc.com/news/vwfc-roster-update-2027",
+        "checkedOn": "2026-12-31"
+      },
+      "mlsRoster": {
+        "observedRosterCategory": "Supplemental Slots 25-28",
+        "observedDesignations": []
       }
     }
   ]

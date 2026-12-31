@@ -1,0 +1,61 @@
+{
+ "schema": 1,
+ "decidedOn": "2026-12-31",
+ "decision": "Owner approved adding six rechecked players to the inactive draft (A5-MLS-RIGHTS-38-RECHECK.md).",
+ "approved": [
+  {
+   "personKey": "exp:tm:417348",
+   "name": "Richie Laryea",
+   "club": "Toronto FC",
+   "overall": 73,
+   "potential": 73,
+   "valueEur": 1000000,
+   "source": "https://www.torontofc.ca/news/toronto-fc-announce-roster-decisions-ahead-of-2027"
+  },
+  {
+   "personKey": "exp:tm:984053",
+   "name": "Julian Fernandez",
+   "club": "New York City FC",
+   "overall": 70,
+   "potential": 75,
+   "valueEur": 3250000,
+   "source": "https://www.newyorkcityfc.com/news/new-york-city-fc-announces-roster-moves-for-2027"
+  },
+  {
+   "personKey": "exp:tm:1064191",
+   "name": "Tomas Aviles",
+   "club": "Inter Miami CF",
+   "overall": 68,
+   "potential": 72,
+   "valueEur": 1900000,
+   "source": "https://www.intermiamicf.com/news/inter-miami-cf-announces-2026-roster-decisions"
+  },
+  {
+   "personKey": "exp:mls-opta:315200414",
+   "name": "Nicolás Rodríguez",
+   "club": "Orlando City SC",
+   "overall": 65,
+   "potential": 69,
+   "valueEur": 400000,
+   "source": "https://www.orlandocitysc.com/news/orlando-city-sc-announces-end-of-season-roster-statuses"
+  },
+  {
+   "personKey": "exp:tm:1382108",
+   "name": "Stas Korzeniowski",
+   "club": "Philadelphia Union",
+   "overall": 62,
+   "potential": 66,
+   "valueEur": 275000,
+   "source": "https://www.philadelphiaunion.com/news/philadelphia-union-announce-2027-roster-decisions"
+  },
+  {
+   "personKey": "exp:mls-opta:315203832",
+   "name": "Emrick Fotsing",
+   "club": "Vancouver Whitecaps",
+   "overall": 58,
+   "potential": 64,
+   "valueEur": 150000,
+   "source": "https://www.whitecapsfc.com/news/vwfc-roster-update-2027"
+  }
+ ]
+}
