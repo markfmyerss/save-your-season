@@ -69,18 +69,23 @@ const liveSquadModel=(()=>{
   }
   const validClub=c=>primaryClubs.has(c)||scope.has(c);
   const european=e=>validClub(e.from)&&validClub(e.to)&&(scope.has(e.from)||scope.has(e.to))&&scope.get(e.from)!=="mls"&&scope.get(e.to)!=="mls";
+  const restricted=person=>{
+   const x=person?.entry?.expansion;
+   return !person||!Number.isInteger(person.row?.[6]??person.entry?.overall)||x?.loanRestricted||x?.activeLoan===true||
+    x?.rightsClub&&canonical(x.rightsClub)!==person.club||
+    person.row&&primary.reviewedLoans.some(l=>l.activeLoan&&(l.tmId!=null&&person.row[4]!=null&&String(l.tmId)===String(person.row[4])||l.name===person.row[1]&&l.birth===person.row[3]));
+  };
   const byRoute=new Map(),ids=new Set(),combined=[];
   for(const e of primaryEvents){
    if(e.expansionProfile!==undefined)throw Error("Expansion event in primary prefix");
    if(e.effective>through)continue;
-   if((scope.has(e.from)||scope.has(e.to))&&(!european(e)||!stable.has(e.key)||!["permanent","free"].includes(e.kind)||e.newPlayer))throw Error("Primary/expansion route needs separate review "+e.id);
+   if((scope.has(e.from)||scope.has(e.to))&&(!european(e)||restricted(stable.get(e.key))||!["permanent","free"].includes(e.kind)||e.newPlayer))throw Error("Primary/expansion route needs separate review "+e.id);
    if(ids.has(e.id))throw Error("Duplicate primary event ID "+e.id);
    ids.add(e.id);combined.push(e);byRoute.set(routeKey(e),e);
   }
   const expansionRoutes=new Set();
   for(const e of events){
-   const person=stable.get(e.key),x=person?.entry?.expansion;
-   const loan=person?.row&&primary.reviewedLoans.some(l=>l.activeLoan&&(l.tmId!=null&&person.row[4]!=null&&String(l.tmId)===String(person.row[4])||l.name===person.row[1]&&l.birth===person.row[3]));
+   const person=stable.get(e.key);
    if(e.expansionProfile!==profile||e.id!==expansionEventId(e)||!person||!european(e)||e.from===e.to||
       !["permanent","free"].includes(e.kind)||e.newPlayer||e.parent||e.expiry||e.confirmedParent||
       !date(e.effective)||e.effective<"2027-01-01"||!date(e.sourceDate)||e.sourceDate<"2026-12-31"||
@@ -90,8 +95,7 @@ const liveSquadModel=(()=>{
       e.registrationSources[0]===e.registrationSources[1]||!/^\d+$/.test(String(e.espnId))||
       !Number.isSafeInteger(e.sourcePlayerId)||e.sourcePlayerId<=0||
       (e.feeEur!==null&&(!Number.isFinite(e.feeEur)||e.feeEur<0||e.feeEur>1e9))||e.kind==="free"&&e.feeEur!==0||
-      !Number.isInteger(person.row?.[6]??person.entry?.overall)||loan||x?.loanRestricted||x?.activeLoan===true||
-      x?.rightsClub&&canonical(x.rightsClub)!==person.club)throw Error("Ineligible expansion event "+e.id);
+      restricted(person))throw Error("Ineligible expansion event "+e.id);
    const route=routeKey(e);
    if(expansionRoutes.has(route)||ids.has(e.id))throw Error("Duplicate expansion event "+e.id);
    expansionRoutes.add(route);

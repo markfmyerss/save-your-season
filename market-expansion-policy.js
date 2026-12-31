@@ -172,7 +172,7 @@ function rowPolicy(profile,player){
  const tm=player.transfermarktId??(String(player.id??'').startsWith('tm-')?String(player.id).slice(3):null);
  return (tm==null?null:String(tm))===(row.tm==null?null:String(row.tm))?row:null;
 }
-function route(profile,{player,seller,buyer,kind='sale',date,careerOwned=false,buyerLeagueId=null}={}){
+function route(profile,{player,seller,buyer,kind='sale',date,careerOwned=false,buyerLeagueId=null,effectiveRow=null}={}){
  const from=clubPolicy(profile,seller),to=clubPolicy(profile,buyer);
  if(!from&&!to)return {allowed:true,reason:null};
  const hold=reason=>({allowed:false,reason});
@@ -180,7 +180,8 @@ function route(profile,{player,seller,buyer,kind='sale',date,careerOwned=false,b
  if(to?.leagueId==='mls')return hold('MLS incoming registration, roster and allocation rules are not yet enabled.');
  if(to&&to.cpuRecruit!==true)return hold('Receiving club recruitment finances are not approved.');
  if(from){
-  const row=rowPolicy(profile,player);
+  const original=rowPolicy(profile,player);
+  const row=original&&effectiveRow?.key===original.key&&original.recruit&&saleReady(original,profile.admissionStandard)?effectiveRow:original;
   // A career-owned player with a signed simulated contract is distinct from
   // an opening registration. Under verified-only, MLS stays held even then.
   const estimates=usesEstimates(profile);

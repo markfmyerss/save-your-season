@@ -9,6 +9,11 @@ export async function draftProjectionInputs(){
   cohorts:candidate.additionalMarketClubs,canonical:api.worldCanonicalClub};
 }
 export function emptyLedger(profile){return {schema:1,profile,active:false,events:[]};}
+export async function initialDraftLedger(profile){
+ const ledger=JSON.parse(await read("data/market-candidates/expansion-a5-january-ledger.json"));
+ if(ledger?.schema!==1||ledger.profile!==profile||ledger.active!==false||!Array.isArray(ledger.events)||ledger.events.length)throw Error("Expected empty inactive seed");
+ return ledger;
+}
 export function projectDraft({context,ledger,primaryEvents,now}){
  if(ledger?.schema!==1||ledger.profile!==context.profile||ledger.active!==false||!Array.isArray(ledger.events)||
   ledger.events.some(e=>e.effective>now))throw Error("Invalid inactive ledger or review date");

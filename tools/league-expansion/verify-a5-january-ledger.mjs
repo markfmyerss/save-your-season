@@ -23,6 +23,11 @@ const original=primary.clubs[main].find(r=>r[2]!=="GK"&&!primary.reviewedLoans.s
 const outbound=evidence({key:original[0],from:main,to});
 assert.equal(stage([outbound]).staged.length,1);
 const shared={...outbound,id:"test-primary"};delete shared.sourceDate;
+const priorOutbound=stage([outbound]).ledger;
+const sharedLater=projectDraft({context,ledger:priorOutbound,primaryEvents:[shared],now});
+assert.equal(sharedLater.events.length,1);assert.equal(sharedLater.events[0].id,shared.id);
+assert.equal(sharedLater.fees.get(main),1200000);assert.equal(priorOutbound.events.length,1);
+assert.throws(()=>projectDraft({context,ledger:priorOutbound,primaryEvents:[{...shared,feeEur:5}],now}),/Conflicting shared/);
 const matching=stage([outbound],ledger,[shared]);assert.equal(matching.duplicate.length,1);assert.equal(matching.projection.fees.get(main),1200000);
 assert.equal(stage([outbound],ledger,[{...shared,feeEur:5}]).held.length,1);
 assert.equal(stage([evidence({key:original[0],from:main,to,kind:"free",feeEur:0})],ledger,[shared]).held.length,1);

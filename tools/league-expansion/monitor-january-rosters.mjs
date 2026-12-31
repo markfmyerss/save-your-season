@@ -3,12 +3,13 @@
 import {readFile} from "node:fs/promises";
 import {pathToFileURL} from "node:url";
 import {join} from "node:path";
+import {projectDraft} from "./january-transfer-ledger.mjs";
 import {read,loadLiveSquadInputs,primaryRosterRegistry} from "../../live-squad-rosters.mjs";
 const json=async f=>JSON.parse(await read(f));
 const codes={"liga-portugal":"por.1",eredivisie:"ned.1",mls:"usa.1"};
 const counts={"liga-portugal":18,eredivisie:18,mls:30};
 
-export async function monitorInputs(now,mlsSeason="2026"){
+export async function monitorInputs(now,mlsSeason="2026",rehearsal=null){
  const api=await loadLiveSquadInputs(),canon=api.worldCanonicalClub;
  if(!api.liveSquadModel.date(now)||!["2026","2027"].includes(mlsSeason))throw Error("Invalid date or MLS season");
  const [candidate,ratings,provider,reviewed,...cohorts]=await Promise.all([
@@ -41,7 +42,7 @@ export async function monitorInputs(now,mlsSeason="2026"){
   if(events.has(e.id)&&JSON.stringify(events.get(e.id))!==JSON.stringify(e))throw Error("Conflicting reviewed event "+e.id);
   if(e.effective<=now)events.set(e.id,e);
  }
- const project=api.liveSquadModel.project(api.p2OpeningData,api.p2ExternalData,[...events.values()].filter(e=>e.effective<=now).sort((a,b)=>a.effective.localeCompare(b.effective)||a.id.localeCompare(b.id)),canon);
+ const project=rehearsal?projectDraft({...rehearsal,now}):api.liveSquadModel.project(api.p2OpeningData,api.p2ExternalData,[...events.values()].filter(e=>e.effective<=now).sort((a,b)=>a.effective.localeCompare(b.effective)||a.id.localeCompare(b.id)),canon);
  const people=new Map(),clubAliases=new Map();
  for(const c of clubs.values())for(const name of [c.club,provider.clubs[c.club]?.[1]])if(name){
   const alias=api.moveClub(name);
@@ -64,6 +65,12 @@ export async function monitorInputs(now,mlsSeason="2026"){
   const source=sourceRows.get(r.candidateId)?.espn;
   if(people.has(p.key)){
    if(!project.edits.get(p.key)?.registrationChanged)throw Error("Unresolved primary/expansion identity overlap "+p.key);
+   if(rehearsal){
+    const moved=people.get(p.key);
+    Object.assign(moved,{espnId:source?.espnId?String(source.espnId):null,
+     aliases:[...new Set([...moved.aliases,source?.name,source?.fullName,source?.shortName].filter(Boolean))],
+     loanRestricted:p.expansion.loanRestricted,rightsClub:null});
+   }
    continue;
   }
   people.set(p.key,{key:p.key,club:canon(raw),name:p.name,birth:p.birth,aliases:[...(p.aliases??[]),source?.name,source?.fullName,source?.shortName].filter(Boolean),
@@ -137,12 +144,12 @@ export function detectRegistrationChanges({clubs,people,version,fold},rosters,{p
  return {schema:1,profile:version,active:false,date:now,clubCount:clubs.size,checkedRosters:rosters.size,failedClubs:[...clubs.keys()].filter(c=>!rosters.has(c)),review:review.sort((a,b)=>a.id.localeCompare(b.id)),unknown:unknown.sort((a,b)=>a.club.localeCompare(b.club)||a.espnId.localeCompare(b.espnId)),rosterSeasons:Object.fromEntries([...clubs.values()].map(c=>[c.club,c.season])),snapshot:Object.fromEntries(Object.entries(snapshot).sort(([a],[b])=>a.localeCompare(b)))};
 }
 
-export async function collectMonitor({now,cache,previous,mlsSeason}){
- const input=await monitorInputs(now,mlsSeason),rosters=new Map(),clubs=[...input.clubs.values()];
+export async function collectMonitor({now,cache,previous,mlsSeason,rehearsal,loadRoster}){
+ const input=await monitorInputs(now,mlsSeason,rehearsal),rosters=new Map(),clubs=[...input.clubs.values()];
  if(previous&&(previous.profile!==input.version||previous.active!==false||previous.date>now))throw Error("Previous snapshot is not from this profile/date");
  for(let i=0;i<clubs.length;i+=6)await Promise.all(clubs.slice(i,i+6).map(async c=>{
   try{
-   const data=cache?JSON.parse(await readFile(join(cache,"roster-"+c.espnId+".json"),"utf8")):
+   const data=loadRoster?await loadRoster(c):cache?JSON.parse(await readFile(join(cache,"roster-"+c.espnId+".json"),"utf8")):
     await (async()=>{const r=await fetch(c.url,{signal:AbortSignal.timeout(30000)});if(!r.ok)throw Error("HTTP "+r.status);return r.json();})();
    rosters.set(c.club,parseRoster(data,c));
   }catch(e){console.error("Roster unavailable:",c.club,e.message);}

@@ -23,7 +23,7 @@ function rehearsal(standard){
  }
  return m;
 }
-function checkout(manifest){
+function checkout(manifest,ledger=null){
  const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'sys-a5-'));
  process.on('exit',()=>fs.rmSync(tmp,{recursive:true,force:true}));
  for(const e of fs.readdirSync(root,{withFileTypes:true}))
@@ -31,9 +31,9 @@ function checkout(manifest){
  const swap=(s,a,b)=>{assert(s.includes(a),'Harness anchor missing: '+a);return s.replace(a,()=>b);};
  let world=read('league-world.js');for(const code of ['por.1','ned.1','usa.1'])world=swap(world,`"${code}","market",false`,`"${code}","market",true`);
  fs.writeFileSync(path.join(tmp,'league-world.js'),world);
- let cat=swap(read('p2-opening-catalogue.js'),'const p2CatalogueProfiles=Object.freeze','const syntheticRelease='+JSON.stringify(manifest)+';\nconst p2CatalogueProfiles=Object.freeze');
+ let cat=swap(read('p2-opening-catalogue.js'),'const p2CatalogueProfiles=Object.freeze','const syntheticRelease='+JSON.stringify(manifest)+';\nconst syntheticLedger='+JSON.stringify(ledger)+';\nconst p2CatalogueProfiles=Object.freeze');
  const candidate='makeP2CatalogueProfile({version:marketExpansionPolicy.candidateVersion,selectable:false}),';
- cat=swap(cat,candidate,candidate+'\n makeP2ExpansionProfile(syntheticRelease),');
+ cat=swap(cat,candidate,candidate+'\n makeP2ExpansionProfile(syntheticRelease,syntheticLedger),');
  cat=swap(cat,'const p2DefaultOpeningVersion=p2PositionReviewVersion','const p2DefaultOpeningVersion=syntheticRelease.version');
  fs.writeFileSync(path.join(tmp,'p2-opening-catalogue.js'),cat);
  return tmp;

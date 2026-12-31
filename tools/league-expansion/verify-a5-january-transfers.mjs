@@ -3,6 +3,9 @@ import assert from "node:assert/strict";
 import {mkdtemp,writeFile,rm,readFile} from "node:fs/promises";
 import {tmpdir} from "node:os";
 import {join} from "node:path";
+import {execFileSync} from "node:child_process";
+import {gzipSync} from "node:zlib";
+import {loadLiveSquadInputs} from "../../live-squad-rosters.mjs";
 import {monitorInputs,detectRegistrationChanges,collectMonitor} from "./monitor-january-rosters.mjs";
 import {verifyExpansionEvidence,expansionQuery} from "./january-transfer-evidence.mjs";
 import {createCachedTransferSession,createTransferRequestSession} from "../../transfer-request-budget.mjs";
@@ -18,8 +21,8 @@ function fixture(){
   const a={id:p.espnId??String(++generated),fullName:p.name,dateOfBirth:p.birth+"T00:00Z"};rosters.get(p.club).push(a);byKey.set(p.key,a);
  }
  const baseline=detectRegistrationChanges(input,rosters,{now});
- const person=(from,{tm=false,linked=false,loan=false}={})=>[...people.values()].find(p=>p.club===from&&byKey.has(p.key)&&!moved.has(p.key)&&
-  Boolean(p.loanRestricted)===loan&&!p.formerListing&&(loan||!p.rightsClub||p.rightsClub===from)&&(!tm||p.tm!=null)&&(!linked||p.espnId)&&
+ const person=(from,{tm=false,linked=false,loan=false,keys=null}={})=>[...people.values()].find(p=>p.club===from&&byKey.has(p.key)&&!moved.has(p.key)&&
+  Boolean(p.loanRestricted)===loan&&(!keys||keys.has(p.key))&&!p.formerListing&&(loan||!p.rightsClub||p.rightsClub===from)&&(!tm||p.tm!=null)&&(!linked||p.espnId)&&
   !baseline.review.some(r=>r.key===p.key)&&
   ![...people.values()].some(o=>o.club===p.club&&o.key!==p.key&&sameName(p.name,[o.name,...o.aliases])));
  const transfer=(from,to,{type="Transfer",date="2027-01-08",sourceAt=null,keep=false,pick={},sourceId=null}={})=>{
@@ -153,6 +156,44 @@ for(const mode of ["missing-origin","bad-dob","bad-id","bad-date","early"]){
  if(mode==="bad-id")x.record.player.id=null;
  const r=await f.run({primary:["Arsenal"],previous:f.baseline});assert(!eligible(r,x));if(mode!=="bad-dob")assert(held(r,x));else assert(r.unknown.some(a=>a.espnId===String(x.a.id)));
  if(mode==="missing-origin")assert.equal(r.checkedRosters,207);
+}
+// Actual shared runner: primary archive confirms a shared expansion-to-primary
+// move in memory; the expansion stage sees its new registration rather than
+// adding the same fee again. Two other European moves use the cached broker.
+{
+ const api=await loadLiveSquadInputs(),f=fixture();
+ const legacy=new Set(Object.values(api.p2ExternalData.clubs).flat().filter(r=>r.tm!=null&&Number.isInteger(r.overall)).map(r=>r.key));
+ const from=[...clubs.values()].find(c=>c.expansion&&c.code!=="usa.1"&&f.person(c.club,{tm:true,keys:legacy}))?.club;
+ assert(from,"Need a shared legacy identity for rehearsal");
+ const shared=f.transfer(from,"Manchester United",{pick:{tm:true,keys:legacy},sourceAt:"Manchester United"});
+ const a=f.transfer("Arsenal","Benfica",{sourceAt:"Benfica"}),b=f.transfer("FC Porto","PSV Eindhoven",{sourceAt:"PSV Eindhoven"});
+ const tmp=await mkdtemp(join(tmpdir(),"sys-expansion-runner-"));
+ try{
+  await Promise.all([...clubs.values()].map(c=>writeFile(join(tmp,"roster-"+c.espnId+".json"),JSON.stringify({team:{id:c.espnId},athletes:f.rosters.get(c.club)}))));
+  for(const c of clubs.values())await writeFile(join(tmp,"api-"+c.providerId+".json"),JSON.stringify({response:f.responses.get(c.providerId)??[]}));
+  const archive="player_id,transfer_date,from_club_name,to_club_name,transfer_fee,player_name\n"+"1,2020-01-01,A,B,0,Old\n".repeat(10001)+
+   [shared.p.tm,"2027-01-08",shared.from,shared.to,1000000,shared.p.name].join(",")+"\n";
+  await writeFile(join(tmp,"transfers.csv.gz"),gzipSync(archive));
+  await writeFile(join(tmp,"pl-transfers.csv"),"tm_id,from_club,to_club,fee_type,fee_eur,transfer_id\n"+"1,A,B,loan,,1\n".repeat(101)+
+   [shared.p.tm,shared.from,shared.to,"permanent",1000000,2].join(",")+"\n");
+  const cwd=new URL("../..",import.meta.url);
+  const reviewFile=new URL("../../live-squad-review.json",import.meta.url);
+  const readReview=()=>readFile(reviewFile,"utf8").catch(e=>{if(e.code==="ENOENT")return null;throw e;});
+  const priorReview=await readReview();
+  const run=()=>execFileSync(process.execPath,["refresh-live-squads.mjs",tmp,"--expansion-rehearsal"],{cwd,encoding:"utf8",env:{...process.env,LIVE_SQUAD_DATE:now,API_FOOTBALL_KEY:""},stdio:["ignore","pipe","pipe"]});
+  const output=run();
+  assert(!output.includes("LIVE_SQUAD_REVIEW"));
+  const result=JSON.parse(await readFile(join(tmp,"expansion-evidence-report.json"),"utf8"));
+  const saved=await readFile(join(tmp,"expansion-ledger.json"),"utf8"),events=JSON.parse(saved).events;
+  assert.equal(result.checkedRosters,208);
+  assert.equal(events.length,2,JSON.stringify(result.ledgerHolds));
+  assert(events.some(e=>e.key===a.p.key)&&events.some(e=>e.key===b.p.key));
+  assert(!result.eligibleEvidence.some(e=>e.key===shared.p.key));
+  assert(!result.review.some(e=>e.key===shared.p.key));
+  run();assert.equal(await readFile(join(tmp,"expansion-ledger.json"),"utf8"),saved);
+  assert.equal(await readReview(),priorReview);
+  console.log("PASS shared runner: 208 cached rosters, in-memory primary reconciliation, two staged events, repeat stable, no published files or watcher lines");
+ }finally{await rm(tmp,{recursive:true,force:true});}
 }
 assert.equal(await readFile(new URL("../../live-squad-data.js",import.meta.url),"utf8"),ledgerBefore);
 console.log("PASS A5.7b: 208-club cached rehearsal; primary receipt reuse, two-query priority, cross-scope/intra-cohort evidence, independent source/date/fee checks, MLS/loan/unknown/partial holds; no ledger changes or real source requests.");
