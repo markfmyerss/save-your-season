@@ -1,6 +1,6 @@
 # Save Your Season — league expansion handoff
 
-## Transfer search estimate labels — 2026-12-31 (unpublished)
+## Transfer search estimate labels — 2026-12-31 (published and live verified)
 
 Owner requested uncluttered transfer search results while retaining estimate disclosure
 in player details. Compact player cards (search and shortlist) show the unchanged
@@ -10,8 +10,10 @@ the same compact flag. Both career script cache keys bumped; no valuations or
 gameplay altered. Targeted runtime tests cover GBP/USD, non-modelled amounts and
 async refresh; branch browser acceptance covers the actual search-to-profile flow.
 CI run 53027734520 passed the full legacy-save, Pages build and Chromium checks,
-including GBP/USD search-to-profile estimate visibility. Await explicit approval
-to publish to main.
+including GBP/USD search-to-profile estimate visibility. Owner approved publication.
+Main commit 47213aa8b8d10e8e69e2abd182538de17a9db7a9; Pages run 53031393718
+passed. Live Chromium verified new script versions and Aaron Long's card showed
+$654K while his profile displayed $654K (estimate). No further release required.
 
 ## Expansion player-card branding — 2026-12-31 (published and live verified)
 
