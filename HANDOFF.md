@@ -32,9 +32,12 @@ Base: public main `053a519be60e89b77a1d9a4bcc71a01b00ee7e67` (December 30, 2026)
 
 **Next steps, in order:**
 
-0k. **Phone Compare-button fix prepared:** branch `fix/phone-compare-button` (from main), pushed, NOT
-   merged; owner must approve. Note: main's `verify-phase3-acceptance.cjs` already fails without it
-   (passes on this branch). Next here: re-check the 38 rights/registration holds.
+0k. **Phone Compare-button fix is LIVE** (main `2f6e027`, owner approved 2026-12-31). Checked on
+   saveyourseason.com: new Arsenal career and a long-named profile at 500px, buttons on their own
+   line. Phone widths were checked before merge, not on the live site. This branch does not yet have
+   main's two-file change (`touchline.css`, `career.html`); merge main in before any release.
+   Note: main's `verify-phase3-acceptance.cjs` fails with or without it. Next here: re-check the 38
+   rights/registration holds.
 
 0j. **Lapkes and Walters added to the inactive draft (2026-12-31, owner approved).**
    - DONE: Stanislav Lapkes (Columbus, 63/71, EUR 250k) and Paul Walters (Cincinnati, 67/73, EUR 500k)
