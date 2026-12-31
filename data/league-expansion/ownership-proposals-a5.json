@@ -1,0 +1,190 @@
+{
+ "schema": 1,
+ "phase": "A5.9",
+ "status": "PROPOSED-NOT-APPLIED",
+ "active": false,
+ "reviewedOn": "2026-12-31",
+ "note": "For owner approval. Current values are copied from the inactive A5 draft. Unpublished terms stay unknown.",
+ "permanent": [
+  {
+   "personKey": "exp:tm:1305096",
+   "name": "Zach Zengue",
+   "club": "St. Louis CITY SC",
+   "currentOwner": "Columbus Crew",
+   "proposedOwner": "St. Louis CITY SC",
+   "loanEnds": true,
+   "contractTerm": null,
+   "sources": [
+    "https://www.stlcitysc.com/news/st-louis-city-sc-permanently-acquires-midfielder-zach-zengue-from-columbus-crew"
+   ],
+   "note": "Trade option exercised after the loan ended. Columbus keeps a share of any future fee. Birth date in the club notice matches."
+  },
+  {
+   "personKey": "exp:espn:318520",
+   "name": "Cody Baker",
+   "club": "New England Revolution",
+   "currentOwner": "Seattle Sounders",
+   "proposedOwner": "New England Revolution",
+   "loanEnds": true,
+   "contractTerm": null,
+   "sources": [
+    "https://www.revolutionsoccer.net/news/revolution-announce-year-end-roster-decisions-dec-21-2026",
+    "https://www.oursportscentral.com/services/releases/new-england-revolution-acquire-defender-cody-baker/n-6388366"
+   ],
+   "note": "Loan ran to 31 December 2026; trade option exercised 21 December."
+  },
+  {
+   "personKey": "exp:tm:936581",
+   "name": "Cherrion Valerius",
+   "club": "Minnesota United FC",
+   "currentOwner": "NAC Breda",
+   "proposedOwner": "Minnesota United FC",
+   "loanEnds": true,
+   "contractTerm": "through 2029/30 season; option 2030/31",
+   "sources": [
+    "https://www.mnufc.com/news/minnesota-united-exercises-permanent-transfer-on-defender-cherrion-valerius"
+   ],
+   "note": "Permanent transfer option exercised."
+  },
+  {
+   "personKey": "exp:espn:318536",
+   "name": "Aziel Jackson",
+   "club": "Minnesota United FC",
+   "currentOwner": "Jagiellonia Białystok",
+   "proposedOwner": "Minnesota United FC",
+   "loanEnds": true,
+   "contractTerm": null,
+   "sources": [
+    "https://www.mlssoccer.com/news/minnesota-united-roster-update-michael-boxall-wil-trapp-in-talks-to-return",
+    "https://socceramerica.com/mls-2027-roster-moves"
+   ],
+   "note": "Purchase option exercised. AZ Jackson and Aziel Jackson: same club, same owner (Jagiellonia), and the second source uses the full name."
+  }
+ ],
+ "trades": [
+  {
+   "personKey": "exp:tm:634692",
+   "name": "Yannick Bright",
+   "currentClub": "Inter Miami CF",
+   "proposedClub": "Atlanta United FC",
+   "contractTerm": "through 2028; option 2029",
+   "sources": [
+    "https://bracket.mlssoccer.com/news/atlanta-united-acquire-yannick-bright-from-inter-miami"
+   ],
+   "note": "Announced 30 December 2026. Inter Miami keeps a share of any future fee."
+  },
+  {
+   "personKey": "exp:tm:364299",
+   "name": "Obinna Nwobodo",
+   "currentClub": "FC Cincinnati",
+   "proposedClub": "Austin FC",
+   "contractTerm": "through 2027; option 2028",
+   "sources": [
+    "https://www.austinfc.com/news/austin-fc-trades-for-midfielder-obinna-nwobodo"
+   ],
+   "note": "Trade announced by the buying club; exact date not shown on the page."
+  }
+ ],
+ "loanTerms": [
+  {
+   "personKey": "exp:tm:567249",
+   "name": "Giuliano Galoppo",
+   "currentEnd": "2027-06-30",
+   "proposedEnd": "2027-06-30",
+   "currentEstimated": true,
+   "proposedEstimated": false,
+   "published": "exact date",
+   "source": "https://atlsoccer.deltatre.net/news/midfielder-giuliano-galoppo-loan-signing-river-plate-argentina-september-2026"
+  },
+  {
+   "personKey": "exp:tm:662739",
+   "name": "Gonzalo Tapia",
+   "currentEnd": "2027-06-30",
+   "proposedEnd": "2027-06-30",
+   "currentEstimated": true,
+   "proposedEstimated": true,
+   "published": "2027 Sprint Season; owner says June 2027",
+   "source": "https://www.columbuscrew.com/news/columbus-crew-acquire-forward-gonzalo-tapia-on-loan-from-sao-paulo"
+  },
+  {
+   "personKey": "exp:tm:830108",
+   "name": "Julian Malatini",
+   "currentEnd": "2027-06-30",
+   "proposedEnd": "2027-06-30",
+   "currentEstimated": true,
+   "proposedEstimated": true,
+   "published": "June 2027",
+   "source": "https://www.fccincinnati.com/news/fc-cincinnati-announce-roster-decisions-ahead-of-the-2027-mls-sprint-season"
+  },
+  {
+   "personKey": "exp:tm:467623",
+   "name": "Lyle Foster",
+   "currentEnd": "2027-06-30",
+   "proposedEnd": "2027-06-30",
+   "currentEstimated": true,
+   "proposedEstimated": true,
+   "published": "June 2027",
+   "source": "https://www.mlssoccer.com/news/houston-dynamo-acquire-lyle-foster-from-burnley"
+  },
+  {
+   "personKey": "exp:espn:402696",
+   "name": "Fricio Caicedo",
+   "currentEnd": "2027-06-30",
+   "proposedEnd": "2027-06-30",
+   "currentEstimated": true,
+   "proposedEstimated": true,
+   "published": "2027 Sprint Season",
+   "source": "https://www.mlssoccer.com/news/inter-miami-sign-ecuadorian-defender-fricio-caicedo"
+  },
+  {
+   "personKey": "exp:espn:400909",
+   "name": "Thayllon",
+   "currentEnd": "2027-06-30",
+   "proposedEnd": "2027-06-30",
+   "currentEstimated": true,
+   "proposedEstimated": true,
+   "published": "June 2027",
+   "source": "https://www.lafc.com/news/lafc-acquires-brazilian-forward-thayllon-roberth-on-loan"
+  },
+  {
+   "personKey": "exp:tm:526466",
+   "name": "Elias Saad",
+   "currentEnd": "2027-06-30",
+   "proposedEnd": "2027-06-30",
+   "currentEstimated": true,
+   "proposedEstimated": true,
+   "published": "2027 Sprint Season",
+   "source": "https://www.nashvillesc.com/news/nashville-sc-acquires-german-bundesliga-attacker-elias-saad"
+  },
+  {
+   "personKey": "exp:tm:1110258",
+   "name": "Vinícius Nogueira",
+   "currentEnd": "2027-06-30",
+   "proposedEnd": "2027-06-30",
+   "currentEstimated": true,
+   "proposedEstimated": true,
+   "published": "2027 Sprint Season",
+   "source": "https://www.orlandocitysc.com/news/orlando-city-acquires-brazilian-defender-vinicius-nogueira"
+  },
+  {
+   "personKey": "exp:tm:820241",
+   "name": "Damion Downs",
+   "currentEnd": "2027-06-30",
+   "proposedEnd": "2027-06-30",
+   "currentEstimated": true,
+   "proposedEstimated": true,
+   "published": "2027 Sprint Season",
+   "source": "https://www.stlcitysc.com/news/st-louis-city-sc-acquires-us-international-forward-damion-downs-on-loan-from-english-championship-side-southampton-fc"
+  },
+  {
+   "personKey": "exp:tm:1299718",
+   "name": "Seymour Reid",
+   "currentEnd": "2027-06-30",
+   "proposedEnd": "2027-05-31",
+   "currentEstimated": true,
+   "proposedEstimated": true,
+   "published": "May 2027 (owner); 2027 Sprint Season (borrower)",
+   "source": "https://www.newyorkcityfc.com/news/new-york-city-fc-loans-forward-seymour-reid-to-sporting-kansas-city"
+  }
+ ]
+}
