@@ -1,6 +1,19 @@
 # Save Your Season — league expansion handoff
 
-## START HERE — January sync guard published (Claude, 2026-12-31)
+## START HERE — January routes with the new leagues: ready, awaiting owner approval (Claude, 2026-12-31)
+
+**On `codex/league-expansion` only, NOT on main.** Lets new careers load confirmed January loans, recalls and MLS moves that the published guard (next section) currently holds.
+
+- **Now supported:** loans in either direction between playable and Portuguese, Dutch or MLS clubs; permanent moves to and from MLS; recalls of the 83 opening loans to the recorded owner (then a later move); releases. Borrowed players cannot be sold by a recruitment club, go home once through the existing opening-loan return, then trade normally. An undated loan end uses the existing estimated 30 June 2027.
+- **Still refused, so the guard holds them:** recall of an opening loan to anyone but its owner, sale of a borrowed player, contract changes at a new-league club, and loans ending after 14 August 2027 (no return clock).
+- **Changed:** `live-squad-model.js` (`primaryRouteHeld`), `p2-opening-catalogue.js` (effective record after a move, loan commitments, loan return), `market-expansion-policy.js` (effective row after a confirmed move), `career.html` (three cache keys). The expansion-scoped ledger and its strict rules are unchanged and still empty.
+- **Checks passed:** new `verify-january-routes.cjs` (nine routes in one list: one registration, same rating, sale block, save, reload after the public list changes, return, resale; four refusals), also with `--season` through a real rollover; removing any of five code changes makes it fail. Release, live sync, January, loans, admission and publication verifiers passed. Saves made on live main reopen to identical state for Arsenal, Real Madrid and AC Milan. Headless Chrome: full release acceptance, and the Ajax loan that failed before now opens.
+- **Limits:** the automatic sync still cannot confirm a move TO a new-league club (no destination roster check), or any MLS player's arrival (not in its player list); those stay in review for the owner. Not tested in Safari or Firefox.
+- **Workflows:** the live sync and the branch acceptance workflow now also run `verify-january-routes.cjs`.
+
+**Exact next step:** on owner approval publish these files to main: `career.html`, `live-squad-model.js`, `market-expansion-policy.js`, `p2-opening-catalogue.js`, `verify-live-release-replay.mjs`, `tools/league-expansion/{verify-january-routes.cjs,verify-release.cjs,verify-a5-january-ledger.mjs}`, both workflow files. Main's `verify-live-release-replay.mjs` expects the old refusals, so it must go together with the game files. Then read the first January sync run.
+
+## January sync guard published (Claude, 2026-12-31)
 
 **PUBLISHED** with explicit owner approval: main `95fc2c2`, exactly the five files below, Pages run 53040391914 succeeded. A manual pre-window sync run (53040618652) on the new code passed and published nothing. The first scheduled run that can act on January moves is 00:11 UTC on 1 January 2027 (GitHub may start it late).
 
