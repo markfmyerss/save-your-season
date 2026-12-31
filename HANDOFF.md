@@ -75,7 +75,8 @@ Base: public main `053a519be60e89b77a1d9a4bcc71a01b00ee7e67` (December 30, 2026)
      `verify-a5-mls-additions.cjs`, `verify-a5-admission.cjs`, `build-a5-candidate.sh`, MLS
      ratings/finance/candidate files.
    - Checks: full draft rebuild; all A3/A4/A5 verifiers, league-expansion A1 and live-squads pass.
-   - Known issue: Owen Presthus is filed under Nashville but is on Columbus's 2027 list.
+   - Resolved: Owen Presthus is correctly filed. He is on loan at Nashville from Columbus through
+     the 2027 Sprint season, so he stays held with the other borrowed players. No data change.
 
 0k. **Phone Compare-button fix is LIVE** (main `2f6e027`, owner approved 2026-12-31). Checked on
    saveyourseason.com: new Arsenal career and a long-named profile at 500px, buttons on their own
