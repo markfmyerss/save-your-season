@@ -24,7 +24,7 @@ Base: public main `053a519be60e89b77a1d9a4bcc71a01b00ee7e67` (December 30, 2026)
 
 ## A5 part 6 — January sync with a second source (Claude, 2026-12-30)
 
-**Update 2026-12-30: published to main as `9c6bbd5` with the owner's approval, but with API-Football switched OFF.** Main has the reserve-team fix and the dormant source code (142 clubs only, no expansion files). A manual run on main passed and Pages deployed. The source is off because API-Football's terms grant no licence to publish its data and leave permission to the user; the owner must decide. To enable on main: pass `secrets.API_FOOTBALL_KEY` as env `API_FOOTBALL_KEY` to the refresh step. This branch's workflow already passes it, but scheduled runs use main. **Do not carry that line to main in a merge without the owner's decision.**
+**Update 2026-12-30: live on main.** `9c6bbd5` added the reserve-team fix and source code (142 clubs only, no expansion files); `e55e5df` switched API-Football ON after the owner reviewed the terms issue (they grant no publication licence) and accepted it for a free, little-used site. If API-Football objects, remove the two env lines from `refresh-live-squads.yml` and find another source. Revisit before adding ads, charging or significant growth. First real use is 1 January 2027; watch those runs.
 
 - `transfer-source.mjs` (pure matching rules), `api-football-clubs.json` (208 provider club IDs; San Diego FC was found by name only and needs confirming before use), and a new block in `refresh-live-squads.mjs`. The key comes from the `API_FOOTBALL_KEY` repo secret; without it that block is skipped.
 - **Rule:** a deal is confirmed only with a matching source move (name, both clubs, date, one clear type), the player on the new ESPN roster by exact name and birth date, and gone from the old one. The Premier League feed must not disagree on type. Loan returns, conflicts and unclear names stay held. Unknown fees stay null.
@@ -34,7 +34,7 @@ Base: public main `053a519be60e89b77a1d9a4bcc71a01b00ee7e67` (December 30, 2026)
 - **Checks:** `verify-transfer-source.mjs` (invented January, real sync script), `verify-live-squads.cjs`, `verify-live-sync.mjs`, and a read-only GitHub dry run dated 1 January (142 rosters, 10 requests, 2 held, 0 confirmed). Edit `tools/league-expansion/january-dry-run.txt` to run it again.
 - **Limits:** every refresh date seen in the source was a Monday, so confirmations may lag by up to a week. Moves from tracked clubs to untracked clubs are not detected by this block. No real January deal has been through it yet.
 
-**Exact next step:** (1) owner decision on API-Football's terms, then enable it on main or keep reviewing by hand; (2) Phase A: event routing for the new cohorts, whose profile still has `liveSquads:false`; (3) the open items in part 4.
+**Exact next step:** (1) watch the first January sync runs on main; (2) Phase A: event routing for the new cohorts, whose profile still has `liveSquads:false`; (3) the open items in part 4.
 
 ## A5 part 5 — January transfer source test (Claude, 2026-12-30)
 
