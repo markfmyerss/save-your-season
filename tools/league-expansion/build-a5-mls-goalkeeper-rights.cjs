@@ -1,0 +1,25 @@
+#!/usr/bin/env node
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),crypto=require('node:crypto');
+const D=path.resolve(__dirname,'../../data/league-expansion'),d=f=>path.join(D,f),read=f=>JSON.parse(fs.readFileSync(f)),sha=f=>crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex');
+const files=[d('mls-depth-approved-a5.json'),d('mls-depth-position-approved-a5.json'),d('mls-depth-followup-approved-a5.json'),d('mls-a2c.json'),d('identity-reconciliation-a2d.json'),d('mls-depth-review-a5.json'),path.join(__dirname,'a5-mls-goalkeeper-rights-evidence.json'),path.resolve(D,'../market-candidates/expansion-a5-candidate.json')];
+const [initial,position,follow,cohort,reconciliation,prior,evidence,base]=files.map(read);
+const approved=[...initial.rows,...position.rows,...follow.rows];assert.equal(approved.length,126);assert.equal(new Set(approved.map(r=>r.personKey)).size,126);assert.equal(base.releaseApproved,false);
+const keepers=approved.filter(r=>r.position==='GK');assert.equal(keepers.length,23);assert.equal(evidence.rows.length,23);
+const byName=new Map(keepers.map(r=>[r.name,r])),observations=new Map(cohort.players.map(r=>[r.candidateId,r])),people=new Map(reconciliation.people.map(r=>[r.personKey,r])),seen=new Set();
+const rows=evidence.rows.map(e=>{
+ const a=byName.get(e.name);assert(a&&!seen.has(a.personKey));seen.add(a.personKey);const p=observations.get(a.candidateId),identity=people.get(a.personKey);
+ assert.equal(a.name,p.name);assert.equal(a.birthDate,p.birthDate);assert.equal(a.club,p.club);assert.equal(identity.registeredClub,a.club);assert.equal(identity.identityState,'exact-source-identity');assert(!identity.loan&&!p.official.onLoan&&!p.official.playerStatuses.includes('Loaned Out'));assert(!identity.existingKeys.length&&!identity.possibleNameOnlyKeys.length);assert.equal(a.currentRegistrationVerified,false);
+ assert(e.rosterSource.startsWith('https://')&&e.contractSource.startsWith('https://')&&e.note.length>12);
+ return {personKey:a.personKey,candidateId:a.candidateId,name:a.name,club:a.club,birthDate:a.birthDate,position:'GK',overall:a.overall,potential:a.proposedPotential,valueEur:a.proposedValue.eur,identitySource:a.identitySource,observedOfficialRosterCategory:p.official.rosterCategory||null,observedEspnId:p.espn?.espnId??null,contractClubPubliclyCorroborated:a.club,publicEvidence:e,publicContractStatus:'club-confirmed-first-team-contract-or-retention-for-2027',status:p.official.rosterCategory?'contract-corroborated-historical-slot-sprint-registration-held':'contract-corroborated-slot-and-sprint-registration-held',currentRegistrationVerified:false,rightsClub:null,contractExpiry:null,recruit:false,releaseApproved:false};
+});
+const originalHolds=prior.rows.filter(r=>r.rightsReview);assert.equal(originalHolds.length,2);
+const extra=evidence.extra.map(e=>{
+ assert(e.sources.every(s=>s.startsWith('https://')));let old=originalHolds.find(r=>r.name===e.name);
+ if(e.status==='loan-return-corroborated-rating-approval-pending'){assert(old);return {...e,personKey:old.personKey,candidateId:old.candidateId,club:old.club,proposedRatings:{overall:old.overall,potential:old.proposedPotential,valueEur:old.proposedValue.eur},approved:false,currentRegistrationVerified:false,recruit:false,releaseApproved:false,contractExpiry:null};}
+ if(e.status==='alias-reconciliation-proposed-rating-pending'){const a=observations.get(e.canonicalCandidateId),b=observations.get(e.aliasCandidateId);assert(a.official&&!b.official&&b.espn);assert.equal(a.birthDate,b.birthDate);assert.equal(a.birthDate,e.birthDate);assert.equal(a.club,b.club);assert.equal(a.position,b.position);return {...e,club:a.club,personKeys:reconciliation.people.filter(p=>p.candidateIds.some(id=>[e.canonicalCandidateId,e.aliasCandidateId].includes(id))).map(p=>p.personKey),approved:false,currentRegistrationVerified:false,recruit:false,releaseApproved:false,contractExpiry:null};}
+ assert.equal(e.status,'future-effective-identity-intake-held');assert(e.effectiveDate>evidence.reviewedOn);assert(!cohort.players.some(p=>p.name===e.name));return {...e,approved:false,currentRegistrationVerified:false,recruit:false,releaseApproved:false,contractExpiry:null};
+});
+const summary={approvedAdditions:126,approvedKeepersReviewed:rows.length,publicContractCorroborated:rows.length,historicalClassifiedSlots:rows.filter(r=>r.observedOfficialRosterCategory).length,unclassifiedHistoricalSlots:rows.filter(r=>!r.observedOfficialRosterCategory).length,actualSprintRegistrationVerified:0,otherApprovedAdditionsPending:103,additionalSpecialCases:extra.length,loanReturnsCorroboratedAwaitingRatingApproval:2,aliasProposal:1,futureEffective:1,newlyAdmitted:0};
+const out={schema:1,active:false,releaseApproved:false,asOf:evidence.reviewedOn,status:'GOALKEEPER-CONTRACT-RESEARCH-NOT-ADMITTED',scope:evidence.scope,inputs:Object.fromEntries(files.map(f=>[path.basename(f),sha(f)])),summary,rows,extra};
+fs.writeFileSync(process.argv[2]??d('mls-depth-goalkeeper-rights-a5.json'),JSON.stringify(out,null,2)+'\n');console.log(summary);
