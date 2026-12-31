@@ -63,6 +63,35 @@ const {makeContext}=require(path.join(root,'verify-career-runtime.cjs'));
  assert.equal(oldRestored.run('careerMarketLeagueCatalog.clubs().length'),0);
  assert.equal(oldRestored.run('liveSquadEvents.length'),oldSaved.opening.liveSquadEvents.length);
  assert.equal(oldRestored.run('marketPlayers.length'),oldProfile.run('marketPlayers.length'));
+ // Optional full public-main save isolation. These are real v7 save
+ // payloads from each of the seven published league paths, opened in the
+ // synthetic release checkout with a later January event prefix.
+ if(process.argv.includes('--baseline')){
+  const baseDir=path.resolve(process.argv[process.argv.indexOf('--baseline')+1]);
+  const td=checkout(manifest,extended);
+  const clubs=['Arsenal','FC Barcelona','FC Bayern Munich','Juventus FC','Paris Saint-Germain'];
+  const b=makeContext(clubs[0],true,null,baseDir,'2026-12-30T18:00:00Z');
+  clubs.push(...JSON.parse(JSON.stringify(b.run("['championship','segunda-division'].map(id=>careerLeagueCatalog.clubsFor(id)[0])"))));
+  const init='initializeManagedSquad();initializeBudgets();queueMatchday(iso(simulationDate));commitCareerRecord=async(id,revision,raw)=>{globalThis.savedRaw=raw;return {revision:"test",raw}}';
+  const restore='restoreSeasonTransfers(restoredSeason);normalizeWorldRosterOwnership();reconcileSavedLineupForRosterChange();initializeBudgets()';
+  const state=`JSON.stringify({
+   roster:managedPlayers().map(p=>[p.id,p.name,p.valueEur]),lineup:savedTeamSheet,
+   market:marketPlayers.map(p=>[p.marketId,currentMarketClub(p)]),budget:currentClubBudgets().get(managedClub),
+   date:iso(simulationDate),events:liveSquadEvents,world:careerWorld.current.map(r=>r.ledger)
+  })`;
+  for(const club of clubs){
+   const creator=club===clubs[0]?b:makeContext(club,true,null,baseDir,'2026-12-30T18:00:00Z');
+   creator.run(init);assert(await creator.run('storeSeason()'));
+   const save=JSON.parse(JSON.stringify(creator.run('parseSeasonSave(savedRaw)')));
+   const baseline=makeContext(club,true,save,baseDir,'2027-01-25T18:00:00Z');
+   const restored=makeContext(club,true,save,td,'2027-01-25T18:00:00Z');
+   baseline.run(restore);restored.run(restore);
+   assert.equal(restored.run('p2OpeningVersion'),save.opening.p2OpeningCatalogue);
+   assert.equal(restored.run('careerMarketLeagueCatalog.clubs().length'),0);
+   assert.equal(restored.run(state),baseline.run(state),'Later expansion ledger changed prior career: '+club);
+   console.log('PASS published v7 save isolated from synthetic later expansion ledger:',club);
+  }
+ }
  assert.throws(()=>boot({...ledger,active:false}),/not approved/);
  assert.throws(()=>boot({...ledger,profile:'other'}),/not approved/);
  console.log('PASS expansion career: approved-version gate, coherent date, three routes, OVR/POT/value/wage/contract evidence, no duplicate roster or market entries, fee balances, save round trip and old prefix on extended ledger');

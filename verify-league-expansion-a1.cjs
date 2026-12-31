@@ -80,6 +80,9 @@ assert.throws(()=>background("careerWorldMetadata('eredivisie',{year:2026})"),/U
 
 
 const baselineDir=process.argv.includes("--baseline")?path.resolve(process.argv[process.argv.indexOf("--baseline")+1]):null;
+// Optional TEMPORARY checkout with matching public snapshot files. Never
+// overwrite the working branch just to make a comparison pass.
+const candidateDir=process.argv.includes("--candidate")?path.resolve(process.argv[process.argv.indexOf("--candidate")+1]):__dirname;
 const now="2026-12-30T18:00:00Z";
 const summaryExpr=`JSON.stringify({
  managed:managedClub,league:careerLeagueId,version:p2OpeningVersion,clubs:careerClubs,
@@ -93,11 +96,11 @@ const summaryExpr=`JSON.stringify({
 const hash=value=>crypto.createHash("sha256").update(value).digest("hex");
 const clubs=["Arsenal","FC Barcelona","FC Bayern Munich","Juventus FC","Paris Saint-Germain"];
 // Derive second-tier representatives from the committed, actual providers.
-const runtime=makeContext(clubs[0],true,null,__dirname,now);
+const runtime=makeContext(clubs[0],true,null,candidateDir,now);
 clubs.push(...plain(runtime.run("['championship','segunda-division'].map(id=>careerLeagueCatalog.clubsFor(id)[0])")));
 (async()=>{
  for(const club of clubs){
-  const current=club===clubs[0]?runtime:makeContext(club,true,null,__dirname,now),q=current.run;
+  const current=club===clubs[0]?runtime:makeContext(club,true,null,candidateDir,now),q=current.run;
   assert.equal(q("careerClubs.length"),142);
   assert.equal(q("worldActiveLeagues.length"),7);
   assert.equal(q("careerWorld.current.length"),6);
@@ -112,6 +115,34 @@ clubs.push(...plain(runtime.run("['championship','segunda-division'].map(id=>car
   if(baselineDir){
    const baseline=makeContext(club,true,null,baselineDir,now);
    assert.equal(hash(q(summaryExpr)),hash(baseline.run(summaryExpr)),"Published baseline changed for "+club);
+   // Same transfer availability and pricing inputs; exercise every original
+   // league rather than only the Premier League. Freeze save creation date.
+   const init='initializeManagedSquad();initializeBudgets();queueMatchday(iso(simulationDate));commitCareerRecord=async(id,revision,raw)=>{globalThis.savedRaw=raw;return {revision:"test",raw}}';
+   const restore='restoreSeasonTransfers(restoredSeason);normalizeWorldRosterOwnership();reconcileSavedLineupForRosterChange();initializeBudgets()';
+   const stateExpr=`JSON.stringify({
+     managed:managedClub,league:careerLeagueId,roster:managedPlayers().map(p=>[p.id,p.name,p.club,p.valueEur]),
+     market:marketPlayers.map(p=>[p.marketId,currentMarketClub(p),marketTransferAvailability(p)]),
+     budget:currentClubBudgets().get(managedClub),lineup:savedTeamSheet,
+     events:liveSquadEvents,opening:[seasonOpening.startDate,seasonOpening.table,seasonOpening.fixtures,seasonOpening.realResults],world:careerWorld.current.map(r=>r.ledger)
+   })`;
+   baseline.run(init);q(init);
+   const compareState=(a,b,label)=>{
+    const aa=JSON.parse(a),bb=JSON.parse(b);
+    for(const key of Object.keys(aa))assert.equal(hash(JSON.stringify(aa[key])),hash(JSON.stringify(bb[key])),label+" / "+key);
+   };
+   compareState(q(stateExpr),baseline.run(stateExpr),"New-career transfer state changed for "+club);
+   assert(await baseline.run("storeSeason()"));
+   const save=plain(baseline.run("parseSeasonSave(savedRaw)"));
+   assert.equal(save.version,7);
+   const previous=makeContext(club,true,save,baselineDir,now);
+   previous.run(restore);
+   for(const dir of new Set([candidateDir,__dirname])){
+    const loaded=makeContext(club,true,save,dir,now);
+    loaded.run(restore);
+    assert.equal(loaded.run("careerMarketLeagueCatalog.clubs().length"),0);
+    compareState(loaded.run(stateExpr),previous.run(stateExpr),"Existing v7 save/transfer state changed for "+club);
+   }
+   console.log("PASS public v7 save and transfer state:",club);
   }
   console.log("PASS unchanged career opening:",club);
  }
@@ -129,7 +160,7 @@ clubs.push(...plain(runtime.run("['championship','segunda-division'].map(id=>car
  const save=plain(runtime.run("parseSeasonSave(testRaw)"));
  assert.equal(save.version,7);
  assert.equal(save.opening.p2OpeningCatalogue,"p2e6-opening-v3-positional");
- const reopened=makeContext("Arsenal",true,save,__dirname,now);
+ const reopened=makeContext("Arsenal",true,save,candidateDir,now);
  reopened.run("restoreSeasonTransfers(restoredSeason);normalizeWorldRosterOwnership();reconcileSavedLineupForRosterChange();initializeBudgets()");
  assert.equal(reopened.run("careerMarketLeagueCatalog.clubs().length"),0);
  assert.equal(reopened.run("careerWorld.current.length"),6);
