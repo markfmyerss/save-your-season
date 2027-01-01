@@ -21,7 +21,7 @@ function check(t,label){
     return out;})()`));
   assert.deepEqual(r.stranded,[],label+': out of position everywhere');
   assert.deepEqual(r.lineups,[],label+': line-ups with more than one player out of position');
-  assert(r.sourced>1000,label+': sourced roles missing');
+  assert(r.sourced>1300,label+': sourced roles missing');
   console.log('PASS '+label+':',r.players,'outfield players,',r.sourced,'with a sourced role,',r.cover,'cover in their own line');
 }
 check(career('Arsenal'),'new career');
@@ -31,4 +31,8 @@ assert.deepEqual(plain(t.run(`(()=>{const p=marketCpuRoster("FC Porto").find(p=>
   return [primaryPosition(signed,managedClub),playerRoleFit(signed,managedClub,"CB"),playerRoleFit(signed,managedClub,"ST"),
     playerRoleFit({name:"No source",position:"MID",primaryPosition:"MID"},"FC Porto","CM"),playerRoleFit({name:"No source",position:"MID",primaryPosition:"MID"},"FC Porto","ST")];})()`)),["CB",0,2,1,2]);
 console.log('PASS signed and unsourced players');
+// The line-up pass never moves a player out of his released line, and a signed player keeps it.
+assert(t.run(`Object.entries(expansionLineupPositions).length>=100&&Object.entries(expansionLineupPositions).every(([key,role])=>{const row=activeMarketExpansion.records.get(key);return row&&slotPosition[role]===row.position&&!(row.tm&&Object.hasOwn(expansionPrimaryPositions,row.tm));})`));
+assert.equal(t.run(`(()=>{const key=Object.keys(expansionLineupPositions)[0],row=activeMarketExpansion.records.get(key),p=marketCpuRoster(row.club).find(p=>p.expansionKey===key);return primaryPosition({...p,id:"market-signing-y"},managedClub)===expansionLineupPositions[key];})()`),true);
+console.log('PASS line-up roles stay inside the released line');
 if(process.argv[2])check(career(null,fs.readFileSync(process.argv[2],'utf8')),'existing career');

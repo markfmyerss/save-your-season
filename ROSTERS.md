@@ -250,3 +250,8 @@ loan return; N’Guessan joins Liverpool after his Brest loan, with the reported
 September-agreed €5m fee recorded separately from January budget accounting.
 Hugo López remains at FC Andorra; the specific Celta Fortuna discrepancy is
 rejected. Existing careers use their saved event prefixes.
+
+## Detailed positions and cups for Liga Portugal, Eredivisie and MLS
+
+- `scouting/expansion-positions.js`: built by `tools/league-expansion/build-expansion-positions.cjs` from Transfermarkt Datasets `players.csv`. A role needs the released Transfermarkt ID, the same birth date and the same line in both sources. 1,216 of 1,448 outfield players have one. `build-lineup-positions.cjs` settles 123 more from a neighbouring Transfermarkt role or ESPN starting line-ups (`fetch-lineup-positions.mjs`); its line-up method matched known players, or their natural second role, 91% of the time. The other 109 count as cover in their own line. Evidence: `lineup-position-evidence.json`.
+- `pinned-cup-data.js`: Taça de Portugal and KNVB Cup, built by `node refresh-pinned-cups.mjs` from ESPN. The KNVB last-16 draw is a reviewed entry in that script until ESPN lists it, and must match ESPN's confirmed winners. The Portuguese quarter-final and semi-final draw is in `domestic-cups.js`. It runs with the hourly background league refresh.

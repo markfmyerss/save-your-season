@@ -313,6 +313,7 @@ const domesticPrimaryPositions = new Map(Object.entries(primaryPositions.premier
 function statedPrimaryPosition(player) {
   const stated = player.primaryPosition;
   if (stated !== "DEF" && stated !== "MID" && stated !== "FWD") return stated;
+  if (typeof expansionLineupPositions !== "undefined" && Object.hasOwn(expansionLineupPositions, player.expansionKey ?? "")) return expansionLineupPositions[player.expansionKey];
   const id = player.transfermarktId ?? (String(player.id ?? "").startsWith("tm-") ? String(player.id).slice(3) : null);
   return id != null && typeof expansionPrimaryPositions !== "undefined" ? expansionPrimaryPositions[id] : undefined;
 }
