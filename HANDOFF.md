@@ -1,6 +1,19 @@
 # Save Your Season — league expansion handoff
 
-## START HERE — Owner-approved consolidation roadmap (Codex, 2027-01-01)
+## START HERE — P1A dry run done; waiting for the owner (Claude, 2027-01-01)
+
+Main is unchanged at `d34cd6c`. Documentation only: nothing switched on, no runtime, ledger, workflow or schedule change. No known broken checks.
+
+- **Report, plan and owner decisions:** [P1A-SYNC-PLAN.md](tools/league-expansion/P1A-SYNC-PLAN.md).
+- **Warning:** do not add a Portuguese, Dutch or MLS player's move to `live-squad-reviewed.json` unless his key is in `p2-external-data.js` or `p2-opening-data.js`. Otherwise the whole sync fails, for every league. Not triggered today; the fix is proposed.
+- **Real scan:** 208 of 208 squads, 34 items, 31 of them MLS. No real Portuguese or Dutch move. Bamba and Kaba at Gil Vicente are namesakes; Saidi is a known loan.
+- **Checks:** all 11 January verifiers passed on the branch. `run-checks.sh` and browser tests were not run (no code changed).
+- **Seen for P1C:** still no scheduled run of `refresh-background-leagues.yml` at 18:02 UTC on 1 January (three manual runs passed).
+- **Files:** `tools/league-expansion/P1A-SYNC-PLAN.md`, `CONSOLIDATION_ROADMAP.md`, `HANDOFF.md`.
+
+**Exact next step:** get the owner's three answers in the plan, then build items 1 to 6 on this branch, starting with item 1 and its regression test. Activate nothing and publish nothing without separate approval. P1B comes after that.
+
+## Previous START HERE — Owner-approved consolidation roadmap (Codex, 2027-01-01)
 
 **Active plan:** [CONSOLIDATION_ROADMAP.md](CONSOLIDATION_ROADMAP.md). The owner approved this direction after the strictly read-only post-expansion audit. It takes precedence over older next-step instructions below and the B/C checklist ordering. Claude can implement/test each scoped item; Codex can independently review and audit when requested. All tasks are model-agnostic.
 

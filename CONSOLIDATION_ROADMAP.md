@@ -16,8 +16,10 @@ Read-only Codex audit, 1 January 2027. Main `d34cd6c1dcb83bedb2d128b03359b266042
 ## P1 — Live Start integrity (immediate priority)
 
 ### P1A — Portuguese and Dutch squad synchronization [HIGH]
-- [ ] Re-fetch current main/branch, inspect `refresh-live-squads.mjs`, `live-squad-rosters.mjs`, `live-squad-model.js`, the existing branch-only January tools and logs. Production audit coverage was 142/208 clubs; do not mistake a supported incoming route for automatic discovery.
-- [ ] Reuse existing canonical IDs, shared request budget, evidence gates and owner-review queue. Dry-run Portugal/Netherlands registration, dated/type evidence, origin departure, target arrival, loan/return and conflict scenarios. Keep MLS uncertain moves in independent review; no auto-admission or invented dates/fees.
+**Status, 1 January 2027:** investigation and dry run done; owner decisions pending. See [P1A-SYNC-PLAN.md](tools/league-expansion/P1A-SYNC-PLAN.md).
+
+- [x] Re-fetch current main/branch, inspect `refresh-live-squads.mjs`, `live-squad-rosters.mjs`, `live-squad-model.js`, the existing branch-only January tools and logs. Production audit coverage was 142/208 clubs; do not mistake a supported incoming route for automatic discovery.
+- [x] Reuse existing canonical IDs, shared request budget, evidence gates and owner-review queue. Dry-run Portugal/Netherlands registration, dated/type evidence, origin departure, target arrival, loan/return and conflict scenarios. Keep MLS uncertain moves in independent review; no auto-admission or invented dates/fees.
 - [ ] Show owner the observed real candidates, findings and proposed activation/schedule scope. Obtain approval before activating production automation or applying new ledger events. Verify all released profiles load the confirmed prefix and existing careers are immutable; confirm no duplicate events, quota regression or unnecessary notifications. Test genuine confirmed and held routes, repeat/outage behavior, and new start in original and added leagues.
 - [ ] Record exact changed files, tests, release scope and limitations. First actionable task is the read-only investigation/dry-run plan; no deployment.
 
