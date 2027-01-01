@@ -1,4 +1,4 @@
-name: Refresh live Liga Portugal and Eredivisie starts
+name: Refresh live background league starts
 on:
   schedule:
     - cron: '49 * * * *'
@@ -24,15 +24,20 @@ jobs:
       - run: node verify-live-sync.mjs
       - name: Refresh fixtures and final scores
         run: node refresh-background-leagues.mjs
+      # A fault in one source must not hold back the other; the last step reports it.
+      - name: Refresh the MLS Sprint Season
+        id: mls
+        continue-on-error: true
+        run: node refresh-mls.mjs
       - name: Publish and rebuild when league data changes
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add background-league-data.js
+          git add background-league-data.js mls-data.js
           if git diff --cached --quiet; then exit 0; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'Refresh Liga Portugal and Eredivisie starting snapshots'
+          git commit -m 'Refresh background league starting snapshots'
           git pull --rebase
           git push
           gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
@@ -40,7 +45,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if ! node verify-live-data.mjs background-league-data.js; then
+          if ! node verify-live-data.mjs background-league-data.js mls-data.js; then
             gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
-            node verify-live-data.mjs background-league-data.js
+            node verify-live-data.mjs background-league-data.js mls-data.js
           fi
+      - name: Report an MLS refresh fault
+        if: steps.mls.outcome == 'failure'
+        run: exit 1

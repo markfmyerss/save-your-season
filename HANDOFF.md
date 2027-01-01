@@ -1,6 +1,17 @@
 # Save Your Season — league expansion handoff
 
-## START HERE — MLS (B4) proposal awaiting the owner (Claude, 2027-01-01)
+## START HERE — MLS (B4) built on the branch, NOT published (Claude, 2027-01-01)
+
+Main is unchanged at `46db040`. No known broken checks.
+
+- **Built:** MLS as a background league for new careers only, save version 9. Report, limits, release notes and switch-off: [PHASE-B4-MLS.md](tools/league-expansion/PHASE-B4-MLS.md).
+- **Runtime files:** new `mls-competition.js`, `mls-data.js`; changed `league-world.js`, `world-season.js`, `career-clubs.js`, `calendar.js`, `world-browser.js`, `career-records.js`, `club-squads.js`, `career.html`, `index.html`. Also `refresh-mls.mjs` and both workflows.
+- **Tests:** new `verify-mls.cjs`, `verify-mls-browser.py` and shared `background-career-harness.cjs`. Nine-league careers are compared with `46db040`.
+- **Refresh:** check whether the hourly Portugal and Netherlands refresh has run on its own schedule.
+
+**Exact next step:** ask the owner to approve publishing MLS. Before that, merge main, run `node refresh-mls.mjs`, recheck MLS's undecided rules and rerun the checks. Real Sprint playoff results must be supported before 8 May 2027.
+
+## Previous START HERE — MLS (B4) proposal (Claude, 2027-01-01)
 
 Main is unchanged at `46db040`. No runtime file changed in this checkpoint and no known broken checks.
 

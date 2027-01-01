@@ -59,9 +59,13 @@ const worldScopedClubs=Object.freeze({
 });
 // The league list a career was created with. Only an exact known list is valid;
 // older world versions have no list and always mean the original seven.
+// World version 7 adds MLS. It is never part of this list: it has its own record,
+// because these leagues all share the double round-robin ledger and UEFA rules.
+const worldMlsLeagueList=Object.freeze([...worldExpandedLeagues,"mls"]);
 function worldPinnedLeagues(world){
-  if(world?.version!==6)return worldActiveLeagues;
-  if(worldExpandedLeagues.length===worldActiveLeagues.length||JSON.stringify(world.leagues)!==JSON.stringify(worldExpandedLeagues))throw Error("Unsupported career league list");
+  if(world?.version!==6&&world?.version!==7)return worldActiveLeagues;
+  const expected=world.version===7?worldMlsLeagueList:worldExpandedLeagues;
+  if(worldExpandedLeagues.length===worldActiveLeagues.length||JSON.stringify(world.leagues)!==JSON.stringify(expected))throw Error("Unsupported career league list");
   return worldExpandedLeagues;
 }
 const worldPlayableLeagues=Object.freeze(worldActiveLeagues.filter(id=>leagueCanManage(worldLeagueDefinitions[id])));

@@ -159,15 +159,22 @@ p3El("p4-award-season").addEventListener("change",renderSeasonAwards);
 function p4NewsFrame(year){
   const today=p3Today(),current=year===seasonYear,stories=[];
   const add=(date,kind,title,detail,href,real=false,dateLabel=null)=>{if(date&&date<=today)stories.push({date,kind,title,detail,href,real,dateLabel});};
-  for(const id of careerWorldLeagues){
+  for(const id of worldBrowseLeagues()){
     const rec=worldBrowseRecord(id,year);if(!rec?.table?.length)continue;
-    const league=worldLeagueDefinition(id).name,href=worldPath(id,year),played=rec.fixtures.filter(f=>f.score);
+    const league=worldBrowseName(id),href=worldPath(id,year),played=rec.fixtures.filter(f=>f.score);
     for(const f of played){
       const [h,a]=f.score;
       // High-scoring or emphatic results, not an unsupported claim about odds.
       if(Math.abs(h-a)<3&&h+a<6)continue;
       const winner=h>a?f.home:a>h?f.away:null;
       add(f.date,"Results",winner?winner+" win "+Math.max(h,a)+"–"+Math.min(h,a):"High-scoring draw",f.home+" "+h+"–"+a+" "+f.away+" · "+league,href,f.real);
+    }
+    if(rec.mls){
+      const leader=rec.table[0],regular=rec.mls.games,final=rec.fixtures.filter(f=>f.round==="MLS Cup"&&f.score)[0];
+      if(mlsRegularComplete(rec.mls))add(worldLedgerDate(Math.max(...regular.map(g=>g.day))),"Honours",leader.club+" win the Supporters’ Shield",leader.points+" points · best MLS regular-season record",href);
+      else if(current&&leader.played>0)add(today,"Standings",leader.club+" lead "+league,leader.points+" points from "+leader.played+" matches",href);
+      if(rec.bracket.champion&&final)add(final.date,"Honours",rec.bracket.champion+" win MLS Cup",final.home+" "+final.score.join("–")+" "+final.away+(final.note?" · "+final.note:""),href);
+      continue;
     }
     const complete=rec.table.every(r=>r.played===2*(rec.table.length-1)),leader=rec.table[0],runner=rec.table[1];
     if(complete&&(!current||atEnd)){

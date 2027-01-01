@@ -61,7 +61,7 @@ with sync_playwright() as pw:
  cards=' '.join(p.locator('.club-choice').all_text_contents())
  assert 'Ajax' not in cards and 'Benfica' not in cards
  url,new=start('site','Arsenal')
- save=json.loads(new['raw']);assert save['version']==8 and save['world']['version']==6 and len(save['world']['leagues'])==9
+ save=json.loads(new['raw']);assert save['version']==9 and save['world']['version']==7 and len(save['world']['leagues'])==10
  for league,leader in (('liga-portugal','FC Porto'),('eredivisie','PSV Eindhoven')):
   for width in (1280,390,320):
    p.set_viewport_size({'width':width,'height':844})
@@ -98,7 +98,7 @@ with sync_playwright() as pw:
  assert json.loads(saved()['raw'])['world']==json.loads(played['raw'])['world'],'world changed on reload'
  print('PASS played to',p.evaluate('iso(simulationDate)'),grew,'and reloaded',flush=True)
 
- # 4. Published main cannot open a version 8 career, and leaves it untouched.
+ # 4. Published main cannot open a version 9 career, and leaves it untouched.
  latest=saved();cid=p.evaluate('careerId');assert not errs,errs
  p.goto(url.replace('/site/','/main/'));p.wait_for_function("document.querySelector('#career-loading')?.textContent.includes('could not be opened safely')",timeout=30000)
  kept=p.evaluate(RECORD,cid);assert kept['raw']==latest['raw'] and kept['revision']==latest['revision']
@@ -131,8 +131,8 @@ with sync_playwright() as pw:
   p.wait_for_timeout(100)
  else: raise AssertionError('import did not create a career: '+p.locator('body').inner_text()[:600])
  versions=p.evaluate("async()=>Promise.all((await listCareerRecords()).map(async r=>{const s=parseSeasonSave((await getCareerRecord(r.id)).raw);return [s.version,s.world.leagues?.length??7]}))")
- assert sorted(versions)==[[7,7],[8,9],[8,9]],versions
- print('PASS backup import keeps nine leagues; the older career stays on seven',flush=True)
+ assert sorted(versions)==[[7,7],[9,10],[9,10]],versions
+ print('PASS backup import keeps ten leagues; the older career stays on seven',flush=True)
  assert not errs,errs
  assert not missing,missing
  b.close()

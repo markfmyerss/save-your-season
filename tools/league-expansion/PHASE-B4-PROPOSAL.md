@@ -1,6 +1,6 @@
 # Phase B4 proposal: MLS as a background league
 
-Status: **awaiting owner approval. No game file has changed.** Researched 1 January 2027.
+Status: **approved by the owner on 1 January 2027; result in [PHASE-B4-MLS.md](PHASE-B4-MLS.md).** Researched 1 January 2027.
 
 ## What is official
 
@@ -35,7 +35,7 @@ All 210 Sprint matches are published. Every club has 7 home and 7 away, each con
 
 MLS starts in mid-July, before the game's next season opens in August. Those early matches are settled when the new season opens. There are no extra summer days, aging, academy intakes or budget resets.
 
-`model-mls-schedule.cjs` proves a generated season works: 34 rounds, 510 matches, 17 home and 17 away each, division rivals twice, all others once, and hosts swapping yearly. It is a feasibility check only. It still gives some clubs six home or away matches in a row, which must be improved before use.
+A first feasibility model proved a generated season works: 34 rounds, 510 matches, 17 home and 17 away each, division rivals twice, all others once, and hosts swapping yearly. It is a feasibility check only. It still gives some clubs six home or away matches in a row, which must be improved before use.
 
 ## Not published yet, and what the game would do
 

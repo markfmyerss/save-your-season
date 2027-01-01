@@ -50,7 +50,7 @@ function worldRestoreV2(save,primary){
 function worldRestoreV3(save,primary){
   const w=save.world,year=save.opening.year??2026,scope=worldPinnedLeagues(w),others=worldBackgroundLeagues(primary,scope).filter(id=>save.version>=5||!worldSecondTier(id));
   const archiveIds=save.version>=6?scope:others;
-  if(!w||w.version!==(save.version>=8?6:save.version>=6?5:save.version>=5?4:3)||w.primaryLeagueId!==primary||w.year!==year||!Array.isArray(w.current)||w.current.length>others.length||!w.history)throw Error("Invalid world save");
+  if(!w||w.version!==(save.version>=9?7:save.version>=8?6:save.version>=6?5:save.version>=5?4:3)||w.primaryLeagueId!==primary||w.year!==year||!Array.isArray(w.current)||w.current.length>others.length||!w.history)throw Error("Invalid world save");
   const history=unpackWorldHistoryChunks(w.history);
   if(!Array.isArray(history)||history.length>(year-2026)*others.length)throw Error("Invalid background history");
   const seen=new Set();
@@ -81,7 +81,7 @@ function worldRestoreV3(save,primary){
     }
   }
   worldMembership(primary,save.opening,w.current);
-  return {version:w.version,...(w.version===6?{leagues:scope.slice()}:{}),primaryLeagueId:primary,year,current:w.current,history};
+  return {version:w.version,...(w.version>=6?{leagues:w.leagues.slice()}:{}),primaryLeagueId:primary,year,current:w.current,history,...(w.version===7?{mls:restoreMls(w.mls,year,save.clock)}:{})};
 }
 function worldMembership(primary,opening,records){
   const seasons=[{leagueId:primary,clubs:opening.table.map(r=>r[0])},...records.map(r=>({leagueId:r.ledger.leagueId,clubs:r.ledger.clubs}))];
@@ -104,7 +104,7 @@ function worldRecord(ledger,real=[],relegated=[]){
   return {ledger,real,origins:ledger.days.slice(),relegated};
 }
 function worldOpeningData(id){return runtimeLeagueProviders[id]?.openingData()??backgroundLeagueData[id];}
-function worldInitialSeason(primary,opening,clock,today,restored,scope=worldActiveLeagues){
+function worldInitialSeason(primary,opening,clock,today,restored,scope=worldActiveLeagues,mls=null){
   if(restored?.world?.version>=5)return restored.world;
   const year=opening.year??2026,old=restored?.world;
   const current=old?.version>=3?old.current.slice():old?.version===2&&old.current?[old.current]:[],history=old?.version>=2?old.history.slice():[];
@@ -121,9 +121,9 @@ function worldInitialSeason(primary,opening,clock,today,restored,scope=worldActi
       current.push(record);
     }
   }
-  return {...worldVersionFields(scope),primaryLeagueId:primary,year,current,history};
+  return {...worldVersionFields(scope,mls),primaryLeagueId:primary,year,current,history,...(mls?{mls}:{})};
 }
-const worldVersionFields=scope=>scope===worldExpandedLeagues&&scope.length>worldActiveLeagues.length?{version:6,leagues:scope.slice()}:{version:5};
+const worldVersionFields=(scope,mls=null)=>scope===worldExpandedLeagues&&scope.length>worldActiveLeagues.length?mls?{version:7,leagues:worldMlsLeagueList.slice()}:{version:6,leagues:scope.slice()}:{version:5};
 // Separate deterministic PRNG; no shared Math.random consumption.
 function worldRandom(key){
   let hash=2166136261;
@@ -150,10 +150,12 @@ const worldLeagueScoringProfiles=Object.freeze({
   // Phase B5 fit on reviewed ratings: tools/league-expansion/fit-background-scoring.cjs
   "liga-portugal":Object.freeze([1.33051, 1.12469]), // target 1.442, 1.219 H/A goals per match
   "eredivisie":Object.freeze([1.6375, 1.35048]), // target 1.750, 1.443 H/A goals per match
+  // Phase B4 fit: tools/league-expansion/fit-mls-scoring.cjs
+  "mls":Object.freeze([1.70092, 1.36151]), // target 1.740, 1.393 H/A goals per match
 });
 // Phase B5: strength exponent on the reviewed-rating scale, fitted to the points
 // spread of two real seasons. Every other league keeps the original 2.7.
-const worldLeagueStrengthExponents=Object.freeze({"liga-portugal":4.5,"eredivisie":4.5});
+const worldLeagueStrengthExponents=Object.freeze({"liga-portugal":4.5,"eredivisie":4.5,"mls":4.5});
 function worldScoreMeans(home,away,leagueId){
   const profile=Object.hasOwn(worldLeagueScoringProfiles,leagueId)?worldLeagueScoringProfiles[leagueId]:[1.47,1.16];
   const ratio=Math.max(.5,Math.min(2,Math.pow(home/away,Object.hasOwn(worldLeagueStrengthExponents,leagueId)?worldLeagueStrengthExponents[leagueId]:2.7)));
@@ -255,6 +257,7 @@ function worldNextSeason(world,opening,movement){
     return worldRecord(newWorldLeagueLedger(id,year,clubs,fixtures));
   });
   worldMembership(primary,opening,current);
-  return {...worldVersionFields(scope),primaryLeagueId:primary,year,current,history};
+  const mls=world.mls?nextMlsSeason(world.mls,year):null;
+  return {...worldVersionFields(scope,mls),primaryLeagueId:primary,year,current,history,...(mls?{mls}:{})};
 }
-function worldSaveState(world){return {...world,history:packWorldHistoryChunks(world.history)};}
+function worldSaveState(world){return {...world,history:packWorldHistoryChunks(world.history),...(world.mls?{mls:mlsSaveState(world.mls)}:{})};}
