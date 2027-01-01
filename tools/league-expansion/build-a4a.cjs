@@ -19,7 +19,7 @@ const roundPrice=n=>{const step=n<100000?10000:n<500000?25000:n<2000000?100000:n
 const roundWage=n=>Math.max(500,Math.round(n/500)*500);
 const leagueIds=['liga-portugal','eredivisie','mls'];
 const {makeContext}=require(root('verify-career-runtime.cjs'));
-const ctx=makeContext('Arsenal',true,null,ROOT,a3.asOf+'T18:00:00Z');
+const ctx=makeContext('Arsenal',true,null,require('./a5-rehearsal.cjs').auditCheckout({active:true}),a3.asOf+'T18:00:00Z');
 assert.equal(ctx.run('poundsPerEuro'),GBP);
 const existing=JSON.parse(ctx.run(`JSON.stringify(worldActiveLeagues.flatMap(id=>careerLeagueCatalog.clubsFor(id).flatMap(club=>p2PrimaryRoster(club).map(p=>{
  const age=calculatePlayerAge(p.birthDate,'2026-12-30'),overall=p.p2OpeningOverall;

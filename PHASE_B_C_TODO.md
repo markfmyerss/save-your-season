@@ -1,6 +1,6 @@
 # League expansion — Phase B and C to-do
 
-**Status:** planned, not implemented. Phase A is released. This file is the working checklist for Claude/Codex; mark items complete only after recording their tests and commit in HANDOFF.md.
+**Status (1 January 2027):** Phases A, B and C1 are on main, with the Portuguese and Dutch cups from C2. Open: real MLS Sprint playoff results (B4), the rest of C2, C3 (MLS playable) and C4. This file is the working checklist for Claude/Codex; mark items complete only after recording their tests and commit in HANDOFF.md.
 
 **Branch:** `codex/league-expansion`. **Do not merge or publish to main without explicit owner approval.** Phase B and Phase C are independently releasable; C depends on B. Develop Portugal and the Netherlands first, then MLS, rather than attempting all three in one runtime change. These are proposed engineering checkpoints, not permission to change live rules or deploy.
 
@@ -76,7 +76,7 @@
 
 ### C1 — European launch, club selection and opening rosters
 
-**2027-01-01: built on the branch with the two C2 cups, not published.** [PHASE-C1-RELEASE.md](tools/league-expansion/PHASE-C1-RELEASE.md). All 36 clubs open.
+**2027-01-01: published to main (`4225d1d`) with owner approval, with the two C2 cups.** [PHASE-C1-RELEASE.md](tools/league-expansion/PHASE-C1-RELEASE.md). All 36 clubs open.
 
 - [x] Confirm the Phase B release baseline and source refresh health. Audit all 36 Portugal/Netherlands squads for sufficient positions, keepers, verified real players, loan rights, ratings, potentials, finances, role coverage and club branding. Reuse A data, update only separate reviewed versioned overlays; obtain approval for any new estimates or roster admissions.
 - [x] **DECISION:** agree opening selection policy for thin/uncertain squads, lower-tier treatment and domestic cup scope; no generic fake roster fillers for missing verified players. League capabilities activate playable selection only after readiness checks.
@@ -85,6 +85,8 @@
 - [x] Tests: all 36 clubs launch with unique identity, valid XI/bench/keepers or an explicit honest readiness block, correct real scores/dates, transfers, one full season and new season from representative clubs.
 
 ### C2 — European domestic competitions and ongoing data
+
+**2027-01-01: Taça de Portugal and KNVB Cup were built and published with C1, with an hourly refresh.** Boxes stay open until each item is checked against the C1 tests. Known to be missing: automatic January squad sync for Portuguese, Dutch and MLS clubs.
 
 - [ ] Use B's approved cup scope; if not included, propose and research official Taça de Portugal and KNVB Cup opening stages, verified results, entrants, draws, tiebreak/extra-time/penalty rules and calendars. Secondary cups only if user approves; identify pre-existing external/cup-only fallback opponent boundaries. Never invent historical cup results, dozens of lower-tier careers or automatic promotion.
 - [ ] Integrate managed and background fixtures deterministically, accommodate legitimate congestion, track applicable bans, cup wins/history and UEFA qualification. Preserve real fixtures and avoid collisions using established scheduler policy.

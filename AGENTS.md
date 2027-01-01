@@ -1,10 +1,20 @@
 # AGENTS.md — Save Your Season
 
+**Read this first (updated 1 January 2027).** The newest `START HERE` in [HANDOFF.md](HANDOFF.md) is the current status and next step. Where the older text below disagrees with it, HANDOFF.md wins. Current facts:
+
+- New careers: 178 playable clubs in nine leagues, including Liga Portugal and Eredivisie. MLS runs in the background only. Save version 10, world version 8.
+- Older careers keep the seven, nine or ten leagues they started with. Never lower a save version or weaken a test to make it pass.
+- **Publishing to `main` needs the owner's explicit approval for that release.** Earlier approvals do not carry over.
+- Work on `codex/league-expansion`. Fetch before pushing, never force-push, check for conflict markers, and update HANDOFF.md at each checkpoint. Another assistant may push to the same branch.
+- Use official sources for league rules. Label anything unconfirmed as an assumption.
+- Keep replies to the owner short and plain. He is usually on his phone.
+- Tests: `tools/league-expansion/run-checks.sh quick|long|browser|all`.
+
 Handoff for any coding assistant working in this repository. Last reconciled against public `main` at `d8ca62f` (30 December 2026, before this file was added). This is a maintainer guide, not a marketing page or a frozen specification. Read the current implementation and tests before changing behavior. If a documented decision conflicts with newer code, investigate the history and ask rather than guessing.
 
 ## 1. Product and owner expectations
 
-[Save Your Season](https://saveyourseason.com/) is a free, browser-only football career simulator for football fans who want to take over a real club midseason, change its fortunes through team selection, tactics and recruitment, and see what happens over many seasons. The opening is 2026/27; the final season is 2039/40 (14 seasons inclusive). There are currently 142 playable clubs in seven divisions: Premier League (20), La Liga (20), Bundesliga (18), Serie A (20), Ligue 1 (18), Championship (24) and Segunda División (22). Real starting results and squads matter, but once a career begins it belongs to the player, not to a live external feed.
+[Save Your Season](https://saveyourseason.com/) is a free, browser-only football career simulator for football fans who want to take over a real club midseason, change its fortunes through team selection, tactics and recruitment, and see what happens over many seasons. The opening is 2026/27; the final season is 2039/40 (14 seasons inclusive). There are currently 178 playable clubs in nine divisions: Liga Portugal (18) and Eredivisie (18), added 1 January 2027, plus the original 142 in seven: Premier League (20), La Liga (20), Bundesliga (18), Serie A (20), Ligue 1 (18), Championship (24) and Segunda División (22). Real starting results and squads matter, but once a career begins it belongs to the player, not to a live external feed.
 
 The feel is a compact, football-first management/broadcast dashboard: attractive enough to share screenshots, quick enough to simulate several seasons, credible enough that football knowledge helps. It is not a full accounting simulator, a recreation of a commercial game, or a requirement to manage every aspect of a club. Provide meaningful optional controls rather than making casual play tedious. Prioritize realistic trends, believable team sheets and transfers, transparent uncertainty, and a durable calendar over feature count. Never imply that estimated ratings, costs, forecasts, or fictional future results are official data.
 
@@ -48,6 +58,7 @@ All schedules are GitHub Actions UTC cron expressions under `.github/workflows/`
 | `refresh-la-liga.yml` | `31,57 * * * *` | Spanish league snapshot, match details, career inputs |
 | `refresh-continental-leagues.yml` | `17 * * * *` | Bundesliga, Serie A, Ligue 1 snapshots |
 | `refresh-second-tier-start.yml` | `23 * * * *` | Championship and Segunda snapshots |
+| `refresh-background-leagues.yml` | `49 * * * *` | Liga Portugal, Eredivisie, MLS, Taça de Portugal and KNVB Cup |
 | `refresh-champions-league.yml` | `47 */3 * * *` | UCL data |
 | `refresh-european-competitions.yml` | `53 */3 * * *` | UEL/UECL data |
 | `refresh-domestic-cups.yml` | `21 2,8,14,20 * * *` | FA Cup, Carabao Cup, Copa del Rey |
@@ -167,6 +178,7 @@ The following are established from previous work/requests, not speculation about
 
 ## 6. Compatibility contract: old careers are sacred
 
+- **Versions 8 to 10 (current):** v8 careers have nine leagues, v9 add MLS, v10 add playable Portugal and the Netherlands with their cups. New careers write v10; v7, v8 and v9 careers keep writing their own version. Switch-off for new v10 careers: `pinnedCareersOpen` in `league-world.js`. The v7 text that follows is still right for seven-league careers.
 - `career-clubs.js` exports `seasonSaveVersion=7`; `parseSeasonSave` reads versions 1–7 with validation. V4 adds cup/qualification records; v5 supports world/second-tier membership; v6 adds sporting movement validation and prevents older loaders silently stripping it; v7 independently compresses completed managed seasons and background league-seasons. Current world schema v5 (separate from save envelope). Never lower version numbers or conflate schema versions. Legacy v1 initially PL; restore/migrate using the specific existing paths. Advanced saves without historic coverage defer missing cups/movement rather than invent past results.
 - `career-storage.js` uses IndexedDB `pl-transfer-simulator:season:durable-v1`, database version 1, stores `careers` and `payloads`; index, raw payload and shortlist commit in one transaction with expected revision. A stale tab must not overwrite, resurrect or delete a changed career. Legacy same-origin localStorage `pl-transfer-simulator:season` / suffixed per-save records migrate only after the new record commits and the old bytes are confirmed unchanged. Never clear old storage on failure, read production from a trial namespace, or implement an unapproved destructive migration.
 - Backup wrapper is `{format:"save-your-season-career",version:1,...,save,shortlist}`, distinct from the v7 internal save. Imports create separate career IDs, not replace existing ones. Backup limit 96 MiB. Keep cross-origin recovery/export/import; domain transfer changed browser origin so old GitHub Pages saves need the linked recovery page. Preserve compression/integrity in `career-archive-codec.js` and `career-skill-save.js`, historical player snapshots, stable identity, shortlist, pending bids/agreements, active matches and settings. A rejected write stops advancement and preserves last committed snapshot; next-season navigation waits for commit. Retry/export prepared rollover state rather than rerolling.
@@ -175,7 +187,7 @@ The following are established from previous work/requests, not speculation about
 - January live squad sync only projects the confirmed ledger prefix effective on the **coherent opening fixture date** for new default positional-reviewed careers. Save embeds `opening.liveSquadEvents`; old saves without it retain no prefix, and later events do not enter an existing simulation. Retain the prefix through rollover/export. No retroactive simulated sale, fee or loan; only known fees affect realistic January budget, and old/explicit catalogue variants are unchanged.
 - Test all changed migration paths with old raw/packed saves and backup wrappers; compare actual career state, active match, histories, player identities, money and future membership before/after. Merely bumping a version to silence errors is not compatibility.
 
-## 7. Current public-main status and next work
+## 7. Public-main status on 30 December 2026 (older; see HANDOFF.md for now)
 
 Status as of the baseline commit, not a promise that any future private checkpoint is deployed. Public `main` is the publication branch; features below are present in its runtime and owner previously approved releases. This handoff did not independently perform live Pages/browser acceptance.
 
@@ -203,7 +215,7 @@ Other outdated documentation: ROSTERS.md's fixed 2027/28 PL and La Liga promotio
 - No verified new unresolved production bug was established during this documentation audit. Previously reported fixture misalignment, excessive red cards, early Completed Deals opening, mobile table clipping and Career Settings visual issues were addressed; regression-test these rather than describing them as still broken. Claude's `d8ca62f` repaired the fitness test sandbox (`initialCareerSettings`) and transfer-replacement test; both test files must be preserved. This handoff is based on code and history, not a fresh full test run.
 - Data may be stale or incomplete despite scheduled checks. Monitor pending past fixtures/Pages validation and first real January transfers. Individual historical scores/stats have partial coverage (including overseas opening match details), historical CPU awards limited; label unknowns. Avoid retroactive fictional individual stats.
 - German, Italian and French lower leagues, normal third-tier relegation, full UEFA access-list/qualifying rounds, complete overseas match stats and historic squad snapshots are not implemented in this public version. Some sporting tie-break/Championship playoff details are explicitly modeled assumptions (see README). Keep reserve boundary/fallback cases honest.
-- Further league/competition expansion is being developed separately in staged checkpoints (recent A2A–A2D work, moving toward A3). The exact scope, status and acceptance of those unpublished checkpoints are not established by public main; recover the latest checkpoint and its plan, ask the maintainer if unclear, and do not merge/publish it incidentally. No expansion beyond the current seven leagues is claimed here.
+- **Superseded 1 January 2027: Portugal, the Netherlands and MLS are on main.** Older note: further league/competition expansion is being developed separately in staged checkpoints (recent A2A–A2D work, moving toward A3). The exact scope, status and acceptance of those unpublished checkpoints are not established by public main; recover the latest checkpoint and its plan, ask the maintainer if unclear, and do not merge/publish it incidentally. No expansion beyond the current seven leagues is claimed here.
 - Continue reviewing future senior-debut drafts and uncertain ratings with owner approval. Preserve immutable catalogue versions; prioritize uncertain identities and newly eligible players instead of exhaustive irrelevant cup-tail audits. POT generic prospects can be reviewed individually as needed.
 - Keep doing real native desktop/mobile, multi-season IndexedDB/storage, export/import, migration, market/roster and scheduled-data verification for future releases. Test actual cross-division promotions and summer contracts/loans; protect old and current saves. Challenge mode remains deferred. Do not infer an unapproved feature backlog from speculative brainstorming.
 

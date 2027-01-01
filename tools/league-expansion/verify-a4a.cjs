@@ -5,7 +5,7 @@ const ROOT=path.resolve(__dirname,'../..'),DIR=path.join(ROOT,'data/league-expan
 const file=f=>path.join(DIR,f),json=f=>JSON.parse(fs.readFileSync(f,'utf8')),sha=f=>crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex');
 const a=json(file('ratings-values-a3.json')),d=json(file('identity-reconciliation-a2d.json')),f=json(file('finance-a4a.json')),m=json(file('mlspa-wage-evidence-a4a.json')),e=json(file('european-wage-evidence-a4a.json')),mlsCohort=json(file('mls-a2c.json'));
 const {makeContext}=require(path.join(ROOT,'verify-career-runtime.cjs'));
-const ctx=makeContext('Arsenal',true,null,require('./a5-rehearsal.cjs').inactiveCheckout(),'2026-12-30T18:00:00Z');
+const ctx=makeContext('Arsenal',true,null,require('./a5-rehearsal.cjs').auditCheckout(),'2026-12-30T18:00:00Z');
 assert.equal(f.active,false);assert.equal(f.asOf,a.asOf);assert.equal(f.summary.releaseReady,false);
 for(const [key,h] of Object.entries(f.inputs))assert.equal(sha(file(key)),h,key);
 const {historicalRuntime}=require('./historical-runtime.cjs');

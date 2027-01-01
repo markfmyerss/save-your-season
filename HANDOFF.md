@@ -1,6 +1,43 @@
 # Save Your Season — league expansion handoff
 
-## START HERE — Phase C1 published (Claude, 2027-01-01)
+## START HERE — Handoff to Codex; nothing half-built (Claude, 2027-01-01)
+
+Main is `d34cd6c`. Phase C1 (`4225d1d`) and the weekly refresh retry (`d34cd6c`) were published with explicit owner approval. Scheduled refreshes may have added data commits since. No known broken checks.
+
+**Differences between the branch and main:** seven older January tool files (left off main on purpose, listed in the next section), three test files (`a5-rehearsal.cjs`, `build-a4a.cjs`, `verify-a4a.cjs`, see below), `run-checks.sh`, and this handoff, `AGENTS.md` and `PHASE_B_C_TODO.md`. None of them changes the game.
+
+**Owner rules still in force**
+- Ask for approval before publishing anything to main, every time. Say exactly what will be published.
+- Existing careers keep working on seven, nine or ten leagues. Never lower save versions or weaken tests.
+- Official sources for league rules. Label assumptions.
+- Fetch before pushing, never force-push, check for conflict markers, update this file at each checkpoint.
+- Short, plain replies. He is usually on his phone.
+
+**Owner decisions already made (do not reopen)**
+- Summer transfer limit stays at 45, for existing careers too.
+- The position fix applies to existing careers.
+- Relegated Portuguese and Dutch clubs stay up, with a notice.
+- If C1 breaks, use the switch-off in [PHASE-C1-RELEASE.md](tools/league-expansion/PHASE-C1-RELEASE.md). Do not roll back the release: older code refuses version 10 saves.
+
+**Next steps, in order**
+1. Check that `refresh-background-leagues.yml` has had a run with event `schedule`. By 16:59 UTC on 1 January it had three, all started by hand. GitHub runs this repository's hourly schedules every 5 to 9 hours. If there is none by 2 January, look into it.
+2. Check the first daily retry of `refresh-simulation-data.yml` (planned 12:37 UTC, 2 January). The last run passed, so it should say `Refresh due: false` and stop.
+3. Ask the owner what to do next. The planned phase is C3, MLS playable: research and a proposal with his decisions first, no build before approval.
+4. Before 8 May 2027: read real MLS Sprint playoff results, once ESPN lists them.
+
+**Open, no date**
+- January squad sync does not cover Portuguese, Dutch or MLS clubs. The unfinished tools are the seven branch-only files. Switching them on needs owner approval.
+- 109 outfield players have only a broad position. List: `tools/league-expansion/lineup-position-evidence.json`.
+- Managed Portuguese and Dutch champions finish on about 71 to 77 points, against 82 to 85 in real life. Not tuned.
+- Safari, Firefox and a real phone have not been tested.
+
+**Running outside the repository:** a Claude scheduled task, "MLS rules and fixtures watch", runs on Mondays at 09:35 Eastern in the owner's Claude account. It reports to him and changes nothing. Codex cannot see it; he will pass on anything that matters.
+
+**Tests:** `tools/league-expansion/run-checks.sh quick|long|browser|all` sets up the older copies of main it compares with. It needs a full clone, Node 22 and, for `browser`, Playwright with Chromium. Results on 1 January 2027, with that day's refreshed player data: quick 71 of 71, long 3 of 3, browser 4 of 4. The long and browser runs came before the test-only change below.
+
+**Test fix made during this handoff:** the 17:01 UTC player-data refresh moved seven players' potential by one point, as real minutes are meant to. That broke three audit replays (`verify-a4a`, `verify-a5-draft`, `verify-a5-mls-additions`), whose approved figures were made from earlier data. `auditCheckout` in `a5-rehearsal.cjs` now gives those replays the player data from `4225d1d`. All other tests still read today's data. Main has the old test files, so the three fail there; the game is not affected.
+
+## Previous START HERE — Phase C1 published (Claude, 2027-01-01)
 
 Published with explicit owner approval. Main was `269c1aa` before it. No known broken checks.
 

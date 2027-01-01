@@ -32,6 +32,24 @@ function rehearsal(standard,sourceDraft=draft){
 // Test-only inactive variant of current runtime, preserving historical guards.
 function inactiveWorld(){return read('league-world.js').replace(/"(por.1|ned.1|usa.1)","market",true/g,'"$1","market",false');}
 function inactiveCatalogue(){return read('p2-opening-catalogue.js').replace(/^ .*typeof expansionRelease.*makeP2ExpansionProfile.*$/m,'').replace(/^const p2DefaultOpeningVersion=.*$/m,'const p2DefaultOpeningVersion=p2PositionReviewVersion; // Unchanged until an audited release.');}
+// The A4A audit's figures were made before the 1 January 2027 player-data refresh.
+// Real minutes move a few potentials by a point each week, so its replay reads the
+// player data from that date (the C1 release). Every other test reads today's.
+const auditPlayerData=['simulation-values.js','cpu-selection-data.js'],auditCommit='4225d1d0ea385676d06c214c0a97e1dd2b101de8';
+function currentCheckout(){
+ const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'sys-a4-'));
+ process.on('exit',()=>fs.rmSync(tmp,{recursive:true,force:true}));
+ for(const name of fs.readdirSync(root))if(name!=='.git')fs.symlinkSync(path.join(root,name),path.join(tmp,name));
+ return tmp;
+}
+function auditCheckout({active=false}={}){
+ const tmp=active?currentCheckout():inactiveCheckout();
+ for(const name of auditPlayerData){
+  const past=require('node:child_process').execFileSync('git',['show',auditCommit+':'+name],{cwd:root,maxBuffer:30*1024*1024});
+  fs.rmSync(path.join(tmp,name));fs.writeFileSync(path.join(tmp,name),past);
+ }
+ return tmp;
+}
 function inactiveCheckout(){
  const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'sys-a5-'));
  process.on('exit',()=>fs.rmSync(tmp,{recursive:true,force:true}));
@@ -54,4 +72,4 @@ function checkout(manifest,ledger=null){
  fs.writeFileSync(path.join(tmp,'p2-opening-catalogue.js'),cat);
  return tmp;
 }
-module.exports={root,read,policy,draft,base,rehearsal,checkout,inactiveWorld,inactiveCatalogue,inactiveCheckout};
+module.exports={root,read,policy,draft,base,rehearsal,checkout,inactiveWorld,inactiveCatalogue,inactiveCheckout,auditCheckout};
