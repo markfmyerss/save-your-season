@@ -39,7 +39,7 @@ Read-only Codex audit, 1 January 2027. Main `d34cd6c1dcb83bedb2d128b03359b266042
 ## P2 — Simulation and recruitment realism
 
 ### P2A — Detailed competitive balance across all nine playable leagues [MEDIUM]
-**Status, 1 January 2027:** built on the branch with owner approval; not published. See [P2A-BALANCE-PROPOSAL.md](tools/league-expansion/P2A-BALANCE-PROPOSAL.md).
+**Status, 1 January 2027:** published as `7a63c92`. Later tuning awaits the owner's notes. See [P2A-BALANCE-PROPOSAL.md](tools/league-expansion/P2A-BALANCE-PROPOSAL.md).
 
 - [ ] First measure, then propose. Use representative high/middle/low-quality teams and seeded full seasons; compare managed vs background and existing pre-expansion behavior. Track champion/fourth/last points, goals, draws, dispersion and competitive balance against sourced real seasons. The managed Portuguese/Dutch flatter tables may reflect an inherited detailed-engine issue (also seen in PL/Bundesliga).
 - [ ] Isolate ratings/lineups, home advantage, goal-model sensitivity and strength spread. No artificial reputation/title bonuses or broad unapproved rating edits. Propose scoped tuning and acceptance bands to owner before altering coefficients; keep calibration version-aware and preserve completed/in-progress games.

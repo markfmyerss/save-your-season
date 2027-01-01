@@ -1,17 +1,17 @@
 # Save Your Season — league expansion handoff
 
-## START HERE — P2A built on the branch, not published (Claude, 2027-01-01)
+## START HERE — P2A published; owner is drafting tuning notes (Claude, 2027-01-01)
 
-Main is `80256a9`. The owner approved all three P2A decisions. Publishing needs a separate approval.
+Main is `7a63c92`, published with explicit owner approval and merged here. Pages run 53218457596 passed. Live check: a career saved before the release reopened; a new Arsenal career played its next match.
 
 - **Built:** a strength value per league in the managed match engine (league matches only), stronger background Premier League and Serie A from the second season, goals held. Existing careers switch at their next season. Values, results and misses: [P2A-BALANCE-PROPOSAL.md](tools/league-expansion/P2A-BALANCE-PROPOSAL.md).
 - **Saves:** `opening.balanceVersion` (optional, no save version change). Retune by adding version 2 in `leagueBalanceVersions`; never edit version 1.
 - **Game files:** `match-model.js`, `calendar.js`, `match-management.js`, `world-season.js`, `career-clubs.js`, `career.html`, `index.html` (script versions `p2a`).
-- **Checks:** quick 77 of 77 on the final values, long 3 of 3, browser 4 of 4.
+- **Checks:** quick 77 of 77 on the final values, long 3 of 3, browser 4 of 4. On the release files: browser 4 of 4, quick 74 of 77. The three others (`verify-a4a`, `verify-a5-draft`, `verify-a5-mls-additions`) fail identically on the previous main, because their updated test files are only on this branch. They pass with those files.
 - **Known misses:** Premier League champions average slightly low, kept so that promoted clubs do not collapse. Weak promoted clubs are noted under P2D.
 - **P1 follow-ups still open (read only):** see the P1C section below.
 
-**Exact next step:** ask the owner whether to publish P2A. Release only the game files and tests above, retested on the exact release files.
+**Exact next step:** wait for the owner's tuning notes. Any retune is version 2 and needs his approval. Otherwise propose starting P2B (Portuguese and Dutch cards, fouls and injuries): investigate first.
 
 ## Previous START HERE — P1C published; P1 is done apart from follow-up checks (Claude, 2027-01-01)
 

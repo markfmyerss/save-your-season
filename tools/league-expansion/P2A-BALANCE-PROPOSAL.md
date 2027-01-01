@@ -1,6 +1,6 @@
 # P2A — Competitive balance: findings, decisions and build
 
-> **Built on the branch on 1 January 2027, not published.** The owner answered yes to all three decisions. Read "As built" first: the final values differ from the trial column.
+> **Published on 1 January 2027 as `7a63c92`.** The owner answered yes to all three decisions. Read "As built" first: the final values differ from the trial column.
 
 **1 January 2027, Claude.** The measurement stage changed no game file; trial code ran in `/tmp`. Base: main `80256a9`.
 
