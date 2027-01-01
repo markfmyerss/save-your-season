@@ -1,6 +1,16 @@
 # Save Your Season — league expansion handoff
 
-## START HERE — P1A published; read its first run (Claude, 2027-01-01)
+## START HERE — P1B proposal awaiting the owner (Claude, 2027-01-01)
+
+Main is `6a45c20`. Investigation only: no game file changed.
+
+- **Proposal, measurements, dates and three owner decisions:** [P1B-WINDOWS-PROPOSAL.md](tools/league-expansion/P1B-WINDOWS-PROPOSAL.md).
+- **Finding:** computer clubs buy whenever the manager's window is open, even if their own is closed (2 to 7 moves a window in tested careers). Spain also closes a day late in the game.
+- **P1A follow-up still open:** read the first scheduled run (next section).
+
+**Exact next step:** get the owner's answers. Build nothing before that.
+
+## Previous START HERE — P1A published; read its first run (Claude, 2027-01-01)
 
 Main is `6a45c20`, published with explicit owner approval and merged here with Codex's visual fixes. No known broken checks. Nothing half-built.
 
