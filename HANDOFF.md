@@ -9,7 +9,9 @@ Main is unchanged at `269c1aa`. No known broken checks.
 - **Comparison tests** use `overlay-position-fix.cjs` to add that fix and limit to older main copies.
 - **Main files:** `league-world.js`, `career-clubs.js`, `world-season.js`, `career-league.js`, `p2-opening-catalogue.js`, `market-expansion-policy.js`, `budgets.js`, `domestic-cups.js`, `pinned-cup-data.js`, `refresh-pinned-cups.mjs`, `calendar.js`, and the `verify-pinned-*` tests.
 
-**Exact next step:** get the owner's approval to publish, then follow the publishing plan. Also open: three proposed players for Moreirense and Rio Ave, the transfer limit, and 109 players without an exact role. Real MLS Sprint playoff results are still needed before 8 May 2027.
+- **Squads:** all 36 clubs open. `pinned-squad-additions.js` adds three approved players in squad version `p2-market-expansion-v4-pinned`. The January tools and sync guard read it. Background scoring is still fitted to the squads before it, so older careers' rates do not move.
+
+**Exact next step:** get the owner's approval to publish, then follow the publishing plan. The owner keeps the transfer limit at 45. Open: 109 players without an exact role. Real MLS Sprint playoff results are still needed before 8 May 2027.
 
 ## Previous START HERE — Phase C1 proposal awaiting the owner (Claude, 2027-01-01)
 

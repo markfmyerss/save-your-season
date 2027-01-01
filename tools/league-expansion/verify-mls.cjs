@@ -111,7 +111,7 @@ const args=process.argv.slice(2),baseline=args.find(a=>!a.startsWith('--')),seas
     const play=async where=>{let q=99;const real=Math.random;Math.random=()=>{q=(Math.imul(q,1664525)+1013904223)>>>0;return q/4294967296;};const t=career('Arsenal',null,where);Math.random=real;const s=JSON.parse(await season(t,'realistic'));
       delete s.savedAt;delete s.version;delete s.world.version;delete s.world.leagues;delete s.world.mls;return JSON.stringify(s);};
     // Phase C1's cups would differ too, so compare with its switch off.
-    assert.equal(await withoutPinnedCareers(play),await play(dir),'MLS changed the rest of the game');console.log('PASS with MLS added, everything else in the save is identical after a full season and summer');
+    assert.equal(await withoutPinnedCareers(play,{players:false}),await play(dir),'MLS changed the rest of the game');console.log('PASS with MLS added, everything else in the save is identical after a full season and summer');
   }
 
   // 7. Whole career seasons, with transfers, loans and rollover.

@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import {monitorInputs,parseRoster,detectRegistrationChanges,collectMonitor,defaultMlsRosterSeason} from "./monitor-january-rosters.mjs";
 const now="2027-01-10",input=await monitorInputs(now);
 const {clubs,people}=input;
-assert.equal(clubs.size,208);assert.equal(people.size,5684);
+assert.equal(clubs.size,208);assert.equal(people.size,5687);
 assert.equal([...clubs.values()].filter(c=>c.expansion).length,66);
 assert.equal(clubs.get("San Diego FC").providerId,25484);
 assert.equal(clubs.get("San Diego FC").espnId,"22529");

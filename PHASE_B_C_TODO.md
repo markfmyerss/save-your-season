@@ -76,7 +76,7 @@
 
 ### C1 — European launch, club selection and opening rosters
 
-**2027-01-01: built on the branch with the two C2 cups, not published.** [PHASE-C1-RELEASE.md](tools/league-expansion/PHASE-C1-RELEASE.md). Moreirense and Rio Ave are on hold for squad cover.
+**2027-01-01: built on the branch with the two C2 cups, not published.** [PHASE-C1-RELEASE.md](tools/league-expansion/PHASE-C1-RELEASE.md). All 36 clubs open.
 
 - [x] Confirm the Phase B release baseline and source refresh health. Audit all 36 Portugal/Netherlands squads for sufficient positions, keepers, verified real players, loan rights, ratings, potentials, finances, role coverage and club branding. Reuse A data, update only separate reviewed versioned overlays; obtain approval for any new estimates or roster admissions.
 - [x] **DECISION:** agree opening selection policy for thin/uncertain squads, lower-tier treatment and domestic cup scope; no generic fake roster fillers for missing verified players. League capabilities activate playable selection only after readiness checks.

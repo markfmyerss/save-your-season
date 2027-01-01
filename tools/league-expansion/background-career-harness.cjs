@@ -26,14 +26,15 @@ async function season(t,mode){
 const stripped=raw=>{const s=JSON.parse(raw);delete s.savedAt;return JSON.stringify(s);};
 // Nobody renews an unattended club's contracts, so expiries are off for long runs.
 const unattended=t=>{t.run('expiringManagedPlayers=()=>[]');return t;};
-// A temporary copy with the Phase C1 switch off: new careers as before C1, on version 9.
-async function withoutPinnedCareers(use){
+// A temporary copy of the game with the Phase C1 switch off (version 9 careers)
+// and, for comparisons with older main, without C1's three approved players.
+function beforeC1Copy({switchOff=true,players=true}={}){
   const fs=require('node:fs'),dir=fs.mkdtempSync(path.join(require('node:os').tmpdir(),'c1-off-'));
-  try{
-    for(const name of fs.readdirSync(root))if(!['.git','league-world.js'].includes(name))fs.symlinkSync(path.join(root,name),path.join(dir,name));
-    const source=fs.readFileSync(path.join(root,'league-world.js'),'utf8'),off=source.replace('const pinnedCareersOpen=true;','const pinnedCareersOpen=false;');
-    assert.notEqual(off,source,'Switch-off line moved');fs.writeFileSync(path.join(dir,'league-world.js'),off);
-    return await use(dir);
-  }finally{fs.rmSync(dir,{recursive:true,force:true});}
+  for(const name of fs.readdirSync(root))if(!['.git','league-world.js','career.html'].includes(name))fs.symlinkSync(path.join(root,name),path.join(dir,name));
+  const edit=(name,from,to,on)=>{const source=fs.readFileSync(path.join(root,name),'utf8'),next=on?source.replace(from,to):source;if(on)assert.notEqual(next,source,name+' line moved');fs.writeFileSync(path.join(dir,name),next);};
+  edit('league-world.js','const pinnedCareersOpen=true;','const pinnedCareersOpen=false;',switchOff);
+  edit('career.html',/"pinned-squad-additions\.js[^"]*", /,'',!players);
+  return {dir,remove:()=>fs.rmSync(dir,{recursive:true,force:true})};
 }
-module.exports={withoutPinnedCareers,root,career,season,stripped,unattended,plain};
+async function withoutPinnedCareers(use,options){const copy=beforeC1Copy(options);try{return await use(copy.dir);}finally{copy.remove();}}
+module.exports={beforeC1Copy,withoutPinnedCareers,root,career,season,stripped,unattended,plain};
