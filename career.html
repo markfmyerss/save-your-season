@@ -371,7 +371,14 @@ button.club-day::before{content:"";position:absolute;inset:0 0 0 40%;z-index:-1;
 .review-hero{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:1rem}
 .review-hero h2{font:700 clamp(2rem,5vw,3.5rem)/1 var(--font-display);margin:.35rem 0}
 .review-share{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem}
-.review-share select{width:auto;margin:0}
+.review-share select{width:auto;margin:0;max-width:100%}
+@media(max-width:680px){
+  .review-hero{align-items:stretch;gap:.8rem}
+  .review-hero>div:first-child{width:100%;min-width:0}
+  .review-share{display:grid;grid-template-columns:minmax(0,1fr);width:100%;min-width:0;gap:.4rem}
+  #view-review .review-share :is(select,button){box-sizing:border-box;width:100%;min-width:0;min-height:2.75rem;margin:0}
+  #view-review .review-share select{-webkit-appearance:none;appearance:none;padding-inline:.65rem 1.65rem;background-color:var(--trial-control);background-image:linear-gradient(45deg,transparent 50%,var(--text) 50%),linear-gradient(135deg,var(--text) 50%,transparent 50%);background-size:.3rem .3rem;background-position:calc(100% - .95rem) 50%,calc(100% - .65rem) 50%;background-repeat:no-repeat}
+}
 .review-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:.75rem;margin:0}
 .review-record{background:linear-gradient(120deg,color-mix(in srgb,var(--review-color) 30%,var(--panel)),var(--panel) 75%)}
 .review-record strong,.review-grid dd strong{display:block;font:700 1.55rem/1.2 var(--font-display);color:var(--text)}
@@ -611,11 +618,11 @@ Wikipedia contributors (<a href="https://creativecommons.org/licenses/by-sa/4.0/
 <div class="world-heading"><h3 id="background-league-title"></h3><span id="world-coverage" class="world-coverage"></span></div>
 <p class="source" id="background-league-note" role="status"></p>
 <div id="background-league-data" class="stack">
+<div id="world-mls" class="world-filters" style="grid-template-columns:minmax(0,1fr)" hidden><label>Table <select id="world-mls-view"></select></label></div>
+<div class="standings-table-block"><h4 id="background-table-heading" class="standings-table-heading"></h4><div class="standings-scroll" role="region" aria-labelledby="background-table-heading" tabindex="0"><table class="standings-table" aria-labelledby="background-table-heading"><thead><tr><th scope="col">#</th><th scope="col">Club</th><th scope="col">P</th><th scope="col">W</th><th scope="col">D</th><th scope="col">L</th><th scope="col" class="standings-goals-separate" title="Goals for">GF</th><th scope="col" class="standings-goals-separate" title="Goals against">GA</th><th scope="col" class="standings-goals-combined" aria-label="Goals for and against" title="Goals for – goals against">GF–GA</th><th scope="col">GD</th><th scope="col">Pts</th></tr></thead><tbody id="background-standings"></tbody></table></div></div>
 <div id="world-summary" class="world-summary"></div>
 <nav id="world-detail-links" class="world-link-row" aria-label="Competition details"></nav>
 <p id="world-zones" class="source"></p>
-<div id="world-mls" class="world-filters" style="grid-template-columns:minmax(0,1fr)" hidden><label>Table <select id="world-mls-view"></select></label></div>
-<div class="standings-table-block"><h4 id="background-table-heading" class="standings-table-heading"></h4><div class="standings-scroll" role="region" aria-labelledby="background-table-heading" tabindex="0"><table class="standings-table" aria-labelledby="background-table-heading"><thead><tr><th scope="col">#</th><th scope="col">Club</th><th scope="col">P</th><th scope="col">W</th><th scope="col">D</th><th scope="col">L</th><th scope="col" class="standings-goals-separate" title="Goals for">GF</th><th scope="col" class="standings-goals-separate" title="Goals against">GA</th><th scope="col" class="standings-goals-combined" aria-label="Goals for and against" title="Goals for – goals against">GF–GA</th><th scope="col">GD</th><th scope="col">Pts</th></tr></thead><tbody id="background-standings"></tbody></table></div></div>
 <section id="world-mls-playoffs" class="stack" hidden><h4>Playoffs</h4><div id="world-mls-rounds" class="stack"></div></section>
 <section id="world-movement" class="stack" hidden><h4>Season movement</h4><ul id="world-movement-list"></ul></section>
 <section class="stack world-fixture-section"><div class="world-heading"><h4>Fixtures &amp; results</h4><span id="world-fixture-count" class="source" role="status"></span></div>
