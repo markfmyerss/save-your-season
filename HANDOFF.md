@@ -29,6 +29,11 @@ Published with explicit owner approval. Main was `269c1aa` before it. No known b
 - Published to main with owner approval on 2027-01-01 at `90865f4` from `fix/club-color-accents`. Seven changes: managed domestic/world/European table highlights, squad heading, cup bracket outline, selected lineup players, two-club match statistics, scoring-club goal animations and commentary. Existing green navigation, fitness, discipline, results and qualification marks remain unchanged. Primary hex for fills; contrast-adjusted tints for text/outlines; away secondary colour or patterned segment only for similar match-stat colours. No changes to simulation, save fields, club palettes or expansion data.
 - Files: `club-branding.js`, `touchline.css`, `touchline-ui.js`, `matchday-ui.js`, `career.html` (cache suffixes), `verify-team-sheet-colors.cjs`, new `verify-club-color-accents.cjs`. Both Node tests passed (208 palettes, contrast, match-stat sides/shares/clashes, goal feed and both scoring sides); changed scripts pass syntax checks. Full live and mobile browser verification still outstanding because local Chromium executable is unavailable. GitHub main verified identical to the release branch and all four cache suffixes confirmed. No Pages workflow run visible yet; browser access to an existing save and the public asset was blocked by browser policy, so live visual/deployment verification remains outstanding.
 
+## Managed league table footer — scoped UI candidate (2027-01-01)
+
+- On `fix/standings-footer`, not published. Managed-league standings now appear immediately beneath the title and tabs, followed by the colour key, league rules and season/update note, before latest results. The managed-club legend key uses the existing club accent, matching the highlighted row. No data or logic changes; World view unchanged.
+- Changed `career.html`, `touchline.css` and `verify-club-color-accents.cjs` (new cache suffix and legend check). HTML parser confirmed the element order; jersey and club accent Node tests pass for 208 palettes. Browser/mobile visual check outstanding. Next: owner publication approval.
+
 ## Previous START HERE — Phase C1 proposal awaiting the owner (Claude, 2027-01-01)
 
 Main is unchanged at `269c1aa`. Research and plan only: no runtime file changed.
