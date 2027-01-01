@@ -73,7 +73,7 @@ with sync_playwright() as pw:
  newurl=start('save-your-season','Arsenal','GBP')
  fresh=snapshot()
  print('expanded new career:',{k:v for k,v in fresh.items() if k!='raw'},flush=True)
- assert fresh['version']=='p2-market-expansion-v3-boundary' and fresh['market']==66 and fresh['world']==7 and fresh['expanded']
+ assert fresh['version']=='p2-market-expansion-v4-pinned' and fresh['market']==66 and fresh['world']==7 and fresh['expanded']
  # market filter is real rendered DOM; observe all three recruitment leagues.
  p.evaluate("location.hash='#transfers'")
  p.wait_for_function("document.querySelectorAll('#market-league option').length>7")

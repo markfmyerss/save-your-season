@@ -74,9 +74,11 @@ export async function monitorInputs(now,mlsSeason=defaultMlsRosterSeason(now),re
  const sourceRows=new Map(cohorts.flatMap(c=>c.players.map(p=>[p.candidateId,p])));
  const rated=new Map(ratings.players.map(p=>[p.personKey,p]));
  for(const [raw,rows] of Object.entries(released.clubs))for(const p of rows){
-  const r=rated.get(p.key);
+  // Players approved after the rating ledger carry their own reviewed ESPN ID.
+  const added=Object.hasOwn(released.addedEspnIds,p.key)?released.addedEspnIds[p.key]:null;
+  const r=rated.get(p.key)??(added?{club:raw,candidateId:null}:null);
   if(!r||r.club!==raw)throw Error("Candidate/rating identity mismatch: "+p.key);
-  const source=sourceRows.get(r.candidateId)?.espn;
+  const source=added?{espnId:added}:sourceRows.get(r.candidateId)?.espn;
   if(people.has(p.key)){
    if(!project.edits.get(p.key)?.registrationChanged)throw Error("Unresolved primary/expansion identity overlap "+p.key);
    if(rehearsal){

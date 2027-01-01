@@ -3,7 +3,7 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
 const {root,read,policy,base,rehearsal,inactiveCheckout}=require('./a5-rehearsal.cjs');
 const {makeContext}=require('../../verify-career-runtime.cjs');
-const priorVersion='p2-market-expansion-v1',version='p2-market-expansion-v3-boundary',now='2026-12-30T18:00:00Z';
+const priorVersion='p2-market-expansion-v1',version='p2-market-expansion-v4-pinned',now='2026-12-30T18:00:00Z';
 const [manifest,ledger]=vm.runInNewContext(read('expansion-release.js')+'\n[expansionRelease,expansionReleaseLedger]');
 const plain=x=>JSON.parse(JSON.stringify(x));
 const expected=Object.assign(rehearsal('labeled-estimate'),{version:priorVersion,liveSquads:true});
@@ -19,7 +19,7 @@ for(const [club,[january,summer]] of Object.entries(require('./a5-release-budget
  assert.deepEqual(plain(manifest.clubFinance[club].approvedBudgetGbpMillions),{january,summer});
 }
 assert(read('index.html').includes('league-world.js?v=phase-c1'));
-assert(read('career.html').includes('"expansion-release.js?v=1", "boundary-squads.js?v=1", "p2-opening-catalogue.js?v=phase-c1"'));
+assert(read('career.html').includes('"expansion-release.js?v=1", "boundary-squads.js?v=1", "pinned-squad-additions.js?v=c1", "p2-opening-catalogue.js?v=phase-c1"'));
 const prior=process.argv[2]?path.resolve(process.argv[2]):inactiveCheckout();
 const init='initializeManagedSquad();initializeBudgets();queueMatchday(iso(simulationDate));commitCareerRecord=async(id,revision,raw)=>{globalThis.savedRaw=raw;return {revision:"test",raw}}';
 const restore='restoreSeasonTransfers(restoredSeason);normalizeWorldRosterOwnership();reconcileSavedLineupForRosterChange();initializeBudgets()';
@@ -33,7 +33,7 @@ const state='JSON.stringify({roster:managedPlayers(),lineup:savedTeamSheet,marke
   // Phase C1: new careers can manage Liga Portugal and Eredivisie clubs. MLS stays recruitment-only here.
   assert.deepEqual(plain(fresh.run("['liga-portugal','eredivisie','mls'].map(id=>[worldLeagueIsPlayable(id),worldLeagueDefinition(id)?.integrationLevel??null,careerWorldLeagues.includes(id),leagueDefinition(id).marketReady])")),[[true,'playable',true,true],[true,'playable',true,true],[false,null,false,true]]);
   assert.equal(fresh.run('worldActiveLeagues.length'),7);assert.equal(fresh.run('careerClubs.length'),178);
-  assert.equal(fresh.run('marketPlayers.filter(p=>p.expansionProfileVersion).length'),1531);
+  assert.equal(fresh.run('marketPlayers.filter(p=>p.expansionProfileVersion).length'),1534);
   if(club==='Arsenal'){
    const check=fresh.run(`(()=>{const p=marketPlayers.find(p=>p.p2ExternalKey==="exp:tm:1009732");
     const signed={...p2TransferProvenance(p),name:p.name,position:p.position};

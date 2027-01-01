@@ -9,7 +9,8 @@ const pinned=['liga-portugal','eredivisie'],reopen=(t,raw)=>{t.c.reopenRaw=raw;r
 (async()=>{
   // 1. Every selectable club opens with its released squad, real results and a full team.
   const probe=career('Arsenal'),clubs=plain(probe.run('Object.values(worldScopedClubs).flat()')),held=plain(probe.run('Object.keys(careerClubsOnHold)'));
-  assert.equal(probe.run('careerClubs.length'),178);assert.deepEqual(held,['Moreirense','Rio Ave']);
+  assert.equal(probe.run('careerClubs.length'),178);assert.deepEqual(held,[]);assert.equal(probe.run('p2OpeningVersion'),'p2-market-expansion-v4-pinned');
+  assert.deepEqual(plain(probe.run('["Rio Ave","Moreirense"].map(c=>marketCpuRoster(c).filter(p=>["481676","633056","1093863"].includes(p.transfermarktId)).map(p=>[p.name,developmentDisplay(playerImpact(p,c),p.position),primaryPosition(p,c)]))')),[[['Georgios Liavas',71,'DM'],['Tamás Nikitscher',71,'DM']],[['Aranha',64,'GK']]]);
   let sample;
   for(const club of clubs){
     if(held.includes(club)){assert.equal(probe.run(`canStartCareerAt(${JSON.stringify(club)})`),false);continue;}
@@ -29,7 +30,7 @@ const pinned=['liga-portugal','eredivisie'],reopen=(t,raw)=>{t.c.reopenRaw=raw;r
     assert(r('(()=>{const seen=new Set();for(const c of new Set([...careerWorldMembership.keys(),...careerMarketLeagueCatalog.clubs()]))for(const p of c===managedClub?managedPlayers():marketCpuRoster(c)){const k=p.transfermarktId;if(!k)continue;if(seen.has(k))return false;seen.add(k);}return true;})()'),'Player registered twice: '+club);
     if(club==='Ajax Amsterdam'){assert(await r('storeSeason()'));sample={t,save:JSON.parse(t.c.savedRaw)};}
   }
-  console.log('PASS',clubs.length-held.length,'clubs open with a full team, real results and approved budgets; held:',held.join(', '));
+  console.log('PASS',clubs.length-held.length,'clubs open with a full team, real results and approved budgets');
 
   // 2. Saves.
   {const {t,save}=sample;assert.equal(save.version,10);assert.equal(save.world.version,8);assert.equal(save.world.primaryLeagueId,'eredivisie');

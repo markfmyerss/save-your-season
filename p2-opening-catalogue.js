@@ -580,6 +580,13 @@ function makeP2ExpansionProfile(manifest,ledger=null,boundary=null){
 // Third-tier Spanish clubs that can enter Segunda had no usable squad. Reviewed
 // rows go into a new version only; saved careers keep the version they started on.
 const p2BoundarySquadVersion="p2-market-expansion-v3-boundary";
+// Phase C1: three approved players complete two squads, in a new version only.
+const p2PinnedSquadVersion="p2-market-expansion-v4-pinned";
+function p2PinnedSquadManifest(manifest){
+ const clubs={...manifest.externalPatch.clubs};
+ for(const [club,rows] of Object.entries(pinnedSquadAdditions.clubs)){if(!clubs[club])throw Error("Unknown club for approved additions: "+club);clubs[club]=[...clubs[club],...rows];}
+ return {...manifest,version:p2PinnedSquadVersion,externalPatch:{...manifest.externalPatch,clubs}};
+}
 function withBoundarySquads(externalData,release){
  const clubs={...externalData.clubs};
  for(const [club,rows] of Object.entries(release.clubs)){if(clubs[club])throw Error("Boundary squad collision: "+club);clubs[club]=rows;}
@@ -603,8 +610,9 @@ const p2CatalogueProfiles=Object.freeze(Object.fromEntries([
  makeP2CatalogueProfile({version:marketExpansionPolicy.candidateVersion,selectable:false}),
  ...(typeof expansionRelease==="undefined"?[]:[makeP2ExpansionProfile(expansionRelease,expansionReleaseLedger),makeP2ExpansionProfile(p2ExpansionPositionManifest(expansionRelease),{...expansionReleaseLedger,profile:p2ExpansionPositionVersion})]),
  ...(typeof boundarySquadRelease==="undefined"?[]:[makeP2ExpansionProfile({...p2ExpansionPositionManifest(expansionRelease),version:p2BoundarySquadVersion},{...expansionReleaseLedger,profile:p2BoundarySquadVersion},boundarySquadRelease)]),
+ ...(typeof pinnedSquadAdditions==="undefined"||typeof boundarySquadRelease==="undefined"?[]:[makeP2ExpansionProfile(p2PinnedSquadManifest(p2ExpansionPositionManifest(expansionRelease)),{...expansionReleaseLedger,profile:p2PinnedSquadVersion},boundarySquadRelease)]),
 ].map(profile=>[profile.version,profile])));
-const p2DefaultOpeningVersion=typeof expansionRelease==="undefined"?p2PositionReviewVersion:typeof boundarySquadRelease==="undefined"?p2ExpansionPositionVersion:p2BoundarySquadVersion;
+const p2DefaultOpeningVersion=typeof expansionRelease==="undefined"?p2PositionReviewVersion:typeof boundarySquadRelease==="undefined"?p2ExpansionPositionVersion:typeof pinnedSquadAdditions==="undefined"?p2BoundarySquadVersion:p2PinnedSquadVersion;
 const p2KnownPrior=typeof p2PriorVersion==="string"&&Object.hasOwn(p2CatalogueProfiles,p2PriorVersion)&&p2CatalogueProfiles[p2PriorVersion].selectable;
 if(!restoredSeason&&p2RequestedOpening===marketExpansionPolicy.candidateVersion)throw Error('Expansion candidate is not released');
 const p2OpeningVersion=restoredSeason?(p2KnownPrior?p2PriorVersion:p2OpeningData.version):

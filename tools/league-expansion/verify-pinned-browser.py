@@ -61,16 +61,16 @@ with sync_playwright() as pw:
  # 2. Chooser.
  p.goto(base+'site/index.html');p.wait_for_selector('.club-choice')
  assert p.locator('#competition-choice button').count()==9
- for league,count,held in (('liga-portugal',18,['Moreirense','Rio Ave']),('eredivisie',18,[])):
+ for league,count,held in (('liga-portugal',18,[]),('eredivisie',18,[])):
   p.locator(f'#competition-choice [data-league="{league}"]').click()
   assert p.locator('.club-choice').count()==count
   off=[t.split('Not available')[0].strip() for t in p.locator('.club-choice:disabled > strong').all_text_contents()];assert off==held,off
   fits('choose-'+league)
- # A direct link to a held club must not start a career.
- p.goto(base+'site/career.html?save=11111111-1111-4111-8111-111111111111&club=Moreirense');p.wait_for_timeout(2500)
+ # A direct link to an MLS club must not start a career.
+ p.goto(base+'site/career.html?save=11111111-1111-4111-8111-111111111111&club=LA%20Galaxy');p.wait_for_timeout(2500)
  assert not p.evaluate("async()=>typeof getCareerRecord==='function'?Boolean(await getCareerRecord('11111111-1111-4111-8111-111111111111')):false")
  errs.clear()
- print('PASS chooser: nine leagues, two clubs on hold',flush=True)
+ print('PASS chooser: nine leagues, all 36 new clubs open',flush=True)
 
  # 3. Managed careers in both leagues: table, cups, budget, windows, phone widths.
  for league,club,cup,title,symbol in (('eredivisie','Telstar','knvb','KNVB Cup','€'),('liga-portugal','Benfica','taca','Taça de Portugal','€')):

@@ -32,7 +32,8 @@ const careerStartCatalog = id => worldLeagueIsPinned(id) ? careerPinnedCatalog :
 const careerStartLeague = club => careerLeagueCatalog.leagueFor(club) ?? careerPinnedCatalog.leagueFor(club);
 // Too few verified players for a full squad. They stay opponents until reviewed
 // players are approved; no invented player fills the gap.
-const careerClubsOnHold = Object.freeze({"Moreirense":"Only one verified goalkeeper","Rio Ave":"Only three verified midfielders"});
+// None now: the owner approved cover for Moreirense and Rio Ave on 1 January 2027.
+const careerClubsOnHold = Object.freeze({});
 const canStartCareerAt = club => careerClubs.includes(club) && !Object.hasOwn(careerClubsOnHold,club) && (pinnedCareersOpen || !worldLeagueIsPinned(careerStartLeague(club)?.id));
 const careerClubs = [...careerLeagueCatalog.playableClubs(),...careerPinnedCatalog.playableClubs()].sort((a,b)=>a.localeCompare(b,"en-GB"));
 
