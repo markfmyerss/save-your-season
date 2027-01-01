@@ -57,6 +57,11 @@ Published with explicit owner approval. Main was `269c1aa` before it. No known b
 - Owner approved publication from `fix/formation-control-alignment` on 2027-01-01. Owner screenshot showed the native iPhone formation picker shorter than lineup buttons. Mobile toolbar now has equal columns and explicit 2.75rem control heights; native select functionality retained with WebKit appearance reset and a CSS chevron. Formation label remains accessible, visually hidden in the mobile layout (visible on desktop). No gameplay/logic changes.
 - Only `career.html` inline CSS and label markup changed. Both club-colour Node regressions and static layout/style checks passed. Actual Safari appearance still requires owner confirmation after Pages deployment.
 
+## World standings and career image controls — scoped UI candidate (2027-01-01)
+
+- On `fix/world-review-layout`, not published. World standings now precede the overview cards, detail links and qualification/relegation rules. League/season filters, data-availability status and the MLS table selector remain above the standings. Career history image-format label, selector and download button use a compact full-width vertical mobile grid; selector retains native functionality with WebKit appearance reset and CSS chevron. Desktop remains flexible. No data, save or export-image logic changes.
+- Only `career.html` inline HTML/CSS and this handoff changed. Both club-colour Node regressions and HTML parser ordering/accessibility/control style checks passed. Actual mobile Safari visual verification outstanding. Next: owner publication approval.
+
 ## Previous START HERE — Phase C1 proposal awaiting the owner (Claude, 2027-01-01)
 
 Main is unchanged at `269c1aa`. Research and plan only: no runtime file changed.
