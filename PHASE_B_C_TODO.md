@@ -6,10 +6,12 @@
 
 ## B0 / C0 — Start every session here
 
-- [ ] Read AGENTS.md and the newest START HERE in HANDOFF.md. Check status, fetch both refs, switch to the expansion branch, pull fast-forward only; never discard dirty/unpushed work or force-push.
+**2026-12-31:** audit and baseline done: [PHASE-B0-AUDIT.md](tools/league-expansion/PHASE-B0-AUDIT.md). Two items open: the first scheduled January run had not started, and the owner decisions. B1 has not begun.
+
+- [x] Read AGENTS.md and the newest START HERE in HANDOFF.md. Check status, fetch both refs, switch to the expansion branch, pull fast-forward only; never discard dirty/unpushed work or force-push.
 - [ ] Finish the current January-sync acceptance prerequisite: inspect the first scheduled January run and confirm a fresh career opens; repeat the already approved Portugal/Netherlands roster dry run against real ESPN data, compare held/confirmed moves. Preserve the existing main workflow, strict evidence and review queue; no automated expansion confirmation, ledger writes, schedule changes or removal of MLS owner review without separate approval.
-- [ ] Record baseline branch/main heads, current tests and representative saves, including old pre-expansion saves and current `p2-market-expansion-v3-boundary` saves. Reconcile any later releases without overwriting their work.
-- [ ] Audit actual registry, fixtures, world ledger/history, qualification, save parsing, and UI assumptions before editing. Map every fixed seven-league/142-club/five-association count, split-year assumption, and pair-index fixture assumption. Create a short dependency matrix and baseline performance/storage measurements.
+- [x] Record baseline branch/main heads, current tests and representative saves, including old pre-expansion saves and current `p2-market-expansion-v3-boundary` saves. Reconcile any later releases without overwriting their work.
+- [x] Audit actual registry, fixtures, world ledger/history, qualification, save parsing, and UI assumptions before editing. Map every fixed seven-league/142-club/five-association count, split-year assumption, and pair-index fixture assumption. Create a short dependency matrix and baseline performance/storage measurements.
 - [ ] Agree with owner on any choices marked **DECISION** below before changing behavior. Preserve current market ratings/values, budgets, pathways, positions, loan rights, currencies and settings unless separately approved. Do not build unrelated challenges or Phase 7 features.
 
 ## Phase B — Background leagues (score-only, not manageable)

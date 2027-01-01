@@ -1,6 +1,23 @@
 # Save Your Season — league expansion handoff
 
-## START HERE — Zaragoza and Cartagena squads published (Claude, 2026-12-31)
+## START HERE — Phase B0 audited; waiting for the January run and owner decisions (Claude, 2026-12-31)
+
+**UNFINISHED: B0 is not complete and B1 has not begun.** Branch only. Production is unchanged at main `393011b`.
+
+- **January run:** the scheduled run due 00:11 UTC on 1 January had not started at 03:41 UTC. Other scheduled jobs are also hours apart, so GitHub may just be late. It was not started by hand, because in the window it can commit to main.
+- **Rehearsal of the same sync** (disconnected copy of main, no API-Football key): 142 of 142 squads, 0 confirmed, 6 held, no failure. Held: Chiedozie Ogbene, Djylian N'Guessan, Marc Domenech, Lorenzo Lucca, Formose Mendy, Hugo López. Three ledger and route verifiers passed, and new careers dated 1 January start in all seven leagues (Node VM, not a browser).
+- **Repeat 208-club dry run** dated 1 January: 208 of 208 squads, 35 review items (45 before), no API-Football requests. 31 involve MLS clubs only or an MLS club and an original-league club. The other four are Anisse Saidi, Kevin Paredes (Utrecht, new identity conflict), Mohamed Bamba and Mohamed Kaba. Comparison with the live sync waits for the real run.
+- **Audit:** [PHASE-B0-AUDIT.md](tools/league-expansion/PHASE-B0-AUDIT.md) has the baseline, dependency matrix, opening data check, rules and decisions. Main finding: switching on a background league today stops every career past its first summer from opening. Saves need a pinned league scope first.
+- **Files:** `tools/league-expansion/PHASE-B0-AUDIT.md`, `tools/league-expansion/probe-phase-b-activation.cjs` (new, read only), `PHASE_B_C_TODO.md`, `HANDOFF.md`.
+- **Checks:** 66 standalone verifiers and `tools/phase2/test-weekly-debut.py` passed. Not done: local browser test, live-site check (the sandbox cannot reach it).
+
+**Exact next step:**
+
+1. Read the first scheduled January run. If it failed or a new career does not open, fix that first. Compare its held and confirmed moves with the lists above and take held moves to the owner.
+2. Get the owner's three decisions at the end of the audit: relegation, cups, existing careers.
+3. Then B1: opening snapshots and refresh scripts for Liga Portugal and Eredivisie, inactive.
+
+## Previous START HERE — Zaragoza and Cartagena squads published (Claude, 2026-12-31)
 
 **PUBLISHED** with explicit owner approval: main `393011b`, Pages run 53058103297; manual pre-window sync run 53058262086 passed. The owner approved the 54 ratings, values, five position fixes and three removals in chat (`boundary-squad-decision.json`, `boundary-squad-proposal.json`).
 
