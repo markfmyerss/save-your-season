@@ -48,7 +48,7 @@ function tables(run){return plain(JSON.parse(run('JSON.stringify(careerWorld.cur
     const plainQ=allocateEuropeanPlaces({rankings,cupWinners:{},titleholders:{},template,association,performanceSpots:[],access:careerEuropeanAccess()});
     return {cases,coverage:plainQ.coverage,reason:plainQ.fields.europa.find(r=>r.club===rankings["liga-portugal"][2]).reason};
   })()`);
-  const b3=plain(run('b3'));assert.equal(b3.cases,84);assert(!('cup' in b3.coverage.eredivisie)&&b3.coverage.bundesliga.cup===false);assert.match(b3.reason,/approximated place/);
+  const b3=plain(run('b3'));assert.equal(b3.cases,84);assert(b3.coverage.eredivisie.cup===false&&b3.coverage.bundesliga.cup===false); // cups exist from Phase C1; no winner yet hereassert.match(b3.reason,/approximated place/);
   const race=plain(run('currentEuropeanPerformance()'));assert.equal(race.ranking.length,7);assert.equal(race.ranking.find(r=>r.id==='liga-portugal').clubs,5);assert.equal(race.ranking.find(r=>r.id==='eredivisie').clubs,6);
   assert.equal(run('currentEuropeanAssociations().Torreense'),'liga-portugal');assert(!run('worldUefaTopLeagues.includes("mls")||Object.keys(careerEuropeanAccess()).includes("mls")'));
   // An equal coefficient is settled by the real previous season: Portugal ahead of France, the Netherlands last.

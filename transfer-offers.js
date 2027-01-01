@@ -399,7 +399,20 @@ function recruitmentContext(club){
   const typical=ages.length?Math.max(22,Math.min(28,ages.reduce((sum,a)=>sum+a,0)/ages.length-1)):25;
   return {club,roster,byRole,standard,needs,average,wageCap,wageRoom,budget:remainingRecruitBudget(club),profile:marketProfiles[club]??{age:typical,style:"balanced recruitment"}};
 }
+// Moves and open bids from Portugal, the Netherlands and MLS to the five biggest
+// leagues this window. Recounted only when a move or bid changes.
+let stepUpCountCache={};
+function stepUpCeilingReached(seller,buyer){
+  if(typeof expansionPathwaysActive!=="function"||!expansionPathwaysActive()||seller===managedClub||buyer===managedClub||!expansionClubPolicy(seller))return false;
+  const rules=marketExpansionPolicy.pathways,top=club=>rules.topLeagues.includes(marketClubLeague(club));
+  if(!top(buyer)||top(seller))return false;
+  const key=marketWindowKey(),groups=pendingCpuBidGroups(),mark=key+"|"+transferMarketState.cpuMoves.length+"|"+groups.length;
+  if(stepUpCountCache.mark!==mark)stepUpCountCache={mark,count:transferMarketState.cpuMoves.filter(m=>m.windowKey===key&&m.kind!=="release"&&expansionClubPolicy(m.from)&&!top(m.from)&&top(m.to)).length
+    +groups.filter(g=>expansionClubPolicy(g.from)&&!top(g.from)&&g.bids.some(b=>top(b.club))).length};
+  return stepUpCountCache.count>=rules.stepUp.allRoutes[activeTransferWindow()==="january"?"january":"summer"];
+}
 function recruitmentScore(player,seller,ctx,kind="sale"){
+  if(stepUpCeilingReached(seller,ctx.club))return null;
   if(typeof expansionRouteAllowed==="function"&&!expansionRouteAllowed(player,seller,ctx.club,kind))return null;
   if(!player.position||ctx.club===seller||ctx.roster.length<11||ctx.roster.length>=34)return null;
   // No inferred Basque eligibility: this club only recruits known former Athletic players.

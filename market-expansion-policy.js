@@ -25,6 +25,9 @@ const pathways=Object.freeze({
     // The standouts mostly move in summer, and not all in their first one.
     starPotential:83,starInterest:{summer:.40,january:.10},
     perWindow:{summer:30,january:8},     // plausibility ceiling across all three leagues
+    // Every computer-club route together, ordinary rounds included. These are the
+    // approved test limits; sourced positions made ordinary moves far more common.
+    allRoutes:{summer:45,january:12},
     perRun:{summer:6,january:3},         // spreads business over the window
     perBuyer:2,perSeller:{summer:4,january:2},scouted:60
   }),

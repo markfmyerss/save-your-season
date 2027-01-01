@@ -2,8 +2,8 @@
 // Phase C1: managing Portuguese and Dutch clubs (save version 10, world version 8).
 //   node tools/league-expansion/verify-pinned-careers.cjs [MAIN_BEFORE_C1] [--seasons=N]
 // MAIN_BEFORE_C1 is a checkout of 269c1aa with today's data and the position fix.
-const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
-const {root,career,season,stripped,unattended,plain}=require('./background-career-harness.cjs');
+const assert=require('node:assert/strict'),path=require('node:path');
+const {withoutPinnedCareers,root,career,season,stripped,unattended,plain}=require('./background-career-harness.cjs');
 const args=process.argv.slice(2),baseline=args.find(a=>!a.startsWith('--')),seasons=Number(args.find(a=>a.startsWith('--seasons='))?.slice(10)??1);
 const pinned=['liga-portugal','eredivisie'],reopen=(t,raw)=>{t.c.reopenRaw=raw;return career(null,plain(t.run('parseSeasonSave(reopenRaw)')));};
 (async()=>{
@@ -107,16 +107,13 @@ const pinned=['liga-portugal','eredivisie'],reopen=(t,raw)=>{t.c.reopenRaw=raw;r
     console.log('PASS relegation notice for 16th to 18th');}
 
   // Switch-off: new careers return to version 9 and the original clubs; version 10 saves still open.
-  {const dir=fs.mkdtempSync(path.join(require('node:os').tmpdir(),'c1-off-'));
-    try{
-      for(const name of fs.readdirSync(root))if(!['.git','league-world.js'].includes(name))fs.symlinkSync(path.join(root,name),path.join(dir,name));
-      const source=fs.readFileSync(path.join(root,'league-world.js'),'utf8'),off=source.replace('const pinnedCareersOpen=true;','const pinnedCareersOpen=false;');assert.notEqual(off,source);
-      fs.writeFileSync(path.join(dir,'league-world.js'),off);
-      const t=career('Arsenal',null,dir);assert(await t.run('storeSeason()'));const save=JSON.parse(t.c.savedRaw);assert.equal(save.version,9);assert.equal(t.run('Object.hasOwn(seasonOpening.cups,"taca")'),false);
-      assert.equal(t.run('canStartCareerAt("Benfica")'),false);assert.equal(t.run('canStartCareerAt("Arsenal")'),true);
-      t.c.raw10=JSON.stringify(sample.save);const open=career(null,plain(t.run('parseSeasonSave(raw10)')),dir);assert.equal(open.run('managedClub'),'Ajax Amsterdam');assert(await open.run('storeSeason()'));assert.equal(JSON.parse(open.c.savedRaw).version,10);
-      console.log('PASS switch-off');
-    }finally{fs.rmSync(dir,{recursive:true,force:true});}}
+  await withoutPinnedCareers(async dir=>{
+    const t=career('Arsenal',null,dir);assert(await t.run('storeSeason()'));assert.equal(JSON.parse(t.c.savedRaw).version,9);assert.equal(t.run('Object.hasOwn(seasonOpening.cups,"taca")'),false);
+    assert.equal(t.run('canStartCareerAt("Benfica")'),false);assert.equal(t.run('canStartCareerAt("Arsenal")'),true);
+    t.c.raw10=JSON.stringify(sample.save);const open=career(null,plain(t.run('parseSeasonSave(raw10)')),dir);
+    assert.equal(open.run('managedClub'),'Ajax Amsterdam');assert(await open.run('storeSeason()'));assert.equal(JSON.parse(open.c.savedRaw).version,10);
+    console.log('PASS switch-off');
+  });
 
   // 5. Full seasons.
   for(const [club,mode] of [['Benfica','realistic'],['Telstar','manual'],['Arsenal','realistic']]){

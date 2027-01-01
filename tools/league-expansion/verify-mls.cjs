@@ -3,7 +3,7 @@
 //   node tools/league-expansion/verify-mls.cjs [published main checkout] [--seasons=N] [--realistic]
 // With a checkout: careers saved there on nine leagues must play on identically.
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),{runInNewContext}=require('node:vm');
-const {root,career,season,stripped,unattended,plain}=require('./background-career-harness.cjs');
+const {withoutPinnedCareers,root,career,season,stripped,unattended,plain}=require('./background-career-harness.cjs');
 const args=process.argv.slice(2),baseline=args.find(a=>!a.startsWith('--')),seasons=Number(args.find(a=>a.startsWith('--seasons='))?.slice(10)??2),mode=args.includes('--realistic')?'realistic':'manual';
 (async()=>{
   const first=career('Arsenal'),{run}=first,json=e=>JSON.parse(run('JSON.stringify('+e+')'));
@@ -110,7 +110,8 @@ const args=process.argv.slice(2),baseline=args.find(a=>!a.startsWith('--')),seas
     }
     const play=async where=>{let q=99;const real=Math.random;Math.random=()=>{q=(Math.imul(q,1664525)+1013904223)>>>0;return q/4294967296;};const t=career('Arsenal',null,where);Math.random=real;const s=JSON.parse(await season(t,'realistic'));
       delete s.savedAt;delete s.version;delete s.world.version;delete s.world.leagues;delete s.world.mls;return JSON.stringify(s);};
-    assert.equal(await play(root),await play(dir),'MLS changed the rest of the game');console.log('PASS with MLS added, everything else in the save is identical after a full season and summer');
+    // Phase C1's cups would differ too, so compare with its switch off.
+    assert.equal(await withoutPinnedCareers(play),await play(dir),'MLS changed the rest of the game');console.log('PASS with MLS added, everything else in the save is identical after a full season and summer');
   }
 
   // 7. Whole career seasons, with transfers, loans and rollover.
