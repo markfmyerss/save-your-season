@@ -31,8 +31,8 @@ Published with explicit owner approval. Main was `269c1aa` before it. No known b
 
 ## Managed league table footer — scoped UI candidate (2027-01-01)
 
-- Owner approved publication from `fix/standings-footer` on 2027-01-01. Managed-league standings now appear immediately beneath the title and tabs, followed by the colour key, league rules and season/update note, before latest results. The managed-club legend key uses the existing club accent, matching the highlighted row. No data or logic changes; World view unchanged.
-- Changed `career.html`, `touchline.css` and `verify-club-color-accents.cjs` (new cache suffix and legend check). HTML parser confirmed the element order; jersey and club accent Node tests pass for 208 palettes. Browser/mobile visual check outstanding. Next: verify the live Pages deployment and mobile appearance.
+- Published to main with owner approval from `fix/standings-footer` at `6a6eee7` on 2027-01-01. Managed-league standings now appear immediately beneath the title and tabs, followed by the colour key, league rules and season/update note, before latest results. The managed-club legend key uses the existing club accent, matching the highlighted row. No data or logic changes; World view unchanged.
+- Changed `career.html`, `touchline.css` and `verify-club-color-accents.cjs` (new cache suffix and legend check). HTML parser confirmed the element order; jersey and club accent Node tests pass for 208 palettes. Browser/mobile visual check outstanding. Main verified: element order and cache suffix correct. Live Pages deployment and mobile appearance not independently verified.
 
 ## Previous START HERE — Phase C1 proposal awaiting the owner (Claude, 2027-01-01)
 
