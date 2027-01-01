@@ -50,7 +50,7 @@ function worldRestoreV2(save,primary){
 function worldRestoreV3(save,primary){
   const w=save.world,year=save.opening.year??2026,scope=worldPinnedLeagues(w),others=worldBackgroundLeagues(primary,scope).filter(id=>save.version>=5||!worldSecondTier(id));
   const archiveIds=save.version>=6?scope:others;
-  if(!w||w.version!==(save.version>=9?7:save.version>=8?6:save.version>=6?5:save.version>=5?4:3)||w.primaryLeagueId!==primary||w.year!==year||!Array.isArray(w.current)||w.current.length>others.length||!w.history)throw Error("Invalid world save");
+  if(!w||w.version!==(save.version>=10?8:save.version>=9?7:save.version>=8?6:save.version>=6?5:save.version>=5?4:3)||w.primaryLeagueId!==primary||w.year!==year||!Array.isArray(w.current)||w.current.length>others.length||!w.history)throw Error("Invalid world save");
   const history=unpackWorldHistoryChunks(w.history);
   if(!Array.isArray(history)||history.length>(year-2026)*others.length)throw Error("Invalid background history");
   const seen=new Set();
@@ -75,13 +75,13 @@ function worldRestoreV3(save,primary){
     }
   }else{
     for(let archive=save.archive;archive;archive=archive.prior){
-      const id=archive.leagueId??careerLeagueCatalog.leagueFor(save.managedClub??originalManagedClub)?.id;
-      if(!worldLeagueIsPlayable(id)||archive.year>=year||seen.has(id+":"+archive.year))throw Error("Duplicate or invalid managed archive");
+      const id=archive.leagueId??careerStartLeague(save.managedClub??originalManagedClub)?.id;
+      if(!worldLeagueIsPlayable(id)||worldLeagueIsPinned(id)&&w.version!==8||archive.year>=year||seen.has(id+":"+archive.year))throw Error("Duplicate or invalid managed archive");
       seen.add(id+":"+archive.year);
     }
   }
   worldMembership(primary,save.opening,w.current);
-  return {version:w.version,...(w.version>=6?{leagues:w.leagues.slice()}:{}),primaryLeagueId:primary,year,current:w.current,history,...(w.version===7?{mls:restoreMls(w.mls,year,save.clock)}:{})};
+  return {version:w.version,...(w.version>=6?{leagues:w.leagues.slice()}:{}),primaryLeagueId:primary,year,current:w.current,history,...(w.version===8?{managed:w.managed.slice(),cups:w.cups.slice()}:{}),...(w.version>=7?{mls:restoreMls(w.mls,year,save.clock)}:{})};
 }
 function worldMembership(primary,opening,records){
   const seasons=[{leagueId:primary,clubs:opening.table.map(r=>r[0])},...records.map(r=>({leagueId:r.ledger.leagueId,clubs:r.ledger.clubs}))];
@@ -104,7 +104,7 @@ function worldRecord(ledger,real=[],relegated=[]){
   return {ledger,real,origins:ledger.days.slice(),relegated};
 }
 function worldOpeningData(id){return runtimeLeagueProviders[id]?.openingData()??backgroundLeagueData[id];}
-function worldInitialSeason(primary,opening,clock,today,restored,scope=worldActiveLeagues,mls=null){
+function worldInitialSeason(primary,opening,clock,today,restored,scope=worldActiveLeagues,mls=null,managed=false){
   if(restored?.world?.version>=5)return restored.world;
   const year=opening.year??2026,old=restored?.world;
   const current=old?.version>=3?old.current.slice():old?.version===2&&old.current?[old.current]:[],history=old?.version>=2?old.history.slice():[];
@@ -121,9 +121,9 @@ function worldInitialSeason(primary,opening,clock,today,restored,scope=worldActi
       current.push(record);
     }
   }
-  return {...worldVersionFields(scope,mls),primaryLeagueId:primary,year,current,history,...(mls?{mls}:{})};
+  return {...worldVersionFields(scope,mls,managed),primaryLeagueId:primary,year,current,history,...(mls?{mls}:{})};
 }
-const worldVersionFields=(scope,mls=null)=>scope===worldExpandedLeagues&&scope.length>worldActiveLeagues.length?mls?{version:7,leagues:worldMlsLeagueList.slice()}:{version:6,leagues:scope.slice()}:{version:5};
+const worldVersionFields=(scope,mls=null,managed=false)=>scope===worldExpandedLeagues&&scope.length>worldActiveLeagues.length?mls?managed?{version:8,leagues:worldMlsLeagueList.slice(),managed:worldManagedLeagueList.slice(),cups:Object.values(worldPinnedCups)}:{version:7,leagues:worldMlsLeagueList.slice()}:{version:6,leagues:scope.slice()}:{version:5};
 // Separate deterministic PRNG; no shared Math.random consumption.
 function worldRandom(key){
   let hash=2166136261;
@@ -258,6 +258,6 @@ function worldNextSeason(world,opening,movement){
   });
   worldMembership(primary,opening,current);
   const mls=world.mls?nextMlsSeason(world.mls,year):null;
-  return {...worldVersionFields(scope,mls),primaryLeagueId:primary,year,current,history,...(mls?{mls}:{})};
+  return {...worldVersionFields(scope,mls,world.version===8),primaryLeagueId:primary,year,current,history,...(mls?{mls}:{})};
 }
 function worldSaveState(world){return {...world,history:packWorldHistoryChunks(world.history),...(world.mls?{mls:mlsSaveState(world.mls)}:{})};}

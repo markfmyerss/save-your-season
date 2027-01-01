@@ -637,7 +637,7 @@ function p2ReviewedOverall(key,position,overall){
 // Use the same coherent date as calendar.js (all active world fixture feeds).
 // Old saves without the embedded prefix intentionally stay on their original catalogue.
 const liveSquadStartDate=typeof liveSquadData==="undefined"?null:restoredSeason?null:coherentLiveStart(
- new Intl.DateTimeFormat("en-CA",{timeZone:careerLeagueCatalog.leagueFor(managedClub)?.timeZone??"Europe/London",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date()),
+ new Intl.DateTimeFormat("en-CA",{timeZone:careerStartLeague(managedClub)?.timeZone??"Europe/London",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date()),
  [{fixtures:leagueFixtures},laLigaData,...Object.values(continentalLeagueData),...Object.values(secondTierLeagueData)]);
 function pinnedOpeningEvents(){
  if(!p2OpeningEnabled||!p2OpeningProfile.liveSquads||typeof liveSquadData==="undefined")return [];
@@ -777,11 +777,14 @@ function p2TransferProvenance(player){
  return Object.fromEntries([...(player.expansionProfileVersion?["primaryPosition","modeledValue"]:[]),"p2OpeningKey","p2ExternalKey","p2ExternalMatchOnly","p2Aliases","p2ReviewedPersonId","p2OpeningOverall","p2RatingConfidence","p2PriceSource","verifiedSenior","reserveAffiliation","birthDate","transfermarktId","originalClub","expansionProfileVersion","expansionKey"].filter(k=>Object.hasOwn(player,k)).map(k=>[k,player[k]]));
 }
 // Before any runtime code can seed development from the old hand-built United snapshot.
-if(p2OpeningEnabled&&!restoredSeason){
- const rows=p2PrimaryRoster(managedClub);if(!rows)throw Error("Missing primary opening squad");
+function p2OpenManagedSquad(rows){
+ if(!rows?.length)throw Error("Missing primary opening squad");
  snapshot.clubs=[{id:managedClubId,name:managedClub}];
  snapshot.players=rows.map(p=>({...p,id:"career-"+p2Fold(p.name),currentClubId:managedClubId}));
+ if(new Set(snapshot.players.map(p=>p.id)).size!==rows.length)throw Error("Duplicate opening squad identity");
 }
+const p2ManagesPinnedClub=worldLeagueIsPinned(careerStartLeague(managedClub)?.id);
+if(p2OpeningEnabled&&!restoredSeason&&!p2ManagesPinnedClub)p2OpenManagedSquad(p2PrimaryRoster(managedClub));
 
 // The external roster audit is unfinished. Its existing match/cup inputs may
 // still simulate opponents in this *trial*, but cannot introduce unreviewed
@@ -849,14 +852,15 @@ function expansionRouteStatus(player,seller,buyer,kind="sale"){
  if(!expansionClubPolicy(seller)&&!expansionClubPolicy(buyer))return {allowed:true,reason:null};
  const roster=typeof marketCpuRoster==="function"&&expansionClubPolicy(seller)?marketCpuRoster(seller):[];
  const index=player&&roster.length?marketRosterPlayerIndex(roster,player):-1;
- const current=index>=0?roster[index]:null;
+ // The managed squad is the manager's own list, not a computer roster.
+ const current=seller===worldCanonicalClub(managedClub??"")?player??null:index>=0?roster[index]:null;
  const date=marketToday();
  // Academy players and others who joined during the career have no opening row.
  const joinedInCareer=expansionUsesEstimates()&&Boolean(current)&&!current.expansionProfileVersion;
  const careerOwned=Boolean(current&&(joinedInCareer||expansionLoanResolved(current)||marketExpansionPolicy.isoDate(current.careerContract?.expiry)&&
   current.careerContract.expiry>=date)&&!realWorldLoanInfo(current,seller)&&!activeCareerLoanForMarketPlayer({...current,club:seller}));
  const buyerLeagueId=careerWorldMembership.get(buyer)??careerLeagueCatalog.leagueFor(buyer)?.id??expansionClubPolicy(buyer)?.leagueId??null;
- return marketExpansionPolicy.route(activeMarketExpansion,{player,seller,buyer,kind,date,careerOwned,buyerLeagueId,effectiveRow:expansionPlayerRecord(player)});
+ return marketExpansionPolicy.route(activeMarketExpansion,{player,seller,buyer,kind,date,careerOwned,buyerLeagueId,effectiveRow:expansionPlayerRecord(player),loans:careerManagesPinned});
 }
 function expansionRouteAllowed(player,seller,buyer,kind="sale"){return expansionRouteStatus(player,seller,buyer,kind).allowed;}
 function expansionBudget(club,window){
@@ -929,10 +933,13 @@ function p2ExternalRoster(club){
  // These identities were kept out of the external projection; preserve only
  // explicit active reviewed borrower records, and never resurrect returned loans.
  for(const l of p2LoanRows)if(l.activeLoan&&!([...p2KeyIndex.values()].some(e=>liveSquadProjection?.edits.get(e.key)?.registrationChanged&&p2EntryMatches(p2OpeningPlayer(e),l,true)))&&l.projection==="borrower-external-existing"&&worldCanonicalClub(l.currentClub)===club){
-  const p=p2ReviewedLoanPlayer(l);if(!realLoanReturnForPlayer(p,club))rows.push(p);
+  const p=p2ReviewedLoanPlayer(l);if(typeof realLoanReturnForPlayer!=="function"||!realLoanReturnForPlayer(p,club))rows.push(p); // none at the opening
  }
  return rows;
 }
+// Portuguese and Dutch squads are released in the external index, so a managed
+// one opens here, from the same rows the club has in every other career.
+if(p2OpeningEnabled&&!restoredSeason&&p2ManagesPinnedClub)p2OpenManagedSquad(p2ExternalRoster(managedClub));
 function p2ExternalMatchRoster(club,roster){
  if(!p2ExternalEnabled||p2HasPrimaryClub(club))return roster;
  club=worldCanonicalClub(club);

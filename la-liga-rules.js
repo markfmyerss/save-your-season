@@ -42,6 +42,8 @@ function rankLaLiga(rows, matches, overallOrder) {
 
 function winterTransferWindow(year, laLiga, id) {
   if(id==="serie-a")return {opening:year+"-12-28",closing:(year+1)+"-02-01"};
+  // Portugal (league notice no. 1) and the Netherlands (KNVB), 2026/27. Later seasons assume the same dates.
+  if(id==="liga-portugal"||id==="eredivisie")return {opening:(year+1)+"-01-04",closing:(year+1)+(id==="eredivisie"?"-02-02":"-02-01")};
   // La Liga's 2026/27 dates are confirmed. The same dates are used for the simulated 2027/28 season.
   const day = laLiga ? "02" : "01";
   return {opening:(year + 1) + "-01-" + day, closing:(year + 1) + "-02-" + day};

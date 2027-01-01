@@ -216,7 +216,9 @@ const marketStateFor=player=>transferMarketState.status[player.id]??{status:"ope
 const marketWindowYear=()=>activeTransferWindow()==="summer"&&!atEnd?seasonYear-1:seasonYear;
 const marketWindowKey=()=>marketWindowYear()+":"+activeTransferWindow();
 const summerMarketStart=year=>(year+1)+"-07-01";
-const summerMarketEnd=year=>(year+1)+"-09-01";
+// Portugal and the Netherlands closed on 4 and 2 September 2026. Later years assume the same.
+const pinnedSummerDeadline={"liga-portugal":"-09-04",eredivisie:"-09-02"}[careerLeagueId]??"-09-01";
+const summerMarketEnd=year=>(year+1)+pinnedSummerDeadline;
 const summerMarketMaxDays=()=>Math.max(0,Math.round((Date.parse(nextSeasonKickoff)-Date.parse(summerMarketStart(seasonYear)))/86400000)-1);
 function migrateSummerMarketClock(){
   if(transferMarketState.summerStartJuly1)return false;
@@ -350,13 +352,16 @@ const roundTransferFee=n=>Math.max(.05,Math.round(n*20)/20);
 function clubRecruitBudget(club){
   const window=activeTransferWindow();
   const scoped=typeof expansionBudget==="function"?expansionBudget(club,window):undefined;
-  if(scoped!==undefined)return scoped;
+  // In a Portuguese or Dutch career these clubs are the managed league, with
+  // budgets that follow each season like any other managed league.
+  if(scoped!==undefined&&!(isPinnedCareer&&currentClubBudgets().has(club)))return scoped;
   const cache=transferMarketState.windowBudgets[marketWindowKey()]??={};
   if(Number.isFinite(cache[club]))return cache[club];
   if(typeof expansionMlsBuyer==="function"&&expansionMlsBuyer(club))
     return cache[club]=marketExpansionPolicy.mlsAllowance(marketCpuRoster(club).reduce((n,p)=>n+marketValueMillions(p,club),0),window);
   const domestic=(window==="summer"&&!atEnd?null:currentClubBudgets().get(club)?.[window]);
   if(Number.isFinite(domestic))return cache[club]=domestic;
+  if(scoped!==undefined)return cache[club]=scoped;
   const total=marketCpuRoster(club).reduce((n,p)=>n+marketValueMillions(p,club),0);
   const tier=worldSecondTier(careerWorldMembership.get(club)??careerLeagueCatalog.leagueFor(club)?.id);
   const estimate=tier?Math.max(window==="summer"?1:.5,total*(window==="summer"?.08:.025)):Math.max(window==="summer"?5:2,Math.min(window==="summer"?150:60,total*(window==="summer"?.18:.075)));

@@ -6,7 +6,7 @@ const careerBootPromise=(async()=>{
     const params=new URLSearchParams(location.search), requested=params.get("save");
     const id=validCareerId(requested)?requested:legacyCareerId;
     careerInitialRecord=await openStoredCareer(id);
-    if(!careerInitialRecord&&!(id!==legacyCareerId&&careerClubs.includes(params.get("club")))){
+    if(!careerInitialRecord&&!(id!==legacyCareerId&&canStartCareerAt(params.get("club")))){
       location.replace("./#my-saves");return false;
     }
     for(const src of careerRuntimeScripts){

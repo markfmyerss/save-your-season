@@ -10,7 +10,23 @@ const averageSpending = amounts => amounts.reduce((total, amount) => total + amo
 const promotedJanuaryAverage = isSecondTierCareer?.5:isContinentalCareer?3*poundsPerEuro:isLaLigaCareer
   ? averageSpending(laLigaCareerData.promotedJanuaryEurMillions) * poundsPerEuro
   : averageSpending(promotedJanuarySpending);
-function clubBudget(history, position = history.priorPosition, summerBalance = history.summerBalanceEurMillions * poundsPerEuro, simulated = false, leagueId=careerLeagueId) {
+// Portugal and the Netherlands (Phase C1): the approved opening figures. Later
+// seasons scale them by finish and by how the squad's value has changed, without
+// the larger leagues' £5m January floor.
+function pinnedClubBudget(history,position,summerBalance,simulated,leagueId,squadValue){
+  const clamp=(n,low,high)=>Math.min(high,Math.max(low,n)),round=n=>Math.round(n*100)/100;
+  const finish=simulated?1.15-.30*(position-1)/(worldLeagueDefinition(leagueId).clubCount-1):1;
+  const growth=simulated&&Number.isFinite(squadValue)?clamp(squadValue/history.openingValueGbpMillions,.6,2.5):1;
+  const january=history.approved.january*finish*growth,summer=history.approved.summer*finish*growth;
+  return {
+    january:simulated?round(Math.max(.25,clamp(january+.1*summerBalance,.5*january,1.25*january))):january,
+    summer:simulated?round(Math.max(.75,summer)):summer,
+    summerBalance,
+    ...(simulated?{position}:{}),
+  };
+}
+function clubBudget(history, position = history.priorPosition, summerBalance = history.summerBalanceEurMillions * poundsPerEuro, simulated = false, leagueId=careerLeagueId, squadValue=null) {
+  if(history.approved)return pinnedClubBudget(history,position,summerBalance,simulated,leagueId,squadValue);
   const definition=worldLeagueDefinition(leagueId),lower=worldSecondTier(leagueId);
   const januaryFloor=lower?.5:leagueId==="la-liga"?averageSpending(laLigaCareerData.promotedJanuaryEurMillions)*poundsPerEuro:leagueId==="premier-league"?averageSpending(promotedJanuarySpending):3*poundsPerEuro;
   const fcSummer = Math.round(history.summerEurMillions * poundsPerEuro);
@@ -77,7 +93,8 @@ function calculateMembershipBudgets(clubs,id,priorRows,sourceYear){
       const value=Math.max(lower?3:12,players.reduce((n,p)=>n+marketValueMillions(p,club),0));
       inputs={summerEurMillions:Math.max(lower?1:5,value*(lower?.08:.11)/poundsPerEuro),summerBalanceEurMillions:0,january:[Math.max(lower?.5:3,value*(lower?.025:.035))],squadValueGbpMillions:value,priorPosition:position};
     }
-    return [club,clubBudget(inputs,position,balances.get(club),true,id)];
+    const squadValue=inputs.approved?(club===managedClub?managedPlayers():marketCpuRoster(club)).filter(p=>!realWorldLoanInfo(p,club)&&!activeIncomingLoanForPlayer(p)).reduce((n,p)=>n+marketValueMillions(p,club),0):null;
+    return [club,clubBudget(inputs,position,balances.get(club),true,id,squadValue)];
   });
 }
 

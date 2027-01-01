@@ -25,7 +25,16 @@ function shortlistKey(id, club) {
 const originalManagedClub = "Manchester United";
 const premierCareerClubs = startingTable.map(([club]) => club);
 const careerLeagueCatalog = createWorldOpeningCatalog({...Object.fromEntries(Object.entries(secondTierLeagueData).map(([id,d])=>[id,d.table.map(r=>r[0])])),"premier-league":premierCareerClubs,"la-liga":[...laLigaClubNames],...Object.fromEntries(europeanScouting.filter(l=>worldContinentalLeague(l.key)).map(l=>[l.key,l.clubs.map(c=>c.name)]))});
-const careerClubs = careerLeagueCatalog.playableClubs();
+// Phase C1: the Portuguese and Dutch clubs are kept apart from the original
+// catalogue, which older careers still use to tell where a club belongs.
+const careerPinnedCatalog = createWorldOpeningCatalog(worldScopedClubs);
+const careerStartCatalog = id => worldLeagueIsPinned(id) ? careerPinnedCatalog : careerLeagueCatalog;
+const careerStartLeague = club => careerLeagueCatalog.leagueFor(club) ?? careerPinnedCatalog.leagueFor(club);
+// Too few verified players for a full squad. They stay opponents until reviewed
+// players are approved; no invented player fills the gap.
+const careerClubsOnHold = Object.freeze({"Moreirense":"Only one verified goalkeeper","Rio Ave":"Only three verified midfielders"});
+const canStartCareerAt = club => careerClubs.includes(club) && !Object.hasOwn(careerClubsOnHold,club) && (pinnedCareersOpen || !worldLeagueIsPinned(careerStartLeague(club)?.id));
+const careerClubs = [...careerLeagueCatalog.playableClubs(),...careerPinnedCatalog.playableClubs()].sort((a,b)=>a.localeCompare(b,"en-GB"));
 
 // Optional presentation preference; old saves intentionally omit this field.
 const careerCurrencySymbols = Object.freeze({GBP:"£",USD:"$",EUR:"€"});
@@ -36,7 +45,10 @@ const seasonSaveVersion = 7;
 const pinnedLeaguesSaveVersion = 8;
 // Version 9 is version 8 plus the separate MLS record (world version 7).
 const mlsSaveVersion = 9;
-const careerSaveVersionFor = world => world?.version===7 ? mlsSaveVersion : world?.version===6 ? pinnedLeaguesSaveVersion : seasonSaveVersion;
+// Version 10 (Phase C1): new careers that can manage Portuguese and Dutch clubs
+// and play both added cups (world version 8).
+const pinnedCareerSaveVersion = 10;
+const careerSaveVersionFor = world => world?.version===8 ? pinnedCareerSaveVersion : world?.version===7 ? mlsSaveVersion : world?.version===6 ? pinnedLeaguesSaveVersion : seasonSaveVersion;
 
 function seasonDate(value) {
   return typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value)
@@ -85,8 +97,8 @@ function expandCareerLeague(league){
 }
 
 // V4 adds cup and qualification records to the existing compressed opening.
-function validatePhase6dOpening(opening,clock,leagueId){
-  const keys=["fa","carabao","copa","dfb","coppa","cdf",...Object.values(worldPlayoffKeys)];
+function validatePhase6dOpening(opening,clock,leagueId,pinnedCups=false){
+  const keys=["fa","carabao","copa","dfb","coppa","cdf",...(pinnedCups?Object.values(worldPinnedCups):[]),...Object.values(worldPlayoffKeys)];
   if(opening.cups!==undefined){
     if(!opening.cups||typeof opening.cups!=="object"||Array.isArray(opening.cups))throw Error("Invalid cup collection");
     for(const [key,state] of Object.entries(opening.cups)){
@@ -117,10 +129,10 @@ function parseSeasonSave(raw) {
   const save = unpackCareerSaveSections(JSON.parse(raw));
   const {opening, clock, league, transfers, teamSheet} = save;
   if(save.displayCurrency!==undefined&&!validCareerCurrency(save.displayCurrency))throw Error("Invalid display currency");
-  const originalLeague=careerLeagueCatalog.leagueFor(save.managedClub ?? originalManagedClub);
+  const originalLeague=careerStartLeague(save.managedClub ?? originalManagedClub);
   const leagueDefinition=save.version>=5?worldLeagueDefinition(save.world?.primaryLeagueId):originalLeague;
-  if(!worldLeagueIsPlayable(leagueDefinition?.id)||!originalLeague||leagueDefinition.country!==originalLeague.country||save.version<6&&leagueDefinition.id!==originalLeague.id)throw Error("Invalid managed league identity");
-  if (![1,2,3,4,5,6,seasonSaveVersion,pinnedLeaguesSaveVersion,mlsSaveVersion].includes(save.version) || (save.version<3&&worldContinentalLeague(leagueDefinition?.id)) || (save.version<5&&worldSecondTier(leagueDefinition?.id)) || !seasonDate(opening.startDate) || !seasonDate(clock.date)
+  if(!worldLeagueIsPlayable(leagueDefinition?.id)||!originalLeague||leagueDefinition.country!==originalLeague.country||save.version<6&&leagueDefinition.id!==originalLeague.id||worldLeagueIsPinned(leagueDefinition.id)&&save.version!==pinnedCareerSaveVersion)throw Error("Invalid managed league identity");
+  if (![1,2,3,4,5,6,seasonSaveVersion,pinnedLeaguesSaveVersion,mlsSaveVersion,pinnedCareerSaveVersion].includes(save.version) || (save.version<3&&worldContinentalLeague(leagueDefinition?.id)) || (save.version<5&&worldSecondTier(leagueDefinition?.id)) || !seasonDate(opening.startDate) || !seasonDate(clock.date)
     || !leagueDefinition || !careerClubs.includes(save.managedClub ?? originalManagedClub)
     || !opening.table?.some(([club]) => club === (save.managedClub ?? originalManagedClub))
     || !Array.isArray(opening.fixtures) || !Array.isArray(opening.realResults) || opening.table?.length !== leagueDefinition.clubCount
@@ -138,7 +150,7 @@ function parseSeasonSave(raw) {
   }
   if(save.archive!==undefined)save.archive=unpackCareerArchiveYears(save.archive);
   save.world=save.version===1?restoreCareerWorld(save,careerLeagueCatalog):save.version===2?worldRestoreV2(save,leagueDefinition.id):worldRestoreV3(save,leagueDefinition.id);
-  if(save.version>=4)validatePhase6dOpening(opening,clock,leagueDefinition.id);
+  if(save.version>=4)validatePhase6dOpening(opening,clock,leagueDefinition.id,save.version===pinnedCareerSaveVersion);
   if(save.version>=6)validateMovementSave(save,originalLeague.id);
   save.league=expandCareerLeague(league);
   if(save.development?.customRatings!==undefined){

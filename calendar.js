@@ -59,7 +59,7 @@ if (!Object.hasOwn(seasonOpening, "cpuRosters")) {
 }
 const seasonYear = seasonOpening.year ?? 2026;
 const careerWorld = worldInitialSeason(careerLeagueId,seasonOpening,restoredSeason?.clock??{date:seasonOpening.startDate,atEnd:false},leagueToday,restoredSeason,careerWorldLeagues,
-  careerOpensMls?{current:openMlsSprint(mlsOpeningData,seasonOpening.startDate,()=>1),history:[]}:null);
+  careerOpensMls?{current:openMlsSprint(mlsOpeningData,seasonOpening.startDate,()=>1),history:[]}:null,careerManagesPinned);
 const careerWorldMembership = worldMembership(careerLeagueId,seasonOpening,careerWorld.current);
 const finalSeasonYear = 2039;
 const {opening:januaryOpening, closing:januaryClosing} = winterTransferWindow(seasonYear, isSpanishCareer,careerLeagueId);
@@ -1020,7 +1020,7 @@ function matchScore(match) {
 
 function fixtureSetup(fixture){
   const [home,away]=fixture.home?[managedClub,fixture.opponent]:[fixture.opponent,managedClub];
-  return [home,away,fixture.stage==="final"&&fixture.competition!=="promotion-esp",{competition:fixture.competition,stage:fixture.stage,id:fixture.id}];
+  return [home,away,cupNeutralVenue(fixture.competition,fixture.stage),{competition:fixture.competition,stage:fixture.stage,id:fixture.id}];
 }
 function kickOffManagedFixture(fixture) {
   leadershipBeginMatch(fixture);
@@ -1176,7 +1176,7 @@ function advanceSeason() {
     const row=otherMatches.shift(), [,home,away,competition]=row;
     if(isCupCompetition(competition)&&allCupState(seasonOpening,competition).background){finishBackgroundCupMatch(row);return true;}
     if(europeanKeys.includes(competition)||isCupCompetition(competition)){
-      const match=createLeagueMatch(home,away,row[5]==="final"&&competition!=="promotion-esp",{competition,stage:row[5],id:row[4]});
+      const match=createLeagueMatch(home,away,cupNeutralVenue(competition,row[5]),{competition,stage:row[5],id:row[4]});
       while(match.minute<matchLength(match))advanceFixtureMatch(match,isCupCompetition(competition)?row:null);
       if(isCupCompetition(competition))finishDomesticCupMatch(match,row);else finishChampionsMatch(match,row);
     }else simulateOtherMatch(home, away);
@@ -1672,7 +1672,8 @@ function initializeSeason() {
     document.querySelector("#calendar-data-source").href = "https://github.com/oladeeayo/open-matchday";
     for (const note of document.querySelectorAll("[data-premier-source]")) note.hidden = true;
     document.querySelector("#la-liga-budget-note").hidden = !isLaLigaCareer;
-    document.querySelector("#continental-budget-note").hidden = !isContinentalCareer&&!isSecondTierCareer;
+    document.querySelector("#continental-budget-note").hidden = !isContinentalCareer&&!isSecondTierCareer&&!isPinnedCareer;
+    if(isPinnedCareer)document.querySelector("#continental-budget-note").textContent="Starting budgets, most player values and most wages are estimates, not club accounts. Contract end dates are estimated. Squad registration limits and locally trained player rules are not enforced. Opening individual match statistics are unavailable.";
     if(isSecondTierCareer)document.querySelector("#continental-budget-note").textContent="Starting budgets and most player values are modeled from December squad-value estimates; they are not verified individual valuations or club accounts. Opening individual match statistics are unavailable.";
   }
   document.querySelector("#season-label").textContent = careerLeagueName + " · " + seasonYear + "/" + String(seasonYear + 1).slice(-2);
