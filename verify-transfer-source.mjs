@@ -19,9 +19,12 @@ const pick=(club,n)=>primary.clubs[club].filter(r=>r[3]&&Number.isInteger(r[6])&
 const plan=[["Sevilla FC","Villarreal CF","Transfer","permanent"],["FC Augsburg","SC Freiburg","Loan","loan"],["Udinese Calcio","Genoa CFC","Transfer",/Origin roster still lists/,"stays"],["LOSC Lille","OGC Nice",null,/no matching move/],["Torino FC","Bologna FC 1909","Return from loan",/confirm the owner/],["Getafe CF","Villarreal CF","Transfer",/not yet corroborated/,"absent"]].map(([from,to,type,want,mode])=>({row:pick(from,3),from,to,type,want,mode}));
 const dir=mkdtempSync(join(tmpdir(),"sys-source-"));
 try{
- for(const n of readdirSync(root))if(![".git","refresh-live-squads.mjs","transfer-source.mjs","live-squad-data.js","live-squad-review.json","verify-transfer-source.mjs"].includes(n))symlinkSync(join(root,n),join(dir,n));
- for(const n of ["refresh-live-squads.mjs","transfer-source.mjs"])copyFileSync(join(root,n),join(dir,n));
+ for(const n of readdirSync(root))if(![".git","refresh-live-squads.mjs","transfer-source.mjs","live-squad-rosters.mjs","live-squad-data.js","live-squad-review.json","live-squad-reviewed.json","live-squad-review-decisions.json","verify-transfer-source.mjs"].includes(n))symlinkSync(join(root,n),join(dir,n));
+ for(const n of ["refresh-live-squads.mjs","transfer-source.mjs","live-squad-rosters.mjs"])copyFileSync(join(root,n),join(dir,n));
  writeFileSync(join(dir,"live-squad-data.js"),"const liveSquadData="+JSON.stringify({schema:1,events:[]})+";\n");
+ // Synthetic fixtures must not ingest the real owner-approved ledger.
+ writeFileSync(join(dir,"live-squad-reviewed.json"),"[]\n");
+ writeFileSync(join(dir,"live-squad-review-decisions.json"),"[]\n");
  const cache=join(dir,"cache-test");mkdirSync(cache);
  writeFileSync(join(cache,"transfers.csv.gz"),gzipSync("player_id,transfer_date,from_club_name,to_club_name,transfer_fee,player_name\n"+"1,2020-01-01,A,B,0,Old\n".repeat(10001)));
  writeFileSync(join(cache,"pl-transfers.csv"),"tm_id,from_club,to_club,fee_type,fee_eur,transfer_id\n"+"1,A,B,loan,,1\n".repeat(101));

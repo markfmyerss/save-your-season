@@ -234,3 +234,19 @@ incomplete primary squads. Never commit speculative deals or rewrite published
 events. The workflow uploads held candidates as an artifact and only publishes
 validated confirmed ledger changes. Use `node verify-live-squads.cjs` before
 publishing. Preseason/older explicit catalogue variants remain unchanged.
+
+### Owner review — January 1, 2027
+
+Five verified registrations and one rejected identity are recorded in the reviewed
+ledger and review decisions file. The manager inspected the sources directly; the
+ESPN URLs in the ledger identify the original discrepancy, not independent proof
+of the exact date or financial terms. Marc Domènech’s August 22 Mallorca loan to
+Atlético Madrileño is an opening-baseline correction effective at the catalogue
+cutoff, not a January transfer. Lorenzo Lucca’s December 30 loan is dated as
+confirmed; the €30m purchase option is metadata only (not a completed deal or
+an exercisable in-game option). Formose Mendy’s actual start date is unknown;
+January 1 is the first verified observation and prevents backdating. Ogbene is a
+loan return; N’Guessan joins Liverpool after his Brest loan, with the reported
+September-agreed €5m fee recorded separately from January budget accounting.
+Hugo López remains at FC Andorra; the specific Celta Fortuna discrepancy is
+rejected. Existing careers use their saved event prefixes.
