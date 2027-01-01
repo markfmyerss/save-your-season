@@ -390,8 +390,8 @@ body {margin:0;background:transparent}
 .touchline #standings tr[data-zone] td:first-child{border-left:3px solid var(--rank-color,transparent);font-variant-numeric:tabular-nums;font-weight:700}
 .touchline #standings tr:nth-child(even){background:color-mix(in srgb,var(--trial-raised) 42%,transparent)}
 .touchline #standings tr[data-managed]{background:color-mix(in srgb,var(--managed-club-primary,var(--accent)) 18%,var(--panel));font-weight:750}
-.touchline #standings tr[data-managed] td:nth-child(2){color:var(--text);box-shadow:inset 2px 0 var(--managed-club-accent,var(--accent))}
-.touchline #standings td:last-child{font-weight:800;color:var(--text);background:color-mix(in srgb,var(--trial-raised) 60%,transparent)}
+.touchline #standings tr[data-managed] td:nth-child(2){color:var(--text)}
+.touchline #standings td:last-child{font-weight:800;color:var(--text);background:transparent}
 .touchline #standings td{padding-block:.53rem;font-variant-numeric:tabular-nums}
 
 /* Knockout brackets — keep actual team cards, make the competition structure quieter and clearer. */
@@ -828,7 +828,4 @@ body {margin:0;background:transparent}
 .touchline .player-title-row{flex-wrap:wrap}
 @media(max-width:600px){.touchline .player-title-row{justify-content:flex-start}}
 
-/* Keep the qualification stripe on column one; club identity is separate. */
-.touchline #background-standings tr[data-managed="true"] td:nth-child(2){box-shadow:inset 2px 0 var(--managed-club-accent,var(--accent))}
-.touchline-ui #champions-table tr.united td:nth-child(2){box-shadow:inset 2px 0 var(--managed-club-accent,var(--accent))}
 .touchline-ui .budget-table tbody tr.united th{box-shadow:inset 3px 0 var(--managed-club-accent,var(--accent))}
