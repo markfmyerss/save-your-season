@@ -220,6 +220,15 @@ only when `API_FOOTBALL_KEY` is passed to the workflow (on since 30 December
 Without it, roster changes are held for review. Loan returns, conflicting types
 and unclear names are always held. Test with `node verify-transfer-source.mjs`.
 
+Portuguese and Dutch clubs (on the expansion branch, not yet on main): with
+`EXPANSION_WATCH: 'on'` the same job also compares all 36 squads, watch only.
+Differences appear as `LIVE_SQUAD_REVIEW` lines and in `expansion-squad-review.json`;
+none is added to the ledger by itself. MLS items stay in that file only. New
+arrivals are judged against `data/league-expansion/january-baseline.json` (1 January).
+In `live-squad-review-decisions.json`, `rejected` with a `key` and `club` ignores a
+namesake at that club, and `known` silences one unchanged item.
+Test with `node verify-january-watch.mjs`.
+
 For a reviewed move, append to `live-squad-reviewed.json` an object:
 `{"id":"unique-review-id","key":"existing-stable-catalogue-key","from":"Old club","to":"New club","kind":"permanent","effective":"2027-01-15","source":"https://official-confirmation.example","feeEur":null,"expiry":null}`.
 Use exact canonical names; kinds: permanent, free, loan, recall, release,

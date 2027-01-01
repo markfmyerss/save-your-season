@@ -10,5 +10,28 @@
     "decision": "corrected",
     "reason": "Historical Mallorca loan to Atlético Madrileño, not Atlético first team.",
     "reviewedOn": "2027-01-01"
+  },
+  {
+    "id": "roster:fclorient:mohamedbamba:Gil Vicente",
+    "decision": "rejected",
+    "key": "fclorient:mohamedbamba",
+    "club": "Gil Vicente",
+    "reason": "Namesake. ESPN lists the Lorient player (born 2001-12-10) at Gil Vicente, whose own Mohamed Bamba was born 2004-10-08.",
+    "reviewedOn": "2027-01-01"
+  },
+  {
+    "id": "roster:uslecce:mohamedkaba:Gil Vicente",
+    "decision": "rejected",
+    "key": "uslecce:mohamedkaba",
+    "club": "Gil Vicente",
+    "reason": "Namesake. ESPN lists the Lecce player (born 2001-10-27) at Gil Vicente, whose own Mohamed Kaba was born 2002-09-07.",
+    "reviewedOn": "2027-01-01"
+  },
+  {
+    "id": "registration:exp:tm:1073378:unknown",
+    "decision": "known",
+    "key": "exp:tm:1073378",
+    "reason": "Anisse Saidi: Benfica B loan from San Diego FC already in the release. Alert again only if a source or squad shows something new.",
+    "reviewedOn": "2027-01-01"
   }
 ]

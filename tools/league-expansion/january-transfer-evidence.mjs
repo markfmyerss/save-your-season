@@ -22,7 +22,9 @@ export function expansionQuery({report,input,replies,attempted=new Set(),slot}){
  if(!Number.isSafeInteger(slot)||slot<0)throw Error("Invalid expansion request slot");
  const {clubs,people}=input,eligible=report.review.filter(r=>r.changedClubs.length&&people.has(r.key));
  const groups=[eligible.filter(r=>cross(r,clubs)),eligible.filter(r=>r.to&&!cross(r,clubs)),eligible.filter(r=>!r.to)];
- const candidates=groups.flatMap(g=>rotation(g.sort((a,b)=>a.id.localeCompare(b.id)),slot));
+ // MLS moves are always held for review, so they only use lookups left over.
+ const mls=r=>[r.from,r.to].some(c=>clubs.get(c)?.code==="usa.1");
+ const queue=groups.flatMap(g=>rotation(g.sort((a,b)=>a.id.localeCompare(b.id)),slot)),candidates=[...queue.filter(r=>!mls(r)),...queue.filter(mls)];
  const wanted=[];
  for(const r of candidates){
   const p=people.get(r.key),route=[r.to,r.from].map(c=>clubs.get(c)).filter(Boolean);

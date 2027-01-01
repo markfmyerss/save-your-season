@@ -21,15 +21,15 @@ const approved=JSON.parse(await read("live-squad-reviewed.json"));
 const resolvedReviewIds=new Set(JSON.parse(await read("live-squad-review-decisions.json")).map(e=>e.id));
 const existing=new Map(ledger.events.map(e=>[e.id,e]));
 for(const e of approved){if(existing.has(e.id)&&JSON.stringify(existing.get(e.id))!==JSON.stringify(e))throw Error("Cannot rewrite published event "+e.id);}
-const replay=await loadReleaseReplay(api);
+const {replay,external:released}=await loadReleaseReplay(api);
 const sort=rows=>rows.sort((a,b)=>a.effective.localeCompare(b.effective)||a.id.localeCompare(b.id));
-const project=events=>{const next=model.project(primary,external,events,canon);replay(events,now);return next;};
+const project=events=>{const next=model.project(primary,released,events,canon);replay(events,now);return next;};
 let events=sort([...existing.values()]);let state=project(events);
 const review=[],seen=new Set();
 // Owner-reviewed moves still fail loudly when invalid, but one that only the
 // released profile refuses is held so the other confirmed moves can publish.
 for(const e of sort(approved.filter(e=>!existing.has(e.id)&&e.effective<=now))){
- const next=sort([...events,e]);model.project(primary,external,next,canon);
+ const next=sort([...events,e]);model.project(primary,released,next,canon);
  try{state=project(next);events=next;existing.set(e.id,e);}
  catch(error){seen.add(e.id);review.push({id:e.id,player:e.newPlayer?.[1]??e.key,from:e.from,to:e.to,date:e.effective,reason:error.message,source:e.source});}
 }
@@ -76,7 +76,7 @@ for(const r of candidates){
 }
 // Check current registrations in every playable division during the window.
 // An undated roster movement is a review candidate only, never an inferred transfer.
-let checkedRosters=0,rosterMoves=[],sourceRequests=0;
+let checkedRosters=0,rosterMoves=[],sourceRequests=0,transferSession=null;
 if(now>="2027-01-01"&&now<="2027-02-08"){
  const byRegistration=new Map();
  for(const [club,players] of state.clubs)for(const {row} of players)if(row[3])for(const n of names(row)){
@@ -110,6 +110,7 @@ if(now>=windowOpens&&now<="2027-02-08"&&(cache||sourceKey&&sourceMode)){
  const query=primaryTransferQuery({rosterMoves,primaryClubs,idOf,slot});
  const session=cache?createCachedTransferSession(async id=>JSON.parse(await readFile(cache+"/api-"+id+".json"))):
   createTransferRequestSession({mode:sourceMode,transport:apiFootballTransport({key:sourceKey})});
+ transferSession=session;
  const replies=await session.runPrimary(query.map(c=>idOf.get(c))),fetched=new Map([...replies].map(([id,moves])=>[clubOf.get(id),moves]));
  const usage=session.summary();sourceRequests=usage.requests;
  if(usage.stopped)console.warn(usage.stopped);
@@ -162,9 +163,25 @@ if(now>=windowOpens&&now<="2027-02-08"&&(cache||sourceKey&&sourceMode)){
  }
  console.log("Transfer source: "+fetched.size+" clubs read, "+sourceRequests+" requests used.");
 }
+// Portuguese and Dutch squads, watch only: differences go to the owner and never
+// enter the ledger by themselves. A failure here leaves the original leagues alone.
+let expansionReview=[];
+if(process.env.EXPANSION_WATCH==="on"&&!expansionRehearsal&&now>="2027-01-01"&&now<="2027-02-08")try{
+ const {watchJanuaryMoves}=await import("./tools/league-expansion/watch-january-moves.mjs");
+ const watch=await watchJanuaryMoves({primaryEvents:events,now,typedRows:typed,session:transferSession,
+  slot:Math.floor(Date.parse(process.env.LIVE_SQUAD_DATE?now+"T12:00:00Z":new Date())/216e5),
+  decisions:JSON.parse(await read("live-squad-review-decisions.json")),
+  loadRoster:async c=>{
+   if(c.expansion)return JSON.parse(await get("roster-"+c.espnId+".json",c.url));
+   const d=await roster(c.club);return d?{team:{id:c.espnId},athletes:d.players}:null;
+  }});
+ expansionReview=watch.alerts;
+ await writeFile("expansion-squad-review.json",JSON.stringify(watch.report,null,2)+"\n");
+ console.log("Portugal and Netherlands watch: "+watch.report.checkedRosters+"/"+watch.report.clubCount+" squads, "+watch.alerts.length+" for review, "+watch.report.mlsOnly.length+" MLS items in the report only, "+watch.report.expansionAttempts+" extra requests.");
+}catch(error){console.log("::warning::Portugal and Netherlands watch failed: "+error.message);}
 // Machine-readable review lines allow the notification watcher to inspect Actions logs without downloading ZIP files.
-if(!expansionRehearsal)for(const item of review)console.log("LIVE_SQUAD_REVIEW "+JSON.stringify(item));
+if(!expansionRehearsal)for(const item of [...review,...expansionReview])console.log("LIVE_SQUAD_REVIEW "+JSON.stringify(item));
 // Existing events must be retained byte-for-byte, including when an upstream feed drops a row.
-if(!expansionRehearsal)await writeFile("live-squad-review.json",JSON.stringify({date:now,primaryClubCount:primaryClubs.size,checkedRosters,datedCandidates:candidates.length,review},null,2)+"\n");
+if(!expansionRehearsal)await writeFile("live-squad-review.json",JSON.stringify({date:now,primaryClubCount:primaryClubs.size,checkedRosters,datedCandidates:candidates.length,review,...(expansionReview.length?{expansionReview}:{})},null,2)+"\n");
 if(!expansionRehearsal&&JSON.stringify(events)!==JSON.stringify(ledger.events))await writeFile("live-squad-data.js","// Append-only confirmed transfer ledger. A save embeds only its effective prefix.\nconst liveSquadData="+JSON.stringify({schema:1,events})+";\n");
 console.log( "Covered "+primaryClubs.size+" clubs across "+api.worldActiveLeagues.length+" leagues ("+checkedRosters+" roster responses); "+candidates.length+" dated candidates, "+review.length+" held, "+events.length+" confirmed cumulative.");

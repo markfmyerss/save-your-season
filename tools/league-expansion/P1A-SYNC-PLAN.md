@@ -1,5 +1,28 @@
 # P1A — January sync for Portuguese and Dutch clubs: dry run and plan
 
+## Built on the branch, 1 January 2027 (owner approved all three decisions)
+
+Not published. Main still reads 142 clubs.
+
+- **Watch mode:** every Portuguese or Dutch item goes to the owner. Nothing enters the ledger without an entry in `live-squad-reviewed.json`. `expansion-squad-review.json` holds a suggested entry for permanent and free moves where both squads and the source agree.
+- **Approved moves** are checked against the released player list, in the sync and in the check before publishing (`verify-live-squads.cjs` had the same fault). Invalid entries still stop the run.
+- **Lookups:** MLS goes last. Same request limits, same schedule.
+- **Namesakes:** Bamba and Kaba at Gil Vicente are rejected. Saidi is silent unless something changes.
+- **Arrivals:** compared with a fixed list of 1,143 players read on 1 January. This replaces item 5 below; no saved state between runs is needed.
+- **Noise:** a failed download raises nothing; more than six players missing from one squad becomes one item. MLS stays in the report.
+- **A fault in the watch** gives a warning in the run log and does not stop the original leagues.
+- **Switch off:** remove `EXPANSION_WATCH` from `refresh-live-squads.yml`.
+
+**Tested:** real scan through the real script: 208 of 208 squads, 0 for review, 31 MLS items in the report, ledger unchanged. New `verify-january-watch.mjs`; undoing any of six fixes makes it fail. `run-checks.sh quick`: 72 of 72. The release files on top of current main passed the workflow's steps in a temporary copy. No browser run: no browser file changed.
+
+**Not tested:** real API-Football replies for these clubs (main workflow only), and whether the owner's alert watcher handles the two new kinds of ID, `registration:` and `arrival:` (also `squad:`).
+
+**Files for a release:** `.github/workflows/refresh-live-squads.yml`, `refresh-live-squads.mjs`, `live-squad-rosters.mjs`, `live-squad-review-decisions.json`, `verify-live-squads.cjs`, `verify-live-release-replay.mjs`, `verify-january-watch.mjs`, `ROSTERS.md`, `data/league-expansion/january-baseline.json`, `data/market-candidates/expansion-a5-january-ledger.json`, and in `tools/league-expansion/`: `watch-january-moves.mjs`, `build-january-baseline.mjs`, `january-release-data.mjs`, `january-transfer-evidence.mjs`, `january-transfer-ledger.mjs`, `monitor-january-rosters.mjs`, `verify-a5-january-ledger.mjs`, `verify-a5-january-rosters.mjs`.
+
+---
+
+The original plan follows, as written before the build.
+
 **1 January 2027, Claude. Investigation only.** Nothing is switched on. No runtime, ledger, workflow or schedule change. Base: main `d34cd6c`, branch `58d86fe`. Dry-run copies, captured squads and scripts stayed in `/tmp` and are not committed.
 
 ## Where things stand
