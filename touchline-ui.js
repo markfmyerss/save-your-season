@@ -95,6 +95,10 @@ function tlScoreboardGoal(match,board){
  // Restart the animation for consecutive goals even if the previous callout
  // is still visible at Fast speed.
  void scoreboard.offsetWidth;
+ const palette=clubPrimaryPalette(match.sides[side].club);
+ scoreboard.style.setProperty("--goal-primary",palette.primary);
+ scoreboard.style.setProperty("--goal-ink",palette.ink);
+ scoreboard.style.setProperty("--goal-accent",palette.visible);
  scoreboard.classList.add("broadcast-goal-active");team.classList.add("broadcast-goal-side");number.classList.add("broadcast-goal-number");
  board.querySelector(".broadcast-score-label").textContent="GOAL!";
  const venue=team.querySelector(".broadcast-venue");venue.textContent="GOAL · "+matchClockMinute(match);
@@ -153,6 +157,15 @@ function tlBroadcastRunState(){
 function tlCommentary(row,event){
   const labels={goal:"Goal",chance:"Chance",substitution:"Substitution",phase:"Match update",injury:"Injury",yellow:"Yellow card",red:"Red card",tactics:"Tactical change"};
   const icons={goal:"●",chance:"◎",substitution:"⇄",phase:"◷",injury:"+",yellow:"▮",red:"▮",tactics:"⌘"};
+  if(event.kind==="goal"){
+    // Existing saves store commentary as text. Match the exact club prefix without changing saved events.
+    const club=Object.keys(clubBranding).sort((a,b)=>b.length-a.length)
+      .find(name=>event.text?.startsWith("Goal for "+name+"."));
+    const palette=clubPrimaryPalette(club);
+    row.style.setProperty("--goal-primary",palette.primary);
+    row.style.setProperty("--goal-ink",palette.ink);
+    row.style.setProperty("--goal-accent",palette.visible);
+  }
   const icon=tlElement("span","broadcast-event-icon",icons[event.kind]||"·");icon.setAttribute("aria-hidden","true");
   const text=tlElement("div"),time=tlElement("time","",event.clock);
   text.append(tlElement("span","broadcast-event-type",labels[event.kind]||"Match event"),tlElement("p","",event.text));
