@@ -23,11 +23,42 @@ const clubBranding = {
   "Tottenham Hotspur": ["TOT","#132257","#FFFFFF"],
 };
 
-function clubTileInk(hex) {
-  const rgb = [1,3,5].map(index => parseInt(hex.slice(index,index + 2),16) / 255)
+function clubColorRgb(hex) {
+  return [1,3,5].map(index => parseInt(hex.slice(index,index + 2),16));
+}
+function clubColorLuminance(hex) {
+  const rgb = clubColorRgb(hex).map(channel => channel / 255)
     .map(channel => channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4);
-  const luminance = rgb[0] * 0.2126 + rgb[1] * 0.7152 + rgb[2] * 0.0722;
-  return luminance > 0.179 ? "#000000" : "#FFFFFF";
+  return rgb[0] * 0.2126 + rgb[1] * 0.7152 + rgb[2] * 0.0722;
+}
+function clubTileInk(hex) {
+  return clubColorLuminance(hex) > 0.179 ? "#000000" : "#FFFFFF";
+}
+
+// Exact colours are for fills; lift dark colours for text and outlines on Touchline surfaces.
+function clubAccentPalette(color) {
+  const primary = /^#[0-9a-f]{6}$/i.test(color) ? color : "#BCE96D";
+  const rgb = clubColorRgb(primary);
+  const surface = clubColorLuminance("#233a31");
+  let visible = primary;
+  for (let step=1; (clubColorLuminance(visible)+.05)/(surface+.05)<4.5 && step<=20; step++) {
+    visible = "#"+rgb.map(c=>Math.round(c+(255-c)*step/20).toString(16).padStart(2,"0")).join("");
+  }
+  return {primary, ink:clubTileInk(primary), visible};
+}
+function clubPrimaryPalette(club) {
+  return clubAccentPalette(clubBranding[club]?.[1]);
+}
+function clubStatPalettes(home,away) {
+  const homePalette=clubPrimaryPalette(home), awayPrimary=clubPrimaryPalette(away);
+  const distance=(a,b)=>Math.hypot(...clubColorRgb(a).map((c,i)=>c-clubColorRgb(b)[i]));
+  let awayPalette=awayPrimary;
+  if(distance(homePalette.primary,awayPrimary.primary)<95) {
+    const secondary=clubBranding[away]?.[2];
+    if(/^#[0-9a-f]{6}$/i.test(secondary) && distance(homePalette.primary,secondary)>=95)
+      awayPalette=clubAccentPalette(secondary);
+  }
+  return {home:homePalette,away:awayPalette,clash:distance(homePalette.primary,awayPalette.primary)<95};
 }
 
 function clubBrandText(club, background) {
@@ -121,6 +152,10 @@ function mountClubBranding() {
   const banner = document.querySelector("#club-banner");
   applyHomeKit(banner, club, "--hero-kit");
   const [, primary, accent] = clubBranding[club];
+  const palette = clubPrimaryPalette(club);
+  const careerSurface = document.querySelector("body");
+  careerSurface.style.setProperty("--managed-club-primary", palette.primary);
+  careerSurface.style.setProperty("--managed-club-accent", palette.visible);
   const backdrop = document.querySelector(".career-backdrop");
   backdrop.style.setProperty("--career-primary", primary);
   backdrop.style.setProperty("--career-secondary", homeKitThemes[club]?.trim ?? accent);

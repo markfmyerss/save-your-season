@@ -42,5 +42,5 @@ assert.match(html,/\.pitch-player \.sheet-role\{[^}]*background:var\(--kit-prima
 assert.match(html,/\.pitch-player\[data-role="GK"\] \.sheet-role\{background:#f6d968;color:#1a230e\}/);
 assert.match(html,/\.pitch-player\.cover-role \.sheet-role\{background:#c9e2fc;color:#122b48\}/);
 assert.match(html,/\.pitch-player\.out-of-role \.sheet-role\{background:#ffc687;color:#3a210a\}/);
-assert.match(html,/club-branding\.js\?v=team-sheet-colors1/);
+assert.match(html,/club-branding\.js\?v=club-accents1/);
 console.log("PASS team-sheet primary colour and contrast for "+clubs.length+" club palettes; position-status styles preserved.");

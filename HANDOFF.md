@@ -80,9 +80,47 @@ Published with explicit owner approval. Main was `269c1aa` before it. No known b
 
 ## Team sheet jersey colours — isolated UI fix (2027-01-01)
 
-- Approved for publication by the owner on 2027-01-01; scoped release from `fix/team-sheet-club-colors`. Outfield pitch shirts use the exact primary colour from `clubBranding`, with luminance-based black/white role text. Goalkeeper, cover-role (blue), and out-of-role (amber) indicators retain their existing colours. No save or simulation changes.
+- Published with owner approval on 2027-01-01 at `9a7645a`; scoped release from `fix/team-sheet-club-colors`. Outfield pitch shirts use the exact primary colour from `clubBranding`, with luminance-based black/white role text. Goalkeeper, cover-role (blue), and out-of-role (amber) indicators retain their existing colours. No save or simulation changes.
 - Changed `club-branding.js`, `career.html` (including cache suffix), and `verify-team-sheet-colors.cjs`. Node regression passed for all 208 registered club palettes, including 4.5:1 minimum text contrast and status-style checks. Full browser verification not performed: local Chromium executable unavailable.
-- Next: verify the Pages deployment and browser appearance. Expansion work and existing career versions are unchanged.
+- Verified on saveyourseason.com: existing Arsenal career opened; the new cache-versioned asset was served, all ten outfield markers computed to #EF0107 with black role text, and the goalkeeper retained yellow. No lineup changes made. Other clubs tested by the Node regression, not individually in the live browser. Expansion work and existing career versions are unchanged.
+
+## Club colour accents — scoped UI candidate (2027-01-01)
+
+- Published to main with owner approval on 2027-01-01 at `90865f4` from `fix/club-color-accents`. Seven changes: managed domestic/world/European table highlights, squad heading, cup bracket outline, selected lineup players, two-club match statistics, scoring-club goal animations and commentary. Existing green navigation, fitness, discipline, results and qualification marks remain unchanged. Primary hex for fills; contrast-adjusted tints for text/outlines; away secondary colour or patterned segment only for similar match-stat colours. No changes to simulation, save fields, club palettes or expansion data.
+- Files: `club-branding.js`, `touchline.css`, `touchline-ui.js`, `matchday-ui.js`, `career.html` (cache suffixes), `verify-team-sheet-colors.cjs`, new `verify-club-color-accents.cjs`. Both Node tests passed (208 palettes, contrast, match-stat sides/shares/clashes, goal feed and both scoring sides); changed scripts pass syntax checks. Full live and mobile browser verification still outstanding because local Chromium executable is unavailable. GitHub main verified identical to the release branch and all four cache suffixes confirmed. No Pages workflow run visible yet; browser access to an existing save and the public asset was blocked by browser policy, so live visual/deployment verification remains outstanding.
+
+## Managed league table footer — scoped UI candidate (2027-01-01)
+
+- Published to main with owner approval from `fix/standings-footer` at `6a6eee7` on 2027-01-01. Managed-league standings now appear immediately beneath the title and tabs, followed by the colour key, league rules and season/update note, before latest results. The managed-club legend key uses the existing club accent, matching the highlighted row. No data or logic changes; World view unchanged.
+- Changed `career.html`, `touchline.css` and `verify-club-color-accents.cjs` (new cache suffix and legend check). HTML parser confirmed the element order; jersey and club accent Node tests pass for 208 palettes. Browser/mobile visual check outstanding. Main verified: element order and cache suffix correct. Live Pages deployment and mobile appearance not independently verified.
+
+## Standings highlight cleanup — scoped UI candidate (2027-01-01)
+
+- Owner approved publication from `fix/standings-cleanup` on 2027-01-01. Removed the redundant inner managed-club stripe from managed, World and European tables. Kept the club-tinted row and bold text, rank/qualification/relegation indicators, and bold points; removed the separate points-cell background in the managed table. Owner confirmed the preceding footer release is live. No data or logic changes.
+- Changed `touchline.css`, `career.html` cache suffix and `verify-club-color-accents.cjs`. Both Node UI regression tests passed for 208 palettes, including stripe removal and transparent points cell. Browser visual check outstanding. Next: verify the live Pages deployment and appearance.
+
+## Standings legend cleanup — scoped UI candidate (2027-01-01)
+
+- Owner approved publication from `fix/standings-legend` on 2027-01-01. Removed the Your club key (the redundant inner stripe was removed in the preceding approved release `d1e58d8`). Qualification and relegation legend entries, club-tinted row, bold text and rank stripes unchanged. Removed unused legend CSS and bumped the cache suffix. Both Node UI regression tests passed for 208 palettes. Live appearance not independently verified; check Pages deployment.
+
+## Latest results spacing — scoped UI candidate (2027-01-01)
+
+- Owner approved publication from `fix/latest-results-spacing` on 2027-01-01. Grouped Latest results, its list and completed-match selector in a compact section with .6rem gap and zero heading margin. Empty result list is hidden with `:empty`, eliminating the extra grid gap; populated results and selector retain existing IDs and behavior. Only `career.html` inline styles/markup changed. HTML parser layout check and both club-colour Node regressions passed. Browser/mobile visual check outstanding; verify after Pages deployment.
+
+## Team sheet ordering and mobile controls — scoped UI candidate (2027-01-01)
+
+- Owner approved publication from `fix/team-sheet-layout` on 2027-01-01. Starting XI is now immediately below the compact formation/lineup controls; role metrics and lineup feedback below the pitch, captaincy, saved setups and tactics below the XI/bench/reserves. Mobile controls form an aligned two-column grid with matching minimum heights and consistent gaps; Save spans both columns if rotation is hidden. Desktop keeps the existing toolbar behavior. All controls and IDs retained; no runtime logic, save, or gameplay changes.
+- Only `career.html` inline markup/CSS and this handoff changed. HTML parser verified new element order, control IDs and responsive styles; both club-colour Node regressions passed. Browser/mobile visual check outstanding; verify after Pages deployment.
+
+## Formation control alignment — scoped UI candidate (2027-01-01)
+
+- Owner approved publication from `fix/formation-control-alignment` on 2027-01-01. Owner screenshot showed the native iPhone formation picker shorter than lineup buttons. Mobile toolbar now has equal columns and explicit 2.75rem control heights; native select functionality retained with WebKit appearance reset and a CSS chevron. Formation label remains accessible, visually hidden in the mobile layout (visible on desktop). No gameplay/logic changes.
+- Only `career.html` inline CSS and label markup changed. Both club-colour Node regressions and static layout/style checks passed. Actual Safari appearance still requires owner confirmation after Pages deployment.
+
+## World standings and career image controls — scoped UI candidate (2027-01-01)
+
+- Owner approved publication from `fix/world-review-layout` on 2027-01-01. World standings now precede the overview cards, detail links and qualification/relegation rules. League/season filters, data-availability status and the MLS table selector remain above the standings. Career history image-format label, selector and download button use a compact full-width vertical mobile grid; selector retains native functionality with WebKit appearance reset and CSS chevron. Desktop remains flexible. No data, save or export-image logic changes.
+- Only `career.html` inline HTML/CSS and this handoff changed. Both club-colour Node regressions and HTML parser ordering/accessibility/control style checks passed. Actual mobile Safari visual verification outstanding after Pages deployment.
 
 ## Previous START HERE — Phase C1 proposal awaiting the owner (Claude, 2027-01-01)
 
