@@ -41,7 +41,7 @@ Published with explicit owner approval. Main was `269c1aa` before it. No known b
 
 ## Standings legend cleanup — scoped UI candidate (2027-01-01)
 
-- On `fix/standings-legend`, not published. Removed the Your club key (the redundant inner stripe was removed in the preceding approved release `d1e58d8`). Qualification and relegation legend entries, club-tinted row, bold text and rank stripes unchanged. Removed unused legend CSS and bumped the cache suffix. Both Node UI regression tests passed for 208 palettes. Live appearance not independently verified. Next: owner approval to publish.
+- Owner approved publication from `fix/standings-legend` on 2027-01-01. Removed the Your club key (the redundant inner stripe was removed in the preceding approved release `d1e58d8`). Qualification and relegation legend entries, club-tinted row, bold text and rank stripes unchanged. Removed unused legend CSS and bumped the cache suffix. Both Node UI regression tests passed for 208 palettes. Live appearance not independently verified; check Pages deployment.
 
 ## Previous START HERE — Phase C1 proposal awaiting the owner (Claude, 2027-01-01)
 
