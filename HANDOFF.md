@@ -1,6 +1,17 @@
 # Save Your Season — league expansion handoff
 
-## START HERE — Handoff to Codex; nothing half-built (Claude, 2027-01-01)
+## START HERE — Owner-approved consolidation roadmap (Codex, 2027-01-01)
+
+**Active plan:** [CONSOLIDATION_ROADMAP.md](CONSOLIDATION_ROADMAP.md). The owner approved this direction after the strictly read-only post-expansion audit. It takes precedence over older next-step instructions below and the B/C checklist ordering. Claude can implement/test each scoped item; Codex can independently review and audit when requested. All tasks are model-agnostic.
+
+- **Next actionable step: P1A** — read AGENTS.md and the roadmap, fetch current branch/main, inspect current January sync, existing inactive branch tools, real scheduled logs and propose a verified Portuguese/Dutch monitoring/activation plan. Dry-run only; do not activate live monitoring, write real events or change schedules without separate approval. Then P1B receiving-club registration windows and P1C refresh reliability.
+- **MLS stays background/recruitment only until at least 19 February 2027**, the Sprint Season opener; waiting is not a guarantee of squad/contract readiness. C3 is deferred until squads, official rules, acceptance and explicit owner approval are in place. Continue research/monitoring earlier, and complete real MLS Sprint playoff ingestion before 8 May as source evidence becomes available even if MLS remains unplayable.
+- Consolidate the nine playable leagues: P2 realism and recruitment, P3 data quality, P4 long-term stability/regressions; P5 MLS readiness. See roadmap for code evidence, severity, acceptance criteria and approval gates. Preserve approved ratings/values/budgets, position fix, 45 summer step-up ceiling, fixed Portuguese/Dutch membership, existing visuals and pinned old saves.
+- Audit baseline: main `d34cd6c`, branch `eb23247` before this documentation checkpoint; original baseline `d8ca62f`, pre-release `716a60c`. The audit established no critical defect; it did find actionable live-sync, receiver-window, MLS academy and other parity gaps. The roadmap distinguishes direct source/in-memory checks from historical CI and full-career tests not independently rerun. No gameplay changes were made in this documentation checkpoint; no tests were rerun because only Markdown changed.
+- Recheck schedule and retry status from the previous handoff below (background refresh schedule and weekly player-data retry). Never dispatch a potentially publishing workflow without approval.
+- Branch only; **do not merge/publish to main without explicit approval for that release**. Report and preserve dirty or concurrent work; fetch before pushing, never force-push, and update this handoff at each checkpoint. The approval is for this roadmap/handoff, not implementation or publishing unrelated unfinished work.
+
+## Previous START HERE — Handoff to Codex; nothing half-built (Claude, 2027-01-01)
 
 Main is `d34cd6c`. Phase C1 (`4225d1d`) and the weekly refresh retry (`d34cd6c`) were published with explicit owner approval. Scheduled refreshes may have added data commits since. No known broken checks.
 

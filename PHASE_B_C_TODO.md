@@ -1,5 +1,7 @@
 # League expansion — Phase B and C to-do
 
+**Priority update (owner-approved, 1 January 2027):** [CONSOLIDATION_ROADMAP.md](CONSOLIDATION_ROADMAP.md) is the active plan. This checklist retains technical scope and acceptance criteria, but its former C3-next ordering is superseded. MLS remains background/recruitment only until at least the 19 February 2027 Sprint Season opener, and until sufficient readiness and explicit owner approval; do not activate it automatically on that date. Real Sprint playoff ingestion remains separately due before 8 May. Begin at P1A in the consolidation roadmap, not C3.
+
 **Status (1 January 2027):** Phases A, B and C1 are on main, with the Portuguese and Dutch cups from C2. Open: real MLS Sprint playoff results (B4), the rest of C2, C3 (MLS playable) and C4. This file is the working checklist for Claude/Codex; mark items complete only after recording their tests and commit in HANDOFF.md.
 
 **Branch:** `codex/league-expansion`. **Do not merge or publish to main without explicit owner approval.** Phase B and Phase C are independently releasable; C depends on B. Develop Portugal and the Netherlands first, then MLS, rather than attempting all three in one runtime change. These are proposed engineering checkpoints, not permission to change live rules or deploy.
@@ -93,7 +95,9 @@
 - [ ] Validate real-source opening fixture and squad sync, guard all released profiles against held routes. Existing January owner approval rules still apply. Add/extend production schedules only after explicit publication approval.
 - [ ] Tests: cups where scoped, postponed games, extra time/penalties and scheduling, season/deadline boundaries, live updates and immutable saves.
 
-### C3 — MLS playable career (isolate from European activation)
+### C3 — MLS playable career (deferred; isolate from European activation)
+
+**Deferred until 19 February 2027 at the earliest, and until the P5 readiness/approval gates in the consolidation roadmap are met.** Research may continue before then; implementation/activation requires the owner-approved proposal and source evidence.
 
 - [ ] Reuse B4 competition adapter; prove managed detailed fixtures, results, conferences, playoff qualification/ties and knockouts, Sprint-to-split-year transition, offseason, next-season navigation and archive UI work on the shared clock. Opening date may be pre-season; explain it clearly rather than manufacturing a European-style midseason.
 - [ ] **DECISION:** agree MLS playable transfer/budget/registration policy based on sourced 2027 rules and game scope. Determine which actual league mechanisms are represented vs simplified (salary budgets, roster slots, designated players, discovery/rights, loans, free agency/trades, roster deadlines). Never represent estimates as actual cap space or allow unrealistic unrestricted sales simply to make career playable. If not feasible with current evidence, ask owner to approve a labeled simplification or leave MLS background-only for now.
