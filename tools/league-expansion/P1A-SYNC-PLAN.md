@@ -1,8 +1,8 @@
 # P1A — January sync for Portuguese and Dutch clubs: dry run and plan
 
-## Built on the branch, 1 January 2027 (owner approved all three decisions)
+## Built and published, 1 January 2027 (owner approved all three decisions)
 
-Not published. Main still reads 142 clubs.
+Published to main the same day as `6a45c20`, with owner approval.
 
 - **Watch mode:** every Portuguese or Dutch item goes to the owner. Nothing enters the ledger without an entry in `live-squad-reviewed.json`. `expansion-squad-review.json` holds a suggested entry for permanent and free moves where both squads and the source agree.
 - **Approved moves** are checked against the released player list, in the sync and in the check before publishing (`verify-live-squads.cjs` had the same fault). Invalid entries still stop the run.
