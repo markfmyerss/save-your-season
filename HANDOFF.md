@@ -1,6 +1,16 @@
 # Save Your Season — league expansion handoff
 
-## START HERE — P1C published; P1 is done apart from follow-up checks (Claude, 2027-01-01)
+## START HERE — P2A proposal awaiting the owner (Claude, 2027-01-01)
+
+Main is `80256a9`. Measurement only: no game file changed.
+
+- **Findings, trial, acceptance bands and three owner decisions:** [P2A-BALANCE-PROPOSAL.md](tools/league-expansion/P2A-BALANCE-PROPOSAL.md).
+- **Short version:** one shared strength setting (`matchQualityPower`) suits La Liga but is too weak for most leagues, above all the Premier League, Portugal and the Netherlands. A value per league brought champions to within about 2 points of real life in second seasons.
+- **P1 follow-ups still open (read only):** see the next section.
+
+**Exact next step:** get the owner's answers. Change no coefficient before that.
+
+## Previous START HERE — P1C published; P1 is done apart from follow-up checks (Claude, 2027-01-01)
 
 Main is `80256a9`, published with explicit owner approval and merged here. No known broken checks. Nothing half-built.
 
