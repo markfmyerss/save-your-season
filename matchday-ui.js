@@ -155,6 +155,13 @@ function renderMatchCentre(id,match,data){
   panel.hidden=!(match?.stats||data);
   if(panel.hidden){panel.replaceChildren();return;}
   const clubs=match?match.sides.map(side=>side.club):data.clubs;
+  const palettes=clubStatPalettes(...clubs);
+  for(const side of ["home","away"]){
+    panel.style.setProperty("--stat-"+side,palettes[side].primary);
+    panel.style.setProperty("--stat-"+side+"-accent",palettes[side].visible);
+    panel.style.setProperty("--stat-"+side+"-ink",palettes[side].ink);
+  }
+  panel.dataset.statClash=String(palettes.clash);
   const heading=tlElement("div","md-stat-heading");
   heading.append(tlElement("strong","",clubs[0]),tlElement("small","",match?"Live stats":"Match stats"),tlElement("strong","",clubs[1]));
   panel.replaceChildren(heading,matchStatGrid(match?matchStatLines(match):data.stats));
