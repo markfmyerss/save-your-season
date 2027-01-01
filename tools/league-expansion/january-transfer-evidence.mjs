@@ -61,7 +61,7 @@ function corroborateType(rows,p,row,input,found){
  if(found.kind==="free"&&[...fees].some(n=>n>0))return {hold:"Free-transfer classification conflicts with a reported fee"};
  return {feeEur:found.kind==="free"?0:fees.size===1?[...fees][0]:null,classificationSource:typedSource};
 }
-function exactRegistration(row,p,input,rosters){
+export function exactRegistration(row,p,input,rosters){
  const target=rosters.get(row.to),origin=rosters.get(row.from),matches=a=>validDate(p.birth)&&a.dateOfBirth?.slice(0,10)===p.birth&&sourceNames(a).some(n=>names(p).some(x=>input.fold(n)===input.fold(x)));
  if(!target||!origin)return {hold:"Both club rosters must be available"};
  const matched=target.filter(matches);

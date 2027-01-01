@@ -114,6 +114,9 @@ export function validateRosterAthletes(athletes){
  }
  return athletes;
 }
+// Owner-approved 31 December 2026. Victor Andersson (Vitória Guimarães) was born
+// 2004-10-22 according to AIK; ESPN lists another date for the same player ID.
+const knownWrongBirths=new Map([["334029","1995-06-24"]]);
 export function detectRegistrationChanges({clubs,people,version,fold},rosters,{previous=null,now}={}){
  const nameKey=(n,b)=>fold(n)+"|"+b;
  const byName=new Map(),byId=new Map();
@@ -134,6 +137,13 @@ export function detectRegistrationChanges({clubs,people,version,fold},rosters,{p
    if(birth)for(const n of [a.fullName,a.displayName,a.shortName])if(n)
     for(const key of byName.get(nameKey(n,birth))??[])matches.add(key);
    const linked=byId.get(id)??new Set();
+   // ESPN sometimes omits a birth date, and has one reviewed wrong date. Accept
+   // only the reviewed ESPN ID with the exact name; any other date conflicts.
+   // Confirming a transfer still needs a matching date (exactRegistration).
+   if(!matches.size&&linked.size===1&&(!birth||knownWrongBirths.get(id)===birth)){
+    const key=[...linked][0],p=people.get(key),own=new Set([p.name,...p.aliases].filter(Boolean).map(fold)),listed=[a.fullName,a.displayName].filter(Boolean);
+    if(listed.length&&listed.every(n=>own.has(fold(n))))matches.add(key);
+   }
    // Exact name + DOB required even for a mapped provider ID. Disagreement
    // or multiple identities is held, never silently resolved by a fuzzy name.
    if(matches.size!==1||[...linked].some(k=>!matches.has(k))||[...matches].some(k=>people.get(k).espnId&&people.get(k).espnId!==id)){

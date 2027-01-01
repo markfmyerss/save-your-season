@@ -1,3 +1,4 @@
+import {exactRegistration} from "./january-transfer-evidence.mjs";
 import assert from "node:assert/strict";
 import {monitorInputs,parseRoster,detectRegistrationChanges,collectMonitor,defaultMlsRosterSeason} from "./monitor-january-rosters.mjs";
 const now="2027-01-10",input=await monitorInputs(now);
@@ -69,7 +70,21 @@ assert.match(review(missing).reason,/destination and status unknown/);assert.equ
 assert.match(review(multi).reason,/multiple possible/);
 assert.match(review(mismatch).reason,/Identity conflict/);
 assert.match(review(former).reason,/former-club/);assert.deepEqual(review(former).changedClubs,[]);
-assert.match(review(noBirth).reason,/Identity conflict/);assert.deepEqual(review(noBirth).changedClubs,[]);
+assert(!review(noBirth),"Same ESPN ID and exact name with no birth date is the same player");
+{// The rule is narrow: names, other dates and the single reviewed ESPN error.
+ const victor=[...people.values()].find(p=>p.espnId==="334029");assert.equal(victor.birth,"2004-10-22");
+ const at=(p,club,more)=>{const lists=new Map([...rosters].map(([c,rows])=>[c,rows.filter(a=>String(a.id)!==p.espnId)]));
+  lists.get(club).push({id:p.espnId,fullName:p.name,displayName:p.name,...more});
+  return detectRegistrationChanges(input,lists,{previous:snapshot,now}).review.find(r=>r.key===p.key);};
+ assert(!at(noBirth,noBirth.club,{}));
+ assert.match(at(noBirth,noBirth.club,{fullName:"Somebody Else",displayName:"Somebody Else"}).reason,/Identity conflict/);
+ assert.match(at(noBirth,noBirth.club,{dateOfBirth:"1990-01-01T00:00Z"}).reason,/Identity conflict/);
+ assert(!at(victor,victor.club,{dateOfBirth:"1995-06-24T00:00Z"}));
+ assert.match(at(victor,victor.club,{dateOfBirth:"1995-06-25T00:00Z"}).reason,/Identity conflict/);
+ // Seen at a new club without a usable date: reported, never confirmed.
+ const moved=at(victor,"Benfica",{dateOfBirth:"1995-06-24T00:00Z"});assert.equal(moved.to,"Benfica");
+ const lists=new Map([...rosters].map(([c,rows])=>[c,rows.filter(a=>String(a.id)!==victor.espnId)]));lists.get("Benfica").push({id:victor.espnId,fullName:victor.name,displayName:victor.name,dateOfBirth:"1995-06-24T00:00Z"});
+ assert.match(exactRegistration(moved,victor,input,lists).hold,/needs exact name, DOB/);}
 assert(!review(oldOnly),"Primary-only transfers stay in the existing sync");
 assert(report.unknown.some(x=>x.espnId===fresh.id));
 assert.deepEqual(report,detectRegistrationChanges(input,rosters,{previous:snapshot,now}));
