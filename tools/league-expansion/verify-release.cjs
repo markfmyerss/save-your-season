@@ -30,9 +30,9 @@ const state='JSON.stringify({roster:managedPlayers(),lineup:savedTeamSheet,marke
   const fresh=makeContext(club,true,null,root,now);
   assert.equal(fresh.run('p2OpeningVersion'),version);
   assert.equal(fresh.run('careerMarketLeagueCatalog.clubs().length'),66);
-  // Phase B2: new careers simulate Liga Portugal and Eredivisie score-only. MLS stays recruitment-only and none is playable.
-  assert.deepEqual(plain(fresh.run("['liga-portugal','eredivisie','mls'].map(id=>[worldLeagueIsPlayable(id),worldLeagueDefinition(id)?.integrationLevel??null,careerWorldLeagues.includes(id),leagueDefinition(id).marketReady])")),[[false,'background',true,true],[false,'background',true,true],[false,null,false,true]]);
-  assert.equal(fresh.run('worldActiveLeagues.length'),7);assert.equal(fresh.run('careerClubs.length'),142);
+  // Phase C1: new careers can manage Liga Portugal and Eredivisie clubs. MLS stays recruitment-only here.
+  assert.deepEqual(plain(fresh.run("['liga-portugal','eredivisie','mls'].map(id=>[worldLeagueIsPlayable(id),worldLeagueDefinition(id)?.integrationLevel??null,careerWorldLeagues.includes(id),leagueDefinition(id).marketReady])")),[[true,'playable',true,true],[true,'playable',true,true],[false,null,false,true]]);
+  assert.equal(fresh.run('worldActiveLeagues.length'),7);assert.equal(fresh.run('careerClubs.length'),178);
   assert.equal(fresh.run('marketPlayers.filter(p=>p.expansionProfileVersion).length'),1531);
   if(club==='Arsenal'){
    const check=fresh.run(`(()=>{const p=marketPlayers.find(p=>p.p2ExternalKey==="exp:tm:1009732");

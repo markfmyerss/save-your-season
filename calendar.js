@@ -236,7 +236,8 @@ function prepareSeasonDeciders(date){
 function renderStandings(sorted = rankedStandings(),historyYear=null) {
   const tableLeagueId=historyYear?managedArchiveLeague(historyYear):careerLeagueId;
   const lower=worldSecondTier(tableLeagueId);
-  const profile=europeanAccessProfile[tableLeagueId]??[0];
+  const pinnedTable=worldLeagueIsPinned(tableLeagueId);
+  const profile=(pinnedTable?pinnedEuropeanAccess:europeanAccessProfile)[tableLeagueId]??[0];
   const eps=lower?null:europeanPerformanceForYear(historyYear??seasonYear);
   const projectedEPS=eps?.awards.includes(tableLeagueId)??false;
   const championsPlaces=profile[0]+Number(projectedEPS);
@@ -250,13 +251,19 @@ function renderStandings(sorted = rankedStandings(),historyYear=null) {
   document.querySelector(".legend-champions").textContent=lower?"Automatic promotion places":!qualifiers&&projectedEPS?(eps.status==="provisional"?"Champions League (incl. projected EPS)":"Champions League (incl. EPS)"):"Champions League";
   document.querySelector(".legend-europa").textContent=lower?"Promotion playoff places":"Europa League";
   document.querySelector(".legend-conference").hidden=lower;
-  document.querySelector(".legend-relegation").hidden=!worldPromotionPairs[tableLeagueId];
+  document.querySelector(".legend-relegation").hidden=!worldPromotionPairs[tableLeagueId]&&!pinnedTable;
+  document.querySelector(".legend-relegation").textContent=pinnedTable?"Relegation places (club stays up)":"Relegation zone";
   const eligiblePromotion=new Map(sorted.filter(r=>!worldReserveClub(r.club)).map((r,i)=>[r.club,i]));
   const movement=lower?worldMovementFor(historyYear??seasonYear):null;
   document.querySelector("#standings").replaceChildren(...sorted.map((club, index) => {
     const row = document.createElement("tr");
     if (club.club === managedClub) {row.className = "united";row.dataset.managed="true";}
     row.dataset.zone=lower?(movement?(movement.some(m=>m.club===club.club&&m.from===tableLeagueId&&m.reason==="automatic")?"champions":movement.some(m=>m.club===club.club&&m.from===tableLeagueId&&m.reason==="playoff")?"europa":"neutral"):eligiblePromotion.get(club.club)<2?"champions":eligiblePromotion.get(club.club)<(tableLeagueId==="championship"?8:6)?"europa":worldPromotionPairs[tableLeagueId]&&index>=sorted.length-3?"relegation":"neutral"):qualifiers?(qualifiers[club.club]??(worldPromotionPairs[tableLeagueId]&&index>=sorted.length-3?"relegation":"neutral")):index<championsPlaces?"champions":index===championsPlaces?"europa":worldPromotionPairs[tableLeagueId]&&index>=sorted.length-3?"relegation":"neutral";
+    if(pinnedTable){
+      // Real places: 17th and 18th go down, 16th plays off. Neither is simulated.
+      const europe=index<championsPlaces?"champions":index<championsPlaces+profile[1]?"europa":index<championsPlaces+profile[1]+profile[2]?"conference":null;
+      row.dataset.zone=(qualifiers?qualifiers[club.club]:europe)??(index>=sorted.length-3?"relegation":"neutral");
+    }
     setCells(row, [index + 1]);
     const clubCell=row.insertCell(),label=standingsClubLabel(club.club);
     if(club.club!==managedClub){const link=document.createElement("a");link.className="club-squad-link";link.href=otherSquadRoute(club.club);link.title="View current "+club.club+" squad";link.append(label);clubCell.append(link);}else clubCell.append(label);
@@ -1290,7 +1297,7 @@ function updateTransfers() {
   const readyForRollover = atEnd && seasonYear < finalSeasonYear;
   const movement=readyForRollover?completedMovementPlan():null;
   const outside=movement?.primary===worldOutsideLeague;
-  const movementNote=worldMembershipSummary(movement,managedClub);
+  const movementNote=worldMembershipSummary(movement,managedClub)||pinnedRelegationNotice();
   for(const button of nextSeasonButtons){
     button.hidden=!readyForRollover||outside;
     button.disabled=preparingSeasonRollover;
@@ -1382,7 +1389,7 @@ function renderLeagueTableView(historyYear) {
   renderStandings(oldTable??rankedStandings(),historyYear);
   const displayId=historyYear?managedArchiveLeague(historyYear):careerLeagueId;
   const note=document.querySelector("#continental-rule-note");note.hidden=false;
-  note.textContent=worldSecondTier(displayId)?"Top two eligible clubs go up automatically; the next "+(displayId==="championship"?"six":"four")+" enter playoffs. Relegation below this division is not tracked (Spanish reserve parent rule still applies).":worldPromotionPairs[displayId]?"Bottom three are relegated to the playable second tier.":displayId==="serie-a"?"Relegation below the tracked top flight is not simulated.":"Relegation below the tracked top flight is not simulated.";
+  note.textContent=worldSecondTier(displayId)?"Top two eligible clubs go up automatically; the next "+(displayId==="championship"?"six":"four")+" enter playoffs. Relegation below this division is not tracked (Spanish reserve parent rule still applies).":worldPromotionPairs[displayId]?"Bottom three are relegated to the playable second tier.":worldLeagueIsPinned(displayId)?"In reality 17th and 18th are relegated and 16th enters a play-off. This game does not simulate the division below, so every club stays up.":"Relegation below the tracked top flight is not simulated.";
   const playoffKey=worldPlayoffKeys[displayId],playoff=(historyYear?archive:seasonOpening)?.cups?.[playoffKey];
   if(playoff){const link=document.createElement("a");link.href="#cups/"+playoffKey+(historyYear?"/"+historyYear:"");link.textContent=playoff.winner?" · Playoff winner: "+playoff.winner:" · View promotion playoffs";note.append(link);}
   const deciders=(historyYear?archive?.leagueDeciders:seasonOpening.leagueDeciders)??[];
@@ -1516,6 +1523,16 @@ function generateNextFixtures(clubs, start, leagueId=careerLeagueId) {
   return worldRoundRobin(clubs,Math.random,index=>{
     return worldRoundDate(leagueId, start.slice(0,10),index);
   });
+}
+
+// Portugal and the Netherlands relegate 17th and 18th, and 16th plays off. Owner
+// decision, 1 January 2027: the division below is not simulated, so the club stays.
+function pinnedRelegationNotice(){
+  if(!isPinnedCareer||!atEnd)return "";
+  const place=rankedStandings().findIndex(r=>r.club===managedClub)+1,last=seasonTable.length;
+  if(place<last-2)return "";
+  return managedClub+" finished "+boardOrdinal(place)+(place===last-2?", the relegation play-off place.":", a relegation place.")
+    +" This game does not simulate the division below, so the club stays in "+careerLeagueName+". The low finish counts against next season’s budget.";
 }
 
 let preparingSeasonRollover = false;

@@ -79,7 +79,7 @@ const args=process.argv.slice(2),baseline=args.find(a=>!a.startsWith('--')),seas
 
   // 5. A new career tracks ten leagues; MLS stays background-only and out of UEFA.
   assert(await run('storeSeason()'));const start=first.c.savedRaw,save=JSON.parse(start);
-  assert.equal(save.version,9);assert.equal(save.world.version,7);assert.deepEqual(save.world.leagues.slice(-3),['liga-portugal','eredivisie','mls']);
+  assert.equal(save.version,10);assert.equal(save.world.version,8);assert.deepEqual(save.world.leagues.slice(-3),['liga-portugal','eredivisie','mls']);
   assert.equal(run('worldLeagueIsPlayable("mls")'),false);assert.equal(run('worldLeagueDefinition("mls")'),null);assert(!run('Object.keys(careerEuropeanAccess()).includes("mls")||careerWorldMembership.get("Inter Miami CF")'));
   assert.throws(()=>run('createLeagueDefinition({...leagueRegistry.mls,integrationLevel:"background"})'),/fixture format adapter/);
   assert.equal(run('mlsPhase(careerWorld.mls.current,mlsBracket(careerWorld.mls.current))'),'Starts 19 February');
@@ -90,7 +90,7 @@ const args=process.argv.slice(2),baseline=args.find(a=>!a.startsWith('--')),seas
   reject(m=>{const g=m.current.games;m.current.games=g.slice(0,2)+g[3]+g[2]+g.slice(4);},/Unbalanced/);
   reject(m=>{m.current.playoffs=[[1,0]];},/playoffs before/);reject(m=>{m.current.playoffDates.reverse();},/playoff dates/);reject(m=>{m.current.year=2027;},/MLS/);reject(m=>{m.history=[m.current];},/MLS save/);
   reject((m,s)=>{s.world.leagues.pop();},/league list/);
-  console.log('PASS new career: version 9, reopened unchanged, nine damaged saves refused');
+  console.log('PASS new career: version 10, reopened unchanged, nine damaged saves refused');
 
   // 6. Opening after real matches: real scores kept, an unconfirmed one replayed.
   const mid=json(`(()=>{const data={fixtures:mlsOpeningData.fixtures.filter(r=>r[0]>="2027-03-01"),realResults:mlsOpeningData.fixtures.filter(r=>r[0]<"2027-03-01").map(r=>[...r,2,1])};
@@ -128,7 +128,7 @@ const args=process.argv.slice(2),baseline=args.find(a=>!a.startsWith('--')),seas
       }
     }
     await season(t,mode);const s=plain(t.run('parseSeasonSave(savedRaw)')),past=s.world.mls.history;
-    assert.equal(s.version,9);assert.equal(s.opening.year,year+1);assert.deepEqual(past.map(r=>r.year),Array.from({length:y+1},(_,i)=>2026+i));assert.equal(s.world.mls.current.year,year+1);
+    assert.equal(s.version,10);assert.equal(s.opening.year,year+1);assert.deepEqual(past.map(r=>r.year),Array.from({length:y+1},(_,i)=>2026+i));assert.equal(s.world.mls.current.year,year+1);
     t.c.pastMls=past.at(-1);const sum=JSON.parse(t.run('JSON.stringify((()=>{const r=pastMls,t=mlsTable(r);return {label:mlsSeasonLabel(r.year),shield:t[0],last:t.at(-1),champion:mlsBracket(r).champion,goals:t.reduce((n,x)=>n+x.gf,0)/r.games.length};})())'));
     const squads=JSON.parse(t.run('JSON.stringify(mlsClubs.map(c=>marketCpuRoster(c).length))'));assert(squads.every(n=>n>=14&&n<=45),'Unhealthy squad '+squads);
     for(const key of ['champions','europa','conference'])assert(!s.opening[key].clubs.some(c=>run('mlsClubIndex.has('+JSON.stringify(c)+')')),'MLS club in UEFA');

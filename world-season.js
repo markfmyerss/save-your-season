@@ -81,7 +81,7 @@ function worldRestoreV3(save,primary){
     }
   }
   worldMembership(primary,save.opening,w.current);
-  return {version:w.version,...(w.version>=6?{leagues:w.leagues.slice()}:{}),primaryLeagueId:primary,year,current:w.current,history,...(w.version===8?{managed:w.managed.slice(),cups:w.cups.slice()}:{}),...(w.version>=7?{mls:restoreMls(w.mls,year,save.clock)}:{})};
+  return {version:w.version,...(w.version>=6?{leagues:w.leagues.slice()}:{}),...(w.version===8?{managed:w.managed.slice(),cups:w.cups.slice()}:{}),primaryLeagueId:primary,year,current:w.current,history,...(w.version>=7?{mls:restoreMls(w.mls,year,save.clock)}:{})};
 }
 function worldMembership(primary,opening,records){
   const seasons=[{leagueId:primary,clubs:opening.table.map(r=>r[0])},...records.map(r=>({leagueId:r.ledger.leagueId,clubs:r.ledger.clubs}))];

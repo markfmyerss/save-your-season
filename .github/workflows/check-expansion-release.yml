@@ -43,6 +43,11 @@ jobs:
           for f in "$RUNNER_TEMP"/main-before-b4/*-data.js; do cp "$(basename "$f")" "$f"; done
           node tools/league-expansion/overlay-position-fix.cjs "$RUNNER_TEMP/main-before-b4"
           node tools/league-expansion/verify-mls.cjs "$RUNNER_TEMP/main-before-b4"
+          # Phase C1: ten-league careers compare with the last main before it.
+          git worktree add --detach "$RUNNER_TEMP/main-before-c1" 269c1aaada991d427bf58f4efee330887c396669
+          for f in "$RUNNER_TEMP"/main-before-c1/*-data.js; do cp "$(basename "$f")" "$f"; done
+          node tools/league-expansion/overlay-position-fix.cjs "$RUNNER_TEMP/main-before-c1"
+          node tools/league-expansion/verify-pinned-careers.cjs "$RUNNER_TEMP/main-before-c1"
       - name: Build Pages without deploying
         uses: actions/jekyll-build-pages@v1
         with:
