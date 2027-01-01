@@ -14,6 +14,7 @@ Published with explicit owner approval. Main was `269c1aa` before it. No known b
 - **Main files:** `league-world.js`, `career-clubs.js`, `world-season.js`, `career-league.js`, `p2-opening-catalogue.js`, `market-expansion-policy.js`, `budgets.js`, `domestic-cups.js`, `pinned-cup-data.js`, `refresh-pinned-cups.mjs`, `calendar.js`, and the `verify-pinned-*` tests.
 
 - **Squads:** all 36 clubs open. `pinned-squad-additions.js` adds three approved players in squad version `p2-market-expansion-v4-pinned`. The January tools and sync guard read it. Background scoring is still fitted to the squads before it, so older careers' rates do not move.
+- **Weekly player data, daily retry (branch only, needs owner approval):** `refresh-simulation-data.yml` checks again each day after a failed run, until one passes. Test: `python3 tools/verify-weekly-retry.py`. It only works once on main. The 29 December run failed because the source's `gw17.csv` was missing; a run by hand on 1 January passed.
 
 **Exact next step:** check that the scheduled background refresh has run, including its cup step. The owner keeps the transfer limit at 45. Open: 109 players without an exact role. Real MLS Sprint playoff results are still needed before 8 May 2027.
 
