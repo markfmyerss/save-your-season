@@ -37,7 +37,10 @@ reconcileRescheduledResults(restoredSeason, careerLeagueData.realResults, manage
 // Portugal and the Eredivisie. Saved careers keep the list they started with.
 const careerWorldLeagues = restoredSeason ? worldPinnedLeagues(restoredSeason.world)
   : p2OpeningEnabled && Object.keys(worldScopedDefinitions).every(id=>p2OpeningProfile.additionalMarketClubs[id]) ? worldExpandedLeagues : worldActiveLeagues;
-const freshStart = restoredSeason ? null : coherentLiveStart(leagueToday, careerWorldLeagues.map(worldOpeningData));
+// New careers with the audited MLS clubs also run MLS as a separate background record.
+const careerOpensMls = !restoredSeason&&careerWorldLeagues===worldExpandedLeagues&&typeof mlsOpeningData!=="undefined"
+  &&p2OpeningProfile.additionalMarketClubs.mls?.length===mlsClubs.length&&p2OpeningProfile.additionalMarketClubs.mls.every(c=>mlsClubIndex.has(c));
+const freshStart = restoredSeason ? null : coherentLiveStart(leagueToday, [...careerWorldLeagues.map(worldOpeningData),...(careerOpensMls?[mlsOpeningData]:[])]);
 const seasonOpening = restoredSeason?.opening ?? {
   ...buildLiveStart(freshStart, careerLeagueData.table, careerLeagueData.fixtures, careerLeagueData.realResults),
   behind:freshStart<leagueToday, liveScheduleVersion:1,
@@ -55,7 +58,8 @@ if (!Object.hasOwn(seasonOpening, "cpuRosters")) {
     && current.matchCount <= seasonOpening.realResults.length ? current : null;
 }
 const seasonYear = seasonOpening.year ?? 2026;
-const careerWorld = worldInitialSeason(careerLeagueId,seasonOpening,restoredSeason?.clock??{date:seasonOpening.startDate,atEnd:false},leagueToday,restoredSeason,careerWorldLeagues);
+const careerWorld = worldInitialSeason(careerLeagueId,seasonOpening,restoredSeason?.clock??{date:seasonOpening.startDate,atEnd:false},leagueToday,restoredSeason,careerWorldLeagues,
+  careerOpensMls?{current:openMlsSprint(mlsOpeningData,seasonOpening.startDate,()=>1),history:[]}:null);
 const careerWorldMembership = worldMembership(careerLeagueId,seasonOpening,careerWorld.current);
 const finalSeasonYear = 2039;
 const {opening:januaryOpening, closing:januaryClosing} = winterTransferWindow(seasonYear, isSpanishCareer,careerLeagueId);
@@ -1178,7 +1182,8 @@ function advanceSeason() {
     }else simulateOtherMatch(home, away);
     return true;
   }
-  if(worldAdvanceAll(careerWorld.current,iso(simulationDate))&&!document.querySelector("#view-table").hidden&&!document.querySelector("#background-league").hidden)renderBackgroundLeague();
+  const mlsMoved=advanceMlsRecord(careerWorld.mls?.current,iso(simulationDate));
+  if(worldAdvanceAll(careerWorld.current,iso(simulationDate))+mlsMoved&&!document.querySelector("#view-table").hidden&&!document.querySelector("#background-league").hidden)renderBackgroundLeague();
   advanceLeagueDeciders(seasonOpening.leagueDeciders??[],iso(simulationDate),seasonYear);
   for(const record of careerWorld.current)advanceLeagueDeciders(record.deciders??[],iso(simulationDate),seasonYear);
   preparePromotionPlayoffs(iso(simulationDate));
@@ -1592,6 +1597,8 @@ async function finishSummerWindow() {
   fixtures.sort((a,b)=>a[0].localeCompare(b[0]));
   for(const state of [...europeanKeys.map(key=>opening[key]).filter(Boolean),...Object.values(cups)])state.fixtures.sort((a,b)=>a[0].localeCompare(b[0]));
   worldScheduleAll(nextWorld.current,[...continental,...domestic],transitionDate);
+  // A late legacy summer can open after MLS's mid-July start.
+  advanceMlsRecord(nextWorld.mls?.current,marketDatePlus(transitionDate,-1));
   const matchday=[...fixtures,...continental,...domestic].filter(row=>row[0]===transitionDate);
   const clock = {date:transitionDate,atEnd:false,otherMatches:matchday.filter(row=>!isManagedFixture(row)),
     nextUnitedFixture:matchday.some(isManagedFixture)?transitionDate:undefined};

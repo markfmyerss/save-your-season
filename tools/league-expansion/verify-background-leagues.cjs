@@ -3,30 +3,10 @@
 //   node verify-background-leagues.cjs [published main checkout] [--seasons=N]
 // With a checkout: version 7 careers must play on to an identical save.
 const assert=require('node:assert/strict'),path=require('node:path');
-const root=path.resolve(__dirname,'../..'),{makeContext}=require(path.join(root,'verify-career-runtime.cjs'));
-const now='2027-01-01T18:00:00Z',args=process.argv.slice(2),baseline=args.find(a=>!a.startsWith('--')),seasons=Number(args.find(a=>a.startsWith('--seasons='))?.slice(10)??1);
+const {root,career,season,stripped,unattended,plain}=require('./background-career-harness.cjs');
+const args=process.argv.slice(2),baseline=args.find(a=>!a.startsWith('--')),seasons=Number(args.find(a=>a.startsWith('--seasons='))?.slice(10)??1);
 const mode=args.includes('--realistic')?'realistic':'manual';
-const pinned=['liga-portugal','eredivisie'],plain=x=>JSON.parse(JSON.stringify(x));
-function career(club,restored=null,dir=root,seed=12345){
-  const {c,run}=makeContext(club,true,restored,dir,now);
-  c.confirm=()=>true;c.scrollTo=()=>{};c.location.reload=()=>{c.reloaded=true;};c.Math=Object.create(Math);
-  c.Math.random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
-  run('commitCareerRecord=async(id,revision,raw)=>{globalThis.savedRaw=raw;globalThis.commits=(globalThis.commits??0)+1;return {revision:"vm-"+commits,raw}}');
-  run(quiet+'initializeSeason();'); // the game's own start-up, new or reopened
-  return {c,run};
-}
-const quiet=`for(const name of ["renderCalendar","renderMatchdays","showFixture","updateLiveFixture","addReportToView","renderFitnessCalendar","renderFitnessSettings","renderMatchManagement","renderSimulationControls","renderMarketClubFilter","renderMarket","renderShortlist","renderValuationReview","renderSummerCalendarControls","renderMarketOfferNotice"])globalThis[name]=()=>{};
-selectFixture=f=>{selectedFixture=f};renderStandings=(sorted=rankedStandings())=>sorted.findIndex(x=>x.club===managedClub)+1;
-showDate=()=>{trainingUpdate();boardUpdate();month=new Date(Date.UTC(simulationDate.getUTCFullYear(),simulationDate.getUTCMonth(),1));newsUpdate();};`;
-async function season(t,mode){
-  const {c,run}=t;run(`simulationScope='continuous';matchSpeed.value='fast';transferMarketState.pause=false;simulationRunPurpose='continuous';transferMarketState.mode=${JSON.stringify(mode)};`);
-  // Keep an unattended club's squad playable; the same call runs in both versions.
-  for(let n=0;!run('atEnd');n++){if(n>25000)throw Error('Season did not finish: '+run('iso(simulationDate)+" squad "+managedPlayers().length+" ready "+managedSquadReady()'));run('(()=>{let n=0;while(!atEnd&&n<2){advanceSeason();n++}})()');}
-  assert.equal(run('worldPending(careerWorld.current)'),false);
-  assert(await run('automaticRolloverTask??finishSummerWindow()'),'Rollover refused');assert(c.reloaded);
-  return c.savedRaw;
-}
-const stripped=raw=>{const s=JSON.parse(raw);delete s.savedAt;return JSON.stringify(s);};
+const pinned=['liga-portugal','eredivisie'];
 function tables(run){return plain(JSON.parse(run('JSON.stringify(careerWorld.current.map(r=>[r.ledger.leagueId,r.ledger.clubs,worldRank(r.ledger,r.deciders),r.ledger.scores.length,worldLedgerFixtures(r.ledger).map(f=>f.date)]))')));}
 
 (async()=>{
@@ -89,7 +69,7 @@ function tables(run){return plain(JSON.parse(run('JSON.stringify(careerWorld.cur
     // No player is registered twice because his club is now in both lists.
     assert(r('(()=>{const seen=new Set();for(const c of new Set([...careerWorldMembership.keys(),...careerMarketLeagueCatalog.clubs()]))for(const p of marketCpuRoster(c)){const k=p.transfermarktId;if(!k)continue;if(seen.has(k))return false;seen.add(k);}return true;})()'));
     assert(await r('storeSeason()'));
-    const save=JSON.parse(t.c.savedRaw);assert.equal(save.version,8);assert.equal(save.world.version,6);assert.equal(save.world.leagues.length,9);
+    const save=JSON.parse(t.c.savedRaw);assert.equal(save.version,9);assert.equal(save.world.version,7);assert.equal(save.world.leagues.length,10);
     const again=career(club,plain(r('parseSeasonSave(savedRaw)')));assert.equal(again.run('careerWorldLeagues.length'),9);
     assert(await again.run('storeSeason()'));assert.equal(JSON.stringify(JSON.parse(again.c.savedRaw).world),JSON.stringify(save.world),'World changed on reload: '+club);
     sample??={t,save};
@@ -104,13 +84,14 @@ function tables(run){return plain(JSON.parse(run('JSON.stringify(careerWorld.cur
   reject(s=>{s.world.version=5;},/Invalid world save/);
   reject(s=>{s.world.current=s.world.current.filter(r=>r.ledger.leagueId!=='eredivisie');},/Missing pinned/);
   reject(s=>{s.world.current.find(r=>r.ledger.leagueId==='eredivisie').ledger.clubs[0]='Invented FC';},/Invalid club cohort/);
-  reject(s=>{s.version=9;},/Invalid season save/);
-  console.log('PASS seven new careers: nine leagues, 142 playable clubs, version 8 round trip, eight damaged saves refused');
+  reject(s=>{s.version=8;},/Invalid world save/);
+  reject(s=>{s.version=10;},/Invalid season save/);
+  console.log('PASS seven new careers: nine ledger leagues, 142 playable clubs, version 9 round trip, nine damaged saves refused');
 
   if(baseline){
     const dir=path.resolve(baseline);assert.notEqual(dir,root);
     const old=career('Arsenal',null,dir);
-    old.c.raw8=JSON.stringify(sample.save);assert.throws(()=>old.run('parseSeasonSave(raw8)'),/Invalid|Unsupported/,'Published code must refuse version 8');
+    old.c.raw9=JSON.stringify(sample.save);assert.throws(()=>old.run('parseSeasonSave(raw9)'),/Invalid|Unsupported/,'Published code must refuse version 9');
     for(const [club,mode] of [['Arsenal','realistic'],['Real Valladolid','manual']]){
       const first=career(club,null,dir);assert(await first.run('storeSeason()'));
       const start=first.c.savedRaw;assert.equal(JSON.parse(start).version,7);
@@ -136,8 +117,6 @@ function tables(run){return plain(JSON.parse(run('JSON.stringify(careerWorld.cur
   }
 
   // Play new careers through complete seasons.
-  // Nobody renews this club's contracts, so expiries are off for the long run.
-  const unattended=t=>{t.run('expiringManagedPlayers=()=>[]');return t;};
   let t=unattended(career('Arsenal'));
   for(let y=0;y<seasons;y++){
     const began=performance.now(),raw=await season(t,mode),year=2026+y,ended=Math.round((performance.now()-began)/1000);
@@ -152,7 +131,7 @@ function tables(run){return plain(JSON.parse(run('JSON.stringify(careerWorld.cur
     assert(t.run('(()=>{const seen=new Set();for(const c of new Set([managedClub,...careerWorldMembership.keys(),...careerMarketLeagueCatalog.clubs()]))for(const p of c===managedClub?managedPlayers():marketCpuRoster(c)){const k=p.transfermarktId;if(!k)continue;if(seen.has(k))return false;seen.add(k);}return true;})()'),'A player is at two clubs');
     console.log('  squads',Math.min(...squads.map(s=>s[1]))+'-'+Math.max(...squads.map(s=>s[1])),'players, keepers',Math.min(...squads.map(s=>s[2]))+'+');
     const save=plain(t.run('parseSeasonSave(savedRaw)'));
-    assert.equal(save.version,8);assert.equal(save.opening.year,year+1);assert.equal(save.world.leagues.length,9);assert.equal(save.world.current.length,8);
+    assert.equal(save.version,9);assert.equal(save.opening.year,year+1);assert.equal(save.world.leagues.length,10);assert.equal(save.world.current.length,8);
     for(const id of pinned){
       const next=save.world.current.find(r=>r.ledger.leagueId===id),past=save.world.history.filter(r=>r.ledger.leagueId===id);
       assert.equal(past.length,y+1);assert.deepEqual([...next.ledger.clubs].sort(),[...past[0].ledger.clubs].sort());assert(next.ledger.scores.every(s=>s===null));

@@ -58,7 +58,7 @@ function renderOtherSquads(requested,origin=null){
   const actual=careerWorldMembership.get(club),back=document.querySelector("#other-squad-world-back"),leagueLink=document.querySelector("#other-squad-league-link");
   back.href=worldReturnPath(origin)??"#table/background";leagueLink.hidden=!actual;if(actual)leagueLink.href=worldPath(actual,seasonYear);
   const history=worldClubHistory(club),historySection=document.querySelector("#other-squad-history");historySection.hidden=!history.length;
-  document.querySelector("#other-squad-history-list").replaceChildren(...history.map(h=>{const li=document.createElement("li"),a=worldBrowseLink(careerSeasonLabel(h.year)+" · "+worldLeagueDefinition(h.id).name,worldPath(h.id,h.year));li.append(a,document.createTextNode(" #"+h.rank+" · "+h.points+" pts"+(h.current?" · current":" · final")));return li;}));
+  document.querySelector("#other-squad-history-list").replaceChildren(...history.map(h=>{const li=document.createElement("li"),a=worldBrowseLink(worldBrowseSeason(h.id,h.year)+" · "+worldBrowseName(h.id),worldPath(h.id,h.year));li.append(a,document.createTextNode(" #"+h.rank+" · "+h.points+" pts"+(h.current?" · current":" · final")));return li;}));
   const roster=otherSquadRoster(club),profiles=otherSquadProfileRecords(club);
   heading.removeAttribute("style");tlClubStyle(heading,club,"--other-kit");
   heading.replaceChildren(tlCrest(club),tlElement("div","other-squad-name"));

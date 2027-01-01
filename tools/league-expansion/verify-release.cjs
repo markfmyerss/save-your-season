@@ -18,7 +18,7 @@ assert.equal(manifest.transferPathways,true);
 for(const [club,[january,summer]] of Object.entries(require('./a5-release-budget-decision.json').budgetsGbpMillions)){
  assert.deepEqual(plain(manifest.clubFinance[club].approvedBudgetGbpMillions),{january,summer});
 }
-assert(read('index.html').includes('league-world.js?v=phase-b2'));
+assert(read('index.html').includes('league-world.js?v=phase-b4'));
 assert(read('career.html').includes('"expansion-release.js?v=1", "boundary-squads.js?v=1", "p2-opening-catalogue.js?v=boundary1"'));
 const prior=process.argv[2]?path.resolve(process.argv[2]):inactiveCheckout();
 const init='initializeManagedSquad();initializeBudgets();queueMatchday(iso(simulationDate));commitCareerRecord=async(id,revision,raw)=>{globalThis.savedRaw=raw;return {revision:"test",raw}}';
