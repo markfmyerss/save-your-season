@@ -381,7 +381,7 @@ body {margin:0;background:transparent}
 .touchline .trial-table-legend{display:flex;gap:.6rem 1.2rem;flex-wrap:wrap;color:var(--muted);font-size:.75rem}
 .touchline .trial-table-legend span{display:inline-flex;align-items:center;gap:.35rem}
 .touchline .trial-table-legend span::before{content:"";width:.42rem;height:.72rem;border-radius:.12rem;background:var(--legend-col)}
-.touchline .legend-champions{--legend-col:#7db4ef}.touchline .legend-europa{--legend-col:#e7bf72}.touchline .legend-relegation{--legend-col:#ef8e88}.touchline .legend-managed{--legend-col:var(--managed-club-accent,var(--accent))}
+.touchline .legend-champions{--legend-col:#7db4ef}.touchline .legend-europa{--legend-col:#e7bf72}.touchline .legend-relegation{--legend-col:#ef8e88}
 .touchline #standings tr[data-zone="champions"]{--rank-color:#7db4ef}
 .touchline #standings tr[data-zone="europa"]{--rank-color:#e7bf72}
 .touchline #standings tr[data-zone="conference"]{--rank-color:#91cfaa}
