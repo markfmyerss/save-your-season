@@ -16,7 +16,7 @@ Read-only Codex audit, 1 January 2027. Main `d34cd6c1dcb83bedb2d128b03359b266042
 ## P1 — Live Start integrity (immediate priority)
 
 ### P1A — Portuguese and Dutch squad synchronization [HIGH]
-**Status, 1 January 2027:** published in watch mode with owner approval (`6a45c20`); first live run still to be read. See [P1A-SYNC-PLAN.md](tools/league-expansion/P1A-SYNC-PLAN.md).
+**Status, 1 January 2027:** published in watch mode with owner approval (`6a45c20`); first live run passed. See [P1A-SYNC-PLAN.md](tools/league-expansion/P1A-SYNC-PLAN.md).
 
 - [x] Re-fetch current main/branch, inspect `refresh-live-squads.mjs`, `live-squad-rosters.mjs`, `live-squad-model.js`, the existing branch-only January tools and logs. Production audit coverage was 142/208 clubs; do not mistake a supported incoming route for automatic discovery.
 - [x] Reuse existing canonical IDs, shared request budget, evidence gates and owner-review queue. Dry-run Portugal/Netherlands registration, dated/type evidence, origin departure, target arrival, loan/return and conflict scenarios. Keep MLS uncertain moves in independent review; no auto-admission or invented dates/fees.
