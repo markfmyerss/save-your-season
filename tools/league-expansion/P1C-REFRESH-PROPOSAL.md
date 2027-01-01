@@ -1,5 +1,30 @@
 # P1C — Live data refresh: findings and proposal
 
+## Built on the branch, 1 January 2027 (owner approved both decisions)
+
+Not published. Main still uses the separate refreshes.
+
+- **Shared refresh:** `refresh-results.mjs` runs nine steps: Premier League, its player stats, La Liga, its match details, Bundesliga/Serie A/Ligue 1, Championship/Segunda, Portugal/Netherlands, MLS, and the two cups.
+- **Used by ten scheduled jobs:** the five league jobs, and, after their own work, Champions League, Europa/Conference, domestic cups, U21 eligibility and the January sync. The weekly player-data job is unchanged.
+- **Faults:** a failing step puts its last good files back and the others carry on. HTTP 429, 5xx and timeouts are tried twice more, after 20 and 45 seconds.
+- **New guard:** a refresh that loses a confirmed result or match record is refused.
+- **Publishing:** `publish-results.sh` commits only the ten result files, once, and tries again if someone else pushed first. A job with its own data to publish can still make a second commit and build.
+- **Red runs:** a short outage only warns. Wrong data, or an outage while games over a day old are unresolved, fails the run so GitHub reports it.
+- **Run summary:** finals, latest date and past fixtures without a result, per league.
+- **Same** schedules, permissions and queue. **Switch off:** revert the release; the scripts it calls are unchanged.
+
+**Championship run by hand (approved):** run 53192386318 added the 12 results of 1 January (`ade0b2e`), and the site serves them. GitHub marked the run as failed, which exposed a fault in every refresh job:
+
+- **Live check too impatient (fixed here):** it waited under a minute and then asked for a second build, which cancelled the first. Builds take a median of 46 seconds and up to 290. `verify-live-data.mjs` now waits up to about four minutes first.
+
+**Tested:** new `verify-refresh-results.mjs` covers each source failing in turn, all failing, retries, lost results, nothing new, only result files committed, two runs close together and a push that arrives in between. A real run in a copy also passed. One older test, `verify-background-openings.mjs`, now expects the shared refresh instead of a separate job. **Not tested:** the shared step inside GitHub Actions, which only runs on main. Read the first run after release.
+
+**Files for a release:** `refresh-results.mjs`, `publish-results.sh`, `verify-refresh-results.mjs`, `verify-live-data.mjs`, `tools/league-expansion/verify-background-openings.mjs`, `.github/actions/refresh-results/action.yml`, `AGENTS.md`, `.github/workflows/check-expansion-release.yml`, and in `.github/workflows/` the `refresh-` files for `league-start`, `la-liga`, `continental-leagues`, `second-tier-start`, `background-leagues`, `champions-league`, `european-competitions`, `domestic-cups`, `market-u21` and `live-squads`.
+
+---
+
+The original proposal follows, as written before the build.
+
 **1 January 2027, Claude. Investigation only.** No workflow started or changed. Base: main `36ec326`. Measurements taken 20:02 to 20:05 UTC.
 
 ## Findings

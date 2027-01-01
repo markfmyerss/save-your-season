@@ -50,7 +50,7 @@ Start with [ROSTERS.md](ROSTERS.md) for source provenance, licenses, refresh com
 - Player inputs: legacy PL roster/selection/valuation data (`league-rosters.js`, `simulation-values.js`, `cpu-selection-data.js`, `market-values.js`); overseas scouting modules, wages/contracts under `scouting/`, lower-tier ESPN rosters, and the frozen P2 catalogue (below). Real player identities, birth dates, clubs, observed minutes, market-value reports, documented contracts and actual transfer/fixture results are evidence, not identical to inferred OVRs. Wages from Capology are published estimates and fallback wages/expiry dates must be labeled estimates. Do not confuse provider IDs, invent exact dates, or imply full coverage.
 - `refresh-health.mjs` reports coverage; `verify-live-data.mjs` compares published Pages data. Source refreshes are separate from the game simulation. Preserve provenance, validation, and existing production records.
 
-All schedules are GitHub Actions UTC cron expressions under `.github/workflows/`; manual dispatch is supported. Scheduled starts may be delayed by GitHub.
+All schedules are GitHub Actions UTC cron expressions under `.github/workflows/`; manual dispatch is supported. GitHub starts each one only about three times a day, whatever the cron says (measured 1 January 2027). So every scheduled refresh except the weekly simulation job also updates all league results, through `.github/actions/refresh-results` (`refresh-results.mjs`, `publish-results.sh`). Add a new league's results there, not in a separate job. Test: `node verify-refresh-results.mjs`.
 
 | Workflow file | Cron | Main outputs |
 | --- | --- | --- |

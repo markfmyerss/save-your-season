@@ -1,0 +1,33 @@
+name: Refresh all league results
+description: Updates every league's real results, commits them once and checks the live site.
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: node verify-live-sync.mjs
+    - id: results
+      shell: bash
+      run: node refresh-results.mjs
+    - name: Publish once when results change
+      shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: ./publish-results.sh
+    - name: Verify published results
+      shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        files="league-data.js player-stats-data.json la-liga-data.js la-liga-match-details.json la-liga-career-data.js continental-league-data.js second-tier-data.js background-league-data.js mls-data.js pinned-cup-data.js"
+        if ! node verify-live-data.mjs $files; then
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+          node verify-live-data.mjs $files
+        fi
+    - name: Report a source that needs a person
+      if: steps.results.outputs.attention != ''
+      shell: bash
+      env:
+        ATTENTION: ${{ steps.results.outputs.attention }}
+      run: |
+        echo "::error::Needs a look: $ATTENTION"
+        exit 1

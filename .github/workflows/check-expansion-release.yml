@@ -29,6 +29,7 @@ jobs:
           node tools/league-expansion/verify-january-routes.cjs
           node verify-january-watch.mjs
           node verify-transfer-windows.cjs
+          node verify-refresh-results.mjs
           node verify-cpu-move-index.cjs
           node tools/league-expansion/build-boundary-squads.cjs --check
           node tools/league-expansion/build-pinned-additions.cjs --check

@@ -1,14 +1,15 @@
 # Save Your Season — league expansion handoff
 
-## START HERE — P1C proposal awaiting the owner (Claude, 2027-01-01)
+## START HERE — P1C built on the branch; not published (Claude, 2027-01-01)
 
-Main is `36ec326`. Investigation only: no workflow started or changed.
+Main is `ade0b2e` and does not have this work. No known broken checks. Nothing half-built.
 
-- **Findings, proposal and two owner decisions:** [P1C-REFRESH-PROPOSAL.md](tools/league-expansion/P1C-REFRESH-PROPOSAL.md).
-- **Short version:** GitHub gives each schedule about three runs a day. The Portugal, Netherlands and MLS refresh is healthy and only waiting for its first one. Letting every refresh update all league results would cut average data age to about 1.2 hours.
+- **Built with owner approval:** every scheduled refresh except the weekly player-data job also updates all league results, with retries and one commit. Report, limits, file list: [P1C-REFRESH-PROPOSAL.md](tools/league-expansion/P1C-REFRESH-PROPOSAL.md).
+- **Championship results of 1 January** were added by an approved manual run.
+- **Checks:** new `verify-refresh-results.mjs`; quick suite 76 of 76. Fixed on the way: the live-site check cancelled its own builds. No game file changed, so no long or browser run.
 - **Still to check:** the first weekly player-data retry (due 12:37 UTC, 2 January).
 
-**Exact next step:** get the owner's answers. Start no workflow and build nothing before that.
+**Exact next step:** ask the owner to approve publishing P1C. After release, read the first scheduled run: the results table, one commit, and the live check. Then P2A.
 
 ## Previous START HERE — P1B published; next is P1C (Claude, 2027-01-01)
 
