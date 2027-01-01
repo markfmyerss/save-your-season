@@ -43,6 +43,10 @@ Published with explicit owner approval. Main was `269c1aa` before it. No known b
 
 - Owner approved publication from `fix/standings-legend` on 2027-01-01. Removed the Your club key (the redundant inner stripe was removed in the preceding approved release `d1e58d8`). Qualification and relegation legend entries, club-tinted row, bold text and rank stripes unchanged. Removed unused legend CSS and bumped the cache suffix. Both Node UI regression tests passed for 208 palettes. Live appearance not independently verified; check Pages deployment.
 
+## Latest results spacing — scoped UI candidate (2027-01-01)
+
+- On `fix/latest-results-spacing`, not published. Grouped Latest results, its list and completed-match selector in a compact section with .6rem gap and zero heading margin. Empty result list is hidden with `:empty`, eliminating the extra grid gap; populated results and selector retain existing IDs and behavior. Only `career.html` inline styles/markup changed. HTML parser layout check and both club-colour Node regressions passed. Browser/mobile visual check outstanding. Next: owner publication approval.
+
 ## Previous START HERE — Phase C1 proposal awaiting the owner (Claude, 2027-01-01)
 
 Main is unchanged at `269c1aa`. Research and plan only: no runtime file changed.
