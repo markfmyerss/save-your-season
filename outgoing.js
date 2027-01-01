@@ -275,7 +275,7 @@ outgoingForm.addEventListener("submit", event => {
 });
 async function completeOutgoingTransfer({player,kind,window,fee,club,wageShare=null,loanTerms=null,offerId=null}) {
   if(realisticTransfers()&&!offerId)return false;
-  if(!expansionRouteAllowed(player,managedClub,club,kind))return false;
+  if(!expansionRouteAllowed(player,managedClub,club,kind)||!receivingWindowOpen(club))return false;
   const premierClub = Object.hasOwn(leagueRosters, club) || Object.hasOwn(careerRosters, club);
   const overseasClub = europeanClubs.has(club)||marketArchiveClubs.has(marketCanonicalClub(club))||Boolean(europeanClubData[club])||p2OutgoingClubs().includes(marketCanonicalClub(club));
   if ((!premierClub && !overseasClub && !careerWorldMembership.has(marketCanonicalClub(club))) || club === managedClub
@@ -364,7 +364,8 @@ function p2OutgoingClubs(){
 function updateOutgoingDestinations() {
   const clubs=[...new Set([...Object.keys(leagueRosters),...Object.keys(careerRosters),...europeanClubs.keys(),...historicalPromotionClubs,...p2OutgoingClubs()].map(marketCanonicalClub))].filter(club=>club!==managedClub&&expansionClubCanReceive(club)&&marketClubLeague(club)===outgoingLeague.value);
   clubs.sort((a, b) => a.localeCompare(b, "en-GB"));
-  outgoingDestination.replaceChildren(selectOption("", "Select a club"), ...clubs.map(club => selectOption(club)));
+  const open=clubs.filter(club=>receivingWindowOpen(club));
+  outgoingDestination.replaceChildren(selectOption("", clubs.length&&!open.length ? "Window closed for these clubs" : "Select a club"), ...open.map(club => selectOption(club)));
   outgoingDestination.value = "";
 }
 

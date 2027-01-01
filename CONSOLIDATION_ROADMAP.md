@@ -24,7 +24,7 @@ Read-only Codex audit, 1 January 2027. Main `d34cd6c1dcb83bedb2d128b03359b266042
 - [ ] Record exact changed files, tests, release scope and limitations. First actionable task is the read-only investigation/dry-run plan; no deployment.
 
 ### P1B — Receiving-club registration windows [HIGH]
-**Status, 1 January 2027:** reproduced and proposed; owner decisions pending. See [P1B-WINDOWS-PROPOSAL.md](tools/league-expansion/P1B-WINDOWS-PROPOSAL.md).
+**Status, 1 January 2027:** built on the branch with owner approval; not published. See [P1B-WINDOWS-PROPOSAL.md](tools/league-expansion/P1B-WINDOWS-PROPOSAL.md).
 
 - [ ] Reproduce original shared-clock and route-level gap with concrete dates. Inspect `la-liga-rules.js:43–49`, `outgoing.js:10–15`, `transfer-offers.js:220–221`, `market-expansion-policy.js:234–265`, offer settlement and loan/free-agent paths. Audit baseline original-league discrepancies too.
 - [ ] Propose a receiver-specific, date-aware registration check at offer and completion stages, preserving the manager's visible window and shared career clock. Distinguish scouting/agreement from registration, transfers from loans/returns/free-agent exceptions, and unknown future rules from confirmed ones. Do not assume MLS dates or every country's rules are identical; obtain owner approval for scope and any new rule.

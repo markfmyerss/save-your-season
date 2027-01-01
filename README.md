@@ -123,7 +123,7 @@ or evicted, so export regular backups. This is an isolated trial
 
 ### Phase 6H-2 summer transition integration
 
-After the entire tracked football world has completed its season and playoffs, the next season opens automatically in July with the shared summer market still open until 1 September. League fixtures begin in August; domestic and European matches retain their scheduled competition dates. The summer advance control uses the same shared time and fixture engine as normal play and waits for storage commits, stopping at a managed match or a paused offer. If too few senior players remain after contracts expire, sign or promote players before kickoff. Promotion/relegation is resolved from actual tracked results, and a failed transition retains the last committed season for retry or recovery.
+After the entire tracked football world has completed its season and playoffs, the next season opens automatically in July with the shared summer market still open until the managed club's own deadline (1 September in most leagues). Computer clubs only sign players while their own league's window is open; MLS dates are not published yet, so MLS clubs are not checked. League fixtures begin in August; domestic and European matches retain their scheduled competition dates. The summer advance control uses the same shared time and fixture engine as normal play and waits for storage commits, stopping at a managed match or a paused offer. If too few senior players remain after contracts expire, sign or promote players before kickoff. Promotion/relegation is resolved from actual tracked results, and a failed transition retains the last committed season for retry or recovery.
 
 ## Phase 2 opening catalogue (December 2026)
 

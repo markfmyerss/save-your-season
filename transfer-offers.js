@@ -216,9 +216,26 @@ const marketStateFor=player=>transferMarketState.status[player.id]??{status:"ope
 const marketWindowYear=()=>activeTransferWindow()==="summer"&&!atEnd?seasonYear-1:seasonYear;
 const marketWindowKey=()=>marketWindowYear()+":"+activeTransferWindow();
 const summerMarketStart=year=>(year+1)+"-07-01";
-// Portugal and the Netherlands closed on 4 and 2 September 2026. Later years assume the same.
-const pinnedSummerDeadline={"liga-portugal":"-09-04",eredivisie:"-09-02"}[careerLeagueId]??"-09-01";
-const summerMarketEnd=year=>(year+1)+pinnedSummerDeadline;
+const summerMarketEnd=year=>(year+1)+summerTransferDeadline(careerLeagueId);
+// The market runs on the manager's dates, but a club can only register a player
+// while its own window is open. MLS (dates unpublished) and clubs outside the
+// tracked leagues are not checked. Free agents and loan returns do not ask.
+function receivingWindow(club){
+  club=marketCanonicalClub(club);
+  const id=careerWorldMembership.get(club)??(typeof expansionClubPolicy==="function"?expansionClubPolicy(club)?.leagueId:null);
+  if(!Object.hasOwn(transferWindowDates,id??""))return null;
+  return activeTransferWindow()==="january"?winterTransferWindow(seasonYear,false,id)
+    :{opening:summerMarketStart(marketWindowYear()),closing:(marketWindowYear()+1)+summerTransferDeadline(id)};
+}
+function receivingWindowOpen(club,date=marketToday()){
+  if(!activeTransferWindow())return false;
+  const own=receivingWindow(club);return !own||date>=own.opening&&date<=own.closing;
+}
+// The last day a deal with this club can be completed in the current market.
+function receivingWindowCloses(club){
+  const market=activeTransferWindow()==="january"?januaryClosing:summerMarketEnd(marketWindowYear()),own=receivingWindow(club);
+  return own&&own.closing<market?own.closing:market;
+}
 const summerMarketMaxDays=()=>Math.max(0,Math.round((Date.parse(nextSeasonKickoff)-Date.parse(summerMarketStart(seasonYear)))/86400000)-1);
 function migrateSummerMarketClock(){
   if(transferMarketState.summerStartJuly1)return false;
@@ -524,7 +541,7 @@ function expireMarketOffers(){
   for(const offer of transferMarketState.offers)if(offer.status==="pending"){
     const player=roster.get(offer.playerId);
     if(!player)offer.status="withdrawn";
-    else if(offer.windowKey!==window||offer.deadline<date)offer.status="expired";
+    else if(offer.windowKey!==window||offer.deadline<date||!receivingWindowOpen(offer.club,date))offer.status="expired";
     else if(offer.kind!=="loan"&&signedInCurrentWindow(player)){
       offer.status="withdrawn";offer.reason="Player joined this window · permanent sale unavailable until the next window";
       offer.value=marketValueMillions(player,managedClub);
@@ -561,7 +578,7 @@ function generateManagedOffers(contexts,date){
     const slot=activeOrder.indexOf(player.id);
     const preference={protected:.075,open:slot>=firstReserve?.55:.23,listed:.9,loan:.9}[listing.status];
     for(const ctx of contexts){
-      if(open.some(o=>o.club===ctx.club))continue;
+      if(open.some(o=>o.club===ctx.club)||!receivingWindowOpen(ctx.club,date))continue;
       if(transferMarketState.offers.some(o=>o.playerId===player.id&&o.club===ctx.club&&o.windowKey===marketWindowKey()&&(kind==="loan"||o.status!=="expired"||date<marketDatePlus(o.deadline,6))))continue;
       const fit=recruitmentScore(player,managedClub,ctx,kind);if(!fit||fit.score<.47)continue;
       if(marketRandom(careerId+date+player.id+ctx.club)>preference*Math.max(.12,(fit.score-.4)*.9)*rivalryOfferMultiplier(transferRivalry(managedClub,ctx.club)))continue;
@@ -582,8 +599,7 @@ function generateManagedOffers(contexts,date){
       const saleDecision=kind==="sale"?assessCareerTransferPreference(player,sourceContext,ctx,fit):null;
       if(saleDecision&&saleDecision.score<.28)continue;
       const willing=loanDecision?loanDecision.willing:saleDecision.willing;
-      const closing=activeTransferWindow()==="january"?januaryClosing:summerMarketEnd(marketWindowYear());
-      const deadline=[marketDatePlus(date,3),closing].sort()[0];
+      const deadline=[marketDatePlus(date,3),receivingWindowCloses(ctx.club)].sort()[0];
       candidates.push({id:marketWindowKey()+":"+date+":"+player.id+":"+ctx.club,playerId:player.id,playerName:player.name,club:ctx.club,kind,
         fee,value:fit.value,ceiling:kind==="loan"?0:Math.max(fee,Math.floor(ceiling*20)/20),wageShare:terms?.wageShare??null,...(terms?{loanTerms:terms}:{}),
         deadline,date,windowKey:marketWindowKey(),status:"pending",
@@ -627,7 +643,7 @@ function runCpuTransfer(contexts,date,global=false,summerBatch=false){
       .map(record=>({...record,key:marketPlayerKey(record.player,seller.club)})).filter(record=>!pendingKeys.has(record.key)),
   }));
   for(const ctx of buyers){
-    if(ctx.budget<1||ctx.roster.length+ctx.pendingBidCount>=31||ctx.pendingBidCount>=2)continue;
+    if(ctx.budget<1||ctx.roster.length+ctx.pendingBidCount>=31||ctx.pendingBidCount>=2||!receivingWindowOpen(ctx.club,date))continue;
     const choices=[];
     for(const {seller,candidates} of sellerPool){
       if(seller.club===ctx.club||global&&(standings.has(seller.club)&&standings.has(ctx.club)))continue;
@@ -806,7 +822,7 @@ function renderSummerCalendarControls(){
   document.querySelector("#summer-calendar-moves").textContent=transferDealRows().filter(r=>r.windowKey===marketWindowKey()).length;
   const progress=document.querySelector("#summer-calendar-progress");
   progress.max=Math.max(1,max);progress.value=Math.min(day,max);
-  document.querySelector("#summer-calendar-progress-label").textContent=day>=max?"Deadline day · closes tonight":(max-day)+" days remaining · closes 1 September" ;
+  document.querySelector("#summer-calendar-progress-label").textContent=day>=max?"Deadline day · closes tonight":(max-day)+" days remaining · closes "+format({day:"numeric",month:"long"}).format(new Date(summerMarketEnd(marketWindowYear())));
 }
 function renderMarketOfferNotice(){
   const notice=document.querySelector("#offer-notice");

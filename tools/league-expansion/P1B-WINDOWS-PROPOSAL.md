@@ -1,5 +1,26 @@
 # P1B — Buying-club transfer windows: findings and proposal
 
+## Built on the branch, 1 January 2027 (owner approved all three decisions)
+
+Not published. Applies to existing careers as well: only future deals change, and the save format is the same.
+
+- **Dates:** one table, `transferWindowDates` in `la-liga-rules.js`, used for the manager and for computer clubs. Spain now closes on 1 February.
+- **Check:** `receivingWindowOpen` in `transfer-offers.js`, asked when a club bids or makes an offer and again when the deal completes. It covers sales and loans, realistic and manual. Bid and offer deadlines stop at the buyer's closing day. Bids and offers left over in old saves lapse.
+- **Manual mode:** clubs whose window is closed are left out of the list; if none is open, it says so.
+- **Not checked:** MLS (dates unpublished), clubs outside the tracked leagues, free agents, loan returns, purchase options.
+- **Summer label** shows the manager's own closing day.
+- **Comparison tests:** `overlay-position-fix.cjs` adds this approved change to the older copies of main.
+
+**Tested:** new `verify-transfer-windows.cjs` (nine leagues, January and summer, bids, offers, manual deals, old offers); removing any of six parts makes it fail. Quick 75 of 75, long 3 of 3, browser 4 of 4 (local Chrome). Not tested: Safari, Firefox, a real phone.
+
+**Files for a release:** `la-liga-rules.js`, `transfer-offers.js`, `competitive-bids.js`, `outgoing.js`, `career.html`, `index.html`, `README.md`, `verify-transfer-windows.cjs`, `.github/workflows/check-expansion-release.yml`, `tools/league-expansion/overlay-position-fix.cjs`.
+
+**To undo:** revert the release. Saves are unaffected.
+
+---
+
+The original proposal follows, as written before the build.
+
 **1 January 2027, Claude. Investigation only.** No game file changed. Trial code ran in `/tmp`. Base: main `6a45c20`.
 
 ## The fault

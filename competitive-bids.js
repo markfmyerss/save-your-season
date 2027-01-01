@@ -53,7 +53,7 @@ function chooseCompetitiveBid(bids){
 }
 function cpuBidRecruitment(fit){return {type:fit.strategy,ovr:fit.ovr,standard:Math.round(fit.standard),targetRole:fit.targetRole,targetQuality:fit.targetQuality,targetFloor:fit.targetFloor,...(fit.replacementId?{replacementId:fit.replacementId,replacementStage:fit.replacementStage}:{} )};}
 function cpuBidCandidate(player,record,seller,buyer,date,global,scouted=false){
- if(!p2TransferCandidate(player))return null;
+ if(!p2TransferCandidate(player)||!receivingWindowOpen(buyer.club,date))return null;
  if(buyer.club===seller.club||global&&(standings.has(seller.club)&&standings.has(buyer.club))||buyer.budget<1||buyer.roster.length+(buyer.pendingBidCount??pendingCpuBidsForClub(buyer.club))>=31||(buyer.pendingBidCount??pendingCpuBidsForClub(buyer.club))>=2)return null;
  const rivalry=transferRivalry(seller.club,buyer.club),key=marketPlayerKey(player,seller.club);
  // A pathway target has already passed its own interest check.
@@ -86,12 +86,13 @@ function createCpuBidGroup(primary,buyers,date,global){
    bids.push({club:buyer.club,fee:offered,preference:decision.score,playerInterest:decision.interest,playerReason:decision.reason,status:'pending',recruitment:cpuBidRecruitment(other)});
   }
  }
- const dueDate=bids.length>1?[marketDatePlus(date,2),cpuBidClosing()].sort()[0]:date;
+ const dueDate=bids.length>1?[marketDatePlus(date,2),...bids.map(b=>receivingWindowCloses(b.club))].sort()[0]:date;
  const group={id:windowKey+':'+(++transferMarketState.cpuBidSequence),key,identity:fitnessIdentity(player,seller.club),name:player.name,position:player.position,from:seller.club,date,dueDate,windowKey,global,status:'pending',bids};
  transferMarketState.cpuBidGroups.push(group);const stats=cpuBidStats(windowKey);stats.groups++;stats.bids+=bids.length;if(bids.length>1)stats.contested++;
  return group;
 }
 function commitCpuBid(group,bid,player,fit,date){
+ if(!receivingWindowOpen(bid.club,date))return false;
  if(typeof expansionRouteAllowed==="function"&&!expansionRouteAllowed(player,group.from,bid.club,"sale"))return false;
  if(!p2TransferCandidate(player)||group.status!=='pending'||bid.status!=='pending'||group.windowKey!==marketWindowKey()||cpuPlayerMovedThisWindow({...player,club:group.from})||bid.fee>unreservedRecruitBudget(bid.club,group.id)+1e-6)return false;
  const sellerRoster=careerRosters[group.from]??marketExternalRoster(group.from,true),buyerRoster=careerRosters[bid.club]??marketExternalRoster(bid.club,true);

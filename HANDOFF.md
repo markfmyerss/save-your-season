@@ -1,14 +1,15 @@
 # Save Your Season — league expansion handoff
 
-## START HERE — P1B proposal awaiting the owner (Claude, 2027-01-01)
+## START HERE — P1B built on the branch; not published (Claude, 2027-01-01)
 
-Main is `6a45c20`. Investigation only: no game file changed.
+Main is `6a45c20` and does not have this work. No known broken checks. Nothing half-built.
 
-- **Proposal, measurements, dates and three owner decisions:** [P1B-WINDOWS-PROPOSAL.md](tools/league-expansion/P1B-WINDOWS-PROPOSAL.md).
-- **Finding:** computer clubs buy whenever the manager's window is open, even if their own is closed (2 to 7 moves a window in tested careers). Spain also closes a day late in the game.
+- **Built with owner approval, existing careers included:** computer clubs bid, buy and borrow only while their own league's window is open. Spain closes on 1 February and the summer label is right. Report, limits, file list: [P1B-WINDOWS-PROPOSAL.md](tools/league-expansion/P1B-WINDOWS-PROPOSAL.md).
+- **MLS is not checked** until it publishes its 2027 dates (owner decision). Add them to `transferWindowDates` then. The Monday watch looks for them.
+- **Checks:** quick 75 of 75, long 3 of 3, browser 4 of 4.
 - **P1A follow-up still open:** read the first scheduled run (next section).
 
-**Exact next step:** get the owner's answers. Build nothing before that.
+**Exact next step:** ask the owner to approve publishing P1B. Then P1C (refresh reliability), then P2A.
 
 ## Previous START HERE — P1A published; read its first run (Claude, 2027-01-01)
 
