@@ -20,9 +20,9 @@ Published with explicit owner approval. Main was `269c1aa` before it. No known b
 
 ## Team sheet jersey colours — isolated UI fix (2027-01-01)
 
-- Ready on `fix/team-sheet-club-colors`, **not published**. Outfield pitch shirts use the exact primary colour from `clubBranding`, with luminance-based black/white role text. Goalkeeper, cover-role (blue), and out-of-role (amber) indicators retain their existing colours. No save or simulation changes.
+- Approved for publication by the owner on 2027-01-01; scoped release from `fix/team-sheet-club-colors`. Outfield pitch shirts use the exact primary colour from `clubBranding`, with luminance-based black/white role text. Goalkeeper, cover-role (blue), and out-of-role (amber) indicators retain their existing colours. No save or simulation changes.
 - Changed `club-branding.js`, `career.html` (including cache suffix), and `verify-team-sheet-colors.cjs`. Node regression passed for all 208 registered club palettes, including 4.5:1 minimum text contrast and status-style checks. Full browser verification not performed: local Chromium executable unavailable.
-- Next: obtain owner approval before publishing only this scoped fix. Keep expansion work and existing career versions unchanged.
+- Next: verify the Pages deployment and browser appearance. Expansion work and existing career versions are unchanged.
 
 ## Previous START HERE — Phase C1 proposal awaiting the owner (Claude, 2027-01-01)
 
