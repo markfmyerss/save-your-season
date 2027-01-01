@@ -1,6 +1,10 @@
 # Phase B5: release candidate for Liga Portugal and Eredivisie (Claude, 1 January 2027)
 
+<<<<<<< HEAD
 **Not published. Needs the owner's explicit approval.** MLS (B4) is not included and stays recruitment-only.
+=======
+**Published to main with the owner's approval on 1 January 2027.** MLS (B4) is not included and stays recruitment-only.
+>>>>>>> origin/main
 
 ## What players get
 

@@ -59,7 +59,7 @@
 
 ### B5 — Persistence, calibration and release candidate
 
-**2027-01-01: release candidate ready for Portugal and the Netherlands only. Publication not approved.** [PHASE-B5-RELEASE.md](tools/league-expansion/PHASE-B5-RELEASE.md). Safari, Firefox and a real phone were unavailable. MLS (B4) is not started; repeat B5 for it.
+**2027-01-01: Portugal and the Netherlands published to main (`46db040`) with owner approval.** [PHASE-B5-RELEASE.md](tools/league-expansion/PHASE-B5-RELEASE.md). Safari, Firefox and a real phone were unavailable. MLS (B4) is not started; repeat B5 for it.
 
 - [x] Audit world save schema, compression and restore validation (`career-clubs.js`, `season-save.js`, `career-archive-codec.js`, `career-storage.js`). Propose explicit per-save scope/format version and any migrations before implementation. Save historical competition metadata/fixtures/standings efficiently. Preserve raw/packed v1–v7 and existing backup wrapper semantics, no destructive migration, no retroactive matches, no silent re-seeding or old-loader data loss.
 - [x] Run all applicable current expansion, live squad, market, calendar, UEFA, archive, promotion and Phase 3/4 verifiers; add B-specific deterministic fixtures/rules, allocation and archive tests. Test stale tabs, transaction failure, reload/import, re-opening old and new saves. Compare old-save state against pre-B and verify market-only behavior when B is off.

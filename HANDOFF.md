@@ -1,6 +1,19 @@
 # Save Your Season — league expansion handoff
 
-## START HERE — Phase B release candidate ready, NOT published (Claude, 2027-01-01)
+## START HERE — Portugal and Netherlands PUBLISHED; MLS (B4) is next (Claude, 2027-01-01)
+
+Main is `46db040`, published with explicit owner approval and merged here. No known broken checks.
+
+- **Live:** new careers simulate Liga Portugal and Eredivisie and use save version 8. Existing careers keep seven leagues and version 7. Transfer rounds are faster in long careers.
+- **Verified on saveyourseason.com** in a Chromium cloud browser: new career, reopening it, nine leagues in World, real Eredivisie table. No old career existed in that browser, so the owner should open one.
+- **Refresh:** run 53139124622, started by hand, passed and confirmed the served data. It now runs hourly at minute 49; check the first scheduled run.
+- **Do not roll back the whole release.** Use the tested switch-off in [PHASE-B5-RELEASE.md](tools/league-expansion/PHASE-B5-RELEASE.md).
+- **Left off main because the approval did not cover them:** six older January tools in `tools/league-expansion/` (`january-release-data.mjs`, `january-transfer-evidence.mjs`, `january-transfer-ledger.mjs`, `monitor-january-rosters.mjs`, `verify-a5-january-ledger.mjs`, `verify-a5-january-rosters.mjs`) and `data/market-candidates/expansion-a5-january-ledger.json`.
+- **Branch checks** now compare with `0bcd2ce`, the last main before this release, using current live data.
+
+**Exact next step:** B4. Research the MLS Sprint Season, the 2027/28 calendar, conferences, uneven schedules and playoffs from official sources, and give the owner a timeline proposal before writing an adapter. Open owner decision: first-season strength scale in the original seven leagues.
+
+## Previous START HERE — Phase B release candidate ready, NOT published (Claude, 2027-01-01)
 
 Live main is `0bcd2ce` (owner-reviewed January moves) and is merged here. No known broken checks.
 

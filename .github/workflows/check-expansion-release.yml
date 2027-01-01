@@ -30,9 +30,10 @@ jobs:
           node verify-cpu-move-index.cjs
           node tools/league-expansion/build-boundary-squads.cjs --check
           node tools/league-expansion/verify-boundary-squads.cjs
-          # Phase B: compare with the main version last merged here, so both sides share live data.
-          # After Phase B is published, pin this to the last main before that release.
-          git worktree add --detach "$RUNNER_TEMP/main-before-b2" "$(git merge-base origin/main HEAD)"
+          # Phase B: compare with the last main before its release, given today's live data,
+          # so only code differences can show.
+          git worktree add --detach "$RUNNER_TEMP/main-before-b2" 0bcd2ce65c473baac0ca7d80b362980ee8241131
+          for f in "$RUNNER_TEMP"/main-before-b2/*-data.js; do cp "$(basename "$f")" "$f"; done
           node tools/league-expansion/verify-background-openings.mjs
           node tools/league-expansion/verify-background-leagues.cjs "$RUNNER_TEMP/main-before-b2"
       - name: Build Pages without deploying
