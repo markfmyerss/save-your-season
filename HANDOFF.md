@@ -1,6 +1,17 @@
 # Save Your Season — league expansion handoff
 
-## START HERE — Phase B3 complete on the branch, not published (Claude, 2027-01-01)
+## START HERE — Phase B release candidate ready, NOT published (Claude, 2027-01-01)
+
+Live main is `0bcd2ce` (owner-reviewed January moves) and is merged here. No known broken checks.
+
+- **Ready:** Liga Portugal and Eredivisie background leagues with European places, B1 to B3 and B5. Report, exact file list, publishing plan and switch-off: [PHASE-B5-RELEASE.md](tools/league-expansion/PHASE-B5-RELEASE.md). MLS (B4) is not started.
+- **B5 changes:** reviewed-rating strength and exponent 4.5 for the two new leagues only; faster academy transfer lookup for all careers with identical saves; prepared hourly refresh workflow; two January tests corrected.
+- **January:** the first scheduled sync (53102958920) passed: 142 squads, five confirmed, none held.
+- **CI baseline:** the branch checks compare with the last merged main. After Phase B is published, pin that baseline to the main commit before the release.
+
+**Exact next step:** get the owner's explicit approval to publish, then follow the publishing plan. Without it, change nothing on main. After that, B4 (MLS research and proposal). Separate open decision: first-season strength scale in the original leagues.
+
+## Previous START HERE — Phase B3 complete on the branch, not published (Claude, 2027-01-01)
 
 Production is unchanged at main `393011b`. No known broken checks.
 

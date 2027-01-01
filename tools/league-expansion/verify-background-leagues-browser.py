@@ -106,6 +106,20 @@ with sync_playwright() as pw:
  p.goto(url);p.wait_for_function(READY);p.wait_for_timeout(800);assert p.evaluate("careerWorldLeagues.length")==9
  print('PASS published main refuses the new career safely; the save is intact',flush=True)
 
+ # Two tabs: the older tab may not overwrite a newer save.
+ second=p.context.new_page();second.route('**/*',only_local);second.goto(url);second.wait_for_function(READY);second.wait_for_timeout(800)
+ assert p.evaluate('async()=>storeSeason()') is True
+ newest=p.evaluate(RECORD,cid);assert second.evaluate('async()=>storeSeason()') is False
+ assert p.evaluate(RECORD,cid)==newest,'stale tab changed the career'
+ second.close()
+ # Storage failure: the last good save stays and progress stops.
+ failed=p.evaluate("""async()=>{const put=IDBObjectStore.prototype.put;IDBObjectStore.prototype.put=function(){throw new DOMException('full','QuotaExceededError')};
+   try{return [await storeSeason(),careerSaveFailed,Boolean(careerRecoveryRaw)]}finally{IDBObjectStore.prototype.put=put}}""")
+ assert failed==[False,True,True],failed
+ assert p.evaluate(RECORD,cid)==newest,'failed write changed the career'
+ assert p.evaluate('async()=>{await retryCareerSave();return careerSaveFailed}') is False
+ print('PASS second tab refused, storage failure recovered, last save intact',flush=True)
+
  # 5. Backup export and import keep the league list as a separate career.
  p.goto(base+'site/index.html#my-saves');p.wait_for_function("typeof getCareerRecord==='function'")
  raw=p.evaluate(RECORD,cid)['raw']

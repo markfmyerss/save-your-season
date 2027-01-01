@@ -1,5 +1,5 @@
 // Opening snapshots for score-only background leagues. Only new careers read them.
-// No workflow runs this script yet: a schedule needs the owner's approval.
+// Scheduled by .github/workflows/refresh-background-leagues.yml once on main.
 //   node refresh-background-leagues.mjs            live sources
 // Primary: open-matchday (fixtures and finals). ESPN confirms missing finals and
 // supplies a date only when it lists a confirmed kickoff time for that fixture.

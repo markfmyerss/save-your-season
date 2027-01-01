@@ -3,6 +3,7 @@
 const assert=require('node:assert/strict'),path=require('node:path');
 const {root,rehearsal,checkout}=require('./a5-rehearsal.cjs');
 const {makeContext}=require(path.join(root,'verify-career-runtime.cjs'));
+// The published ledger now holds real reviewed moves; count only this test's own.
 (async()=>{
  const {draftProjectionInputs}=await import('./january-transfer-ledger.mjs');
  const ctx=await draftProjectionInputs(),manifest=rehearsal('labeled-estimate');
@@ -16,9 +17,9 @@ const {makeContext}=require(path.join(root,'verify-career-runtime.cjs'));
  const events=[ev(first.key,a,'Arsenal','2027-01-01',1000000),ev(second.key,a,b,'2027-01-01',2000000),ev(out[0],'Arsenal',b,'2027-01-01',3000000)];
  const ledger={schema:1,profile,active:true,events};
  const old=boot(ledger,'2026-12-30T18:00:00Z');
- assert.equal(old.run('liveSquadEvents.length'),0);
+ assert.equal(old.run('liveSquadEvents.filter(e=>!liveSquadData.events.some(x=>x.id===e.id)).length'),0);
  const fresh=boot(ledger),run=fresh.run;
- assert.equal(run('liveSquadEvents.length'),3);
+ assert.equal(run('liveSquadEvents.filter(e=>!liveSquadData.events.some(x=>x.id===e.id)).length'),3);
  const k=JSON.stringify(first.key),j=JSON.stringify(second.key),o=JSON.stringify(out[0]);
  assert.equal(run('snapshot.players.filter(p=>p.expansionKey==='+k+').length'),1);
  assert.equal(run('marketPlayers.filter(p=>p.expansionKey==='+k+').length'),1);
@@ -45,12 +46,12 @@ const {makeContext}=require(path.join(root,'verify-career-runtime.cjs'));
  run('initializeManagedSquad();initializeBudgets();queueMatchday(iso(simulationDate));commitCareerRecord=async(id,revision,raw)=>{globalThis.savedRaw=raw;return {revision:"test",raw}}');
  assert(await run('storeSeason()'));
  const saved=JSON.parse(JSON.stringify(run('parseSeasonSave(savedRaw)')));
- assert.equal(saved.opening.liveSquadEvents.length,3);
+ assert.equal(saved.opening.liveSquadEvents.filter(e=>!e.id.startsWith('owner:')).length,3);
  // A later ledger update must not enter an existing career on restore.
  const later=manifest.externalPatch.clubs[b].find(r=>r.recruit&&r.position!=='GK');
  const extended={...ledger,events:[...events,ev(later.key,b,a,'2027-01-02',1000000)]};
  const reopened=boot(extended,'2027-01-25T18:00:00Z',saved);
- assert.equal(reopened.run('liveSquadEvents.length'),3);
+ assert.equal(reopened.run('liveSquadEvents.filter(e=>!liveSquadData.events.some(x=>x.id===e.id)).length'),3);
  reopened.run('restoreSeasonTransfers(restoredSeason);normalizeWorldRosterOwnership();reconcileSavedLineupForRosterChange();initializeBudgets()');
  assert.equal(reopened.run('managedPlayers().filter(p=>p.expansionKey==='+k+').length'),1);
  assert.equal(reopened.run('liveSquadEvents.some(e=>e.key==='+JSON.stringify(later.key)+')'),false);

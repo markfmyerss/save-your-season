@@ -278,11 +278,12 @@ let cpuMoveIndexCache;
 function cpuMoveIndex(){
   const rows=transferMarketState.cpuMoves;
   if(cpuMoveIndexCache?.rows!==rows||cpuMoveIndexCache.length>rows.length)
-    cpuMoveIndexCache={rows,length:0,fictional:[],byId:new Map(),byKey:new Map(),byPrefix:new Map(),dottedByPrefix:new Map()};
+    cpuMoveIndexCache={rows,length:0,fictionalByIdentity:new Map(),byId:new Map(),byKey:new Map(),byPrefix:new Map(),dottedByPrefix:new Map()};
   const index=cpuMoveIndexCache,add=(map,key,i)=>{const bucket=map.get(key);if(bucket)bucket.push(i);else map.set(key,[i]);};
   for(let i=index.length;i<rows.length;i++){
     const move=rows[i];
-    if(move.player?.fictional){index.fictional.push(i);continue;}
+    // Two academy players match only on a shared career identity (sameLoanPlayer).
+    if(move.player?.fictional){if(move.player.fitnessIdentityKey)add(index.fictionalByIdentity,move.player.fitnessIdentityKey,i);continue;}
     const id=move.transfermarktId!=null?String(move.transfermarktId):transfermarktIdentity(move.player);
     if(id)add(index.byId,id,i);
     const key=String(move.key??""),prefix=key.split(":")[0];
@@ -296,7 +297,7 @@ function cpuMovesFor(player){
   const key=marketPlayerKey(player,player.club),legacyKey=valuationClub(player.originalClub??player.club)+":"+valuationKey(player.name);
   const identity=transfermarktIdentity(player),source=key.split(":")[0],legacySource=legacyKey.split(":")[0];
   const index=cpuMoveIndex(),found=new Set(),take=bucket=>{if(bucket)for(const i of bucket)found.add(i);};
-  if(player.fictional)take(index.fictional);
+  if(player.fictional)take(index.fictionalByIdentity.get(player.fitnessIdentityKey));
   else{
     if(identity)take(index.byId.get(identity));
     take(index.byKey.get(key));take(index.byKey.get(legacyKey));

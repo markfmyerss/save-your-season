@@ -147,13 +147,16 @@ const worldLeagueScoringProfiles=Object.freeze({
   "ligue-1":Object.freeze([1.47267, 1.20450]), // target 1.592, 1.302 H/A goals per match
   "championship":Object.freeze([1.41039, 1.11393]), // target 1.455, 1.149 H/A goals per match
   "segunda-division":Object.freeze([1.46741, 1.13453]), // target 1.470, 1.136 H/A goals per match
-  // Phase B1 fit: tools/league-expansion/fit-background-scoring.cjs
-  "liga-portugal":Object.freeze([1.33888, 1.13176]), // target 1.442, 1.219 H/A goals per match
-  "eredivisie":Object.freeze([1.65019, 1.36094]), // target 1.750, 1.443 H/A goals per match
+  // Phase B5 fit on reviewed ratings: tools/league-expansion/fit-background-scoring.cjs
+  "liga-portugal":Object.freeze([1.33051, 1.12469]), // target 1.442, 1.219 H/A goals per match
+  "eredivisie":Object.freeze([1.6375, 1.35048]), // target 1.750, 1.443 H/A goals per match
 });
+// Phase B5: strength exponent on the reviewed-rating scale, fitted to the points
+// spread of two real seasons. Every other league keeps the original 2.7.
+const worldLeagueStrengthExponents=Object.freeze({"liga-portugal":4.5,"eredivisie":4.5});
 function worldScoreMeans(home,away,leagueId){
   const profile=Object.hasOwn(worldLeagueScoringProfiles,leagueId)?worldLeagueScoringProfiles[leagueId]:[1.47,1.16];
-  const ratio=Math.max(.5,Math.min(2,Math.pow(home/away,2.7)));
+  const ratio=Math.max(.5,Math.min(2,Math.pow(home/away,Object.hasOwn(worldLeagueStrengthExponents,leagueId)?worldLeagueStrengthExponents[leagueId]:2.7)));
   return [Math.max(.25,Math.min(3.4,profile[0]*ratio)),Math.max(.25,Math.min(3.4,profile[1]/ratio))];
 }
 function worldScore(home,away,key,leagueId){
@@ -206,9 +209,18 @@ function worldSchedule(record,priorityFixtures,today,publishedStart=null){
 }
 // Read only: strength uses current shared ownership/roster and already
 // recorded development, falling back to the same market-based ability.
-function worldClubStrength(club){
+// Before a club's first development record, the original leagues fall back to
+// market value. The pinned leagues read the reviewed opening rating instead, so
+// their scale does not change between the first season and later ones.
+function worldReviewedAbility(player,club){
+  const entry=careerDevelopmentState.players[developmentIdentity(player,club)];
+  if(entry)return entry[0];
+  const age=calculatePlayerAge(valuationBirthDate(player,club),seasonOpening.startDate);
+  return openingRatingForPlayer(player,club,initialDevelopmentAbility(marketBasedImpact(player,club),age,player.position,careerDevelopmentState.legacyBaseline),age).ability;
+}
+function worldClubStrength(club,reviewed=false){
   const roster=marketCpuRoster(club).filter(p=>!generationRetired(p,club));
-  const ratings=roster.map(p=>({position:p.position,ability:careerDevelopmentState.players[developmentIdentity(p,club)]?.[0]??marketBasedImpact(p,club)}));
+  const ratings=roster.map(p=>({position:p.position,ability:reviewed?worldReviewedAbility(p,club):careerDevelopmentState.players[developmentIdentity(p,club)]?.[0]??marketBasedImpact(p,club)}));
   const count={GK:1,DEF:4,MID:3,FWD:3};
   let sum=0;
   for(const [position,n] of Object.entries(count)){
@@ -217,8 +229,9 @@ function worldClubStrength(club){
   }
   return Math.max(.62,Math.min(1.48,sum/11));
 }
-function worldAdvanceRecord(record,through,strength=worldClubStrength){
+function worldAdvanceRecord(record,through,strength=null){
   if(!record)return 0;
+  strength??=Object.hasOwn(worldScopedClubs,record.ledger.leagueId)?club=>worldClubStrength(club,true):club=>worldClubStrength(club);
   const fixtures=worldLedgerFixtures(record.ledger,through,true),cache=new Map();
   const ability=c=>{if(!cache.has(c))cache.set(c,strength(c));return cache.get(c);};
   for(const f of fixtures)recordWorldLeagueScore(record.ledger,f.index,...worldScore(ability(f.home),ability(f.away),f.key,record.ledger.leagueId));

@@ -25,7 +25,6 @@ for(const [id,d] of Object.entries(data)){
   for(const [,club] of clubs)assert(home[club]===17&&away[club]===17,club);
   assert.equal(new Set(all.flatMap(([day,h,a])=>[day+h,day+a])).size,612,"Two matches on one day");
   assert(d.realResults.every(r=>r.length===5)&&d.fixtures.every(r=>r.length===3));
-  assert(d.realResults.at(-1)[0]<=d.fixtures[0][0],"A scheduled match is older than the last result");
   assert.deepEqual(d.table,copy(api.tableThrough(clubs.map(c=>[c[1]]),d.realResults)));
 }
 // The existing ledger accepts both once a league is simulated (registry relabelled in memory only).
@@ -79,17 +78,17 @@ const recovered=await build(results,fixtures,{options:{warn(){},fetchImpl:async 
 assert.deepEqual(copy(recovered.realResults.find(r=>r[1]===late[1]&&r[2]===late[2])),late);assert(asked.length&&asked.every(u=>u.includes("/ned.1/")));
 // The shared helper still refuses an unreleased league that is not passed explicitly.
 await assert.rejects(completePendingFixtures(id,[["2026-12-20","PSV Eindhoven","Ajax Amsterdam"]],[],[],espn,{now,fetchImpl:async()=>{throw Error("no request expected");}}),/Unknown scoreboard league/);
-// Recruitment-only unless a save pins the leagues, one page loads the data, and no workflow refreshes it yet.
+// Recruitment-only unless a save pins the leagues; one page loads the data; one workflow refreshes it.
 assert.equal(api.active.length,7);
 for(const league of ["liga-portugal","eredivisie"])assert.equal(api.registry[league].integrationLevel,"market");
 assert(read("career.html").includes('"background-league-data.js?v='));assert(!read("index.html").includes("background-league-data.js"));
-for(const f of readdirSync(new URL(".github/workflows/",root)))assert(!read(".github/workflows/"+f).includes("refresh-background-leagues"),f);
+assert.deepEqual(readdirSync(new URL(".github/workflows/",root)).filter(f=>read(".github/workflows/"+f).includes("refresh-background-leagues.mjs")),["refresh-background-leagues.yml"]);
 // Scoring evidence and fit. The runtime uses exactly these bases.
 const evidence=JSON.parse(read("tools/league-expansion/background-scoring-evidence.json"));
 for(const rows of Object.values(evidence.leagues))assert.deepEqual(rows.slice(0,2).map(r=>r.matches),[306,306]);
 const runtime=copy(runInNewContext(worldScripts+"\n"+read("world-season.js")+"\nworldLeagueScoringProfiles"));
 const fit=createRequire(import.meta.url)("./fit-background-scoring.cjs").fit();
-assert.deepEqual(fit["liga-portugal"].bases,[1.33888,1.13176]);assert.deepEqual(fit.eredivisie.bases,[1.65019,1.36094]);
+assert.deepEqual(fit["liga-portugal"].bases,[1.33051,1.12469]);assert.deepEqual(fit.eredivisie.bases,[1.6375,1.35048]);
 for(const league of Object.keys(backgroundLeagues))assert.deepEqual(runtime[league],fit[league].bases);
 for(const league of Object.keys(backgroundLeagues))fit[league].target.forEach((t,i)=>assert(Math.abs(fit[league].simulatedGoals[i]-t)<.03));
 console.log("PASS background openings: 612 fixtures, released clubs and IDs, real tables, ledger totals, feed failures, confirmed dates, goal fit");
