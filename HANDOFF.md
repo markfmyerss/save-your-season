@@ -1,6 +1,16 @@
 # Save Your Season — league expansion handoff
 
-## START HERE — P1B published; next is P1C (Claude, 2027-01-01)
+## START HERE — P1C proposal awaiting the owner (Claude, 2027-01-01)
+
+Main is `36ec326`. Investigation only: no workflow started or changed.
+
+- **Findings, proposal and two owner decisions:** [P1C-REFRESH-PROPOSAL.md](tools/league-expansion/P1C-REFRESH-PROPOSAL.md).
+- **Short version:** GitHub gives each schedule about three runs a day. The Portugal, Netherlands and MLS refresh is healthy and only waiting for its first one. Letting every refresh update all league results would cut average data age to about 1.2 hours.
+- **Still to check:** the first weekly player-data retry (due 12:37 UTC, 2 January).
+
+**Exact next step:** get the owner's answers. Start no workflow and build nothing before that.
+
+## Previous START HERE — P1B published; next is P1C (Claude, 2027-01-01)
 
 Main is `36ec326`, published with explicit owner approval and merged here. No known broken checks. Nothing half-built.
 
