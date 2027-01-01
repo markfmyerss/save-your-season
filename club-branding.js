@@ -124,7 +124,10 @@ function mountClubBranding() {
   const backdrop = document.querySelector(".career-backdrop");
   backdrop.style.setProperty("--career-primary", primary);
   backdrop.style.setProperty("--career-secondary", homeKitThemes[club]?.trim ?? accent);
-  document.querySelector("#view-team-sheet").style.setProperty("--kit-light", homeKitThemes[club]?.trim ?? clubBranding[club][2]);
+  const teamSheet = document.querySelector("#view-team-sheet");
+  teamSheet.style.setProperty("--kit-primary", primary);
+  teamSheet.style.setProperty("--kit-ink", clubTileInk(primary));
+  teamSheet.style.setProperty("--kit-light", homeKitThemes[club]?.trim ?? accent);
   document.querySelector("#united-crest").replaceChildren(clubCrest(club, "crest-large"));
   const fallback = document.createElement("span");
   fallback.className = "competition-tag";
