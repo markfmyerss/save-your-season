@@ -1,6 +1,16 @@
 # Save Your Season — league expansion handoff
 
-## START HERE — Phase B2 complete on the branch, not published (Claude, 2026-12-31)
+## START HERE — Phase B3 proposal awaiting the owner (Claude, 2027-01-01)
+
+Production is unchanged at main `393011b`. B2 is complete on the branch (next section). No runtime file changed in this checkpoint and no known broken checks.
+
+- **B3 proposal:** [PHASE-B3-PROPOSAL.md](tools/league-expansion/PHASE-B3-PROPOSAL.md). Three choices: places by league position (Portugal 2/2/1, Netherlands 1/2/1, open places by the existing rule), performance spots ranked over seven countries, and fixed quotas every season. New careers only.
+- **Files:** `tools/league-expansion/PHASE-B3-PROPOSAL.md`, `tools/league-expansion/model-european-access.cjs` (read-only model), `PHASE_B_C_TODO.md`, `HANDOFF.md`.
+- **January:** the first *scheduled* sync had still not run at 05:22 UTC on 1 January. The approved manual run at 04:05 UTC is the latest.
+
+**Exact next step:** get the owner's answer. If approved, implement B3 behind the pinned league list and prove existing careers unchanged against live main. Do not change `european-qualification.js` or `european-performance.js` before that.
+
+## Previous START HERE — Phase B2 complete on the branch, not published (Claude, 2026-12-31)
 
 Production is unchanged at main `393011b`. No known broken checks.
 

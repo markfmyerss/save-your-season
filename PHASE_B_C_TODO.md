@@ -40,7 +40,9 @@
 
 ### B3 — UEFA integration for Portugal and the Netherlands
 
-- [ ] Research the season-specific access list, cup-winner paths, qualification/league-phase distinction and current EPS methodology from official UEFA sources. Document model scope and any simplified paths; never treat a qualifying-round place as guaranteed group/league-phase entry without an agreed representation.
+**2027-01-01: research done, proposal awaiting the owner.** [PHASE-B3-PROPOSAL.md](tools/league-expansion/PHASE-B3-PROPOSAL.md). No qualification code changed.
+
+- [x] Research the season-specific access list, cup-winner paths, qualification/league-phase distinction and current EPS methodology from official UEFA sources. Document model scope and any simplified paths; never treat a qualifying-round place as guaranteed group/league-phase entry without an agreed representation.
 - [ ] **DECISION:** present the Portugal/Netherlands access allocation and cup/pass-down strategy, including how existing untracked association carryover/vacancies are displaced and EPS expands from the five-association approximation. Owner approves before altering `european-qualification.js`, `european-performance.js` or competition field composition.
 - [ ] Integrate verified opening UEFA fields unchanged; future standings and applicable cup winners determine places, titleholder promotions/pass-downs, association constraints, exactly 36 unique entries per tournament, no overlapping entries. Record qualification reasons and coverage; keep EPS deterministic and based on modeled results rather than fixed country privileges.
 - [ ] Give newly tracked clubs a coherent association and eligible European fixture/roster route. Preserve original cup and UEFA encounters, including existing external opponents; prevent double membership. MLS never enters UEFA.
