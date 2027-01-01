@@ -21,6 +21,10 @@
    - No main change, live ledger entry, schedule or notification without new approval.
 
 
+## Phase B / C roadmap — planned (owner requested, 2026-12-31)
+
+New implementation checklist: [PHASE_B_C_TODO.md](PHASE_B_C_TODO.md). Phase B adds background simulation for Liga Portugal, Eredivisie and MLS; Phase C makes those leagues playable after B acceptance. Neither phase is implemented or approved for publication. Before B1, complete B0 and the January acceptance prerequisite in START HERE above. Portugal/Netherlands first; separate MLS calendar/competition adapter; preserve pinned saves and obtain owner rulings on proposed scope changes. This documentation checkpoint changes no gameplay, data, ledger, workflow or production. Next: Claude can pick up B0, then B1. Commit and push checkpoints to `codex/league-expansion` only, with handoff updates and explicit owner approval before publishing each release.
+
 ## Long-career speed fix published (Claude, 2026-12-31)
 
 **PUBLISHED** with explicit owner approval: main `82d05ea`, Pages run 53055369469.
