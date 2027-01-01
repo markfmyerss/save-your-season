@@ -17,7 +17,7 @@ New careers simulate Liga Portugal and the Eredivisie, show them in World, and g
 
 | | Champion points | Fourth | Last | European score |
 | --- | --- | --- | --- | --- |
-| Portugal, 14 seasons of one career | 81 | 64 | 24 | 14.0 |
+| Portugal, 14 seasons of one career | 81 | 63 | 24 | 14.0 |
 | Portugal, real | 85 | 63 | 23 | about 15 |
 | Netherlands, 14 seasons of one career | 79 | 61 | 24 | 10.9 |
 | Netherlands, real | 82 | 61 | 21 | about 12 |
@@ -37,7 +37,7 @@ Safari, Firefox, a real phone, and the new refresh workflow running on GitHub (i
 
 ## Known, not changed
 
-- The market-value scale in the original leagues' first season also exists on live main. Champions there average about 78 points in the Premier League (real 85) and 76 in the Bundesliga (real 86). Changing that alters published calibration and needs its own decision.
+- The market-value scale in the original leagues' first season also exists on live main. Champions there average about 81 points in the Premier League (real 85) and 76 in the Bundesliga (real 86). Changing that alters published calibration and needs its own decision.
 - European places are approximated: no Portuguese or Dutch cup and no qualifying rounds.
 
 ## Publishing plan
