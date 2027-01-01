@@ -52,6 +52,11 @@ Published with explicit owner approval. Main was `269c1aa` before it. No known b
 - Owner approved publication from `fix/team-sheet-layout` on 2027-01-01. Starting XI is now immediately below the compact formation/lineup controls; role metrics and lineup feedback below the pitch, captaincy, saved setups and tactics below the XI/bench/reserves. Mobile controls form an aligned two-column grid with matching minimum heights and consistent gaps; Save spans both columns if rotation is hidden. Desktop keeps the existing toolbar behavior. All controls and IDs retained; no runtime logic, save, or gameplay changes.
 - Only `career.html` inline markup/CSS and this handoff changed. HTML parser verified new element order, control IDs and responsive styles; both club-colour Node regressions passed. Browser/mobile visual check outstanding; verify after Pages deployment.
 
+## Formation control alignment — scoped UI candidate (2027-01-01)
+
+- On `fix/formation-control-alignment`, not published. Owner screenshot showed the native iPhone formation picker shorter than lineup buttons. Mobile toolbar now has equal columns and explicit 2.75rem control heights; native select functionality retained with WebKit appearance reset and a CSS chevron. Formation label remains accessible, visually hidden in the mobile layout (visible on desktop). No gameplay/logic changes.
+- Only `career.html` inline CSS and label markup changed. Both club-colour Node regressions and static layout/style checks passed. Actual Safari appearance still requires owner confirmation. Next: publication approval.
+
 ## Previous START HERE — Phase C1 proposal awaiting the owner (Claude, 2027-01-01)
 
 Main is unchanged at `269c1aa`. Research and plan only: no runtime file changed.
