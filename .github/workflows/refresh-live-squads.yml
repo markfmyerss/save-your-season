@@ -12,7 +12,7 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -54,3 +54,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: node verify-live-data.mjs live-squad-data.js
+      # GitHub starts each schedule only about three times a day, so every
+      # scheduled refresh updates all league results. See refresh-results.mjs.
+      - name: Refresh all league results
+        if: ${{ !cancelled() }}
+        uses: ./.github/actions/refresh-results

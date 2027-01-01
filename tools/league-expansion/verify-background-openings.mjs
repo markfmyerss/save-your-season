@@ -78,11 +78,12 @@ const recovered=await build(results,fixtures,{options:{warn(){},fetchImpl:async 
 assert.deepEqual(copy(recovered.realResults.find(r=>r[1]===late[1]&&r[2]===late[2])),late);assert(asked.length&&asked.every(u=>u.includes("/ned.1/")));
 // The shared helper still refuses an unreleased league that is not passed explicitly.
 await assert.rejects(completePendingFixtures(id,[["2026-12-20","PSV Eindhoven","Ajax Amsterdam"]],[],[],espn,{now,fetchImpl:async()=>{throw Error("no request expected");}}),/Unknown scoreboard league/);
-// Recruitment-only unless a save pins the leagues; one page loads the data; one workflow refreshes it.
+// Recruitment-only unless a save pins the leagues; one page loads the data; the shared results refresh updates it.
 assert.equal(api.active.length,7);
 for(const league of ["liga-portugal","eredivisie"])assert.equal(api.registry[league].integrationLevel,"market");
 assert(read("career.html").includes('"background-league-data.js?v='));assert(!read("index.html").includes("background-league-data.js"));
-assert.deepEqual(readdirSync(new URL(".github/workflows/",root)).filter(f=>read(".github/workflows/"+f).includes("refresh-background-leagues.mjs")),["refresh-background-leagues.yml"]);
+assert.deepEqual(readdirSync(new URL(".github/workflows/",root)).filter(f=>read(".github/workflows/"+f).includes("refresh-background-leagues.mjs")),[]);
+assert.equal(read("refresh-results.mjs").split('"refresh-background-leagues.mjs"').length,2,"the shared results refresh runs it, once");
 // Scoring evidence and fit. The runtime uses exactly these bases.
 const evidence=JSON.parse(read("tools/league-expansion/background-scoring-evidence.json"));
 for(const rows of Object.values(evidence.leagues))assert.deepEqual(rows.slice(0,2).map(r=>r.matches),[306,306]);
