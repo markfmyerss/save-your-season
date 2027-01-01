@@ -19,7 +19,7 @@ function managementCanEdit(side){return Boolean(active&&side?.formation&&side.ro
 function refreshManagedMatchMeans(){
   const plans=active.sides.map(side=>inPlayMatchPlan(side,managementMinute()));
   const [home,away]=active.sides;
-  [home.mean,away.mean]=matchExpectedMeans(home.club,away.club,plans,active.neutral);
+  [home.mean,away.mean]=matchExpectedMeans(home.club,away.club,plans,active.neutral,active.competition);
 }
 async function managementCommit(message){
   const feedback=document.querySelector("#match-management-feedback");

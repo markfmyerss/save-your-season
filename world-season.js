@@ -23,6 +23,7 @@ function worldValidateRecord(record,leagueId,year,complete=false){
     record.origins.some(d=>!Number.isInteger(d)||d<0||d>5500||worldLedgerDate(d)<year+"-07-01"||worldLedgerDate(d)>(year+1)+"-06-30")||
     new Set(record.real).size!==record.real.length||record.real.some(i=>!Number.isInteger(i)||i<0||i>=l.scores.length||l.scores[i]===null)||
     (complete&&l.scores.some(s=>s===null)))throw Error("Invalid background competition records");
+  leagueBalance(record.balanceVersion);
   const relegated=worldClubList(record.relegated);
   if(![0,...(worldLeagueDefinition(leagueId).secondTier?[3]:[])].includes(relegated.length)||relegated.some(c=>l.clubs.includes(c)))throw Error("Invalid background relegation cohort");
   validateLeagueDeciders(record.deciders,leagueId,l.clubs,complete);
@@ -100,8 +101,8 @@ function worldCompatibleSecondTier(id,topClubs){
   if(clubs.length!==worldLeagueDefinition(id).clubCount)throw Error("Incompatible second-tier membership: "+id);
   return clubs;
 }
-function worldRecord(ledger,real=[],relegated=[]){
-  return {ledger,real,origins:ledger.days.slice(),relegated};
+function worldRecord(ledger,real=[],relegated=[],balanceVersion){
+  return {ledger,real,origins:ledger.days.slice(),relegated,...(balanceVersion===undefined?{}:{balanceVersion})};
 }
 function worldOpeningData(id){return runtimeLeagueProviders[id]?.openingData()??backgroundLeagueData[id];}
 function worldInitialSeason(primary,opening,clock,today,restored,scope=worldActiveLeagues,mls=null,managed=false){
@@ -156,13 +157,40 @@ const worldLeagueScoringProfiles=Object.freeze({
 // Phase B5: strength exponent on the reviewed-rating scale, fitted to the points
 // spread of two real seasons. Every other league keeps the original 2.7.
 const worldLeagueStrengthExponents=Object.freeze({"liga-portugal":4.5,"eredivisie":4.5,"mls":4.5});
-function worldScoreMeans(home,away,leagueId){
+// P2A: how strongly squad quality separates clubs, league by league. A season
+// keeps the version it opened with, so published tables are never edited: a
+// later tuning adds a version. Seasons without one use the shared settings.
+// "detailed" is the managed league's match engine; "background" the others, whose
+// opening 2026/27 season stays shared: it reads market values, a wider scale.
+const leagueBalanceVersions=Object.freeze({
+  1:Object.freeze({
+    detailed:Object.freeze({"premier-league":2.8,"bundesliga":2.6,"serie-a":3,"ligue-1":2.4,"championship":2,"segunda-division":2.2,"liga-portugal":3.4,"eredivisie":3.4}),
+    background:Object.freeze({
+      "premier-league":Object.freeze({exponent:3.6,profile:Object.freeze([1.42241, 1.20386])}),
+      "serie-a":Object.freeze({exponent:3.4,profile:Object.freeze([1.22661, 1.10128])}),
+    }),
+  }),
+});
+const leagueBalanceVersion=1,sharedLeagueBalance=Object.freeze({detailed:Object.freeze({}),background:Object.freeze({})});
+function leagueBalance(version){
+  if(version===undefined)return sharedLeagueBalance;
+  if(!Number.isInteger(version)||!Object.hasOwn(leagueBalanceVersions,version))throw Error("Unknown league balance version");
+  return leagueBalanceVersions[version];
+}
+// New careers and every new season open on the latest version.
+function openingBalance(){return {balanceVersion:leagueBalanceVersion};}
+function worldScoreMeans(home,away,leagueId,balanceVersion){
+  const tuned=leagueBalance(balanceVersion).background[leagueId];
+  if(tuned){
+    const ratio=Math.max(.5,Math.min(2,Math.pow(home/away,tuned.exponent)));
+    return [Math.max(.25,Math.min(3.4,tuned.profile[0]*ratio)),Math.max(.25,Math.min(3.4,tuned.profile[1]/ratio))];
+  }
   const profile=Object.hasOwn(worldLeagueScoringProfiles,leagueId)?worldLeagueScoringProfiles[leagueId]:[1.47,1.16];
   const ratio=Math.max(.5,Math.min(2,Math.pow(home/away,Object.hasOwn(worldLeagueStrengthExponents,leagueId)?worldLeagueStrengthExponents[leagueId]:2.7)));
   return [Math.max(.25,Math.min(3.4,profile[0]*ratio)),Math.max(.25,Math.min(3.4,profile[1]/ratio))];
 }
-function worldScore(home,away,key,leagueId){
-  const random=worldRandom(key),[homeMean,awayMean]=worldScoreMeans(home,away,leagueId);
+function worldScore(home,away,key,leagueId,balanceVersion){
+  const random=worldRandom(key),[homeMean,awayMean]=worldScoreMeans(home,away,leagueId,balanceVersion);
   return [worldPoisson(homeMean,random),worldPoisson(awayMean,random)];
 }
 function worldRank(ledger,deciders=[]){
@@ -236,7 +264,7 @@ function worldAdvanceRecord(record,through,strength=null){
   strength??=Object.hasOwn(worldScopedClubs,record.ledger.leagueId)?club=>worldClubStrength(club,true):club=>worldClubStrength(club);
   const fixtures=worldLedgerFixtures(record.ledger,through,true),cache=new Map();
   const ability=c=>{if(!cache.has(c))cache.set(c,strength(c));return cache.get(c);};
-  for(const f of fixtures)recordWorldLeagueScore(record.ledger,f.index,...worldScore(ability(f.home),ability(f.away),f.key,record.ledger.leagueId));
+  for(const f of fixtures)recordWorldLeagueScore(record.ledger,f.index,...worldScore(ability(f.home),ability(f.away),f.key,record.ledger.leagueId,record.balanceVersion));
   return fixtures.length;
 }
 const worldAllSettled=records=>records.flatMap(worldSettledRows);
@@ -254,7 +282,7 @@ function worldNextSeason(world,opening,movement){
   const current=worldBackgroundLeagues(primary,scope).map(id=>{
     const clubs=movement.members[id];
     const fixtures=worldRoundRobin(clubs,worldRandom(id+year+"draw"),i=>worldRoundDate(id,opening.startDate,i));
-    return worldRecord(newWorldLeagueLedger(id,year,clubs,fixtures));
+    return worldRecord(newWorldLeagueLedger(id,year,clubs,fixtures),[],[],opening.balanceVersion);
   });
   worldMembership(primary,opening,current);
   const mls=world.mls?nextMlsSeason(world.mls,year):null;

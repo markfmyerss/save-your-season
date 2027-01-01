@@ -44,6 +44,7 @@ const freshStart = restoredSeason ? null : coherentLiveStart(leagueToday, [...ca
 const seasonOpening = restoredSeason?.opening ?? {
   ...buildLiveStart(freshStart, careerLeagueData.table, careerLeagueData.fixtures, careerLeagueData.realResults),
   behind:freshStart<leagueToday, liveScheduleVersion:1,
+  ...openingBalance(),
   playerValues: simulationPlayerValues,
   ...(p2OpeningEnabled?{p2OpeningCatalogue:p2OpeningVersion,liveSquadEvents}:{}),
 };
@@ -346,7 +347,7 @@ function addReportToView(id, {date, label}) {
 }
 
 const publishedOpeningRosters = new Map(Object.entries(careerRosters));
-let matchModel;
+let matchModel, cupMatchModel;
 
 function initializeMatchModel() {
   const references = {...seasonOpening.lineupReferences};
@@ -365,10 +366,12 @@ function initializeMatchModel() {
   }
   matchModel = createMatchModel(seasonOpening.destinationPriorTable ?? seasonOpening.ratingTable ?? seasonTable, references, {
     goalMeanAnchor:seasonOpening.goalMeanAnchor,
+    qualityPower:leagueBalance(seasonOpening.balanceVersion).detailed[careerLeagueId],
     // Real opening results are useful evidence. Subsequent simulated results
     // contain more random noise and must not outweigh the current squad.
     historicalMaximum: seasonOpening.ratingTable ? 0.40 : 0.65,
   });
+  cupMatchModel = sharedMatchModel(matchModel);
 }
 
 function rolloverLineupReferences(clubs) {
@@ -390,13 +393,13 @@ function rolloverLineupReferences(clubs) {
   return references;
 }
 
-function expectedGoals(home, away, homePlan, awayPlan) {
+function expectedGoals(home, away, homePlan, awayPlan, leagueMatch=true) {
   if (!matchModel) initializeMatchModel();
-  return matchGoalMeans(matchModel, home, away, homePlan, awayPlan);
+  return matchGoalMeans(leagueMatch?matchModel:cupMatchModel, home, away, homePlan, awayPlan);
 }
 
-function matchExpectedMeans(home,away,plans,neutral=false){
-  const means=expectedGoals(home,away,...plans);
+function matchExpectedMeans(home,away,plans,neutral=false,competition=null){
+  const means=expectedGoals(home,away,...plans,competition==null&&!neutral);
   const base=neutral?[bounded(means[0]/1.12,.15,4.2),bounded(means[1]/.88,.15,4.2)]:means;
   return tacticalGoalMeans(base,plans[0].tactics,plans[1].tactics);
 }
@@ -409,7 +412,7 @@ function prepareMatch(home, away, neutral=false, context={}) {
   const tie=matchTieContext(context);
   const tactics=matchTacticsForPlans(clubs,plans,tie);
   plans.forEach((plan,index)=>plan.tactics=tactics[index]);
-  const means = matchExpectedMeans(home,away,plans,neutral);
+  const means = matchExpectedMeans(home,away,plans,neutral,context.competition);
   return {clubs,rosters,plans,means,tie,tactics};
 }
 // P1F: calibrate assist attribution by on-pitch role, not roster labels.
@@ -511,7 +514,7 @@ function advanceLeagueMatch(match) {
   const tacticChange=reactToMatch(match,incidentMinute(match),availabilityChanged||goalSide!==null);
   if((availabilityChanged||tacticChange)&&match.minute<=matchHalfEnd(match)){
     const plans=match.sides.map(side=>inPlayMatchPlan(side,Math.min(45,match.minute)));
-    [home.mean,away.mean]=matchExpectedMeans(home.club,away.club,plans,match.neutral);
+    [home.mean,away.mean]=matchExpectedMeans(home.club,away.club,plans,match.neutral,match.competition);
   }
   if (match.minute === matchHalfEnd(match)) addMatchCommentary(match, "phase", "Half-time.");
   if(extraMinute===105)addMatchCommentary(match,"phase","Extra-time interval.");
@@ -531,7 +534,7 @@ function advanceLeagueMatch(match) {
     const refreshRatings=extraMinute===null?[50,60,70,80,90].includes(regularMinute):[100,105,110,120].includes(extraMinute);
     if((changed||refreshRatings)&&match.modelVersion===goalModelVersion&&match.sides.every(side=>side.formation&&Object.hasOwn(formations,side.formation))){
       const plans=match.sides.map(side=>inPlayMatchPlan(side,regularMinute));
-      [home.mean,away.mean]=matchExpectedMeans(home.club,away.club,plans,match.neutral);
+      [home.mean,away.mean]=matchExpectedMeans(home.club,away.club,plans,match.neutral,match.competition);
     }
   }
 }
@@ -1599,13 +1602,13 @@ async function finishSummerWindow() {
   const plan=budgetPlan.mode==="custom"?budgetPlan:realisticPlan(new Map(followOnBudgets));
   const lineupReferences=rolloverLineupReferences(clubs);
   const european=nextEuropeanSeasons(ranked);
-  const nextWorld=worldNextSeason(careerWorld,{year:seasonYear+1,startDate:nextSeasonKickoff,table},movement);
+  const nextWorld=worldNextSeason(careerWorld,{...openingBalance(),year:seasonYear+1,startDate:nextSeasonKickoff,table},movement);
   const cups=nextDomesticCups(seasonYear+1,clubs,european,ranked,nextWorld);
   const {rosters,externalRosters}=partitionWorldRosters(clubs);
   // Preserve the old season's allocated club and user budgets until deadline day.
   const summerCache=transferMarketState.windowBudgets[marketWindowKey()]??={};
   for(const [club,clubPlan] of currentClubBudgets())summerCache[club]??=clubPlan.summer;
-  const opening = {...seasonOpening,...european,cups,leagueId:nextLeagueId,transition:{year:seasonYear,from:careerLeagueId,to:nextLeagueId,changes:movement.changes,coverage:movement.coverage},ratingTableLeagueId:careerLeagueId,destinationPriorTable:destinationPrior,leagueDeciders:[],lowerDecidersPlanned:[],decidersPlanned:false,cpuRosters:null,cpuSelection:null,inheritedSummerWindow:true,inheritedSummerClosed:false, lineupReferences,goalMeanAnchor:nextLeagueId===careerLeagueId?seasonOpening.goalMeanAnchor:null, fixtureScheduleOrigins:{}, liveScheduleVersion:0, year:seasonYear+1, startDate, fixtures, table, ratingTable, followOnBudgets,promoted,relegated,newMembers,firstPromoted:seasonOpening.firstPromoted??(seasonYear===2026?promoted:seasonOpening.promoted), firstRelegated:seasonOpening.firstRelegated??(seasonYear===2026?relegated:seasonOpening.relegated), summerWindowOpened:false, realResults:[], behind:false, rescheduledFixtures:[]};
+  const opening = {...seasonOpening,...european,cups,leagueId:nextLeagueId,transition:{year:seasonYear,from:careerLeagueId,to:nextLeagueId,changes:movement.changes,coverage:movement.coverage},ratingTableLeagueId:careerLeagueId,destinationPriorTable:destinationPrior,leagueDeciders:[],lowerDecidersPlanned:[],decidersPlanned:false,cpuRosters:null,cpuSelection:null,inheritedSummerWindow:true,inheritedSummerClosed:false, lineupReferences,goalMeanAnchor:nextLeagueId===careerLeagueId?seasonOpening.goalMeanAnchor:null, fixtureScheduleOrigins:{}, liveScheduleVersion:0, ...openingBalance(), year:seasonYear+1, startDate, fixtures, table, ratingTable, followOnBudgets,promoted,relegated,newMembers,firstPromoted:seasonOpening.firstPromoted??(seasonYear===2026?promoted:seasonOpening.promoted), firstRelegated:seasonOpening.firstRelegated??(seasonYear===2026?relegated:seasonOpening.relegated), summerWindowOpened:false, realResults:[], behind:false, rescheduledFixtures:[]};
   // In a late legacy summer save, move any fixtures that would already have
   // passed to the earliest valid dates. They must all still be played.
   const continental=europeanFixtures(opening),domestic=cupFixtures(opening);
