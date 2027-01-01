@@ -220,7 +220,7 @@ only when `API_FOOTBALL_KEY` is passed to the workflow (on since 30 December
 Without it, roster changes are held for review. Loan returns, conflicting types
 and unclear names are always held. Test with `node verify-transfer-source.mjs`.
 
-Portuguese and Dutch clubs (on the expansion branch, not yet on main): with
+Portuguese and Dutch clubs (since 1 January 2027): with
 `EXPANSION_WATCH: 'on'` the same job also compares all 36 squads, watch only.
 Differences appear as `LIVE_SQUAD_REVIEW` lines and in `expansion-squad-review.json`;
 none is added to the ledger by itself. MLS items stay in that file only. New
