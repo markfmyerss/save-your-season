@@ -1,6 +1,19 @@
 # Save Your Season — league expansion handoff
 
-## START HERE — Phase B0 audited; waiting for the January run and owner decisions (Claude, 2026-12-31)
+## START HERE — Phase B0 and B1 complete, inactive (Claude, 2026-12-31)
+
+Branch only. Production is unchanged at main `393011b`. No known broken checks.
+
+- **January sync checked:** run 53086093453 on main, started by hand with owner approval at 04:05 UTC on 1 January. 142 of 142 squads, 14 transfer-source requests, 0 confirmed, 6 held, nothing published, all checks passed. The same six were held in the rehearsal (names in the next section); the source had no matching move for any of them. New careers dated 1 January start in all seven leagues (Node VM). The first *scheduled* run had not started by then.
+- **Comparison with the 208-club dry run:** the live sync confirmed nothing, and its checks cover the original 142 clubs, so the four Portuguese or Dutch review items stay with the owner.
+- **Owner decisions:** fixed 18-club membership in both leagues; no Portuguese or Dutch cup in Phase B, with a labelled approximation; existing careers keep their seven leagues.
+- **B1:** [PHASE-B1-EUROPE.md](tools/league-expansion/PHASE-B1-EUROPE.md). Verified opening snapshots and refresh script, goal rates from 1,516 real matches, and European places.
+- **Files:** `background-league-data.js`, `refresh-background-leagues.mjs` (new, unused by the game), `fixture-refresh.mjs` (one optional setting), `tools/league-expansion/` (`verify-background-openings.mjs`, `fit-background-scoring.cjs`, `background-scoring-evidence.json`, `PHASE-B1-EUROPE.md`, `PHASE-B0-AUDIT.md`), `PHASE_B_C_TODO.md`, `HANDOFF.md`.
+- **Checks:** all standalone verifiers passed, including the new one. Bundesliga, Serie A, Ligue 1, Championship and Segunda refreshes gave unchanged data. No local browser test.
+
+**Exact next step:** B2. First pin a league scope in each save and read it before validation, and prove that released and pre-expansion saves open and roll over with exactly seven leagues. Only then connect the two leagues. Propose the save field and version to the owner before writing it, because AGENTS.md requires approval for save format changes. Also read the first scheduled January run.
+
+## Previous START HERE — Phase B0 audited; waiting for the January run and owner decisions (Claude, 2026-12-31)
 
 **UNFINISHED: B0 is not complete and B1 has not begun.** Branch only. Production is unchanged at main `393011b`.
 

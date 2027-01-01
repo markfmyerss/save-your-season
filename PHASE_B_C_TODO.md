@@ -6,13 +6,13 @@
 
 ## B0 / C0 — Start every session here
 
-**2026-12-31:** audit and baseline done: [PHASE-B0-AUDIT.md](tools/league-expansion/PHASE-B0-AUDIT.md). Two items open: the first scheduled January run had not started, and the owner decisions. B1 has not begun.
+**2026-12-31: B0 complete.** [PHASE-B0-AUDIT.md](tools/league-expansion/PHASE-B0-AUDIT.md). The January check used a run on main started by hand with owner approval; the first scheduled run is still worth reading.
 
 - [x] Read AGENTS.md and the newest START HERE in HANDOFF.md. Check status, fetch both refs, switch to the expansion branch, pull fast-forward only; never discard dirty/unpushed work or force-push.
-- [ ] Finish the current January-sync acceptance prerequisite: inspect the first scheduled January run and confirm a fresh career opens; repeat the already approved Portugal/Netherlands roster dry run against real ESPN data, compare held/confirmed moves. Preserve the existing main workflow, strict evidence and review queue; no automated expansion confirmation, ledger writes, schedule changes or removal of MLS owner review without separate approval.
+- [x] Finish the current January-sync acceptance prerequisite: inspect the first scheduled January run and confirm a fresh career opens; repeat the already approved Portugal/Netherlands roster dry run against real ESPN data, compare held/confirmed moves. Preserve the existing main workflow, strict evidence and review queue; no automated expansion confirmation, ledger writes, schedule changes or removal of MLS owner review without separate approval.
 - [x] Record baseline branch/main heads, current tests and representative saves, including old pre-expansion saves and current `p2-market-expansion-v3-boundary` saves. Reconcile any later releases without overwriting their work.
 - [x] Audit actual registry, fixtures, world ledger/history, qualification, save parsing, and UI assumptions before editing. Map every fixed seven-league/142-club/five-association count, split-year assumption, and pair-index fixture assumption. Create a short dependency matrix and baseline performance/storage measurements.
-- [ ] Agree with owner on any choices marked **DECISION** below before changing behavior. Preserve current market ratings/values, budgets, pathways, positions, loan rights, currencies and settings unless separately approved. Do not build unrelated challenges or Phase 7 features.
+- [x] Agree with owner on any choices marked **DECISION** below before changing behavior. Preserve current market ratings/values, budgets, pathways, positions, loan rights, currencies and settings unless separately approved. Do not build unrelated challenges or Phase 7 features.
 
 ## Phase B — Background leagues (score-only, not manageable)
 
@@ -20,11 +20,13 @@
 
 ### B1 — European league rules and opening data
 
-- [ ] Research official 2026/27 competition formats, memberships, fixtures/results, time zones, scoring/tie-breakers and European access positions for Liga Portugal and Eredivisie. Cite dated sources and record gaps. Audit official league/club and ESPN identifiers for every club; resolve reserve and aliases without confusing players/clubs.
-- [ ] Create validated, reproducible opening snapshots and refresh scripts using the existing architecture (see `fixture-refresh.mjs`, `refresh-continental-leagues` and ROSTERS.md). Read actual match dates, finalized scores and postponements; exact competition/date/home/away identity and final status before accepting a fallback. Preserve confirmed results on upstream outage. No fabricated historical results or minutes. Fail closed on unknown IDs.
-- [ ] Fit score-only league goal distributions from sufficiently complete recent real results using the existing world model methodology. Distinguish measured inputs from tuned parameters. No reputation bonus or arbitrary rerating.
-- [ ] Verify each 18-club double-round-robin has 306 fixtures / 34 matches per club, balanced home/away, no duplicates, no impossible dates or future results at the coherent opening date. Keep any exceptional real fixtures documented.
-- [ ] **DECISION:** agree on promotion/relegation treatment where second tiers are not simulated (existing Germany/Italy/France-style fixed membership or a separately scoped sourced boundary approach; do not invent an untracked league). Agree whether Portuguese/Dutch cups are included now, or use explicitly labeled league-only qualification approximation until a sourced cup stage.
+**2026-12-31: complete, inactive.** [PHASE-B1-EUROPE.md](tools/league-expansion/PHASE-B1-EUROPE.md). Decided: fixed 18-club membership; no Portuguese or Dutch cup in B, with a labelled league-position approximation; existing careers keep seven leagues. UEFA's own 2027/28 regulations still to be confirmed before B3.
+
+- [x] Research official 2026/27 competition formats, memberships, fixtures/results, time zones, scoring/tie-breakers and European access positions for Liga Portugal and Eredivisie. Cite dated sources and record gaps. Audit official league/club and ESPN identifiers for every club; resolve reserve and aliases without confusing players/clubs.
+- [x] Create validated, reproducible opening snapshots and refresh scripts using the existing architecture (see `fixture-refresh.mjs`, `refresh-continental-leagues` and ROSTERS.md). Read actual match dates, finalized scores and postponements; exact competition/date/home/away identity and final status before accepting a fallback. Preserve confirmed results on upstream outage. No fabricated historical results or minutes. Fail closed on unknown IDs.
+- [x] Fit score-only league goal distributions from sufficiently complete recent real results using the existing world model methodology. Distinguish measured inputs from tuned parameters. No reputation bonus or arbitrary rerating.
+- [x] Verify each 18-club double-round-robin has 306 fixtures / 34 matches per club, balanced home/away, no duplicates, no impossible dates or future results at the coherent opening date. Keep any exceptional real fixtures documented.
+- [x] **DECISION:** agree on promotion/relegation treatment where second tiers are not simulated (existing Germany/Italy/France-style fixed membership or a separately scoped sourced boundary approach; do not invent an untracked league). Agree whether Portuguese/Dutch cups are included now, or use explicitly labeled league-only qualification approximation until a sourced cup stage.
 
 ### B2 — European background runtime and World views
 

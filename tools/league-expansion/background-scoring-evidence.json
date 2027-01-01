@@ -1,0 +1,126 @@
+{
+ "source": "ESPN regular-season finals",
+ "through": "2026-12-30",
+ "leagues": {
+  "liga-portugal": [
+   {
+    "season": 2024,
+    "matches": 306,
+    "homeGoals": 429,
+    "awayGoals": 357,
+    "points": [
+     82,
+     80,
+     71,
+     66,
+     57,
+     54,
+     47,
+     46,
+     45,
+     40,
+     38,
+     38,
+     34,
+     34,
+     29,
+     27,
+     27,
+     24
+    ]
+   },
+   {
+    "season": 2025,
+    "matches": 306,
+    "homeGoals": 458,
+    "awayGoals": 363,
+    "points": [
+     88,
+     82,
+     80,
+     59,
+     56,
+     50,
+     43,
+     42,
+     42,
+     39,
+     39,
+     36,
+     36,
+     34,
+     30,
+     30,
+     28,
+     21
+    ]
+   },
+   {
+    "season": 2026,
+    "matches": 141,
+    "homeGoals": 199,
+    "awayGoals": 198
+   }
+  ],
+  "eredivisie": [
+   {
+    "season": 2024,
+    "matches": 306,
+    "homeGoals": 519,
+    "awayGoals": 395,
+    "points": [
+     79,
+     78,
+     68,
+     64,
+     57,
+     54,
+     51,
+     43,
+     43,
+     41,
+     41,
+     39,
+     39,
+     38,
+     33,
+     26,
+     25,
+     22
+    ]
+   },
+   {
+    "season": 2025,
+    "matches": 306,
+    "homeGoals": 551,
+    "awayGoals": 421,
+    "points": [
+     84,
+     65,
+     59,
+     58,
+     56,
+     53,
+     52,
+     51,
+     48,
+     43,
+     39,
+     38,
+     38,
+     37,
+     37,
+     32,
+     29,
+     19
+    ]
+   },
+   {
+    "season": 2026,
+    "matches": 151,
+    "homeGoals": 265,
+    "awayGoals": 285
+   }
+  ]
+ }
+}

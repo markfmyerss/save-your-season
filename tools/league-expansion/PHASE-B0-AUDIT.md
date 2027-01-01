@@ -67,13 +67,13 @@ These goal rates are part of one season, not a fitted model. MLS Sprint Season: 
 | Level on points | head-to-head points, head-to-head goal difference, goal difference, wins, goals | goal difference, goals, head-to-head, disciplinary points, lot |
 | Relegation | 17th and 18th; 16th plays off with a second-tier club | 17th and 18th; 16th enters a play-off |
 | 2027/28 Champions League | 1st and 2nd direct, 3rd in qualifying | 1st direct, 2nd in qualifying |
-| Other 2027/28 places | **not confirmed** | 3rd: Europa League qualifying; cup winner: Europa League direct; 4th to 7th play off for Conference League qualifying |
+| Other 2027/28 places | see [PHASE-B1-EUROPE.md](PHASE-B1-EUROPE.md) | 3rd: Europa League qualifying; cup winner: Europa League direct; 4th to 7th play off for Conference League qualifying |
 
-Sources: [Liga Portugal competition rules 2026/27](https://www.ligaportugal.pt/backoffice/assets/20260701_RC_2026_27_f53785bcd4.pdf) (articles 18, 22, 31), [KNVB European play-off rules 2026/27](https://www.knvb.nl/downloads/bestand/30196/reglement-play-off-europees-ticket-seizoen-2026-27), [2027-28 Champions League](https://en.wikipedia.org/wiki/2027%E2%80%9328_UEFA_Champions_League) for the Portuguese places and [2026-27 Eredivisie](https://nl.wikipedia.org/wiki/Eredivisie_2026/27_(mannenvoetbal)) for Dutch relegation. The last two are secondary: confirm with UEFA and KNVB. One Portuguese-language article puts 2nd in Portugal in qualifying, which conflicts.
+Sources: [Liga Portugal competition rules 2026/27](https://www.ligaportugal.pt/backoffice/assets/20260701_RC_2026_27_f53785bcd4.pdf) (articles 18, 22, 31), [KNVB European play-off rules 2026/27](https://www.knvb.nl/downloads/bestand/30196/reglement-play-off-europees-ticket-seizoen-2026-27), [2027-28 Champions League](https://en.wikipedia.org/wiki/2027%E2%80%9328_UEFA_Champions_League) for the Portuguese places and [2026-27 Eredivisie](https://nl.wikipedia.org/wiki/Eredivisie_2026/27_(mannenvoetbal)) for Dutch relegation. The last two are secondary: confirm with UEFA and KNVB. One article puts 2nd in Portugal in qualifying; later checks against several Portuguese outlets contradict it.
 
 The game does not record disciplinary points for background leagues, so a Dutch tie at that step needs a labelled fallback.
 
-## Owner decisions needed
+## Owner decisions (all three recommendations approved, 2026-12-31)
 
 1. **Relegation.** Recommended: keep the same 18 clubs every season, as Germany, Italy and France do now. The alternative is a separately sourced second-tier boundary.
 2. **Cups.** Recommended: no Taça de Portugal or KNVB Cup in B; give the cup winner's European place to the next league position, labelled as an approximation.

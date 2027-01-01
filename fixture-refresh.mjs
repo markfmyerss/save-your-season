@@ -12,8 +12,10 @@ const scoreNumber = value => value!==null && value!==undefined && String(value).
 const dateFor = (value,timeZone) => new Intl.DateTimeFormat("en-CA",{timeZone,year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(value));
 const order = (a,b) => a[0].localeCompare(b[0]) || a[1].localeCompare(b[1]) || a[2].localeCompare(b[2]);
 
-export async function scoreboardFinals(league,candidates,teamIds,{now=Date.now(),fetchImpl=fetch,warn=console.warn}={}) {
-  const [code,zone]=leagues[league]??[];
+export async function scoreboardFinals(league,candidates,teamIds,{now=Date.now(),fetchImpl=fetch,warn=console.warn,scoreboard=leagues[league]}={}) {
+  // Only active leagues are known here; an unreleased league must pass its own
+  // [ESPN code, time zone] explicitly.
+  const [code,zone]=scoreboard??[];
   if(!code)throw Error("Unknown scoreboard league: "+league);
   const today=dateFor(now,zone),due=candidates.filter(row=>row[0]<=today);
   const boards=new Map(),results=new Map();
@@ -73,7 +75,7 @@ export async function completePendingFixtures(league,fixtures,realResults,priorR
     finals.set(pairKey(row),final);
     return false;
   });
-  const [,zone]=leagues[league];
+  const [,zone]=options.scoreboard??leagues[league];
   const today=dateFor(options.now??Date.now(),zone);
   const overdue=remaining.filter(row=>row[0]<today);
   if(overdue.length) (options.warn??console.warn)("::warning::"+league+" has "+overdue.length+" dated outstanding fixtures without confirmed finals: "+overdue.map(row=>row.join(" ")).join("; "));
