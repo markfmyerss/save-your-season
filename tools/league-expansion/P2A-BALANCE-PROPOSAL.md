@@ -1,6 +1,59 @@
-# P2A — Competitive balance: findings and proposal
+# P2A — Competitive balance: findings, decisions and build
 
-**1 January 2027, Claude. Measurement only.** No game file changed. Trial code ran in `/tmp`. Base: main `80256a9`.
+> **Built on the branch on 1 January 2027, not published.** The owner answered yes to all three decisions. Read "As built" first: the final values differ from the trial column.
+
+**1 January 2027, Claude.** The measurement stage changed no game file; trial code ran in `/tmp`. Base: main `80256a9`.
+
+## As built
+
+- **Values** (`leagueBalanceVersions` in `world-season.js`, version 1). The shared setting is 1.8.
+
+| League | Strength |
+| --- | --- |
+| Premier League | 2.8 |
+| La Liga | 1.8 (unchanged) |
+| Bundesliga | 2.6 |
+| Serie A | 3.0 |
+| Ligue 1 | 2.4 |
+| Championship | 2.0 |
+| Segunda | 2.2 |
+| Liga Portugal | 3.4 |
+| Eredivisie | 3.4 |
+
+- **Background leagues:** Premier League exponent 3.6 and Serie A 3.4 (both 2.7 before), with goal bases lowered to hold goals. This starts with the second season. The opening background season is left alone: it uses market values, a wider scale, and was already close.
+- **Goals:** `createMatchModel` works out one scale per season so the league's expected goals match the shared setting.
+- **League matches only:** cups, Europe and promotion play-offs use the shared setting, in the match and its forecast.
+- **Saves:** one optional number, `opening.balanceVersion`, also on each new background record. No save version change. A season without it plays as before. Every rollover and new career sets it. An unknown number is refused. To retune, add version 2; never edit version 1.
+- **Tests:** `verify-league-balance.cjs` is new. Comparisons with older game versions switch the new opening version off, so they still require identical saves. `measure-league-balance.cjs` repeats the career measurement.
+
+### Results on the final values
+
+Later season of full careers, champion / fourth / last / spread. Small samples; single seasons vary by 10 points or more.
+
+| League | Real | Built | Careers |
+| --- | --- | --- | --- |
+| Premier League | 88 / 69 / 19 / 18.0 | 83 / 68 / 18 / 16.6 | 5 |
+| Bundesliga | 82 / 61 / 23 / 17.4 | 72 / 64 / 22 / 16.7 | 2 |
+| Serie A | 88 / 70 / 20 / 18.1 | 85 / 71 / 28 / 16.4 | 2 |
+| Ligue 1 | 81 / 63 / 21 / 16.8 | 84 / 59 / 28 / 16.8 | 2 |
+| Championship | 97 / 80 / 33 / 12.4 | 105 / 79 / 44 / 12.3 | 1 |
+| Segunda | 78 / 72 / 32 / 11.6 | 93 / 66 / 32 / 12.2 | 1 |
+| Liga Portugal | 88 / 66 / 23 / 21.1 | 87 / 56 / 28 / 19.8 | 2 |
+| Eredivisie | 84 / 64 / 21 / 19.3 | 82 / 67 / 19 / 19.6 | 2 |
+| Background Premier League (3.6) | 88 / 69 / 19 / 18.0 | 86 / 70 / 18 / 17.4 | 14 |
+| Background Serie A (3.4) | 88 / 70 / 20 / 18.1 | 84 / 74 / 22 / 19.3 | 15 |
+
+The background rows repeat much of the same random draw, so they are worth less than their counts suggest.
+
+**What does not meet the bands:**
+
+- **Premier League champions** averaged 5.6 points low against a band of 5. A stronger value (3.4) fixed that average (88) but left newly promoted clubs on 4, 10 and 11 points. At 2.8 the lowest of five was 12. Bottom clubs were judged the worse fault.
+- **Bundesliga champions** finished on 71 and 72 in two careers. The model built from later squads gives about 80, so this looks like chance, but two careers cannot prove it.
+- **Championship and Segunda** champions can run high when a strong relegated club is in the league. One Championship career reached 104 points at the old 1.8 too. Both values were lowered for this reason.
+- **Opening squads with no real results** (round-robins, 30 seasons) stay flatter than real life in the Premier League. Players do not meet this case, because the first season opens on real results.
+- The 30-seed check ran on the first set of values. The four leagues changed afterwards (Premier League, Championship, Segunda, Portugal) were rechecked with full careers only.
+
+**Separate finding, not changed:** newly promoted Premier League clubs are rated about 20% below the league average in attack and do not strengthen enough in summer. That belongs with P2D (computer recruitment), not this setting.
 
 ## Method
 
@@ -64,6 +117,8 @@ Removing the adjustment for real opening results makes tables flatter still, so 
 **What the player would notice:** strong clubs win more often and weak clubs struggle more. Winning the league with a small club gets harder, as in real life.
 
 ## Owner decisions
+
+**Answered 1 January 2027: yes to all three.**
 
 1. **Build items 1 to 6 on the branch?** Recommended: yes.
 2. **Existing careers:** from their next season. Recommended: yes. The alternative is new careers only.

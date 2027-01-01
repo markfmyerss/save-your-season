@@ -1,14 +1,17 @@
 # Save Your Season — league expansion handoff
 
-## START HERE — P2A proposal awaiting the owner (Claude, 2027-01-01)
+## START HERE — P2A built on the branch, not published (Claude, 2027-01-01)
 
-Main is `80256a9`. Measurement only: no game file changed.
+Main is `80256a9`. The owner approved all three P2A decisions. Publishing needs a separate approval.
 
-- **Findings, trial, acceptance bands and three owner decisions:** [P2A-BALANCE-PROPOSAL.md](tools/league-expansion/P2A-BALANCE-PROPOSAL.md).
-- **Short version:** one shared strength setting (`matchQualityPower`) suits La Liga but is too weak for most leagues, above all the Premier League, Portugal and the Netherlands. In eight matched careers, a value per league cut the average second-season gap to real champions from 11 points to 2. The Premier League trial value (4.6) overshoots and must be lower.
-- **P1 follow-ups still open (read only):** see the next section.
+- **Built:** a strength value per league in the managed match engine (league matches only), stronger background Premier League and Serie A from the second season, goals held. Existing careers switch at their next season. Values, results and misses: [P2A-BALANCE-PROPOSAL.md](tools/league-expansion/P2A-BALANCE-PROPOSAL.md).
+- **Saves:** `opening.balanceVersion` (optional, no save version change). Retune by adding version 2 in `leagueBalanceVersions`; never edit version 1.
+- **Game files:** `match-model.js`, `calendar.js`, `match-management.js`, `world-season.js`, `career-clubs.js`, `career.html`, `index.html` (script versions `p2a`).
+- **Checks:** quick 77 of 77 on the final values, long 3 of 3, browser 4 of 4.
+- **Known misses:** Premier League champions average slightly low, kept so that promoted clubs do not collapse. Weak promoted clubs are noted under P2D.
+- **P1 follow-ups still open (read only):** see the P1C section below.
 
-**Exact next step:** get the owner's answers. Change no coefficient before that.
+**Exact next step:** ask the owner whether to publish P2A. Release only the game files and tests above, retested on the exact release files.
 
 ## Previous START HERE — P1C published; P1 is done apart from follow-up checks (Claude, 2027-01-01)
 

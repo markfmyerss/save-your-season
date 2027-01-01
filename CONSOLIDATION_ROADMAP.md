@@ -39,7 +39,7 @@ Read-only Codex audit, 1 January 2027. Main `d34cd6c1dcb83bedb2d128b03359b266042
 ## P2 — Simulation and recruitment realism
 
 ### P2A — Detailed competitive balance across all nine playable leagues [MEDIUM]
-**Status, 1 January 2027:** measured and proposed; owner decisions pending. See [P2A-BALANCE-PROPOSAL.md](tools/league-expansion/P2A-BALANCE-PROPOSAL.md).
+**Status, 1 January 2027:** built on the branch with owner approval; not published. See [P2A-BALANCE-PROPOSAL.md](tools/league-expansion/P2A-BALANCE-PROPOSAL.md).
 
 - [ ] First measure, then propose. Use representative high/middle/low-quality teams and seeded full seasons; compare managed vs background and existing pre-expansion behavior. Track champion/fourth/last points, goals, draws, dispersion and competitive balance against sourced real seasons. The managed Portuguese/Dutch flatter tables may reflect an inherited detailed-engine issue (also seen in PL/Bundesliga).
 - [ ] Isolate ratings/lineups, home advantage, goal-model sensitivity and strength spread. No artificial reputation/title bonuses or broad unapproved rating edits. Propose scoped tuning and acceptance bands to owner before altering coefficients; keep calibration version-aware and preserve completed/in-progress games.
@@ -54,6 +54,7 @@ Read-only Codex audit, 1 January 2027. Main `d34cd6c1dcb83bedb2d128b03359b266042
 - [ ] Measure relative purchasing power over several seasons in managed vs background paths. Test CPU affordability, historical and custom budgets, currency display, saved bids and rollover. Ask owner before material retuning.
 
 ### P2D — CPU recruitment across the whole world [MEDIUM]
+- [ ] From P2A: newly promoted Premier League clubs are rated about 20% below the league average and strengthen too little in their first summer. Check how computer clubs recruit after promotion.
 - [ ] Measure multiple seasons/seeds: moves/spend in each direction, elite prospect exits, MLS import age/source, squad quality/depth, squad roles, loans, retention and cross-league movement. Use existing pathway tests and complete actual season calendars; distinguish attempts from completed deals. Compare against relevant pre-expansion or pre-pathway benchmarks.
 - [ ] Preserve realistic seller-cover, loan ownership, player consent, budgets, wage and eligibility checks; no quotas requiring signings. Keep approved ceiling of 45 summer expansion-to-top-five CPU step-ups (12 January) unless owner explicitly changes it. Verify earlier careers and original seven league recruitment do not regress; test youth eligibility on all relevant routes rather than assuming the targeted step-up gate covers them.
 

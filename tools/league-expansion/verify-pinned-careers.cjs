@@ -3,7 +3,7 @@
 //   node tools/league-expansion/verify-pinned-careers.cjs [MAIN_BEFORE_C1] [--seasons=N]
 // MAIN_BEFORE_C1 is a checkout of 269c1aa with today's data and the position fix.
 const assert=require('node:assert/strict'),path=require('node:path');
-const {withoutPinnedCareers,root,career,season,stripped,unattended,plain}=require('./background-career-harness.cjs');
+const {withoutPinnedCareers,root,career,season,stripped,unattended,plain,sharedStrength}=require('./background-career-harness.cjs');
 const args=process.argv.slice(2),baseline=args.find(a=>!a.startsWith('--')),seasons=Number(args.find(a=>a.startsWith('--seasons='))?.slice(10)??1);
 const pinned=['liga-portugal','eredivisie'],reopen=(t,raw)=>{t.c.reopenRaw=raw;return career(null,plain(t.run('parseSeasonSave(reopenRaw)')));};
 (async()=>{
@@ -141,7 +141,7 @@ const pinned=['liga-portugal','eredivisie'],reopen=(t,raw)=>{t.c.reopenRaw=raw;r
     const old=career('Arsenal',null,dir);old.c.raw10=JSON.stringify(sample.save);assert.throws(()=>old.run('parseSeasonSave(raw10)'),/Invalid|Unsupported/,'Published code must refuse version 10');
     for(const [club,mode] of [['Arsenal','realistic'],['FC Bayern Munich','manual']]){
       const first=career(club,null,dir);assert(await first.run('storeSeason()'));const start=first.c.savedRaw;assert.equal(JSON.parse(start).version,9);
-      const play=where=>{const reader=career(club,null,where);reader.c.startRaw=start;return season(unattended(career(club,plain(reader.run('parseSeasonSave(startRaw)')),where)),mode);};
+      const play=where=>{const reader=career(club,null,where);reader.c.startRaw=start;return season(sharedStrength(unattended(career(club,plain(reader.run('parseSeasonSave(startRaw)')),where))),mode);};
       const after=await play(root),before=await play(dir);assert.equal(JSON.parse(after).version,9);assert.equal(stripped(after),stripped(before),'Ten-league career diverged: '+club);
       first.c.afterRaw=after;assert.equal(first.run('Object.hasOwn(parseSeasonSave(afterRaw).opening.cups,"taca")'),false);
       console.log('PASS existing ten-league career identical after a full season and summer:',club,mode);

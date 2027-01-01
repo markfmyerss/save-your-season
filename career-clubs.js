@@ -150,6 +150,7 @@ function parseSeasonSave(raw) {
     throw new Error("Invalid season save");
   }
   if(save.archive!==undefined)save.archive=unpackCareerArchiveYears(save.archive);
+  leagueBalance(opening.balanceVersion);
   save.world=save.version===1?restoreCareerWorld(save,careerLeagueCatalog):save.version===2?worldRestoreV2(save,leagueDefinition.id):worldRestoreV3(save,leagueDefinition.id);
   if(save.version>=4)validatePhase6dOpening(opening,clock,leagueDefinition.id,save.version===pinnedCareerSaveVersion);
   if(save.version>=6)validateMovementSave(save,originalLeague.id);

@@ -3,7 +3,7 @@
 //   node tools/league-expansion/verify-mls.cjs [published main checkout] [--seasons=N] [--realistic]
 // With a checkout: careers saved there on nine leagues must play on identically.
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),{runInNewContext}=require('node:vm');
-const {withoutPinnedCareers,root,career,season,stripped,unattended,plain}=require('./background-career-harness.cjs');
+const {withoutPinnedCareers,root,career,season,stripped,unattended,plain,sharedStrength,newOnSharedStrength}=require('./background-career-harness.cjs');
 const args=process.argv.slice(2),baseline=args.find(a=>!a.startsWith('--')),seasons=Number(args.find(a=>a.startsWith('--seasons='))?.slice(10)??2),mode=args.includes('--realistic')?'realistic':'manual';
 (async()=>{
   const first=career('Arsenal'),{run}=first,json=e=>JSON.parse(run('JSON.stringify('+e+')'));
@@ -103,12 +103,12 @@ const args=process.argv.slice(2),baseline=args.find(a=>!a.startsWith('--')),seas
     const dir=path.resolve(baseline);assert.notEqual(dir,root);
     for(const [club,how] of [['Arsenal','realistic'],['Real Valladolid','manual']]){
       const old=career(club,null,dir);assert(await old.run('storeSeason()'));const raw=old.c.savedRaw;assert.equal(JSON.parse(raw).version,8);
-      const play=where=>{const reader=career(club,null,where);reader.c.startRaw=raw;return season(career(club,plain(reader.run('parseSeasonSave(startRaw)')),where),how);};
+      const play=where=>{const reader=career(club,null,where);reader.c.startRaw=raw;return season(sharedStrength(career(club,plain(reader.run('parseSeasonSave(startRaw)')),where)),how);};
       const now=await play(root),before=await play(dir);assert.equal(JSON.parse(now).version,8);assert(!('mls' in JSON.parse(now).world));
       assert.equal(stripped(now),stripped(before),'Existing nine-league career diverged: '+club);
       console.log('PASS existing nine-league career identical after a full season and summer:',club,how);
     }
-    const play=async where=>{let q=99;const real=Math.random;Math.random=()=>{q=(Math.imul(q,1664525)+1013904223)>>>0;return q/4294967296;};const t=career('Arsenal',null,where);Math.random=real;const s=JSON.parse(await season(t,'realistic'));
+    const play=async where=>{let q=99;const real=Math.random;Math.random=()=>{q=(Math.imul(q,1664525)+1013904223)>>>0;return q/4294967296;};const t=newOnSharedStrength(career('Arsenal',null,where));Math.random=real;const s=JSON.parse(await season(t,'realistic'));
       delete s.savedAt;delete s.version;delete s.world.version;delete s.world.leagues;delete s.world.mls;return JSON.stringify(s);};
     // Phase C1's cups would differ too, so compare with its switch off.
     assert.equal(await withoutPinnedCareers(play,{players:false}),await play(dir),'MLS changed the rest of the game');console.log('PASS with MLS added, everything else in the save is identical after a full season and summer');

@@ -37,4 +37,9 @@ function beforeC1Copy({switchOff=true,players=true}={}){
   return {dir,remove:()=>fs.rmSync(dir,{recursive:true,force:true})};
 }
 async function withoutPinnedCareers(use,options){const copy=beforeC1Copy(options);try{return await use(copy.dir);}finally{copy.remove();}}
-module.exports={beforeC1Copy,withoutPinnedCareers,root,career,season,stripped,unattended,plain};
+// Older games know nothing of P2A. Comparisons with them switch its opening
+// version off, so seasons keep the shared strength on both sides.
+const sharedStrength=t=>{t.run('if(typeof openingBalance==="function"){openingBalance=()=>({});}');return t;};
+// A new career opened with the version already on: take it off before a match.
+const newOnSharedStrength=t=>{sharedStrength(t).run('delete seasonOpening.balanceVersion;matchModel=undefined');return t;};
+module.exports={sharedStrength,newOnSharedStrength,beforeC1Copy,withoutPinnedCareers,root,career,season,stripped,unattended,plain};

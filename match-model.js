@@ -53,7 +53,7 @@ function historicalWeight(played, reference, current, maximum = 0.65) {
   return maximum * played / (played + 14) * (0.3 + 0.7 * retained / 11);
 }
 
-function createMatchModel(table, references, {historicalMaximum = 0.65, goalMeanAnchor = null} = {}) {
+function createMatchModel(table, references, {historicalMaximum = 0.65, goalMeanAnchor = null, qualityPower = matchQualityPower} = {}) {
   const matches = table.reduce((sum, row) => sum + row[1], 0);
   const goals = table.reduce((sum, row) => sum + row[5], 0);
   const historicalGoalMean = goals > 0 && matches > 0 ? goals / matches : 1.4;
@@ -62,20 +62,40 @@ function createMatchModel(table, references, {historicalMaximum = 0.65, goalMean
   const attackMean = baselines.reduce((sum, plan) => sum + plan.attack, 0) / baselines.length || 1;
   const defenceMean = baselines.reduce((sum, plan) => sum + plan.defence, 0) / baselines.length || 1;
   const history = new Map(table.map(([club, played, , , , gf, ga]) => [club, {played, gf, ga}]));
-  return {goalMean, historicalGoalMean, attackMean, defenceMean, history, references, historicalMaximum};
+  const model = {goalMean, historicalGoalMean, attackMean, defenceMean, history, references, historicalMaximum, qualityPower, goalScale:1};
+  // A steeper curve alone would add goals. Hold the league's average where the shared setting puts it.
+  if (qualityPower !== matchQualityPower) model.goalScale = leagueGoalTotal({...model, qualityPower:matchQualityPower}) / leagueGoalTotal(model);
+  return model;
+}
+
+// Cups, Europe and promotion play-offs compare clubs on the shared scale.
+function sharedMatchModel(model) {
+  return model.qualityPower === matchQualityPower ? model : {...model, qualityPower:matchQualityPower, goalScale:1};
+}
+
+function leagueGoalTotal(model) {
+  const sides = Object.entries(model.references).map(([club, reference]) =>
+    [club, {...reference, lineup:reference.names.map(name => ({name}))}]);
+  let total = 0;
+  for (const [home, homePlan] of sides) for (const [away, awayPlan] of sides) {
+    if (home === away) continue;
+    const [homeMean, awayMean] = matchGoalMeans(model, home, away, homePlan, awayPlan);
+    total += homeMean + awayMean;
+  }
+  return total;
 }
 
 function matchTeamStrength(model, club, plan) {
-  const {goalMean, historicalGoalMean=goalMean, attackMean, defenceMean, references, history} = model;
+  const {goalMean, historicalGoalMean=goalMean, attackMean, defenceMean, references, history, qualityPower=matchQualityPower} = model;
   // Ratings describe the current lineup. The previous record contributes only what those players' ratings did not explain.
-  const attack = (plan.attack / attackMean) ** matchQualityPower;
-  const exposure = (plan.defence / defenceMean) ** matchQualityPower;
+  const attack = (plan.attack / attackMean) ** qualityPower;
+  const exposure = (plan.defence / defenceMean) ** qualityPower;
   const old = history.get(club);
   const reference = references[club];
   const weight = historicalWeight(old?.played, reference, plan, model.historicalMaximum);
   if (!weight) return {attack, exposure};
-  const oldAttack = historicalGoalMean * (reference.attack / attackMean) ** matchQualityPower;
-  const oldExposure = historicalGoalMean * (reference.defence / defenceMean) ** matchQualityPower;
+  const oldAttack = historicalGoalMean * (reference.attack / attackMean) ** qualityPower;
+  const oldExposure = historicalGoalMean * (reference.defence / defenceMean) ** qualityPower;
   return {
     attack:attack * bounded(old.gf / old.played / oldAttack, 0.5, 1.9) ** weight,
     exposure:exposure * bounded(old.ga / old.played / oldExposure, 0.5, 1.9) ** weight,
@@ -85,8 +105,9 @@ function matchTeamStrength(model, club, plan) {
 function matchGoalMeans(model, home, away, homePlan, awayPlan) {
   const homeSide = matchTeamStrength(model, home, homePlan);
   const awaySide = matchTeamStrength(model, away, awayPlan);
+  const goalMean = model.goalMean * (model.goalScale ?? 1);
   return [
-    bounded(model.goalMean * 1.12 * homeSide.attack * awaySide.exposure, 0.15, 4.2),
-    bounded(model.goalMean * 0.88 * awaySide.attack * homeSide.exposure, 0.15, 4.2),
+    bounded(goalMean * 1.12 * homeSide.attack * awaySide.exposure, 0.15, 4.2),
+    bounded(goalMean * 0.88 * awaySide.attack * homeSide.exposure, 0.15, 4.2),
   ];
 }

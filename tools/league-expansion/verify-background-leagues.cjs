@@ -3,7 +3,7 @@
 //   node verify-background-leagues.cjs [published main checkout] [--seasons=N]
 // With a checkout: version 7 careers must play on to an identical save.
 const assert=require('node:assert/strict'),path=require('node:path');
-const {root,career,season,stripped,unattended,plain}=require('./background-career-harness.cjs');
+const {root,career,season,stripped,unattended,plain,sharedStrength,newOnSharedStrength}=require('./background-career-harness.cjs');
 const args=process.argv.slice(2),baseline=args.find(a=>!a.startsWith('--')),seasons=Number(args.find(a=>a.startsWith('--seasons='))?.slice(10)??1);
 const mode=args.includes('--realistic')?'realistic':'manual';
 const pinned=['liga-portugal','eredivisie'];
@@ -97,7 +97,7 @@ function tables(run){return plain(JSON.parse(run('JSON.stringify(careerWorld.cur
     for(const [club,mode] of [['Arsenal','realistic'],['Real Valladolid','manual']]){
       const first=career(club,null,dir);assert(await first.run('storeSeason()'));
       const start=first.c.savedRaw;assert.equal(JSON.parse(start).version,7);
-      const play=where=>{const reader=career(club,null,where);reader.c.startRaw=start;return season(career(club,plain(reader.run('parseSeasonSave(startRaw)')),where),mode);};
+      const play=where=>{const reader=career(club,null,where);reader.c.startRaw=start;return season(sharedStrength(career(club,plain(reader.run('parseSeasonSave(startRaw)')),where)),mode);};
       const after=await play(root),before=await play(dir);
       assert.equal(JSON.parse(after).version,7);assert.equal(stripped(after),stripped(before),'Existing career diverged: '+club);
       sample.t.c.rolled=after;assert.equal(sample.t.run('parseSeasonSave(rolled).world.current.length'),6);
@@ -109,7 +109,7 @@ function tables(run){return plain(JSON.parse(run('JSON.stringify(careerWorld.cur
     // The extra leagues must not disturb the original seven: same seed, same season.
     const play=async dir=>{
       let q=99;const real=Math.random;Math.random=()=>{q=(Math.imul(q,1664525)+1013904223)>>>0;return q/4294967296;};
-      const t=career('Arsenal',null,dir);Math.random=real;
+      const t=newOnSharedStrength(career('Arsenal',null,dir));Math.random=real;
       t.run(`globalThis.grab=()=>JSON.stringify([rankedStandings(),[...reports.values()].map(r=>r.label),...careerWorld.current.filter(r=>worldActiveLeagues.includes(r.ledger.leagueId)).map(r=>r.ledger)]);
         const finishOriginal=finishSummerWindow;finishSummerWindow=function(){globalThis.grabbed??=grab();return finishOriginal();}`);
       await season(t,'manual');return t.run('globalThis.grabbed??grab()');
