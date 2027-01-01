@@ -34,7 +34,10 @@ async function collect(){
 const average=a=>a.reduce((n,x)=>n+x,0)/a.length,spread=a=>Math.sqrt(average(a.map(x=>(x-average(a))**2)));
 function fit(trial=null){
   const {makeContext}=require(path.join(root,'verify-career-runtime.cjs'));
-  const {run}=makeContext('Arsenal',true,null,root,'2026-12-30T18:00:00Z');
+  // The published rates were fitted before Phase C1 added three players. Two thin
+  // squads gaining cover must not move the rates existing careers use.
+  const copy=require('./background-career-harness.cjs').beforeC1Copy({switchOff:false,players:false});
+  let run;try{({run}=makeContext('Arsenal',true,null,copy.dir,'2026-12-30T18:00:00Z'));}finally{copy.remove();}
   run('initializeManagedSquad();initializeBudgets()');
   run(`globalThis.fitClubs=id=>(leagueCanSimulate(leagueDefinition(id))?runtimeLeagueProviders[id].openingData().table.map(r=>r[0]):careerMarketLeagueCatalog.clubsFor(id)).map(c=>[c,worldClubStrength(c,Object.hasOwn(worldScopedClubs,id))]);
   // worldScoreMeans with trial bases: its own clamps, exponent and ratio.

@@ -7,7 +7,7 @@ const release=vm.runInNewContext(fs.readFileSync(path.join(root,'boundary-squads
 const json=(x,e)=>JSON.parse(x.run('JSON.stringify('+e+')')),q=JSON.stringify;
 assert.deepEqual(clubs.map(c=>release.clubs[c].length),[30,24]);
 const x=makeContext('Real Madrid',true,null,root,now);
-assert.equal(x.run('p2OpeningVersion'),'p2-market-expansion-v3-boundary');const listed=x.run('marketPlayers.length');
+assert.equal(x.run('p2OpeningVersion'),'p2-market-expansion-v4-pinned');const listed=x.run('marketPlayers.length');
 const look=(y,c)=>json(y,`marketCpuRoster(${q(c)}).map(p=>({name:p.name,position:p.position,ovr:developmentDisplay(playerImpact(p,${q(c)}),p.position),eur:careerValuationEur(p,${q(c)}),trade:p2TransferCandidate(p)}))`);
 for(const c of clubs){
  const rows=look(x,c);assert.equal(rows.length,release.clubs[c].length);
@@ -22,7 +22,7 @@ for(const n of fs.readdirSync(root))if(!['.git','boundary-squads.js','live-squad
 fs.writeFileSync(path.join(dir,'career.html'),fs.readFileSync(path.join(root,'career.html'),'utf8').replace('"boundary-squads.js?v=1", ',''));
 const write=events=>fs.writeFileSync(path.join(dir,'live-squad-data.js'),'const liveSquadData='+q({schema:1,events})+';');write([]);
 const old=makeContext('Real Madrid',true,null,dir,now);assert.equal(old.run('p2OpeningVersion'),'p2-market-expansion-v2-positions');
-assert.equal(old.run('marketPlayers.length'),listed);assert.equal(old.run('marketCpuRoster("Real Zaragoza").length'),0);
+assert.equal(old.run('marketPlayers.length'),listed-3); // three players approved for Phase C1assert.equal(old.run('marketCpuRoster("Real Zaragoza").length'),0);
 // A save on the previous version keeps that version with the new asset present.
 old.run('initializeManagedSquad();initializeBudgets();queueMatchday(iso(simulationDate));commitCareerRecord=async(i,r,raw)=>{globalThis.savedRaw=raw;return {revision:"t",raw}}');
 (async()=>{

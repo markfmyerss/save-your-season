@@ -70,7 +70,7 @@ function renderMatchBriefing(panel,fixture){
   const competition=fixture.competition?(europeanCompetitions[fixture.competition]??cupConfigs[fixture.competition]).label:careerLeagueName;
   header.append(tlElement("h3","","Match briefing · "+competition),edit);
   const teams=tlElement("div","md-pair");
-  clubs.forEach((club,i)=>teams.append(briefingClub(club,plans[i],form[i],table.findIndex(r=>r.club===club)+1,fixture.stage==="final"?"Neutral":i?"Away":"Home")));
+  clubs.forEach((club,i)=>teams.append(briefingClub(club,plans[i],form[i],table.findIndex(r=>r.club===club)+1,cupNeutralVenue(fixture.competition,fixture.stage)?"Neutral":i?"Away":"Home")));
   const odds=matchForecast(means);
   const forecast=tlElement("div","md-forecast");
   forecast.append(tlElement("small","","90-minute forecast"));

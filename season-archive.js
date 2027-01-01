@@ -33,7 +33,7 @@ const previousSeasonArchive = restoredSeason?.archive ?? null;
 const careerArchives=new Map();
 for(let archive=previousSeasonArchive;archive;archive=archive.prior)careerArchives.set(archive.year,archive);
 const archiveForYear=year=>careerArchives.get(Number(year))??null;
-const managedArchiveLeague=year=>archiveForYear(year)?.leagueId??(Number(year)===seasonYear-1?seasonOpening.ratingTableLeagueId:null)??careerLeagueCatalog.leagueFor(managedClub)?.id??careerLeagueId;
+const managedArchiveLeague=year=>archiveForYear(year)?.leagueId??(Number(year)===seasonYear-1?seasonOpening.ratingTableLeagueId:null)??careerStartLeague(managedClub)?.id??careerLeagueId;
 const historyTable=year=>archiveForYear(year)?.table??(Number(year)===seasonYear-1?seasonOpening.ratingTable:null);
 const historyYears=()=>[...new Set([...careerArchives.keys(),...(seasonOpening.ratingTable?[seasonYear-1]:[])])].sort((a,b)=>b-a);
 const archivedReportsFor=year=>new Map((archiveForYear(year)?.matches??[]).map(match=>[match[0],match]));

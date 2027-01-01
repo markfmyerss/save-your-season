@@ -22,7 +22,7 @@ function allocateEuropeanPlaces({rankings,cupWinners,titleholders,template,assoc
     result[key].push({club,reason,league});assigned.add(club);return true;
   }
   for(const id of Object.keys(access)){
-    coverage[id]={standings:Boolean(rankings[id]),cup:Object.hasOwn(pinnedEuropeanAccess,id)?undefined:Boolean(cupWinners[id]),leagueCup:id==="premier-league"?Boolean(cupWinners.carabao):undefined};
+    coverage[id]={standings:Boolean(rankings[id]),cup:Object.hasOwn(pinnedEuropeanAccess,id)&&!Object.hasOwn(worldCupLeagueKeys,id)?undefined:Boolean(cupWinners[id]),leagueCup:id==="premier-league"?Boolean(cupWinners.carabao):undefined};
   }
   function leagueSlots(key,slot){
     for(const [id,quota] of Object.entries(access)){
@@ -32,7 +32,7 @@ function allocateEuropeanPlaces({rankings,cupWinners,titleholders,template,assoc
       if(slot===2&&id==="premier-league"&&ranked&&put(key,cupWinners.carabao,"League cup winner",id))count++;
       for(const [i,club] of clubs.entries()){
         if(count>=quota[slot])break;
-        if(put(key,club,ranked?"League position "+(i+1)+(slot&&Object.hasOwn(pinnedEuropeanAccess,id)?" · approximated place":""):"Untracked league carryover",id))count++;
+        if(put(key,club,ranked?"League position "+(i+1)+(slot&&Object.hasOwn(pinnedEuropeanAccess,id)&&!(slot===1&&cupWinners[id])?" · approximated place":""):"Untracked league carryover",id))count++;
       }
       if(count!==quota[slot])coverage[id]["vacant"+key]=quota[slot]-count;
     }

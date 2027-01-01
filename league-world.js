@@ -45,10 +45,11 @@ const worldLeagueDefinitions=Object.freeze(Object.fromEntries(Object.entries(lea
 // The original seven leagues. Every career without a pinned list uses exactly these.
 const worldActiveLeagues=Object.freeze(Object.keys(worldLeagueDefinitions));
 // Phase B2: leagues simulated only in careers whose save lists them (world
-// version 6). Elsewhere they stay recruitment-only. Score-only, never playable.
+// version 6 and later). Elsewhere they stay recruitment-only.
+// Phase C1: world version 8 careers can also manage their clubs.
 const worldScopedDefinitions=Object.freeze(Object.fromEntries(["liga-portugal","eredivisie"]
   .filter(id=>leagueCanRecruit(leagueRegistry[id])&&!Object.hasOwn(worldLeagueDefinitions,id))
-  .map(id=>[id,createLeagueDefinition({...leagueRegistry[id],integrationLevel:"background"})])));
+  .map(id=>[id,createLeagueDefinition({...leagueRegistry[id],integrationLevel:"playable",selectionKey:id})])));
 const worldExpandedLeagues=Object.freeze([...worldActiveLeagues,...Object.keys(worldScopedDefinitions)]);
 // Owner decision, 31 December 2026: the same 18 clubs every season, no second tier.
 const worldScopedClubs=Object.freeze({
@@ -62,9 +63,18 @@ const worldScopedClubs=Object.freeze({
 // World version 7 adds MLS. It is never part of this list: it has its own record,
 // because these leagues all share the double round-robin ledger and UEFA rules.
 const worldMlsLeagueList=Object.freeze([...worldExpandedLeagues,"mls"]);
+// World version 8 (Phase C1) also records which leagues can be managed and the
+// two added cups, so neither can appear in a career that started without them.
+const worldManagedLeagueList=Object.freeze([...worldActiveLeagues,...Object.keys(worldScopedDefinitions)]);
+const worldPinnedCups=Object.freeze({"liga-portugal":"taca",eredivisie:"knvb"});
+// Switch-off: false gives new careers save version 9 and the original 142 clubs.
+// Existing version 10 careers still open.
+const pinnedCareersOpen=true;
+const worldLeagueIsPinned=id=>Object.hasOwn(worldScopedDefinitions,id);
 function worldPinnedLeagues(world){
-  if(world?.version!==6&&world?.version!==7)return worldActiveLeagues;
-  const expected=world.version===7?worldMlsLeagueList:worldExpandedLeagues;
+  if(![6,7,8].includes(world?.version))return worldActiveLeagues;
+  const expected=world.version>=7?worldMlsLeagueList:worldExpandedLeagues;
+  if(world.version===8&&(JSON.stringify(world.managed)!==JSON.stringify(worldManagedLeagueList)||JSON.stringify(world.cups)!==JSON.stringify(Object.values(worldPinnedCups))))throw Error("Unsupported career league list");
   if(worldExpandedLeagues.length===worldActiveLeagues.length||JSON.stringify(world.leagues)!==JSON.stringify(expected))throw Error("Unsupported career league list");
   return worldExpandedLeagues;
 }

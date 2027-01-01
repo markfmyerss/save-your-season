@@ -129,7 +129,7 @@ function mountClubBranding() {
   const fallback = document.createElement("span");
   fallback.className = "competition-tag";
   fallback.textContent = careerLeagueDefinition.country+" "+careerLeagueDefinition.tier;
-  document.querySelector("#league-crest").replaceChildren(crestImage(isSecondTierCareer?null:isPremierCareer?leagueCrestUrl:"https://a.espncdn.com/i/leaguelogos/soccer/500/"+({"la-liga":15,bundesliga:10,"serie-a":12,"ligue-1":9}[careerLeagueId])+".png",fallback,"crest-league"));
+  document.querySelector("#league-crest").replaceChildren(crestImage(isSecondTierCareer?null:isPremierCareer?leagueCrestUrl:"https://a.espncdn.com/i/leaguelogos/soccer/500/"+({"la-liga":15,bundesliga:10,"serie-a":12,"ligue-1":9,"liga-portugal":14,eredivisie:11}[careerLeagueId])+".png",fallback,"crest-league"));
 }
 
 // Abstract accents based on the 2026/27 home shirts, used on club banners, player cards, and fixtures.

@@ -4,7 +4,7 @@
 
 Moved from GitHub Pages? [Recover existing browser careers](https://markfmyerss.github.io/save-your-season-recovery.html). Download each backup there and import it through My Saves on the new domain.
 
-Save Your Season is a free browser-based football career simulator. Pick any of the 142 clubs across the Premier League, La Liga, Bundesliga, Serie A, Ligue 1, Championship or Segunda División and take over midseason in 2026/27. Your career opens from the latest published results and standings, then you play out the rest of the season and continue for up to 14 seasons, through 2039/40.
+Save Your Season is a free browser-based football career simulator. Pick any of 178 clubs across the Premier League, La Liga, Bundesliga, Serie A, Ligue 1, Liga Portugal, Eredivisie, Championship or Segunda División and take over midseason in 2026/27. Your career opens from the latest published results and standings, then you play out the rest of the season and continue for up to 14 seasons, through 2039/40.
 
 ## Phase 6G private preview
 All seven divisions run together on one career date, with full detailed simulation in the managed division and compact score-only simulation elsewhere. Open World (or League → World) to browse all seven leagues and saved seasons. Opening fixtures and scores for Germany, Italy and France come from [open-matchday](https://github.com/oladeeayo/open-matchday); squads are the existing November 2026 scouting snapshot. Starting budgets in these three countries are modeled from squad value, not actual club accounts. Domestic cups and dynamic European qualification are active. England and Spain now exchange clubs based on final standings and completed promotion playoffs; Germany, Italy and France retain fixed top-flight membership because their lower tiers are not modeled. Individual opening match-stat coverage is unavailable for the new divisions.
@@ -77,6 +77,8 @@ Built by [markfm18](https://x.com/markfm18).
 New careers also simulate Liga Portugal and the Eredivisie, score-only, from real 2026/27 results. World shows their tables, fixtures and past seasons. Neither league can be managed, and each keeps the same 18 clubs every season. League positions decide European places: Portugal 2 Champions League, 2 Europa League and 1 Conference League; the Netherlands 1, 2 and 1. Cup and qualifying places are approximated from the table, and open places can add clubs. Performance spots rank seven countries. These careers use save version 8, which lists their leagues. Existing careers keep seven leagues and version 7.
 
 ### Phase B4: MLS in new careers
+
+New careers can manage all 36 Liga Portugal and Eredivisie clubs, with the Taça de Portugal and the KNVB Cup played from the real 2026/27 last 16. Budgets, most wages, values and all contract dates are estimates. The divisions below are not simulated, so a club finishing in a relegation place stays up, and squad registration limits are not enforced. Older careers keep the leagues and cups they started with.
 
 New careers also simulate MLS, score-only: the real 2027 Sprint Season fixtures, then the 34-match, five-division format from 2027/28, with playoffs and MLS Cup. Nobody can manage an MLS club, and MLS has no part in European places. These careers use save version 9. Careers started earlier keep their seven or nine leagues. Rules MLS has not confirmed are listed in `tools/league-expansion/PHASE-B4-MLS.md`. `refresh-mls.mjs` updates `mls-data.js` in the same hourly job.
 

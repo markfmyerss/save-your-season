@@ -1,6 +1,250 @@
 # Save Your Season — league expansion handoff
 
-## Cavan Sullivan position correction — 2026-12-31 (approved for publication)
+## START HERE — Phase C1 published (Claude, 2027-01-01)
+
+Published with explicit owner approval. Main was `269c1aa` before it. No known broken checks.
+
+- **Left off main, as before:** the older January tools and ledger changes that the approval did not cover (`january-release-data.mjs`, `january-transfer-*.mjs`, `monitor-january-rosters.mjs`, two `verify-a5-january-*` tests, the draft ledger).
+
+- **Built, owner approved:** Liga Portugal and Eredivisie playable in new careers, both cups, save version 10. Report, limits, publishing plan and switch-off: [PHASE-C1-RELEASE.md](tools/league-expansion/PHASE-C1-RELEASE.md).
+- **Position fix (approved for existing careers too):** `scouting/expansion-positions.js`, read by `team-sheet.js`. It raised step-up transfers from 32 to 52 in the test summer, so `transfer-offers.js` now holds all computer-club routes to the tested limit of 45.
+- **Comparison tests** use `overlay-position-fix.cjs` to add that fix and limit to older main copies.
+- **Main files:** `league-world.js`, `career-clubs.js`, `world-season.js`, `career-league.js`, `p2-opening-catalogue.js`, `market-expansion-policy.js`, `budgets.js`, `domestic-cups.js`, `pinned-cup-data.js`, `refresh-pinned-cups.mjs`, `calendar.js`, and the `verify-pinned-*` tests.
+
+- **Squads:** all 36 clubs open. `pinned-squad-additions.js` adds three approved players in squad version `p2-market-expansion-v4-pinned`. The January tools and sync guard read it. Background scoring is still fitted to the squads before it, so older careers' rates do not move.
+
+**Exact next step:** check that the scheduled background refresh has run, including its cup step. The owner keeps the transfer limit at 45. Open: 109 players without an exact role. Real MLS Sprint playoff results are still needed before 8 May 2027.
+
+## Previous START HERE — Phase C1 proposal awaiting the owner (Claude, 2027-01-01)
+
+Main is unchanged at `269c1aa`. Research and plan only: no runtime file changed.
+
+- **Proposal:** [PHASE-C1-PROPOSAL.md](tools/league-expansion/PHASE-C1-PROPOSAL.md). Liga Portugal and Eredivisie playable in new careers, both cups, save version 10. Five owner decisions at the end.
+- **Live fault found, not fixed:** 934 of 935 Portuguese and Dutch players have only a broad position, so the match engine plays every affected outfield player out of position at 80% of his ability. It affects these clubs in detailed European matches, and signings from them. MLS rows use the same labels. Changing existing careers needs the owner's decision.
+- **Checked:** no scheduled run of the background refresh yet at 14:37 UTC (two manual runs passed); ESPN lists no Sprint playoff fixtures; MLS has not confirmed level two-leg ties or who hosts the second leg (2027/28 only; Sprint playoffs are single matches).
+- **Files:** `PHASE-C1-PROPOSAL.md`, `PHASE_B_C_TODO.md`, `HANDOFF.md`.
+
+**Exact next step:** get the owner's answers. Build nothing before that. Then follow the proposal's build order, starting with detailed positions. Real Sprint playoff results are still needed before 8 May 2027.
+
+## Previous START HERE — MLS PUBLISHED; Phase B leagues are all live (Claude, 2027-01-01)
+
+Main is `269c1aa`, published with explicit owner approval and merged here. No known broken checks.
+
+- **Live:** new careers track ten leagues, including MLS, on save version 9. Existing careers keep seven or nine.
+- **Verified on saveyourseason.com:** a nine-league career made before this release opened unchanged without MLS; a new career reopened and showed the MLS page.
+- **Refresh:** run 53150221134, started by hand, passed and confirmed both served data files. GitHub runs this repository's hourly schedules only every 5 to 9 hours, so a late first scheduled run is normal. Check that one has happened.
+- **Do not roll back the whole release.** Use the tested switch-off in [PHASE-B4-MLS.md](tools/league-expansion/PHASE-B4-MLS.md).
+- **January comparison (tested 2027-01-01 09:00 ET, nothing switched on):** live sync runs 53086093453 (six held) and 53102958920 (none held) passed; five owner-reviewed moves are live, none involving a new-league club, and no move was confirmed automatically. The same-day new-league monitor read 208 of 208 squads and flagged 34: no confirmed Portuguese or Dutch move. Mohamed Bamba (Lorient) and Mohamed Kaba (Lecce) are listed at Gil Vicente and still at their old clubs; Anisse Saidi is a known B-team loan; the other 31 are MLS, incomplete until 2027 squads are listed. So confirmation is still untested on a real move. Recheck when one appears; ask the owner before switching it on.
+- **Left off main, as before:** the older January tools and ledger changes that the approval did not cover.
+
+**Exact next step:** support real Sprint playoff results before 8 May 2027, once ESPN lists them, and replace any rule MLS confirms. Then ask the owner about Phase C. Open owner decision: first-season strength scale in the original seven leagues.
+
+## Previous START HERE — MLS (B4) built on the branch (Claude, 2027-01-01)
+
+Main is unchanged at `46db040`. No known broken checks.
+
+- **Built:** MLS as a background league for new careers only, save version 9. Report, limits, release notes and switch-off: [PHASE-B4-MLS.md](tools/league-expansion/PHASE-B4-MLS.md).
+- **Runtime files:** new `mls-competition.js`, `mls-data.js`; changed `league-world.js`, `world-season.js`, `career-clubs.js`, `calendar.js`, `world-browser.js`, `career-records.js`, `club-squads.js`, `career.html`, `index.html`. Also `refresh-mls.mjs` and both workflows.
+- **Tests:** new `verify-mls.cjs`, `verify-mls-browser.py` and shared `background-career-harness.cjs`. Nine-league careers are compared with `46db040`.
+- **Refresh:** check whether the hourly Portugal and Netherlands refresh has run on its own schedule.
+
+**Exact next step:** ask the owner to approve publishing MLS. Before that, merge main, run `node refresh-mls.mjs`, recheck MLS's undecided rules and rerun the checks. Real Sprint playoff results must be supported before 8 May 2027.
+
+## Previous START HERE — MLS (B4) proposal (Claude, 2027-01-01)
+
+Main is unchanged at `46db040`. No runtime file changed in this checkpoint and no known broken checks.
+
+- **Proposal:** [PHASE-B4-PROPOSAL.md](tools/league-expansion/PHASE-B4-PROPOSAL.md). Real 2027 Sprint Season and playoffs, then the official 2027/28 format. New careers only, save version 9.
+- **Correction:** conferences exist only in the Sprint Season. From 2027/28 MLS uses one table and five divisions.
+- **Files:** `PHASE-B4-PROPOSAL.md`, `model-mls-schedule.cjs` (feasibility check, not game code), `PHASE_B_C_TODO.md`, `HANDOFF.md`.
+- **Refresh:** no scheduled run of the Portugal and Netherlands refresh had appeared at the last check; only the manual run. Check again.
+
+**Exact next step:** get the owner's answer. Write no adapter and no save version 9 before it. Recheck MLS's undecided rules (tied series, second-leg host, Sprint playoff dates) before building and again before release.
+
+## Previous START HERE — Portugal and Netherlands PUBLISHED (Claude, 2027-01-01)
+
+Main is `46db040`, published with explicit owner approval and merged here. No known broken checks.
+
+- **Live:** new careers simulate Liga Portugal and Eredivisie and use save version 8. Existing careers keep seven leagues and version 7. Transfer rounds are faster in long careers.
+- **Verified on saveyourseason.com** in a Chromium cloud browser: new career, reopening it, nine leagues in World, real Eredivisie table. No old career existed in that browser, so the owner should open one.
+- **Refresh:** run 53139124622, started by hand, passed and confirmed the served data. It now runs hourly at minute 49; check the first scheduled run.
+- **Do not roll back the whole release.** Use the tested switch-off in [PHASE-B5-RELEASE.md](tools/league-expansion/PHASE-B5-RELEASE.md).
+- **Left off main because the approval did not cover them:** six older January tools in `tools/league-expansion/` (`january-release-data.mjs`, `january-transfer-evidence.mjs`, `january-transfer-ledger.mjs`, `monitor-january-rosters.mjs`, `verify-a5-january-ledger.mjs`, `verify-a5-january-rosters.mjs`) and `data/market-candidates/expansion-a5-january-ledger.json`.
+- **Branch checks** now compare with `0bcd2ce`, the last main before this release, using current live data.
+
+**Exact next step:** B4. Research the MLS Sprint Season, the 2027/28 calendar, conferences, uneven schedules and playoffs from official sources, and give the owner a timeline proposal before writing an adapter. Open owner decision: first-season strength scale in the original seven leagues.
+
+## Previous START HERE — Phase B release candidate ready, NOT published (Claude, 2027-01-01)
+
+Live main is `0bcd2ce` (owner-reviewed January moves) and is merged here. No known broken checks.
+
+- **Ready:** Liga Portugal and Eredivisie background leagues with European places, B1 to B3 and B5. Report, exact file list, publishing plan and switch-off: [PHASE-B5-RELEASE.md](tools/league-expansion/PHASE-B5-RELEASE.md). MLS (B4) is not started.
+- **B5 changes:** reviewed-rating strength and exponent 4.5 for the two new leagues only; faster academy transfer lookup for all careers with identical saves; prepared hourly refresh workflow; two January tests corrected.
+- **January:** the first scheduled sync (53102958920) passed: 142 squads, five confirmed, none held.
+- **CI baseline:** the branch checks compare with the last merged main. After Phase B is published, pin that baseline to the main commit before the release.
+
+**Exact next step:** get the owner's explicit approval to publish, then follow the publishing plan. Without it, change nothing on main. After that, B4 (MLS research and proposal). Separate open decision: first-season strength scale in the original leagues.
+
+## Previous START HERE — Phase B3 complete on the branch, not published (Claude, 2027-01-01)
+
+Production is unchanged at main `393011b`. No known broken checks.
+
+- **B3:** [PHASE-B3-EUROPE.md](tools/league-expansion/PHASE-B3-EUROPE.md). In new careers, Portuguese and Dutch league positions decide European places, and performance spots rank seven countries. Owner approved. Existing careers keep the five-country rules and still match live main exactly after a full season and summer.
+- **Files:** `european-qualification.js`, `european-performance.js`, `champions-league.js` (no false "records unavailable" note for leagues without simulated cups), `world-browser.js`, `career.html`, both `verify-background-leagues` tests, `PHASE-B3-EUROPE.md`, `PHASE-B3-PROPOSAL.md`, `PHASE_B_C_TODO.md`, `HANDOFF.md`.
+- **For B5:** both countries' European results and later champions' points run below real levels. Do not add a bonus to hide it.
+- **Before any release:** a scheduled refresh for `background-league-data.js` (owner approval), UEFA's 2027/28 regulations rechecked, and the rollback limit for version 8 careers.
+
+**Exact next step:** B4, MLS. Research the 2027 Sprint Season, the move to a 2027/28 split-year season, conferences, uneven schedules and playoffs from official sources, then give the owner a timeline proposal before writing any adapter. The alternative is to prepare a separate Portugal and Netherlands release (B5) first; the checklist allows it. Also read the first *scheduled* January sync run.
+
+## Previous START HERE — Phase B3 proposal awaiting the owner (Claude, 2027-01-01)
+
+Production is unchanged at main `393011b`. B2 is complete on the branch (next section). No runtime file changed in this checkpoint and no known broken checks.
+
+- **B3 proposal:** [PHASE-B3-PROPOSAL.md](tools/league-expansion/PHASE-B3-PROPOSAL.md). Three choices: places by league position (Portugal 2/2/1, Netherlands 1/2/1, open places by the existing rule), performance spots ranked over seven countries, and fixed quotas every season. New careers only.
+- **Files:** `tools/league-expansion/PHASE-B3-PROPOSAL.md`, `tools/league-expansion/model-european-access.cjs` (read-only model), `PHASE_B_C_TODO.md`, `HANDOFF.md`.
+- **January:** the first *scheduled* sync had still not run at 05:22 UTC on 1 January. The approved manual run at 04:05 UTC is the latest.
+
+**Exact next step:** get the owner's answer. If approved, implement B3 behind the pinned league list and prove existing careers unchanged against live main. Do not change `european-qualification.js` or `european-performance.js` before that.
+
+## Previous START HERE — Phase B2 complete on the branch, not published (Claude, 2026-12-31)
+
+Production is unchanged at main `393011b`. No known broken checks.
+
+- **B2:** [PHASE-B2-BACKGROUND.md](tools/league-expansion/PHASE-B2-BACKGROUND.md). New careers simulate Liga Portugal and Eredivisie score-only and show them in World. They use save version 8 with a pinned league list (owner approved). Existing careers stay on version 7 and seven leagues.
+- **Proof:** existing careers played through a full season and summer give saves identical to live main; the original seven leagues and managed matches are identical with and without the new leagues; real Chrome acceptance passed.
+- **Files:** `league-world.js`, `world-season.js`, `promotion-world.js`, `promotion-playoffs.js`, `continental-rules.js`, `calendar.js`, `career-clubs.js`, `season-save.js`, `world-browser.js`, `career-records.js`, `career.html`, `index.html`, `background-league-data.js`, `refresh-background-leagues.mjs`, `.github/workflows/check-expansion-release.yml`, the two new `verify-background-leagues` tests, and expectation updates in `verify-release.cjs` (definition, cache key), `verify-phase4-acceptance.cjs` (news now covers nine leagues) and `verify-background-openings.mjs`.
+- **Before any release:** a scheduled refresh for `background-league-data.js` (owner approval), and note that rolling back after release would lock version 8 careers until the new code returns.
+
+**Exact next step:** B3. Confirm UEFA's own 2027/28 access rules, then give the owner the Portugal and Netherlands access proposal (direct places, how qualifying places are represented, how fixed entrants are displaced, and the European Performance Spot ranking growing from five to seven countries). Change `european-qualification.js` and `european-performance.js` only after approval. Also read the first *scheduled* January run.
+
+## Previous START HERE — Phase B0 and B1 complete, inactive (Claude, 2026-12-31)
+
+Branch only. Production is unchanged at main `393011b`. No known broken checks.
+
+- **January sync checked:** run 53086093453 on main, started by hand with owner approval at 04:05 UTC on 1 January. 142 of 142 squads, 14 transfer-source requests, 0 confirmed, 6 held, nothing published, all checks passed. The same six were held in the rehearsal (names in the next section); the source had no matching move for any of them. New careers dated 1 January start in all seven leagues (Node VM). The first *scheduled* run had not started by then.
+- **Comparison with the 208-club dry run:** the live sync confirmed nothing, and its checks cover the original 142 clubs, so the four Portuguese or Dutch review items stay with the owner.
+- **Owner decisions:** fixed 18-club membership in both leagues; no Portuguese or Dutch cup in Phase B, with a labelled approximation; existing careers keep their seven leagues.
+- **B1:** [PHASE-B1-EUROPE.md](tools/league-expansion/PHASE-B1-EUROPE.md). Verified opening snapshots and refresh script, goal rates from 1,516 real matches, and European places.
+- **Files:** `background-league-data.js`, `refresh-background-leagues.mjs` (new, unused by the game), `fixture-refresh.mjs` (one optional setting), `tools/league-expansion/` (`verify-background-openings.mjs`, `fit-background-scoring.cjs`, `background-scoring-evidence.json`, `PHASE-B1-EUROPE.md`, `PHASE-B0-AUDIT.md`), `PHASE_B_C_TODO.md`, `HANDOFF.md`.
+- **Checks:** all standalone verifiers passed, including the new one. Bundesliga, Serie A, Ligue 1, Championship and Segunda refreshes gave unchanged data. No local browser test.
+
+**Exact next step:** B2. First pin a league scope in each save and read it before validation, and prove that released and pre-expansion saves open and roll over with exactly seven leagues. Only then connect the two leagues. Propose the save field and version to the owner before writing it, because AGENTS.md requires approval for save format changes. Also read the first scheduled January run.
+
+## Previous START HERE — Phase B0 audited; waiting for the January run and owner decisions (Claude, 2026-12-31)
+
+**UNFINISHED: B0 is not complete and B1 has not begun.** Branch only. Production is unchanged at main `393011b`.
+
+- **January run:** the scheduled run due 00:11 UTC on 1 January had not started at 03:41 UTC. Other scheduled jobs are also hours apart, so GitHub may just be late. It was not started by hand, because in the window it can commit to main.
+- **Rehearsal of the same sync** (disconnected copy of main, no API-Football key): 142 of 142 squads, 0 confirmed, 6 held, no failure. Held: Chiedozie Ogbene, Djylian N'Guessan, Marc Domenech, Lorenzo Lucca, Formose Mendy, Hugo López. Three ledger and route verifiers passed, and new careers dated 1 January start in all seven leagues (Node VM, not a browser).
+- **Repeat 208-club dry run** dated 1 January: 208 of 208 squads, 35 review items (45 before), no API-Football requests. 31 involve MLS clubs only or an MLS club and an original-league club. The other four are Anisse Saidi, Kevin Paredes (Utrecht, new identity conflict), Mohamed Bamba and Mohamed Kaba. Comparison with the live sync waits for the real run.
+- **Audit:** [PHASE-B0-AUDIT.md](tools/league-expansion/PHASE-B0-AUDIT.md) has the baseline, dependency matrix, opening data check, rules and decisions. Main finding: switching on a background league today stops every career past its first summer from opening. Saves need a pinned league scope first.
+- **Files:** `tools/league-expansion/PHASE-B0-AUDIT.md`, `tools/league-expansion/probe-phase-b-activation.cjs` (new, read only), `PHASE_B_C_TODO.md`, `HANDOFF.md`.
+- **Checks:** 66 standalone verifiers and `tools/phase2/test-weekly-debut.py` passed. Not done: local browser test, live-site check (the sandbox cannot reach it).
+
+**Exact next step:**
+
+1. Read the first scheduled January run. If it failed or a new career does not open, fix that first. Compare its held and confirmed moves with the lists above and take held moves to the owner.
+2. Get the owner's three decisions at the end of the audit: relegation, cups, existing careers.
+3. Then B1: opening snapshots and refresh scripts for Liga Portugal and Eredivisie, inactive.
+
+## Previous START HERE — Zaragoza and Cartagena squads published (Claude, 2026-12-31)
+
+**PUBLISHED** with explicit owner approval: main `393011b`, Pages run 53058103297; manual pre-window sync run 53058262086 passed. The owner approved the 54 ratings, values, five position fixes and three removals in chat (`boundary-squad-decision.json`, `boundary-squad-proposal.json`).
+
+- **Change:** new careers use immutable version `p2-market-expansion-v3-boundary`; v1, v2 and older versions are untouched and saves stay on theirs. `boundary-squads.js` is generated by `build-boundary-squads.cjs`. The players cannot be bought or sold until their club is in a tracked league. A reviewed real move of one of them replaces his row instead of duplicating him, and the sync guard replays the new version.
+- **Files published:** `boundary-squads.js`, `p2-opening-catalogue.js`, `live-squad-model.js`, `live-squad-rosters.mjs`, `career.html`, `.github/workflows/check-expansion-release.yml`, and in `tools/league-expansion/`: `build-boundary-squads.cjs`, `boundary-squad-decision.json`, `verify-boundary-squads.cjs`, `verify-release.cjs`, `verify-release-browser.py`, `a5-rehearsal.cjs`; plus `data/league-expansion/boundary-squad-proposal.json` (input, excluded from Pages).
+- **Tested (Node VM):** a 2030 career with Zaragoza promoted, switched to the new version, played a full Segunda season and rollover: 30 to 25 players, no simulated stand-ins. A fresh Real Sociedad career to July 2031: neither club was promoted; both settled at 20 players with two keepers, best elevens 71.6 and 71.0. Saves made on live main reopen to identical state for Arsenal, Real Madrid and AC Milan. Release, January, loans, admission and guard checks and local Chrome acceptance passed.
+- **Limits:** eight players have no birth date; Boston Billups may be on loan from Eldense and is treated as Cartagena's.
+
+**Exact next step:**
+
+1. Read the first January sync run (due 00:11 UTC, 1 January 2027). If it failed or a new career does not open, fix that first and do nothing below.
+2. **Approved by the owner (testing only, no publishing):** test automatic confirmation for Liga Portugal and Eredivisie on this branch. MLS stays with the owner's review.
+   - **DONE:** the tool reads the released data through `january-release-data.mjs` (1,614 players, `p2-market-expansion-v3-boundary`, boundary squads) and refuses to run if the live version changes. The ledger verifier compares it with what a real new career loads. All four January tool verifiers pass.
+   - **DONE:** real ESPN dry run dated 31 December: 208 of 208 squads in 6 seconds, 66 review items, no API-Football requests. 48 are MLS. Of 16 Portuguese or Dutch items, 15 are identity conflicts to resolve by hand and one is missing from his club's list. Mohamed Bamba (Lorient) and Mohamed Kaba (Lecce) already appear at Gil Vicente but are still listed at their old clubs.
+   - **DONE, owner approved:** the 15 mismatches were ESPN gaps, not game errors. `detectRegistrationChanges` now accepts the reviewed ESPN ID with the exact name when the birth date is blank, and ignores one reviewed ESPN error (Victor Andersson, 334029, 1995-06-24; AIK gives 2004-10-22). Different names or dates still conflict. `exactRegistration` is unchanged, so confirming a move still needs a matching birth date at the new club. Real dry run: 66 review items to 45, and Portuguese/Dutch items 16 to 1 (Anisse Saidi, with Benfica's B team on a loan the release already records). Four January tool verifiers pass.
+   - **NEXT:** repeat the dry run after the first January run and compare it with what the live sync confirms and holds.
+   - The API-Football key works only in the scheduled main workflow, with two of 24 requests per run set aside for these clubs, so dates and types cannot be tested live from the branch. Report that limit; do not work around it.
+   - No main change, live ledger entry, schedule or notification without new approval.
+
+
+## Phase B / C roadmap — planned (owner requested, 2026-12-31)
+
+New implementation checklist: [PHASE_B_C_TODO.md](PHASE_B_C_TODO.md). Phase B adds background simulation for Liga Portugal, Eredivisie and MLS; Phase C makes those leagues playable after B acceptance. Neither phase is implemented or approved for publication. Before B1, complete B0 and the January acceptance prerequisite in START HERE above. Portugal/Netherlands first; separate MLS calendar/competition adapter; preserve pinned saves and obtain owner rulings on proposed scope changes. This documentation checkpoint changes no gameplay, data, ledger, workflow or production. Next: Claude can pick up B0, then B1. Commit and push checkpoints to `codex/league-expansion` only, with handoff updates and explicit owner approval before publishing each release.
+
+## Long-career speed fix published (Claude, 2026-12-31)
+
+**PUBLISHED** with explicit owner approval: main `82d05ea`, Pages run 53055369469.
+
+- **Multi-season test:** Real Madrid, 2026 to July 2031, computer transfers on, real save and rollover each summer (Node VM, not a browser), on the released expansion and on pre-expansion main `716a60c`. No game crash and no player at two clubs. New-league clubs stayed at 19-31 players with 2+ keepers from summer 2027. Average best-eleven rating, start to end: Portugal 75.1 to 75.0, Netherlands 74.9 to 74.8, MLS 73.2 to 73.5. Save size (raw text) 1.0MB to 2.5MB (0.8 to 2.2 before the expansion). The managed club's contract expiries were switched off for the test; without that, an unmanaged Arsenal ran out of keepers and the game correctly refused to kick off.
+- **Slowdown found and fixed:** `cpuMovesFor` re-read the whole career transfer history for every player considered. `transfer-offers.js` now indexes the append-only history; the original predicate still decides. The slowdown predates the expansion.
+- **Proof:** same seed and save, old code against new, gave byte-identical saves for the full 2027-28 season (258s to 147s) and for July-August 2030 (570s to 89s). `verify-cpu-move-index.cjs` compares lookups with a full scan. Release, January, loans, admission and publication verifiers and local Chrome acceptance passed.
+- **Files published:** `transfer-offers.js`, `career.html` (cache key), `verify-cpu-move-index.cjs`, `.github/workflows/check-expansion-release.yml`.
+- **Open bug, not fixed (also before the expansion):** Real Zaragoza and FC Cartagena have empty squads in careers using the reviewed catalogue, because `p2ExternalRoster` returns `[]` and `marketExternalRoster` never reaches `boundaryRosters`. When Real Sociedad or Celta share a division with their reserve side, one replaces the reserves in Segunda with no players and plays with "Simulated" ones. It happened in two of three long expansion runs. Fixing it needs owner-approved ratings for those squads or another agreed approach.
+
+**Exact next step:** read the first January sync run (00:11 UTC, 1 January 2027); then the Zaragoza decision, then automatic confirmation of moves to new-league clubs (not approved).
+
+## January routes with the new leagues: published (Claude, 2026-12-31)
+
+**PUBLISHED** with explicit owner approval: main `94d8076`, Pages run 53042159197 succeeded, and saveyourseason.com serves the new `live-squad-model.js`. Manual sync run 53042326940 passed on the new code and published nothing (pre-window). No live-site browser rerun; Chrome acceptance ran on the same files locally. Lets new careers load confirmed January loans, recalls and MLS moves that the guard (next section) held before this.
+
+- **Now supported:** loans in either direction between playable and Portuguese, Dutch or MLS clubs; permanent moves to and from MLS; recalls of the 83 opening loans to the recorded owner (then a later move); releases. Borrowed players cannot be sold by a recruitment club, go home once through the existing opening-loan return, then trade normally. An undated loan end uses the existing estimated 30 June 2027.
+- **Still refused, so the guard holds them:** recall of an opening loan to anyone but its owner, sale of a borrowed player, contract changes at a new-league club, and loans ending after 14 August 2027 (no return clock).
+- **Changed:** `live-squad-model.js` (`primaryRouteHeld`), `p2-opening-catalogue.js` (effective record after a move, loan commitments, loan return), `market-expansion-policy.js` (effective row after a confirmed move), `career.html` (three cache keys). The expansion-scoped ledger and its strict rules are unchanged and still empty.
+- **Checks passed:** new `verify-january-routes.cjs` (nine routes in one list: one registration, same rating, sale block, save, reload after the public list changes, return, resale; four refusals), also with `--season` through a real rollover; removing any of five code changes makes it fail. Release, live sync, January, loans, admission and publication verifiers passed. Saves made on live main reopen to identical state for Arsenal, Real Madrid and AC Milan. Headless Chrome: full release acceptance, and the Ajax loan that failed before now opens.
+- **Limits:** the automatic sync still cannot confirm a move TO a new-league club (no destination roster check), or any MLS player's arrival (not in its player list); those stay in review for the owner. Not tested in Safari or Firefox.
+- **Workflows:** the live sync and the branch acceptance workflow now also run `verify-january-routes.cjs`.
+
+**Exact next step:** read the first scheduled January sync run (due 00:11 UTC, 1 January 2027; GitHub may start it late): confirmed moves, held moves and reasons, any failure, and that a new career opens on the published ledger. Bring held moves to the owner; never approve them without him. After that, agree the next scope. Open items: automatic confirmation of moves to new-league clubs (expansion monitoring is not approved), players still held or undated, Safari/Firefox and long multi-season tests.
+
+## January sync guard published (Claude, 2026-12-31)
+
+**PUBLISHED** with explicit owner approval: main `95fc2c2`, exactly the five files below, Pages run 53040391914 succeeded. A manual pre-window sync run (53040618652) on the new code passed and published nothing. The first scheduled run that can act on January moves is 00:11 UTC on 1 January 2027 (GitHub may start it late).
+
+- **Problem it fixes:** a new career replays the confirmed ledger through the released expansion profile. `liveSquadModel.expansionPrefix` throws on loans or recalls between a playable club and a Portuguese, Dutch or MLS club, and on every MLS move. One such event in `live-squad-data.js` stops every NEW career loading. The ledger is empty today, so nothing is broken yet and existing saves are fine. The old checks did not replay the released profile. The archive route can publish arrivals and recalls from Portuguese/Dutch clubs by itself; the opposite direction needs `live-squad-reviewed.json`.
+- **Fix:** `loadReleaseReplay` in `live-squad-rosters.mjs` runs the same replay inside `refresh-live-squads.mjs`. A refused move is held in the review output ("New careers cannot load this move yet") and other confirmed moves still publish. `verify-live-squads.cjs` now opens a new career on the real ledger, and new `verify-live-release-replay.mjs` checks the guard against real career loading for nine transfer types; the sync workflow runs both before publishing.
+- **Files published (5):** `.github/workflows/refresh-live-squads.yml`, `live-squad-rosters.mjs`, `refresh-live-squads.mjs`, `verify-live-squads.cjs`, `verify-live-release-replay.mjs`. No browser asset, save, rating or ledger change.
+- **Checks passed:** both verifiers, live sync, transfer source, request budget and the four January expansion verifiers. The real sync script on invented moves published 3 of 3 before (two would break new careers) and 1 of 3 after. Headless Chrome on main `435a4cc`: full release acceptance passed; a career dated 1 January and one with a safe move open; an Ajax loan event fails to load.
+- **Limit:** the guard holds these moves, it does not support them. Showing them needs a runtime change to `expansionPrefix` plus loan-parent and MLS handling, with save tests.
+
+**Superseded:** support for the held routes is now live; see START HERE.
+
+## CODEX: LAUNCH FROM HERE — 2026-12-31 (current authoritative status)
+
+**All five owner-approved expansion releases and the subsequent career settings layout fix are published. No pending publication or unfinished code change from these releases.** Production: https://saveyourseason.com/. Repository: `markfmyerss/save-your-season`. Latest main at this reconciliation: `435a4ccd6c8faa149b2137f8699be4c61fda2a74`. Expansion branch was `147b3f4414c3d33719d066ec680c071d1815486a` before this documentation-only merge; main is now its ancestor. Re-fetch both heads at the next session.
+
+### Published release history (in order)
+
+All six Pages runs below were independently rechecked on 2026-12-31: completed successfully. Full changes, tested commits, checks and verification limits are recorded in the individual sections below.
+
+| Release | Main commit | Branch acceptance CI | Production Pages deployment |
+| --- | --- | --- | --- |
+| Liga Portugal, Eredivisie and MLS recruitment expansion | `0ac8b8b` | [53024403444](https://github.com/markfmyerss/save-your-season/actions/runs/53024403444) | [53025520936](https://github.com/markfmyerss/save-your-season/actions/runs/53025520936) |
+| Home-kit player-card branding for all 66 new clubs | `6a7792e` | [53026605203](https://github.com/markfmyerss/save-your-season/actions/runs/53026605203) | [53027162726](https://github.com/markfmyerss/save-your-season/actions/runs/53027162726) |
+| Estimate disclosure in profiles, not Transfer Center search/shortlist | `47213aa` | [53027734520](https://github.com/markfmyerss/save-your-season/actions/runs/53027734520) | [53031393718](https://github.com/markfmyerss/save-your-season/actions/runs/53031393718) |
+| Career-wide USD/GBP/EUR display currency at setup | `cca3957` | [53032347844](https://github.com/markfmyerss/save-your-season/actions/runs/53032347844) | [53033090650](https://github.com/markfmyerss/save-your-season/actions/runs/53033090650) |
+| Cavan Sullivan primary RM/RW, secondary LM/LW | `59c360b` | [53036061853](https://github.com/markfmyerss/save-your-season/actions/runs/53036061853) | [53036449783](https://github.com/markfmyerss/save-your-season/actions/runs/53036449783) |
+| Career settings aligned card heights | `435a4cc` | [53038942288](https://github.com/markfmyerss/save-your-season/actions/runs/53038942288) | [53039163452](https://github.com/markfmyerss/save-your-season/actions/runs/53039163452) |
+
+### Current production rules
+
+- Seven playable leagues / 142 playable clubs; Liga Portugal (18), Eredivisie (18) and MLS (30) are **recruitment-only**, not additional playable careers. 1,614 expansion records, 1,531 recruitable, 83 held; approved transfer pathways and budgets enabled. Draft inputs remain excluded from Pages.
+- New careers use **`p2-market-expansion-v2-positions`**; the previous `p2-market-expansion-v1` and earlier catalogues remain immutable for existing saves. Cavan Sullivan's corrected roles apply only to new careers; 77 OVR, 89 POT and €25m valuation remain unchanged.
+- Currency is selected once at career launch (GBP/USD/EUR, league default preselected), persisted in optional v7 `displayCurrency`; transfers, values, wages and budgets use the selected denomination. Fixed exchange references and internal GBP calculations are unchanged. Old saves retain legacy currency behavior.
+- No estimate suffix on compact search/shortlist player cards; individual player profiles retain disclosure. All 66 new clubs have home-kit-inspired branding and crest fallbacks.
+- Original seven-league January live-squad sync remains active, with the held-candidate review path; expansion monitoring/automated transfer intake is **not approved** and the expansion ledger ships empty. Do not treat older test candidates as real: output starting with TEST is synthetic, and the four previously identified test candidates (including unlabeled entries from older runs) are not actionable.
+
+### Published visual polish — career settings
+
+Owner requested aligned card heights. Updated the shared settings grid to stretch cards within each two-column row, with internal content aligned at the top; the single-column mobile layout remains content-sized. Bumped both HTML stylesheet cache keys to v3. No settings controls, defaults, simulation or save behavior changed. Branch acceptance CI 53038942288 passed, including Chromium on the built artifact. Owner explicitly approved publication; main commit 435a4ccd6c8faa149b2137f8699be4c61fda2a74 contains only the three CSS/HTML changes, byte-identical to the tested branch files. Production Pages run 53039163452 succeeded. Direct custom-domain access and local Chrome launch were unavailable in this environment, so the live asset bytes and live visual rendering were not independently verified.
+
+### Exact next step
+
+No feature work is queued for release. For the next owner request, fetch the latest heads, preserve any dirty/unpushed work, use `codex/league-expansion`, read AGENTS.md and this section, implement/test in isolation, and obtain explicit approval before publishing to main. Do **not** re-run the pre-publication launch compiler or activate expansion monitoring just because older notes call it pending. If asked to continue the expansion, agree the next scope first; January expansion monitoring, further held-player verification, Safari/Firefox, real-device and long multi-season follow-up remain separate outstanding tasks. The earlier currency and Sullivan releases passed browser acceptance on the actual built artifacts and production byte comparison; a separate live browser retest was not performed. The settings layout fix passed artifact browser acceptance and Pages deployment, but direct live asset comparison was unavailable. Earlier live browser checks are documented below. Existing save data must remain pinned.
+
+This reconciliation changes **HANDOFF.md only**, keeps all prior release evidence and historical research, and does not deploy or alter production. Older inactive-draft descriptions below are historical, not a reason to repeat publication.
+
+## Cavan Sullivan position correction — 2026-12-31 (published and verified)
 
 Owner specified primary RM/RW and secondary LM/LW, not AM. Added an exact-key
 position review (exp:tm:1009732, Philadelphia Union) in the new immutable
@@ -12,7 +256,10 @@ review through the catalogue identity. Rating 77, potential 89, €25m and all o
 release data are unchanged. Tests cover new and prior profiles, position fit,
 search, signing provenance, save/reload and full release browser acceptance.
 **CI passed:** run 53036061853 at d6f2d9db252c54a170116b5576150bdbd5afbd6f. Browser profile verifies both role pairs; all release, built artifact, currency and previous-save checks passed.
-Owner explicitly approved publication; verify Pages deployment and live assets.
+Owner explicitly approved publication. Main commit 59c360b048d0079d18f0573482a19da2f94cd321;
+Pages deployment run 53036449783 succeeded. All five modified runtime/HTML files
+served from saveyourseason.com matched the tested release bytes. Browser profile
+acceptance passed on the built artifact; a separate live browser rerun was not performed.
 
 ## Career display currency — 2026-12-31 (published and verified)
 
@@ -74,7 +321,7 @@ Pages deployment run 53027162726 completed successfully. Live Chromium checked
 new script versions, player-card colours/patterns and successfully loaded crest
 images for Ajax, LAFC and Académico de Viseu. No further publication needed.
 
-## CODEX RELEASE CANDIDATE — 2026-12-31 (supersedes older inactive status)
+## Original expansion release — 2026-12-31 (published and live verified)
 
 **PUBLISHED AND LIVE VERIFIED. Owner explicitly approved publication to main (2026-12-31).**
 Main merged as `0ac8b8bd1680d3e4c79a5113fb26a20afda69260`; the production
@@ -85,7 +332,7 @@ Direct example URLs in both excluded staging directories returned HTTP 404. A fr
 Manchester United career launched on the public site; Transfers displayed 5,609 players
 and Liga Portugal, Eredivisie and MLS league filters.
 Fetched the branch at 91846bc and main at 716a60c; main is already an ancestor.
-The release is version `p2-market-expansion-v1`, 66 recruitment-only clubs, 1,614
+The original release was version `p2-market-expansion-v1`, 66 recruitment-only clubs, 1,614
 rated records, 1,531 recruitable, 83 loan/rights held, pathways enabled, owner-approved
 budgets, and an empty expansion live-squad ledger. Seven playable leagues / 142 clubs
 and old catalogue routing are retained. Club-announcement rows retain their announcement
@@ -114,11 +361,15 @@ evidence rather than being declared league-registered. Offline draft files remai
   January sync is unchanged; the expansion ledger ships empty.
 
 
-**UNFINISHED A5 MLS squad-depth evidence intake (inactive):** owner approved all 126 proposed additions (31 initial + 49 position-reviewed + 46 follow-up); exact approvals recorded in three inactive supplements (656 combined raw rated MLS rows, 126 registration-held additions). All 147 remaining leads triaged, no rating/value proposals awaiting owner approval, 52 specific holds still require adjudication. Public first-team contract/retention corroborated for all 23 approved keepers; actual Sprint registration remains unverified, other 103 approved players not yet rights-reviewed. Candidate integration and broader roster verification pending. No candidate or gameplay change.
+## Historical pre-launch checkpoints (superseded by subsequent release)
+
+The following two draft checkpoints and base-status paragraph are preserved for audit history, not current work instructions.
+
+**Historical unfinished A5 MLS squad-depth evidence intake (inactive at the time):** owner approved all 126 proposed additions (31 initial + 49 position-reviewed + 46 follow-up); exact approvals recorded in three inactive supplements (656 combined raw rated MLS rows, 126 registration-held additions). All 147 remaining leads triaged, no rating/value proposals awaiting owner approval, 52 specific holds still require adjudication. Public first-team contract/retention corroborated for all 23 approved keepers; actual Sprint registration remains unverified, other 103 approved players not yet rights-reviewed. Candidate integration and broader roster verification pending. No candidate or gameplay change.
 
 **A5.8 checkpoint complete (inactive):** transition research, MLS roster-season guards and year-end club decision audit are finished. No live changes. Exact 2027 operating rules and individual rights remain unresolved; all MLS deals remain held.
 
-**Status: A1–A4C complete as an inactive, tested draft. A5 is in progress (signing standard done; 77 rating corrections approved and applied to a new inactive draft; loan return clock approved and implemented, inactive; first live registration audit clean; A5.7c inactive January ledger/shared runner and version-pinned career projection tested; A5.7d persistent offline held-transfer queue and notification preview tested; A5.7e January scenario matrix and original-career/save isolation passed in the offline/VM harness, browser acceptance pending). A6 not started. Do not merge into main or activate any new league/cohort without the owner's explicit approval.** No known broken checks in this checkpoint; the expansion is intentionally incomplete as a feature.
+**Historical status: A1–A4C complete as an inactive, tested draft. A5 is in progress (signing standard done; 77 rating corrections approved and applied to a new inactive draft; loan return clock approved and implemented, inactive; first live registration audit clean; A5.7c inactive January ledger/shared runner and version-pinned career projection tested; A5.7d persistent offline held-transfer queue and notification preview tested; A5.7e January scenario matrix and original-career/save isolation passed in the offline/VM harness, browser acceptance pending). A6 not started. Do not merge into main or activate any new league/cohort without the owner's explicit approval.** No known broken checks in this checkpoint; the expansion is intentionally incomplete as a feature.
 
 Base: public main `053a519be60e89b77a1d9a4bcc71a01b00ee7e67` (December 30, 2026). Includes Claude's `d8ca62f` test repairs and the two subsequent documentation commits. The first shared branch commit consolidates the previous local A1–A3 checkpoints onto that actual Git history. Only this branch is being handed off. No expansion work is on the public site; separately, main has the January sync changes `9c6bbd5` and `e55e5df` (see A5 part 6).
 
@@ -140,23 +391,9 @@ Base: public main `053a519be60e89b77a1d9a4bcc71a01b00ee7e67` (December 30, 2026)
 - Commit and push after every finished piece and before long/risky work; do not wait for an approaching usage limit. Before each push inspect the staged file list and diff (including generated data) for passwords, API keys, credentials, private information or unintended artifacts. This repository is public. Never include raw archives, personal paths, private account details or credentials.
 - Update **HANDOFF.md** with every push: finished, partially done, exact next step, changed files, checks run/results, known issues. Clearly label **UNFINISHED/BROKEN** at the top if pushing incomplete or broken work. Verify the remote branch head after pushing. Preserve the existing public-main maintenance/approval boundaries in AGENTS.md.
 
-## CODEX: LAUNCH FROM HERE (2026-12-31, supersedes START HERE below)
+## HISTORICAL START HERE — pre-publication A5 checkpoints (2026-12-31)
 
-State: the owner explicitly approved the tested release for publication to main on 2026-12-31.
-The release candidate passed actual VM, Pages build and Chromium checks in
-[CI run 53024403444](https://github.com/markfmyerss/save-your-season/actions/runs/53024403444)
-at `1a0ff61e8d5bebf38058226645e9a125271d31d3`. See the top checkpoint for results.
-**Published and verified live.** Main merge `0ac8b8b`; Pages run 53025520936 passed,
-with live asset, excluded path and fresh-career checks. Do not activate expansion
-monitoring without separate approval.
-The expansion is recruitment-only, 66 clubs, 1,531 recruitable and 83 withheld.
-Approved release budgets and transfer pathways are enabled. Club announcements
-suffice for verification; expansion live transfers ship empty and monitoring needs
-separate approval. Early January transfers are not a launch blocker. Safari, real
-phone and multi-season career follow-up are not complete.
-
-
-## START HERE — current next step (2026-12-31, Codex follow-up)
+**Archived context only.** The expansion was subsequently published and the current next step is in CODEX: LAUNCH FROM HERE above. Do not execute the old next steps without checking the current release.
 
 **State:** expansion draft inactive; main untouched. A5.9 rights, loans and contract dates applied as far as evidence allows. Contract-month display and loan indexing complete; pushed checkpoint 5531892 verified. A5 owner-approved prices applied and CPU diagnosis/targeted proposal complete; no gameplay recruitment tuning has been applied. Browser acceptance and A6 remain outstanding.
 

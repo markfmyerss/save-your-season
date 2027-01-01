@@ -48,7 +48,7 @@ function tables(run){return plain(JSON.parse(run('JSON.stringify(careerWorld.cur
     const plainQ=allocateEuropeanPlaces({rankings,cupWinners:{},titleholders:{},template,association,performanceSpots:[],access:careerEuropeanAccess()});
     return {cases,coverage:plainQ.coverage,reason:plainQ.fields.europa.find(r=>r.club===rankings["liga-portugal"][2]).reason};
   })()`);
-  const b3=plain(run('b3'));assert.equal(b3.cases,84);assert(!('cup' in b3.coverage.eredivisie)&&b3.coverage.bundesliga.cup===false);assert.match(b3.reason,/approximated place/);
+  const b3=plain(run('b3'));assert.equal(b3.cases,84);assert(b3.coverage.eredivisie.cup===false&&b3.coverage.bundesliga.cup===false); // cups exist from Phase C1; no winner yet hereassert.match(b3.reason,/approximated place/);
   const race=plain(run('currentEuropeanPerformance()'));assert.equal(race.ranking.length,7);assert.equal(race.ranking.find(r=>r.id==='liga-portugal').clubs,5);assert.equal(race.ranking.find(r=>r.id==='eredivisie').clubs,6);
   assert.equal(run('currentEuropeanAssociations().Torreense'),'liga-portugal');assert(!run('worldUefaTopLeagues.includes("mls")||Object.keys(careerEuropeanAccess()).includes("mls")'));
   // An equal coefficient is settled by the real previous season: Portugal ahead of France, the Netherlands last.
@@ -60,16 +60,17 @@ function tables(run){return plain(JSON.parse(run('JSON.stringify(careerWorld.cur
   for(const club of ['Arsenal','FC Barcelona','FC Bayern Munich','Juventus FC','Paris Saint-Germain','Wrexham','Real Valladolid']){
     const t=career(club),r=t.run;
     assert.equal(r('careerWorldLeagues.length'),9);assert.equal(r('careerWorld.current.length'),8);assert.equal(r('worldActiveLeagues.length'),7);
-    assert.equal(r('careerClubs.length'),142);assert.equal(r('worldPlayableLeagues.length'),7);assert.equal(r('worldUefaTopLeagues.length'),5);
+    assert.equal(r('careerClubs.length'),178);assert.equal(r('careerLeagueCatalog.playableClubs().length'),142);assert.equal(r('worldPlayableLeagues.length'),7);assert.equal(r('worldUefaTopLeagues.length'),5);
     for(const id of pinned){
-      assert.equal(r(`worldLeagueIsPlayable("${id}")`),false);assert.equal(r(`worldScopedClubs["${id}"].some(c=>careerClubs.includes(c))`),false);
+      // Phase C1: manageable, but kept out of the original catalogue and league lists.
+      assert.equal(r(`worldLeagueIsPlayable("${id}")`),true);assert.equal(r(`worldScopedClubs["${id}"].every(c=>careerClubs.includes(c)&&!careerLeagueCatalog.leagueFor(c))`),true);
       assert.deepEqual(plain(r(`worldScopedClubs["${id}"].slice().sort()`)),plain(r(`p2OpeningProfile.additionalMarketClubs["${id}"].map(worldCanonicalClub).sort()`)));
       assert(r(`worldScopedClubs["${id}"].every(c=>marketCpuRoster(c).length>=15&&marketClubLeague(c)===leagueDefinition("${id}").name)`));
     }
     // No player is registered twice because his club is now in both lists.
     assert(r('(()=>{const seen=new Set();for(const c of new Set([...careerWorldMembership.keys(),...careerMarketLeagueCatalog.clubs()]))for(const p of marketCpuRoster(c)){const k=p.transfermarktId;if(!k)continue;if(seen.has(k))return false;seen.add(k);}return true;})()'));
     assert(await r('storeSeason()'));
-    const save=JSON.parse(t.c.savedRaw);assert.equal(save.version,9);assert.equal(save.world.version,7);assert.equal(save.world.leagues.length,10);
+    const save=JSON.parse(t.c.savedRaw);assert.equal(save.version,10);assert.equal(save.world.version,8);assert.equal(save.world.leagues.length,10);
     const again=career(club,plain(r('parseSeasonSave(savedRaw)')));assert.equal(again.run('careerWorldLeagues.length'),9);
     assert(await again.run('storeSeason()'));assert.equal(JSON.stringify(JSON.parse(again.c.savedRaw).world),JSON.stringify(save.world),'World changed on reload: '+club);
     sample??={t,save};
@@ -85,13 +86,14 @@ function tables(run){return plain(JSON.parse(run('JSON.stringify(careerWorld.cur
   reject(s=>{s.world.current=s.world.current.filter(r=>r.ledger.leagueId!=='eredivisie');},/Missing pinned/);
   reject(s=>{s.world.current.find(r=>r.ledger.leagueId==='eredivisie').ledger.clubs[0]='Invented FC';},/Invalid club cohort/);
   reject(s=>{s.version=8;},/Invalid world save/);
-  reject(s=>{s.version=10;},/Invalid season save/);
-  console.log('PASS seven new careers: nine ledger leagues, 142 playable clubs, version 9 round trip, nine damaged saves refused');
+  reject(s=>{s.version=9;},/Invalid world save/);
+  reject(s=>{s.version=11;},/Invalid season save/);
+  console.log('PASS seven new careers: nine ledger leagues, 178 playable clubs, version 10 round trip, ten damaged saves refused');
 
   if(baseline){
     const dir=path.resolve(baseline);assert.notEqual(dir,root);
     const old=career('Arsenal',null,dir);
-    old.c.raw9=JSON.stringify(sample.save);assert.throws(()=>old.run('parseSeasonSave(raw9)'),/Invalid|Unsupported/,'Published code must refuse version 9');
+    old.c.raw10=JSON.stringify(sample.save);assert.throws(()=>old.run('parseSeasonSave(raw10)'),/Invalid|Unsupported/,'Published code must refuse version 10');
     for(const [club,mode] of [['Arsenal','realistic'],['Real Valladolid','manual']]){
       const first=career(club,null,dir);assert(await first.run('storeSeason()'));
       const start=first.c.savedRaw;assert.equal(JSON.parse(start).version,7);
@@ -131,7 +133,7 @@ function tables(run){return plain(JSON.parse(run('JSON.stringify(careerWorld.cur
     assert(t.run('(()=>{const seen=new Set();for(const c of new Set([managedClub,...careerWorldMembership.keys(),...careerMarketLeagueCatalog.clubs()]))for(const p of c===managedClub?managedPlayers():marketCpuRoster(c)){const k=p.transfermarktId;if(!k)continue;if(seen.has(k))return false;seen.add(k);}return true;})()'),'A player is at two clubs');
     console.log('  squads',Math.min(...squads.map(s=>s[1]))+'-'+Math.max(...squads.map(s=>s[1])),'players, keepers',Math.min(...squads.map(s=>s[2]))+'+');
     const save=plain(t.run('parseSeasonSave(savedRaw)'));
-    assert.equal(save.version,9);assert.equal(save.opening.year,year+1);assert.equal(save.world.leagues.length,10);assert.equal(save.world.current.length,8);
+    assert.equal(save.version,10);assert.equal(save.opening.year,year+1);assert.equal(save.world.leagues.length,10);assert.equal(save.world.current.length,8);
     for(const id of pinned){
       const next=save.world.current.find(r=>r.ledger.leagueId===id),past=save.world.history.filter(r=>r.ledger.leagueId===id);
       assert.equal(past.length,y+1);assert.deepEqual([...next.ledger.clubs].sort(),[...past[0].ledger.clubs].sort());assert(next.ledger.scores.every(s=>s===null));

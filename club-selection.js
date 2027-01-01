@@ -39,7 +39,7 @@ function openCareerSetup(club,card){
  setupClub=club;setupCard=card;
  setupForm.reset();
  // Imported ratings are held in memory independently of the career settings.
- const league=careerLeagueCatalog.leagueFor(club);
+ const league=careerStartLeague(club);
  setupForm.elements.currency.value=league.currency;
  document.querySelector("#setup-crest").replaceChildren(clubCrest(club));
  document.querySelector("#setup-league").textContent=league.name+" · 2026/27";
@@ -276,11 +276,13 @@ window.addEventListener("pageshow", () => {
   if (location.hash === "#my-saves") openSaves();
 });
 
+if(!pinnedCareersOpen)for(const id of Object.keys(worldScopedDefinitions))document.querySelector('#competition-choice [data-league="'+id+'"]')?.remove();
 const leagueChoices = document.querySelectorAll("#competition-choice button");
 function renderClubChoices(league) {
   resetClubSelection();
   for (const button of leagueChoices) button.setAttribute("aria-pressed", String(button.dataset.league === league));
-  const clubs = careerLeagueCatalog.clubsFor(careerLeagueCatalog.bySelection(league)?.id);
+  const definition = careerLeagueCatalog.bySelection(league) ?? careerPinnedCatalog.bySelection(league);
+  const clubs = careerStartCatalog(definition?.id).clubsFor(definition?.id);
   clubGrid.replaceChildren(...clubs.map(club => {
     const card = document.createElement("button");
     card.type = "button";
@@ -293,6 +295,14 @@ function renderClubChoices(league) {
     arrow.textContent = "→";
     arrow.setAttribute("aria-hidden", "true");
     card.append(clubCrest(club), name, arrow);
+    if (!canStartCareerAt(club)) {
+      const note = document.createElement("small");
+      note.className = "club-choice-note";
+      note.textContent = "Not available yet. " + (careerClubsOnHold[club] ?? "");
+      name.append(note);arrow.remove();
+      card.disabled = true;
+      return card;
+    }
     card.addEventListener("click", () => openCareerSetup(club, card));
     return card;
   }));

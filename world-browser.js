@@ -65,6 +65,7 @@ function worldBrowseZone(id,table,i,movement){
 // Places for the leagues without simulated cups or qualifying rounds.
 function worldEuropeanNote(id){
  const access=Object.hasOwn(pinnedEuropeanAccess,id)?pinnedEuropeanAccess[id]:null;if(!access)return "";
+ if(Object.hasOwn(worldCupLeagueKeys,id))return " European places for the following season: "+access[0]+" in the Champions League, "+access[1]+" in the Europa League including the cup winner, and "+access[2]+" in the Conference League. Qualifying places are approximated from the table, and open places can add clubs.";
  const ordinal=n=>n+(n===1?"st":n===2?"nd":n===3?"rd":"th");let at=0;
  return " European places for the following season: "+access.map((n,i)=>{const from=at+1;at+=n;return (n>1?ordinal(from)+"–"+ordinal(at):ordinal(from))+" "+["Champions League","Europa League","Conference League"][i];}).join(", ")+". Cup and qualifying places are approximated from the table, and open places can add clubs.";
 }

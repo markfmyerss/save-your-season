@@ -22,6 +22,7 @@ function bracketExpectedTies(stage,key){
   if(key==="copa")return ({"first-round":56,"second-round":28,"round-of-32":16,"round-of-16":8})[stage]??({quarterfinals:4,semifinals:2,final:1})[stage]??0;
   if(key==="fa")return ({"third-round":32,"fourth-round":16,"fifth-round":8,quarterfinals:4,semifinals:2,final:1})[stage]??0;
   if(key==="carabao")return ({"second-round":23,"third-round":16,"fourth-round":8,quarterfinals:4,semifinals:2,final:1})[stage]??0;
+  if(key==="taca"||key==="knvb")return ({"round-of-64":32,"round-of-32":16,"round-of-16":8,quarterfinals:4,semifinals:2,final:1})[stage]??0;
   return ({playoff:8,round16:8,quarter:4,semi:2,final:1})[stage]??0;
 }
 function bracketDate(date){return format({day:"numeric",month:"short"}).format(new Date(date+"T00:00:00Z"));}

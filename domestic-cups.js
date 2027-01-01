@@ -1,6 +1,19 @@
 // Domestic knockout cup rules and career-local draws. Source scores are used only
 // through the opening date; subsequent outcomes are simulated, never imported.
+// Phase C1 careers also play these two, each round over one match. The semi-finals
+// of the Taça are on neutral ground. Round dates for later seasons are modeled.
+const pinnedCupConfigs={
+  taca:{label:"Taça de Portugal",short:"TP",first:"round-of-16",stages:["round-of-64","round-of-32","round-of-16","quarterfinals","semifinals","final"],
+    dates:[["2026-10-17"],["2026-11-21"],["2026-12-16"],["2027-02-03"],["2027-05-22"],["2027-05-30"]],
+    // Real 2026/27 draw: each quarter-final pair, then each semi-final pair, in order.
+    drawn:["Sporting CP","Felgueiras 1932","Marítimo","Gil Vicente","Braga","FC Porto","Mafra","Benfica","SC Farense","Académica de Coimbra"]},
+  knvb:{label:"KNVB Cup",short:"KNVB",first:"round-of-16",stages:["round-of-64","round-of-32","round-of-16","quarterfinals","semifinals","final"],
+    dates:[["2026-10-28"],["2026-12-02"],["2027-01-13"],["2027-02-03"],["2027-03-03"],["2027-04-18"]]},
+};
+const careerPlaysPinnedCups=careerManagesPinned;
+if(careerPlaysPinnedCups)Object.assign(domesticCupData,pinnedCupData);
 const cupConfigs={
+  ...(careerPlaysPinnedCups?pinnedCupConfigs:{}),
   "promotion-eng":{label:"Championship promotion playoffs",short:"PO",stages:worldPlayoffStages("promotion-eng"),dates:[],first:"eliminator"},
   "promotion-esp":{label:"Segunda promotion playoffs",short:"PO",stages:worldPlayoffStages("promotion-esp"),dates:[],first:"semifinals"},
   fa:{label:"FA Cup",short:"FA",first:"third-round",stages:["third-round","fourth-round","fifth-round","quarterfinals","semifinals","final"],
@@ -17,10 +30,11 @@ const cupConfigs={
     dates:[["2026-12-18"],["2027-01-09"],["2027-02-03"],["2027-03-03"],["2027-04-21"],["2027-05-15"]]},
 };
 const cupStageNames={eliminator:"Eliminators",preliminary:"Preliminary round","round-of-64":"Round of 64","first-round":"First round","second-round":"Second round","third-round":"Third round","fourth-round":"Fourth round","fifth-round":"Fifth round","round-of-32":"Round of 32","round-of-16":"Round of 16",quarterfinals:"Quarter-finals",semifinals:"Semi-finals",final:"Final"};
-const worldCupLeagueKeys={"premier-league":["fa","carabao"],"la-liga":["copa"],bundesliga:["dfb"],"serie-a":["coppa"],"ligue-1":["cdf"]};
+const worldCupLeagueKeys={"premier-league":["fa","carabao"],"la-liga":["copa"],bundesliga:["dfb"],"serie-a":["coppa"],"ligue-1":["cdf"],...(careerPlaysPinnedCups?Object.fromEntries(Object.entries(worldPinnedCups).map(([id,key])=>[id,[key]])):{})};
 const cupKeys=worldCupLeagueKeys[worldTopFlight(careerLeagueId)]??[];
 const worldCupKeys=[...cupKeys,...Object.keys(cupConfigs).filter(k=>!cupKeys.includes(k)&&!isPromotionPlayoff(k))];
-const cupLeague=key=>worldTopLeagues.find(id=>worldCupLeagueKeys[id].includes(key));
+const cupLeague=key=>Object.keys(worldCupLeagueKeys).find(id=>worldCupLeagueKeys[id].includes(key));
+const cupNeutralVenue=(key,stage)=>stage==="final"&&key!=="promotion-esp"||key==="taca"&&stage==="semifinals";
 const domesticCupClubMap=new Map(),cupClubNamesById=new Map();
 for(const [name,url] of Object.entries(clubCrestUrls)){
   if(worldReserveClub(name))continue; // A reserve shares its parent crest, not its cup identity.
@@ -42,7 +56,7 @@ function cupRosterFor(club){
   if(data&&!data.players?.length){
     // Fallback only for a cup opponent outside available market rosters.
     // These fictional players never enter the transfer pool.
-    const region=({dfb:"DE",coppa:"IT",cdf:"FR",fa:"GB",carabao:"GB",copa:"ES"})[worldCupKeys.find(k=>domesticCupData[k].pool.some(id=>cupName(id)===club))]??"GB";
+    const region=({dfb:"DE",coppa:"IT",cdf:"FR",fa:"GB",carabao:"GB",copa:"ES",taca:"PT",knvb:"NL"})[worldCupKeys.find(k=>domesticCupData[k].pool.some(id=>cupName(id)===club))]??"GB";
     const names=new Set(),positions=["GK","GK",...Array(7).fill("DEF"),...Array(6).fill("MID"),...Array(5).fill("FWD")];
     return positions.map((position,i)=>{const player=youthProspect("cup-only",club,2026,i,region,.25,position,names);names.add(player.name);return {id:"cup-only-"+club+"-"+i,name:player.name+" (sim)",position,primaryPosition:player.primaryPosition,birthDate:String(2026-22-i%11)+"-01-01",impact:impact-.035+i%9*.008,impactVersion:goalModelVersion,fictional:true};});
   }
@@ -88,11 +102,12 @@ function cupLowerPool(key,clubs){
 }
 function addCupRound(state,stage,teams,domestic=state.domestic??[]){
   const dates=cupDates(state.key,stage,state.year);
-  const all=state.key==="coppa"?teams.slice():shuffledCupTeams(teams,state.background?worldRandom(state.key+state.year+stage):Math.random);
+  const drawn=state.cutoff?cupConfigs[state.key].drawn:null,bracketed=drawn&&teams.every(c=>drawn.includes(c));
+  const all=bracketed?teams.slice().sort((a,b)=>drawn.indexOf(a)-drawn.indexOf(b)):state.key==="coppa"?teams.slice():shuffledCupTeams(teams,state.background?worldRandom(state.key+state.year+stage):Math.random);
   if(all.length%2!==0)throw Error("Odd cup draw: "+state.key+" "+stage);
   let pairs=[];
   // In Spain, lower-category clubs host higher-category opponents where possible.
-  if(["copa","dfb","cdf"].includes(state.key)&&dates.length===1&&stage!=="final"){
+  if((["copa","dfb","cdf"].includes(state.key)||["taca","knvb"].includes(state.key)&&stage==="round-of-64")&&dates.length===1&&stage!=="final"){
     const higher=all.filter(c=>domestic.includes(c)),lower=all.filter(c=>!domestic.includes(c));
     while(higher.length&&lower.length)pairs.push([lower.pop(),higher.pop()]);
     const rest=[...higher,...lower];for(let i=0;i<rest.length;i+=2){const pair=rest.slice(i,i+2);if((domesticCupClubMap.get(pair[1])?.tier??1)>(domesticCupClubMap.get(pair[0])?.tier??1))pair.reverse();pairs.push(pair);}
@@ -121,7 +136,7 @@ function nextDomesticCups(year,clubs,europe,ranked,nextWorld=null){
     const last=allCupState(seasonOpening,key);
     const seedsFor=n=>[...new Set([last?.winner,last?.runnerUp,...ranks.map(r=>r.club),...domestic])].filter(c=>domestic.includes(c)).slice(0,n);
     let teams,byes=[],first=cupConfigs[key].stages[0];
-    if(key==="fa"||key==="dfb"||key==="cdf"){
+    if(key==="fa"||key==="dfb"||key==="cdf"||key==="taca"||key==="knvb"){
       teams=[...domestic,...lower.slice(0,64-domestic.length)];
     }else if(key==="carabao"){
       const qualified=new Set(Object.values(europe).flatMap(s=>s.clubs));

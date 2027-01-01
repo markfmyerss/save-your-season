@@ -12,7 +12,7 @@ function statsNameKey(name) {
   return statsNameAliases[key] ?? key;
 }
 
-function loadRealPlayerStats(leagueId=careerLeagueCatalog.leagueFor(managedClub)?.id??careerLeagueId) {
+function loadRealPlayerStats(leagueId=careerStartLeague(managedClub)?.id??careerLeagueId) {
   if(!["premier-league","la-liga"].includes(leagueId))return Promise.resolve({});
   if(squadStatsRequests.has(leagueId))return squadStatsRequests.get(leagueId);
   const spain=leagueId==="la-liga";

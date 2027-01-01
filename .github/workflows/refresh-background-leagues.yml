@@ -29,11 +29,15 @@ jobs:
         id: mls
         continue-on-error: true
         run: node refresh-mls.mjs
+      - name: Refresh the Taça de Portugal and KNVB Cup
+        id: cups
+        continue-on-error: true
+        run: node refresh-pinned-cups.mjs
       - name: Publish and rebuild when league data changes
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add background-league-data.js mls-data.js
+          git add background-league-data.js mls-data.js pinned-cup-data.js
           if git diff --cached --quiet; then exit 0; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
@@ -45,10 +49,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if ! node verify-live-data.mjs background-league-data.js mls-data.js; then
+          if ! node verify-live-data.mjs background-league-data.js mls-data.js pinned-cup-data.js; then
             gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
-            node verify-live-data.mjs background-league-data.js mls-data.js
+            node verify-live-data.mjs background-league-data.js mls-data.js pinned-cup-data.js
           fi
-      - name: Report an MLS refresh fault
-        if: steps.mls.outcome == 'failure'
+      - name: Report an MLS or cup refresh fault
+        if: steps.mls.outcome == 'failure' || steps.cups.outcome == 'failure'
         run: exit 1

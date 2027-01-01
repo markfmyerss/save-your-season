@@ -31,7 +31,7 @@ function generationRetired(player,club){
 function generationChangedClub(club){return Boolean(generationState.changedClubs[marketCanonicalClub(club)]);}
 function generationRegion(club){
   const league=club===managedClub?careerLeagueName:otherSquadLeague(club);
-  return ({"La Liga":"ES","Segunda División":"ES","Ligue 1":"FR","Bundesliga":"DE","Serie A":"IT","Primeira Liga":"PT","Eredivisie":"NL"})[league]??"GB";
+  return ({"La Liga":"ES","Segunda División":"ES","Ligue 1":"FR","Bundesliga":"DE","Serie A":"IT","Primeira Liga":"PT","Eredivisie":"NL",...(careerManagesPinned?{"Liga Portugal":"PT"}:{})})[league]??"GB";
 }
 function generationAcademyQuality(club,roster){
   const best=roster.map(p=>playerImpact(p,club)).sort((a,b)=>b-a).slice(0,11);

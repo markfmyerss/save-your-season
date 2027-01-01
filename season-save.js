@@ -4,7 +4,7 @@ const careerParams = new URLSearchParams(location.search);
 const requestedClub = careerParams.get("club");
 const requestedCareerId = careerParams.get("save");
 const careerId = validCareerId(requestedCareerId) ? requestedCareerId : legacyCareerId;
-const canStartCareer = validCareerId(requestedCareerId) && careerId !== legacyCareerId && careerClubs.includes(requestedClub);
+const canStartCareer = validCareerId(requestedCareerId) && careerId !== legacyCareerId && canStartCareerAt(requestedClub);
 const seasonSaveKey = careerStorageKey(careerId);
 let lastStoredSeason = careerInitialRecord?.raw??null;
 let lastStoredRevision = careerInitialRecord?.revision??null;

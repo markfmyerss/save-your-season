@@ -14,10 +14,13 @@ for(const field of ['themes','branding','crests']){
  for(const [club,value] of Object.entries(before[field]))if(!clubs.includes(club))assert.deepEqual(after[field][club],value,field+' changed: '+club);
 }
 // Real January moves confirmed since that baseline may differ; every other player must not.
-const moved=new Set(read(current,'liveSquadData.events.map(e=>"p2-"+e.key)')),stay=rows=>rows.filter(([id])=>!moved.has(id)).sort(([a],[b])=>a<b?-1:1);
+// So may the three players approved for Phase C1.
+const moved=new Set([...read(current,'liveSquadData.events.map(e=>"p2-"+e.key)'),...read(current,'Object.values(pinnedSquadAdditions.clubs).flat().map(p=>"p2ext-"+p.key)')]),stay=rows=>rows.filter(([id])=>!moved.has(id)).sort(([a],[b])=>a<b?-1:1);
 assert(before.players.length-stay(before.players).length<=moved.size);
 assert.deepEqual(stay(after.players),stay(before.players));
-assert.deepEqual(after.cups,before.cups);
+// Phase C1 adds the lower-division opponents of two cups, and nothing else.
+const added=new Set(read(current,'Object.values(pinnedCupData).flatMap(d=>Object.values(d.clubs).map(c=>worldCanonicalClub(cupName(c.id))))'));
+assert.deepEqual(after.cups.filter(c=>before.cups.includes(c)),before.cups);assert(after.cups.every(c=>before.cups.includes(c)||added.has(c)));
 for(const file of ['liga-portugal-a2a','eredivisie-a2b','mls-a2c']){
  const data=require('../../data/league-expansion/'+file+'.json').clubs;
  for(const [club,source] of Object.entries(data)){

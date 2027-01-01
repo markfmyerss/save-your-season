@@ -1,9 +1,16 @@
 const careerLeagueDefinition = worldLeagueDefinition(restoredSeason?.world?.primaryLeagueId)
-  ?? careerLeagueCatalog.leagueFor(managedClub) ?? worldLeagueDefinition("premier-league");
+  ?? careerStartLeague(managedClub) ?? worldLeagueDefinition("premier-league");
 const careerLeagueId = careerLeagueDefinition.id;
 const isLaLigaCareer = careerLeagueId === "la-liga"; // Compatibility flag for existing country rules.
 const careerLeagueName = careerLeagueDefinition.name;
 const isContinentalCareer=worldContinentalLeague(careerLeagueId);
+// Phase C1. A new career can manage the pinned leagues only when its catalogue
+// holds their reviewed squads and MLS is available; a save says so itself.
+const careerManagesPinned=restoredSeason?restoredSeason.world?.version===8
+  :pinnedCareersOpen&&p2OpeningEnabled&&typeof mlsOpeningData!=="undefined"
+    &&["mls",...Object.keys(worldScopedDefinitions)].every(id=>p2OpeningProfile.additionalMarketClubs[id]);
+const isPinnedCareer=worldLeagueIsPinned(careerLeagueId);
+if(isPinnedCareer&&!careerManagesPinned)throw Error("This club needs the current opening squads");
 const isSecondTierCareer=worldSecondTier(careerLeagueId);
 const isSpanishCareer=worldTopFlight(careerLeagueId)==="la-liga";
 const isPremierCareer=careerLeagueId==="premier-league";
@@ -26,7 +33,21 @@ function secondTierBudgetInputs(id){
     return [club,{summerEurMillions:Math.max(1,.08*value),summerBalanceEurMillions:0,january:[Math.max(.5,.025*value)*poundsPerEuro],squadValueGbpMillions:value*poundsPerEuro,priorPosition:Math.ceil(clubs.length/2)}];
   }));
 }
+// The released squads and approved recruitment budgets, with no second copy.
+function pinnedLeagueRosters(id){
+  return Object.fromEntries(worldScopedClubs[id].map(club=>[club,p2ExternalRoster(club)]));
+}
+function pinnedBudgetInputs(id){
+  return Object.fromEntries(worldScopedClubs[id].map((club,i)=>{
+    const finance=activeMarketExpansion.clubs.get(club);
+    return [club,{approved:finance.approvedBudgetGbpMillions,openingValueGbpMillions:finance.nonLoanRatedValueGbpMillions,priorPosition:Math.ceil(worldScopedClubs[id].length/2),summerBalanceEurMillions:0}];
+  }));
+}
 const runtimeLeagueProviders = Object.freeze({
+  ...(isPinnedCareer?Object.fromEntries([careerLeagueId].map(id=>[id,Object.freeze({
+    openingData:()=>backgroundLeagueData[id],rosters:()=>pinnedLeagueRosters(id),budgetHistory:()=>pinnedBudgetInputs(id),
+    cpuSelection:()=>null,publishedCpuRosters:()=>null,
+  })])):{}),
   ...Object.fromEntries(Object.keys(secondTierLeagueData).map(id=>[id,Object.freeze({
     openingData:()=>secondTierLeagueData[id],rosters:()=>Object.fromEntries(secondTierLeagueData[id].table.map(([club])=>[club,secondTierRosters[club].map(p=>({...p}))])),
     budgetHistory:()=>secondTierBudgetInputs(id),cpuSelection:()=>null,publishedCpuRosters:()=>null,
@@ -58,7 +79,7 @@ const runtimeLeagueProviders = Object.freeze({
 const careerLeagueProvider=runtimeLeagueProviders[careerLeagueId];
 if(!careerLeagueProvider)throw Error("Missing managed league opening provider");
 const careerLeagueData=careerLeagueProvider.openingData();
-const careerRosters=p2PrimaryLeagueRosters(careerLeagueProvider.rosters());
+const careerRosters=isPinnedCareer?careerLeagueProvider.rosters():p2PrimaryLeagueRosters(careerLeagueProvider.rosters());
 const careerBudgetHistory=careerLeagueProvider.budgetHistory();
 
 // FC 27 opening budgets for the selected Segunda clubs, in EUR millions.

@@ -102,7 +102,7 @@ clubs.push(...plain(runtime.run("['championship','segunda-division'].map(id=>car
 (async()=>{
  for(const club of clubs){
   const current=club===clubs[0]?runtime:makeContext(club,true,null,candidateDir,now),q=current.run;
-  assert.equal(q("careerClubs.length"),142);
+  assert.equal(q("careerLeagueCatalog.playableClubs().length"),142);
   assert.equal(q("worldActiveLeagues.length"),7);
   assert.equal(q("careerWorld.current.length"),6);
   assert.equal(q("careerMarketLeagueCatalog.clubs().length"),0);

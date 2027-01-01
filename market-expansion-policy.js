@@ -25,6 +25,9 @@ const pathways=Object.freeze({
     // The standouts mostly move in summer, and not all in their first one.
     starPotential:83,starInterest:{summer:.40,january:.10},
     perWindow:{summer:30,january:8},     // plausibility ceiling across all three leagues
+    // Every computer-club route together, ordinary rounds included. These are the
+    // approved test limits; sourced positions made ordinary moves far more common.
+    allRoutes:{summer:45,january:12},
     perRun:{summer:6,january:3},         // spreads business over the window
     perBuyer:2,perSeller:{summer:4,january:2},scouted:60
   }),
@@ -228,7 +231,7 @@ function rowPolicy(profile,player){
  const tm=player.transfermarktId??(String(player.id??'').startsWith('tm-')?String(player.id).slice(3):null);
  return (tm==null?null:String(tm))===(row.tm==null?null:String(row.tm))?row:null;
 }
-function route(profile,{player,seller,buyer,kind='sale',date,careerOwned=false,buyerLeagueId=null,effectiveRow=null}={}){
+function route(profile,{player,seller,buyer,kind='sale',date,careerOwned=false,buyerLeagueId=null,effectiveRow=null,loans=false}={}){
  const from=clubPolicy(profile,seller),to=clubPolicy(profile,buyer);
  if(!from&&!to)return {allowed:true,reason:null};
  const hold=reason=>({allowed:false,reason});
@@ -256,7 +259,9 @@ function route(profile,{player,seller,buyer,kind='sale',date,careerOwned=false,b
   }
  }
  // No generic expiry or loan agreement is invented for a new cohort.
- if(kind==='loan'&&(from||to))return hold('Expansion loan terms and return clock require explicit term verification.');
+ // Phase C1 careers use the game's ordinary loans here, never for MLS clubs.
+ const ordinaryLoan=loans===true&&from?.leagueId!=='mls'&&to?.leagueId!=='mls';
+ if(kind==='loan'&&(from||to)&&!ordinaryLoan)return hold('Expansion loan terms and return clock require explicit term verification.');
  return {allowed:true,reason:null};
 }
 function budget(profile,club,window){
