@@ -307,7 +307,16 @@ const compatibleRoles = {
 };
 const domesticPrimaryPositions = new Map(Object.entries(primaryPositions.premier).flatMap(([club, players]) =>
   Object.entries(players).map(([name, role]) => [valuationClub(club) + ":" + valuationKey(name), role])));
-const readPrimaryPosition = (player, club) => player.primaryPosition
+// Portuguese, Dutch and MLS rows were released with only a line (DEF, MID, FWD).
+// Read the sourced role instead. Without one the role is unknown, so roleFit
+// treats the player as cover in his own line, not as out of position everywhere.
+function statedPrimaryPosition(player) {
+  const stated = player.primaryPosition;
+  if (stated !== "DEF" && stated !== "MID" && stated !== "FWD") return stated;
+  const id = player.transfermarktId ?? (String(player.id ?? "").startsWith("tm-") ? String(player.id).slice(3) : null);
+  return id != null && typeof expansionPrimaryPositions !== "undefined" ? expansionPrimaryPositions[id] : undefined;
+}
+const readPrimaryPosition = (player, club) => statedPrimaryPosition(player)
   ?? primaryPositions.abroad[player.transfermarktId]
   ?? domesticPrimaryPositions.get(valuationClub(club) + ":" + valuationKey(player.name));
 
