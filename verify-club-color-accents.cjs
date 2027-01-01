@@ -49,8 +49,10 @@ ctx.tlClearScoreboardGoal(board);assert(!scoreboard.classList.contains("broadcas
 const css=read("touchline.css"),html=read("career.html");
 for(const pattern of [/standings tr\[data-managed\]\{background:color-mix\(in srgb,var\(--managed-club-primary/,/background-standings tr\[data-managed="true"\]\{background:color-mix\(in srgb,var\(--managed-club-primary/,/knockout-tie\[data-managed\]\{outline:1px solid var\(--managed-club-accent/,/squad-intro\{background:linear-gradient\(105deg,color-mix\(in srgb,var\(--managed-club-primary/,/pitch-player\[aria-pressed="true"\][^\n]*border-color:var\(--managed-club-accent/,/md-stat i\{[^\n]*var\(--stat-home/,/data-stat-clash="true"/,/broadcast-goal-number\{color:var\(--goal-accent/,/broadcast-event-icon\{background:var\(--goal-primary/])assert.match(css,pattern);
 for(const file of ["club-branding.js","touchline-ui.js","matchday-ui.js"])assert(html.includes(file+"?v=club-accents1"));
-assert(html.includes("touchline.css?v=table-clean1"));
-assert.match(css,/\.legend-managed\{--legend-col:var\(--managed-club-accent,var\(--accent\)\)\}/);
+assert(html.includes("touchline.css?v=table-legend1"));
+assert(!html.includes('class="legend-managed"'));
+assert(!css.includes(".legend-managed"));
+for(const key of ["champions","europa","conference","relegation"])assert(html.includes('class="legend-'+key+'"'));
 assert.doesNotMatch(css,/tr\[(?:data-managed|data-managed="true")\] td:nth-child\(2\)\{[^}]*box-shadow/);
 assert.doesNotMatch(css,/#champions-table tr\.united td:nth-child\(2\)\{[^}]*box-shadow/);
 assert.match(css,/#standings td:last-child\{font-weight:800;color:var\(--text\);background:transparent\}/);
