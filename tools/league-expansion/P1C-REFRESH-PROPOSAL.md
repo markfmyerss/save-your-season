@@ -1,8 +1,8 @@
 # P1C — Live data refresh: findings and proposal
 
-## Built on the branch, 1 January 2027 (owner approved both decisions)
+## Built and published, 1 January 2027 (owner approved both decisions)
 
-Not published. Main still uses the separate refreshes.
+Published to main the same day as `80256a9`, with owner approval. The first run on main (53194582315, by hand) passed in 19 seconds with nothing new to publish.
 
 - **Shared refresh:** `refresh-results.mjs` runs nine steps: Premier League, its player stats, La Liga, its match details, Bundesliga/Serie A/Ligue 1, Championship/Segunda, Portugal/Netherlands, MLS, and the two cups.
 - **Used by ten scheduled jobs:** the five league jobs, and, after their own work, Champions League, Europa/Conference, domestic cups, U21 eligibility and the January sync. The weekly player-data job is unchanged.

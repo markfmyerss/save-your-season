@@ -31,7 +31,7 @@ Read-only Codex audit, 1 January 2027. Main `d34cd6c1dcb83bedb2d128b03359b266042
 - [ ] Test all relevant directions, closed/first/last/next day, January and summer, managed and CPU flows, pending bids across closing dates, loans/recalls, old saves and manual/realistic transfers. Confirm actual commit/settlement is blocked or validly deferred, not just UI labels.
 
 ### P1C — Refresh reliability [HIGH operational]
-**Status, 1 January 2027:** built on the branch with owner approval; not published. See [P1C-REFRESH-PROPOSAL.md](tools/league-expansion/P1C-REFRESH-PROPOSAL.md).
+**Status, 1 January 2027:** published with owner approval (`80256a9`); first scheduled runs still to be read. See [P1C-REFRESH-PROPOSAL.md](tools/league-expansion/P1C-REFRESH-PROPOSAL.md).
 
 - [ ] Read scheduled background fixture/cup and weekly simulation refresh retry runs; note GitHub schedule delays. Check a true `schedule` run (not just manual), freshness, preserved finals, failed-source recovery and healthy Pages output. Do not dispatch a potentially publishing job without approval.
 - [ ] Verify weekly retry stops when unnecessary (first expected 2 January at 12:37 UTC) and retains previous data on source failure. Investigate real failures before changing cron or source policies. Confirm no simultaneous overwrite or stale result regression.

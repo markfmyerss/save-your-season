@@ -1,15 +1,16 @@
 # Save Your Season — league expansion handoff
 
-## START HERE — P1C built on the branch; not published (Claude, 2027-01-01)
+## START HERE — P1C published; P1 is done apart from follow-up checks (Claude, 2027-01-01)
 
-Main is `ade0b2e` and does not have this work. No known broken checks. Nothing half-built.
+Main is `80256a9`, published with explicit owner approval and merged here. No known broken checks. Nothing half-built.
 
 - **Built with owner approval:** every scheduled refresh except the weekly player-data job also updates all league results, with retries and one commit. Report, limits, file list: [P1C-REFRESH-PROPOSAL.md](tools/league-expansion/P1C-REFRESH-PROPOSAL.md).
 - **Championship results of 1 January** were added by an approved manual run.
 - **Checks:** new `verify-refresh-results.mjs`; quick suite 76 of 76. Fixed on the way: the live-site check cancelled its own builds. No game file changed, so no long or browser run.
-- **Still to check:** the first weekly player-data retry (due 12:37 UTC, 2 January).
+- **First run on main:** 53194582315, started by hand with owner approval, passed in 19 seconds: nine leagues read, no past fixture without a result, nothing new to publish, live files confirmed.
+- **Still to check (read only):** the first run that publishes new results through the shared step; the first scheduled runs; the first weekly player-data retry (due 12:37 UTC, 2 January).
 
-**Exact next step:** ask the owner to approve publishing P1C. After release, read the first scheduled run: the results table, one commit, and the live check. Then P2A.
+**Exact next step:** P2A, competitive balance. Measure first, across all nine playable leagues, then propose. Change no coefficient without owner approval.
 
 ## Previous START HERE — P1B published; next is P1C (Claude, 2027-01-01)
 
