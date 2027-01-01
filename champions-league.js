@@ -177,7 +177,7 @@ function renderChampions(previous=false,competition="champions") {
   document.querySelector("#champions-content").hidden=!state;
   if(!state){status.textContent="This competition is available in new careers or from the next season rollover.";return;}
   status.textContent=(state.winner?"Champions: "+state.winner:state.clubs.includes(managedClub)?managedClub+" qualified":managedClub+" did not qualify")
-    +" · "+Object.keys(state.matches).length+" results · "+(state.year===2026?"Real starting results; remaining matches simulated.":"Simulated European season.")+(state.qualification?.find(r=>r.club===managedClub)?" · "+state.qualification.find(r=>r.club===managedClub).reason:"")+(state.qualificationCoverage&&Object.values(state.qualificationCoverage).some(c=>!c.standings||!c.cup||c.leagueCup===false)?" · Some previous-season cup/league records unavailable":"");
+    +" · "+Object.keys(state.matches).length+" results · "+(state.year===2026?"Real starting results; remaining matches simulated.":"Simulated European season.")+(state.qualification?.find(r=>r.club===managedClub)?" · "+state.qualification.find(r=>r.club===managedClub).reason:"")+(state.qualificationCoverage&&Object.values(state.qualificationCoverage).some(c=>!c.standings||c.cup===false||c.leagueCup===false)?" · Some previous-season cup/league records unavailable":"");
   renderEuropeanPerformance(previous||seasonYear);
   document.querySelector("#champions-table").replaceChildren(...championsTable(state).map((club,i)=>{
     const tr=document.createElement("tr");if(club.club===managedClub)tr.className="united";

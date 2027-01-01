@@ -1,6 +1,17 @@
 # Save Your Season — league expansion handoff
 
-## START HERE — Phase B3 proposal awaiting the owner (Claude, 2027-01-01)
+## START HERE — Phase B3 complete on the branch, not published (Claude, 2027-01-01)
+
+Production is unchanged at main `393011b`. No known broken checks.
+
+- **B3:** [PHASE-B3-EUROPE.md](tools/league-expansion/PHASE-B3-EUROPE.md). In new careers, Portuguese and Dutch league positions decide European places, and performance spots rank seven countries. Owner approved. Existing careers keep the five-country rules and still match live main exactly after a full season and summer.
+- **Files:** `european-qualification.js`, `european-performance.js`, `champions-league.js` (no false "records unavailable" note for leagues without simulated cups), `world-browser.js`, `career.html`, both `verify-background-leagues` tests, `PHASE-B3-EUROPE.md`, `PHASE-B3-PROPOSAL.md`, `PHASE_B_C_TODO.md`, `HANDOFF.md`.
+- **For B5:** both countries' European results and later champions' points run below real levels. Do not add a bonus to hide it.
+- **Before any release:** a scheduled refresh for `background-league-data.js` (owner approval), UEFA's 2027/28 regulations rechecked, and the rollback limit for version 8 careers.
+
+**Exact next step:** B4, MLS. Research the 2027 Sprint Season, the move to a 2027/28 split-year season, conferences, uneven schedules and playoffs from official sources, then give the owner a timeline proposal before writing any adapter. The alternative is to prepare a separate Portugal and Netherlands release (B5) first; the checklist allows it. Also read the first *scheduled* January sync run.
+
+## Previous START HERE — Phase B3 proposal awaiting the owner (Claude, 2027-01-01)
 
 Production is unchanged at main `393011b`. B2 is complete on the branch (next section). No runtime file changed in this checkpoint and no known broken checks.
 

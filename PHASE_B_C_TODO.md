@@ -40,13 +40,13 @@
 
 ### B3 — UEFA integration for Portugal and the Netherlands
 
-**2027-01-01: research done, proposal awaiting the owner.** [PHASE-B3-PROPOSAL.md](tools/league-expansion/PHASE-B3-PROPOSAL.md). No qualification code changed.
+**2027-01-01: complete on the branch, not published.** [PHASE-B3-EUROPE.md](tools/league-expansion/PHASE-B3-EUROPE.md). Owner approved the [proposal](tools/league-expansion/PHASE-B3-PROPOSAL.md). Recheck UEFA's 2027/28 regulations before release.
 
 - [x] Research the season-specific access list, cup-winner paths, qualification/league-phase distinction and current EPS methodology from official UEFA sources. Document model scope and any simplified paths; never treat a qualifying-round place as guaranteed group/league-phase entry without an agreed representation.
-- [ ] **DECISION:** present the Portugal/Netherlands access allocation and cup/pass-down strategy, including how existing untracked association carryover/vacancies are displaced and EPS expands from the five-association approximation. Owner approves before altering `european-qualification.js`, `european-performance.js` or competition field composition.
-- [ ] Integrate verified opening UEFA fields unchanged; future standings and applicable cup winners determine places, titleholder promotions/pass-downs, association constraints, exactly 36 unique entries per tournament, no overlapping entries. Record qualification reasons and coverage; keep EPS deterministic and based on modeled results rather than fixed country privileges.
-- [ ] Give newly tracked clubs a coherent association and eligible European fixture/roster route. Preserve original cup and UEFA encounters, including existing external opponents; prevent double membership. MLS never enters UEFA.
-- [ ] Tests: seven-association (or approved coverage) allocation, titleholder and cup collisions, EPS ties/coverage, untracked templates, same-association constraints, full season/rollover, unchanged old-world allocation.
+- [x] **DECISION:** present the Portugal/Netherlands access allocation and cup/pass-down strategy, including how existing untracked association carryover/vacancies are displaced and EPS expands from the five-association approximation. Owner approves before altering `european-qualification.js`, `european-performance.js` or competition field composition.
+- [x] Integrate verified opening UEFA fields unchanged; future standings and applicable cup winners determine places, titleholder promotions/pass-downs, association constraints, exactly 36 unique entries per tournament, no overlapping entries. Record qualification reasons and coverage; keep EPS deterministic and based on modeled results rather than fixed country privileges.
+- [x] Give newly tracked clubs a coherent association and eligible European fixture/roster route. Preserve original cup and UEFA encounters, including existing external opponents; prevent double membership. MLS never enters UEFA.
+- [x] Tests: seven-association (or approved coverage) allocation, titleholder and cup collisions, EPS ties/coverage, untracked templates, same-association constraints, full season/rollover, unchanged old-world allocation.
 
 ### B4 — MLS calendar and competition adapter (separate checkpoint)
 

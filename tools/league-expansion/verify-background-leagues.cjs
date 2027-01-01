@@ -47,6 +47,34 @@ function tables(run){return plain(JSON.parse(run('JSON.stringify(careerWorld.cur
   }
   console.log('PASS league rules and calendars');
 
+  // Phase B3: every pair of performance spots, with and without titleholder clashes.
+  run(`globalThis.b3=(()=>{
+    const ids=Object.keys(careerEuropeanAccess()),association=currentEuropeanAssociations();
+    const rankings=Object.fromEntries(ids.map(id=>[id,worldOpeningData(id).table.map(r=>worldCanonicalClub(r[0]))]));
+    const template=Object.fromEntries(europeanKeys.map(k=>[k,Object.keys(europeanCompetitions[k].data.clubs).map(worldCanonicalClub)]));
+    let cases=0;
+    for(const [i,a] of ids.entries())for(const b of ids.slice(i+1))for(const holders of [{},{champions:rankings[a][4],europa:rankings[a][5],conference:rankings[b][9]},{champions:rankings[a][0],europa:rankings[b][8],conference:rankings[a][9]},{champions:"Club Brugge",europa:"Celtic",conference:"Torreense"}]){
+      const q=allocateEuropeanPlaces({rankings,cupWinners:{},titleholders:holders,template,association,performanceSpots:[a,b],access:careerEuropeanAccess()});
+      const all=europeanKeys.flatMap(k=>q.fields[k].map(r=>r.club)),fail=m=>{throw Error(m+" "+a+" "+b+" "+JSON.stringify(holders));};
+      if(all.length!==108||new Set(all).size!==108)fail("Field size");
+      const inUcl=new Set(q.fields.champions.map(r=>r.club));
+      for(const id of ids)for(const c of rankings[id].slice(0,careerEuropeanAccess()[id][0]))if(!inUcl.has(c))fail("Missing direct place: "+c);
+      for(const id of [a,b]){const spot=q.fields.champions.find(r=>r.league===id&&r.reason.startsWith("European Performance Spot"));if(!spot)fail("No spot "+id);if(rankings[id].slice(0,rankings[id].indexOf(spot.club)).some(c=>!inUcl.has(c)))fail("Spot skipped a club");}
+      if(holders.conference!=="Torreense"&&all.includes("Torreense"))fail("Permanent cup entrant");
+      for(const key of europeanKeys){const m=assignEuropeanTemplateSlots(newChampionsSeason("1900-01-01",key),q.fields[key],association);
+        for(const f of newChampionsSeason("1900-01-01",key).fixtures){const x=association[m.get(f[1])];if(x&&x===association[m.get(f[2])])fail("Same-country fixture");}}
+      cases++;
+    }
+    const plainQ=allocateEuropeanPlaces({rankings,cupWinners:{},titleholders:{},template,association,performanceSpots:[],access:careerEuropeanAccess()});
+    return {cases,coverage:plainQ.coverage,reason:plainQ.fields.europa.find(r=>r.club===rankings["liga-portugal"][2]).reason};
+  })()`);
+  const b3=plain(run('b3'));assert.equal(b3.cases,84);assert(!('cup' in b3.coverage.eredivisie)&&b3.coverage.bundesliga.cup===false);assert.match(b3.reason,/approximated place/);
+  const race=plain(run('currentEuropeanPerformance()'));assert.equal(race.ranking.length,7);assert.equal(race.ranking.find(r=>r.id==='liga-portugal').clubs,5);assert.equal(race.ranking.find(r=>r.id==='eredivisie').clubs,6);
+  assert.equal(run('currentEuropeanAssociations().Torreense'),'liga-portugal');assert(!run('worldUefaTopLeagues.includes("mls")||Object.keys(careerEuropeanAccess()).includes("mls")'));
+  // An equal coefficient is settled by the real previous season: Portugal ahead of France, the Netherlands last.
+  assert.deepEqual(plain(run(`(()=>{const o=Object.fromEntries(europeanKeys.map(k=>[k,newChampionsSeason("1900-01-01",k)]));return calculateEuropeanPerformance(o,currentEuropeanAssociations(),2026,[],careerEpsAssociations()).ranking.map(r=>r.id);})()`)),['premier-league','la-liga','bundesliga','liga-portugal','serie-a','ligue-1','eredivisie']);
+  console.log('PASS European places: 84 spot and titleholder cases, seven-country ranking, real tie-break figures');
+
   // One new career per league: pinned list, selection, rosters, save round trip.
   let sample;
   for(const club of ['Arsenal','FC Barcelona','FC Bayern Munich','Juventus FC','Paris Saint-Germain','Wrexham','Real Valladolid']){
@@ -130,6 +158,16 @@ function tables(run){return plain(JSON.parse(run('JSON.stringify(careerWorld.cur
       assert.equal(past.length,y+1);assert.deepEqual([...next.ledger.clubs].sort(),[...past[0].ledger.clubs].sort());assert(next.ledger.scores.every(s=>s===null));
     }
     for(const key of ['champions','europa','conference'])assert.equal(new Set(save.opening[key].clubs).size,36);
+    const field=key=>save.opening[key].clubs,every=['champions','europa','conference'].flatMap(field);assert.equal(new Set(every).size,108);
+    for(const [id,,ranked] of tables(t.run).filter(x=>pinned.includes(x[0]))){
+      const order=ranked.map(r=>r.club),count=key=>order.filter(c=>field(key).includes(c)).length;
+      order.slice(0,id==='eredivisie'?1:2).forEach(c=>assert(field('champions').includes(c),c));
+      assert(order.slice(0,id==='eredivisie'?4:5).every(c=>every.includes(c)),'A place by league position was lost: '+id);
+      console.log('  Europe',id,count('champions')+'/'+count('europa')+'/'+count('conference'));
+    }
+    assert(!every.includes('Torreense')||Object.values(t.run('JSON.stringify(europeanKeys.map(k=>seasonOpening[k].winner))')).join('').includes('Torreense'));
+    assert.equal(save.opening.champions.performanceSpots.ranking.length,7);assert.equal(save.opening.champions.performanceSpots.status,'final');
+    console.log('  Spots',save.opening.champions.performanceSpots.ranking.map(r=>r.id+' '+r.coefficient/1000).join(', '));
     console.log('PASS season',year,'and summer:',raw.length,'characters,',ended+'s; last Dutch round',save.world.current.find(r=>r.ledger.leagueId==='eredivisie').ledger.days.length,'fixtures scheduled');
     if(y+1<seasons)t=unattended(career('Arsenal',save));
   }

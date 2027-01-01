@@ -1,6 +1,6 @@
 # Phase B3 proposal: European places for Portugal and the Netherlands (Claude, 1 January 2027)
 
-**Not implemented. Needs the owner's approval.** Applies only to new careers (save version 8). Existing careers keep today's five-country rules.
+**Approved by the owner on 1 January 2027 and implemented: see [PHASE-B3-EUROPE.md](PHASE-B3-EUROPE.md).** Applies only to new careers (save version 8). Existing careers keep today's five-country rules.
 
 ## Today
 

@@ -52,7 +52,9 @@ with sync_playwright() as pw:
  p.evaluate("location.hash='#table/background'");p.wait_for_selector('#world-league-links a')
  names=p.locator('#world-league-links a').all_text_contents()
  assert len(names)==7 and 'Eredivisie' not in names,names
- print('PASS existing career from main: byte-identical, seven leagues in World',flush=True)
+ p.evaluate("location.hash='#champions'");p.wait_for_selector('#eps-table tr',state='attached')
+ assert p.locator('#eps-table tr').count()==5 and 'five playable' in p.locator('#eps-scope').text_content()
+ print('PASS existing career from main: byte-identical, seven leagues in World, five-country ranking',flush=True)
 
  # 2. The chooser offers no Portuguese or Dutch club; a new career simulates both.
  p.goto(base+'site/index.html');p.wait_for_selector('.club-choice')
@@ -71,6 +73,14 @@ with sync_playwright() as pw:
    assert dims[0]<=1 and dims[1]<=1,(league,width,dims)
    if shots: p.screenshot(path=str(shots/f'{league}-{width}.png'))
   assert p.locator('#world-fixture-list li').count()==24
+ p.evaluate("location.hash='#table/background/eredivisie/2026'");p.wait_for_timeout(300)
+ note=p.locator('#world-zones').inner_text();assert '1st Champions League, 2nd–3rd Europa League, 4th Conference League' in note,note
+ p.evaluate("location.hash='#champions'");p.wait_for_timeout(500)
+ eps=p.locator('#eps-table').text_content();assert p.locator('#eps-table tr').count()==7 and 'Portugal' in eps and 'Netherlands' in eps,eps
+ assert 'records unavailable' not in p.locator('#champions-content').evaluate("e=>document.body.innerText")
+ if shots: p.screenshot(path=str(shots/'eps-320.png'),full_page=True)
+ assert p.evaluate("document.documentElement.scrollWidth-document.documentElement.clientWidth")<=1
+ print('PASS seven-country ranking and place notes in the browser',flush=True)
  print('PASS new career: 18-club tables and fixtures at 1280, 390 and 320 pixels without sideways scrolling',flush=True)
 
  # 3. Play on. Both leagues advance, save and reload to the same bytes.

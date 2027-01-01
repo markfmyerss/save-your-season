@@ -46,6 +46,12 @@ function worldBrowseZone(id,table,i,movement){
  }
  return worldPromotionPairs[id]&&i>=table.length-3?"down":"";
 }
+// Places for the leagues without simulated cups or qualifying rounds.
+function worldEuropeanNote(id){
+ const access=Object.hasOwn(pinnedEuropeanAccess,id)?pinnedEuropeanAccess[id]:null;if(!access)return "";
+ const ordinal=n=>n+(n===1?"st":n===2?"nd":n===3?"rd":"th");let at=0;
+ return " European places for the following season: "+access.map((n,i)=>{const from=at+1;at+=n;return (n>1?ordinal(from)+"–"+ordinal(at):ordinal(from))+" "+["Champions League","Europa League","Conference League"][i];}).join(", ")+". Cup and qualifying places are approximated from the table, and open places can add clubs.";
+}
 function navigateWorld(){
  const id=document.querySelector("#background-league-choice").value,year=Number(document.querySelector("#background-league-season").value);
  location.hash=worldPath(id,year);
@@ -76,7 +82,7 @@ function renderBackgroundLeague(requestedId=null,requestedYear=null){
  if(record.detailed){const suffix=year===seasonYear?"":"/"+year;detail.push(worldBrowseLink("Detailed league table","#table"+suffix),worldBrowseLink("Stat leaders","#table/leaders"+suffix));}
  const cup=worldPlayoffKeys[id];if(cup)detail.push(worldBrowseLink("Promotion playoffs","#cups/"+cup+(year===seasonYear?"":"/"+year)));
  links.replaceChildren(...detail);links.hidden=!detail.length;
- const zones=document.querySelector("#world-zones");zones.textContent=movement?"Season movement is shown where it was recorded.":worldSecondTier(id)?"Green: automatic promotion places · Gold: playoff places (eligible clubs only). Lower boundary not tracked.":worldPromotionPairs[id]?"Red: relegation places to the playable second tier.":"Relegation below this league is not tracked.";
+ const zones=document.querySelector("#world-zones");zones.textContent=movement?"Season movement is shown where it was recorded.":worldSecondTier(id)?"Green: automatic promotion places · Gold: playoff places (eligible clubs only). Lower boundary not tracked.":worldPromotionPairs[id]?"Red: relegation places to the playable second tier.":"Relegation below this league is not tracked."+worldEuropeanNote(id);
  document.querySelector("#background-standings").replaceChildren(...table.map((r,i)=>{
    const tr=document.createElement("tr");if(r.club===managedClub)tr.dataset.managed="true";
    tr.dataset.zone=worldBrowseZone(id,table,i,movement);setCells(tr,[i+1]);const cell=tr.insertCell();cell.append(worldClubLink(r.club,origin,true));setStandingStats(tr,r);return tr;
