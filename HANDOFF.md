@@ -47,6 +47,11 @@ Published with explicit owner approval. Main was `269c1aa` before it. No known b
 
 - Owner approved publication from `fix/latest-results-spacing` on 2027-01-01. Grouped Latest results, its list and completed-match selector in a compact section with .6rem gap and zero heading margin. Empty result list is hidden with `:empty`, eliminating the extra grid gap; populated results and selector retain existing IDs and behavior. Only `career.html` inline styles/markup changed. HTML parser layout check and both club-colour Node regressions passed. Browser/mobile visual check outstanding; verify after Pages deployment.
 
+## Team sheet ordering and mobile controls — scoped UI candidate (2027-01-01)
+
+- On `fix/team-sheet-layout`, not published. Starting XI is now immediately below the compact formation/lineup controls; role metrics and lineup feedback below the pitch, captaincy, saved setups and tactics below the XI/bench/reserves. Mobile controls form an aligned two-column grid with matching minimum heights and consistent gaps; Save spans both columns if rotation is hidden. Desktop keeps the existing toolbar behavior. All controls and IDs retained; no runtime logic, save, or gameplay changes.
+- Only `career.html` inline markup/CSS and this handoff changed. HTML parser verified new element order, control IDs and responsive styles; both club-colour Node regressions passed. Browser/mobile visual check outstanding. Next: owner approval to publish.
+
 ## Previous START HERE — Phase C1 proposal awaiting the owner (Claude, 2027-01-01)
 
 Main is unchanged at `269c1aa`. Research and plan only: no runtime file changed.
