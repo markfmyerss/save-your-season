@@ -36,9 +36,11 @@ Trial rows are ten seasons each. The Bundesliga needs a little more; 2.8 was use
 | First season (half real results) | -5.5, -2.4, +2.6, -2.8 | -1.9, -2.1, +1.4, -1.4 |
 | Second season | -10.9, -4.6, +5.6, -4.5 | +2.4, +2.8, -1.6, +1.2 |
 
-Second-season champions ranged from 66 to 81 points now, and from 79 to 95 in the trial. One trial career had a Premier League bottom club on 7 points, so extremes need checking.
+Second-season champions ranged from 66 to 84 points now, and from 79 to 99 in the trial.
 
-**Goals** per match moved by less than about 0.1 on average. They follow each league's real scoring this season.
+**The Premier League trial value (4.6) is too strong by the second season.** Its two trial careers finished 90 / 75 / 7 / 22 and 99 / 75 / 12 / 22 against a real 88 / 69 / 19 / 18. The same careers now give 81 / 67 / 25 / 16 and 84 / 65 / 21 / 13. Opening squads alone suggested 4.6, but squads drift apart after a summer. The final value should sit between 1.8 and 4.6 and has not been found yet. Two careers are a small sample.
+
+**Goals** per match moved from 3.17 to 3.18 in first seasons and from 3.27 to 3.35 (+2.4%) in second seasons. Single careers moved by up to 0.3. They follow each league's real scoring this season.
 
 ## Cause
 
@@ -50,7 +52,7 @@ Removing the adjustment for real opening results makes tables flatter still, so 
 
 ## Proposal
 
-1. **One strength value per league** in the detailed engine, close to the trial column, with final values fitted on more seeds.
+1. **One strength value per league** in the detailed engine, with the trial column as a starting point, except the Premier League, which must be lower. Final values are fitted on first and second seasons together, with more seeds.
 2. **Hold total goals steady** with a scale worked out once a season.
 3. **League matches only.** The trial applied it to cups and Europe too. Those should keep 1.8, or Portuguese and Dutch clubs would do worse against richer ones.
 4. **Background engine:** change the Premier League and Serie A only, with goals held.

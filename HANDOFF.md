@@ -5,7 +5,7 @@
 Main is `80256a9`. Measurement only: no game file changed.
 
 - **Findings, trial, acceptance bands and three owner decisions:** [P2A-BALANCE-PROPOSAL.md](tools/league-expansion/P2A-BALANCE-PROPOSAL.md).
-- **Short version:** one shared strength setting (`matchQualityPower`) suits La Liga but is too weak for most leagues, above all the Premier League, Portugal and the Netherlands. A value per league brought champions to within about 2 points of real life in second seasons.
+- **Short version:** one shared strength setting (`matchQualityPower`) suits La Liga but is too weak for most leagues, above all the Premier League, Portugal and the Netherlands. In eight matched careers, a value per league cut the average second-season gap to real champions from 11 points to 2. The Premier League trial value (4.6) overshoots and must be lower.
 - **P1 follow-ups still open (read only):** see the next section.
 
 **Exact next step:** get the owner's answers. Change no coefficient before that.
