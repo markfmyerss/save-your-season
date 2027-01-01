@@ -76,13 +76,13 @@
 
 ### C1 — European launch, club selection and opening rosters
 
-**2027-01-01: proposal written, awaiting the owner. Nothing built.** [PHASE-C1-PROPOSAL.md](tools/league-expansion/PHASE-C1-PROPOSAL.md). It moves the two cups forward from C2.
+**2027-01-01: built on the branch with the two C2 cups, not published.** [PHASE-C1-RELEASE.md](tools/league-expansion/PHASE-C1-RELEASE.md). Moreirense and Rio Ave are on hold for squad cover.
 
-- [ ] Confirm the Phase B release baseline and source refresh health. Audit all 36 Portugal/Netherlands squads for sufficient positions, keepers, verified real players, loan rights, ratings, potentials, finances, role coverage and club branding. Reuse A data, update only separate reviewed versioned overlays; obtain approval for any new estimates or roster admissions.
-- [ ] **DECISION:** agree opening selection policy for thin/uncertain squads, lower-tier treatment and domestic cup scope; no generic fake roster fillers for missing verified players. League capabilities activate playable selection only after readiness checks.
-- [ ] Expand `league-world.js`, `index.html`, `club-selection.js`, `career-bootstrap.js`, `career-league.js` and related validation to support selection and exact coherent opening results/remaining fixtures, correct badges, time zones, local league settings, currencies and defaults. Keep older selection links valid; do not change owner-selected currency logic.
-- [ ] All new European careers integrate existing matchday, tactics, injuries/discipline, fitness, squad planner, records, settings, transfer hub and live start. Ensure actual post-opening age/OVR/POT, loans/rights, budget models, domestic table tiebreaks, date/deadline targets, season completion and UEFA outcomes match B rules; detailed primary matches replace (not duplicate) score-only background matches.
-- [ ] Tests: all 36 clubs launch with unique identity, valid XI/bench/keepers or an explicit honest readiness block, correct real scores/dates, transfers, one full season and new season from representative clubs.
+- [x] Confirm the Phase B release baseline and source refresh health. Audit all 36 Portugal/Netherlands squads for sufficient positions, keepers, verified real players, loan rights, ratings, potentials, finances, role coverage and club branding. Reuse A data, update only separate reviewed versioned overlays; obtain approval for any new estimates or roster admissions.
+- [x] **DECISION:** agree opening selection policy for thin/uncertain squads, lower-tier treatment and domestic cup scope; no generic fake roster fillers for missing verified players. League capabilities activate playable selection only after readiness checks.
+- [x] Expand `league-world.js`, `index.html`, `club-selection.js`, `career-bootstrap.js`, `career-league.js` and related validation to support selection and exact coherent opening results/remaining fixtures, correct badges, time zones, local league settings, currencies and defaults. Keep older selection links valid; do not change owner-selected currency logic.
+- [x] All new European careers integrate existing matchday, tactics, injuries/discipline, fitness, squad planner, records, settings, transfer hub and live start. Ensure actual post-opening age/OVR/POT, loans/rights, budget models, domestic table tiebreaks, date/deadline targets, season completion and UEFA outcomes match B rules; detailed primary matches replace (not duplicate) score-only background matches.
+- [x] Tests: all 36 clubs launch with unique identity, valid XI/bench/keepers or an explicit honest readiness block, correct real scores/dates, transfers, one full season and new season from representative clubs.
 
 ### C2 — European domestic competitions and ongoing data
 

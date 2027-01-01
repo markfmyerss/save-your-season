@@ -17,8 +17,8 @@ const {makeContext}=require(path.join(root,'verify-career-runtime.cjs'));
  const events=[ev(first.key,a,'Arsenal','2027-01-01',1000000),ev(second.key,a,b,'2027-01-01',2000000),ev(out[0],'Arsenal',b,'2027-01-01',3000000)];
  const ledger={schema:1,profile,active:true,events};
  // The sourced role, or unknown when no source gives one (never just "MID").
- const positions=new Function(require('node:fs').readFileSync(path.join(root,'scouting/expansion-positions.js'),'utf8')+';return expansionPrimaryPositions')();
- const sourcedRole=row=>['GK','DEF','MID','FWD'].includes(row.expansion.role)?positions[row.tm]:row.expansion.role;
+ const positions=new Function(require('node:fs').readFileSync(path.join(root,'scouting/expansion-positions.js'),'utf8')+';return {byId:expansionPrimaryPositions,byKey:expansionLineupPositions}')();
+ const sourcedRole=row=>['GK','DEF','MID','FWD'].includes(row.expansion.role)?positions.byKey[row.key]??positions.byId[row.tm]:row.expansion.role;
  const old=boot(ledger,'2026-12-30T18:00:00Z');
  assert.equal(old.run('liveSquadEvents.filter(e=>!liveSquadData.events.some(x=>x.id===e.id)).length'),0);
  const fresh=boot(ledger),run=fresh.run;

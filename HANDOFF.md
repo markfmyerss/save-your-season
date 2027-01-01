@@ -1,6 +1,17 @@
 # Save Your Season — league expansion handoff
 
-## START HERE — Phase C1 proposal awaiting the owner (Claude, 2027-01-01)
+## START HERE — Phase C1 built on the branch, NOT published (Claude, 2027-01-01)
+
+Main is unchanged at `269c1aa`. No known broken checks.
+
+- **Built, owner approved:** Liga Portugal and Eredivisie playable in new careers, both cups, save version 10. Report, limits, publishing plan and switch-off: [PHASE-C1-RELEASE.md](tools/league-expansion/PHASE-C1-RELEASE.md).
+- **Position fix (approved for existing careers too):** `scouting/expansion-positions.js`, read by `team-sheet.js`. It raised step-up transfers from 32 to 52 in the test summer, so `transfer-offers.js` now holds all computer-club routes to the tested limit of 45.
+- **Comparison tests** use `overlay-position-fix.cjs` to add that fix and limit to older main copies.
+- **Main files:** `league-world.js`, `career-clubs.js`, `world-season.js`, `career-league.js`, `p2-opening-catalogue.js`, `market-expansion-policy.js`, `budgets.js`, `domestic-cups.js`, `pinned-cup-data.js`, `refresh-pinned-cups.mjs`, `calendar.js`, and the `verify-pinned-*` tests.
+
+**Exact next step:** get the owner's approval to publish, then follow the publishing plan. Also open: three proposed players for Moreirense and Rio Ave, the transfer limit, and 109 players without an exact role. Real MLS Sprint playoff results are still needed before 8 May 2027.
+
+## Previous START HERE — Phase C1 proposal awaiting the owner (Claude, 2027-01-01)
 
 Main is unchanged at `269c1aa`. Research and plan only: no runtime file changed.
 
