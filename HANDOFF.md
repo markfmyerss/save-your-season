@@ -1,8 +1,12 @@
 # Save Your Season — league expansion handoff
 
-## START HERE — Phase C1 built on the branch, NOT published (Claude, 2027-01-01)
+## START HERE — Phase C1 published (Claude, 2027-01-01)
 
-Main is unchanged at `269c1aa`. No known broken checks.
+Published with explicit owner approval. Main was `269c1aa` before it. No known broken checks.
+
+- **Verified after release:** Pages deployed `4225d1d`; refresh run 53169414057, started by hand, passed with its cup step; on saveyourseason.com a new Rio Ave career opened with its squad and real fixtures. Old careers were checked in Chrome on the exact release files before publishing, not on the live address (no old save was available there).
+
+- **Left off main, as before:** the older January tools and ledger changes that the approval did not cover (`january-release-data.mjs`, `january-transfer-*.mjs`, `monitor-january-rosters.mjs`, two `verify-a5-january-*` tests, the draft ledger).
 
 - **Built, owner approved:** Liga Portugal and Eredivisie playable in new careers, both cups, save version 10. Report, limits, publishing plan and switch-off: [PHASE-C1-RELEASE.md](tools/league-expansion/PHASE-C1-RELEASE.md).
 - **Position fix (approved for existing careers too):** `scouting/expansion-positions.js`, read by `team-sheet.js`. It raised step-up transfers from 32 to 52 in the test summer, so `transfer-offers.js` now holds all computer-club routes to the tested limit of 45.
@@ -11,7 +15,7 @@ Main is unchanged at `269c1aa`. No known broken checks.
 
 - **Squads:** all 36 clubs open. `pinned-squad-additions.js` adds three approved players in squad version `p2-market-expansion-v4-pinned`. The January tools and sync guard read it. Background scoring is still fitted to the squads before it, so older careers' rates do not move.
 
-**Exact next step:** get the owner's approval to publish, then follow the publishing plan. The owner keeps the transfer limit at 45. Open: 109 players without an exact role. Real MLS Sprint playoff results are still needed before 8 May 2027.
+**Exact next step:** check that the scheduled background refresh has run, including its cup step. The owner keeps the transfer limit at 45. Open: 109 players without an exact role. Real MLS Sprint playoff results are still needed before 8 May 2027.
 
 ## Previous START HERE — Phase C1 proposal awaiting the owner (Claude, 2027-01-01)
 
