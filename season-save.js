@@ -65,7 +65,7 @@ async function performSeasonSave(rollover){
     boardUpdate();
     newsSaved=newsSaveState();
     save = JSON.stringify(packCareerSaveSections({
-      version: seasonSaveVersion,
+      version: careerSaveVersionFor(rollover.world??careerWorld),
       managedClub,
       ...(careerDisplayCurrency?{displayCurrency:careerDisplayCurrency}:{}),
       world:worldSaveState(rollover.world??careerWorld),

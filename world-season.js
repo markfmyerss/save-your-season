@@ -48,9 +48,9 @@ function worldRestoreV2(save,primary){
 // V2 retains a single background ledger. V3 has an array and independently
 // archived league seasons; older histories are not padded with invented scores.
 function worldRestoreV3(save,primary){
-  const w=save.world,year=save.opening.year??2026,others=worldBackgroundLeagues(primary).filter(id=>save.version>=5||!worldSecondTier(id));
-  const archiveIds=save.version>=6?worldActiveLeagues:others;
-  if(!w||w.version!==(save.version>=6?5:save.version>=5?4:3)||w.primaryLeagueId!==primary||w.year!==year||!Array.isArray(w.current)||w.current.length>others.length||!w.history)throw Error("Invalid world save");
+  const w=save.world,year=save.opening.year??2026,scope=worldPinnedLeagues(w),others=worldBackgroundLeagues(primary,scope).filter(id=>save.version>=5||!worldSecondTier(id));
+  const archiveIds=save.version>=6?scope:others;
+  if(!w||w.version!==(save.version>=8?6:save.version>=6?5:save.version>=5?4:3)||w.primaryLeagueId!==primary||w.year!==year||!Array.isArray(w.current)||w.current.length>others.length||!w.history)throw Error("Invalid world save");
   const history=unpackWorldHistoryChunks(w.history);
   if(!Array.isArray(history)||history.length>(year-2026)*others.length)throw Error("Invalid background history");
   const seen=new Set();
@@ -59,6 +59,8 @@ function worldRestoreV3(save,primary){
     const k=l.leagueId+":"+l.year;if(seen.has(k))throw Error("Duplicate world archive");seen.add(k);
     worldValidateRecord(rec,l.leagueId,l.year,true);
   }
+  // A pinned career tracks all its leagues from the first day.
+  if(save.version>=8&&w.current.length!==others.length)throw Error("Missing pinned background league");
   const ids=new Set();
   for(const rec of w.current){
     const id=rec?.ledger?.leagueId;if(!others.includes(id)||ids.has(id))throw Error("Duplicate or invalid background league");ids.add(id);
@@ -79,7 +81,7 @@ function worldRestoreV3(save,primary){
     }
   }
   worldMembership(primary,save.opening,w.current);
-  return {version:w.version,primaryLeagueId:primary,year,current:w.current,history};
+  return {version:w.version,...(w.version===6?{leagues:scope.slice()}:{}),primaryLeagueId:primary,year,current:w.current,history};
 }
 function worldMembership(primary,opening,records){
   const seasons=[{leagueId:primary,clubs:opening.table.map(r=>r[0])},...records.map(r=>({leagueId:r.ledger.leagueId,clubs:r.ledger.clubs}))];
@@ -101,16 +103,17 @@ function worldCompatibleSecondTier(id,topClubs){
 function worldRecord(ledger,real=[],relegated=[]){
   return {ledger,real,origins:ledger.days.slice(),relegated};
 }
-function worldInitialSeason(primary,opening,clock,today,restored){
-  if(restored?.world?.version===5)return restored.world;
+function worldOpeningData(id){return runtimeLeagueProviders[id]?.openingData()??backgroundLeagueData[id];}
+function worldInitialSeason(primary,opening,clock,today,restored,scope=worldActiveLeagues){
+  if(restored?.world?.version>=5)return restored.world;
   const year=opening.year??2026,old=restored?.world;
   const current=old?.version>=3?old.current.slice():old?.version===2&&old.current?[old.current]:[],history=old?.version>=2?old.history.slice():[];
   // Do not retroactively insert untracked scores into advanced careers.
   // For a coherent 2026 live-date migration load only verified results.
   if(year===2026&&!clock.atEnd&&clock.date<=today){
-    for(const id of worldBackgroundLeagues(primary)){
+    for(const id of worldBackgroundLeagues(primary,scope)){
       if(current.some(r=>r.ledger.leagueId===id))continue;
-      const source=runtimeLeagueProviders[id].openingData(),start=buildLiveStart(clock.date,source.table,source.fixtures,source.realResults);
+      const source=worldOpeningData(id),start=buildLiveStart(clock.date,source.table,source.fixtures,source.realResults);
       const ledger=newWorldLeagueLedger(id,year,source.table.map(r=>r[0]),[...start.realResults,...start.fixtures],start.realResults);
       const record=worldRecord(ledger,ledger.scores.flatMap((score,i)=>score!==null?[i]:[]));
       if(opening.liveScheduleVersion===1)for(const [,home,away,original] of start.rescheduledFixtures)
@@ -118,8 +121,9 @@ function worldInitialSeason(primary,opening,clock,today,restored){
       current.push(record);
     }
   }
-  return {version:5,primaryLeagueId:primary,year,current,history};
+  return {...worldVersionFields(scope),primaryLeagueId:primary,year,current,history};
 }
+const worldVersionFields=scope=>scope===worldExpandedLeagues&&scope.length>worldActiveLeagues.length?{version:6,leagues:scope.slice()}:{version:5};
 // Separate deterministic PRNG; no shared Math.random consumption.
 function worldRandom(key){
   let hash=2166136261;
@@ -143,10 +147,16 @@ const worldLeagueScoringProfiles=Object.freeze({
   "ligue-1":Object.freeze([1.47267, 1.20450]), // target 1.592, 1.302 H/A goals per match
   "championship":Object.freeze([1.41039, 1.11393]), // target 1.455, 1.149 H/A goals per match
   "segunda-division":Object.freeze([1.46741, 1.13453]), // target 1.470, 1.136 H/A goals per match
+  // Phase B5 fit on reviewed ratings: tools/league-expansion/fit-background-scoring.cjs
+  "liga-portugal":Object.freeze([1.33051, 1.12469]), // target 1.442, 1.219 H/A goals per match
+  "eredivisie":Object.freeze([1.6375, 1.35048]), // target 1.750, 1.443 H/A goals per match
 });
+// Phase B5: strength exponent on the reviewed-rating scale, fitted to the points
+// spread of two real seasons. Every other league keeps the original 2.7.
+const worldLeagueStrengthExponents=Object.freeze({"liga-portugal":4.5,"eredivisie":4.5});
 function worldScoreMeans(home,away,leagueId){
   const profile=Object.hasOwn(worldLeagueScoringProfiles,leagueId)?worldLeagueScoringProfiles[leagueId]:[1.47,1.16];
-  const ratio=Math.max(.5,Math.min(2,Math.pow(home/away,2.7)));
+  const ratio=Math.max(.5,Math.min(2,Math.pow(home/away,Object.hasOwn(worldLeagueStrengthExponents,leagueId)?worldLeagueStrengthExponents[leagueId]:2.7)));
   return [Math.max(.25,Math.min(3.4,profile[0]*ratio)),Math.max(.25,Math.min(3.4,profile[1]/ratio))];
 }
 function worldScore(home,away,key,leagueId){
@@ -199,9 +209,18 @@ function worldSchedule(record,priorityFixtures,today,publishedStart=null){
 }
 // Read only: strength uses current shared ownership/roster and already
 // recorded development, falling back to the same market-based ability.
-function worldClubStrength(club){
+// Before a club's first development record, the original leagues fall back to
+// market value. The pinned leagues read the reviewed opening rating instead, so
+// their scale does not change between the first season and later ones.
+function worldReviewedAbility(player,club){
+  const entry=careerDevelopmentState.players[developmentIdentity(player,club)];
+  if(entry)return entry[0];
+  const age=calculatePlayerAge(valuationBirthDate(player,club),seasonOpening.startDate);
+  return openingRatingForPlayer(player,club,initialDevelopmentAbility(marketBasedImpact(player,club),age,player.position,careerDevelopmentState.legacyBaseline),age).ability;
+}
+function worldClubStrength(club,reviewed=false){
   const roster=marketCpuRoster(club).filter(p=>!generationRetired(p,club));
-  const ratings=roster.map(p=>({position:p.position,ability:careerDevelopmentState.players[developmentIdentity(p,club)]?.[0]??marketBasedImpact(p,club)}));
+  const ratings=roster.map(p=>({position:p.position,ability:reviewed?worldReviewedAbility(p,club):careerDevelopmentState.players[developmentIdentity(p,club)]?.[0]??marketBasedImpact(p,club)}));
   const count={GK:1,DEF:4,MID:3,FWD:3};
   let sum=0;
   for(const [position,n] of Object.entries(count)){
@@ -210,8 +229,9 @@ function worldClubStrength(club){
   }
   return Math.max(.62,Math.min(1.48,sum/11));
 }
-function worldAdvanceRecord(record,through,strength=worldClubStrength){
+function worldAdvanceRecord(record,through,strength=null){
   if(!record)return 0;
+  strength??=Object.hasOwn(worldScopedClubs,record.ledger.leagueId)?club=>worldClubStrength(club,true):club=>worldClubStrength(club);
   const fixtures=worldLedgerFixtures(record.ledger,through,true),cache=new Map();
   const ability=c=>{if(!cache.has(c))cache.set(c,strength(c));return cache.get(c);};
   for(const f of fixtures)recordWorldLeagueScore(record.ledger,f.index,...worldScore(ability(f.home),ability(f.away),f.key,record.ledger.leagueId));
@@ -228,12 +248,13 @@ function worldNextSeason(world,opening,movement){
     if(previous.ledger.scores.some(s=>s===null))throw Error("Background season incomplete");
     history.push(previous);
   }
-  const current=worldBackgroundLeagues(primary).map(id=>{
+  const scope=worldPinnedLeagues(world);
+  const current=worldBackgroundLeagues(primary,scope).map(id=>{
     const clubs=movement.members[id];
     const fixtures=worldRoundRobin(clubs,worldRandom(id+year+"draw"),i=>worldRoundDate(id,opening.startDate,i));
     return worldRecord(newWorldLeagueLedger(id,year,clubs,fixtures));
   });
   worldMembership(primary,opening,current);
-  return {version:5,primaryLeagueId:primary,year,current,history};
+  return {...worldVersionFields(scope),primaryLeagueId:primary,year,current,history};
 }
 function worldSaveState(world){return {...world,history:packWorldHistoryChunks(world.history)};}

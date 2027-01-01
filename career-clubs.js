@@ -31,6 +31,10 @@ const careerClubs = careerLeagueCatalog.playableClubs();
 const careerCurrencySymbols = Object.freeze({GBP:"£",USD:"$",EUR:"€"});
 function validCareerCurrency(value){return typeof value==="string"&&Object.hasOwn(careerCurrencySymbols,value);}
 const seasonSaveVersion = 7;
+// Version 8 is written only by careers that pin a league list. Careers on the
+// original seven leagues keep writing version 7, and older code refuses 8.
+const pinnedLeaguesSaveVersion = 8;
+const careerSaveVersionFor = world => world?.version===6 ? pinnedLeaguesSaveVersion : seasonSaveVersion;
 
 function seasonDate(value) {
   return typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value)
@@ -114,7 +118,7 @@ function parseSeasonSave(raw) {
   const originalLeague=careerLeagueCatalog.leagueFor(save.managedClub ?? originalManagedClub);
   const leagueDefinition=save.version>=5?worldLeagueDefinition(save.world?.primaryLeagueId):originalLeague;
   if(!worldLeagueIsPlayable(leagueDefinition?.id)||!originalLeague||leagueDefinition.country!==originalLeague.country||save.version<6&&leagueDefinition.id!==originalLeague.id)throw Error("Invalid managed league identity");
-  if (![1,2,3,4,5,6,seasonSaveVersion].includes(save.version) || (save.version<3&&worldContinentalLeague(leagueDefinition?.id)) || (save.version<5&&worldSecondTier(leagueDefinition?.id)) || !seasonDate(opening.startDate) || !seasonDate(clock.date)
+  if (![1,2,3,4,5,6,seasonSaveVersion,pinnedLeaguesSaveVersion].includes(save.version) || (save.version<3&&worldContinentalLeague(leagueDefinition?.id)) || (save.version<5&&worldSecondTier(leagueDefinition?.id)) || !seasonDate(opening.startDate) || !seasonDate(clock.date)
     || !leagueDefinition || !careerClubs.includes(save.managedClub ?? originalManagedClub)
     || !opening.table?.some(([club]) => club === (save.managedClub ?? originalManagedClub))
     || !Array.isArray(opening.fixtures) || !Array.isArray(opening.realResults) || opening.table?.length !== leagueDefinition.clubCount

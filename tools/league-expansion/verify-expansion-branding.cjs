@@ -13,7 +13,10 @@ const before=read(old,snapshot),after=read(current,snapshot);
 for(const field of ['themes','branding','crests']){
  for(const [club,value] of Object.entries(before[field]))if(!clubs.includes(club))assert.deepEqual(after[field][club],value,field+' changed: '+club);
 }
-assert.deepEqual(after.players,before.players);
+// Real January moves confirmed since that baseline may differ; every other player must not.
+const moved=new Set(read(current,'liveSquadData.events.map(e=>"p2-"+e.key)')),stay=rows=>rows.filter(([id])=>!moved.has(id)).sort(([a],[b])=>a<b?-1:1);
+assert(before.players.length-stay(before.players).length<=moved.size);
+assert.deepEqual(stay(after.players),stay(before.players));
 assert.deepEqual(after.cups,before.cups);
 for(const file of ['liga-portugal-a2a','eredivisie-a2b','mls-a2c']){
  const data=require('../../data/league-expansion/'+file+'.json').clubs;

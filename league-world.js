@@ -42,17 +42,38 @@ function leagueDefinition(id){
   return Object.hasOwn(leagueRegistry,id)?leagueRegistry[id]:null;
 }
 const worldLeagueDefinitions=Object.freeze(Object.fromEntries(Object.entries(leagueRegistry).filter(([,d])=>leagueCanSimulate(d))));
+// The original seven leagues. Every career without a pinned list uses exactly these.
 const worldActiveLeagues=Object.freeze(Object.keys(worldLeagueDefinitions));
+// Phase B2: leagues simulated only in careers whose save lists them (world
+// version 6). Elsewhere they stay recruitment-only. Score-only, never playable.
+const worldScopedDefinitions=Object.freeze(Object.fromEntries(["liga-portugal","eredivisie"]
+  .filter(id=>leagueCanRecruit(leagueRegistry[id])&&!Object.hasOwn(worldLeagueDefinitions,id))
+  .map(id=>[id,createLeagueDefinition({...leagueRegistry[id],integrationLevel:"background"})])));
+const worldExpandedLeagues=Object.freeze([...worldActiveLeagues,...Object.keys(worldScopedDefinitions)]);
+// Owner decision, 31 December 2026: the same 18 clubs every season, no second tier.
+const worldScopedClubs=Object.freeze({
+  "liga-portugal":Object.freeze(["Académico de Viseu","CD Nacional","Casa Pia","Estoril","Estrela Amadora","Alverca","Arouca","FC Famalicão","FC Porto",
+    "Gil Vicente","Marítimo","Moreirense","Rio Ave","Braga","Benfica","Santa Clara","Sporting CP","Vitória Guimarães"]),
+  eredivisie:Object.freeze(["ADO Den Haag","AZ Alkmaar","Ajax Amsterdam","Excelsior","FC Groningen","FC Twente","FC Utrecht","Feyenoord Rotterdam","Fortuna Sittard",
+    "Go Ahead Eagles","NEC Nijmegen","PEC Zwolle","PSV Eindhoven","SC Cambuur","Sparta Rotterdam","Telstar","Willem II","Heerenveen"]),
+});
+// The league list a career was created with. Only an exact known list is valid;
+// older world versions have no list and always mean the original seven.
+function worldPinnedLeagues(world){
+  if(world?.version!==6)return worldActiveLeagues;
+  if(worldExpandedLeagues.length===worldActiveLeagues.length||JSON.stringify(world.leagues)!==JSON.stringify(worldExpandedLeagues))throw Error("Unsupported career league list");
+  return worldExpandedLeagues;
+}
 const worldPlayableLeagues=Object.freeze(worldActiveLeagues.filter(id=>leagueCanManage(worldLeagueDefinitions[id])));
 const worldSecondTier=id=>worldLeagueDefinitions[id]?.tier===2;
 const worldTopLeagues=Object.freeze(worldActiveLeagues.filter(id=>!worldSecondTier(id)));
 const worldUefaTopLeagues=Object.freeze(worldTopLeagues.filter(id=>worldLeagueDefinitions[id].confederation==="UEFA"));
 const worldTopFlight=id=>Object.values(worldLeagueDefinitions).find(d=>d.secondTier===id&&id!=null)?.id??id;
 const worldReserveClub=club=>["RC Celta Fortuna","Real Sociedad II"].includes(club);
-const worldBackgroundLeagues=primary=>worldActiveLeagues.filter(id=>id!==primary);
+const worldBackgroundLeagues=(primary,scope=worldActiveLeagues)=>scope.filter(id=>id!==primary);
 const worldContinentalLeague=id=>Boolean(worldLeagueDefinitions[id]?.continentalAdapter);
 function worldLeagueDefinition(id){
-  return Object.hasOwn(worldLeagueDefinitions,id)?worldLeagueDefinitions[id]:null;
+  return Object.hasOwn(worldLeagueDefinitions,id)?worldLeagueDefinitions[id]:Object.hasOwn(worldScopedDefinitions,id)?worldScopedDefinitions[id]:null;
 }
 const worldLeagueIsPlayable=id=>leagueCanManage(worldLeagueDefinition(id));
 // Preserve the existing market canonical names and all source/player IDs.

@@ -72,6 +72,10 @@ From the repository root, run `python3 -m http.server 8000` and open `http://loc
 
 Built by [markfm18](https://x.com/markfm18).
 
+### Phase B: Liga Portugal and Eredivisie in new careers
+
+New careers also simulate Liga Portugal and the Eredivisie, score-only, from real 2026/27 results. World shows their tables, fixtures and past seasons. Neither league can be managed, and each keeps the same 18 clubs every season. League positions decide European places: Portugal 2 Champions League, 2 Europa League and 1 Conference League; the Netherlands 1, 2 and 1. Cup and qualifying places are approximated from the table, and open places can add clubs. Performance spots rank seven countries. These careers use save version 8, which lists their leagues. Existing careers keep seven leagues and version 7.
+
 ### Private Phase 6D: domestic cups and UEFA qualification
 
 All six domestic cups share the career calendar; the managed country's cup games use the detailed match engine, other countries use deterministic score-only results (no fictional individual statistics). For Germany and Italy the 2026/27 snapshot starts at the verified quarter-final/round-of-16 draw; France starts at the round of 64. In later seasons DFB-Pokal, Coppa Italia and Coupe de France begin with respectively 64, 44 and 64 clubs. Lower entrants use the 2026/27 pools and modeled strength; if an opponent has no available roster, a stable labeled fictional cup-only roster is used in detailed matches, never imported into the player market. No lower-division league data are constructed here.

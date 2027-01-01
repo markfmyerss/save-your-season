@@ -4,7 +4,7 @@ const worldPageSize=24;
 let worldBrowseState={league:null,year:null,record:null,page:0,club:"",status:"played"};
 const worldPath=(id,year)=>"#table/background/"+id+"/"+year;
 function worldDecode(value){try{return value?decodeURIComponent(value):null;}catch{return null;}}
-function worldReturnPath(value){const m=/^#table\/background\/([a-z-]+)\/(\d{4})$/.exec(value??"");return m&&worldActiveLeagues.includes(m[1])&&+m[2]>=2026&&+m[2]<=seasonYear?value:null;}
+function worldReturnPath(value){const m=/^#table\/background\/([a-z-]+)\/(\d{4})$/.exec(value??"");return m&&careerWorldLeagues.includes(m[1])&&+m[2]>=2026&&+m[2]<=seasonYear?value:null;}
 function worldBrowseYears(){return [...new Set([seasonYear,...historyYears(),...careerWorld.history.map(r=>r.ledger.year)])].sort((a,b)=>b-a);}
 function worldDetailedScore(label){const m=/^(.*?) (\d+)–(\d+) (.+)$/.exec(label);return m?{home:m[1],away:m[4],score:[+m[2],+m[3]]}:null;}
 function worldBrowseRecord(id,year,includeFixtures=true){
@@ -46,18 +46,24 @@ function worldBrowseZone(id,table,i,movement){
  }
  return worldPromotionPairs[id]&&i>=table.length-3?"down":"";
 }
+// Places for the leagues without simulated cups or qualifying rounds.
+function worldEuropeanNote(id){
+ const access=Object.hasOwn(pinnedEuropeanAccess,id)?pinnedEuropeanAccess[id]:null;if(!access)return "";
+ const ordinal=n=>n+(n===1?"st":n===2?"nd":n===3?"rd":"th");let at=0;
+ return " European places for the following season: "+access.map((n,i)=>{const from=at+1;at+=n;return (n>1?ordinal(from)+"–"+ordinal(at):ordinal(from))+" "+["Champions League","Europa League","Conference League"][i];}).join(", ")+". Cup and qualifying places are approximated from the table, and open places can add clubs.";
+}
 function navigateWorld(){
  const id=document.querySelector("#background-league-choice").value,year=Number(document.querySelector("#background-league-season").value);
  location.hash=worldPath(id,year);
 }
 function renderBackgroundLeague(requestedId=null,requestedYear=null){
  const choice=document.querySelector("#background-league-choice"),select=document.querySelector("#background-league-season"),years=worldBrowseYears();
- const id=worldActiveLeagues.includes(requestedId)?requestedId:worldActiveLeagues.includes(choice.value)?choice.value:careerLeagueId;
+ const id=careerWorldLeagues.includes(requestedId)?requestedId:careerWorldLeagues.includes(choice.value)?choice.value:careerLeagueId;
  const year=years.includes(Number(requestedYear))?Number(requestedYear):years.includes(Number(select.value))?Number(select.value):seasonYear;
  const origin=worldPath(id,year),changed=id!==worldBrowseState.league||year!==worldBrowseState.year;
- choice.replaceChildren(...worldActiveLeagues.map(l=>selectOption(l,worldLeagueDefinition(l).name)));choice.value=id;
+ choice.replaceChildren(...careerWorldLeagues.map(l=>selectOption(l,worldLeagueDefinition(l).name)));choice.value=id;
  select.replaceChildren(...years.map(y=>selectOption(String(y),careerSeasonLabel(y))));select.value=String(year);
- document.querySelector("#world-league-links").replaceChildren(...worldActiveLeagues.map(l=>{const a=worldBrowseLink(worldLeagueDefinition(l).name,worldPath(l,year));if(l===id)a.setAttribute("aria-current","page");return a;}));
+ document.querySelector("#world-league-links").replaceChildren(...careerWorldLeagues.map(l=>{const a=worldBrowseLink(worldLeagueDefinition(l).name,worldPath(l,year));if(l===id)a.setAttribute("aria-current","page");return a;}));
  const tableHeading=worldLeagueDefinition(id).name+" · "+careerSeasonLabel(year);
  document.querySelector("#background-league-title").textContent=tableHeading;
  document.querySelector("#background-table-heading").textContent=tableHeading;
@@ -76,7 +82,7 @@ function renderBackgroundLeague(requestedId=null,requestedYear=null){
  if(record.detailed){const suffix=year===seasonYear?"":"/"+year;detail.push(worldBrowseLink("Detailed league table","#table"+suffix),worldBrowseLink("Stat leaders","#table/leaders"+suffix));}
  const cup=worldPlayoffKeys[id];if(cup)detail.push(worldBrowseLink("Promotion playoffs","#cups/"+cup+(year===seasonYear?"":"/"+year)));
  links.replaceChildren(...detail);links.hidden=!detail.length;
- const zones=document.querySelector("#world-zones");zones.textContent=movement?"Season movement is shown where it was recorded.":worldSecondTier(id)?"Green: automatic promotion places · Gold: playoff places (eligible clubs only). Lower boundary not tracked.":worldPromotionPairs[id]?"Red: relegation places to the playable second tier.":"Relegation below this league is not tracked.";
+ const zones=document.querySelector("#world-zones");zones.textContent=movement?"Season movement is shown where it was recorded.":worldSecondTier(id)?"Green: automatic promotion places · Gold: playoff places (eligible clubs only). Lower boundary not tracked.":worldPromotionPairs[id]?"Red: relegation places to the playable second tier.":"Relegation below this league is not tracked."+worldEuropeanNote(id);
  document.querySelector("#background-standings").replaceChildren(...table.map((r,i)=>{
    const tr=document.createElement("tr");if(r.club===managedClub)tr.dataset.managed="true";
    tr.dataset.zone=worldBrowseZone(id,table,i,movement);setCells(tr,[i+1]);const cell=tr.insertCell();cell.append(worldClubLink(r.club,origin,true));setStandingStats(tr,r);return tr;
@@ -113,7 +119,7 @@ function renderWorldFixtures(){
 }
 function worldClubHistory(club){
  return worldBrowseYears().flatMap(year=>{
-  for(const id of worldActiveLeagues){
+  for(const id of careerWorldLeagues){
     const current=year===seasonYear,primary=current?careerLeagueId:managedArchiveLeague(year);
     const members=id===primary&&(current||historyTable(year))?(current?seasonTable:historyTable(year)).map(t=>t[0]):(current?careerWorld.current:careerWorld.history).find(r=>r.ledger.leagueId===id&&r.ledger.year===year)?.ledger.clubs;
     if(!members?.includes(club))continue;

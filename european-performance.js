@@ -1,9 +1,13 @@
 // UEFA single-season association coefficient (main phase only).
 // Points are stored in eighths to represent every UEFA bonus exactly.
-// Only the five modeled domestic top flights can receive modeled EPS berths.
+// Five modeled top flights can receive modeled EPS berths. Careers that pin Liga
+// Portugal and the Eredivisie rank seven (Phase B3, owner approved 1 January 2027).
 const epsAssociations={"premier-league":"England","la-liga":"Spain",bundesliga:"Germany","serie-a":"Italy","ligue-1":"France"};
+const epsPinnedAssociations={"liga-portugal":"Portugal",eredivisie:"Netherlands"};
+const careerPinsEurope=()=>careerWorldLeagues===worldExpandedLeagues;
+const careerEpsAssociations=()=>careerPinsEurope()?{...epsAssociations,...epsPinnedAssociations}:epsAssociations;
 const epsOpeningAwards=["premier-league","la-liga"];
-const epsHistorical2025={"premier-league":28680,"la-liga":22093,bundesliga:21785,"serie-a":19000,"ligue-1":18321};
+const epsHistorical2025={"premier-league":28680,"la-liga":22093,bundesliga:21785,"serie-a":19000,"ligue-1":18321,"liga-portugal":20500,eredivisie:9979};
 const epsStages={league:null,playoff:16,round16:16,quarter:8,semi:4,final:1};
 function epsLeagueBonus(key,position){
   if(key==="champions")return Math.max(48,96-2*(position-1));
@@ -11,8 +15,8 @@ function epsLeagueBonus(key,position){
   return position<=8?32-2*(position-1):position<=24?16-(position-9):0;
 }
 function epsValidScore(m){return m&&Number.isInteger(m.homeGoals)&&m.homeGoals>=0&&Number.isInteger(m.awayGoals)&&m.awayGoals>=0;}
-function calculateEuropeanPerformance(opening,association,year,history=[]){
-  const rows=Object.keys(epsAssociations).map(id=>({id,clubs:0,units:0,coefficient:0}));
+function calculateEuropeanPerformance(opening,association,year,history=[],countries=epsAssociations){
+  const rows=Object.keys(countries).map(id=>({id,clubs:0,units:0,coefficient:0}));
   const byId=Object.fromEntries(rows.map(r=>[r.id,r])),allClubs=new Set();
   const rowFor=club=>byId[association[worldCanonicalClub(club)]];
   let complete=true,covered=true,played=0;
@@ -64,7 +68,7 @@ function epsHistory(year){
       // Old saves can have complete archived competitions without EPS metadata.
       const past=archiveForYear(y);
       if(past){
-        const computed=calculateEuropeanPerformance(past,currentEuropeanAssociations(),y);
+        const computed=calculateEuropeanPerformance(past,currentEuropeanAssociations(),y,[],careerEpsAssociations());
         if(computed.status==="final")history.push(Object.fromEntries(computed.ranking.map(r=>[r.id,r.coefficient])));
       }
     }
@@ -77,14 +81,14 @@ function currentEuropeanPerformance(){
   // also changes on reload/rollover. Avoid recalculating on each table render.
   const stamp=europeanKeys.map(k=>{const s=seasonOpening[k];return s?[s.fixtures.length,Object.keys(s.matches).length,s.winner].join(":"):"-";}).join("|");
   if(epsCached?.opening===seasonOpening&&epsCached.stamp===stamp)return epsCached.value;
-  const value=calculateEuropeanPerformance(seasonOpening,currentEuropeanAssociations(),seasonYear,epsHistory(seasonYear));
+  const value=calculateEuropeanPerformance(seasonOpening,currentEuropeanAssociations(),seasonYear,epsHistory(seasonYear),careerEpsAssociations());
   epsCached={opening:seasonOpening,stamp,value};return value;
 }
 function europeanPerformanceForYear(year){
   if(!year||year===seasonYear)return currentEuropeanPerformance();
   const next=year+1===seasonYear?seasonOpening:archiveForYear(year+1);
   const record=next?.champions?.performanceSpots;
-  return record?.sourceYear===year?record:calculateEuropeanPerformance(archiveForYear(year),currentEuropeanAssociations(),year,epsHistory(year));
+  return record?.sourceYear===year?record:calculateEuropeanPerformance(archiveForYear(year),currentEuropeanAssociations(),year,epsHistory(year),careerEpsAssociations());
 }
 function finalEuropeanPerformance(){
   const value=currentEuropeanPerformance();
@@ -94,11 +98,12 @@ function finalEuropeanPerformance(){
   return {...value,status:"carried",awards:seasonOpening.champions?.performanceSpots?.awards??epsOpeningAwards.slice()};
 }
 function renderEuropeanPerformance(year){
-  const value=europeanPerformanceForYear(year);
+  const value=europeanPerformanceForYear(year),countries=careerEpsAssociations();
+  document.querySelector("#eps-scope").textContent=careerPinsEurope()?"seven simulated top flights":"five playable top flights";
   document.querySelector("#eps-status").textContent=value.status==="final"?"Final · two extra Champions League berths awarded for next season.":value.status==="carried"?"Previous allocation retained · full European results unavailable.":value.status==="provisional"?"Provisional · includes estimated league-phase ranking bonuses.":"Awaiting sufficient European results.";
   document.querySelector("#eps-table").replaceChildren(...value.ranking.map((r,i)=>{
     const tr=document.createElement("tr");
-    setCells(tr,[value.status==="final"||value.status==="provisional"?i+1:"—",epsAssociations[r.id],r.clubs,String(r.units/8),(r.coefficient/1000).toFixed(3),value.awards.includes(r.id)?({final:"EPS",carried:"Carried",provisional:"Projected"}[value.status]??""):"—"]);
+    setCells(tr,[value.status==="final"||value.status==="provisional"?i+1:"—",countries[r.id],r.clubs,String(r.units/8),(r.coefficient/1000).toFixed(3),value.awards.includes(r.id)?({final:"EPS",carried:"Carried",provisional:"Projected"}[value.status]??""):"—"]);
     return tr;
   }));
 }

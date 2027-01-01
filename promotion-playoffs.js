@@ -54,14 +54,14 @@ function preparePromotionPlayoffs(date){
 }
 function currentMovementPlan(ranked=rankedStandings()){
   const members={},rankings={};
-  for(const id of worldActiveLeagues){
+  for(const id of careerWorldLeagues){
     const rec=currentLeagueRecord(id);
     if(rec){members[id]=rec.clubs.slice();if(rec.complete)rankings[id]=worldMovementRanking(id===careerLeagueId?ranked:rec.rows);}
   }
   // When older careers lack a complete league, prospectively initialize the
   // missing cohorts without fabricating historical results or promotions.
-  for(const id of worldActiveLeagues)if(!members[id]){
-    members[id]=worldSecondTier(id)?worldCompatibleSecondTier(id,members[worldTopFlight(id)]):runtimeLeagueProviders[id].openingData().table.map(r=>r[0]);
+  for(const id of careerWorldLeagues)if(!members[id]){
+    members[id]=worldSecondTier(id)?worldCompatibleSecondTier(id,members[worldTopFlight(id)]):worldOpeningData(id).table.map(r=>r[0]);
   }
   return worldMovementPlan({members,rankings,playoffs:seasonOpening.cups??{},managedClub,sourceYear:seasonYear});
 }

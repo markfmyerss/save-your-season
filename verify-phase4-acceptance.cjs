@@ -17,7 +17,7 @@ assert.equal(frame.totals.length,0);assert.equal(frame.trophies.length,0);
 const news=plain(r('p4NewsFrame(seasonYear)'));assert(news.length>100);
 assert(news.every(n=>n.date<=r('iso(simulationDate)')));assert.equal(new Set(news.map(n=>[n.date,n.kind,n.title,n.detail].join('|'))).size,news.length);
 assert(news.every((n,i)=>!i||n.date<=news[i-1].date));
-const entries=new Set(plain(r('worldActiveLeagues.flatMap(id=>worldBrowseRecord(id,seasonYear)?.fixtures.filter(f=>f.score).map(f=>f.home+" "+f.score[0]+"–"+f.score[1]+" "+f.away)??[])')));
+const entries=new Set(plain(r('careerWorldLeagues.flatMap(id=>worldBrowseRecord(id,seasonYear)?.fixtures.filter(f=>f.score).map(f=>f.home+" "+f.score[0]+"–"+f.score[1]+" "+f.away)??[])')));
 assert(news.filter(n=>n.kind==='Results').every(n=>entries.has(n.detail.split(' · ')[0])));
 r('p3El("p4-news-kind").value="all";renderFootballNews(true);renderCareerRecords()');
 assert.equal(r('p3El("p4-news-list").children.length'),24);r('p3El("p4-news-next").listeners.click[0]()');assert.equal(r('p4NewsPage'),1);
