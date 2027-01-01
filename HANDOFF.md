@@ -1,17 +1,16 @@
 # Save Your Season — league expansion handoff
 
-## START HERE — P1A dry run done; waiting for the owner (Claude, 2027-01-01)
+## START HERE — P1A built on the branch; not published (Claude, 2027-01-01)
 
-Main is unchanged at `d34cd6c`. Documentation only: nothing switched on, no runtime, ledger, workflow or schedule change. No known broken checks.
+Main is `9a7645a` (team sheet colours, merged here) and does not have this work. No known broken checks. Nothing half-built.
 
-- **Report, plan and owner decisions:** [P1A-SYNC-PLAN.md](tools/league-expansion/P1A-SYNC-PLAN.md).
-- **Warning:** do not add a Portuguese, Dutch or MLS player's move to `live-squad-reviewed.json` unless his key is in `p2-external-data.js` or `p2-opening-data.js`. Otherwise the whole sync fails, for every league. Not triggered today; the fix is proposed.
-- **Real scan:** 208 of 208 squads, 34 items, 31 of them MLS. No real Portuguese or Dutch move. Bamba and Kaba at Gil Vicente are namesakes; Saidi is a known loan.
-- **Checks:** all 11 January verifiers passed on the branch. `run-checks.sh` and browser tests were not run (no code changed).
-- **Seen for P1C:** still no scheduled run of `refresh-background-leagues.yml` at 18:02 UTC on 1 January (three manual runs passed).
-- **Files:** `tools/league-expansion/P1A-SYNC-PLAN.md`, `CONSOLIDATION_ROADMAP.md`, `HANDOFF.md`.
+- **Built with owner approval:** a watch over all 36 Portuguese and Dutch squads inside the existing January sync. Every item goes to the owner; none enters the ledger by itself. Report, file list for a release, limits and switch-off: [P1A-SYNC-PLAN.md](tools/league-expansion/P1A-SYNC-PLAN.md).
+- **Warning while unpublished:** on main, an entry in `live-squad-reviewed.json` for a Portuguese, Dutch or MLS player whose key is not in `p2-external-data.js` or `p2-opening-data.js` still stops the sync for every league. Fixed here only.
+- **Owner decisions:** watch first; consider automatic permanent and free moves only after several real ones have matched; loans and returns stay with him. Bamba and Kaba at Gil Vicente are rejected namesakes.
+- **Checks:** real scan 208 of 208 squads, 0 for review, 31 MLS items in the report only. New `verify-january-watch.mjs`; quick suite 72 of 72 before merging main; the watch, live-squad and colour tests again after it. Release files rehearsed on current main. No local browser run.
+- **Seen for P1C:** no scheduled run of `refresh-background-leagues.yml` by 18:02 UTC on 1 January.
 
-**Exact next step:** get the owner's three answers in the plan, then build items 1 to 6 on this branch, starting with item 1 and its regression test. Activate nothing and publish nothing without separate approval. P1B comes after that.
+**Exact next step:** ask the owner to approve publishing P1A. After release, read the first run: `208/208 squads`, real source replies for these clubs, and whether his alert watcher picks up IDs starting `registration:`, `arrival:` or `squad:`. Then P1B, receiving-club registration windows.
 
 ## Previous START HERE — Owner-approved consolidation roadmap (Codex, 2027-01-01)
 
