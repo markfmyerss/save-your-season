@@ -67,11 +67,11 @@ button.day:hover,button.day[aria-pressed="true"]{border-color:#a6c6fb}
 .sheet-tools select,.sheet-tools button{box-sizing:border-box;min-height:2.75rem}
 @media(max-width:780px){
   .sheet-heading{gap:.55rem}
-  .sheet-heading .sheet-tools{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);width:100%;gap:.45rem;align-items:stretch}
-  .sheet-tools label{min-width:0;font-size:.85rem}
-  .sheet-tools select{width:100%;min-width:0;margin-top:.25rem}
-  .sheet-tools button{width:100%;min-width:0;padding:.45rem .5rem;font-size:.85rem;white-space:normal;line-height:1.2}
-  .sheet-tools #reset-sheet{align-self:end}
+  .sheet-heading .sheet-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;gap:.45rem;align-items:stretch}
+  .sheet-tools label{display:block;position:relative;min-width:0}
+  .sheet-formation-label{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  #view-team-sheet .sheet-tools :is(select,button){box-sizing:border-box;width:100%;min-width:0;height:2.75rem;min-height:2.75rem;margin:0;padding:.25rem .45rem;font-size:.85rem;line-height:1.15;white-space:normal}
+  #view-team-sheet .sheet-tools select{-webkit-appearance:none;appearance:none;padding-inline:.45rem 1.6rem;text-align:center;text-align-last:center;background-color:var(--trial-control);background-image:linear-gradient(45deg,transparent 50%,var(--text) 50%),linear-gradient(135deg,var(--text) 50%,transparent 50%);background-size:.3rem .3rem;background-position:calc(100% - .95rem) 50%,calc(100% - .65rem) 50%;background-repeat:no-repeat}
   .sheet-tools #recommend-rotation[hidden]+#save-sheet{grid-column:1/-1}
 }
 .sheet-tools #reset-sheet{background:transparent}
@@ -667,7 +667,7 @@ Wikipedia contributors (<a href="https://creativecommons.org/licenses/by-sa/4.0/
 </section>
 <section id="view-team-sheet" class="panel stack united-sheet" aria-labelledby="squad-title" hidden>
 <div class="sheet-heading"><h2 id="squad-title">Team sheet</h2>
-<div class="sheet-tools"><label>Formation <select id="formation"><option>4-2-3-1</option><option>4-3-3</option><option>4-4-2</option><option>3-4-2-1</option><option>4-3-2-1</option><option>5-4-1</option><option>5-3-2</option></select></label><button type="button" id="reset-sheet">Reset lineup</button><button type="button" id="recommend-rotation">Recommend rotation</button><button type="button" class="primary" id="save-sheet" disabled>Save lineup</button></div></div>
+<div class="sheet-tools"><label><span class="sheet-formation-label">Formation</span> <select id="formation"><option>4-2-3-1</option><option>4-3-3</option><option>4-4-2</option><option>3-4-2-1</option><option>4-3-2-1</option><option>5-4-1</option><option>5-3-2</option></select></label><button type="button" id="reset-sheet">Reset lineup</button><button type="button" id="recommend-rotation">Recommend rotation</button><button type="button" class="primary" id="save-sheet" disabled>Save lineup</button></div></div>
 <div class="sheet-layout"><section class="stack sheet-board" aria-label="Starting eleven">
 <div class="sheet-section-head"><h3>Starting XI</h3><span id="sheet-formation" class="sheet-formation"></span></div><div id="pitch-lineup" class="sheet-pitch"></div><p class="source">Ability rating · Fitness percentage</p><p id="sheet-player" class="sheet-selection" hidden></p>
 <div class="sheet-feedback"><span id="sheet-save-state" class="sheet-save-state">Lineup active</span><p id="sheet-status" role="status">Select two players to swap, then save the lineup to use it at the next kick-off.</p></div>
