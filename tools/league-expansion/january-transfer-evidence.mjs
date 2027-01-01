@@ -22,7 +22,9 @@ export function expansionQuery({report,input,replies,attempted=new Set(),slot}){
  if(!Number.isSafeInteger(slot)||slot<0)throw Error("Invalid expansion request slot");
  const {clubs,people}=input,eligible=report.review.filter(r=>r.changedClubs.length&&people.has(r.key));
  const groups=[eligible.filter(r=>cross(r,clubs)),eligible.filter(r=>r.to&&!cross(r,clubs)),eligible.filter(r=>!r.to)];
- const candidates=groups.flatMap(g=>rotation(g.sort((a,b)=>a.id.localeCompare(b.id)),slot));
+ // MLS moves are always held for review, so they only use lookups left over.
+ const mls=r=>[r.from,r.to].some(c=>clubs.get(c)?.code==="usa.1");
+ const queue=groups.flatMap(g=>rotation(g.sort((a,b)=>a.id.localeCompare(b.id)),slot)),candidates=[...queue.filter(r=>!mls(r)),...queue.filter(mls)];
  const wanted=[];
  for(const r of candidates){
   const p=people.get(r.key),route=[r.to,r.from].map(c=>clubs.get(c)).filter(Boolean);
@@ -61,7 +63,7 @@ function corroborateType(rows,p,row,input,found){
  if(found.kind==="free"&&[...fees].some(n=>n>0))return {hold:"Free-transfer classification conflicts with a reported fee"};
  return {feeEur:found.kind==="free"?0:fees.size===1?[...fees][0]:null,classificationSource:typedSource};
 }
-function exactRegistration(row,p,input,rosters){
+export function exactRegistration(row,p,input,rosters){
  const target=rosters.get(row.to),origin=rosters.get(row.from),matches=a=>validDate(p.birth)&&a.dateOfBirth?.slice(0,10)===p.birth&&sourceNames(a).some(n=>names(p).some(x=>input.fold(n)===input.fold(x)));
  if(!target||!origin)return {hold:"Both club rosters must be available"};
  const matched=target.filter(matches);

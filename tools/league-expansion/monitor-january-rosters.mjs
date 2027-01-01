@@ -1,5 +1,6 @@
 // A5.7a: explicit, read-only expansion registration monitor. No transfer API,
 // ledger writes, publishing, or browser imports. Reports are evidence, not moves.
+import {releasedExpansion} from "./january-release-data.mjs";
 import {readFile} from "node:fs/promises";
 import {pathToFileURL} from "node:url";
 import {join} from "node:path";
@@ -22,15 +23,15 @@ export function defaultMlsRosterSeason(now){
  if(now>="2026-01-01"&&now<="2026-12-31")return "2026";
  throw Error("MLS roster season outside verified January rehearsal; specify a reviewed comparison season");
 }
-export async function monitorInputs(now,mlsSeason=defaultMlsRosterSeason(now),rehearsal=null){
+export async function monitorInputs(now,mlsSeason=defaultMlsRosterSeason(now),rehearsal=null,primaryEvents=null){
  const api=await loadLiveSquadInputs(),canon=api.worldCanonicalClub;
  if(!api.liveSquadModel.date(now)||!["2026","2027"].includes(mlsSeason))throw Error("Invalid date or MLS season");
- const [candidate,ratings,provider,reviewed,...cohorts]=await Promise.all([
-  "data/market-candidates/expansion-a5-candidate.json","data/league-expansion/ratings-values-a5-terms.json",
+ const [ratings,provider,reviewed,...cohorts]=await Promise.all([
+  "data/league-expansion/ratings-values-a5-mls.json",
   "api-football-clubs.json","live-squad-reviewed.json",
   ...["liga-portugal-a2a","eredivisie-a2b","mls-a2c"].map(x=>"data/league-expansion/"+x+".json")
  ].map(json));
- if(candidate.releaseApproved||candidate.selectable||candidate.liveSquads)throw Error("Expected inactive A5 candidate");
+ const released=await releasedExpansion(api);
  const {espn,sameClubSides}=primaryRosterRegistry(api),clubs=new Map(),providerIds=new Set(),espnIds=new Set();
  const add=(raw,code,id,expansion,season)=>{
   const club=canon(raw),providerId=provider.clubs[raw]?.[0];
@@ -41,7 +42,7 @@ export async function monitorInputs(now,mlsSeason=defaultMlsRosterSeason(now),re
  for(const raw of Object.keys(api.p2OpeningData.clubs))add(raw,...(espn.get(canon(raw))??[]),false,"2026");
  if(clubs.size!==142)throw Error("Unexpected primary club count");
  for(const [league,code] of Object.entries(codes)){
-  const list=candidate.additionalMarketClubs[league];
+  const list=released.cohorts[league];
   if(list?.length!==counts[league])throw Error("Unexpected cohort size: "+league);
   for(const raw of list){
    const c=ratings.clubContext[raw];
@@ -51,11 +52,12 @@ export async function monitorInputs(now,mlsSeason=defaultMlsRosterSeason(now),re
  }
  if(clubs.size!==208||Object.keys(provider.clubs).length!==208)throw Error("Unexpected combined club count");
  const events=new Map(api.liveSquadData.events.map(e=>[e.id,e]));
- for(const e of reviewed){
+ if(primaryEvents){events.clear();for(const e of primaryEvents)events.set(e.id,e);}
+ else for(const e of reviewed){
   if(events.has(e.id)&&JSON.stringify(events.get(e.id))!==JSON.stringify(e))throw Error("Conflicting reviewed event "+e.id);
   if(e.effective<=now)events.set(e.id,e);
  }
- const project=rehearsal?projectDraft({...rehearsal,now}):api.liveSquadModel.project(api.p2OpeningData,api.p2ExternalData,[...events.values()].filter(e=>e.effective<=now).sort((a,b)=>a.effective.localeCompare(b.effective)||a.id.localeCompare(b.id)),canon);
+ const project=rehearsal?projectDraft({...rehearsal,now}):api.liveSquadModel.project(api.p2OpeningData,released.external,[...events.values()].filter(e=>e.effective<=now).sort((a,b)=>a.effective.localeCompare(b.effective)||a.id.localeCompare(b.id)),canon);
  const people=new Map(),clubAliases=new Map();
  for(const c of clubs.values())for(const name of [c.club,provider.clubs[c.club]?.[1]])if(name){
   const alias=api.moveClub(name);
@@ -72,24 +74,24 @@ export async function monitorInputs(now,mlsSeason=defaultMlsRosterSeason(now),re
  }
  const sourceRows=new Map(cohorts.flatMap(c=>c.players.map(p=>[p.candidateId,p])));
  const rated=new Map(ratings.players.map(p=>[p.personKey,p]));
- for(const [raw,rows] of Object.entries(candidate.externalPatch.clubs))for(const p of rows){
-  const r=rated.get(p.key);
+ for(const [raw,rows] of Object.entries(released.clubs))for(const p of rows){
+  // Players approved after the rating ledger carry their own reviewed ESPN ID.
+  const added=Object.hasOwn(released.addedEspnIds,p.key)?released.addedEspnIds[p.key]:null;
+  const r=rated.get(p.key)??(added?{club:raw,candidateId:null}:null);
   if(!r||r.club!==raw)throw Error("Candidate/rating identity mismatch: "+p.key);
-  const source=sourceRows.get(r.candidateId)?.espn;
+  const source=added?{espnId:added}:sourceRows.get(r.candidateId)?.espn;
   if(people.has(p.key)){
    if(!project.edits.get(p.key)?.registrationChanged)throw Error("Unresolved primary/expansion identity overlap "+p.key);
-   if(rehearsal){
-    const moved=people.get(p.key);
-    Object.assign(moved,{espnId:source?.espnId?String(source.espnId):null,
-     aliases:[...new Set([...moved.aliases,source?.name,source?.fullName,source?.shortName].filter(Boolean))],
-     loanRestricted:p.expansion.loanRestricted,rightsClub:null});
-   }
+   const moved=people.get(p.key);
+   Object.assign(moved,{espnId:source?.espnId?String(source.espnId):null,
+    aliases:[...new Set([...moved.aliases,source?.name,source?.fullName,source?.shortName].filter(Boolean))],
+    ...(rehearsal?{loanRestricted:p.expansion.loanRestricted,rightsClub:null}:{})});
    continue;
   }
   people.set(p.key,{key:p.key,club:canon(raw),name:p.name,birth:p.birth,aliases:[...(p.aliases??[]),source?.name,source?.fullName,source?.shortName].filter(Boolean),
    espnId:source?.espnId?String(source.espnId):null,tm:p.tm,overall:p.overall,loanRestricted:p.expansion.loanRestricted,rightsClub:p.expansion.rightsClub?canon(p.expansion.rightsClub):null,formerListing:r.evidence?.usage?.formerClub?canon(r.evidence.usage.club):null});
  }
- return {clubs,people,version:candidate.version,fold:api.valuationKey,sameClubSides,resolveClub};
+ return {clubs,people,version:released.version,fold:api.valuationKey,sameClubSides,resolveClub};
 }
 
 // External roster envelopes must identify the requested MLS competition,
@@ -113,7 +115,10 @@ export function validateRosterAthletes(athletes){
  }
  return athletes;
 }
-export function detectRegistrationChanges({clubs,people,version,fold},rosters,{previous=null,now}={}){
+// Owner-approved 31 December 2026. Victor Andersson (Vitória Guimarães) was born
+// 2004-10-22 according to AIK; ESPN lists another date for the same player ID.
+const knownWrongBirths=new Map([["334029","1995-06-24"]]);
+export function detectRegistrationChanges({clubs,people,version,fold,rejected=new Set()},rosters,{previous=null,now}={}){
  const nameKey=(n,b)=>fold(n)+"|"+b;
  const byName=new Map(),byId=new Map();
  const add=(map,k,p)=>{if(!map.has(k))map.set(k,new Set());map.get(k).add(p.key);};
@@ -133,6 +138,13 @@ export function detectRegistrationChanges({clubs,people,version,fold},rosters,{p
    if(birth)for(const n of [a.fullName,a.displayName,a.shortName])if(n)
     for(const key of byName.get(nameKey(n,birth))??[])matches.add(key);
    const linked=byId.get(id)??new Set();
+   // ESPN sometimes omits a birth date, and has one reviewed wrong date. Accept
+   // only the reviewed ESPN ID with the exact name; any other date conflicts.
+   // Confirming a transfer still needs a matching date (exactRegistration).
+   if(!matches.size&&linked.size===1&&(!birth||knownWrongBirths.get(id)===birth)){
+    const key=[...linked][0],p=people.get(key),own=new Set([p.name,...p.aliases].filter(Boolean).map(fold)),listed=[a.fullName,a.displayName].filter(Boolean);
+    if(listed.length&&listed.every(n=>own.has(fold(n))))matches.add(key);
+   }
    // Exact name + DOB required even for a mapped provider ID. Disagreement
    // or multiple identities is held, never silently resolved by a fuzzy name.
    if(matches.size!==1||[...linked].some(k=>!matches.has(k))||[...matches].some(k=>people.get(k).espnId&&people.get(k).espnId!==id)){
@@ -142,6 +154,8 @@ export function detectRegistrationChanges({clubs,people,version,fold},rosters,{p
     continue;
    }
    const key=[...matches][0];
+   // Owner-reviewed mistaken identity: another person listed under this player.
+   if(rejected.has(key+"|"+club))continue;
    if(!locations.has(key))locations.set(key,[]);
    locations.get(key).push({club,id});
   }
@@ -185,8 +199,8 @@ export function retainRosterSnapshots(report,previous=null){
  }
  return {...report,snapshot,snapshotDates,snapshotSeasons,freshSnapshotClubs:Object.keys(report.snapshot).sort()};
 }
-export async function collectMonitor({now,cache,previous,mlsSeason,rehearsal,loadRoster}){
- const input=await monitorInputs(now,mlsSeason,rehearsal),rosters=new Map(),clubs=[...input.clubs.values()];
+export async function collectMonitor({now,cache,previous,mlsSeason,rehearsal,loadRoster,primaryEvents}){
+ const input=await monitorInputs(now,mlsSeason,rehearsal,primaryEvents),rosters=new Map(),clubs=[...input.clubs.values()];
  if(previous&&(previous.profile!==input.version||previous.active!==false||previous.date>now))throw Error("Previous snapshot is not from this profile/date");
  for(let i=0;i<clubs.length;i+=6)await Promise.all(clubs.slice(i,i+6).map(async c=>{
   try{

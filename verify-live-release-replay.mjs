@@ -7,7 +7,7 @@ import {join} from "node:path";
 import {fileURLToPath} from "node:url";
 import {loadLiveSquadInputs,loadReleaseReplay} from "./live-squad-rosters.mjs";
 const {makeContext}=createRequire(import.meta.url)("./verify-career-runtime.cjs");
-const root=fileURLToPath(new URL(".",import.meta.url)),api=await loadLiveSquadInputs(),replay=await loadReleaseReplay(api);
+const root=fileURLToPath(new URL(".",import.meta.url)),api=await loadLiveSquadInputs(),{replay}=await loadReleaseReplay(api);
 const dir=mkdtempSync(join(tmpdir(),"sys-release-replay-"));
 try{
  for(const n of readdirSync(root))if(![".git","live-squad-data.js"].includes(n))symlinkSync(join(root,n),join(dir,n));

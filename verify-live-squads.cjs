@@ -21,11 +21,12 @@ const ext=Object.values(external.clubs).flat().find(e=>Number.isInteger(e.overal
 const moveExt={...event,id:"external",key:ext.key,from:ext.club,to:"Arsenal"};
 assert(project([moveExt]).externalKeys.has(ext.key));
 assert.equal(project([moveExt]).clubs.get("Arsenal").filter(p=>p.row[0]===ext.key).length,1);
-model.project(primary,external,ledger.events);
 // The real ledger must also open a brand-new career in the current release.
 {const last=ledger.events.at(-1)?.effective??"2027-01-01",later=new Date(Date.parse(last)+30*864e5).toISOString();
  const fresh=makeContext("Arsenal",true,null,__dirname,later);
- assert.equal(fresh.run("liveSquadEvents.length"),ledger.events.length,"A new career must load every published transfer");}
+ assert.equal(fresh.run("liveSquadEvents.length"),ledger.events.length,"A new career must load every published transfer");
+ // Same strict check as the sync, on the player list new careers use.
+ model.project(primary,fresh.run("p2OpeningProfile.externalData"),ledger.events,fresh.run("worldCanonicalClub"));}
 (async()=>{
 const dir=fs.mkdtempSync(path.join(os.tmpdir(),"sys-live-squads-"));
 try{

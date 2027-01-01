@@ -24,14 +24,19 @@ jobs:
         # Remove these env lines to switch it off.
         env:
           API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+          # Portuguese and Dutch squads, watch only. Remove to switch it off.
+          EXPANSION_WATCH: 'on'
       - run: node verify-live-squads.cjs
       - run: node verify-live-release-replay.mjs
+      - run: node verify-january-watch.mjs
       - run: node tools/league-expansion/verify-january-routes.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: live-squad-review
-          path: live-squad-review.json
+          path: |
+            live-squad-review.json
+            expansion-squad-review.json
           if-no-files-found: ignore
       - name: Publish only confirmed ledger changes
         env:

@@ -26,9 +26,11 @@ export async function loadReleaseReplay(api){
  const src=(await Promise.all(["market-expansion-policy.js","expansion-release.js","boundary-squads.js","pinned-squad-additions.js"].map(read))).join("\n");
  const {policy,release,boundary}=runInNewContext(src+"\n({policy:marketExpansionPolicy,release:{...expansionRelease,externalPatch:{...expansionRelease.externalPatch,clubs:Object.fromEntries(Object.entries(expansionRelease.externalPatch.clubs).map(([club,rows])=>[club,[...rows,...(pinnedSquadAdditions.clubs[club]??[])]]))}},boundary:boundarySquadRelease})",{structuredClone});
  const {externalData:base,additionalMarketClubs}=policy.prepareRelease(api.p2ExternalData,release),externalData={...base,clubs:{...base.clubs,...boundary.clubs}};
- return (events,through)=>{
+ const replay=(events,through)=>{
   const args={profile:release.version,primary:api.p2OpeningData,external:externalData,cohorts:additionalMarketClubs,primaryEvents:events,events:[],through,canonical:api.worldCanonicalClub};
   try{api.liveSquadModel.project(args.primary,args.external,api.liveSquadModel.expansionPrefix(args),args.canonical);}
   catch(e){throw Error("New careers cannot load this move yet; review needed ("+e.message+")");}
  };
+ // The player list new careers really use, including Portugal, the Netherlands and MLS.
+ return {replay,external:externalData};
 }
