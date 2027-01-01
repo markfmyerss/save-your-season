@@ -34,6 +34,11 @@ Published with explicit owner approval. Main was `269c1aa` before it. No known b
 - Published to main with owner approval from `fix/standings-footer` at `6a6eee7` on 2027-01-01. Managed-league standings now appear immediately beneath the title and tabs, followed by the colour key, league rules and season/update note, before latest results. The managed-club legend key uses the existing club accent, matching the highlighted row. No data or logic changes; World view unchanged.
 - Changed `career.html`, `touchline.css` and `verify-club-color-accents.cjs` (new cache suffix and legend check). HTML parser confirmed the element order; jersey and club accent Node tests pass for 208 palettes. Browser/mobile visual check outstanding. Main verified: element order and cache suffix correct. Live Pages deployment and mobile appearance not independently verified.
 
+## Standings highlight cleanup — scoped UI candidate (2027-01-01)
+
+- On `fix/standings-cleanup`, not published. Removed the redundant inner managed-club stripe from managed, World and European tables. Kept the club-tinted row and bold text, rank/qualification/relegation indicators, and bold points; removed the separate points-cell background in the managed table. Owner confirmed the preceding footer release is live. No data or logic changes.
+- Changed `touchline.css`, `career.html` cache suffix and `verify-club-color-accents.cjs`. Both Node UI regression tests passed for 208 palettes, including stripe removal and transparent points cell. Browser visual check outstanding. Next: owner approval to publish.
+
 ## Previous START HERE — Phase C1 proposal awaiting the owner (Claude, 2027-01-01)
 
 Main is unchanged at `269c1aa`. Research and plan only: no runtime file changed.
