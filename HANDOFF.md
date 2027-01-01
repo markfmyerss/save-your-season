@@ -45,7 +45,7 @@ Published with explicit owner approval. Main was `269c1aa` before it. No known b
 
 ## Latest results spacing — scoped UI candidate (2027-01-01)
 
-- On `fix/latest-results-spacing`, not published. Grouped Latest results, its list and completed-match selector in a compact section with .6rem gap and zero heading margin. Empty result list is hidden with `:empty`, eliminating the extra grid gap; populated results and selector retain existing IDs and behavior. Only `career.html` inline styles/markup changed. HTML parser layout check and both club-colour Node regressions passed. Browser/mobile visual check outstanding. Next: owner publication approval.
+- Owner approved publication from `fix/latest-results-spacing` on 2027-01-01. Grouped Latest results, its list and completed-match selector in a compact section with .6rem gap and zero heading margin. Empty result list is hidden with `:empty`, eliminating the extra grid gap; populated results and selector retain existing IDs and behavior. Only `career.html` inline styles/markup changed. HTML parser layout check and both club-colour Node regressions passed. Browser/mobile visual check outstanding; verify after Pages deployment.
 
 ## Previous START HERE — Phase C1 proposal awaiting the owner (Claude, 2027-01-01)
 
