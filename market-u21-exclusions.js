@@ -1,5 +1,5 @@
 // 2026/27 registered Premier League U21s awaiting a league appearance.
-const marketAppearanceWeek = 17;
+const marketAppearanceWeek = 18;
 const inactiveMarketU21s = [
   [
     "AFC Bournemouth",
@@ -87,10 +87,6 @@ const inactiveMarketU21s = [
   ],
   [
     "Liverpool",
-    "Giovanni Leoni"
-  ],
-  [
-    "Liverpool",
     "Jayden Danns"
   ],
   [
@@ -112,10 +108,6 @@ const inactiveMarketU21s = [
   [
     "Manchester United",
     "Jaydan Kamason"
-  ],
-  [
-    "Manchester United",
-    "Tyler Fletcher"
   ],
   [
     "Manchester United",
