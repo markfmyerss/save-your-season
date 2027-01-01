@@ -1,6 +1,17 @@
 # Save Your Season — league expansion handoff
 
-## START HERE — MLS PUBLISHED; Phase B leagues are all live (Claude, 2027-01-01)
+## START HERE — Phase C1 proposal awaiting the owner (Claude, 2027-01-01)
+
+Main is unchanged at `269c1aa`. Research and plan only: no runtime file changed.
+
+- **Proposal:** [PHASE-C1-PROPOSAL.md](tools/league-expansion/PHASE-C1-PROPOSAL.md). Liga Portugal and Eredivisie playable in new careers, both cups, save version 10. Five owner decisions at the end.
+- **Live fault found, not fixed:** 934 of 935 Portuguese and Dutch players have only a broad position, so the match engine plays every affected outfield player out of position at 80% of his ability. It affects these clubs in detailed European matches, and signings from them. MLS rows use the same labels. Changing existing careers needs the owner's decision.
+- **Checked:** no scheduled run of the background refresh yet at 14:37 UTC (two manual runs passed); ESPN lists no Sprint playoff fixtures; MLS has not confirmed level two-leg ties or who hosts the second leg (2027/28 only; Sprint playoffs are single matches).
+- **Files:** `PHASE-C1-PROPOSAL.md`, `PHASE_B_C_TODO.md`, `HANDOFF.md`.
+
+**Exact next step:** get the owner's answers. Build nothing before that. Then follow the proposal's build order, starting with detailed positions. Real Sprint playoff results are still needed before 8 May 2027.
+
+## Previous START HERE — MLS PUBLISHED; Phase B leagues are all live (Claude, 2027-01-01)
 
 Main is `269c1aa`, published with explicit owner approval and merged here. No known broken checks.
 

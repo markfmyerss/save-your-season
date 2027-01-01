@@ -76,6 +76,8 @@
 
 ### C1 — European launch, club selection and opening rosters
 
+**2027-01-01: proposal written, awaiting the owner. Nothing built.** [PHASE-C1-PROPOSAL.md](tools/league-expansion/PHASE-C1-PROPOSAL.md). It moves the two cups forward from C2.
+
 - [ ] Confirm the Phase B release baseline and source refresh health. Audit all 36 Portugal/Netherlands squads for sufficient positions, keepers, verified real players, loan rights, ratings, potentials, finances, role coverage and club branding. Reuse A data, update only separate reviewed versioned overlays; obtain approval for any new estimates or roster admissions.
 - [ ] **DECISION:** agree opening selection policy for thin/uncertain squads, lower-tier treatment and domestic cup scope; no generic fake roster fillers for missing verified players. League capabilities activate playable selection only after readiness checks.
 - [ ] Expand `league-world.js`, `index.html`, `club-selection.js`, `career-bootstrap.js`, `career-league.js` and related validation to support selection and exact coherent opening results/remaining fixtures, correct badges, time zones, local league settings, currencies and defaults. Keep older selection links valid; do not change owner-selected currency logic.
