@@ -52,7 +52,7 @@ All schedules are GitHub Actions UTC cron expressions under `.github/workflows/`
 | `refresh-european-competitions.yml` | `53 */3 * * *` | UEL/UECL data |
 | `refresh-domestic-cups.yml` | `21 2,8,14,20 * * *` | FA Cup, Carabao Cup, Copa del Rey |
 | `refresh-market-u21.yml` | `23 */6 * * *` | PL under-21 eligibility exclusions |
-| `refresh-simulation-data.yml` | `37 12 * * 2` | Weekly PL squad values, lineups, starting loans and league/player-stat inputs |
+| `refresh-simulation-data.yml` | `37 12 * * 2`, retry `37 12 * * 0,1,3-6` | Weekly PL squad values, lineups, starting loans and league/player-stat inputs. The daily retry does nothing unless the previous run failed |
 | `refresh-live-squads.yml` | `11 */6 * * *` | Validated confirmed January transfer ledger; held-candidate review artifact |
 
 See `tools/phase2/README.md` for the offline weekly-debut compiler. It creates drafts, does not deploy a catalogue, and its own documentation explicitly says there is no automatic scheduled intake configured. A weekly *legacy* PL simulation-data refresh is not an automatic revision of P2 ratings.

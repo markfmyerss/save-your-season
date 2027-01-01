@@ -4,6 +4,8 @@
 
 Published with explicit owner approval. Main was `269c1aa` before it. No known broken checks.
 
+- **Verified after release:** Pages deployed `4225d1d`; refresh run 53169414057, started by hand, passed with its cup step; on saveyourseason.com a new Rio Ave career opened with its squad and real fixtures. Old careers were checked in Chrome on the exact release files before publishing, not on the live address (no old save was available there).
+
 - **Left off main, as before:** the older January tools and ledger changes that the approval did not cover (`january-release-data.mjs`, `january-transfer-*.mjs`, `monitor-january-rosters.mjs`, two `verify-a5-january-*` tests, the draft ledger).
 
 - **Built, owner approved:** Liga Portugal and Eredivisie playable in new careers, both cups, save version 10. Report, limits, publishing plan and switch-off: [PHASE-C1-RELEASE.md](tools/league-expansion/PHASE-C1-RELEASE.md).
@@ -12,6 +14,7 @@ Published with explicit owner approval. Main was `269c1aa` before it. No known b
 - **Main files:** `league-world.js`, `career-clubs.js`, `world-season.js`, `career-league.js`, `p2-opening-catalogue.js`, `market-expansion-policy.js`, `budgets.js`, `domestic-cups.js`, `pinned-cup-data.js`, `refresh-pinned-cups.mjs`, `calendar.js`, and the `verify-pinned-*` tests.
 
 - **Squads:** all 36 clubs open. `pinned-squad-additions.js` adds three approved players in squad version `p2-market-expansion-v4-pinned`. The January tools and sync guard read it. Background scoring is still fitted to the squads before it, so older careers' rates do not move.
+- **Weekly player data, daily retry (published with owner approval):** `refresh-simulation-data.yml` checks again each day after a failed run, until one passes. Test: `python3 tools/verify-weekly-retry.py`. The 29 December run failed because the source's `gw17.csv` was missing; a run by hand on 1 January passed.
 
 **Exact next step:** check that the scheduled background refresh has run, including its cup step. The owner keeps the transfer limit at 45. Open: 109 players without an exact role. Real MLS Sprint playoff results are still needed before 8 May 2027.
 
