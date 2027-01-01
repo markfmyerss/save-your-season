@@ -1,6 +1,18 @@
 # Save Your Season — league expansion handoff
 
-## START HERE — MLS (B4) built on the branch, NOT published (Claude, 2027-01-01)
+## START HERE — MLS PUBLISHED; Phase B leagues are all live (Claude, 2027-01-01)
+
+Main is `269c1aa`, published with explicit owner approval and merged here. No known broken checks.
+
+- **Live:** new careers track ten leagues, including MLS, on save version 9. Existing careers keep seven or nine.
+- **Verified on saveyourseason.com:** a nine-league career made before this release opened unchanged without MLS; a new career reopened and showed the MLS page.
+- **Refresh:** run 53150221134, started by hand, passed and confirmed both served data files. GitHub runs this repository's hourly schedules only every 5 to 9 hours, so a late first scheduled run is normal. Check that one has happened.
+- **Do not roll back the whole release.** Use the tested switch-off in [PHASE-B4-MLS.md](tools/league-expansion/PHASE-B4-MLS.md).
+- **Left off main, as before:** the older January tools and ledger changes that the approval did not cover.
+
+**Exact next step:** support real Sprint playoff results before 8 May 2027, once ESPN lists them, and replace any rule MLS confirms. Then ask the owner about Phase C. Open owner decision: first-season strength scale in the original seven leagues.
+
+## Previous START HERE — MLS (B4) built on the branch (Claude, 2027-01-01)
 
 Main is unchanged at `46db040`. No known broken checks.
 

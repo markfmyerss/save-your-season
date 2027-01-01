@@ -56,7 +56,8 @@
 - [x] Integrate MLS as background-only using its verified format; display conference tables, standings, phase, fixtures and postseason in World views with clear dates and coverage. Use real scores where verified; score-only simulation otherwise. Calibrate from appropriate recent MLS scores with documented assumptions.
 - [x] Integrate with existing MLS roster/rights gates (`market-expansion-policy.js`, opening loan handling, A5 transition review); keep unverified salary-cap/slot/registration values withheld and MLS review policy intact. Prevent double aging, duplicate academy intakes, duplicate budget resets or lost loans through Sprint and subsequent transitions. Do not expose European July/January conventions as MLS rules.
 - [x] Tests: fixtures, calendar edges, playoff seeding/ties/brackets, season state and winner, correct no-promotion behavior, cross-season save/load, transfers/loans on both sides of transition, no UEFA leakage, old careers unaffected. If MLS official facts or owner decisions are missing, deliver a separately tested European B candidate rather than marking MLS complete.
-- [ ] Before release: recheck the assumptions in [PHASE-B4-MLS.md](tools/league-expansion/PHASE-B4-MLS.md), then get separate owner approval to publish.
+- [x] Rules rechecked and MLS published to main (`269c1aa`) with owner approval, 2027-01-01.
+- [ ] Read real Sprint playoff results before 8 May 2027, once ESPN lists them.
 
 ### B5 — Persistence, calibration and release candidate
 
