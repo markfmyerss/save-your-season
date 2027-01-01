@@ -40,11 +40,18 @@ function rankLaLiga(rows, matches, overallOrder) {
   return [...groups.values()].flatMap(resolveTie);
 }
 
+// 2026/27 registration dates: winter [opens, closes], summer closes. Later seasons
+// assume the same. Spain: RFEF circular 84, article 23. Portugal: league notice
+// no. 1. Netherlands: KNVB. MLS has not published its 2027 dates, so it has none.
+const transferWindowDates={
+  "premier-league":["01-01","02-01","09-01"],championship:["01-01","02-01","09-01"],
+  bundesliga:["01-01","02-01","09-01"],"ligue-1":["01-01","02-01","09-01"],
+  "serie-a":["12-28","02-01","09-01"],
+  "la-liga":["01-02","02-01","09-01"],"segunda-division":["01-02","02-01","09-01"],
+  "liga-portugal":["01-04","02-01","09-04"],eredivisie:["01-04","02-02","09-02"],
+};
 function winterTransferWindow(year, laLiga, id) {
-  if(id==="serie-a")return {opening:year+"-12-28",closing:(year+1)+"-02-01"};
-  // Portugal (league notice no. 1) and the Netherlands (KNVB), 2026/27. Later seasons assume the same dates.
-  if(id==="liga-portugal"||id==="eredivisie")return {opening:(year+1)+"-01-04",closing:(year+1)+(id==="eredivisie"?"-02-02":"-02-01")};
-  // La Liga's 2026/27 dates are confirmed. The same dates are used for the simulated 2027/28 season.
-  const day = laLiga ? "02" : "01";
-  return {opening:(year + 1) + "-01-" + day, closing:(year + 1) + "-02-" + day};
+  const [opens,closes]=transferWindowDates[id]??transferWindowDates[laLiga?"la-liga":"premier-league"];
+  return {opening:(opens>"06-30"?year:year+1)+"-"+opens,closing:(year+1)+"-"+closes};
 }
+function summerTransferDeadline(id) { return "-"+(transferWindowDates[id]??transferWindowDates["premier-league"])[2]; }
