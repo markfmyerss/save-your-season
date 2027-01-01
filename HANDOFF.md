@@ -24,6 +24,11 @@ Published with explicit owner approval. Main was `269c1aa` before it. No known b
 - Changed `club-branding.js`, `career.html` (including cache suffix), and `verify-team-sheet-colors.cjs`. Node regression passed for all 208 registered club palettes, including 4.5:1 minimum text contrast and status-style checks. Full browser verification not performed: local Chromium executable unavailable.
 - Verified on saveyourseason.com: existing Arsenal career opened; the new cache-versioned asset was served, all ten outfield markers computed to #EF0107 with black role text, and the goalkeeper retained yellow. No lineup changes made. Other clubs tested by the Node regression, not individually in the live browser. Expansion work and existing career versions are unchanged.
 
+## Club colour accents — scoped UI candidate (2027-01-01)
+
+- Implemented on `fix/club-color-accents`, pending explicit publication approval. Seven changes: managed domestic/world/European table highlights, squad heading, cup bracket outline, selected lineup players, two-club match statistics, scoring-club goal animations and commentary. Existing green navigation, fitness, discipline, results and qualification marks remain unchanged. Primary hex for fills; contrast-adjusted tints for text/outlines; away secondary colour or patterned segment only for similar match-stat colours. No changes to simulation, save fields, club palettes or expansion data.
+- Files: `club-branding.js`, `touchline.css`, `touchline-ui.js`, `matchday-ui.js`, `career.html` (cache suffixes), `verify-team-sheet-colors.cjs`, new `verify-club-color-accents.cjs`. Both Node tests passed (208 palettes, contrast, match-stat sides/shares/clashes, goal feed and both scoring sides); changed scripts pass syntax checks. Full live and mobile browser verification still outstanding because local Chromium executable is unavailable. Next: owner approval before publishing, then verify served assets and rendered team surfaces.
+
 ## Previous START HERE — Phase C1 proposal awaiting the owner (Claude, 2027-01-01)
 
 Main is unchanged at `269c1aa`. Research and plan only: no runtime file changed.
