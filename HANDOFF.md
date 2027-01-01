@@ -1,6 +1,17 @@
 # Save Your Season — league expansion handoff
 
-## START HERE — Portugal and Netherlands PUBLISHED; MLS (B4) is next (Claude, 2027-01-01)
+## START HERE — MLS (B4) proposal awaiting the owner (Claude, 2027-01-01)
+
+Main is unchanged at `46db040`. No runtime file changed in this checkpoint and no known broken checks.
+
+- **Proposal:** [PHASE-B4-PROPOSAL.md](tools/league-expansion/PHASE-B4-PROPOSAL.md). Real 2027 Sprint Season and playoffs, then the official 2027/28 format. New careers only, save version 9.
+- **Correction:** conferences exist only in the Sprint Season. From 2027/28 MLS uses one table and five divisions.
+- **Files:** `PHASE-B4-PROPOSAL.md`, `model-mls-schedule.cjs` (feasibility check, not game code), `PHASE_B_C_TODO.md`, `HANDOFF.md`.
+- **Refresh:** no scheduled run of the Portugal and Netherlands refresh had appeared at the last check; only the manual run. Check again.
+
+**Exact next step:** get the owner's answer. Write no adapter and no save version 9 before it. Recheck MLS's undecided rules (tied series, second-leg host, Sprint playoff dates) before building and again before release.
+
+## Previous START HERE — Portugal and Netherlands PUBLISHED (Claude, 2027-01-01)
 
 Main is `46db040`, published with explicit owner approval and merged here. No known broken checks.
 
