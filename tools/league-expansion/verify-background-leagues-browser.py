@@ -56,12 +56,12 @@ with sync_playwright() as pw:
  assert p.locator('#eps-table tr').count()==5 and 'five playable' in p.locator('#eps-scope').text_content()
  print('PASS existing career from main: byte-identical, seven leagues in World, five-country ranking',flush=True)
 
- # 2. The chooser offers no Portuguese or Dutch club; a new career simulates both.
+ # 2. Portuguese and Dutch clubs sit behind their own league buttons (Phase C1).
  p.goto(base+'site/index.html');p.wait_for_selector('.club-choice')
  cards=' '.join(p.locator('.club-choice').all_text_contents())
  assert 'Ajax' not in cards and 'Benfica' not in cards
  url,new=start('site','Arsenal')
- save=json.loads(new['raw']);assert save['version']==9 and save['world']['version']==7 and len(save['world']['leagues'])==10
+ save=json.loads(new['raw']);assert save['version']==10 and save['world']['version']==8 and len(save['world']['leagues'])==10
  for league,leader in (('liga-portugal','FC Porto'),('eredivisie','PSV Eindhoven')):
   for width in (1280,390,320):
    p.set_viewport_size({'width':width,'height':844})
@@ -74,7 +74,7 @@ with sync_playwright() as pw:
    if shots: p.screenshot(path=str(shots/f'{league}-{width}.png'))
   assert p.locator('#world-fixture-list li').count()==24
  p.evaluate("location.hash='#table/background/eredivisie/2026'");p.wait_for_timeout(300)
- note=p.locator('#world-zones').inner_text();assert '1st Champions League, 2nd–3rd Europa League, 4th Conference League' in note,note
+ note=p.locator('#world-zones').inner_text();assert '1 in the Champions League, 2 in the Europa League including the cup winner, and 1 in the Conference League' in note,note
  p.evaluate("location.hash='#champions'");p.wait_for_timeout(500)
  eps=p.locator('#eps-table').text_content();assert p.locator('#eps-table tr').count()==7 and 'Portugal' in eps and 'Netherlands' in eps,eps
  assert 'records unavailable' not in p.locator('#champions-content').evaluate("e=>document.body.innerText")
@@ -98,7 +98,7 @@ with sync_playwright() as pw:
  assert json.loads(saved()['raw'])['world']==json.loads(played['raw'])['world'],'world changed on reload'
  print('PASS played to',p.evaluate('iso(simulationDate)'),grew,'and reloaded',flush=True)
 
- # 4. Published main cannot open a version 9 career, and leaves it untouched.
+ # 4. Published main cannot open a version 10 career, and leaves it untouched.
  latest=saved();cid=p.evaluate('careerId');assert not errs,errs
  p.goto(url.replace('/site/','/main/'));p.wait_for_function("document.querySelector('#career-loading')?.textContent.includes('could not be opened safely')",timeout=30000)
  kept=p.evaluate(RECORD,cid);assert kept['raw']==latest['raw'] and kept['revision']==latest['revision']
@@ -131,7 +131,7 @@ with sync_playwright() as pw:
   p.wait_for_timeout(100)
  else: raise AssertionError('import did not create a career: '+p.locator('body').inner_text()[:600])
  versions=p.evaluate("async()=>Promise.all((await listCareerRecords()).map(async r=>{const s=parseSeasonSave((await getCareerRecord(r.id)).raw);return [s.version,s.world.leagues?.length??7]}))")
- assert sorted(versions)==[[7,7],[9,10],[9,10]],versions
+ assert sorted(versions)==[[7,7],[10,10],[10,10]],versions
  print('PASS backup import keeps ten leagues; the older career stays on seven',flush=True)
  assert not errs,errs
  assert not missing,missing

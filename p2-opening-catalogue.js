@@ -783,7 +783,7 @@ function p2OpenManagedSquad(rows){
  snapshot.players=rows.map(p=>({...p,id:"career-"+p2Fold(p.name),currentClubId:managedClubId}));
  if(new Set(snapshot.players.map(p=>p.id)).size!==rows.length)throw Error("Duplicate opening squad identity");
 }
-const p2ManagesPinnedClub=worldLeagueIsPinned(careerStartLeague(managedClub)?.id);
+const p2ManagesPinnedClub=typeof careerStartLeague==="function"&&worldLeagueIsPinned(careerStartLeague(managedClub)?.id);
 if(p2OpeningEnabled&&!restoredSeason&&!p2ManagesPinnedClub)p2OpenManagedSquad(p2PrimaryRoster(managedClub));
 
 // The external roster audit is unfinished. Its existing match/cup inputs may

@@ -27,7 +27,7 @@ const premierCareerClubs = startingTable.map(([club]) => club);
 const careerLeagueCatalog = createWorldOpeningCatalog({...Object.fromEntries(Object.entries(secondTierLeagueData).map(([id,d])=>[id,d.table.map(r=>r[0])])),"premier-league":premierCareerClubs,"la-liga":[...laLigaClubNames],...Object.fromEntries(europeanScouting.filter(l=>worldContinentalLeague(l.key)).map(l=>[l.key,l.clubs.map(c=>c.name)]))});
 // Phase C1: the Portuguese and Dutch clubs are kept apart from the original
 // catalogue, which older careers still use to tell where a club belongs.
-const careerPinnedCatalog = createWorldOpeningCatalog(worldScopedClubs);
+const careerPinnedCatalog = createWorldOpeningCatalog(Object.fromEntries(Object.entries(worldScopedClubs).filter(([id])=>worldLeagueIsPinned(id))));
 const careerStartCatalog = id => worldLeagueIsPinned(id) ? careerPinnedCatalog : careerLeagueCatalog;
 const careerStartLeague = club => careerLeagueCatalog.leagueFor(club) ?? careerPinnedCatalog.leagueFor(club);
 // Too few verified players for a full squad. They stay opponents until reviewed

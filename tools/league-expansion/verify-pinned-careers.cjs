@@ -112,7 +112,7 @@ const pinned=['liga-portugal','eredivisie'],reopen=(t,raw)=>{t.c.reopenRaw=raw;r
       for(const name of fs.readdirSync(root))if(!['.git','league-world.js'].includes(name))fs.symlinkSync(path.join(root,name),path.join(dir,name));
       const source=fs.readFileSync(path.join(root,'league-world.js'),'utf8'),off=source.replace('const pinnedCareersOpen=true;','const pinnedCareersOpen=false;');assert.notEqual(off,source);
       fs.writeFileSync(path.join(dir,'league-world.js'),off);
-      const t=career('Arsenal',null,dir);assert(await t.run('storeSeason()'));const save=JSON.parse(t.c.savedRaw);assert.equal(save.version,9);assert.equal(Object.hasOwn(save.opening.cups,'taca'),false);
+      const t=career('Arsenal',null,dir);assert(await t.run('storeSeason()'));const save=JSON.parse(t.c.savedRaw);assert.equal(save.version,9);assert.equal(t.run('Object.hasOwn(seasonOpening.cups,"taca")'),false);
       assert.equal(t.run('canStartCareerAt("Benfica")'),false);assert.equal(t.run('canStartCareerAt("Arsenal")'),true);
       t.c.raw10=JSON.stringify(sample.save);const open=career(null,plain(t.run('parseSeasonSave(raw10)')),dir);assert.equal(open.run('managedClub'),'Ajax Amsterdam');assert(await open.run('storeSeason()'));assert.equal(JSON.parse(open.c.savedRaw).version,10);
       console.log('PASS switch-off');

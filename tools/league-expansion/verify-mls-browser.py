@@ -62,7 +62,7 @@ with sync_playwright() as pw:
    if shots: p.screenshot(path=str(shots/f'mls-{name}-{width}.png'),full_page=True)
   p.set_viewport_size({'width':1280,'height':900})
  p.goto(base+'site/index.html');p.wait_for_selector('.club-choice');assert 'Inter Miami' not in ' '.join(p.locator('.club-choice').all_text_contents())
- url,new=start('site','Arsenal');save=json.loads(new['raw']);assert save['version']==9 and save['world']['leagues'][-1]=='mls'
+ url,new=start('site','Arsenal');save=json.loads(new['raw']);assert save['version']==10 and save['world']['leagues'][-1]=='mls'
  show=lambda year:(p.evaluate("h=>location.hash=h",f'#table/background/mls/{year}'),p.wait_for_timeout(400))
  show(2026);assert p.locator('#background-league-title').inner_text()=='MLS · 2027 Sprint' and 'Starts 19 February' in p.locator('#world-summary').inner_text()
  assert p.locator('#world-mls-view option').all_text_contents()==['Eastern Conference','Western Conference','All clubs (Supporters’ Shield)']

@@ -86,3 +86,4 @@ h1 {margin:0;font:700 clamp(2.4rem,6vw,4.15rem)/1 "IBM Plex Sans Condensed",syst
 .save-delete {font-size:.82rem}
 .club-choice:disabled { opacity: .55; cursor: not-allowed; }
 .club-choice-note { display: block; margin-top: .2rem; font-size: .72rem; font-weight: 500; line-height: 1.3; }
+@media (max-width:360px) { .site-header .brand { flex-wrap: wrap; } }
