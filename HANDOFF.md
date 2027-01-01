@@ -36,8 +36,8 @@ Published with explicit owner approval. Main was `269c1aa` before it. No known b
 
 ## Standings highlight cleanup — scoped UI candidate (2027-01-01)
 
-- On `fix/standings-cleanup`, not published. Removed the redundant inner managed-club stripe from managed, World and European tables. Kept the club-tinted row and bold text, rank/qualification/relegation indicators, and bold points; removed the separate points-cell background in the managed table. Owner confirmed the preceding footer release is live. No data or logic changes.
-- Changed `touchline.css`, `career.html` cache suffix and `verify-club-color-accents.cjs`. Both Node UI regression tests passed for 208 palettes, including stripe removal and transparent points cell. Browser visual check outstanding. Next: owner approval to publish.
+- Owner approved publication from `fix/standings-cleanup` on 2027-01-01. Removed the redundant inner managed-club stripe from managed, World and European tables. Kept the club-tinted row and bold text, rank/qualification/relegation indicators, and bold points; removed the separate points-cell background in the managed table. Owner confirmed the preceding footer release is live. No data or logic changes.
+- Changed `touchline.css`, `career.html` cache suffix and `verify-club-color-accents.cjs`. Both Node UI regression tests passed for 208 palettes, including stripe removal and transparent points cell. Browser visual check outstanding. Next: verify the live Pages deployment and appearance.
 
 ## Previous START HERE — Phase C1 proposal awaiting the owner (Claude, 2027-01-01)
 
