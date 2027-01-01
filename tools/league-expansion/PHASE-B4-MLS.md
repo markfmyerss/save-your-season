@@ -1,10 +1,6 @@
 # Phase B4: MLS as a background league
 
-<<<<<<< HEAD
-Status: **built on `codex/league-expansion`, not published.** Owner approved the [proposal](PHASE-B4-PROPOSAL.md) on 1 January 2027, and asked for the fixture runs to be fixed.
-=======
 Status: **published to main on 1 January 2027 with the owner's approval.** Owner approved the [proposal](PHASE-B4-PROPOSAL.md) on 1 January 2027, and asked for the fixture runs to be fixed.
->>>>>>> origin/main
 
 ## What new careers get
 
@@ -42,16 +38,8 @@ Status: **published to main on 1 January 2027 with the owner's approval.** Owner
 - Four seasons with realistic transfers completed, with MLS squads of 20 to 31 players. A fifth was cut off by the test's time limit, not by an error.
 - `verify-mls-browser.py` and `verify-background-leagues-browser.py` passed in Chrome at 1280, 390 and 320 pixels. 65 other scripts passed.
 
-<<<<<<< HEAD
-## Release (needs separate owner approval)
-
-- Publishing turns on the MLS step in `refresh-background-leagues.yml`.
-- Live main refuses version 9 saves. A full rollback would lock those careers until the code returned.
-- **Switch-off:** remove `"mls-data.js?v=1"` from the script list in `career.html`. New careers then start on nine leagues and version 8, and existing MLS careers still open. Keep `mls-competition.js`.
-=======
 ## Release
 
 - Publishing turns on the MLS step in `refresh-background-leagues.yml`.
 - Live main refuses version 9 saves. A full rollback would lock those careers until the code returned.
 - **Switch-off (tested):** remove `"mls-data.js?v=1"` from the script list in `career.html`. New careers then start on nine leagues and version 8, and existing MLS careers still open. Keep `mls-competition.js`.
->>>>>>> origin/main

@@ -8,6 +8,7 @@ Main is `269c1aa`, published with explicit owner approval and merged here. No kn
 - **Verified on saveyourseason.com:** a nine-league career made before this release opened unchanged without MLS; a new career reopened and showed the MLS page.
 - **Refresh:** run 53150221134, started by hand, passed and confirmed both served data files. GitHub runs this repository's hourly schedules only every 5 to 9 hours, so a late first scheduled run is normal. Check that one has happened.
 - **Do not roll back the whole release.** Use the tested switch-off in [PHASE-B4-MLS.md](tools/league-expansion/PHASE-B4-MLS.md).
+- **January comparison (tested 2027-01-01 09:00 ET, nothing switched on):** live sync runs 53086093453 (six held) and 53102958920 (none held) passed; five owner-reviewed moves are live, none involving a new-league club, and no move was confirmed automatically. The same-day new-league monitor read 208 of 208 squads and flagged 34: no confirmed Portuguese or Dutch move. Mohamed Bamba (Lorient) and Mohamed Kaba (Lecce) are listed at Gil Vicente and still at their old clubs; Anisse Saidi is a known B-team loan; the other 31 are MLS, incomplete until 2027 squads are listed. So confirmation is still untested on a real move. Recheck when one appears; ask the owner before switching it on.
 - **Left off main, as before:** the older January tools and ledger changes that the approval did not cover.
 
 **Exact next step:** support real Sprint playoff results before 8 May 2027, once ESPN lists them, and replace any rule MLS confirms. Then ask the owner about Phase C. Open owner decision: first-season strength scale in the original seven leagues.
@@ -20,8 +21,6 @@ Main is unchanged at `46db040`. No known broken checks.
 - **Runtime files:** new `mls-competition.js`, `mls-data.js`; changed `league-world.js`, `world-season.js`, `career-clubs.js`, `calendar.js`, `world-browser.js`, `career-records.js`, `club-squads.js`, `career.html`, `index.html`. Also `refresh-mls.mjs` and both workflows.
 - **Tests:** new `verify-mls.cjs`, `verify-mls-browser.py` and shared `background-career-harness.cjs`. Nine-league careers are compared with `46db040`.
 - **Refresh:** check whether the hourly Portugal and Netherlands refresh has run on its own schedule.
-
-- **January comparison (tested 2027-01-01 09:00 ET, nothing switched on):** live sync runs 53086093453 (six held) and 53102958920 (none held) passed; five owner-reviewed moves are live, none involving a new-league club, and no move was confirmed automatically. The same-day new-league monitor read 208 of 208 squads and flagged 34: no confirmed Portuguese or Dutch move. Mohamed Bamba (Lorient) and Mohamed Kaba (Lecce) are listed at Gil Vicente and still at their old clubs; Anisse Saidi is a known B-team loan; the other 31 are MLS, incomplete until 2027 squads are listed. So confirmation is still untested on a real move. Recheck when one appears; ask the owner before switching it on.
 
 **Exact next step:** ask the owner to approve publishing MLS. Before that, merge main, run `node refresh-mls.mjs`, recheck MLS's undecided rules and rerun the checks. Real Sprint playoff results must be supported before 8 May 2027.
 
