@@ -18,6 +18,7 @@ const rehearsalTools=expansionRehearsal?await import("./tools/league-expansion/r
 if(rehearsalTools)await rehearsalTools.validateRehearsalCache(cache);
 const get=async(file,url)=>{if(cache)return readFile(cache+"/"+file);const r=await fetch(url,{signal:AbortSignal.timeout(45000)});if(!r.ok)throw Error(url+" HTTP "+r.status);return Buffer.from(await r.arrayBuffer());};
 const approved=JSON.parse(await read("live-squad-reviewed.json"));
+const resolvedReviewIds=new Set(JSON.parse(await read("live-squad-review-decisions.json")).map(e=>e.id));
 const existing=new Map(ledger.events.map(e=>[e.id,e]));
 for(const e of approved){if(existing.has(e.id)&&JSON.stringify(existing.get(e.id))!==JSON.stringify(e))throw Error("Cannot rewrite published event "+e.id);}
 const replay=await loadReleaseReplay(api);
@@ -94,6 +95,7 @@ if(now>="2027-01-01"&&now<="2027-02-08"){
    // Listed by both a first team and its own reserves: called up or sent down, not transferred.
    if(sameClubSides(matches[0].club,club)&&(await roster(matches[0].club))?.players.some(x=>String(x.id)===String(p.id)))continue;
    const m=matches[0],tag=valuationKey(m.name)+"|"+club;if(seenReview.has(tag))continue;
+   if(resolvedReviewIds.has("roster:"+m.key+":"+club))continue;
    seenReview.add(tag);rosterMoves.push({key:m.key,from:m.club,to:club});review.push({id:"roster:"+m.key+":"+club,player:m.name,from:m.club,to:club,date:null,reason:"Current roster differs from pinned registration; confirm effective date and transfer type",source:data.url});
   }
  }));

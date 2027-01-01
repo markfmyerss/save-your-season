@@ -15,9 +15,14 @@ const liveSquadModel=(()=>{
   let previous="";
   for(const ev of events){
    const {id,key,from,to,kind,effective,source,feeEur,expiry,parent}=ev;
-   if(typeof id!=="string"||!id||ids.has(id)||!date(effective)||effective<"2027-01-01"||effective<previous||!kinds.has(kind)||typeof source!=="string"||!/^https:\/\//.test(source))throw Error("Invalid live squad event "+id);
+   // Only explicit owner-reviewed corrections can precede January. A baseline
+   // correction becomes visible at the audited cutoff, not a fictitious move date.
+   const baselineCorrection=ev.dateBasis==="baseline-correction"&&ev.ownerReviewed===true&&date(ev.sourceDate)&&ev.sourceDate<=effective&&effective>=primary.cutoff;
+   const datedCorrection=ev.dateBasis==="confirmed-pre-window"&&ev.ownerReviewed===true&&ev.sourceDate===effective&&effective>=primary.cutoff;
+   if(typeof id!=="string"||!id||ids.has(id)||!date(effective)||(effective<"2027-01-01"&&!baselineCorrection&&!datedCorrection)||effective<previous||!kinds.has(kind)||typeof source!=="string"||!/^https:\/\//.test(source))throw Error("Invalid live squad event "+id);
    ids.add(id);previous=effective;
    if(feeEur!=null&&(!Number.isFinite(feeEur)||feeEur<0||feeEur>1e9))throw Error("Invalid fee "+id);
+   if(ev.purchaseOptionEur!=null&&(kind!=="loan"||!Number.isFinite(ev.purchaseOptionEur)||ev.purchaseOptionEur<=0||ev.purchaseOptionEur>1e9))throw Error("Invalid purchase option "+id);
    if(expiry!=null&&(!date(expiry)||expiry<effective))throw Error("Invalid expiry "+id);
    let p=all.get(key);
    if(!p&&ev.newPlayer){
@@ -29,7 +34,7 @@ const liveSquadModel=(()=>{
     p={row:clone(r),club:canonical(from),originalClub:canonical(from),external:true};all.set(key,p);
    }
    if(!p||p.club!==canonical(from)||!Number.isInteger(p.row[6]))throw Error("Unverified identity or stale origin "+id);
-   if(typeof to!=="string"||!to.trim()||kind==="contract"&&from!==to||kind!=="contract"&&from===to||kind==="release"&&to!=="Free agents"||kind==="loan"&&(!parent||canonical(parent)!==canonical(from)))throw Error("Invalid destination "+id);
+   if(typeof to!=="string"||!to.trim()||kind==="contract"&&from!==to||kind!=="contract"&&from===to||kind==="release"&&to!=="Free agents"||kind==="loan"&&(!parent||canonical(parent)!==canonical(from)&&!baselineCorrection))throw Error("Invalid destination "+id);
    if(kind==="contract"&&!expiry)throw Error("Contract change needs expiry "+id);
    const old=edits.get(key);
    const baseLoan=primary.reviewedLoans.find(r=>r.activeLoan&&(r.tmId!=null&&p.row[4]!=null&&String(r.tmId)===String(p.row[4])||r.name===p.row[1]&&r.birth===p.row[3]));
@@ -43,7 +48,7 @@ const liveSquadModel=(()=>{
     if(feeEur!=null){fees.set(canonical(from),(fees.get(canonical(from))??0)+feeEur);fees.set(p.club,(fees.get(p.club)??0)-feeEur);}
    }
    edits.set(key,{...old,event:ev,expiry:kind==="contract"?expiry:kind==="loan"?old?.expiry??null:expiry??null,
-    loan:kind==="contract"?old?.loan??null:kind==="loan"?{parent:canonical(parent),borrower:canonical(to),expiry:expiry??"2027-06-30",estimatedExpiry:!expiry}:null,
+    loan:kind==="contract"?old?.loan??null:kind==="loan"?{parent:canonical(parent),borrower:canonical(to),expiry:expiry??"2027-06-30",estimatedExpiry:!expiry,...(ev.purchaseOptionEur!=null?{purchaseOptionEur:ev.purchaseOptionEur}:{})}:null,
     originalClub:p.originalClub,registrationChanged:kind!=="contract"||Boolean(old?.registrationChanged)});
    if(kind==="contract"&&p.external)throw Error("External contract needs separate review "+id);
   }

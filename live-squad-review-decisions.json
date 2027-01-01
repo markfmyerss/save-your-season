@@ -1,0 +1,14 @@
+[
+  {
+    "id": "roster:fcandorra:hugolopez:RC Celta Fortuna",
+    "decision": "rejected",
+    "reason": "Owner verified mistaken identity; retain FC Andorra player and do not reinstate denied Celta Fortuna identity.",
+    "reviewedOn": "2027-01-01"
+  },
+  {
+    "id": "roster:fcandorra:marcdomenech:Atlético de Madrid",
+    "decision": "corrected",
+    "reason": "Historical Mallorca loan to Atlético Madrileño, not Atlético first team.",
+    "reviewedOn": "2027-01-01"
+  }
+]
