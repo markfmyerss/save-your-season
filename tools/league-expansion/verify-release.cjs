@@ -18,7 +18,7 @@ assert.equal(manifest.transferPathways,true);
 for(const [club,[january,summer]] of Object.entries(require('./a5-release-budget-decision.json').budgetsGbpMillions)){
  assert.deepEqual(plain(manifest.clubFinance[club].approvedBudgetGbpMillions),{january,summer});
 }
-assert(read('index.html').includes('league-world.js?v=expansion-v1'));
+assert(read('index.html').includes('league-world.js?v=phase-b2'));
 assert(read('career.html').includes('"expansion-release.js?v=1", "boundary-squads.js?v=1", "p2-opening-catalogue.js?v=boundary1"'));
 const prior=process.argv[2]?path.resolve(process.argv[2]):inactiveCheckout();
 const init='initializeManagedSquad();initializeBudgets();queueMatchday(iso(simulationDate));commitCareerRecord=async(id,revision,raw)=>{globalThis.savedRaw=raw;return {revision:"test",raw}}';
@@ -30,7 +30,8 @@ const state='JSON.stringify({roster:managedPlayers(),lineup:savedTeamSheet,marke
   const fresh=makeContext(club,true,null,root,now);
   assert.equal(fresh.run('p2OpeningVersion'),version);
   assert.equal(fresh.run('careerMarketLeagueCatalog.clubs().length'),66);
-  assert.deepEqual(plain(fresh.run("['liga-portugal','eredivisie','mls'].map(id=>[worldLeagueIsPlayable(id),worldLeagueDefinition(id),leagueDefinition(id).marketReady])")),[[false,null,true],[false,null,true],[false,null,true]]);
+  // Phase B2: new careers simulate Liga Portugal and Eredivisie score-only. MLS stays recruitment-only and none is playable.
+  assert.deepEqual(plain(fresh.run("['liga-portugal','eredivisie','mls'].map(id=>[worldLeagueIsPlayable(id),worldLeagueDefinition(id)?.integrationLevel??null,careerWorldLeagues.includes(id),leagueDefinition(id).marketReady])")),[[false,'background',true,true],[false,'background',true,true],[false,null,false,true]]);
   assert.equal(fresh.run('worldActiveLeagues.length'),7);assert.equal(fresh.run('careerClubs.length'),142);
   assert.equal(fresh.run('marketPlayers.filter(p=>p.expansionProfileVersion).length'),1531);
   if(club==='Arsenal'){

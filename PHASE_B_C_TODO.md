@@ -30,11 +30,13 @@
 
 ### B2 — European background runtime and World views
 
-- [ ] Introduce version/profile-pinned world league capabilities; preserve independent market/background/playable gates in `league-world.js`. Never make a newer registry silently add fixtures or clubs to an old save. Reuse canonical clubs/squads and existing transfer rights; no duplicate players or roster copies.
-- [ ] Extend `world-season.js`, `world-league-ledger.js`, `fixture-scheduler.js`, `calendar.js` and `live-start.js` as needed. Use one career clock, independent deterministic per-league RNG, score-only results, correct table ordering, official opening fixture dates and controlled rollover. Ensure no changes to existing managed-match RNG or confirmed real results when extra leagues are enabled.
-- [ ] Integrate tables, fixtures, results, season choice and historical standings into `world-browser.js` and relevant archives; no made-up player events or awards. Keep responsive, no horizontal table scroll at 320/390px. Ensure both new leagues remain excluded from the club chooser and managed match routes.
-- [ ] Apply standings/qualification context to CPU recruitment only through existing justified mechanisms; neutral aging where minutes unknown. Keep actual squads, budgeting, loans, academy and development consistent with the current economy. Do not double-process a club simply because it goes from market to background.
-- [ ] Tests: match totals, result conservation, table points, tie-break fixtures/ordering, deterministic replay, dates, paused/reloaded saves, two seasons and summer transitions; seven original leagues and market-only saves retain their genuine behavior.
+**2026-12-31: complete on the branch, not published.** [PHASE-B2-BACKGROUND.md](tools/league-expansion/PHASE-B2-BACKGROUND.md). Save version 8 for new careers approved by the owner.
+
+- [x] Introduce version/profile-pinned world league capabilities; preserve independent market/background/playable gates in `league-world.js`. Never make a newer registry silently add fixtures or clubs to an old save. Reuse canonical clubs/squads and existing transfer rights; no duplicate players or roster copies.
+- [x] Extend `world-season.js`, `world-league-ledger.js`, `fixture-scheduler.js`, `calendar.js` and `live-start.js` as needed. Use one career clock, independent deterministic per-league RNG, score-only results, correct table ordering, official opening fixture dates and controlled rollover. Ensure no changes to existing managed-match RNG or confirmed real results when extra leagues are enabled.
+- [x] Integrate tables, fixtures, results, season choice and historical standings into `world-browser.js` and relevant archives; no made-up player events or awards. Keep responsive, no horizontal table scroll at 320/390px. Ensure both new leagues remain excluded from the club chooser and managed match routes.
+- [x] Apply standings/qualification context to CPU recruitment only through existing justified mechanisms; neutral aging where minutes unknown. Keep actual squads, budgeting, loans, academy and development consistent with the current economy. Do not double-process a club simply because it goes from market to background.
+- [x] Tests: match totals, result conservation, table points, tie-break fixtures/ordering, deterministic replay, dates, paused/reloaded saves, two seasons and summer transitions; seven original leagues and market-only saves retain their genuine behavior.
 
 ### B3 — UEFA integration for Portugal and the Netherlands
 

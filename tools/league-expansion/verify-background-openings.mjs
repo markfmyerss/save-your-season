@@ -79,15 +79,17 @@ const recovered=await build(results,fixtures,{options:{warn(){},fetchImpl:async 
 assert.deepEqual(copy(recovered.realResults.find(r=>r[1]===late[1]&&r[2]===late[2])),late);assert(asked.length&&asked.every(u=>u.includes("/ned.1/")));
 // The shared helper still refuses an unreleased league that is not passed explicitly.
 await assert.rejects(completePendingFixtures(id,[["2026-12-20","PSV Eindhoven","Ajax Amsterdam"]],[],[],espn,{now,fetchImpl:async()=>{throw Error("no request expected");}}),/Unknown scoreboard league/);
-// Inactive: registry unchanged and nothing published or scheduled uses the snapshot.
+// Recruitment-only unless a save pins the leagues, one page loads the data, and no workflow refreshes it yet.
 assert.equal(api.active.length,7);
 for(const league of ["liga-portugal","eredivisie"])assert.equal(api.registry[league].integrationLevel,"market");
-for(const f of readdirSync(root))if(/\.(html|js)$/.test(f)&&f!=="background-league-data.js")assert(!/background-league-data\.js|\bbackgroundLeagueData\b/.test(read(f)),f);
+assert(read("career.html").includes('"background-league-data.js?v='));assert(!read("index.html").includes("background-league-data.js"));
 for(const f of readdirSync(new URL(".github/workflows/",root)))assert(!read(".github/workflows/"+f).includes("refresh-background-leagues"),f);
-// Scoring evidence and fit.
+// Scoring evidence and fit. The runtime uses exactly these bases.
 const evidence=JSON.parse(read("tools/league-expansion/background-scoring-evidence.json"));
 for(const rows of Object.values(evidence.leagues))assert.deepEqual(rows.slice(0,2).map(r=>r.matches),[306,306]);
+const runtime=copy(runInNewContext(worldScripts+"\n"+read("world-season.js")+"\nworldLeagueScoringProfiles"));
 const fit=createRequire(import.meta.url)("./fit-background-scoring.cjs").fit();
 assert.deepEqual(fit["liga-portugal"].bases,[1.33888,1.13176]);assert.deepEqual(fit.eredivisie.bases,[1.65019,1.36094]);
+for(const league of Object.keys(backgroundLeagues))assert.deepEqual(runtime[league],fit[league].bases);
 for(const league of Object.keys(backgroundLeagues))fit[league].target.forEach((t,i)=>assert(Math.abs(fit[league].simulatedGoals[i]-t)<.03));
-console.log("PASS background openings: 612 fixtures, released clubs and IDs, real tables, ledger totals, feed failures, confirmed dates, goal fit; still inactive");
+console.log("PASS background openings: 612 fixtures, released clubs and IDs, real tables, ledger totals, feed failures, confirmed dates, goal fit");

@@ -159,7 +159,7 @@ p3El("p4-award-season").addEventListener("change",renderSeasonAwards);
 function p4NewsFrame(year){
   const today=p3Today(),current=year===seasonYear,stories=[];
   const add=(date,kind,title,detail,href,real=false,dateLabel=null)=>{if(date&&date<=today)stories.push({date,kind,title,detail,href,real,dateLabel});};
-  for(const id of worldActiveLeagues){
+  for(const id of careerWorldLeagues){
     const rec=worldBrowseRecord(id,year);if(!rec?.table?.length)continue;
     const league=worldLeagueDefinition(id).name,href=worldPath(id,year),played=rec.fixtures.filter(f=>f.score);
     for(const f of played){
@@ -193,7 +193,7 @@ function p4NewsFrame(year){
   const moves=worldMovementFor(year)??[];
   if(moves.length){
     const date=current?today:(year+1)+"-06-30";
-    for(const m of moves)add(date,"Movement",m.club+(m.reason==="relegation"?" relegated":m.reason==="automatic"||m.reason==="playoff"?" promoted":" changes division"),(worldLeagueDefinition(m.from)?.name??m.from)+" → "+(worldLeagueDefinition(m.to)?.name??m.to),m.to&&worldActiveLeagues.includes(m.to)?worldPath(m.to,current?year:year+1):worldPath(m.from,year),false,"Season end · "+careerSeasonLabel(year));
+    for(const m of moves)add(date,"Movement",m.club+(m.reason==="relegation"?" relegated":m.reason==="automatic"||m.reason==="playoff"?" promoted":" changes division"),(worldLeagueDefinition(m.from)?.name??m.from)+" → "+(worldLeagueDefinition(m.to)?.name??m.to),m.to&&careerWorldLeagues.includes(m.to)?worldPath(m.to,current?year:year+1):worldPath(m.from,year),false,"Season end · "+careerSeasonLabel(year));
   }
   if(current){
     for(const e of clubManagementState.news.history??[])if(e.date>=year+"-07-01")add(e.date,"Club",e.title,e.detail,e.href);

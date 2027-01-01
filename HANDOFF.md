@@ -1,6 +1,17 @@
 # Save Your Season — league expansion handoff
 
-## START HERE — Phase B0 and B1 complete, inactive (Claude, 2026-12-31)
+## START HERE — Phase B2 complete on the branch, not published (Claude, 2026-12-31)
+
+Production is unchanged at main `393011b`. No known broken checks.
+
+- **B2:** [PHASE-B2-BACKGROUND.md](tools/league-expansion/PHASE-B2-BACKGROUND.md). New careers simulate Liga Portugal and Eredivisie score-only and show them in World. They use save version 8 with a pinned league list (owner approved). Existing careers stay on version 7 and seven leagues.
+- **Proof:** existing careers played through a full season and summer give saves identical to live main; the original seven leagues and managed matches are identical with and without the new leagues; real Chrome acceptance passed.
+- **Files:** `league-world.js`, `world-season.js`, `promotion-world.js`, `promotion-playoffs.js`, `continental-rules.js`, `calendar.js`, `career-clubs.js`, `season-save.js`, `world-browser.js`, `career-records.js`, `career.html`, `index.html`, `background-league-data.js`, `refresh-background-leagues.mjs`, `.github/workflows/check-expansion-release.yml`, the two new `verify-background-leagues` tests, and expectation updates in `verify-release.cjs` (definition, cache key), `verify-phase4-acceptance.cjs` (news now covers nine leagues) and `verify-background-openings.mjs`.
+- **Before any release:** a scheduled refresh for `background-league-data.js` (owner approval), and note that rolling back after release would lock version 8 careers until the new code returns.
+
+**Exact next step:** B3. Confirm UEFA's own 2027/28 access rules, then give the owner the Portugal and Netherlands access proposal (direct places, how qualifying places are represented, how fixed entrants are displaced, and the European Performance Spot ranking growing from five to seven countries). Change `european-qualification.js` and `european-performance.js` only after approval. Also read the first *scheduled* January run.
+
+## Previous START HERE — Phase B0 and B1 complete, inactive (Claude, 2026-12-31)
 
 Branch only. Production is unchanged at main `393011b`. No known broken checks.
 

@@ -4,7 +4,7 @@ const worldPageSize=24;
 let worldBrowseState={league:null,year:null,record:null,page:0,club:"",status:"played"};
 const worldPath=(id,year)=>"#table/background/"+id+"/"+year;
 function worldDecode(value){try{return value?decodeURIComponent(value):null;}catch{return null;}}
-function worldReturnPath(value){const m=/^#table\/background\/([a-z-]+)\/(\d{4})$/.exec(value??"");return m&&worldActiveLeagues.includes(m[1])&&+m[2]>=2026&&+m[2]<=seasonYear?value:null;}
+function worldReturnPath(value){const m=/^#table\/background\/([a-z-]+)\/(\d{4})$/.exec(value??"");return m&&careerWorldLeagues.includes(m[1])&&+m[2]>=2026&&+m[2]<=seasonYear?value:null;}
 function worldBrowseYears(){return [...new Set([seasonYear,...historyYears(),...careerWorld.history.map(r=>r.ledger.year)])].sort((a,b)=>b-a);}
 function worldDetailedScore(label){const m=/^(.*?) (\d+)–(\d+) (.+)$/.exec(label);return m?{home:m[1],away:m[4],score:[+m[2],+m[3]]}:null;}
 function worldBrowseRecord(id,year,includeFixtures=true){
@@ -52,12 +52,12 @@ function navigateWorld(){
 }
 function renderBackgroundLeague(requestedId=null,requestedYear=null){
  const choice=document.querySelector("#background-league-choice"),select=document.querySelector("#background-league-season"),years=worldBrowseYears();
- const id=worldActiveLeagues.includes(requestedId)?requestedId:worldActiveLeagues.includes(choice.value)?choice.value:careerLeagueId;
+ const id=careerWorldLeagues.includes(requestedId)?requestedId:careerWorldLeagues.includes(choice.value)?choice.value:careerLeagueId;
  const year=years.includes(Number(requestedYear))?Number(requestedYear):years.includes(Number(select.value))?Number(select.value):seasonYear;
  const origin=worldPath(id,year),changed=id!==worldBrowseState.league||year!==worldBrowseState.year;
- choice.replaceChildren(...worldActiveLeagues.map(l=>selectOption(l,worldLeagueDefinition(l).name)));choice.value=id;
+ choice.replaceChildren(...careerWorldLeagues.map(l=>selectOption(l,worldLeagueDefinition(l).name)));choice.value=id;
  select.replaceChildren(...years.map(y=>selectOption(String(y),careerSeasonLabel(y))));select.value=String(year);
- document.querySelector("#world-league-links").replaceChildren(...worldActiveLeagues.map(l=>{const a=worldBrowseLink(worldLeagueDefinition(l).name,worldPath(l,year));if(l===id)a.setAttribute("aria-current","page");return a;}));
+ document.querySelector("#world-league-links").replaceChildren(...careerWorldLeagues.map(l=>{const a=worldBrowseLink(worldLeagueDefinition(l).name,worldPath(l,year));if(l===id)a.setAttribute("aria-current","page");return a;}));
  const tableHeading=worldLeagueDefinition(id).name+" · "+careerSeasonLabel(year);
  document.querySelector("#background-league-title").textContent=tableHeading;
  document.querySelector("#background-table-heading").textContent=tableHeading;
@@ -113,7 +113,7 @@ function renderWorldFixtures(){
 }
 function worldClubHistory(club){
  return worldBrowseYears().flatMap(year=>{
-  for(const id of worldActiveLeagues){
+  for(const id of careerWorldLeagues){
     const current=year===seasonYear,primary=current?careerLeagueId:managedArchiveLeague(year);
     const members=id===primary&&(current||historyTable(year))?(current?seasonTable:historyTable(year)).map(t=>t[0]):(current?careerWorld.current:careerWorld.history).find(r=>r.ledger.leagueId===id&&r.ledger.year===year)?.ledger.clubs;
     if(!members?.includes(club))continue;

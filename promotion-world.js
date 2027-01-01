@@ -123,31 +123,33 @@ function worldMembershipSummary(plan,club){
 // Save validation runs in both the launcher and career page without runtime
 // rosters, network or simulation. Validate the actual previous-season
 // sporting proof before accepting any changed managed primary identity.
-function worldCompleteSourceMembers(members){
+function worldCompleteSourceMembers(members,scope=worldActiveLeagues){
   const next={...members};
-  for(const id of worldActiveLeagues)if(!next[id]){
+  for(const id of scope)if(!next[id]){
+    if(Object.hasOwn(worldScopedClubs,id))throw Error("Missing pinned league history: "+id);
     const original=careerLeagueCatalog.clubsFor(id);
     next[id]=worldSecondTier(id)?[...new Set([...original,...careerLeagueCatalog.clubsFor(worldTopFlight(id))])].filter(c=>!next[worldTopFlight(id)].includes(c)):original;
   }
   return next;
 }
 function worldAllowedMember(id,club){
+  if(Object.hasOwn(worldScopedClubs,id))return worldScopedClubs[id].includes(club);
   const original=careerLeagueCatalog.leagueFor(club);
   return original?worldTopFlight(original.id)===worldTopFlight(id):worldBoundaryCandidates.includes(club)&&worldTopFlight(id)==="la-liga";
 }
-function worldValidateKnownMembers(members,requireFull=false){
+function worldValidateKnownMembers(members,requireFull=false,scope=worldActiveLeagues){
   for(const [id,clubs] of Object.entries(members)){
     const def=worldLeagueDefinition(id);
     if(!def?.enabled||clubs.length!==def.clubCount||clubs.some(c=>!worldAllowedMember(id,c)||id==="la-liga"&&worldReserveClub(c)))throw Error("Invalid club cohort: "+id);
   }
   buildWorldMembership(Object.entries(members).map(([leagueId,clubs])=>({leagueId,clubs})));
   if(requireFull){
-    if(Object.keys(members).length!==worldActiveLeagues.length)throw Error("Missing current world league");
+    if(Object.keys(members).length!==scope.length)throw Error("Missing current world league");
     for(const [reserve,parent] of Object.entries(worldReserveParents))if(members["segunda-division"].includes(reserve)&&members["segunda-division"].includes(parent))throw Error("Reserve and parent share a division");
   }
 }
 function validateMovementSave(save,originalId){
-  const {opening,clock,world,archive}=save,primary=world.primaryLeagueId,year=world.year,club=save.managedClub??originalManagedClub;
+  const {opening,clock,world,archive}=save,scope=worldPinnedLeagues(world),primary=world.primaryLeagueId,year=world.year,club=save.managedClub??originalManagedClub;
   const primaryClubs=worldClubList(opening.table.map(r=>r[0]));
   if(opening.leagueId!==undefined&&opening.leagueId!==primary)throw Error("Invalid saved primary identity");
   const standingsClubs=worldClubList(save.league.standings.map(r=>r[0]));
@@ -168,7 +170,7 @@ function validateMovementSave(save,originalId){
     rankings[primary]=worldMovementRanking(applyLeagueDeciders(worldDomesticRank(primary,save.league.standings.map(r=>r[1]),matches),opening.leagueDeciders));
   }
   const transition=opening.transition;
-  worldValidateKnownMembers(members,Boolean(transition));
+  worldValidateKnownMembers(members,Boolean(transition),scope);
   for(const [id,key] of Object.entries(worldPlayoffKeys))if(opening.cups?.[key]){
     if(!rankings[id])throw Error("Playoff before complete regular season");
     validatePromotionPlayoff(opening.cups[key],id,year,clock,members[id],rankings[id]);
@@ -185,7 +187,7 @@ function validateMovementSave(save,originalId){
     if(!previousRanks[id])throw Error("Missing archived playoff league");
     validatePromotionPlayoff(archive.cups[key],id,year-1,{date:year+"-07-20",atEnd:true},previousMembers[id],previousRanks[id]);
   }
-  const proven=worldMovementPlan({members:worldCompleteSourceMembers(previousMembers),rankings:previousRanks,playoffs:archive.cups??{},managedClub:club,sourceYear:year-1});
+  const proven=worldMovementPlan({members:worldCompleteSourceMembers(previousMembers,scope),rankings:previousRanks,playoffs:archive.cups??{},managedClub:club,sourceYear:year-1});
   if(proven.primary!==primary||JSON.stringify(proven.changes)!==JSON.stringify(transition.changes)||JSON.stringify(proven.coverage)!==JSON.stringify(transition.coverage))throw Error("Unproven club movement");
-  for(const id of worldActiveLeagues)if(JSON.stringify([...proven.members[id]].sort())!==JSON.stringify([...members[id]].sort()))throw Error("Invalid promoted/relegated cohort: "+id);
+  for(const id of scope)if(JSON.stringify([...proven.members[id]].sort())!==JSON.stringify([...members[id]].sort()))throw Error("Invalid promoted/relegated cohort: "+id);
 }

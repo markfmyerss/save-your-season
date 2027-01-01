@@ -33,7 +33,11 @@ const leagueToday = new Intl.DateTimeFormat("en-CA", {
   timeZone:careerLeagueDefinition.timeZone, year:"numeric", month:"2-digit", day:"2-digit",
 }).format(new Date());
 reconcileRescheduledResults(restoredSeason, careerLeagueData.realResults, managedClub);
-const freshStart = restoredSeason ? null : coherentLiveStart(leagueToday, Object.values(runtimeLeagueProviders).map(provider=>provider.openingData()));
+// New careers on a catalogue that contains both squads also simulate Liga
+// Portugal and the Eredivisie. Saved careers keep the list they started with.
+const careerWorldLeagues = restoredSeason ? worldPinnedLeagues(restoredSeason.world)
+  : p2OpeningEnabled && Object.keys(worldScopedDefinitions).every(id=>p2OpeningProfile.additionalMarketClubs[id]) ? worldExpandedLeagues : worldActiveLeagues;
+const freshStart = restoredSeason ? null : coherentLiveStart(leagueToday, careerWorldLeagues.map(worldOpeningData));
 const seasonOpening = restoredSeason?.opening ?? {
   ...buildLiveStart(freshStart, careerLeagueData.table, careerLeagueData.fixtures, careerLeagueData.realResults),
   behind:freshStart<leagueToday, liveScheduleVersion:1,
@@ -51,7 +55,7 @@ if (!Object.hasOwn(seasonOpening, "cpuRosters")) {
     && current.matchCount <= seasonOpening.realResults.length ? current : null;
 }
 const seasonYear = seasonOpening.year ?? 2026;
-const careerWorld = worldInitialSeason(careerLeagueId,seasonOpening,restoredSeason?.clock??{date:seasonOpening.startDate,atEnd:false},leagueToday,restoredSeason);
+const careerWorld = worldInitialSeason(careerLeagueId,seasonOpening,restoredSeason?.clock??{date:seasonOpening.startDate,atEnd:false},leagueToday,restoredSeason,careerWorldLeagues);
 const careerWorldMembership = worldMembership(careerLeagueId,seasonOpening,careerWorld.current);
 const finalSeasonYear = 2039;
 const {opening:januaryOpening, closing:januaryClosing} = winterTransferWindow(seasonYear, isSpanishCareer,careerLeagueId);
