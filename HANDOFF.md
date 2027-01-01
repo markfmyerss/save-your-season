@@ -1,16 +1,16 @@
 # Save Your Season — league expansion handoff
 
-## START HERE — P1B built on the branch; not published (Claude, 2027-01-01)
+## START HERE — P1B published; next is P1C (Claude, 2027-01-01)
 
-Main is `6a45c20` and does not have this work. No known broken checks. Nothing half-built.
+Main is `36ec326`, published with explicit owner approval and merged here. No known broken checks. Nothing half-built.
 
 - **Built with owner approval, existing careers included:** computer clubs bid, buy and borrow only while their own league's window is open. Spain closes on 1 February and the summer label is right. Report, limits, file list: [P1B-WINDOWS-PROPOSAL.md](tools/league-expansion/P1B-WINDOWS-PROPOSAL.md).
 - **MLS is not checked** until it publishes its 2027 dates (owner decision). Add them to `transferWindowDates` then. The Monday watch looks for them.
-- **Checks:** quick 75 of 75, long 3 of 3, browser 4 of 4.
+- **Checks:** quick 75 of 75, long 3 of 3, browser 4 of 4; 15 checks again on the exact release files; Pages run 53191632832 passed.
 - **P1A first live run read:** scheduled run 53190517359 on `6a45c20` passed: 208 of 208 squads, 0 for review, 31 MLS items in the report only, 10 source requests (2 extra), ledger unchanged. Still unseen: a real Portuguese or Dutch move, and whether the owner's alert watcher picks up the new IDs.
 - **Seen for P1C:** still no scheduled run of `refresh-background-leagues.yml` at 19:55 UTC on 1 January.
 
-**Exact next step:** ask the owner to approve publishing P1B. Then P1C (refresh reliability), then P2A.
+**Exact next step:** P1C, refresh reliability: find out why `refresh-background-leagues.yml` has had no scheduled run, and check the first weekly retry (due 12:37 UTC, 2 January). Investigate and propose first; start no publishing workflow without approval. Then P2A.
 
 ## Previous START HERE — P1A published; read its first run (Claude, 2027-01-01)
 

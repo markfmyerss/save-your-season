@@ -1,8 +1,8 @@
 # P1B — Buying-club transfer windows: findings and proposal
 
-## Built on the branch, 1 January 2027 (owner approved all three decisions)
+## Built and published, 1 January 2027 (owner approved all three decisions)
 
-Not published. Applies to existing careers as well: only future deals change, and the save format is the same.
+Published to main the same day as `36ec326`, with owner approval. Applies to existing careers as well: only future deals change, and the save format is the same.
 
 - **Dates:** one table, `transferWindowDates` in `la-liga-rules.js`, used for the manager and for computer clubs. Spain now closes on 1 February.
 - **Check:** `receivingWindowOpen` in `transfer-offers.js`, asked when a club bids or makes an offer and again when the deal completes. It covers sales and loans, realistic and manual. Bid and offer deadlines stop at the buyer's closing day. Bids and offers left over in old saves lapse.
