@@ -1,6 +1,16 @@
 # Save Your Season — league expansion handoff
 
-## START HERE — P2B published; next is P2C (Claude, 2027-01-01)
+## START HERE — P2C proposal awaiting the owner (Claude, 2027-01-01)
+
+Main is `03c6353`. Measurement only: no game file changed.
+
+- **Findings, trial, acceptance bands and three owner decisions:** [P2C-BUDGETS-PROPOSAL.md](tools/league-expansion/P2C-BUDGETS-PROPOSAL.md).
+- **Short version:** Portuguese and Dutch club budgets stay at their opening figures when the owner manages elsewhere, and their wage limits always do. League totals barely drift, single clubs do. Separately, the big five leagues have about twice the January money (and three of them twice the summer money) when he does not manage there.
+- **The owner will send P2A tuning notes when P2 is finished.** Do not retune P2A before then.
+
+**Exact next step:** get the owner's answers. Change nothing before that.
+
+## Previous START HERE — P2B published (Claude, 2027-01-01)
 
 Main is `03c6353`, published with explicit owner approval and merged here. Pages run 53225212146 passed. Live check: a new Benfica career in Realistic mode played its first match; a career saved before the release reopened.
 
