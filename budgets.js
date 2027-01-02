@@ -108,6 +108,15 @@ function nextExpansionFinances(standings,sourceYear){
   const round=n=>Math.round(n*100)/100;
   const budgets=standings.filter(([id])=>id!==careerLeagueId).flatMap(([id,clubs])=>calculateMembershipBudgets(clubs,id,clubs.map(club=>[club]),sourceYear))
     .map(([club,{january,summer}])=>[worldCanonicalClub(club),round(january),round(summer)]);
+  // Each league's total stays within 15% of its approved total. Every club keeps
+  // its minimum budget; only the money above it shrinks.
+  for(const [,clubs] of standings){
+    const rows=budgets.filter(r=>clubs.some(c=>worldCanonicalClub(c)===r[0]));
+    for(const [i,key,least] of [[1,"january",.25],[2,"summer",.75]]){
+      const limit=1.15*rows.reduce((n,r)=>n+activeMarketExpansion.clubs.get(r[0]).approvedBudgetGbpMillions[key],0),total=rows.reduce((n,r)=>n+r[i],0),base=rows.length*least;
+      if(total>limit&&limit>base)for(const r of rows)r[i]=Math.floor((least+(r[i]-least)*(limit-base)/(total-base))*100+1e-6)/100;
+    }
+  }
   const wages=standings.flatMap(([,clubs])=>clubs).filter(club=>club!==managedClub).map(club=>{
     const paid=marketCpuRoster(club).map(p=>marketWage(p,club)),cap=Math.max(12000,...paid)*1.2;
     return [worldCanonicalClub(club),Math.round(cap),Math.round(Math.max(cap*.5,paid.reduce((a,b)=>a+b,0)*.12))];

@@ -31,6 +31,10 @@ if(!fs.readFileSync(path.join(dir,'transfer-offers.js'),'utf8').includes('functi
   for(const name of ['competitive-bids.js','outgoing.js']){
     if(fs.readFileSync(path.join(dir,name),'utf8')!==git('git',['show','6a45c20:'+name],{cwd:root,encoding:'utf8',maxBuffer:3e7}))throw Error(name+' differs by more than the window check');
     copy(name);}
+  // P2D gives promoted clubs extra squad room from their own summer on. Older copies have only the ordinary limit.
+  {const file=path.join(dir,'competitive-bids.js');let n=0;
+    const next=fs.readFileSync(file,'utf8').replace(/cpuSquadLimit\((buyer|bid)\.club\)/g,()=>{n++;return '31';});
+    if(n!==2||next.includes('cpuSquadLimit'))throw Error('Squad limit moved');fs.writeFileSync(file,next);}
   copy('la-liga-rules.js');
   put('transfer-offers.js',(old,now)=>{
     const block=/const summerMarketEnd=[\s\S]*?(?=const summerMarketMaxDays)/.exec(now)[0],swap=(text,from,to)=>{

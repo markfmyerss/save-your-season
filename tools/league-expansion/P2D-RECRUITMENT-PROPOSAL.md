@@ -105,12 +105,25 @@ The owner approved decisions 1, 2 and 3. Built: `nextPromotionSupport`, `cpuSqua
 | July and August, time to simulate | 12% to 15% longer | no more than 25% |
 | Clubs without a goalkeeper | none | none |
 
-**Open problem: Portuguese and Dutch budgets drift up.** Budgets follow squad value (the P2C rule), and reinvesting raises squad value. Summer totals reached 212 to 263 in Portugal (approved 188) and 178 to 199 in the Netherlands (approved 144) by 2030. `verify-expansion-finances.cjs` fails at 20.2% against its 20% limit. The test has not been changed.
+**Problem found, since fixed by the cap below: Portuguese and Dutch budgets drift up.** Budgets follow squad value (the P2C rule), and reinvesting raises squad value. Summer totals reached 212 to 263 in Portugal (approved 188) and 178 to 199 in the Netherlands (approved 144) by 2030. `verify-expansion-finances.cjs` fails at 20.2% against its 20% limit. The test has not been changed.
 
 - **Gentler reinvestment** (only when two or more players down) did not cure it: up to 241 and 200.
 - **A cap of 15% above each league's approved total** did, in four trial careers: 216 and 165. Strength after four seasons stayed at 74.8 in both leagues. Relegation was 18 of 36 (Premier League) and 16 of 36 (La Liga).
-- The cap is **not on the branch**. It changes a budget rule the owner approved, so he must decide. It does not cover the league the manager is in, which uses the managed budget rule (up to 189 in the Ajax career).
+- The cap changes a budget rule the owner approved, so he was asked first. It does not cover the league the manager is in, which uses the managed budget rule (up to 189 in the Ajax career).
 
 **Step-up ceiling:** my count showed 46 in two of 16 capped summers. In each, a club bought on 1 July and was then relegated, and the game stops counting buyers outside the top five leagues. The published game counts the same way.
 
-**Checks so far:** quick 83 of 84 passed, the budget test above failed. Long and browser checks still to run.
+**Checks at that point:** quick 79 of 80 passed; the budget test above failed.
+
+## Cap approved and added, 2 January 2027
+
+The owner approved the 15% cap. `nextExpansionFinances` now keeps each league's January and summer totals within 115% of the approved totals. Every club keeps its minimum (£0.25m January, £0.75m summer); only the money above the minimum shrinks. The first version broke those minimums and the budget test caught it. That test now requires the exact 15% limit instead of 20%.
+
+| Four careers of four seasons, final build | Result |
+| --- | --- |
+| Summer totals, 2028 to 2030 | Portugal 208 to 216 (limit 216), Netherlands 165 (limit 165). When managing Ajax: Dutch 167 to 189, on the managed rule |
+| Portugal and the Netherlands after four seasons | 74.8 and 74.8 |
+| Relegated at once | Premier League 19 of 36 (53%), La Liga 17 of 36 (47%) |
+| Big-five leagues against the live version | within 0.4 |
+
+**Checks:** quick 80 of 80, long 3 of 3, browser 4 of 4. The long and browser comparisons first failed because older comparison copies borrow today's `competitive-bids.js`; `overlay-position-fix.cjs` now gives them the ordinary limit of 31.

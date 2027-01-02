@@ -58,7 +58,7 @@ Read-only Codex audit, 1 January 2027. Main `d34cd6c1dcb83bedb2d128b03359b266042
 - [ ] Measure relative purchasing power over several seasons in managed vs background paths. Test CPU affordability, historical and custom budgets, currency display, saved bids and rollover. Ask owner before material retuning.
 
 ### P2D — CPU recruitment across the whole world [MEDIUM]
-**Status, 2 January 2027:** built on the branch, not published; one budget-cap decision open. See [P2D-RECRUITMENT-PROPOSAL.md](tools/league-expansion/P2D-RECRUITMENT-PROPOSAL.md).
+**Status, 2 January 2027:** finished and tested on the branch; waiting for publishing approval. See [P2D-RECRUITMENT-PROPOSAL.md](tools/league-expansion/P2D-RECRUITMENT-PROPOSAL.md).
 
 - [ ] From P2C: Portuguese and Dutch leagues lose about 0.15 to 0.2 average rating points a season, the big Dutch clubs most; both sell far more than they buy.
 - [ ] From P2A: newly promoted Premier League clubs are rated about 20% below the league average and strengthen too little in their first summer. Check how computer clubs recruit after promotion.

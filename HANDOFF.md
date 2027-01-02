@@ -1,16 +1,16 @@
 # Save Your Season — league expansion handoff
 
-## START HERE — P2D built on the branch, one owner decision open (Claude, 2027-01-02)
+## START HERE — P2D finished on the branch, waiting for publishing approval (Claude, 2027-01-02)
 
-Main is `f5de892`. P2D is **not published and not ready to publish**.
+Main is `f5de892`. P2D is **not published**.
 
-- **Built:** first-summer help for promoted Premier League and La Liga clubs; Portuguese and Dutch reinvestment. Results are at the end of [P2D-RECRUITMENT-PROPOSAL.md](tools/league-expansion/P2D-RECRUITMENT-PROPOSAL.md).
-- **Known failing check:** `verify-expansion-finances.cjs`. Reinvestment makes Portuguese and Dutch budgets drift up. Do not loosen the test.
-- **Waiting for the owner:** cap each of those leagues' yearly budget total at 15% above its approved figure? It was tested outside the repo and works.
+- **Built:** first-summer help for promoted Premier League and La Liga clubs; Portuguese and Dutch reinvestment; a 15% cap on those two leagues' yearly budget totals. Details: [P2D-RECRUITMENT-PROPOSAL.md](tools/league-expansion/P2D-RECRUITMENT-PROPOSAL.md).
+- **Checks:** quick 80 of 80, long 3 of 3, browser 4 of 4.
+- **Existing careers:** the changes start at their next summer. No save version change.
 - **Approved next after P2:** tune academies (start of P4B).
 - **The owner will send P2A tuning notes when P2 is finished.** Do not retune P2A before then.
 
-**Exact next step:** on his yes, add the cap to `nextExpansionFinances` in `budgets.js`, tighten the test to match, and run the quick, long and browser checks. Then ask separately before publishing.
+**Exact next step:** publish only on the owner's explicit approval. Game files: `budgets.js`, `calendar.js`, `career-clubs.js`, `career.html`, `competitive-bids.js`, `index.html`, `transfer-offers.js`, `world-season.js`.
 
 ## Previous START HERE — P2C published (Claude, 2027-01-01)
 
