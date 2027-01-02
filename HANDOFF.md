@@ -1,6 +1,17 @@
 # Save Your Season — league expansion handoff
 
-## START HERE — P2C published; next is P2D (Claude, 2027-01-01)
+## START HERE — P2D proposal awaiting the owner (Claude, 2027-01-01)
+
+Main is `f5de892`. Measurement only: no game file changed.
+
+- **Findings, trial, acceptance bands and three owner decisions:** [P2D-RECRUITMENT-PROPOSAL.md](tools/league-expansion/P2D-RECRUITMENT-PROPOSAL.md).
+- **Short version:** promoted clubs barely sign anyone because their squads are full, their wage limits are second-tier and their budgets small. Portuguese and Dutch clubs leave sale money unspent. Every league ages, because computer clubs bring through too few young players (recommended as the start of P4B).
+- **The trial needs work before it can ship:** Premier League relegation only falls from 67% to 61%, and summers take about 50% longer to simulate.
+- **The owner will send P2A tuning notes when P2 is finished.** Do not retune P2A before then.
+
+**Exact next step:** get the owner's answers. Change nothing before that.
+
+## Previous START HERE — P2C published (Claude, 2027-01-01)
 
 Main is `f5de892`, published with explicit owner approval and merged here. Pages run 53237112348 passed. Live check: a career saved before the release reopened; a new Ajax career opened and entered the January window.
 

@@ -58,6 +58,8 @@ Read-only Codex audit, 1 January 2027. Main `d34cd6c1dcb83bedb2d128b03359b266042
 - [ ] Measure relative purchasing power over several seasons in managed vs background paths. Test CPU affordability, historical and custom budgets, currency display, saved bids and rollover. Ask owner before material retuning.
 
 ### P2D — CPU recruitment across the whole world [MEDIUM]
+**Status, 1 January 2027:** measured and proposed; owner decisions pending. See [P2D-RECRUITMENT-PROPOSAL.md](tools/league-expansion/P2D-RECRUITMENT-PROPOSAL.md).
+
 - [ ] From P2C: Portuguese and Dutch leagues lose about 0.15 to 0.2 average rating points a season, the big Dutch clubs most; both sell far more than they buy.
 - [ ] From P2A: newly promoted Premier League clubs are rated about 20% below the league average and strengthen too little in their first summer. Check how computer clubs recruit after promotion.
 - [ ] Measure multiple seasons/seeds: moves/spend in each direction, elite prospect exits, MLS import age/source, squad quality/depth, squad roles, loans, retention and cross-league movement. Use existing pathway tests and complete actual season calendars; distinguish attempts from completed deals. Compare against relevant pre-expansion or pre-pathway benchmarks.
@@ -84,6 +86,7 @@ Read-only Codex audit, 1 January 2027. Main `d34cd6c1dcb83bedb2d128b03359b266042
 - [ ] Test current and older saves, active match, export/import, reload/rollover each season, fixture/cup/UEFA cycle, valid keepers/XI, no duplicate identities or double-count events. Preserve existing v7/v8/v9/v10 and world/catalogue pins; no save downgrade.
 
 ### P4B — Long-term quality and performance [MEDIUM]
+- [ ] From P2D: computer clubs bring through too few young players. In four seasons players aged 21 to 24 fall from 1,840 to 722 and total players from 5,686 to 4,798. Up to three academy players a club each year stops the shrinking but more than doubles top prospects, so number and quality need tuning together.
 - [ ] Track squad size/position depth, age and OVR/POT distribution, elite renewal, academy/retirement, player aging/development, contract expiries, recruitment and wallet behavior, goal/standings distributions, runtime and save size over years. Ensure untracked minutes remain unknown, not zero, and never fabricate historic statistics. Report tail risks and compare with baseline before tuning.
 
 ### P4C — Test, documentation and browser coverage [LOW/MEDIUM]
