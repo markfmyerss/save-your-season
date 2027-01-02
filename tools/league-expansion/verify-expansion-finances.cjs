@@ -20,14 +20,18 @@ const inputs=`globalThis.financeInputs=(club,year)=>{const f=activeMarketExpansi
   return {approved:f.approvedBudgetGbpMillions,opening:f.nonLoanRatedValueGbpMillions,value:roster.filter(p=>!realWorldLoanInfo(p,club)&&!activeIncomingLoanForPlayer(p)).reduce((n,p)=>n+marketValueMillions(p,club),0),sales,top:Math.max(12000,...paid),total:paid.reduce((a,b)=>a+b,0)};};`;
 function check(t,finances,year,note){
   t.run(inputs);
-  for(const [id,clubs] of finances.standings)for(const [i,club] of clubs.entries()){
-    const row=finances.budgets.find(r=>r[0]===club),x=json(t,`financeInputs(${JSON.stringify(club)},${year})`);
-    if(row)expected({...x,position:i+1}).forEach((n,k)=>assert(Math.abs(n-row[k+1])<.011,`${note} ${club}: ${row[k+1]} against ${n}`));
+  for(const [id,clubs] of finances.standings){
+    const rows=clubs.flatMap((club,i)=>{const row=finances.budgets.find(r=>r[0]===club),x=json(t,`financeInputs(${JSON.stringify(club)},${year})`);return row?[{club,row,x,own:expected({...x,position:i+1})}]:[];});
+    // P2D: a league's total may not pass 115% of its approved total; above that only the money over each club's minimum shrinks.
+    for(const [k,key] of ['january','summer'].entries()){
+      const limit=1.15*rows.reduce((n,r)=>n+r.x.approved[key],0),total=rows.reduce((n,r)=>n+r.own[k],0),least=[.25,.75][k],scale=Math.min(1,(limit-rows.length*least)/(total-rows.length*least));
+      for(const r of rows)assert(Math.abs((least+(r.own[k]-least)*scale)-r.row[k+1])<.021,`${note} ${r.club}: ${r.row[k+1]} against ${(least+(r.own[k]-least)*scale)}`);
+      if(rows.length)assert(rows.reduce((n,r)=>n+r.row[k+1],0)<=limit+.01,`${note} ${id} ${key} total`);
+    }
   }
   for(const [id,clubs] of finances.standings){const rows=finances.budgets.filter(r=>clubs.includes(r[0]));if(!rows.length)continue;
     const now=rows.reduce((n,r)=>n+r[2],0),base=rows.reduce((n,r)=>n+json(t,`activeMarketExpansion.clubs.get(${JSON.stringify(r[0])}).approvedBudgetGbpMillions.summer`),0);
-    // Full careers stayed between -6% and +15% over five seasons; one summer on this seed reaches 16%.
-    assert(Math.abs(now/base-1)<.20,`${note} ${id} total ${now} against ${base}`);assert(rows.every(r=>r[1]>=.25&&r[2]>=.75));
+    assert(now/base>=.80&&now/base<=1.1501,`${note} ${id} total ${now} against ${base}`);assert(rows.every(r=>r[1]>=.25&&r[2]>=.75));
     console.log('PASS',note,id,'summer total',now.toFixed(0),'against approved',base.toFixed(0));}
 }
 (async()=>{

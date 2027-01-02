@@ -199,8 +199,16 @@ function validateExpansionFinances(value){
   const rows=list=>Array.isArray(list)&&new Set(list.map(r=>r?.[0])).size===list.length&&list.every(r=>Array.isArray(r)&&r.length===3&&typeof r[0]==="string"&&r.slice(1).every(n=>Number.isFinite(n)&&n>=0));
   if(!value||!Array.isArray(value.standings)||value.standings.some(r=>!Array.isArray(r)||!worldLeagueIsPinned(r[0])||!Array.isArray(r[1])||r[1].some(c=>typeof c!=="string"))||!rows(value.budgets)||!rows(value.wages))throw Error("Invalid yearly club finances");
 }
+// P2D: computer clubs' extra summer recruitment, pinned to the season.
+// promotionSupport rows are [club, summer budget in £m, weekly wage limit].
+const recruitmentRuleVersion=1;
+function validateRecruitmentRules(opening){
+  const {recruitmentRules:version,promotionSupport:rows}=opening;
+  if(version!==undefined&&version!==recruitmentRuleVersion)throw Error("Unknown recruitment rules version");
+  if(rows!==undefined&&(!Array.isArray(rows)||new Set(rows.map(r=>r?.[0])).size!==rows.length||rows.some(r=>!Array.isArray(r)||r.length!==3||typeof r[0]!=="string"||r.slice(1).some(n=>!Number.isFinite(n)||n<0))))throw Error("Invalid promoted club support");
+}
 // New careers and every new season open on the latest versions.
-function openingBalance(){return {balanceVersion:leagueBalanceVersion,suspensionRules:suspensionRuleVersion};}
+function openingBalance(){return {balanceVersion:leagueBalanceVersion,suspensionRules:suspensionRuleVersion,recruitmentRules:recruitmentRuleVersion};}
 function worldScoreMeans(home,away,leagueId,balanceVersion){
   const tuned=leagueBalance(balanceVersion).background[leagueId];
   if(tuned){
