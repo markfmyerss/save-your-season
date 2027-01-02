@@ -1,16 +1,14 @@
 # Save Your Season — league expansion handoff
 
-## START HERE — P2D finished on the branch, waiting for publishing approval (Claude, 2027-01-02)
+## START HERE — P2D published, P2 complete (Claude, 2027-01-02)
 
-Main is `f5de892`. P2D is **not published**.
+Main is `a44af45`. The owner approved this release. **No release is waiting.**
 
-- **Built:** first-summer help for promoted Premier League and La Liga clubs; Portuguese and Dutch reinvestment; a 15% cap on those two leagues' yearly budget totals. Details: [P2D-RECRUITMENT-PROPOSAL.md](tools/league-expansion/P2D-RECRUITMENT-PROPOSAL.md).
-- **Checks:** quick 80 of 80, long 3 of 3, browser 4 of 4.
-- **Existing careers:** the changes start at their next summer. No save version change.
-- **Approved next after P2:** tune academies (start of P4B).
-- **The owner will send P2A tuning notes when P2 is finished.** Do not retune P2A before then.
+- **Live:** first-summer help for promoted Premier League and La Liga clubs; Portuguese and Dutch clubs replace sold players; a 15% cap on those two leagues' yearly budget totals. Details: [P2D-RECRUITMENT-PROPOSAL.md](tools/league-expansion/P2D-RECRUITMENT-PROPOSAL.md).
+- **Checked:** quick 80 of 80 and browser 4 of 4 on the release copy; long 3 of 3 on the branch with the same game files. On saveyourseason.com the new files load and a new Arsenal career opens.
+- **Known gap:** the cap does not cover the league the manager is in. Dutch totals reached about 31% above approved in the Ajax career.
 
-**Exact next step:** publish only on the owner's explicit approval. Game files: `budgets.js`, `calendar.js`, `career-clubs.js`, `career.html`, `competitive-bids.js`, `index.html`, `transfer-offers.js`, `world-season.js`.
+**Exact next step:** the owner's tuning notes (P2A champions, injuries, big-five money and so on), then the approved academy work (start of P4B): measure, propose, then build on approval. Publishing always needs his separate approval.
 
 ## Previous START HERE — P2C published (Claude, 2027-01-01)
 
