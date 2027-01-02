@@ -4,7 +4,7 @@
 
 ## Method
 
-- **Real life:** ESPN match records, 2023/24 to 31 December 2026, nine leagues. Portugal 1,059 matches, the Netherlands 1,067. A second yellow counts as one yellow and one red, as in the game.
+- **Real life:** ESPN match records, 2023/24 to 31 December 2026, nine leagues. Portugal 1,059 matches, the Netherlands 1,069. Matches without foul data are left out of the foul averages. A second yellow counts as one yellow and one red, as in the game.
 - **Cross-check:** Liga Portugal's own figures after 11 rounds of 2026/27, [reported by Flashscore](https://www.flashscore.pt/noticias/liga-portugal-reducao-de-faltas-acompanha-crescimento-no-tempo-util-de-jogo/UX1IyXup/): 4.38 yellows, 0.24 reds and 25.77 fouls a match. ESPN to 31 December gives 4.62, 0.24 and 26.1.
 - **Game:** six full round-robins per league (1,836 matches each) through the game's own match code, injuries reset before each match.
 
@@ -12,11 +12,11 @@
 
 | | Yellows | Straight red | Second-yellow red | Fouls |
 | --- | --- | --- | --- | --- |
-| **Portugal**, real 2023/24 to 2025/26 | 5.04 | 0.17 | 0.14 | 26.9 |
+| **Portugal**, real 2023/24 to 2025/26 | 5.04 | 0.17 | 0.14 | 27.5 |
 | Portugal, real 2026/27 | 4.62 | 0.13 | 0.11 | 26.1 |
 | Portugal, game Realistic now | 3.97 | 0.06 | 0.08 | 22.6 |
 | Portugal, trial | 4.70 | 0.15 | 0.14 | 26.3 |
-| **Netherlands**, real 2023/24 to 2025/26 | 3.14 | 0.10 | 0.07 | 20.6 |
+| **Netherlands**, real 2023/24 to 2025/26 | 3.14 | 0.10 | 0.07 | 20.7 |
 | Netherlands, real 2026/27 | 3.09 | 0.05 | 0.07 | 21.8 |
 | Netherlands, game Realistic now | 3.94 | 0.07 | 0.08 | 22.7 |
 | Netherlands, trial | 3.12 | 0.09 | 0.06 | 21.8 |
