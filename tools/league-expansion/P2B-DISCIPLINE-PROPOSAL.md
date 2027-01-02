@@ -1,6 +1,6 @@
 # P2B — Cards, fouls and injuries in Portugal and the Netherlands: findings, decisions and build
 
-> **Built on the branch on 1 January 2027, not published.** The owner approved items 1, 2 and 4 and left injuries as they are.
+> **Published on 1 January 2027 as `03c6353`.** The owner approved items 1, 2 and 4 and left injuries as they are.
 
 **1 January 2027, Claude.** The measurement stage changed no game file; trial code ran in `/tmp`. Base: main `7a63c92`.
 
