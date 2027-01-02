@@ -45,6 +45,8 @@ Read-only Codex audit, 1 January 2027. Main `d34cd6c1dcb83bedb2d128b03359b266042
 - [ ] Isolate ratings/lineups, home advantage, goal-model sensitivity and strength spread. No artificial reputation/title bonuses or broad unapproved rating edits. Propose scoped tuning and acceptance bands to owner before altering coefficients; keep calibration version-aware and preserve completed/in-progress games.
 
 ### P2B — Portuguese/Dutch match event calibration [MEDIUM]
+**Status, 1 January 2027:** measured and proposed; owner decisions pending. See [P2B-DISCIPLINE-PROPOSAL.md](tools/league-expansion/P2B-DISCIPLINE-PROPOSAL.md).
+
 - [ ] Current `career-availability.js:13–29` uses generic Realistic discipline for these leagues; core fitness/availability unchanged. Source comparable cards, dismissals, fouls and injury evidence where reliable. Measure rates per match and distribution. Only tune injuries/fitness if evidence warrants it; don't assume every league requires a separate injury rate.
 - [ ] Reuse existing discipline methodology, avoid artificial hard caps, preserve Balanced/Off and saved matches. Ensure UI labels distinguish actual league-specific calibration from generic defaults. Verify regression for the seven established leagues.
 

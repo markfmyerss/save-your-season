@@ -1,6 +1,16 @@
 # Save Your Season — league expansion handoff
 
-## START HERE — P2A published; owner is drafting tuning notes (Claude, 2027-01-01)
+## START HERE — P2B proposal awaiting the owner (Claude, 2027-01-01)
+
+Main is `7a63c92`. Measurement only: no game file changed.
+
+- **Findings, trial, acceptance bands and three owner decisions:** [P2B-DISCIPLINE-PROPOSAL.md](tools/league-expansion/P2B-DISCIPLINE-PROPOSAL.md).
+- **Short version:** in Realistic mode Portugal shows too few cards and the Netherlands too many, because both share one generic profile. UEFA's 2026/27 yellow-card rule (4, 6, 8) is not in the game yet.
+- **The owner will send P2A tuning notes when P2 is finished.** Do not retune P2A before then.
+
+**Exact next step:** get the owner's answers. Change nothing before that.
+
+## Previous START HERE — P2A published; owner is drafting tuning notes (Claude, 2027-01-01)
 
 Main is `7a63c92`, published with explicit owner approval and merged here. Pages run 53218457596 passed. Live check: a career saved before the release reopened; a new Arsenal career played its next match.
 
