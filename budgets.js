@@ -78,7 +78,7 @@ function calculateFollowOnBudgets(finalTable, includeLegacySales = false, promot
 // The upcoming division sets the next club allocation. The current live
 // summer wallet stays unchanged until the deadline, with deals carried once.
 function calculateMembershipBudgets(clubs,id,priorRows,sourceYear){
-  const def=worldLeagueDefinition(id),lower=worldSecondTier(id),original=runtimeLeagueProviders[id].budgetHistory();
+  const def=worldLeagueDefinition(id),lower=worldSecondTier(id),original=runtimeLeagueProviders[id]?.budgetHistory()??pinnedBudgetInputs(id);
   const balances=new Map(clubs.map(c=>[c,0]));
   const record=(buyer,seller,fee)=>{if(balances.has(buyer))balances.set(buyer,balances.get(buyer)-fee);if(balances.has(seller))balances.set(seller,balances.get(seller)+fee);};
   for(const d of negotiatedSignings.values())if(d.window==="summer"&&d.year===sourceYear)record(managedClub,d.sellerClub??d.player.club,d.fee/1e6);
@@ -95,6 +95,31 @@ function calculateMembershipBudgets(clubs,id,priorRows,sourceYear){
     }
     const squadValue=inputs.approved?(club===managedClub?managedPlayers():marketCpuRoster(club)).filter(p=>!realWorldLoanInfo(p,club)&&!activeIncomingLoanForPlayer(p)).reduce((n,p)=>n+marketValueMillions(p,club),0):null;
     return [club,clubBudget(inputs,position,balances.get(club),true,id,squadValue)];
+  });
+}
+
+// P2C: Portuguese and Dutch clubs outside the managed league follow the same
+// yearly rule as a managed one. Every season these clubs also get new wage
+// limits from the rule behind their opening ones. Both are stored with the
+// season; a season without them keeps the approved opening figures.
+function expansionFinancesOpen(){return true;}
+function nextExpansionFinances(standings,sourceYear){
+  if(!expansionFinancesOpen()||!standings.length)return undefined;
+  const round=n=>Math.round(n*100)/100;
+  const budgets=standings.filter(([id])=>id!==careerLeagueId).flatMap(([id,clubs])=>calculateMembershipBudgets(clubs,id,clubs.map(club=>[club]),sourceYear))
+    .map(([club,{january,summer}])=>[worldCanonicalClub(club),round(january),round(summer)]);
+  const wages=standings.flatMap(([,clubs])=>clubs).filter(club=>club!==managedClub).map(club=>{
+    const paid=marketCpuRoster(club).map(p=>marketWage(p,club)),cap=Math.max(12000,...paid)*1.2;
+    return [worldCanonicalClub(club),Math.round(cap),Math.round(Math.max(cap*.5,paid.reduce((a,b)=>a+b,0)*.12))];
+  });
+  return {standings,budgets,wages};
+}
+// Final tables of the Portuguese and Dutch leagues in this career, best first.
+function expansionFinalTables(managedRanking){
+  return Object.keys(worldScopedClubs).filter(worldLeagueIsPinned).flatMap(id=>{
+    const record=careerWorld.current.find(r=>r.ledger.leagueId===id);
+    const clubs=id===careerLeagueId?managedRanking:record&&worldRank(record.ledger,record.deciders).map(row=>row.club);
+    return clubs&&clubs.every(club=>expansionClubPolicy(club)?.cpuRecruit===true)?[[id,clubs]]:[];
   });
 }
 

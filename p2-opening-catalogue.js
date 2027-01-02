@@ -872,10 +872,16 @@ function expansionRouteStatus(player,seller,buyer,kind="sale"){
 }
 function expansionRouteAllowed(player,seller,buyer,kind="sale"){return expansionRouteStatus(player,seller,buyer,kind).allowed;}
 function expansionBudget(club,window){
- const c=worldCanonicalClub(club),base=marketExpansionPolicy.budget(activeMarketExpansion,c,window);
+ const c=worldCanonicalClub(club),yearly=seasonOpening.expansionFinances?.budgets.find(row=>row[0]===c);
+ if(yearly&&expansionClubPolicy(c)?.cpuRecruit===true)return yearly[window==="january"?1:2];
+ const base=marketExpansionPolicy.budget(activeMarketExpansion,c,window);
  return base!==undefined&&expansionClubPolicy(c)?.cpuRecruit===true&&window==="january"&&seasonYear===2026?Math.max(0,base+liveSquadBudgetDelta(c)):base;
 }
-function expansionWageScreen(club){return marketExpansionPolicy.wageScreen(activeMarketExpansion,worldCanonicalClub(club));}
+function expansionWageScreen(club){
+ const c=worldCanonicalClub(club),yearly=seasonOpening.expansionFinances?.wages.find(row=>row[0]===c);
+ if(yearly&&expansionClubPolicy(c)?.cpuRecruit===true)return {wageCap:yearly[1],wageRoom:yearly[2]};
+ return marketExpansionPolicy.wageScreen(activeMarketExpansion,c);
+}
 // Reviewed opening loans of the new cohorts, or an empty list for every
 // published or verified-only profile. Owners are exact reviewed names.
 let expansionLoanCommitmentCache;

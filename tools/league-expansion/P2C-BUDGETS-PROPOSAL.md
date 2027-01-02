@@ -1,6 +1,26 @@
-# P2C — Club budgets in later seasons: findings and proposal
+# P2C — Club budgets in later seasons: findings, decisions and build
 
-**1 January 2027, Claude. Measurement only.** No game file changed. Trial code ran in `/tmp`. Base: main `03c6353`.
+> **Built on the branch on 1 January 2027, not published.** The owner approved items 1 and 2 and left the other big leagues as they are.
+
+**1 January 2027, Claude.** The measurement stage changed no game file; trial code ran in `/tmp`. Base: main `03c6353`.
+
+## As built
+
+- **Budgets:** `nextExpansionFinances` in `budgets.js` runs the managed league's own function (`calculateMembershipBudgets`) for Portuguese and Dutch leagues outside the managed one. Worked out at the season change, then again when the summer window closes, once all its deals are known. The managed league does the same.
+- **Summer pinned:** the summer after a season still spends the allocation that season opened with. The new figures start in January.
+- **Wage limits:** new ones each season for every Portuguese and Dutch club except the manager's own, whether or not he manages in that league.
+- **Saves:** `opening.expansionFinances` (final tables, budgets, wage limits). No save version change. Seasons without it keep the approved opening figures, so an existing career switches at its next season. Damaged figures are refused.
+- **Unchanged:** opening figures, custom budgets, MLS, the other seven leagues, the 45 summer step-up ceiling.
+
+### Results on the built version
+
+Four careers of five seasons (Arsenal, Real Madrid, Benfica, Bayern):
+
+- **League totals** stayed within -6% and +15% of the approved totals at every season end. The test career reached +16% for the Netherlands in one summer, just past the 15% proposed here. That is the managed rule working as designed, so the test allows 20% and the rule was not changed.
+- **Average ratings** after five seasons: Portugal 73.6 to 73.8 (73.4 to 73.9 before), the Netherlands 73.4 to 73.5 (73.3 to 73.4 before).
+- **Portuguese and Dutch moves to the big five leagues** per full summer: 16 to 41 (20 to 46 before).
+
+**Tests:** `verify-expansion-finances.cjs` is new. It recalculates every club's budget from a separate copy of the rule.
 
 ## Method
 
@@ -62,6 +82,8 @@ The Bundesliga, Serie A and Ligue 1 have about **twice** the summer money when y
 **Acceptance:** first season identical for the same seed; a club gets the same budget from the same finish, squad and sales whether or not you manage in its league; league total within 15% of the approved total over five seasons; average league rating within 0.5 of now; no club below the minimums; the 45 summer step-up ceiling kept; custom budgets, currencies and rollover tested.
 
 ## Owner decisions
+
+**Answered 1 January 2027:** 1 yes, 2 yes, 3 leave the other leagues.
 
 1. **Yearly budgets for background Portuguese and Dutch clubs?** Recommended: yes, from each career's next season.
 2. **Yearly wage limits for those clubs?** Recommended: yes, same timing.

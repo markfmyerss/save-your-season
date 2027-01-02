@@ -371,8 +371,11 @@ function clubRecruitBudget(club){
   const scoped=typeof expansionBudget==="function"?expansionBudget(club,window):undefined;
   // In a Portuguese or Dutch career these clubs are the managed league, with
   // budgets that follow each season like any other managed league.
-  if(scoped!==undefined&&!(isPinnedCareer&&currentClubBudgets().has(club)))return scoped;
+  const managedLeague=isPinnedCareer&&currentClubBudgets().has(club);
+  if(scoped!==undefined&&!managedLeague&&!seasonOpening.expansionFinances)return scoped;
   const cache=transferMarketState.windowBudgets[marketWindowKey()]??={};
+  // A summer already under way keeps the allocation it opened with.
+  if(scoped!==undefined&&!managedLeague)return cache[marketCanonicalClub(club)]??=scoped;
   if(Number.isFinite(cache[club]))return cache[club];
   if(typeof expansionMlsBuyer==="function"&&expansionMlsBuyer(club))
     return cache[club]=marketExpansionPolicy.mlsAllowance(marketCpuRoster(club).reduce((n,p)=>n+marketValueMillions(p,club),0),window);
