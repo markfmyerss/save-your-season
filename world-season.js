@@ -193,6 +193,12 @@ function suspensionRules(version){
   if(!Number.isInteger(version)||!Object.hasOwn(suspensionRuleVersions,version))throw Error("Unknown suspension rules version");
   return suspensionRuleVersions[version];
 }
+// P2C: yearly budgets and wage limits saved for Portuguese and Dutch clubs.
+function validateExpansionFinances(value){
+  if(value===undefined)return;
+  const rows=list=>Array.isArray(list)&&new Set(list.map(r=>r?.[0])).size===list.length&&list.every(r=>Array.isArray(r)&&r.length===3&&typeof r[0]==="string"&&r.slice(1).every(n=>Number.isFinite(n)&&n>=0));
+  if(!value||!Array.isArray(value.standings)||value.standings.some(r=>!Array.isArray(r)||!worldLeagueIsPinned(r[0])||!Array.isArray(r[1])||r[1].some(c=>typeof c!=="string"))||!rows(value.budgets)||!rows(value.wages))throw Error("Invalid yearly club finances");
+}
 // New careers and every new season open on the latest versions.
 function openingBalance(){return {balanceVersion:leagueBalanceVersion,suspensionRules:suspensionRuleVersion};}
 function worldScoreMeans(home,away,leagueId,balanceVersion){

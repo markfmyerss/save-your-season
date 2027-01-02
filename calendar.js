@@ -1609,7 +1609,9 @@ async function finishSummerWindow() {
   // Preserve the old season's allocated club and user budgets until deadline day.
   const summerCache=transferMarketState.windowBudgets[marketWindowKey()]??={};
   for(const [club,clubPlan] of currentClubBudgets())summerCache[club]??=clubPlan.summer;
-  const opening = {...seasonOpening,...european,cups,leagueId:nextLeagueId,transition:{year:seasonYear,from:careerLeagueId,to:nextLeagueId,changes:movement.changes,coverage:movement.coverage},ratingTableLeagueId:careerLeagueId,destinationPriorTable:destinationPrior,leagueDeciders:[],lowerDecidersPlanned:[],decidersPlanned:false,cpuRosters:null,cpuSelection:null,inheritedSummerWindow:true,inheritedSummerClosed:false, lineupReferences,goalMeanAnchor:nextLeagueId===careerLeagueId?seasonOpening.goalMeanAnchor:null, fixtureScheduleOrigins:{}, liveScheduleVersion:0, ...openingBalance(), year:seasonYear+1, startDate, fixtures, table, ratingTable, followOnBudgets,promoted,relegated,newMembers,firstPromoted:seasonOpening.firstPromoted??(seasonYear===2026?promoted:seasonOpening.promoted), firstRelegated:seasonOpening.firstRelegated??(seasonYear===2026?relegated:seasonOpening.relegated), summerWindowOpened:false, realResults:[], behind:false, rescheduledFixtures:[]};
+  const expansionFinances=nextExpansionFinances(expansionFinalTables(ranked.map(row=>row.club??row[0])),seasonYear);
+  for(const [club] of expansionFinances?.budgets??[])summerCache[club]??=expansionBudget(club,"summer");
+  const opening = {...seasonOpening,...european,cups,leagueId:nextLeagueId,transition:{year:seasonYear,from:careerLeagueId,to:nextLeagueId,changes:movement.changes,coverage:movement.coverage},ratingTableLeagueId:careerLeagueId,destinationPriorTable:destinationPrior,leagueDeciders:[],lowerDecidersPlanned:[],decidersPlanned:false,cpuRosters:null,cpuSelection:null,inheritedSummerWindow:true,inheritedSummerClosed:false, lineupReferences,goalMeanAnchor:nextLeagueId===careerLeagueId?seasonOpening.goalMeanAnchor:null, fixtureScheduleOrigins:{}, liveScheduleVersion:0, ...openingBalance(), year:seasonYear+1, startDate, fixtures, table, ratingTable, followOnBudgets,expansionFinances,promoted,relegated,newMembers,firstPromoted:seasonOpening.firstPromoted??(seasonYear===2026?promoted:seasonOpening.promoted), firstRelegated:seasonOpening.firstRelegated??(seasonYear===2026?relegated:seasonOpening.relegated), summerWindowOpened:false, realResults:[], behind:false, rescheduledFixtures:[]};
   // In a late legacy summer save, move any fixtures that would already have
   // passed to the earliest valid dates. They must all still be played.
   const continental=europeanFixtures(opening),domestic=cupFixtures(opening);
@@ -1673,6 +1675,8 @@ function closeInheritedSummerIfDue(){
   if(!seasonOpening.inheritedSummerWindow||seasonOpening.inheritedSummerClosed||iso(simulationDate)<=summerMarketEnd(seasonYear-1))return false;
   seasonOpening.inheritedSummerClosed=true;
   seasonOpening.followOnBudgets=seasonOpening.destinationPriorTable?calculateMembershipBudgets(seasonTable.map(r=>r[0]),careerLeagueId,seasonOpening.destinationPriorTable,seasonYear-1):calculateFollowOnBudgets(seasonOpening.ratingTable,true,seasonOpening.promoted,seasonOpening.relegated,seasonYear-1);
+  // The whole summer's deals are known now, as for the managed league.
+  if(seasonOpening.expansionFinances)seasonOpening.expansionFinances=nextExpansionFinances(seasonOpening.expansionFinances.standings,seasonYear-1);
   if(budgetPlan.mode==="realistic")budgetPlan=realisticPlan();
   budget=budgetPlan.january;
   expireMarketOffers();renderClubBudgets();renderBudgetSettings();
