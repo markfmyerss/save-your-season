@@ -16,6 +16,23 @@
     "ownerReviewed": true
   },
   {
+    "id": "owner:2027-01-02:thiagopitarch",
+    "key": "realmadrid:thiagopitarch",
+    "to": "Racing Santander",
+    "kind": "loan",
+    "effective": "2026-12-29",
+    "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/teams/87/roster?season=2026",
+    "feeEur": null,
+    "ownerReviewed": true,
+    "from": "Real Madrid",
+    "sourceDate": "2026-12-29",
+    "dateBasis": "confirmed-pre-window",
+    "parent": "Real Madrid",
+    "expiry": "2027-06-30",
+    "parentContractYear": 2030,
+    "note": "Owner verified season loan, no purchase option; parent contract through 2030."
+  },
+  {
     "id": "owner:2027-01-01:lorenzolucca",
     "key": "sscnapoli:lorenzolucca",
     "to": "Genoa CFC",
@@ -74,5 +91,104 @@
     "note": "Exact transfer date unknown. Apply only to openings on or after January 1, the first verified observation; not a claimed signing date.",
     "from": "FC Lorient",
     "ownerReviewed": true
+  },
+  {
+    "id": "owner:2027-01-02:971663",
+    "key": "exp:tm:971663",
+    "to": "VfB Stuttgart",
+    "kind": "recall",
+    "effective": "2027-01-01",
+    "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/ger.1/teams/134/roster?season=2026",
+    "feeEur": 0,
+    "ownerReviewed": true,
+    "from": "Estrela Amadora",
+    "confirmedParent": "VfB Stuttgart",
+    "contractExpiryMonth": "2031-06",
+    "note": "Owner verified early loan termination and return to Stuttgart; retained owner contract, no fee."
+  },
+  {
+    "id": "owner:2027-01-02:237244",
+    "key": "exp:tm:237244",
+    "to": "Shanghai Shenhua",
+    "kind": "permanent",
+    "effective": "2027-01-02",
+    "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/ned.1/teams/145/roster?season=2026",
+    "feeEur": null,
+    "ownerReviewed": true,
+    "from": "FC Groningen",
+    "sourceDate": null,
+    "dateBasis": "first-verified-observation",
+    "announcementDate": "2027-01-01",
+    "reportedFeeEurRange": [
+      300000,
+      400000
+    ],
+    "outsideMarket": true,
+    "note": "Owner verified permanent departure; announcement date not treated as registration date. Outside supported transfer market; retain archived identity."
+  },
+  {
+    "id": "owner:2027-01-02:323989",
+    "key": "exp:espn:323989",
+    "to": "Villarreal CF",
+    "kind": "permanent",
+    "effective": "2027-01-02",
+    "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/teams/102/roster?season=2026",
+    "feeEur": null,
+    "ownerReviewed": true,
+    "from": "SC Cambuur",
+    "sourceDate": null,
+    "dateBasis": "first-verified-observation",
+    "contractExpiryMonth": "2032-06",
+    "reportedFeeEurRange": [
+      7000000,
+      8000000
+    ],
+    "note": "Owner verified permanent signing; exact date and fee unknown; reported fee range only."
+  },
+  {
+    "id": "owner:2027-01-02:921533",
+    "key": "exp:tm:921533",
+    "to": "Levante UD",
+    "kind": "loan",
+    "effective": "2027-01-02",
+    "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/teams/1538/roster?season=2026",
+    "feeEur": null,
+    "ownerReviewed": true,
+    "from": "FC Porto",
+    "sourceDate": null,
+    "dateBasis": "first-verified-observation",
+    "parent": "FC Porto",
+    "expiry": "2027-06-30",
+    "parentContractYear": 2030,
+    "purchaseOptionEur": 7000000,
+    "note": "Owner verified season loan and optional purchase; actual signing date unknown."
+  },
+  {
+    "id": "owner:2027-01-02:juancarlosarana",
+    "key": "racingsantander:juancarlosarana",
+    "to": "Real Oviedo",
+    "kind": "permanent",
+    "effective": "2027-01-02",
+    "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.2/teams/92/roster?season=2026",
+    "feeEur": null,
+    "ownerReviewed": true,
+    "from": "Racing Santander",
+    "contractExpiryMonth": "2029-06",
+    "note": "Owner verified permanent signing; undisclosed fee; contract through June 2029."
+  },
+  {
+    "id": "owner:2027-01-02:ryunosukesato",
+    "key": "valenciacf:ryunosukesato",
+    "to": "Eldense",
+    "kind": "loan",
+    "effective": "2027-01-02",
+    "source": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.2/teams/7320/roster?season=2026",
+    "feeEur": null,
+    "ownerReviewed": true,
+    "from": "Valencia CF",
+    "parent": "Valencia CF",
+    "expiry": "2027-06-30",
+    "parentContractYear": 2031,
+    "note": "Owner verified season loan; parent contract through 2031."
   }
 ]

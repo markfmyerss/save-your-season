@@ -182,6 +182,9 @@ function sourcePlayerContractEnd(player) {
   if (player.careerContract) return [player.careerContract.expiry, "career"];
   const live=typeof liveSquadEdit==="function"?liveSquadEdit(player):null;
   if(live?.expiry)return [live.expiry,"confirmed winter update"];
+  if(live?.event.contractExpiryMonth)return [live.event.contractExpiryMonth,"month"];
+  // A confirmed parent term known only to the year is not an exact expiry.
+  if(live?.loan&&live.event.parentContractYear)return null;
   if(live?.registrationChanged&&!live.loan)return null;
   if(p2ExternalEnabled&&player.p2ExternalKey){const e=p2ExternalRecord(player);return e?.contractExpiry?[e.contractExpiry,"p2-external"]:null;}
   const published = laLigaCapology(player);
@@ -212,7 +215,8 @@ function expansionContractMonthLabel(player){
   return contractDateText(ref.month)+(ref.kind==="estimated-month-archive"?" (estimated archive month)":" (published month only)");
 }
 function contractDisplayText(player,contract=playerContractEnd(player)){
-  return contract?contractDateText(contract[0]):expansionContractMonthLabel(player);
+  const year=typeof liveSquadEdit==="function"?liveSquadEdit(player)?.event.parentContractYear:null;
+  return contract?contractDateText(contract[0]):year?year+" (parent contract, year only)":expansionContractMonthLabel(player);
 }
 
 function contractExpiryForOffers(contract) {

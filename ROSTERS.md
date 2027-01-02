@@ -264,3 +264,19 @@ rejected. Existing careers use their saved event prefixes.
 
 - `scouting/expansion-positions.js`: built by `tools/league-expansion/build-expansion-positions.cjs` from Transfermarkt Datasets `players.csv`. A role needs the released Transfermarkt ID, the same birth date and the same line in both sources. 1,216 of 1,448 outfield players have one. `build-lineup-positions.cjs` settles 123 more from a neighbouring Transfermarkt role or ESPN starting line-ups (`fetch-lineup-positions.mjs`); its line-up method matched known players, or their natural second role, 91% of the time. The other 109 count as cover in their own line. Evidence: `lineup-position-evidence.json`.
 - `pinned-cup-data.js`: Taça de Portugal and KNVB Cup, built by `node refresh-pinned-cups.mjs` from ESPN. The KNVB last-16 draw is a reviewed entry in that script until ESPN lists it, and must match ESPN's confirmed winners. The Portuguese quarter-final and semi-final draw is in `domestic-cups.js`. It runs with the hourly background league refresh.
+
+
+### Owner review — January 2, 2027
+
+Seven independently verified roster discrepancies are recorded in the same
+append-only reviewed ledger. Pitarch (December 29) and Satō (January 2) are
+season loans; Arana is a permanent January 2 move; Arévalo returns to Stuttgart
+on January 1. Hamache, Rente and Prpić are projected from January 2, their first
+verified observation, not a claimed signing date. Rente's January 1 announcement
+is retained as metadata: he leaves the supported recruitment market but his
+identity and archived rating remain intact. Prpić's €7m optional purchase and
+reported fee ranges for Hamache/Rente are metadata, not budget deductions or
+credits. June contract months and parent contract years retain their reported
+precision; no exact expiry day or permanent fee is fabricated. Existing careers
+retain their saved event prefix. ESPN links identify the original discrepancies;
+the owner separately verified the transaction details.

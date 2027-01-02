@@ -806,7 +806,7 @@ function p2TransferCandidate(p){
   if(!row.recruit&&!p.careerContract&&!expansionLoanResolved(p))return false;
  }
  if(!p2OpeningEnabled)return true;
- if(!p)return false;
+ if(!p||liveSquadEdit(p)?.event.outsideMarket===true)return false;
  if(p.p2Anonymous||p.p2ExternalMatchOnly)return false;
  if(p.fictional)return !String(p.id??"").startsWith("cup-only-");
  if(p2ExternalEnabled&&p.p2ExternalKey){const e=p2ExternalRecord(p);return Boolean((p2ExternalRecruit(e)||e?.kind==="boundary"&&p.careerContract||expansionLoanResolved(p))&&Number.isInteger(e?.overall));}
@@ -852,7 +852,7 @@ function expansionPlayerRecord(player){
   registrationChanged:true,
   expansion:{...row.expansion,rightsClub:edit.loan?.parent??null,loanRestricted:false,activeLoan:Boolean(edit.loan),loan:null,currentRightsVerified:false,currentContractVerified:Boolean(edit.expiry)}};
  // A recall ends the opening loan that withheld him; a new loan withholds him.
- current.recruit=(row.recruit||row.expansion.loanRestricted===true)&&marketExpansionPolicy.saleReady(current,activeMarketExpansion.admissionStandard);
+ current.recruit=edit.event.outsideMarket!==true&&(row.recruit||row.expansion.loanRestricted===true)&&marketExpansionPolicy.saleReady(current,activeMarketExpansion.admissionStandard);
  return current;
 }
 function expansionRouteStatus(player,seller,buyer,kind="sale"){

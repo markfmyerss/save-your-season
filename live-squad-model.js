@@ -24,6 +24,10 @@ const liveSquadModel=(()=>{
    if(feeEur!=null&&(!Number.isFinite(feeEur)||feeEur<0||feeEur>1e9))throw Error("Invalid fee "+id);
    if(ev.purchaseOptionEur!=null&&(kind!=="loan"||!Number.isFinite(ev.purchaseOptionEur)||ev.purchaseOptionEur<=0||ev.purchaseOptionEur>1e9))throw Error("Invalid purchase option "+id);
    if(expiry!=null&&(!date(expiry)||expiry<effective))throw Error("Invalid expiry "+id);
+   if(ev.contractExpiryMonth!=null&&(!["permanent","free","recall","contract"].includes(kind)||!/^\d{4}-(0[1-9]|1[0-2])$/.test(ev.contractExpiryMonth)||ev.contractExpiryMonth<effective.slice(0,7)))throw Error("Invalid contract month "+id);
+   if(ev.parentContractYear!=null&&(kind!=="loan"||!Number.isInteger(ev.parentContractYear)||ev.parentContractYear<Number(effective.slice(0,4))))throw Error("Invalid parent contract year "+id);
+   if(ev.outsideMarket===true&&(!ev.ownerReviewed||kind!=="permanent"||clubs.has(canonical(to))))throw Error("Invalid outside-market departure "+id);
+
    let p=all.get(key);
    if(!p&&ev.newPlayer){
     const r=ev.newPlayer;
