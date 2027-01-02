@@ -1,18 +1,18 @@
 # Save Your Season — league expansion handoff
 
-## START HERE — P2C built on the branch, not published (Claude, 2027-01-01)
+## START HERE — P2C published; next is P2D (Claude, 2027-01-01)
 
-Main is `03c6353`. The owner approved the build. Publishing needs a separate approval.
+Main is `f5de892`, published with explicit owner approval and merged here. Pages run 53237112348 passed. Live check: a career saved before the release reopened; a new Ajax career opened and entered the January window.
 
 - **Built:** Portuguese and Dutch clubs outside the managed league get yearly budgets by the managed rule, and all of them get yearly wage limits, from each career's next season. Details and results: [P2C-BUDGETS-PROPOSAL.md](tools/league-expansion/P2C-BUDGETS-PROPOSAL.md).
 - **Saves:** `opening.expansionFinances` (optional, no save version change).
 - **Game files:** `budgets.js`, `calendar.js`, `transfer-offers.js`, `p2-opening-catalogue.js`, `world-season.js`, `career-clubs.js`, `career.html`, `index.html` (script versions `p2c`).
-- **Checks:** quick 79 of 79 (one script label in a release check updated and rerun), long 3 of 3, browser 4 of 4.
+- **Checks:** quick 79 of 79 (one script label in a release check updated and rerun), long 3 of 3, browser 4 of 4; quick 79 of 79 and browser 4 of 4 again on the exact release files.
 - **For the owner's tuning notes:** big five leagues have about twice the January money when he does not manage there (three of them also in summer). Left alone by his decision.
 - **Test note:** a new career draws some random numbers while it loads, before a test sets its seed. Seed `Math.random` first if a test must repeat exactly.
 - **The owner will send P2A tuning notes when P2 is finished.** Do not retune P2A before then.
 
-**Exact next step:** ask the owner whether to publish P2C, retested on the exact release files. Then P2D (computer recruitment): investigate and propose first.
+**Exact next step:** P2D (computer recruitment): investigate and propose first, once the owner says go. Two leads are already listed there: weak newly promoted Premier League clubs (from P2A) and the slow slide of the Portuguese and Dutch leagues (from P2C).
 
 ## Previous START HERE — P2B published (Claude, 2027-01-01)
 

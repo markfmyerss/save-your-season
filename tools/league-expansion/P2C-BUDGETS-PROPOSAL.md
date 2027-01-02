@@ -1,6 +1,6 @@
 # P2C — Club budgets in later seasons: findings, decisions and build
 
-> **Built on the branch on 1 January 2027, not published.** The owner approved items 1 and 2 and left the other big leagues as they are.
+> **Published on 1 January 2027 as `f5de892`.** The owner approved items 1 and 2 and left the other big leagues as they are.
 
 **1 January 2027, Claude.** The measurement stage changed no game file; trial code ran in `/tmp`. Base: main `03c6353`.
 

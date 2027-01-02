@@ -51,7 +51,7 @@ Read-only Codex audit, 1 January 2027. Main `d34cd6c1dcb83bedb2d128b03359b266042
 - [ ] Reuse existing discipline methodology, avoid artificial hard caps, preserve Balanced/Off and saved matches. Ensure UI labels distinguish actual league-specific calibration from generic defaults. Verify regression for the seven established leagues.
 
 ### P2C — Follow-on recruitment finances [MEDIUM]
-**Status, 1 January 2027:** built on the branch with owner approval; not published. See [P2C-BUDGETS-PROPOSAL.md](tools/league-expansion/P2C-BUDGETS-PROPOSAL.md).
+**Status, 1 January 2027:** published as `f5de892`. See [P2C-BUDGETS-PROPOSAL.md](tools/league-expansion/P2C-BUDGETS-PROPOSAL.md).
 
 - [ ] Inspect `budgets.js:16–26,80–98`, `transfer-offers.js:352–368,394–397` and `market-expansion-policy.js:267–277`. Managed expansion league budgets evolve with finish and squad value, while outside its managed league the approved opening allocations/wage references can stay fixed.
 - [ ] Preserve owner-approved opening budget values (£m Jan/summer: Benfica 15/55, Porto 12/43, Sporting 12/43, Ajax 11/39, PSV 9/31, Feyenoord 7/25; smallest .25/.75). Propose restrained annual scaling for background clubs, with season/window pinning, purchasing-power floors, sales/fees accounted once and no fictional cash. Compare to original background budget estimates; no full financial simulator.
