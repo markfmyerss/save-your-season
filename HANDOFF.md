@@ -1,6 +1,15 @@
 # Save Your Season — league expansion handoff
 
-## START HERE — P2D published, P2 complete (Claude, 2027-01-02)
+## START HERE — P3A proposal awaiting the owner (Claude, 2027-01-02)
+
+Main is `a44af45`. Measurement only: no game file changed.
+
+- **Findings and proposal:** [P3A-POSITIONS-PROPOSAL.md](tools/league-expansion/P3A-POSITIONS-PROPOSAL.md). Of 109 players without an exact position: 42 exact roles, 15 wrong broad positions, 52 left as cover.
+- **The owner chose P3A before the academy work.** His tuning notes will come later; do not retune P2A before then.
+
+**Exact next step:** get his answers. Change nothing before that.
+
+## Previous START HERE — P2D published, P2 complete (Claude, 2027-01-02)
 
 Main is `a44af45`. The owner approved this release. **No release is waiting.**
 

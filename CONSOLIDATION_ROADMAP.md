@@ -68,6 +68,8 @@ Read-only Codex audit, 1 January 2027. Main `d34cd6c1dcb83bedb2d128b03359b266042
 ## P3 — Player data quality
 
 ### P3A — Remaining roles [MEDIUM]
+**Status, 2 January 2027:** measured and proposed; owner decisions pending. See [P3A-POSITIONS-PROPOSAL.md](tools/league-expansion/P3A-POSITIONS-PROPOSAL.md).
+
 - [ ] Recheck the audit's 109 unresolved outfield roles against `tools/league-expansion/lineup-position-evidence.json`, `scouting/expansion-positions.js`, `team-sheet.js:310–344` and current source. Prioritize regular starters and high-potential recruits. Existing fix uses 96% in-line cover instead of arbitrary 80% mismatch; preserve it.
 - [ ] Source exact positions/secondary roles; review identity and line mismatches with owner. No blanket fabrication; retain clearly unknown roles and measure XI fit before/after. Preserve approved Cavan Sullivan RM/RW and LM/LW secondary.
 
@@ -86,6 +88,7 @@ Read-only Codex audit, 1 January 2027. Main `d34cd6c1dcb83bedb2d128b03359b266042
 - [ ] Test current and older saves, active match, export/import, reload/rollover each season, fixture/cup/UEFA cycle, valid keepers/XI, no duplicate identities or double-count events. Preserve existing v7/v8/v9/v10 and world/catalogue pins; no save downgrade.
 
 ### P4B — Long-term quality and performance [MEDIUM]
+- [ ] From P3A: computer managers start a natural-role player even when usable cover is rated 5 or more higher (15% of MLS starting places, about 5% elsewhere). Propose before changing.
 - [ ] From P2D: computer clubs bring through too few young players. In four seasons players aged 21 to 24 fall from 1,840 to 722 and total players from 5,686 to 4,798. Up to three academy players a club each year stops the shrinking but more than doubles top prospects, so number and quality need tuning together.
 - [ ] Track squad size/position depth, age and OVR/POT distribution, elite renewal, academy/retirement, player aging/development, contract expiries, recruitment and wallet behavior, goal/standings distributions, runtime and save size over years. Ensure untracked minutes remain unknown, not zero, and never fabricate historic statistics. Report tail risks and compare with baseline before tuning.
 
