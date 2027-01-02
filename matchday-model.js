@@ -199,14 +199,14 @@ function ballControl(side){
   return (t.style==="Possession"?9:t.style==="Counterattack"?-4:t.style==="Direct"?-3:0)
     +(t.press==="High press"?3:t.press==="Low block"?-4:0)+Math.log(Math.max(.15,side.mean))*5;
 }
-function trackMatchMinute(match,shot,foulFactor=null,original=shot){
+function trackMatchMinute(match,shot,foulFactor=null,original=shot,extraFouls=1){
   const [home,away]=match.sides;
   const share=bounded(50+ballControl(home)-ballControl(away),27,73);
   const ball=bounded(share+(Math.random()-.5)*60,0,100);
   for(const [i,side] of match.sides.entries()){
     const s=match.stats[i];
     s.ball+=i?100-ball:ball;
-    if(Math.random()<(side.tactics.press==="High press"?.109:.088)*(foulFactor??1))s.fouls++;
+    if(Math.random()<(side.tactics.press==="High press"?.109:.088)*(foulFactor??extraFouls))s.fouls++;
     if(Math.random()<.026)s.corners++;
     if(shot?.index!==i)continue;
     s.shots++;s.xg+=shot.xg;s.onTarget+=Number(shot.onTarget);

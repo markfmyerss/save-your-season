@@ -17,7 +17,11 @@ const realisticDisciplineProfiles=Object.freeze({
   "serie-a":Object.freeze({yellow:.0185,red:.00030,secondYellow:.23}),
   "ligue-1":Object.freeze({yellow:.0200,red:.00036,secondYellow:.25}),
   "championship":Object.freeze({yellow:.0210,red:.00036,secondYellow:.25}),
-  "segunda-division":Object.freeze({yellow:.0295,red:.00061,secondYellow:.27})
+  "segunda-division":Object.freeze({yellow:.0295,red:.00061,secondYellow:.27}),
+  // P2B: three completed seasons and 2026/27 to 31 December. Portugal also needs
+  // more fouls; its shots already match, so it does not join the shot model.
+  "liga-portugal":Object.freeze({yellow:.0268,red:.00078,secondYellow:.28,fouls:1.16}),
+  "eredivisie":Object.freeze({yellow:.0168,red:.00046,secondYellow:.28})
 });
 function disciplineCalibrationScope(leagueId,neutral,competition){
   return !neutral&&competition==null&&Object.hasOwn(realisticDisciplineProfiles,leagueId);
@@ -174,12 +178,24 @@ function recordMatchDiscipline(match){
   if(match.disciplineRecorded)return;match.disciplineRecorded=true;
   if(!availabilityEnabled())return;
   const scope=availabilityScope(match.competition??match.fixture?.competition);
+  const bans=suspensionRules(seasonOpening.suspensionRules)[scope==="domestic"?careerLeagueId:"uefa"];
+  const sentOff=new Set((match.incidents??[]).filter(e=>e.dismissal==="second-yellow").map(e=>e.key));
   for(const event of match.incidents??[]){
     if(event.type==="injury")continue;
     const entry=careerAvailabilityState.players[event.key]??={injuryUntil:0,bans:{},yellows:{}};
     entry.bans??={};entry.yellows??={};
     if(event.type==="red"){entry.bans[scope]=(entry.bans[scope]??0)+1;continue;}
-    const previous=entry.yellows[scope]?.year===seasonYear?entry.yellows[scope].count:0;
+    const kept=entry.yellows[scope];
+    if(bans){
+      // A booking that became a red card brings that ban only. UEFA yellows are
+      // wiped after the quarter-finals; a ban already earned is still served.
+      if(sentOff.has(event.key))continue;
+      const late=Boolean(match.afterQuarterFinals),count=(kept?.year===seasonYear&&Boolean(kept.late)===late?kept.count:0)+1;
+      entry.yellows[scope]={year:seasonYear,count,...(late?{late}:{})};
+      if(bans.at.includes(count)||bans.every&&count>bans.at.at(-1)&&(count-bans.at.at(-1))%bans.every===0)entry.bans[scope]=(entry.bans[scope]??0)+1;
+      continue;
+    }
+    const previous=kept?.year===seasonYear?kept.count:0;
     const count=previous+1,threshold=scope==="domestic"?5:3;
     entry.yellows[scope]={year:seasonYear,count};
     if(count%threshold===0)entry.bans[scope]=(entry.bans[scope]??0)+1;

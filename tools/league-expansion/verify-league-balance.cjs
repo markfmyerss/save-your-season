@@ -28,15 +28,15 @@ const look=run=>{run(probe);return plain(JSON.parse(run('JSON.stringify(balanceP
 
   // A career saved before this change finishes its season as it was, then opens the next on the new version.
   const first=unattended(career('Benfica',null,undefined,31));
-  first.run('delete seasonOpening.balanceVersion;matchModel=undefined');
+  first.run('delete seasonOpening.balanceVersion;delete seasonOpening.suspensionRules;matchModel=undefined');
   assert(await first.run('storeSeason()')!==false);
   first.c.reopenRaw=first.c.savedRaw;
-  const old=plain(first.run('parseSeasonSave(reopenRaw)'));assert(!Object.hasOwn(old.opening,'balanceVersion'));
+  const old=plain(first.run('parseSeasonSave(reopenRaw)'));assert(!Object.hasOwn(old.opening,'balanceVersion')&&!Object.hasOwn(old.opening,'suspensionRules'));
   const second=unattended(career(null,old,undefined,32)),kept=look(second.run);
-  assert.equal(kept.version,null);assert.equal(kept.power,1.8);assert.deepEqual(kept.league,kept.shared);
+  assert.equal(kept.version,null);assert.equal(second.run('seasonOpening.suspensionRules??null'),null);assert.equal(kept.power,1.8);assert.deepEqual(kept.league,kept.shared);
   const raw=await season(second,'realistic');second.c.reopenRaw=raw;
   const next=plain(second.run('parseSeasonSave(reopenRaw)'));
-  assert.equal(next.opening.balanceVersion,1);assert.equal(next.version,old.version,'No save version change');
+  assert.equal(next.opening.balanceVersion,1);assert.equal(next.opening.suspensionRules,1);assert.equal(next.version,old.version,'No save version change');
   const third=career(null,next,undefined,33),moved=look(third.run);
   assert.equal(moved.power,moved.expected);assert(moved.records.every(v=>v===1));
   assert.deepEqual(moved.cup,moved.shared);

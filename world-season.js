@@ -177,8 +177,24 @@ function leagueBalance(version){
   if(!Number.isInteger(version)||!Object.hasOwn(leagueBalanceVersions,version))throw Error("Unknown league balance version");
   return leagueBalanceVersions[version];
 }
-// New careers and every new season open on the latest version.
-function openingBalance(){return {balanceVersion:leagueBalanceVersion};}
+// P2B: yellow cards that bring a one-match ban, pinned to the season like the
+// balance version. Competitions not listed, and seasons without a version, keep
+// every fifth domestic and every third European yellow.
+const suspensionRuleVersions=Object.freeze({
+  1:Object.freeze({
+    "uefa":Object.freeze({at:Object.freeze([4]),every:2}), // 2026/27 Article 63.02
+    "liga-portugal":Object.freeze({at:Object.freeze([5,9,12,14])}), // Article 164; 2025 text, 2026/27 assumed unchanged
+    "eredivisie":Object.freeze({at:Object.freeze([5,10]),every:1}), // KNVB disciplinary regulation, article 29
+  }),
+});
+const suspensionRuleVersion=1,sharedSuspensionRules=Object.freeze({});
+function suspensionRules(version){
+  if(version===undefined)return sharedSuspensionRules;
+  if(!Number.isInteger(version)||!Object.hasOwn(suspensionRuleVersions,version))throw Error("Unknown suspension rules version");
+  return suspensionRuleVersions[version];
+}
+// New careers and every new season open on the latest versions.
+function openingBalance(){return {balanceVersion:leagueBalanceVersion,suspensionRules:suspensionRuleVersion};}
 function worldScoreMeans(home,away,leagueId,balanceVersion){
   const tuned=leagueBalance(balanceVersion).background[leagueId];
   if(tuned){

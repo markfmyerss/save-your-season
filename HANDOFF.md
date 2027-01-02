@@ -1,14 +1,17 @@
 # Save Your Season — league expansion handoff
 
-## START HERE — P2B proposal awaiting the owner (Claude, 2027-01-01)
+## START HERE — P2B built on the branch, not published (Claude, 2027-01-01)
 
-Main is `7a63c92`. Measurement only: no game file changed.
+Main is `7a63c92`. The owner approved the build. Publishing needs a separate approval.
 
-- **Findings, trial, acceptance bands and three owner decisions:** [P2B-DISCIPLINE-PROPOSAL.md](tools/league-expansion/P2B-DISCIPLINE-PROPOSAL.md).
-- **Short version:** in Realistic mode Portugal shows too few cards and the Netherlands too many, because both share one generic profile. UEFA's 2026/27 yellow-card rule (4, 6, 8) is not in the game yet.
-- **The owner will send P2A tuning notes when P2 is finished.** Do not retune P2A before then.
+- **Built:** Portuguese and Dutch cards and Portuguese fouls in Realistic league matches (from the next match), and corrected yellow-card bans for UEFA, Portugal and the Netherlands (new careers now, existing careers from their next season). Injuries unchanged by owner decision. Details: [P2B-DISCIPLINE-PROPOSAL.md](tools/league-expansion/P2B-DISCIPLINE-PROPOSAL.md).
+- **Saves:** `opening.suspensionRules` (optional, no save version change). Retune by adding version 2, never by editing version 1.
+- **Game files:** `career-availability.js`, `world-season.js`, `career-clubs.js`, `matchday-model.js`, `calendar.js`, `career.html`, `index.html` (script versions `p2b`).
+- **Checks:** quick 78 of 78, long 3 of 3, browser 4 of 4.
+- **To confirm later:** the 2026/27 Portuguese regulation (article 164) could not be opened; 5, 9, 12, 14 is from a 2025 press report.
+- **The owner will send P2A tuning notes when P2 is finished.** Do not retune P2A before then. He was told injuries are fewer and shorter than real life in every league and may include that.
 
-**Exact next step:** get the owner's answers. Change nothing before that.
+**Exact next step:** ask the owner whether to publish P2B, retested on the exact release files. Then P2C (follow-on budgets): investigate and propose first.
 
 ## Previous START HERE — P2A published; owner is drafting tuning notes (Claude, 2027-01-01)
 

@@ -1,6 +1,30 @@
-# P2B — Cards, fouls and injuries in Portugal and the Netherlands: findings and proposal
+# P2B — Cards, fouls and injuries in Portugal and the Netherlands: findings, decisions and build
 
-**1 January 2027, Claude. Measurement only.** No game file changed. Trial code ran in `/tmp`. Base: main `7a63c92`.
+> **Built on the branch on 1 January 2027, not published.** The owner approved items 1, 2 and 4 and left injuries as they are.
+
+**1 January 2027, Claude.** The measurement stage changed no game file; trial code ran in `/tmp`. Base: main `7a63c92`.
+
+## As built
+
+- **Cards:** two more entries in `realisticDisciplineProfiles` (`career-availability.js`), values as proposed.
+- **Portuguese fouls:** `fouls:1.16` in the same entry, so it follows the same limits: Realistic mode, league matches, created after this release. Portuguese shots and corners are untouched.
+- **Suspensions:** `suspensionRuleVersions` in `world-season.js`, version 1, stored as `opening.suspensionRules`. New careers and every new season open on it. A season without it keeps the old rules. No save version change. An unknown number is refused.
+- **UEFA wipe:** semi-finals and finals start a new count. A ban earned in the quarter-final is still served.
+- **Second yellow:** under the new rules, yellows from a match that ended in a second-yellow red do not also count towards a later ban. UEFA and the KNVB say so. For Portugal this is an assumption.
+- **Domestic cup yellows** are still counted with league yellows.
+
+### Results on the built version
+
+2,448 matches per league:
+
+| | Yellows | Reds | Fouls |
+| --- | --- | --- | --- |
+| Liga Portugal | 4.69 | 0.28 | 26.3 |
+| Eredivisie | 3.08 | 0.14 | 21.8 |
+
+All inside the bands. The seven other leagues in Realistic, and Balanced and Off, gave identical matches to the live version for the same seed, cups included. Goals over 4,590 matches each: Portugal 2.87 before and after, the Netherlands 3.73 before and 3.72 after.
+
+**Tests:** `verify-discipline.cjs` is new. `verify-league-balance.cjs` also checks that a season in progress keeps its old ban rules and the next one gets the new ones.
 
 ## Method
 
@@ -64,6 +88,8 @@ The evidence does not show that either league differs from others enough to just
 **Acceptance bands** over at least 1,800 matches per league: yellows within 5% of 4.7 (Portugal) and 3.1 (Netherlands); all reds 0.24 to 0.32 and 0.12 to 0.18; fouls within 5% of 26.3 and 21.8; three reds for one team in fewer than 1 match in 1,000; the other seven leagues and Balanced unchanged for the same seed; goals within 1%.
 
 ## Owner decisions
+
+**Answered 1 January 2027:** 1 yes, 2 yes, 3 leave injuries alone.
 
 1. **Cards and Portuguese fouls (1 and 2)?** Recommended: yes. Existing careers get them from their next match, as with earlier card tuning.
 2. **Suspension rules (4)?** Recommended: yes, for new careers now and existing careers from their next season, so nobody is banned twice under two sets of rules.

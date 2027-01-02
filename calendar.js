@@ -447,6 +447,7 @@ function createLeagueMatch(home, away, neutral=false, context={}) {
     ...(assistCalibrationScope(careerLeagueId,neutral,context.competition)?{assistModelVersion}:{}),
     ...(matchStatScope(careerLeagueId,neutral,context.competition)?{statModelVersion:matchStatModelVersion,statSeed:matchStatSeed(firstRoll,secondRoll)}:{}),
     ...(careerAvailabilityState.mode==="realistic"&&disciplineCalibrationScope(careerLeagueId,neutral,context.competition)?{disciplineModelVersion}:{}),
+    ...(seasonOpening.suspensionRules&&europeanKeys.includes(context.competition)&&["semi","final"].includes(context.stage)?{afterQuarterFinals:true}:{}),
     firstStoppage:1 + Math.floor(firstRoll * 3),
     secondStoppage:3 + Math.floor(secondRoll * 5),
   };
@@ -471,7 +472,7 @@ function advanceLeagueMatch(match) {
   const foulFactor=match.stats?matchStatFoulFactor(match,careerLeagueId):null;
   const shot=foulFactor===null?originalShot:calibratedMatchShot(match,originalShot,shotHome,shotAway,duration);
   // A legacy match already in progress has no record of its earlier attempts.
-  if(match.stats)trackMatchMinute(match,shot,foulFactor,originalShot);
+  if(match.stats)trackMatchMinute(match,shot,foulFactor,originalShot,realisticDisciplineProfile(match,careerLeagueId)?.fouls??1);
   const goalSide=shot?.goal?shot.index:null;
   if (goalSide !== null) {
     const side = match.sides[goalSide];

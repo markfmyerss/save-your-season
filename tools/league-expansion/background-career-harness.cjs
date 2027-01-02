@@ -41,5 +41,5 @@ async function withoutPinnedCareers(use,options){const copy=beforeC1Copy(options
 // version off, so seasons keep the shared strength on both sides.
 const sharedStrength=t=>{t.run('if(typeof openingBalance==="function"){openingBalance=()=>({});}');return t;};
 // A new career opened with the version already on: take it off before a match.
-const newOnSharedStrength=t=>{sharedStrength(t).run('delete seasonOpening.balanceVersion;matchModel=undefined');return t;};
+const newOnSharedStrength=t=>{sharedStrength(t).run('delete seasonOpening.balanceVersion;delete seasonOpening.suspensionRules;matchModel=undefined');return t;};
 module.exports={sharedStrength,newOnSharedStrength,beforeC1Copy,withoutPinnedCareers,root,career,season,stripped,unattended,plain};
