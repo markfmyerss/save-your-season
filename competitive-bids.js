@@ -54,7 +54,7 @@ function chooseCompetitiveBid(bids){
 function cpuBidRecruitment(fit){return {type:fit.strategy,ovr:fit.ovr,standard:Math.round(fit.standard),targetRole:fit.targetRole,targetQuality:fit.targetQuality,targetFloor:fit.targetFloor,...(fit.replacementId?{replacementId:fit.replacementId,replacementStage:fit.replacementStage}:{} )};}
 function cpuBidCandidate(player,record,seller,buyer,date,global,scouted=false){
  if(!p2TransferCandidate(player)||!receivingWindowOpen(buyer.club,date))return null;
- if(buyer.club===seller.club||global&&(standings.has(seller.club)&&standings.has(buyer.club))||buyer.budget<1||buyer.roster.length+(buyer.pendingBidCount??pendingCpuBidsForClub(buyer.club))>=31||(buyer.pendingBidCount??pendingCpuBidsForClub(buyer.club))>=2)return null;
+ if(buyer.club===seller.club||global&&(standings.has(seller.club)&&standings.has(buyer.club))||buyer.budget<1||buyer.roster.length+(buyer.pendingBidCount??pendingCpuBidsForClub(buyer.club))>=cpuSquadLimit(buyer.club)||(buyer.pendingBidCount??pendingCpuBidsForClub(buyer.club))>=2)return null;
  const rivalry=transferRivalry(seller.club,buyer.club),key=marketPlayerKey(player,seller.club);
  // A pathway target has already passed its own interest check.
  if(!scouted&&marketRandom(date+key+buyer.club)>(record.established?.11:.21)*rivalryOfferMultiplier(rivalry))return null;
@@ -97,7 +97,7 @@ function commitCpuBid(group,bid,player,fit,date){
  if(!p2TransferCandidate(player)||group.status!=='pending'||bid.status!=='pending'||group.windowKey!==marketWindowKey()||cpuPlayerMovedThisWindow({...player,club:group.from})||bid.fee>unreservedRecruitBudget(bid.club,group.id)+1e-6)return false;
  const sellerRoster=careerRosters[group.from]??marketExternalRoster(group.from,true),buyerRoster=careerRosters[bid.club]??marketExternalRoster(bid.club,true);
  const index=sellerRoster?.findIndex(p=>marketPlayerKey(p,group.from)===group.key&&fitnessIdentity(p,group.from)===group.identity)??-1;
- if(index<0||!p2TransferCandidate(sellerRoster[index])||!buyerRoster||sellerRoster.length<=20||buyerRoster.length>=31||buyerRoster.some(p=>sameLoanPlayer(p,player))||realWorldLoanInfo(sellerRoster[index],group.from))return false;
+ if(index<0||!p2TransferCandidate(sellerRoster[index])||!buyerRoster||sellerRoster.length<=20||buyerRoster.length>=cpuSquadLimit(bid.club)||buyerRoster.some(p=>sameLoanPlayer(p,player))||realWorldLoanInfo(sellerRoster[index],group.from))return false;
  const sellerContext=recruitmentContext(group.from),departure=replacementAssessment(sellerContext,sellerRoster[index],group.id);
  if(!departure.allowed&&!expansionStepSale(sellerRoster[index],sellerContext,recruitmentContext(bid.club))){noteReplacementInterest(sellerContext,sellerRoster[index],departure);return false;}
  const moved=sellerRoster[index],receipt={...moved,id:moved.id??'cpu-'+group.key,originalClub:moved.originalClub??group.from,valueEur:moved.valueEur??fit.value*1e6/poundsPerEuro,primaryPosition:primaryPosition(moved,group.from),fitnessIdentityKey:fitnessIdentity(moved,group.from),marketImpact:marketBasedImpact(moved,group.from),impact:playerImpact(moved,group.from),impactVersion:goalModelVersion};

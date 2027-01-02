@@ -1,15 +1,16 @@
 # Save Your Season — league expansion handoff
 
-## START HERE — P2D proposal awaiting the owner (Claude, 2027-01-01)
+## START HERE — P2D built on the branch, one owner decision open (Claude, 2027-01-02)
 
-Main is `f5de892`. Measurement only: no game file changed.
+Main is `f5de892`. P2D is **not published and not ready to publish**.
 
-- **Findings, trial, acceptance bands and three owner decisions:** [P2D-RECRUITMENT-PROPOSAL.md](tools/league-expansion/P2D-RECRUITMENT-PROPOSAL.md).
-- **Short version:** promoted clubs barely sign anyone because their squads are full, their wage limits are second-tier and their budgets small. Portuguese and Dutch clubs leave sale money unspent. Every league ages, because computer clubs bring through too few young players (recommended as the start of P4B).
-- **The trial needs work before it can ship:** Premier League relegation only falls from 67% to 61%, and summers take about 50% longer to simulate.
+- **Built:** first-summer help for promoted Premier League and La Liga clubs; Portuguese and Dutch reinvestment. Results are at the end of [P2D-RECRUITMENT-PROPOSAL.md](tools/league-expansion/P2D-RECRUITMENT-PROPOSAL.md).
+- **Known failing check:** `verify-expansion-finances.cjs`. Reinvestment makes Portuguese and Dutch budgets drift up. Do not loosen the test.
+- **Waiting for the owner:** cap each of those leagues' yearly budget total at 15% above its approved figure? It was tested outside the repo and works.
+- **Approved next after P2:** tune academies (start of P4B).
 - **The owner will send P2A tuning notes when P2 is finished.** Do not retune P2A before then.
 
-**Exact next step:** get the owner's answers. Change nothing before that.
+**Exact next step:** on his yes, add the cap to `nextExpansionFinances` in `budgets.js`, tighten the test to match, and run the quick, long and browser checks. Then ask separately before publishing.
 
 ## Previous START HERE — P2C published (Claude, 2027-01-01)
 

@@ -374,6 +374,8 @@ function clubRecruitBudget(club){
   const managedLeague=isPinnedCareer&&currentClubBudgets().has(club);
   if(scoped!==undefined&&!managedLeague&&!seasonOpening.expansionFinances)return scoped;
   const cache=transferMarketState.windowBudgets[marketWindowKey()]??={};
+  const support=promotionSupportFor(club);
+  if(support&&!(cache[marketCanonicalClub(club)]>=support[1]))return cache[marketCanonicalClub(club)]=support[1];
   // A summer already under way keeps the allocation it opened with.
   if(scoped!==undefined&&!managedLeague)return cache[marketCanonicalClub(club)]??=scoped;
   if(Number.isFinite(cache[club]))return cache[club];
@@ -386,6 +388,66 @@ function clubRecruitBudget(club){
   const tier=worldSecondTier(careerWorldMembership.get(club)??careerLeagueCatalog.leagueFor(club)?.id);
   const estimate=tier?Math.max(window==="summer"?1:.5,total*(window==="summer"?.08:.025)):Math.max(window==="summer"?5:2,Math.min(window==="summer"?150:60,total*(window==="summer"?.18:.075)));
   return cache[club]=Math.max(0,estimate+(window==="january"&&seasonYear===2026?liveSquadBudgetDelta(club):0));
+}
+// A club promoted to the Premier League or La Liga arrives with a full
+// second-tier squad, second-tier wages and a small wallet. For its first summer
+// only, it gets a share of the middle established club's budget, the wage limit
+// of a smaller established club, and room to sign before it sells.
+const promotionRules=Object.freeze({leagues:Object.freeze(["premier-league","la-liga"]),budgetShare:1,squadLimit:36,signings:7,reinvesting:4});
+function nextPromotionSupport(movement){
+  return promotionRules.leagues.flatMap(id=>{
+    const promoted=movement.changes.filter(m=>m.to===id&&m.reason!=="relegation").map(m=>m.club);
+    const settled=(movement.members[id]??[]).filter(club=>club!==managedClub&&!promoted.includes(club)).map(recruitmentContext);
+    if(!promoted.length||settled.length<4)return [];
+    const middle=settled.map(c=>clubRecruitBudget(c.club)).sort((a,b)=>a-b)[Math.floor(settled.length/2)];
+    const wage=settled.map(c=>c.wageCap).sort((a,b)=>a-b)[Math.floor(settled.length/4)];
+    return promoted.filter(club=>club!==managedClub).map(club=>[marketCanonicalClub(club),Math.round(middle*promotionRules.budgetShare*100)/100,Math.round(wage)]);
+  });
+}
+function promotionSupportFor(club){
+  if(!seasonOpening.promotionSupport?.length||atEnd||activeTransferWindow()!=="summer")return null;
+  club=marketCanonicalClub(club);
+  return club===managedClub?null:seasonOpening.promotionSupport.find(row=>row[0]===club)??null;
+}
+function cpuSquadLimit(club){return promotionSupportFor(club)?promotionRules.squadLimit:31;}
+// Ordinary rounds look at a random part of the market and often miss the clubs
+// that need players most: promoted ones, and Portuguese and Dutch clubs that
+// have sold more than they bought. Each gets its own search of the clubs already
+// being considered today. Price, wages, consent, seller cover, rivalry and the
+// step-up ceiling all apply as usual, so a search may end without a signing.
+function recruitPriorityClubs(contexts,date){
+  if(!seasonOpening.recruitmentRules||activeTransferWindow()!=="summer")return [];
+  const key=marketWindowKey(),bought=new Map(),sold=new Map(),completed=[];
+  for(const m of transferMarketState.cpuMoves)if(m.windowKey===key&&m.fee>0){
+    const from=marketCanonicalClub(m.from),to=marketCanonicalClub(m.to);
+    sold.set(from,(sold.get(from)??0)+1);bought.set(to,(bought.get(to)??0)+1);
+  }
+  const promoted=atEnd?[]:(seasonOpening.promotionSupport??[]).map(row=>row[0]).filter(c=>c!==managedClub&&(bought.get(c)??0)<promotionRules.signings);
+  const owed=[...sold].filter(([c,n])=>c!==managedClub&&n>(bought.get(c)??0)&&careerWorldMembership.has(c)&&expansionClubPolicy(c)?.cpuRecruit===true&&expansionClubPolicy(c).leagueId!=="mls")
+    .map(([c])=>c).sort((a,b)=>marketRandom(date+a+"reinvest")-marketRandom(date+b+"reinvest")).slice(0,promotionRules.reinvesting);
+  const pool=new Map(contexts.filter(c=>c.club!==managedClub).map(c=>[c.club,c])),options=new Map();
+  const available=(player,club)=>p2TransferCandidate(player)&&!outgoingDeals.some(d=>d.player.id===player.id)&&!realWorldLoanInfo(player,club)&&!protectedLoanOption(player,club)&&!cpuPlayerMovedThisWindow({...player,club})&&!activeCpuBidForPlayer(player,club);
+  const sellerOptions=seller=>{
+    if(!options.has(seller.club))options.set(seller.club,seller.roster.length-pendingCpuSalesForClub(seller.club)>20&&pendingCpuSalesForClub(seller.club)<2?formationSellerOptions(seller,true).filter(r=>available(r.player,seller.club)):[]);
+    return options.get(seller.club);
+  };
+  for(const club of [...promoted,...owed]){
+    if(!receivingWindowOpen(club,date))continue;
+    const rising=promoted.includes(club),buyer={...(pool.get(club)??recruitmentContext(club)),budget:unreservedRecruitBudget(club),pendingBidCount:pendingCpuBidsForClub(club)};
+    if(buyer.budget<1)continue;
+    // Better players first, above all for a promoted club.
+    const rank=c=>c.fit.score+(rising?.05:.02)*(c.record.ovr-buyer.standard);
+    const choices=[...pool.values()].filter(s=>s.club!==club&&Math.abs(s.standard-buyer.standard)<=8).flatMap(seller=>sellerOptions(seller)
+      .filter(r=>r.value<=buyer.budget&&r.ovr>=buyer.standard-3).map(r=>cpuBidCandidate(r.player,r,seller,buyer,date,false,rising?"step":true)).filter(Boolean)).sort((a,b)=>rank(b)-rank(a));
+    for(const choice of choices.slice(0,3)){
+      const group=createCpuBidGroup(choice,[],date,false);
+      if(!commitCpuBid(group,group.bids[0],choice.player,choice.fit,date)){closeCpuBidGroup(group,"withdrawn");continue;}
+      for(const changed of [club,choice.seller.club]){if(pool.has(changed))pool.set(changed,recruitmentContext(changed));options.delete(changed);}
+      completed.push({buyer:club,seller:choice.seller.club,completed:true});break;
+    }
+    pruneCpuBidGroups();
+  }
+  return completed;
 }
 function remainingRecruitBudget(club){
   const key=marketWindowKey(),base=clubRecruitBudget(club);
@@ -415,9 +477,10 @@ function recruitmentContext(club){
   const wageCap=screen?screen.wageCap:Math.max(12000,...Object.values(byRole).flat().map(p=>p.wage))*1.2;
   const wageTotal=Object.values(byRole).flat().reduce((sum,p)=>sum+p.wage,0);
   const wageRoom=screen?screen.wageRoom:Math.max(wageCap*.5,wageTotal*.12);
+  const promotedWage=promotionSupportFor(club)?.[2]??0;
   const ages=roster.map(p=>calculatePlayerAge(p.birthDate,marketToday())).filter(Number.isFinite);
   const typical=ages.length?Math.max(22,Math.min(28,ages.reduce((sum,a)=>sum+a,0)/ages.length-1)):25;
-  return {club,roster,byRole,standard,needs,average,wageCap,wageRoom,budget:remainingRecruitBudget(club),profile:marketProfiles[club]??{age:typical,style:"balanced recruitment"}};
+  return {club,roster,byRole,standard,needs,average,wageCap:Math.max(wageCap,promotedWage),wageRoom:Math.max(wageRoom,promotedWage),budget:remainingRecruitBudget(club),profile:marketProfiles[club]??{age:typical,style:"balanced recruitment"}};
 }
 // Moves and open bids from Portugal, the Netherlands and MLS to the five biggest
 // leagues this window. Recounted only when a move or bid changes.
@@ -770,6 +833,7 @@ function runTransferMarket(force=false){
     }
   }
   for(const deal of recruitExpansionPathways(contexts,date)){completed.push(deal);contexts=refresh(contexts,deal);}
+  for(const deal of recruitPriorityClubs(contexts,date)){completed.push(deal);contexts=refresh(contexts,deal);}
   for(const deal of settleCpuBidGroups(date)){completed.push(deal);contexts=refresh(contexts,deal);}
   refreshCompletedMarketDeals(completed);
   // Keep the user-facing offer pool and two-offer limit unchanged.

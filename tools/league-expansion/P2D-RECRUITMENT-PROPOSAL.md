@@ -88,3 +88,29 @@ A trial with up to three academy players a club each year stopped the shrinking 
 1. **Stronger first summer for promoted clubs?** Recommended: yes.
 2. **Portuguese and Dutch clubs reinvest their sale money?** Recommended: yes.
 3. **Ageing squads:** tune academies as the next step after P2 (start of P4B)? Recommended: yes. It matters most for long careers, and the tuning notes could be handled alongside it.
+
+## Build on the branch, 2 January 2027
+
+The owner approved decisions 1, 2 and 3. Built: `nextPromotionSupport`, `cpuSquadLimit` and `recruitPriorityClubs` in `transfer-offers.js`, saved as `opening.recruitmentRules` and `opening.promotionSupport`. New test: `verify-recruitment.cjs`.
+
+**Chosen values:** promoted clubs get 100% of the middle club's budget (the 75% trial left 61% relegated). Reinvestment covers up to four clubs each time the market runs.
+
+| Six careers of four seasons | Result | Target |
+| --- | --- | --- |
+| Promoted to the Premier League, relegated at once | 28 of 54 (52%) | 40% to 60% |
+| Promoted to La Liga, relegated at once | 23 of 54 (43%) | 25% to 50% |
+| Gap to the middle club, first summer | 3.9 to 2.2 (PL), 3.4 to 1.8 (LL) | gain of 1 point |
+| Portugal, the Netherlands after four seasons | 74.8, 74.9 (opened 75.1, 74.9) | within 0.5 |
+| Big-five leagues against the live version, same four careers | within 0.3 | within 0.4 |
+| July and August, time to simulate | 12% to 15% longer | no more than 25% |
+| Clubs without a goalkeeper | none | none |
+
+**Open problem: Portuguese and Dutch budgets drift up.** Budgets follow squad value (the P2C rule), and reinvesting raises squad value. Summer totals reached 212 to 263 in Portugal (approved 188) and 178 to 199 in the Netherlands (approved 144) by 2030. `verify-expansion-finances.cjs` fails at 20.2% against its 20% limit. The test has not been changed.
+
+- **Gentler reinvestment** (only when two or more players down) did not cure it: up to 241 and 200.
+- **A cap of 15% above each league's approved total** did, in four trial careers: 216 and 165. Strength after four seasons stayed at 74.8 in both leagues. Relegation was 18 of 36 (Premier League) and 16 of 36 (La Liga).
+- The cap is **not on the branch**. It changes a budget rule the owner approved, so he must decide. It does not cover the league the manager is in, which uses the managed budget rule (up to 189 in the Ajax career).
+
+**Step-up ceiling:** my count showed 46 in two of 16 capped summers. In each, a club bought on 1 July and was then relegated, and the game stops counting buyers outside the top five leagues. The published game counts the same way.
+
+**Checks so far:** quick 83 of 84 passed, the budget test above failed. Long and browser checks still to run.
